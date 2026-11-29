@@ -70,8 +70,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   käyttäjän (myös iA Writerin, MarkTextin, Typoran ja Obsidianin esittely; poikkeus Latomon ohjeen iA Writer -linjaan).
   Verkko-osoitteet ovat paljaina sulkeissa, koska verkkolinkit ovat lukimessa oletuksena pois ja linkkiteksti näkyisi ilman osoitetta.
   Ei `luin/tekstit/`-kansioon (robots.txt estää sen).
-- `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinossa on *Pikaohje* ja sen alla versaalina
-  *TIETOPANKKI* (`luin/tietopankki.html`: pikaohje, pitkä ohje ja *Mikä on Markdown*); pitkään ohjeeseen ei ole pinosta suoraa
+- `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinon linkeistä ylimpänä on versaalina
+  *TIETOPANKKI* (`luin/tietopankki.html`: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
   linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään tietopankin listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
   sanat ovat käyttäjän: älä siloittele. Kun käyttäjälle näkyvä toiminta muuttuu, tarkista ne. Vanha HTML-ohje on tusina-tavarassa.
   Ei `luin/tekstit/`-kansioon (robots.txt).
