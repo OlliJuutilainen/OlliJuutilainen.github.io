@@ -2714,11 +2714,47 @@
      selauspalkin kirjan nimestä (ANF01. The Apostolic Fathers …). Mitattu 14.11.2026. */
   const CCEL_NIMI = 'Christian Classics Ethereal Library';
   const CCEL_ISANTA = /^https?:\/\/([a-z0-9-]+\.)*ccel\.org(\/|$)/i;
+  // Painetun laitoksen sivu (span.pb) yläindeksiksi [17] kuten Tertullian Projectissa. Merkki on ensin tyhjä, jottei se vaikuta
+  // otsikon ja toistojen päättelyyn, ja se kirjoitetaan vasta koottuun kirjaan: lohkojen välistä tai otsikosta (sivu alkaa luvun
+  // otsikosta, myös pelkän otsikon sivulla) se siirtyy seuraavan kappaleen alkuun ja sanan keskeltä (Ti|berius) sanan eteen.
+  function ccelSivut(el) {
+    el.querySelectorAll('sup[data-ccel-sivu]').forEach(s => {
+      s.textContent = '[' + s.getAttribute('data-ccel-sivu') + ']';
+      s.removeAttribute('data-ccel-sivu');
+      const h = s.closest(OTSIKOT), lohko = h && el.contains(h) ? h : s.parentElement === el || s.parentElement.tagName === 'DIV' ? s : null;
+      if (lohko) {
+        let x = lohko.nextElementSibling;
+        while (x && (x.matches(OTSIKOT) || !rivi(x.textContent))) x = x.nextElementSibling;
+        const p = x && (x.matches('p') ? x : x.querySelector('p'));
+        if (p) p.insertBefore(s, p.firstChild);
+        else if (h) h.after(s);
+      }
+      const ed = s.previousSibling, seur = s.nextSibling;
+      if (ed && ed.nodeType === 3 && seur && seur.nodeType === 3 && /\p{L}$/u.test(ed.nodeValue) && /^\p{L}/u.test(seur.nodeValue)) {
+        const i = ed.nodeValue.search(/\s\S*$/);
+        if (i >= 0) { ed.splitText(i + 1).before(s); s.after(' '); }
+        return;
+      }
+      // Sanan ja välimerkin välissä (those|—that) merkki jää kiinni.
+      if (ed && ed.nodeType === 3 && /\S$/.test(ed.nodeValue) && seur && seur.nodeType === 3 && /^[^\s\p{L}\p{N}]/u.test(seur.nodeValue)) return;
+      if (ed && ed.nodeType === 3 && /\S$/.test(ed.nodeValue)) ed.nodeValue += ' ';
+      else if (ed && ed.nodeType === 1) s.before(' ');
+      if (seur && seur.nodeType === 3) seur.nodeValue = seur.nodeValue.replace(/^\s*/, ' ');
+      else if (seur && seur.nodeType === 1) s.after(' ');
+    });
+  }
   function ccelSivu(d, n, syvyys, maar, laskuri, teosNimi = '') {
     const s = d && (d.querySelector('#theText .book-content') || d.querySelector('.book-content'));
     if (!s) return null;
     const el = s.cloneNode(true);
-    el.querySelectorAll('script, style, span.pb, span.index, span.mnote, hr, table.book_navbar').forEach(x => x.remove());
+    el.querySelectorAll('script, style, span.index, span.mnote, hr, table.book_navbar, .footer_note span.pb, .footnotes span.pb').forEach(x => x.remove());
+    el.querySelectorAll('span.pb').forEach(x => {
+      const nro = rivi(x.textContent);
+      if (!nro) return x.remove();
+      const sup = document.createElement('sup');
+      sup.setAttribute('data-ccel-sivu', nro);
+      x.replaceWith(sup);
+    });
     const viit = new Map();
     el.querySelectorAll('.footer_note[id]').forEach(f => viit.set(f.id, f));
     el.querySelectorAll('sup.Note').forEach(sup => {
@@ -2734,12 +2770,16 @@
     el.querySelectorAll('div.footnotes').forEach(x => x.remove());
     kkLainaukset(el);
     kkLinkit(el, CCEL_ISANTA);
-    el.querySelectorAll('p, div').forEach(p => { if (el.contains(p) && !p.querySelector('img, table') && /^[\s—–\-_*·.]*$/.test(p.textContent)) p.remove(); });
+    el.querySelectorAll('p, div').forEach(p => {
+      if (!el.contains(p) || p.querySelector('img, table') || !/^[\s—–\-_*·.]*$/.test(p.textContent)) return;
+      p.before(...p.querySelectorAll('sup[data-ccel-sivu]'));
+      p.remove();
+    });
     // Otsikko.
     const hs = el.querySelectorAll(OTSIKOT);
     let nimi = '';
     if (hs.length) {
-      if (!syvyys) { nimi = kkOtsikkoTeksti(hs[0]); hs[0].remove(); }
+      if (!syvyys) { nimi = kkOtsikkoTeksti(hs[0]); hs[0].before(...hs[0].querySelectorAll('sup[data-ccel-sivu]')); hs[0].remove(); }
       kkSiirra(el, syvyys);
       return { el, nimi };
     }
@@ -2752,13 +2792,28 @@
     // Kappale, jossa nimi on kokonaisena (Chapter II.—That the God …): se otsikoksi; lyhyt edeltävä osan nimi (Book I.) ensin.
     const i = alku.length >= 4 ? kpl.findIndex(p => rivi(p.textContent).length <= 300 && tiivis(p.textContent).includes(alku)) : -1;
     const ed = i > 0 ? kpl[i - 1] : null;
-    if (ed && KK_OSA.test(rivi(ed.textContent))) { nimi = rivi(ed.textContent); ed.remove(); }
-    else if (i >= 0) { nimi = rivi(kpl[i].textContent); kpl[i].remove(); }
+    // Poistettavan kappaleen sivumerkki jää paikalleen.
+    const pois = p => { p.before(...p.querySelectorAll('sup[data-ccel-sivu]')); p.remove(); };
+    if (ed && KK_OSA.test(rivi(ed.textContent))) { nimi = rivi(ed.textContent); pois(ed); }
+    else if (i >= 0) { nimi = rivi(kpl[i].textContent); pois(kpl[i]); }
     else nimi = rivi(nimiT);
     // Toistot pois: alun lyhyet kappaleet, jotka sisältyvät otsikkoon (I. ↔ Chapter I.; Homily I. ja Acts I. 1, 2 ↔ Homily I on Acts i. 1, 2)
     // tai toistavat teoksen nimen (Tertullianuksen Apologian 1. luku: Apology.).
-    const t = tiivis(nimi), tn = tiivis(teosNimi);
-    kpl.forEach(p => { const x = tiivis(p.textContent); if (el.contains(p) && x && rivi(p.textContent).length <= 60 && (t.includes(x) || x === tn)) p.remove(); });
+    // Teoksen nimen toisto artikkelin ja alaviitteen kanssa (ANF03:n Apologian The Apology.[77]) pois ja viitemerkki edellisen
+    // kappaleen loppuun; ilman edellistä kappaletta toisto jää.
+    const t = tiivis(nimi), tn = tiivis(teosNimi), VM = /XLUINVIITEcc\d+X/g;
+    kpl.forEach(p => {
+      const x = tiivis(p.textContent);
+      if (!el.contains(p) || !x || rivi(p.textContent).length > 60) return;
+      if (t.includes(x) || x === tn) return pois(p);
+      const merkit = p.textContent.match(VM), ed = p.previousElementSibling;
+      if (!tn || !merkit || tiivis(rivi(p.textContent.replace(VM, '')).replace(/^the\s+/i, '')) !== tn) return;
+      if (!ed || ed.matches(OTSIKOT) || !rivi(ed.textContent)) return;
+      const vika = ed.lastChild;
+      if (vika && vika.nodeType === 3) vika.nodeValue = vika.nodeValue.replace(/\s+$/, '');
+      ed.append(merkit.join(''));
+      pois(p);
+    });
     if (syvyys && nimi) { const h = document.createElement('h' + Math.min(6, 1 + syvyys)); h.textContent = nimi; el.insertBefore(h, el.firstChild); }
     return { el, nimi };
   }
@@ -2805,6 +2860,7 @@
       el.append(...s.el.childNodes);
     });
     if (kkSanoja(el) < 20) return null;
+    ccelSivut(el);
     kkTasoita(el);
     el.normalize();
     const isoAlku = s => s.toLowerCase().split(/\s+/).map((w, i) => i && /^(of|the|and|de|von)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
