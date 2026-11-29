@@ -12145,16 +12145,28 @@
     const ens = [...el.querySelectorAll('h2, h3, h4, p')].find(x => /^H/.test(x.tagName) || rivi(x.textContent) && !TIETO.test(rivi(x.textContent)) &&
       ![...x.querySelectorAll('a[href]')].some(a => /\/autoren\//.test(a.getAttribute('href'))));
     const kirjoitusasu = !!ens && ens.tagName === 'P' && rivi(ens.textContent).length <= 100;
+    let tekijaRivi = null, aikaRivi = null;
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent), a = [...p.querySelectorAll('a[href]')];
       const e = /^\(erstellt:\s*([^;)]*)/i.exec(t), pl = /^Permanenter Link zum Artikel:\s*(https?:\/\/\S+)/i.exec(t);
-      if (e) { julkaistu = wblPvm(e[1]); if (!kirjoitusasu) p.remove(); }
+      if (e) { julkaistu = wblPvm(e[1]); if (kirjoitusasu) aikaRivi = p; else p.remove(); }
       else if (pl) { lahde = pl[1]; p.remove(); }
       else if (a.length && a.every(x => /\/autoren\//.test(x.getAttribute('href'))) && /^[\s,;/&]*(und[\s,;/&]+)*$/.test(a.reduce((r, x) => r.replace(rivi(x.textContent), ''), t))) {
         tekijat.push(...a.map(x => rivi(x.textContent)));
-        if (kirjoitusasu) a.forEach(x => x.replaceWith(rivi(x.textContent))); else p.remove();
+        if (kirjoitusasu) { a.forEach(x => x.replaceWith(rivi(x.textContent))); tekijaRivi = p; } else p.remove();
       } else if (a.length === 1 && /\.pdf(\?|$)/i.test(a[0].getAttribute('href')) && /^Artikel als PDF$/i.test(t)) p.remove();
     });
+    // Tekstiin jäävät tekijä ja erstellt yhdeksi tietoriviksi kirjoitusasun edelle: otsikkolohkossa ensin tekijä ja aika kuten
+    // muissa artikkeleissa (etukentästä), eivät irtoriveinä kirjoitusasun perässä. md.js päättelee niistä tekijän ja julkaisuajan.
+    if (tekijaRivi || aikaRivi) {
+      const p = document.createElement('p');
+      [tekijaRivi, aikaRivi].filter(Boolean).forEach((x, i) => {
+        if (i) p.appendChild(document.createElement('br'));
+        p.append(...[...x.childNodes].filter(n => rivi(n.textContent) || n.nodeName === 'BR'));
+        x.remove();
+      });
+      ens.before(p);
+    }
     if (!tekijat.length) document.querySelectorAll('ibep-hero a[href*="/autoren/"]').forEach(a => tekijat.push(rivi(a.textContent)));
     tekijat = [...new Set(tekijat.filter(Boolean))];
     // Kääreet pois: lohkot ja Angularin elementit sisältöineen, tyhjät kappaleet ja kuvien kääreet.
