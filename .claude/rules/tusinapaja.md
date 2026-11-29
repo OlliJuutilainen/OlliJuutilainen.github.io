@@ -152,10 +152,12 @@ FMI:ltä, että paikalle saa ennusteen, salaa paketin selaimessa kuten generaatt
   Päivärajan 429 on `daily_limit` ja minuuttirajan `rate_limited`: sivut kertovat päivärajasta nollautumisajan (00:00 UTC laitteen ajassa).
 - **Muisti** (käyttäjän päätös: sää ja mää muistavat kumpikin laitteen tiedotuksen): `tusinapaja.html` tallentaa
   onnistuneesti puretun `#t=…&k=…`-linkin laitteen localStorageen (`tusinasaa.linkki`). Ilman linkkiä (ei `#t`/`#k` eikä
-  `?lat`/`?lon`) sää avaa `tusinasaa.linkki`n eli laitteella viimeksi avatun tiedotuksen, ja jos sitä ei ole, laitteen
-  paneelin (`tusinasaa.paneeli`, vain t ja k) valitun salon, ja kirjoittaa sen osoiteriville; samoin `index.html`
-  (verkkosovelluksen `start_url`). Säätiedotuksessa ei ole valintoja (ei salkosutkautusta): ne ovat vain mään
-  (käyttäjän päätös). *Poistu vähin äänin* poistaa `tusinasaa.linkki`n, jos se on saman paneelin. Android-perusversio
+  `?lat`/`?lon`) sää avaa laitteen paneelin (`tusinasaa.paneeli`, vain t ja k) valitun salon, ja jos paneelia ei ole,
+  `tusinasaa.linkki`n eli viimeksi avatun tiedotuksen, ja kirjoittaa sen osoiteriville; samoin `index.html`
+  (verkkosovelluksen `start_url`). Paneeli ensin, koska sen valinta ohjaa näkymää: mään salon vaihto ja salkosutkautus
+  näkyvät paljaassa säässä heti, ilman *Omaan salkoon* -nappia (käyttäjän päätös); muualta avattu katselulinkki näkyy
+  vain avattaessa. Säätiedotuksessa ei ole valintoja (ei salkosutkautusta): ne ovat vain mään (käyttäjän päätös).
+  *Poistu vähin äänin* poistaa `tusinasaa.linkki`n, jos se on saman paneelin. Android-perusversio
   tallentaa linkin omiin asetuksiinsa ja avaa sen ilman linkkiä käynnistettäessä; jos linkkiä ei ole, se avaa koodisivun.
   Avain ei lähde laitteelta; `start_url`iin sitä ei laiteta, koska Chrome lähettää verkkosovelluksen tiedot Googlelle
   asennuspaketin tekoa varten.
