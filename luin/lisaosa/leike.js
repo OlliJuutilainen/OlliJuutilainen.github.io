@@ -8041,13 +8041,15 @@
       a.replaceWith(merkki(tunnus));
       maar.push(maaritelma(tunnus, t));
     });
-    el.querySelectorAll('div.footnote, hr.footnotemark, a[id^="r"]').forEach(x => { if (x.tagName !== 'A' || !rivi(x.textContent)) x.remove(); });
+    const lohko = h => { let x = h; while (x.parentElement && x.parentElement !== el) x = x.parentElement; return x; };
+    // Alaviitelaatikon paikalle kommentti, jotta tyhjäksi jäävä viiteosio tunnistetaan alempana.
+    el.querySelectorAll('div.footnote').forEach(x => x.replaceWith(document.createComment('fp-viite')));
+    el.querySelectorAll('hr.footnotemark, a[id^="r"]').forEach(x => { if (x.tagName !== 'A' || !rivi(x.textContent)) x.remove(); });
     // Ensimmäistä otsikkoa edeltävä (otsake, kansi, nimiö) pois.
     const ots = [...el.querySelectorAll('h1, h2, h3')];
-    const lohko = h => { let x = h; while (x.parentElement && x.parentElement !== el) x = x.parentElement; return x; };
     if (ots.length) { const raja = lohko(ots[0]); while (el.firstChild && el.firstChild !== raja) el.firstChild.remove(); }
     // Sisällys, kuvaluettelo, hakemisto ja ylläpitäjän huomautukset otsikosta seuraavaan otsikkoon.
-    const POIS = /^(contents|table of contents|list of illustrations|illustrations|list of plates|index|transcriber[’']?s notes?:?|table des matières|tabl[ae] .*cynnwys|cynnwys)$/i;
+    const POIS = /^(contents|table of contents|list of illustrations|illustrations|list of plates|index|transcriber[’']?s? notes?:?|table des matières|tabl[ae] .*cynnwys|cynnwys)$/i;
     [...el.querySelectorAll('h1, h2, h3, p')].forEach(h => {
       if (!el.contains(h) || (h.tagName === 'P' && !/^transcriber/i.test(rivi(h.textContent)))) return;
       if (!POIS.test(rivi(h.textContent))) return;
@@ -8057,6 +8059,20 @@
       while (x && !(x.nodeType === 1 && (x.querySelector && x.querySelector('h1, h2') || /^H[12]$/.test(x.tagName)))) { const s = x.nextSibling; x.remove(); x = s; }
     });
     [...el.querySelectorAll('p')].forEach(p => { if (/^\[the end of .*\]$/i.test(rivi(p.textContent))) p.remove(); });
+    // Viiteosion otsikko (NODIADAU, NOTES), jonka alla on vain alaviitelaatikoita ja korkeintaan lyhyt loppurivi (Y DIWEDD.):
+    // viitteet ovat sivuhuomioita, joten otsikko jäisi tyhjäksi. Loppurivi jää edellisen luvun loppuun.
+    [...el.querySelectorAll('h1, h2, h3')].forEach(h => {
+      const alku = lohko(h);
+      let viitteita = 0, muuta = '';
+      for (let x = alku.nextSibling; x && !(x.nodeType === 1 && (/^H[1-3]$/.test(x.tagName) || x.querySelector('h1, h2, h3'))); x = x.nextSibling) {
+        if (x.nodeType === 8 && x.data === 'fp-viite') viitteita++;
+        else muuta += x.textContent;
+      }
+      if (viitteita && rivi(muuta).length <= 30) alku.remove();
+    });
+    const kommentit = document.createTreeWalker(el, NodeFilter.SHOW_COMMENT), pois = [];
+    while (kommentit.nextNode()) if (kommentit.currentNode.data === 'fp-viite') pois.push(kommentit.currentNode);
+    pois.forEach(x => x.remove());
     // Runot: säkeet riveiksi, tyhjä rivi säkeistön rajaksi.
     el.querySelectorAll('div.lgc, div.lgl, div.lgp').forEach(d => {
       const ryhmat = [[]];
@@ -8072,6 +8088,23 @@
     el.querySelectorAll('sup, sub').forEach(x => [...x.attributes].forEach(a => x.removeAttribute(a.name)));
     kkLinkit(el, /^https?:\/\/(www\.)?fadedpage\.com\//i);
     if (kkSanoja(el) < 100) return null;
+    // Osat ja luvut ovat fpgenissä samaa h1-tasoa (PART II, CHAPTER I): osan jälkeiset luvut alaotsikoineen tasoa alemmas,
+    // kunnes tulee samantasoinen muu otsikko (liite, huomautukset). Muut kuin lukuotsikot (PREFACE) pitävät tasonsa.
+    const FP_OSA = /^(part|book|partie|livre|teil|buch|rhan|llyfr)\s+([\dIVXLCDM]+|the\s+\w+|one|two|three|four|five|six|first|second|third|premi[eè]re?|deuxi[eè]me|un|deux|trois)\b/i;
+    const FP_LUKU = /^(chapter|chapitre|kapitel|pennod)\s+[\dIVXLCDM]+\b/i;
+    const fpOts = [...el.querySelectorAll('h1, h2, h3, h4, h5')];
+    const osaTaso = Math.min(...fpOts.filter(h => FP_OSA.test(rivi(h.textContent))).map(h => +h.tagName[1]));
+    if (isFinite(osaTaso) && fpOts.some(h => +h.tagName[1] === osaTaso && FP_LUKU.test(rivi(h.textContent)))) {
+      let osassa = false;
+      fpOts.forEach(h => {
+        const t = rivi(h.textContent), taso = +h.tagName[1];
+        if (taso === osaTaso && FP_OSA.test(t)) { osassa = true; return; }
+        if (taso <= osaTaso && !FP_LUKU.test(t)) { osassa = false; return; }
+        if (!osassa || taso >= 6) return;
+        const u = document.createElement('h' + (taso + 1));
+        while (h.firstChild) u.appendChild(h.firstChild); h.replaceWith(u);
+      });
+    }
     kkTasoita(el);
     const nimi = s => rivi(s).replace(/,?\s*\(?\d{4}\s*-\s*\d{0,4}\)?\s*$/, '').replace(/,\s*$/, '');
     const tekijat = meta('DC.Creator').length ? meta('DC.Creator') : otsake.author ? [nimi(otsake.author)] : [];
