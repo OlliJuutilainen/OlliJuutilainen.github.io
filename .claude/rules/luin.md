@@ -934,7 +934,7 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   rakenne-ehdotusta (`md-testi.js` tarkistaa).
 - **Leike tunnistetaan vain korvamerkistä `leikattu:`** (käyttäjän päätös): Latomossa ei ole muiden leiketyökalujen
   tilaa, kytkintä eikä ehdotusta, eikä niiden pohjien jäänteitä (ote-lainaus, loppurivit) siivota tai linkkivirheitä korjata.
-  Lisäosaa edeltänyttä leiketyökalua ei mainita julkisessa repossa (käyttäjän päätös). Kehittäjän opas kuvaa sitä yhä (etenkin
+  Lisäosaa edeltänyttä leiketyökalua ei mainita sivuilla eikä koodissa (käyttäjän päätös). Kehittäjän opas kuvaa sitä yhä (etenkin
   luku 7.4); käyttäjä ei halua opasta nyt korjattavan. Latomon ohjeen alussa on huomautus *Ei tarkistettu, ei ajan
   tasalla*; poista vasta, kun ohje on tarkistettu.
 - **Postihuilu** (käyttäjän nimi: Latomossa, Luinissa ja lisäosassa; opas 2.2):
