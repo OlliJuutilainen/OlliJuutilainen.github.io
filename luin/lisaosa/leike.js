@@ -1561,7 +1561,8 @@
     el.querySelectorAll('img').forEach(x => x.remove());
     el.querySelectorAll('div').forEach(d => d.replaceWith(...d.childNodes));
     el.normalize();
-    const tekijat = meta('citation_author');
+    // citation_author kantaa ORCID-tunnuksen nimen perässä, joskus ilman väliä (Zoë Slatoff0009-0002-8378-0251).
+    const tekijat = meta('citation_author').map(n => n.replace(/\s*\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/, '')).filter(Boolean);
     const pv = (/^(\d{4})[/-](\d\d)[/-](\d\d)/.exec(meta('citation_publication_date')[0] || meta('DC.issued')[0] || '') || []).slice(1).join('-');
     const otsikko = meta('citation_title')[0] || rivi(((tiiv && tiiv.querySelector('h1')) || document.querySelector('h1') || {}).textContent);
     return { html: irrota([el]).innerHTML, otsikko, tekija: tekijat.length > 2 ? tekijat.join(', ').replace(/, ([^,]*)$/, ' & $1') : tekijat.join(' & '),
