@@ -1888,6 +1888,7 @@
   const OJS_ABSTRAKTI = /^(santrauka|anotacija|abstract|summary|résumé|resume|zusammenfassung|tiivistelmä|аннотация|резюме)$/i;
   const OJS_AVAINSANAT = /^(pagrindiniai žodžiai|reikšminiai žodžiai|raktiniai žodžiai|raktažodžiai|esminiai žodžiai|keywords|key words|schlüsselwörter|mots-clés|avainsanat|asiasanat|ключевые слова)$/i;
   const OJS_LUETTELO = /^(literatūra|literatūros sąrašas|naudota literatūra|cituota literatūra|šaltiniai|šaltinių sąrašas|šaltiniai ir literatūra|literatūra ir šaltiniai|bibliografija|references|reference list|bibliography|literature|sources|works cited|kirjallisuus|lähteet|literatur|bibliographie)$/i;
+  const OJS_TEKIJAT = /^(der autor|die autorin|die autor(inn)?en|die autor\*innen|zu den autor\*?innen|about the authors?|notes on contributors|sobre (el|la|los|las) autor(a|es|as)?|sobre (o|a|os|as) autor(a|es|as)?)$/i;
   const OJS_KUVATEKSTI = /^(\d+\s*(lentelė|pav\.|paveikslas|schema|diagrama|grafikas)|(table|figure|fig\.|chart|diagram)\s*\d+)/i;
   const OJS_OIKEUS = /copyright\s*©|creative commons|open access article/i;
   // OJS:n vika (revistas.ucm.es 89492): tekijänä PHP:n taulukon tyyppinimi Array Array; tyhjäksi.
@@ -2119,7 +2120,29 @@
       if (c >= 0) oikeus = { teksti: t.slice(c), lahde: cc ? cc.getAttribute('href') : osoite };
       etu.forEach(e => e.remove());
     }
+    const vrt = x => rivi(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    // Otsikkoa heti seuraava toinen h1 (Journal für Psychologie: h1.Hauptuebersub) on alaotsikko: kursiivikappaleeksi, jonka md.js
+    // lukee otsikkolohkon alaotsikoksi. Muut h1:t pois kuten ennen.
+    const ots1 = [...el.querySelectorAll('h1')].find(h => rivi(h.textContent)), ali = ots1 && ots1.nextElementSibling;
+    if (ali && ali.tagName === 'H1' && rivi(ali.textContent) && vrt(ali.textContent) !== vrt(otsikko)) {
+      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(ali.textContent); p.appendChild(em); ali.replaceWith(p);
+    }
     el.querySelectorAll('h1').forEach(h => h.remove());
+    // Nimiön linkkirivi ennen ensimmäistä väliotsikkoa (Journal für Psychologie: DOI, CC-lisenssi ja lehden etusivu paljaina
+    // linkkeinä) pois: DOI ja lisenssi ovat etukentässä. Kappale vain, jos siinä on pelkkiä tällaisia linkkejä.
+    const ensOts = el.querySelector('h2, h3, h4, h5, h6');
+    const nimioLinkki = a => /^https?:\/\/((dx\.)?doi\.org|creativecommons\.org)\/|^https?:\/\/[^/]+\/?$/i.test(a.getAttribute('href') || '');
+    const tunnistelinkki = a => /^https?:\/\/((dx\.)?doi\.org|creativecommons\.org)\//i.test(a.getAttribute('href') || '');
+    const irralliset = [];
+    if (ensOts) el.querySelectorAll('a[href]').forEach(a => {
+      if (!el.contains(a) || !(a.compareDocumentPosition(ensOts) & Node.DOCUMENT_POSITION_FOLLOWING) || !nimioLinkki(a)) return;
+      const p = a.closest('p, li, td, h1, h2, h3, h4, h5, h6, blockquote');
+      if (!p) return irralliset.push(a);
+      const linkit = [...p.querySelectorAll('a[href]')], k = p.cloneNode(true);
+      k.querySelectorAll('a[href]').forEach(x => x.remove());
+      if (p.tagName === 'P' && !rivi(k.textContent) && linkit.every(nimioLinkki) && linkit.some(tunnistelinkki)) p.remove();
+    });
+    if (irralliset.some(tunnistelinkki)) irralliset.forEach(a => a.remove());
     el.querySelectorAll('p').forEach(p => { if (tyhja(p)) p.remove(); });
     // Väliotsikot lihavoituina kappaleina (Kalbotyra: 1 Įvadas, 2.1 …), vain jos oikeita otsikoita ei ole; taso numeroinnista.
     // Lihavoitu luettelon otsikko (Politologija: Literatūra ir šaltiniai) aina.
@@ -2153,7 +2176,8 @@
       if (OJS_KUVATEKSTI.test(t)) { const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.append(em, ...merkit); return h.replaceWith(p); }
       const u = document.createElement(h.tagName);
       u.append(t, ...merkit);
-      if (OJS_LUETTELO.test(t.replace(/\s*[.:]$/, ''))) u.dataset.luettelo = '1'; else tasot.add(+h.tagName[1]);
+      // Tekijäesittely (Journal für Psychologie: h3 Der Autor kirjallisuuden h2:n perässä) on loppuosa kuten kirjallisuus, ei sen alaosio.
+      if (OJS_LUETTELO.test(t.replace(/\s*[.:]$/, '')) || OJS_TEKIJAT.test(t.replace(/\s*[.:]$/, ''))) u.dataset.luettelo = '1'; else tasot.add(+h.tagName[1]);
       h.replaceWith(u);
     });
     const jarjestys = [...tasot].sort();
@@ -2167,7 +2191,6 @@
     el.querySelectorAll('sup, sub').forEach(x => [...x.attributes].forEach(a => x.removeAttribute(a.name)));
     // Otsikot ennen tiivistelmää (revistas.ucm.es: h2 toistaa otsikon, seuraava h2 on toisen kielen otsikko): toisto pois,
     // toisen kielen otsikko kursiivikappaleeksi.
-    const vrt = x => rivi(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     const alkuOts = [...el.querySelectorAll(OTSIKOT)];
     if (alkuOts.some(x => OJS_ABSTRAKTI.test(rivi(x.textContent).replace(/\s*[.:]$/, '')))) for (const h of alkuOts) {
       const t = rivi(h.textContent).replace(/\s*[.:]$/, '');
