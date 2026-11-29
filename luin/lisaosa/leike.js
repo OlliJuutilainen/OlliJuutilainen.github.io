@@ -11971,7 +11971,9 @@
      elementissä, kappaleet <br><br>, otsikko kuvana (img alt) ja title-elementissä, ensimmäinen kappale päiväys (June 2021),
      viitemerkit [<a href="#f1n">1</a>], lopussa <b>Notes</b> ja merkinnät [<a name="f1n">1</a>] … sekä Thanks-kappale.
      Readability antoi tekstin, mutta viitteet jäivät linkkinumeroiksi loppuun eikä tekijää ja päiväystä tullut. Viitteet
-     alaviitteiksi, päiväys etukenttään, Thanks jää loppuun. Ei mainoksia eikä lahjoituspyyntöä. Mitattu 16.11.2026. */
+     alaviitteiksi, päiväys etukenttään, Thanks jää loppuun. Ei mainoksia eikä lahjoituspyyntöä. Mitattu 16.11.2026.
+     Merkintä, jolla ei ole ankkuria tai merkkiä tekstissä (useful.html: [1] ja [2] pelkkinä teksteinä), jää tekstin loppuun
+     Notes-otsikon alle eikä putoa. */
   const PG_KUUKAUDET = EN_KUUKAUDET;
   async function paulgraham() {
     if (!/(^|\.)paulgraham\.com$/i.test(location.hostname)) return null;
@@ -11983,7 +11985,8 @@
     const maar = [], tunnukset = new Map();
     // Merkinnät: Notes-otsakkeen jälkeen [<a name="f1n">1</a>] teksti … seuraavaan merkintään tai Thanks-kappaleeseen.
     const ni = html.search(/<b>\s*Notes\s*<\/b>/i);
-    let loppu = '';
+    let loppu = '', irralliset = '';
+    const raaka = new Map(), kaytetyt = new Set();
     if (ni >= 0) {
       let notes = html.slice(ni).replace(/^<b>\s*Notes\s*<\/b>/i, '');
       const ti = notes.search(/<b>\s*Thanks\s*<\/b>/i);
@@ -11991,23 +11994,28 @@
       html = html.slice(0, ni);
       notes.split(/(?=\[\s*<a name="f\w+?n")/i).forEach(osa => {
         const m = /^\[\s*<a name="(f\w+?n)"[^>]*>[\s\S]*?<\/a>\s*\]\s*/i.exec(osa);
-        if (!m) return;
+        if (!m) { irralliset += osa; return; }
         const t = muunna(osa.slice(m[0].length).replace(/(<br\s*\/?>\s*)+$/i, '').replace(/(<br\s*\/?>\s*){2,}/gi, '<br><br>'), 'inlined').trim();
-        if (t) tunnukset.set(m[1], t);
+        if (t) { tunnukset.set(m[1], t); raaka.set(m[1], osa.replace(/<a name="f\w+?n"[^>]*>([\s\S]*?)<\/a>/i, '$1')); }
       });
     }
     let n = 0;
     html = html.replace(/(?:<font[^>]*>\s*)?\[\s*<a href="#(f\w+?n)"[^>]*>[\s\S]*?<\/a>\s*\](?:\s*<\/font>)?/gi, (x, id) => {
       const t = tunnukset.get(id);
       if (!t) return '';
+      kaytetyt.add(id);
       const tunnus = 'pg' + (++n);
       maar.push(maaritelma(tunnus, t));
       return 'XLUINVIITE' + tunnus + 'X';
     });
+    // Merkinnät ilman ankkuria tai tekstin merkkiä Notes-otsikon alle loppuun ([1] teksti).
+    raaka.forEach((x, id) => { if (!kaytetyt.has(id)) irralliset += x; });
+    const notes = rivi(jasenna(irralliset).body.textContent) ? '<b>Notes</b><br><br>' + irralliset.replace(/^(\s*<br\s*\/?>)+/i, '') : '';
     const el = document.createElement('div');
-    const kpl = (html + (loppu ? '<br><br>' + loppu : '')).split(/(?:<br\s*\/?>\s*){2,}/i).map(x => x.trim()).filter(x => rivi(jasenna(x).body.textContent));
+    const kpl = (html + (notes ? '<br><br>' + notes : '') + (loppu ? '<br><br>' + loppu : '')).split(/(?:<br\s*\/?>\s*){2,}/i).map(x => x.trim()).filter(x => rivi(jasenna(x).body.textContent));
     let julkaistu = '';
     kpl.forEach((x, i) => {
+      if (notes && /^<b>\s*Notes\s*<\/b>$/i.test(x)) { const h = document.createElement('h2'); h.textContent = 'Notes'; el.appendChild(h); return; }
       const p = document.createElement('p');
       p.innerHTML = x;
       p.querySelectorAll('font').forEach(f => f.replaceWith(...f.childNodes));
