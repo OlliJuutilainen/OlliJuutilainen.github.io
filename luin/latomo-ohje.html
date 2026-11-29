@@ -16,12 +16,8 @@
 <meta property="og:image:alt" content="LUiN.HTML">
 <meta name="twitter:card" content="summary_large_image">
 <!--
-  Latomon (latomo.html) ohje kirjoittajalle ja leikkeiden tallentajalle (käyttäjän pyyntö 22.10.2026:
-  "latomon ohjeisiin tärkeä: järkevä yhteispeli firefoxin markdownload-lisäosan kanssa"). Lukijan ohjeet ovat
+  Latomon (latomo.html) ohje kirjoittajalle ja leikkeiden tallentajalle. Lukijan ohjeet ovat
   lukimessa luettavat pikaohje.md ja kayttoohje.md; kehittäjän opas ei ole julkisessa repossa. Rakenne ja tyylit kuten palaute.html:ssä.
-  MarkDownloadin asetusten nimet ja muuttujat on tarkistettu lisäosan lähdekoodista (deathau/markdownload 3.4.0:
-  default-options.js, options.html, background.js) 22.10.2026, ja suositukset on mitattu ajamalla sen muunnosketjua
-  (Readability + Turndown) Chromiumissa; oikealla Firefoxilla testaamatta.
 -->
 <script>
   try {
@@ -72,16 +68,11 @@
   li { margin: 0 0 5px; }
   .ui { font-style: italic; }
   code { font-family: ui-monospace, Menlo, monospace; font-size: .84em; overflow-wrap: anywhere; }
-  pre { font-family: ui-monospace, Menlo, monospace; font-size: .8rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
-    margin: 0 0 12px; padding: 10px 12px; border-left: 2px solid var(--viiva); }
   .viite { padding-left: 1.6em; text-indent: -1.6em; font-size: .92rem; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 14px; }
   th, td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--viiva); }
   th { font-weight: 400; font-style: italic; color: var(--harmaa); }
   td:first-child { white-space: nowrap; padding-right: 14px; }
-  td.ryhma { white-space: normal; padding-top: 14px; }
-  button { font: inherit; color: inherit; background: none; border: 1px solid var(--muste); padding: 0 12px; min-height: 36px;
-    cursor: pointer; font-size: .86rem; }
   .huom { font-size: .88rem; color: var(--harmaa); padding-left: 12px; border-left: 1px solid var(--viiva); }
   .foot { margin: 0; padding: 0 16px 22px; text-align: center; color: var(--harmaa); font-size: .64rem; letter-spacing: .16em; }
   /* ©: suora salmiakki, jonka sisällä Literatan oman ©-merkin C fonttiyksikköinä (käyttäjän pyyntö 29.10.2026);
@@ -94,7 +85,7 @@
 <main>
   <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Pinoon" title="Pinoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
   <h1>Latomon ohje</h1>
-  <p class="johdanto"><a href="latomo.html">Latomo</a> latoo Markdown-tekstin luettavaksi lukimessa: oman Markdown-tekstin, verkosta <a href="#markdownload">MarkDownloadilla</a> tallennetun leikkeen tai pelkän tekstin. Kaikki tapahtuu
+  <p class="johdanto"><a href="latomo.html">Latomo</a> latoo Markdown-tekstin luettavaksi lukimessa: oman Markdown-tekstin, verkosta <a href="#leikkeet">Lukimeen-lisäosalla</a> tallennetun leikkeen tai pelkän tekstin. Kaikki tapahtuu
     selaimessa, eikä mitään lähetetä verkkoon, ellet lähetä tekstiä <a href="#postilaatikko">postihuilulla</a>.</p>
 
   <p class="huom">Ei tarkistettu, ei ajan tasalla (16.11.2026).</p>
@@ -231,108 +222,14 @@
     ladattavasta tekstistä); tekstikenttään rivi jää, ja rivinumerot pysyvät ennallaan. Kytkin on aina pois, kun teksti
     ladataan tiedostosta tai kentät tyhjennetään.</p>
 
-  <h2 id="markdownload">MarkDownload ja verkkoleikkeet</h2>
-  <p><a href="https://addons.mozilla.org/firefox/addon/markdownload/">MarkDownload</a> on Firefoxin lisäosa, joka tallentaa
-    verkkosivun artikkelin Markdown-tiedostoksi. Leikkeen voi pudottaa latomoon sellaisenaan, ilman täyttöhommia.</p>
-  <p>Alla olevan pohjan rivi <code>leikattu:</code> on latomon korvamerkki. Kun leikkeen etukentässä on se, latomo näyttää
-    tekstikentän alla kytkimen <span class="ui">MarkDownload-leike</span> ja kytkee sen päälle; kytkimestä tilan saa
-    tältä tekstiltä pois. Ilman korvamerkkiä kytkintä ei näy, mutta latomo ehdottaa tilaa, jos teksti näyttää leikkeeltä
-    (esimerkiksi MarkDownloadin oletuspohja). Tilassa latomo</p>
-  <ul>
-    <li>jättää tuloksesta pois leikkeen jäänteet: tyhjät <code>**</code>-rivit, upotukset (<code>&lt;iframe&gt;</code>),
-      oletuspohjan <span class="ui">Excerpt</span>-lainauksen ja kuvattomiksi jääneet tyhjät linkit,</li>
-    <li>muuttaa sivun omat HTML-yläindeksit (alaviitemerkit kuten <code>&lt;sup&gt;1&lt;/sup&gt;</code>) Markdowniksi
-      (<code>^1^</code>, iA Writerin yläindeksimerkintä); linkki leikkeen omalle sivulle jää pelkäksi numeroksi,</li>
-    <li>muuttaa yksinkertaisen HTML-taulukon, jonka MarkDownload jättää HTML:ksi, Markdown-taulukoksi; ensimmäisestä
-      rivistä tulee otsikkorivi, kuvat jäävät pois, ja yhden sarakkeen taulukosta tulee kappaleita,</li>
-    <li>korjaa sivun omat linkit, jotka MarkDownload kirjoittaa väärin (esimerkiksi <code>dewey//../sellars/</code>),</li>
-    <li>jättää pois peräkkäin toistuvan pääotsikon (valinnan leike, ks. <a href="#otsikko-puuttuu">puuttuva luvun otsikko</a>),</li>
-    <li>lukee etukentästä tekijän, sivuston, julkaisuajan, lähteen ja tallennusajan, myös englanninkielisillä
-      avaimilla (<code>author</code>, <code>source</code>, <code>created</code>),</li>
-    <li>lukee leikkeen lopusta rivit kuten <code>Tallennettu: 2026-10-08</code> ja <code>Lähde: https://…</code>,</li>
-    <li>valitsee tyypiksi blogin ja poistaa tekijän edestä sanan <span class="ui">By</span>.</li>
-  </ul>
-  <p>Tekstikenttä pysyy ennallaan; siivous koskee vain tulosta.</p>
-
-  <h3>Suositellut asetukset</h3>
-  <p>Näillä asetuksilla leike toimii lukimessa sellaisenaan ja on tavallista Markdownia myös muille ohjelmille.
-    MarkDownloadin asetukset avautuvat lisäosan valikosta (<span class="ui">Options</span>). Järjestys on asetussivun.</p>
-  <table>
-    <tr><th>Asetus</th><th>Arvo ja syy</th></tr>
-    <tr><td class="ryhma" colspan="2"><b>Title template</b></td></tr>
-    <tr><td>Template for<br>title/filename</td><td><code>{title}</code>: artikkelin otsikko ilman sivuston nimeä.
-      (<code>{pageTitle}</code> on selaimen välilehden otsikko, jonka perässä on usein <span class="ui">| Sivusto</span>.)</td></tr>
-    <tr><td>Folder inside<br>Downloads/</td><td>vapaa, esimerkiksi <code>nettiartikkelit</code>.</td></tr>
-    <tr><td>Disallowed<br>Characters</td><td><code>[]#^</code>; muita ei tarvita.</td></tr>
-    <tr><td class="ryhma" colspan="2"><b>Front-matter template, Back-matter template</b></td></tr>
-    <tr><td>Front-matter</td><td>alla oleva pohja; täyttää latomon kentät ja merkitsee leikkeen.</td></tr>
-    <tr><td>Back-matter</td><td>tyhjä: tiedot ovat jo etukentässä. Lopun rivit näkyisivät lukimessa tekstin
-      viimeisenä kappaleena.</td></tr>
-    <tr><td>Append front/back<br>template</td><td>päällä. Ilman tätä pohjaa ei lisätä lainkaan.</td></tr>
-    <tr><td class="ryhma" colspan="2"><b>Other options, Download Mode</b></td></tr>
-    <tr><td>Context Menus</td><td>päällä: hiiren oikean napin valikosta saa tallennettua myös pelkän valitun kohdan
-      (<span class="ui">Download Selection as Markdown</span>), kun koko sivu ei leikkaudu oikein.</td></tr>
-    <tr><td>Obsidian Integration</td><td>pois.</td></tr>
-    <tr><td>Download Mode</td><td>Downloads API; vain se sallii alikansion.</td></tr>
-    <tr><td>Save As dialog</td><td>vapaa.</td></tr>
-    <tr><td>Download images</td><td>pois: luin ei näytä kuvia.</td></tr>
-    <tr><td class="ryhma" colspan="2"><b>Markdown conversion options</b></td></tr>
-    <tr><td>Heading Style</td><td>Atx (<code>#</code>).</td></tr>
-    <tr><td>Horizontal Rule</td><td><code>___</code>: ei sekoitu etukentän <code>---</code>-rajoihin eikä muutu
-      otsikoksi, jos viivan yläpuolinen tyhjä rivi joskus katoaa.</td></tr>
-    <tr><td>Bullet List Marker</td><td><code>-</code>: ei sekoitu kursiivin tähtiin.</td></tr>
-    <tr><td>Code Block Style</td><td>Fenced, aitana <code>```</code>. Sisennetty koodi on vaarallinen, koska vahingossa
-      sisennetty kappale näyttää samalta.</td></tr>
-    <tr><td>Emphasis</td><td><code>*italics*</code>: vain tähti toimii sanan sisällä, mitä suomen taivutus vaatii
-      (<code>*Kritiikki*n</code>; alaviivalla <code>_Kritiikki_n</code> jää tekstiksi).</td></tr>
-    <tr><td>Strong</td><td><code>**bold**</code>, samasta syystä.</td></tr>
-    <tr><td>Link Style</td><td>Referenced: osoitteet ovat tiedoston lopussa, ja leipäteksti pysyy luettavana
-      myös tekstieditorissa (<code>[tästä][1]</code>). Linkit säilyvät, toisin kuin <span class="ui">Strip Links</span> -valinnalla.
-      (Inlined on myös kelpo, jos osoitteet saavat näkyä tekstissä.)</td></tr>
-    <tr><td>Link Reference<br>Style</td><td>Full (<code>[1]</code>). Collapsed ja Shortcut nimeävät viitteen linkin
-      tekstillä, jolloin kaksi samannimistä linkkiä (<em>tästä</em>, <em>tästä</em>) vievät samaan osoitteeseen.</td></tr>
-    <tr><td>Image Style</td><td>Strip Images: luin ei näytä kuvia. Kuvateksti säilyy. (Jos kuvat ovat sisällön kannalta tärkeitä, Original Source jättää ne linkeiksi.)</td></tr>
-    <tr><td>Escape Markdown<br>Characters</td><td>päällä. Ilman suojausta tekstin <code>[1]</code> muuttuisi linkiksi
-      lopun viitteeseen <code>[1]:</code>, ja vuosiluvulla alkava kappale (<code>1984. vuonna …</code>)
-      numeroiduksi luetteloksi. Latomo ymmärtää
-      kenoviivat.</td></tr>
-  </table>
-  <p>Front-matter template:</p>
-  <pre id="pohja">---
-tekijä: {byline}
-sivusto: {siteName}
-julkaistu: {publishedTime}
-lähde: {baseURI}
-leikattu: {date:YYYY-MM-DD}
----
-
-# {title}
-</pre>
-  <p><button type="button" id="kopioi">Kopioi pohja</button></p>
-  <p class="huom">Pohjan viimeinen rivi on tyhjä, eikä rivien alussa ole välilyöntejä. MarkDownload lisää pohjan perään
-    vain yhden rivinvaihdon, joten ilman tyhjää riviä pohjan viimeinen rivi liittyy artikkelin ensimmäiseen
-    kappaleeseen. Tekijää ei kirjoiteta otsikon alle kursiivilla (<code>*{byline}*</code>), koska luin lukisi sen
-    alaotsikoksi; tekijä näkyy lukimessa otsikon alla etukentän perusteella. <code>{siteName}</code> ja
-    <code>{publishedTime}</code> tulevat sivun metatiedoista (Open Graph tai JSON-LD), jos sivu kertoo ne; täyttämättä
-    jäänyt muuttuja jää tyhjäksi, ja kentän voi täyttää latomossa käsin. Tyyppiä ei kirjoiteta pohjaan, koska latomo
-    valitsee blogin ja verkkosivun välillä vasta, kun näet leikkeen. <code>leikattu</code> on tallennuspäivä, joka näkyy
-    viitteessä luettu-päivänä; latomo kirjoittaa sen tulokseen avaimella <code>haettu</code>, joten valmiissa tekstissä
-    korvamerkkiä ei enää ole, eikä sitä siivota toiseen kertaan. Pohja ja asetukset on kokeiltu ajamalla
-    MarkDownloadin (3.4.0) omaa muunnoskoodia selaimessa; oikealla Firefoxilla testaamatta.</p>
-
-  <h3 id="otsikko-puuttuu">Puuttuva luvun otsikko</h3>
-  <p>MarkDownload karsii sivulta valikot, mainokset ja muun sivuston sisällön ennen muuntamista. Karsinta päättelee
-    sisältöä sivun koodissa olevista nimistä, ja jos luvun otsikon nimessä on sana kuten <i>meta</i>, <i>comment</i>,
-    <i>share</i> tai <i>footer</i>, otsikko katoaa leikkeestä. Esimerkiksi Stanford Encyclopedia of Philosophyn
-    John Dewey -artikkelista puuttuu näin pääluku <i>3. Experience and Metaphysics</i>, koska sen nimi sivun koodissa
-    on <code>ExpeMeta</code>. Asetuksista tätä ei saa pois. Latomo huomauttaa, kun luku 3.1 alkaa ilman päälukua 3,
-    ja kertoo rivin, jonka eteen otsikon voi kirjoittaa sivulta katsottuna (<code>## 3. Experience and Metaphysics</code>).</p>
-  <p>Toinen keino on leikata valinta: maalaa artikkeli otsikosta kirjallisuusluettelon loppuun ja valitse hiiren
-    oikealla <span class="ui">Download Selection As Markdown</span>, tai avaa MarkDownloadin ikkuna, valitse
-    <span class="ui">Selected Text</span> ja paina <span class="ui">Download</span>. Silloin karsintaa ei tehdä, ja otsikot säilyvät; lähdetiedot tulevat
-    etukenttään kuten ennenkin. Valinnassa mukana oleva otsikko toistuisi pohjan otsikon perässä, joten latomo jättää
-    toisen pois. Sivuston omat osiot (SEP:ssä <i>Academic Tools</i>, <i>Other Internet Resources</i> ja <i>Related
-    Entries</i>) tulevat mukaan, jos maalaat ne; kuvakkeet jäävät pois. Kokeiltu Firefoxissa: otsikot säilyivät.</p>
+  <h2 id="leikkeet">Verkkoleikkeet</h2>
+  <p>Lukimeen-lisäosan leikkeen etukentässä on rivi <code>leikattu:</code>, latomon korvamerkki. Kun se on etukentässä,
+    latomo siivoaa tuloksesta leikkeen jäänteet: tyhjät <code>**</code>-rivit ja kuvattomiksi jääneet tyhjät linkit pois,
+    sivun omat HTML-yläindeksit (alaviitemerkit kuten <code>&lt;sup&gt;1&lt;/sup&gt;</code>) Markdowniksi (<code>^1^</code>,
+    iA Writerin yläindeksimerkintä) ja yksinkertainen HTML-taulukko Markdown-taulukoksi. Tekstikenttä pysyy ennallaan;
+    siivous koskee vain tulosta.</p>
+  <p><code>leikattu</code> on tallennuspäivä, joka näkyy viitteessä luettu-päivänä. Latomo kirjoittaa sen tulokseen avaimella
+    <code>haettu</code>, joten valmiissa tekstissä korvamerkkiä ei enää ole, eikä sitä siivota toiseen kertaan.</p>
 
   <h3 id="alaviitteet">Alaviitteet ja sivun omat linkit</h3>
   <p>Luin tekee verkkosivun omista viitenumeroista omia alaviitteitään, kun numero on yläindeksi ja sen teksti löytyy
@@ -386,12 +283,5 @@ leikattu: {date:YYYY-MM-DD}
     tämän selaimen pinoon heti</span> ole otettu pois; silloin lause ei myöskään jää latomon muistiin.</p>
 </main>
 <p class="foot"><svg viewBox="-700 -550 1400 1100" role="img" aria-label="©"><path class="k" d="M0 -607 L607 0 L0 607 L-607 0Z"/><path transform="scale(1.1)" d="M24 206.5Q-41 206.5 -84 177.5Q-127 148.5 -148.5 101Q-170 53.5 -170 -0.5Q-170 -65.5 -145.5 -111.5Q-121 -157.5 -79 -182Q-37 -206.5 15 -206.5Q47 -206.5 71.5 -195.5Q96 -184.5 106 -175.5L111 -207.5H142L164 -75.5L124 -68.5Q108 -118.5 82.5 -139Q57 -159.5 16 -159.5Q-14 -159.5 -38 -141Q-62 -122.5 -75.5 -87Q-89 -51.5 -89 -1.5Q-89 30.5 -80.5 59Q-72 87.5 -56.5 109.5Q-41 131.5 -19 144Q3 156.5 30 156.5Q68 156.5 93 141Q118 125.5 143 96.5L171 123.5Q154 145.5 133.5 164.5Q113 183.5 86.5 195Q60 206.5 24 206.5Z"/></svg> TUSINASOFT 2026</p>
-<script>
-  document.getElementById('kopioi').addEventListener('click', function () {
-    var b = this, t = document.getElementById('pohja').textContent;
-    function ok() { b.textContent = 'Pohja kopioitu'; }
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); else ok();
-  });
-</script>
 </body>
 </html>

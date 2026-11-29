@@ -932,9 +932,11 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Kaunokirjallisen tekstin `teos`-kenttä on *Kokoelma* (käyttäjän sateenvarjosana, ei *novellikokoelma*).
 - Ehdotukset muuttavat tekstikenttää vain napista. Myös luurangotus (`luuranko()`, opas 7.1): hyvin merkitty teksti ei saa
   rakenne-ehdotusta (`md-testi.js` tarkistaa).
-- **Latomossa ei ole MarkDownload-tilaa** (käyttäjän päätös, koska lisäosa on Chrome Web Storessa): ei
-  kytkintä, ehdotusta, Excerpt-, validateUri- eikä leikkeen loppurivien käsittelyä. Leike siivotaan vain korvamerkistä.
-  Latomon ohjeen ja kehittäjän oppaan MarkDownload-osiot ovat vanhentuneita; käyttäjä ei halua niitä nyt korjattavan. Ohjeen alussa on huomautus *Ei tarkistettu, ei ajan tasalla*; poista vasta, kun ohje on tarkistettu.
+- **Leike tunnistetaan vain korvamerkistä `leikattu:`** (käyttäjän päätös): Latomossa ei ole muiden leiketyökalujen
+  tilaa, kytkintä eikä ehdotusta, eikä niiden pohjien jäänteitä (ote-lainaus, loppurivit) siivota tai linkkivirheitä korjata.
+  Lisäosaa edeltänyttä leiketyökalua ei mainita julkisessa repossa (käyttäjän päätös). Kehittäjän opas kuvaa sitä yhä (etenkin
+  luku 7.4); käyttäjä ei halua opasta nyt korjattavan. Latomon ohjeen alussa on huomautus *Ei tarkistettu, ei ajan
+  tasalla*; poista vasta, kun ohje on tarkistettu.
 - **Postihuilu** (käyttäjän nimi: Latomossa, Luinissa ja lisäosassa; opas 2.2):
   käyttäjälle näkyvät tekstit (Postihuilu, Laatikkolause, *Soita huilua!*, *Huiluta myös merkintöjä*, i-ohje, Latomon
   *TOISEN LAITTEEN PÄÄSSÄ* ja lisäosan johdanto) ovat käyttäjän sanamuotoja: älä siloittele. Latomo ei lähetä merkintöjä
