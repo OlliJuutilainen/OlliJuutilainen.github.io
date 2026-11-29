@@ -1947,7 +1947,7 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=f997bc25"></script>
+<script src="luin/md.js?v=56f16541"></script>
 <script src="luin/posti.js?v=a1e045d2"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
@@ -8851,8 +8851,7 @@
       // Ennen sivuseikkojen alentamista viety (## Kirjallisuus, nyt alaluku): sama nimi millä tasolla tahansa.
       // Samoin ennen ylimmän tason jättämistä käyttämättä viety (## 12. …, nyt osio; md.js laske).
       // Ja ennen ison kirjallisuusosion nostamista luvuksi viety (### Bibliography, nyt luku; md.js bibLuku()).
-      // Samoin ennen pitkien lukujen lyhyiden alaotsikoiden kohdiksi ladontaa viety (### 2.1 …, nyt kohta; md.js kohdiksi).
-      for (j = 0; j < toc.length; j++) if ((toc[j].alas || toc[j].laskettu || toc[j].bibLuku || toc[j].kohdiksi) && sama(toc[j].text) === sama(teksti)) return j;
+      for (j = 0; j < toc.length; j++) if ((toc[j].alas || toc[j].laskettu || toc[j].bibLuku) && sama(toc[j].text) === sama(teksti)) return j;
       return -2;
     }
     var osat = [], nyky = null, osio = -1, sek = 0, ed = -1;

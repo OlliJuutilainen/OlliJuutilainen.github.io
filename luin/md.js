@@ -462,10 +462,6 @@
   var ALKU_OHEIS = /^(sisällys|sisällysluettelo|contents|table of contents|kiitokset|acknowledg(e)?ments?|tiivistelmä|abstract|summary)(?![\p{L}\p{N}])|lyhent|abbreviation/iu;
   // Ylimmälle tasolle (luvut) enintään näin monta otsikkoa kaksitasoisessa tekstissä; muuten taso jää käyttämättä (parse()).
   var LUKUJA_ENINTAAN = 10;
-  // Luku on iso jakso (käyttäjän sääntö, parse()): jaksojen mediaani merkkeinä. Yksitasoisessa tekstissä otsikot ovat luvuiksi vasta
-  // hyvin pitkinä (noin neljä painettua sivua), alaotsikollisessa tutkielman mittaisina (noin kaksi sivua). Alaotsikot ovat osioita,
-  // kun niiden jaksoissa on kohtalaisesti tekstiä (puoli sivua), muuten kohtia.
-  var LUKU_YKSIN = 12000, LUKU_PITUUS = 6000, OSIO_PITUUS = 1500;
   // Kirjallisuusosio on luku, kun se vie vähintään tämän osuuden tekstistä (bibLuku(), käyttäjän sääntö 7.11.2026).
   var BIB_OSUUS = 0.25;
   /* Iso kirjallisuusosio luvuksi (käyttäjän sääntö 7.11.2026, SEP:n Beauvoir): kun luvun tasolla (## tai #) oleva
@@ -1029,6 +1025,10 @@
      numeroiden (1, 1.1, 1.1.1) väliin. Tunnisteeton lihavoitu ja kursivoitu ovat alimpia, versaali ylimmän lajin tasolla.
      Tunnisteettomat otsikot siirtyvät vanhempansa mukana. → { muutokset: [{ ln, vanha, uusi }], lajit: [{ kuvaus, taso,
      maara, esim }], src } */
+  // Luurangotuksen tasot, kun tekstissä ei ole vielä otsikoita (luuranko()): jaksojen mediaani merkkeinä. Yksi taso on luku vasta
+  // hyvin pitkänä (noin neljä painettua sivua), alajaksollinen tutkielman mittaisena (noin kaksi sivua); alajaksot ovat osioita
+  // puolen sivun mittaisina, muuten kohtia.
+  var OMA_LUKU_YKSIN = 12000, OMA_LUKU = 6000, OMA_OSIO = 1500;
   function luuranko(src) {
     src = String(src || '').replace(/\r\n?/g, '\n');
     var ek = etukentta(src), V = valmistele(ek.body, ek.ln), tokens = blocksOf(V.L, V.N), rivit = src.split('\n');
@@ -1136,11 +1136,43 @@
     });
     var tormays = {};
     items.forEach(function (x) { if (x.h && x.avain !== 'kursiivi') tormays[x.taso] = 1; });
+    /* Luin luo rakenteen itse (käyttäjän suuntaviivat): kun tekstissä ei ole vielä otsikoita eikä pykäliä, mikään ei ole
+       lukittu, ja tasot valitaan jaksojen pituudesta (mediaani; sivuseikat, OHEIS, eivät laske). Yksi taso on osio, ellei
+       jaksoissa ole hyvin paljon tekstiä (OMA_LUKU_YKSIN). Kahdesta tasosta lyhyet ylimmät jaksot (alle OMA_LUKU) ovat osio ja
+       kohta; pitkien lukujen alajaksot ovat osioita, kun niissä on kohtalaisesti tekstiä (OMA_OSIO), muuten kohtia. Kolme
+       tasoa on luku, osio ja kohta. Kirjoittajan omat #-tasot pysyvät aina (## luku, ### osio, #### kohta). */
+    var omaTaso = null;
+    if (!items.some(function (x) { return x.h; }) && !jarj.some(function (a) { return pykS[a]; })) {
+      var ed0 = [];
+      items.forEach(function (x) {
+        var e = x.avain === 'kursiivi' && ed0.filter(function (y) { return y.avain !== 'kursiivi'; }).pop();
+        x.L0 = Math.max(2, Math.min(x.avain === 'kursiivi' ? (e ? e.L0 + 1 : perus) : taso[x.avain], 6));
+        ed0.push(x);
+      });
+      var tasotS = items.map(function (x) { return x.L0; }).filter(function (l, k, a) { return a.indexOf(l) === k; }).sort();
+      var massat = function (l) {
+        var m = [];
+        items.forEach(function (x, k) {
+          if (x.L0 !== l || OHEIS.test(lukuNimi(x.teksti)) || ALKU_OHEIS.test(lukuNimi(x.teksti))) return;
+          var z = tokens.length, n = 0, j;
+          for (j = k + 1; j < items.length; j++) if (items[j].L0 <= l) { z = items[j].ti; break; }
+          for (j = x.ti + 1; j < z; j++) n += mitta(tokens[j]);
+          m.push(n);
+        });
+        m.sort(function (a, z) { return a - z; });
+        return m.length ? m[m.length >> 1] : 0;
+      };
+      var yla = tasotS[0], ala = tasotS[1];
+      if (tasotS.length === 1 && massat(yla) < OMA_LUKU_YKSIN || tasotS.length === 2 && massat(yla) < OMA_LUKU)
+        omaTaso = function (l) { return l + 1; };
+      else if (tasotS.length === 2 && massat(ala) < OMA_OSIO) omaTaso = function (l) { return l === ala ? l + 1 : l; };
+    }
     // Uudet tasot otsikoille. Tunnisteettomat (ja kursiiviotsikot ilman törmäystä) siirtyvät vanhempansa mukana.
     var ed = [], muutokset = [], uusi = rivit.slice(), poista = {};
     items.forEach(function (x) {
       var L;
-      if (x.avain && taso[x.avain] != null && (!x.h || siirto[x.avain])) L = taso[x.avain];
+      if (omaTaso) L = omaTaso(x.L0);
+      else if (x.avain && taso[x.avain] != null && (!x.h || siirto[x.avain])) L = taso[x.avain];
       else if (x.avain === 'kursiivi' && (!x.h || tormays[x.taso])) {
         // Kursiivi on alempi taso kuin edeltävä pystyotsikko (törmäys: sama #-taso kuin pystyillä otsikoilla).
         var e = ed.filter(function (y) { return y.avain !== 'kursiivi'; }).pop();
@@ -2590,35 +2622,19 @@
     // artikkeli (artikkeli()), kaikki otsikot ladotaan tasoa alempana: luvut osioiksi ja osiot kohdiksi. Artikkelin otsikot jakavat
     // yhtä tekstiä, eivät ole kirjan lukuja (käyttäjän päätös). Sivuseikkojen alennus (sivuLuvut()) perutaan, joten
     // kirjallisuusluettelo ja muut loppuosat ovat osioita muiden rinnalla. Kolmitasoinen pysyy ennallaan: tasoja on vain kolme.
-    // Tasot pituuden mukaan (käyttäjän sääntö): luku on iso jakso. Muissa teksteissä ylin taso jää käyttämättä samoin, kun sen
-    // varsinaisten jaksojen (ei sivuseikkoja) mediaani on lyhyt: yksitasoisessa alle LUKU_YKSIN, kaksitasoisessa alle LUKU_PITUUS.
-    // Kaksitasoisessa pitkien lukujen alaotsikot ovat kohtia (osiotaso käyttämättä, kohdiksi), kun niiden jaksojen mediaani on alle
-    // OSIO_PITUUS; muuten luku ja osio (tutkielma).
-    var onArtikkeli = artikkeli(m), kohdiksi = false, tasoSyy = '';
+    var onArtikkeli = artikkeli(m);
     var laske = (function () {
-      var tasot = {}, ylimmat = 0, luvut = [], osiot = [], luku = null, osio = null;
-      var ydin = function (t) { var n = lukuNimi(t.text.replace(/\s+\[[^\]]+\]$/, '')); return !t.alas && !OHEIS.test(n) && !ALKU_OHEIS.test(n); };
+      var tasot = {}, ylimmat = 0;
       for (var i = t0; i < tokens.length; i++) {
         var t = tokens[i];
-        if (t.t !== 'h') { var n = mittaa(t)[0]; if (luku) luku.n += n; if (osio) osio.n += n; continue; }
+        if (t.t !== 'h') continue;
         var l = t.pykala ? 4 : t.lvl === 1 ? 2 : Math.min(t.lvl, 4);
         tasot[l] = 1;
         if (l === 2 && !t.alas) ylimmat++;
-        if (l === 2) { luku = ydin(t) ? { n: 0 } : null; osio = null; if (luku) luvut.push(luku); }
-        else if (l === 3) { osio = luku && ydin(t) ? { n: 0 } : null; if (osio) osiot.push(osio); }
       }
-      if (Object.keys(tasot).length > 2 || tasot[3] && tasot[4]) return false;
-      if (ylimmat > LUKUJA_ENINTAAN) { tasoSyy = 'monta'; return true; }
-      if (onArtikkeli && ylimmat > 0) { tasoSyy = 'artikkeli'; return true; }
-      if (!luvut.length) return false;
-      var med = function (a) { var b = a.map(function (x) { return x.n; }).sort(function (x, y) { return x - y; }); return b[b.length >> 1]; };
-      if (med(luvut) < (tasot[3] || tasot[4] ? LUKU_PITUUS : LUKU_YKSIN)) { tasoSyy = 'lyhyt'; return true; }
-      kohdiksi = osiot.length > 0 && med(osiot) < OSIO_PITUUS;
-      return false;
+      return Object.keys(tasot).length <= 2 && !(tasot[3] && tasot[4]) && (ylimmat > LUKUJA_ENINTAAN || onArtikkeli && ylimmat > 0);
     })();
     res.laskettu = laske;
-    if (laske) res.tasoSyy = tasoSyy;
-    if (kohdiksi) res.kohdiksi = true;
     bibLuku(tokens, t0).forEach(function (i) { tokens[i].bibLuku = true; });
     // Lähde ja tekijänoikeusmerkintä loppuun vasta tasojen laskennan jälkeen, joten ne eivät muuta muiden otsikoiden tasoja
     // eikä lohkojen numeroita (kirjanmerkit).
@@ -2631,7 +2647,6 @@
         var o0 = ot.lvl === 1 ? 2 : Math.min(ot.lvl, 4), ol = ot.alas && !laske ? Math.min(o0 + 1, 4) : o0;
         if (ot.pykala) o0 = ol = 4;
         if (laske) ol = Math.min(o0 + 1, 4);
-        if (kohdiksi && !ot.alas && ol === 3) ol = 4;
         if (ot.bibLuku) ol = o0;
         nakyvat.push({ lvl: ol, nimi: lukuNimi(ot.text.replace(/\s+\[[^\]]+\]$/, '')) });
       }
@@ -2714,9 +2729,6 @@
           // Pykälä on korkeintaan alaluvun alaluku (pykalaSarjat()).
           if (t.pykala && !inQuote) lvl0 = lvl = 4;
           if (laske && !inQuote) lvl = Math.min(lvl0 + 1, 4);
-          // Pitkien lukujen lyhyet alaotsikot kohdiksi (kohdiksi); sivuseikka on osio kuten ennen.
-          var kohdaksi = kohdiksi && !inQuote && !t.alas && !t.bibLuku && !t.oik && lvl === 3;
-          if (kohdaksi) lvl = 4;
           if (t.bibLuku && !inQuote) lvl = lvl0;
           if (t.oik) lvl0 = lvl = t.lvl;
           // iA Writerin ristiviittauksen nimiö otsikon perässä: # Otsikko [Nimiö]
@@ -2762,7 +2774,7 @@
           (t.lyhIds || []).forEach(function (i) { lyhOhjaus[i] = id; });
           // Viittauksen kohde: nimiö, otsikko sellaisenaan ja numeroidusta otsikosta myös pelkkä nimi.
           [nimio && nimio[2], txt, nm && nm[2]].forEach(function (x) { if (x && !xrefKohde[norm(x)]) xrefKohde[norm(x)] = id; });
-          var te = { lvl: lvl - 1, id: id, num: nm ? nm[1] : '', text: txt, b: b, alas: !laske && !kohdaksi && lvl !== lvl0 || undefined, kohdiksi: kohdaksi || undefined, oheis: t.alas || t.oik || undefined, laskettu: laske && !t.bibLuku || undefined, bibLuku: t.bibLuku && !inQuote || undefined };
+          var te = { lvl: lvl - 1, id: id, num: nm ? nm[1] : '', text: txt, b: b, alas: !laske && lvl !== lvl0 || undefined, oheis: t.alas || t.oik || undefined, laskettu: laske && !t.bibLuku || undefined, bibLuku: t.bibLuku && !inQuote || undefined };
           if (tn) te.tn = tn;
           if (t.pykala && !inQuote) te.pyk = true;
           res.toc.push(te);
