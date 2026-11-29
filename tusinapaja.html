@@ -353,7 +353,7 @@ async function fetchAndDecryptLocation(token, keyB64u){
     throw bilingualError('sijaintitiedon sisältö on virheellinen.', 'argūmentum nōtitiae locī vitiōsum est.');
   }
 
-  /* Minun oma tusinasää -profiili (minun-tusinasaa.html): näytetään valittu salko; lämpötilavalinta on profiilin yhteinen. */
+  /* Tusina·mää-profiili (minun-tusinasaa.html): näytetään valittu salko; lämpötilavalinta on profiilin yhteinen. */
   if (parsed && Array.isArray(parsed.pylvaat)){
     const p = parsed.pylvaat[parsed.valittu] || parsed.pylvaat[0];
     if (!p || typeof p !== 'object'){
@@ -387,9 +387,19 @@ let specialTitle = null;
 /* Lämpötilasarake: 'tuntuu' näyttää FMI:n tuntuu kuin -lämpötilan. Tulee salatusta sijaintipaketista
    (kenttä lampo, oma-tusinasaa.html), kehityksessä myös ?lampo=tuntuu. */
 let FEELS_LIKE = q.get('lampo') === 'tuntuu';
-/* Viimeksi avattu sijaintilinkki talteen vain tälle laitteelle: asennettu verkkosovellus (index.html)
-   käynnistyy ilman #-osaa ja avaa tämän. Avain ei lähde laitteelta. */
+/* Viimeksi avattu sijaintilinkki talteen vain tälle laitteelle: asennettu verkkosovellus (index.html) ja paljas sää
+   avaavat tämän, kun laitteella ei ole paneelia. Avain ei lähde laitteelta. */
 const LINK_STORAGE_KEY = 'tusinasaa.linkki';
+/* Sää ilman linkkiä (ei #t/#k eikä kehityksen ?lat/?lon) avaa laitteen oman tiedotuksen: ensin paneelin (mää,
+   minun-tusinasaa.html) valitun salon, koska vain mää vaihtaa sitä, muuten viimeksi avatun katselulinkin. Paneelin
+   muistista vain t ja k: kirjoitusavain w ei tule osoiteriville. */
+(() => {
+  const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (h.get('t') || h.get('k') || q.get('lat') != null || q.get('lon') != null) return;
+  const lue = avain => { try { const p = new URLSearchParams(localStorage.getItem(avain) || ''); return (p.get('t') && p.get('k')) ? { t: p.get('t'), k: p.get('k') } : null; } catch { return null; } };
+  const oma = lue('tusinasaa.paneeli') || lue(LINK_STORAGE_KEY);
+  if (oma) history.replaceState(history.state, '', location.pathname + location.search + '#' + new URLSearchParams(oma));
+})();
 
 const tzOverrideRaw = q.get('tz');
 let tzOverride = null;

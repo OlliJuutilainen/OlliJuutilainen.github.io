@@ -15,6 +15,11 @@ hän tarkoittaa tätä tiedostoa (sivun otsikko on `TUSINASÄÄ 12`). Vanhat ver
 repoon `OlliJuutilainen/tusina-tavaraa` (kansio `github-io/arkisto/`). Älä tuo niitä takaisin, älä tutki niitä, älä vertaa
 niihin äläkä mainitse niitä vastauksissa, ellei käyttäjä erikseen pyydä juuri sitä tiedostoa.
 
+**Mää ja sää** (käyttäjän päätös): Tusinasään kaksi pääsivua ovat *mää* eli Tusina·mää (paneeli ja etusivu,
+`minun-tusinasaa.html`) ja *sää* eli säätiedotus (`tusinapaja.html`). Omalla verkkotunnuksella niistä tulee `maa.html` ja
+`saa.html`. Siihen asti tiedostonimiä ei vaihdeta, jotta jaetut linkit, QR-koodit ja sovellukset eivät mene sekaisin.
+Siirron muistilista on tusina-radassa (`backlog/tusinapaja-backlog.md`, *Verkkotunnussiirto*).
+
 Kun käyttäjä nimeää Tusinasään sivujen värin (esim. *valkoinen*), hän tarkoittaa tummaa teemaa (käyttäjän päätös); vaalean
 teeman vastine on saman tokenin (esim. `--brand`) vaalea arvo.
 
@@ -140,24 +145,28 @@ FMI:ltä, että paikalle saa ennusteen, salaa paketin selaimessa kuten generaatt
 - **Android-sovellus on julkinen** (käyttäjän päätös; ei pyynnöstä): *Lataa sovellus (APK)* ja *Kopioi koodi* kuten
   paneelissa (alla, *Android-sovellus ja koodi*). Jo asennettu sovellus ottaa paikan myös avaamalla `tusinasaa://`-linkin.
 - **Tallennettua ei voi muuttaa:** worker ei tunne avainta eikä siis omistajaa. Ei ylikirjoitusta; uusi paikka on uusi linkki.
-  Poikkeus on Minun oma tusinasää -profiili (alla), jonka muuttamiseen tarvitaan kirjoitusavain.
+  Poikkeus on Tusina·mää-profiili (alla), jonka muuttamiseen tarvitaan kirjoitusavain.
 - **Rajat:** `LuinRaja`-luokka omana oliona `loc` (5 pyyntöä minuutissa osoitetta kohden, 150 uutta sijaintia UTC-päivässä),
   vain sallituista alkuperistä. Julkisesti luodun KV-avaimen metatiedoissa on `julkinen: 1`. Päivärajat jakavat ilmaistason
   KV:n 1000 kirjoitusta päivässä (Luin 500, uudet sijainnit 150, muutokset 300, 50 varalla); älä nosta yhtä laskematta summaa.
   Päivärajan 429 on `daily_limit` ja minuuttirajan `rate_limited`: sivut kertovat päivärajasta nollautumisajan (00:00 UTC laitteen ajassa).
-- **Muisti:** `tusinapaja.html` tallentaa onnistuneesti puretun `#t=…&k=…`-linkin laitteen localStorageen
-  (`tusinasaa.linkki`), ja `index.html` (verkkosovelluksen `start_url`) avaa sen, kun #-osaa ei ole. Android-perusversio
+- **Muisti** (käyttäjän päätös: sää ja mää muistavat kumpikin laitteen tiedotuksen): `tusinapaja.html` tallentaa
+  onnistuneesti puretun `#t=…&k=…`-linkin laitteen localStorageen (`tusinasaa.linkki`). Ilman linkkiä (ei `#t`/`#k` eikä
+  `?lat`/`?lon`) sää avaa laitteen paneelin (`tusinasaa.paneeli`, vain t ja k) valitun salon, muuten `tusinasaa.linkki`n,
+  ja kirjoittaa sen osoiteriville; samoin `index.html` (verkkosovelluksen `start_url`). Paneeli ensin, koska näkymää
+  vaihdetaan vain mään oikean yläkulman salkosutkautuksella (käyttäjän päätös): muualta avattu katselulinkki näkyy, mutta
+  ei syrjäytä paneelia. *Poistu vähin äänin* poistaa `tusinasaa.linkki`n, jos se on saman paneelin. Android-perusversio
   tallentaa linkin omiin asetuksiinsa ja avaa sen ilman linkkiä käynnistettäessä; jos linkkiä ei ole, se avaa koodisivun.
   Avain ei lähde laitteelta; `start_url`iin sitä ei laiteta, koska Chrome lähettää verkkosovelluksen tiedot Googlelle
   asennuspaketin tekoa varten.
 - `tusinapaja.html` hakee sijainnin workerilta kaikkialla paitsi localhostissa, jotta oma verkkotunnus ei katkaise linkkejä.
 
-## Minun oma tusinasää eli MOTS (hallintapaneeli)
+## Tusina·mää eli MOTS (hallintapaneeli)
 
 Kehitystyön virallinen lyhenne on **MOTS** (käyttäjän päätös): sääntöihin, commit-viesteihin, PR:iin ja tusina-rataan.
-Sivuilla nimi kirjoitetaan auki, myös etusivun napissa *Minun · oma · tusinasää* (käyttäjän päätös). Nimi on
-interpunktein: napissa välilyöntien kanssa, paneelin otsikossa ilman (käyttäjän päätös). Napin koko teksti on kursiivilla (käyttäjän päätös). Paneelin otsikko
-(aforismi) on *MINUN·OMA·TUSINASÄÄ* ja sen alla *sinun oma ”tusina-mää”*, ilman ≈-merkkiä ja lyhenteitä (käyttäjän päätös); kapealla ruudulla
+Sivuilla lyhennettä ei käytetä: nimi on *Tusina·mää*, myös etusivun napissa *Tusina · mää* (käyttäjän päätös). Nimi on
+interpunktilla: napissa välilyöntien kanssa, paneelin otsikossa ilman (käyttäjän päätös). Napin koko teksti on kursiivilla (käyttäjän päätös). Paneelin otsikko
+(aforismi) on *TUSINA·MÄÄ* ja sen alla *eli oma tusinasää*, ilman ≈-merkkiä ja lyhenteitä (käyttäjän päätös); kapealla ruudulla
 `fitQuote()` pienentää sen palstaan (koko em-mitoin, ei rivitystä). Logo on paneelissa samankokoinen kuin etusivulla, jossa
 sen koko tulee rivivälistä (käyttäjän päätös); aforismin paikka sekä avainnäkymän avain ja nimi mitoitetaan logosta.
 
@@ -174,8 +183,8 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
 - **Kirjoitusavain `w` on vain hallintalinkissä** `minun-tusinasaa.html#t=…&k=…&w=…`, ei koskaan katselulinkissä: muuten
   esim. mökin QR-koodin lukija voisi muuttaa salkoja. KV-tietueessa on `wh` = SHA-256(w:n UTF-8-merkkijono), ja
   `PUT /api/loc?t=…` vertaa siihen. GET ei palauta `wh`:ta. Worker ei näe k:ta eikä koordinaatteja tässäkään.
-- Profiilin luo paneelin ensipaalutus (`POST /api/loc` kentällä `wh`) tai generaattorin valinta *Minun oma tusinasää
-  -hallintapaneeli*. Generaattori olemassa olevalla TOKENilla ja K:lla muuttaa vanhan linkin profiiliksi paikallaan:
+- Profiilin luo paneelin ensipaalutus (`POST /api/loc` kentällä `wh`) tai generaattorin valinta
+  *Tusina·mää-hallintapaneeli*. Generaattori olemassa olevalla TOKENilla ja K:lla muuttaa vanhan linkin profiiliksi paikallaan:
   jaetut linkit, QR-koodit ja sijaintiversion APK (esim. Haakis) seuraavat paneelia ilman vaihtoa. Generaattori ei
   edelleenkään lähetä mitään verkkoon, eikä `w` päädy one-paste-komentoon (vain `wh`).
 - Rajat: muutoksilla oma `LuinRaja`-olio `locmuutos` (20 minuutissa osoitetta kohden, 300 UTC-päivässä). Profiilin `ct`
@@ -246,7 +255,7 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
 `minun-tusinasaa.html` on myös Tusinasään julkinen etusivu: laite, jolla ei ole paneelia eikä osoitteessa linkkiä, aloittaa
 siitä, ja paneelissa logo vie sinne. Sisältö ja mitat ovat mallin ensikäynnistä salkosanastolla.
 
-- Palaavalla (laitteella paneeli) paalutuskappaleen ja *Aloita paalutus* -napin tilalla on *Minun · oma · tusinasää* -nappi, eikä
+- Palaavalla (laitteella paneeli) paalutuskappaleen ja *Aloita paalutus* -napin tilalla on *Tusina · mää* -nappi, eikä
   sovellusosiota ole etusivulla (käyttäjän päätökset).
 - Esimerkkinäkymä on mallin tallennetut rivit (`DEMO`), ei elävää dataa: nyt-rivi ja neljä seuraavaa (käyttäjän päätös). Datalähderivillä linkit Ilmatieteen laitoksen avoimeen
   dataan ja yr.no:hon (käyttäjän päätös); kursiivilla vain *yr.no* (käyttäjän päätös).
