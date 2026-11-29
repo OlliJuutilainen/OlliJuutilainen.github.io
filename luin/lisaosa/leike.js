@@ -1198,8 +1198,15 @@
      kahta lajia (sininen rel=footnote: lisätieto, harmaa rel=footnote2: lähde), kumpikin numeroitu ykkösestä; molemmat
      ovat alaviitteitä. Väliotsikot ovat usein isolla kirjasinkoolla lihavoituja kappaleita: ne ovat otsikoita koon mukaan.
      Pois: PDF-mainos, kuvien lähderivit (pieni kirjasin), sisällysluettelo, viivat ______ (osanvaihto), lopun Related
-     posts -luettelot, uutiskirje ja Patreon. Kuvat jäävät pois kuten muualla (Luin ei hae kuvia). */
+     posts -luettelot, uutiskirje ja Patreon. Sisältö on usein kuvissa (kaaviot, piirrokset, joihin virke viittaa: *This is a
+     long human life in years:*), joten WordPressin kuvat (wp-image-N, align*) merkitään sisältökuviksi; kaupan ja PDF:n
+     mainoskuvat (linkki gum.co:hon tai kaupan tuotesivulle, nimessä button, pdf, plush) pois. Kaupan kokoelmaan linkitetyt
+     kaaviot (Your Life in Weeks) ovat sisältöä. PDF-mainos on kappaleen tai div.su-note-laatikon sisällä. */
   const WBW_NIMI = 'Wait But Why';
+  const WBW_KAUPPA = /(^|\.)(gum\.co|store\.waitbutwhy\.com)$/i;
+  // WordPressin tiedostonimestä täyttämä alt (Edge1, Screen Shot 2015-01-21 at 12.59.21 AM, ezgif.com-optimize) ei kuvaa kuvaa.
+  const wbwKoneAlt = t => /^(screen ?shot|ezgif|img[_-]?\d|dsc)/i.test(t) || !/\s/.test(t) && /[\d_.]/.test(t);
+  const wbwKuvia = x => x.matches('img[data-luin-kuva]') || !!x.querySelector('img[data-luin-kuva]');
   const fontPt = e => {
     let pt = 0;
     [e, ...e.querySelectorAll('[style*="font-size"]')].forEach(x => {
@@ -1212,8 +1219,29 @@
     const runko = /(^|\.)waitbutwhy\.com$/.test(location.hostname) && document.querySelector('article .entry-content');
     if (!runko) return null;
     const el = runko.cloneNode(true);
-    el.querySelectorAll('script, style, noscript, iframe, form, img, .sharedaddy, .jp-relatedposts, .wp-block-spacer, .convertkit-form, .wp-block-buttons, [id*="social" i], [id*="share" i], [class*="share" i], #fb-root')
+    el.querySelectorAll('script, style, noscript, iframe, form, .sharedaddy, .jp-relatedposts, .wp-block-spacer, .convertkit-form, .wp-block-buttons, [id*="social" i], [id*="share" i], [class*="share" i], #fb-root')
       .forEach(x => x.remove());
+    // Sisältökuvat merkitään (osoitteeksi linkin täysikokoinen kuva), ja pelkän kuvan linkki puretaan: muuten kaupan
+    // kokoelmaan linkitetyn kaavion kappale näyttäisi alla mainokselta.
+    el.querySelectorAll('img').forEach(img => {
+      const a = img.closest('a[href]'), nimi = (img.getAttribute('alt') || '') + ' ' + (img.getAttribute('src') || '').split('/').pop();
+      if (a && WBW_KAUPPA.test(a.hostname) && (/gum\.co$/i.test(a.hostname) || /\/products\//.test(a.pathname) || /button|pdf|plush/i.test(nimi))) {
+        (rivi(a.textContent) ? img : a).remove();
+        return;
+      }
+      if (!/\b(wp-image-\d+|align(none|center|left|right))\b/.test(img.className)) { img.remove(); return; }
+      if (wbwKoneAlt(rivi(img.getAttribute('alt')))) img.setAttribute('alt', '');
+      img.setAttribute('data-luin-kuva', a && /\.(png|jpe?g|gif|webp)$/i.test(a.pathname) ? a.href : '');
+      if (a && !rivi(a.textContent) && a.querySelectorAll('img').length === 1) a.replaceWith(img);
+      // Kuvaa edeltävä välilyönti pois (<strong>The amygdala</strong> </span> <img>): kuva alkaa omana lohkonaan, ja rivi
+      // päättyisi välilyöntiin.
+      const w = document.createTreeWalker(img.parentElement, NodeFilter.SHOW_TEXT), ed = [];
+      for (let t = w.nextNode(); t && t.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING; t = w.nextNode()) ed.push(t);
+      for (let i = ed.length - 1; i >= 0; i--) { ed[i].nodeValue = ed[i].nodeValue.replace(/\s+$/, ''); if (ed[i].nodeValue) break; }
+    });
+    el.querySelectorAll('.su-note').forEach(x => {
+      if (rivi(x.textContent).length < 300 && /fancy PDF|buy (a|the) PDF|PDF of this post|the PDF is|gum\.co\//i.test(rivi(x.textContent) + ' ' + [...x.querySelectorAll('a[href]')].map(a => a.href).join(' '))) x.remove();
+    });
     // Viitepallojen käyttöohje yläindeksinä (<sup>← open these</sup>): Luinissa viitteet ovat reunushuomioita.
     el.querySelectorAll('sup').forEach(x => { if (/[←→]|open these|click (on )?(the|these)/i.test(x.textContent)) x.remove(); });
     // Viitteet ovat runkoon kuuluvissa div.footnotes- ja div.footnotes2-luetteloissa.
@@ -1261,12 +1289,12 @@
       [x, ...pois].forEach(y => y.remove());
     });
     // Kuvien lähderivit (Galaxy image: …, Source: …) pienellä kirjasimella: kuva itse on poissa.
-    el.querySelectorAll('p').forEach(p => { const pt = fontPt(p); if (pt && pt < 10 && rivi(p.textContent).length < 200) p.remove(); });
+    el.querySelectorAll('p').forEach(p => { const pt = fontPt(p); if (pt && pt < 10 && rivi(p.textContent).length < 200 && !wbwKuvia(p)) p.remove(); });
     // Kuvatekstit kursiivikappaleiksi (figcaption, .wp-caption-text).
     el.querySelectorAll('figcaption, .wp-caption-text').forEach(c => {
-      const t = rivi(c.textContent); const fig = c.closest('figure, .wp-caption') || c;
-      if (!t) return fig.remove();
-      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); fig.replaceWith(p);
+      const t = rivi(c.textContent); const fig = c.closest('figure, .wp-caption') || c, kuvat = fig.querySelectorAll('img[data-luin-kuva]');
+      if (!t) return fig.replaceWith(...kuvat);
+      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); fig.replaceWith(...kuvat, p);
     });
     // Viivat (______) osanvaihdoksi.
     el.querySelectorAll('p').forEach(p => { if (/^_{3,}$/.test(rivi(p.textContent))) p.replaceWith(document.createElement('hr')); });
@@ -1274,7 +1302,8 @@
     // 14 pt → ####. Varsinaiset h2–h4 pysyvät; isompi koko on ylempi taso.
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent), pt = fontPt(p);
-      if (!t || t.length > 120 || /[.!?,;…]$/.test(t) && !/:$/.test(t) || p.querySelector('a[href]:not([href^="#"])')) return;
+      // Kuvan nimiö (The pons ja kuva samassa kappaleessa) jää kappaleeksi.
+      if (!t || t.length > 120 || /[.!?,;…]$/.test(t) && !/:$/.test(t) || p.querySelector('a[href]:not([href^="#"])') || wbwKuvia(p)) return;
       const vahva = rivi([...p.querySelectorAll('strong, b')].map(x => x.textContent).join('')) === t;
       if (!(pt >= 14 && (vahva || pt >= 16))) return;
       const h = document.createElement(pt >= 24 ? 'h2' : pt >= 18 ? 'h3' : 'h4');
@@ -1283,7 +1312,7 @@
     });
     // Otsikoiden lihavointi ja tyhjät kappaleet pois; Contents-otsikko, jonka alta luettelo poistui.
     el.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => h.querySelectorAll('b, strong').forEach(b => b.replaceWith(...b.childNodes)));
-    [...el.querySelectorAll('p, div')].reverse().forEach(p => { if (!rivi(p.textContent.replace(/ /g, ' ')) && !p.querySelector('hr, table')) p.remove(); });
+    [...el.querySelectorAll('p, div')].reverse().forEach(p => { if (!rivi(p.textContent.replace(/ /g, ' ')) && !p.querySelector('hr, table, img[data-luin-kuva]')) p.remove(); });
     // Contents-otsikko, jonka alta sisällysluettelo poistui (Neuralink).
     el.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
       if (!/^(contents|table of contents)$/i.test(rivi(h.textContent))) return;
@@ -1292,7 +1321,7 @@
       if (!n || /^H[1-6]$/.test(n.tagName)) h.remove();
     });
     [...el.querySelectorAll('hr')].forEach(h => { const e = h.previousElementSibling, s = h.nextElementSibling; if (!e || !s || e.tagName === 'HR' || /^H[1-6]$/.test(s.tagName)) h.remove(); });
-    while (el.lastElementChild && (el.lastElementChild.tagName === 'HR' || !rivi(el.lastElementChild.textContent))) el.lastElementChild.remove();
+    while (el.lastElementChild && (el.lastElementChild.tagName === 'HR' || !rivi(el.lastElementChild.textContent) && !wbwKuvia(el.lastElementChild))) el.lastElementChild.remove();
     // Lähdeotsikko kirjoituksen ylimmälle otsikkotasolle (Sound: väliotsikot ovat pienellä koolla).
     const muutTasot = [...el.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(h => !h.dataset.lahteet).map(h => +h.tagName[1]);
     el.querySelectorAll('[data-lahteet]').forEach(h => {
