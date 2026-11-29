@@ -57,7 +57,7 @@ sama('julkaisuaika tietoriviltä', d.paatelty.julkaistu, '2026-10');
 // Muunnos iA Writerin alaviitteiksi
 sama('^[…] → [^…]', M.iaAlaviitteet('A.^[B [c] d] `^[e]`\n```\n^[f]\n```\n'), 'A.[^B [c] d] `^[e]`\n```\n^[f]\n```\n');
 
-// Etukenttä: MarkDownloadin oletuspohja ja täyttämättömät muuttujat
+// Etukenttä: englanninkieliset avaimet, YAML-luettelo ja täyttämättömät muuttujat
 const ek = M.etukentta('---\ncreated: 2026-10-08T10:00:00 (UTC +03:00)\ntags: [a, b]\nsource: https://x.fi/a\nauthor: {byline}\nlist:\n  - yksi\n  - kaksi\n---\n\n# T');
 sama('etukentän aliakset', [ek.meta.haettu, ek.meta['lähde'], ek.meta['tekijä'], ek.meta.list].join('|'), '2026-10-08T10:00:00 (UTC +03:00)|https://x.fi/a||yksi, kaksi');
 
