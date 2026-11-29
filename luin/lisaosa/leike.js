@@ -12081,7 +12081,10 @@
      tiivistelmää tullut. Jokainen luento omana leikkeenään (pahvin linjaus). Overview omaksi osiokseen, luvut otsikoiksi ilman
      aikaleimaa, loppumerkintä ja paluulinkki pois. Tekijä puhujamerkinnästä (Professor Shelly Kagan:), vuosi kurssisivulta
      (recorded for Open Yale Courses in Spring 2007; yksi sivu samalta sivustolta), lisenssi sivun alatunnisteesta.
-     Ei mainoksia eikä lahjoituspyyntöä. Mitattu 16.11.2026. */
+     Ei mainoksia eikä lahjoituspyyntöä. Mitattu 16.11.2026.
+     Vuosilause vaihtelee (videotaped for …, Spring, 2009). Alatunnisteen lisenssin nimessä on Share Alike erillään, jota md.js
+     ei tunnista (se luki merkinnän CC BY-NC 4.0:ksi): merkinnän lähteeksi nimen mukainen Creative Commons -osoite
+     (by-nc-sa/3.0), kuten Wikipediassa lisenssilinkki; sivulla ei ole lisenssilinkkiä. */
   const OYC_NIMI = 'Open Yale Courses';
   async function oyc() {
     if (!/(^|\.)oyc\.yale\.edu$/i.test(location.hostname)) return null;
@@ -12120,11 +12123,14 @@
     // Luennon nimi ilman kurssikoodia (PHIL 176 - Lecture 1 - Course Introduction → Lecture 1 - Course Introduction).
     const nimi = rivi((document.querySelector('.session-full__title') || {}).textContent) || h2.replace(/^[A-Z]{2,5}\s*\d+[a-z]?\s*-\s*/, '');
     const kd = await hae(location.origin + lm[1]);
-    const v = kd && /recorded for Open Yale Courses in (?:Spring|Fall|Summer|Winter)?\s*((?:19|20)\d\d)/i.exec(rivi(kd.body && kd.body.textContent));
+    const v = kd && /(?:recorded|videotaped) for Open Yale Courses in (?:(?:Spring|Fall|Summer|Winter),? )?((?:19|20)\d\d)/i.exec(rivi(kd.body && kd.body.textContent));
     const lis = document.querySelector('.footer__cp_wrapper_acc_statement');
     const lt = lis && (rivi(lis.textContent).match(/^.*?\.(?=\s|$)/) || [''])[0];
+    const cc = lt && /Creative Commons Attribution(-Non-?commercial)?(-Share ?Alike|-No ?Deriv[a-z]*)? (\d\.\d)/i.exec(lt);
+    const ccLaji = cc ? 'by' + (cc[1] ? '-nc' : '') + (cc[2] ? (/share/i.test(cc[2]) ? '-sa' : '-nd') : '') : '';
     return { html: irrota([el]).innerHTML, otsikko: nimi, teos: kurssi && kurssi !== nimi ? kurssi : '', tekija, sivusto: OYC_NIMI,
-      julkaistu: v ? v[1] : '', lahde: osoite, maar: [], oikeus: lt ? { teksti: lt, lahde: 'https://oyc.yale.edu/terms' } : null };
+      julkaistu: v ? v[1] : '', lahde: osoite, maar: [],
+      oikeus: lt ? { teksti: lt, lahde: cc ? 'https://creativecommons.org/licenses/' + ccLaji + '/' + cc[3] + '/' : 'https://oyc.yale.edu/terms' } : null };
   }
 
   /* Internet Encyclopedia of Philosophy (iep.utm.edu; käyttäjän pyyntö 16.11.2026, pahvin A4). WordPress, runko article
