@@ -1348,14 +1348,18 @@
     const lis = el.querySelector('.pub-license a[href*="creativecommons.org"]') || document.querySelector('.pub-license a[href*="creativecommons.org"], a[rel~="license"][href*="creativecommons.org"]');
     if (lis) oikeus = { teksti: rivi(lis.textContent), lahde: lis.href };
     el.querySelectorAll('script, style, noscript, svg, button, aside, nav, .pub-footer, .pub-attributions, .pub-license, astro-island').forEach(x => x.remove());
-    // Kaavat: TeX koodina; yksinkertainen symboli (σ, d′) kursiivina.
+    // Kaavat: yksinkertainen symboli (σ, d′) kursiivina, muu KaTeXin TeX-lähde tekstiksi texTeksti()llä kuten Springer
+    // Naturessa (c = −[z(HR) + z(FAR)]/2, indeksit HTML:nä); tuntematon rakenne jää TeX-lähteeksi koodina (ei arvata).
     el.querySelectorAll('math-inline, math-display, .katex-display, .katex').forEach(m => {
       if (!el.contains(m)) return;
       const tex = m.querySelector('annotation[encoding="application/x-tex"]');
-      const t = rivi(tex ? tex.textContent : m.textContent);
-      const e = document.createElement(/^[\p{L}\p{N}′'*]+$/u.test(t) ? 'em' : 'code');
-      e.textContent = t.replace(/^\{\\displaystyle\s*(.*)\}$/, '$1');
-      if (/^(MATH-DISPLAY)$/.test(m.tagName) || m.classList.contains('katex-display')) { const p = document.createElement('p'); p.appendChild(e); m.replaceWith(p); } else m.replaceWith(e);
+      const t = rivi(tex ? tex.textContent : m.textContent), lahde = t.replace(/^\{\\displaystyle\s*(.*)\}$/, '$1');
+      const lohko = /^(MATH-DISPLAY)$/.test(m.tagName) || m.classList.contains('katex-display');
+      const k = /^[\p{L}\p{N}′'*]+$/u.test(t) ? null : texTeksti(lahde, lohko);
+      let solmut;
+      if (k) solmut = [...jasenna('<div>' + k.html + '</div>').body.firstChild.childNodes];
+      else { const e = document.createElement(/^[\p{L}\p{N}′'*]+$/u.test(t) ? 'em' : 'code'); e.textContent = lahde; solmut = [e]; }
+      if (lohko) m.replaceWith(k ? kaavaKappale(solmut, k.tag) : kaavaKappale(solmut)); else m.replaceWith(...solmut);
     });
     // Kuvat: kuva pois, kuvateksti (Figure 1 …) kursiivikappaleeksi.
     el.querySelectorAll('figure').forEach(f => {
