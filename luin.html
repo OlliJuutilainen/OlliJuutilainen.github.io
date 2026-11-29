@@ -710,11 +710,18 @@
   /* Imurointiasetukset (ULOSTUS › Imuroi › Imurointiasetukset, imuAsetHtml()): Teksti ja PDF jakoviivan erottamina, valinnat
      asetusten salmiakein; osion nimi kuten luokittelun otsikko. */
   .valikko .imu { padding: 0 0 4px; }
-  .valikko .imu-osa { padding: 0 14px 4px; }
-  .valikko .imu-osa + .imu-osa { border-top: 1px solid var(--viiva); margin-top: 4px; }
-  .valikko .imu-ots { margin: 10px 0 2px; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--harmaa); }
+  .valikko .imu-osa { padding: 0 14px; }
+  .valikko .imu-osa + .imu-osa { border-top: 1px solid var(--viiva); }
+  .valikko button.imu-ots { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; min-height: 40px;
+    font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--harmaa); }
+  .valikko button.imu-ots svg { width: 8px; height: 10px; flex: 0 0 auto; }
+  .valikko button.imu-ots .sal { stroke-width: 1.1; }
+  .valikko button.imu-ots[aria-expanded="true"] .sal { fill: currentColor; }
+  .valikko .imu-sis { padding: 0 0 6px; }
+  .valikko .imu-osa:not(.auki) .imu-sis { height: 0; padding: 0; overflow: hidden; visibility: hidden; }
   .valikko .imu-nimi { font-size: .8rem; color: var(--harmaa); }
-  .valikko .imu-osa > .imu-nimi { margin-top: 4px; }
+  .valikko .imu-sis > .imu-nimi { margin-top: 2px; }
+  .valikko .imu-vers { font-size: .8rem; letter-spacing: .12em; }
   .valikko .imu-rivi { display: flex; flex-wrap: wrap; column-gap: 18px; }
   .valikko .imu button.vk { width: auto; padding: 6px 0; min-height: 36px; gap: 8px; }
   .valikko .imu-koko { display: flex; align-items: center; gap: 2px; margin: 2px 0; }
@@ -2069,10 +2076,10 @@
     vieAl: 1, vieKm: 0, vieKi: 1, vieEd: 0, kmKiinni: 0, alKiinni: 0, hakuViit: 1, viiteLisa: 0,
     maalaus: 'luin', kopioViite: 'ei', sanakirja: 1, kaannos: 0, sukSana: 1, kokoruutu: 0, lomitus: 'molemmat',
     postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
-    imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfMv: 0, av: 11 };
+    imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfAl: 0, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
   // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a4 (oletus) | sp (sähköpapyros, 10,3″; A5 poistettu, käyttäjän päätös), pdfKoko leipäteksti pisteinä
-  // (oletus 9, käyttäjän päätös), pdfMv mustavalko (oletus väri). Laitteen asetuksia, eivät tekstikohtaisia.
+  // (oletus 9, käyttäjän päätös), pdfAl alleviivaukset PDF:ään (oletus pois), pdfMv TÄYSIN MUSTAVALKO (oletus pois). Laitteen asetuksia, eivät tekstikohtaisia.
   // kellariJarj, kellariPino (käyttäjän pyyntö 17.11.2026): kellarin veivihyllystön järjestys (JARJ) ja pinon tekstit mukana.
   // postiMerk (käyttäjän pyyntö 9.11.2026): Huiluta myös merkintöjä (ent. Lähetä myös merkinnät) postilaatikkoon (oletus pois); postiAl, postiKi, postiKm,
   // postiEd: lähetettävät lajit, oletuksena kaikki. Tekstikohtainen valinta ohittaa nämä (luin-posti:<id>).
@@ -3805,8 +3812,10 @@
   }
   /* ---------- Imurointiasetukset (käyttäjän pyyntö) ----------
      ULOSTUS › Imuroi › Imurointiasetukset: TEKSTI (Markdown tai pelkkä teksti, merkinnät tiedostoon) ja jakoviivan alla PDF
-     (formaatti, tekstikoko, mustavalko tai väri). Valinnat ovat laitteen asetuksia (aset, OLETUS), ja Imuroin ensimmäinen
-     kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
+     (formaatti, tekstikoko, alleviivaukset, TÄYSIN MUSTAVALKO). Osiot avautuvat ja supistuvat otsikostaan samassa laatikossa, ja
+     auki on enintään yksi kerrallaan (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi). Supistettu
+     osio pitää leveytensä (visibility), joten laatikko ei levene avattaessa. Valinnat ovat laitteen asetuksia (aset, OLETUS), ja
+     Imuroin ensimmäinen kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
   var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
   var PDF_MUODOT = [['a4', 'A4'], ['sp', 'Sähköpapyros (10,3″)']];
   function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
@@ -3815,21 +3824,41 @@
       VALITSE + '<span>' + nimi + '</span></button>';
   }
   function imuKoko() { return String(aset.pdfKoko).replace('.', ',') + ' pt'; }
+  function imuKytkin(avain, nimi) {
+    return '<button type="button" class="vk" data-k="imu:' + avain + '" aria-pressed="' + !!aset[avain] + '">' + VALITSE + '<span>' + nimi + '</span></button>';
+  }
+  // Osion otsikko kuten asetusten avautuvassa osiossa: salmiakki ontto supistettuna, täytetty avattuna.
+  function imuOts(k, nimi) {
+    return '<button type="button" class="imu-ots" data-k="imu:osa=' + k + '" aria-expanded="false"><span>' + nimi + '</span>' +
+      '<svg viewBox="0 0 9 11" aria-hidden="true"><path class="sal" d="M4.5 .8L8.2 5.5L4.5 10.2L.8 5.5Z"/></svg></button>';
+  }
   function imuAsetHtml() {
     var i = PDF_KOOT.indexOf(+aset.pdfKoko);
-    return '<div class="imu-osa"><div class="imu-ots">Teksti</div>' +
+    return '<div class="imu-osa" data-osa="teksti">' + imuOts('teksti', 'Teksti') + '<div class="imu-sis">' +
       '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti') + '</div>' +
-      '<button type="button" class="vk" data-k="imu:imuMerk" aria-pressed="' + !!aset.imuMerk + '">' + VALITSE + '<span>Sisällytä merkinnät tiedostoon</span></button></div>' +
-      '<div class="imu-osa"><div class="imu-ots">PDF</div>' +
+      imuKytkin('imuMerk', 'Sisällytä merkinnät tiedostoon') + '</div></div>' +
+      '<div class="imu-osa" data-osa="pdf">' + imuOts('pdf', 'PDF') + '<div class="imu-sis">' +
       '<div class="imu-nimi">Formaatti</div><div class="imu-rivi">' + PDF_MUODOT.map(function (m) { return imuValinta('pdfMuoto', m[0], m[1]); }).join('') + '</div>' +
       '<div class="imu-koko"><span class="imu-nimi">Tekstikoko</span>' +
       '<button type="button" class="askel" data-k="imu:koko-1" aria-label="Pienempi"' + (i === 0 ? ' disabled' : '') + '>−</button>' +
       '<span class="arvo">' + imuKoko() + '</span>' +
       '<button type="button" class="askel" data-k="imu:koko+1" aria-label="Suurempi"' + (i === PDF_KOOT.length - 1 ? ' disabled' : '') + '>+</button></div>' +
-      '<div class="imu-rivi">' + imuValinta('pdfMv', 1, 'Mustavalko') + imuValinta('pdfMv', 0, 'Väri') + '</div></div>';
+      // PDF:ään vain alleviivaukset (käyttäjän linjaus: kirjaukset ja kirjanmerkit tekisivät sivusta suttuisen), oletus pois.
+      imuKytkin('pdfAl', 'Alleviivaukset') + imuKytkin('pdfMv', '<span class="imu-vers">TÄYSIN MUSTAVALKO</span>') + '</div></div>';
   }
   // Valinta päivittyy paikallaan (napit pysyvät, joten fokus ei katoa), ja Imuroin ensimmäinen kohta vaihtuu .md:stä .txt:ksi.
+  // Osion otsikko avaa sen ja sulkee toisen; avoimen otsikko sulkee sen.
   function imuAsetus(k) {
+    var osa = /^imu:osa=(\w+)$/.exec(k);
+    if (osa) {
+      $$('.imu-osa', pop).forEach(function (el) {
+        var auki = el.dataset.osa === osa[1] && !el.classList.contains('auki');
+        el.classList.toggle('auki', auki);
+        $('.imu-ots', el).setAttribute('aria-expanded', String(auki));
+      });
+      sijoitaPop();
+      return;
+    }
     var m = /^imu:(\w+)(?:=(\w+))?$/.exec(k), x = /^imu:koko([+-]1)$/.exec(k);
     if (x) {
       var i = PDF_KOOT.indexOf(+aset.pdfKoko);
@@ -3837,10 +3866,9 @@
     } else if (m && m[2] != null) aset[m[1]] = /^\d+$/.test(m[2]) ? +m[2] : m[2];
     else if (m) aset[m[1]] = aset[m[1]] ? 0 : 1;
     tallennaAset();
-    $$('.imu button[data-k]', pop).forEach(function (b) {
-      var v = /^imu:(\w+)=(\w+)$/.exec(b.dataset.k);
-      if (v) b.setAttribute('aria-pressed', String(String(aset[v[1]]) === v[2]));
-      else if (b.dataset.k === 'imu:imuMerk') b.setAttribute('aria-pressed', String(!!aset.imuMerk));
+    $$('.imu button.vk[data-k]', pop).forEach(function (b) {
+      var v = /^imu:(\w+)(?:=(\w+))?$/.exec(b.dataset.k);
+      if (v) b.setAttribute('aria-pressed', String(v[2] != null ? String(aset[v[1]]) === v[2] : !!aset[v[1]]));
     });
     var j = PDF_KOOT.indexOf(+aset.pdfKoko), arvo = $('.imu-koko .arvo', pop), l = $('button[data-k="lataa"]', pop);
     if (arvo) arvo.textContent = imuKoko();
@@ -4465,9 +4493,9 @@
      Tekstin PDF ilman tulostusikkunaa: luin/pdf/pdf.js latoo lukimen jäsentämän ja tavuttaman tekstin piilokehyksessä
      sivuiksi (Imurointiasetusten formaatti, tekstikoko ja värit; alaviitteet sivun alalaitaan) ja kirjoittaa sivut pdf-libillä. Lataus kulkee kuten Lataa md:ssä
      (Blob + a.click()), joten Android-kääre tallentaa sen kansioon Download/Luin. pdf.js ja kirjastot ladataan vasta nyt.
-     PDF seuraa lukimen asetuksista tavutusta, kappalejakoa, tasausta, lomitettua käännöstä ja Sisällysluetteloa; merkintöjä
-     siinä ei ole (kuten .md:ssä). Pitkä teksti latoutuu kymmeniä sekunteja, joten nappi kertoo edistymisen. */
-  var PDF_V = '4', pdfTyossa = false;
+     PDF seuraa lukimen asetuksista tavutusta, kappalejakoa, tasausta, lomitettua käännöstä ja Sisällysluetteloa; alleviivaukset
+     vain valinnasta (pdfAlleviivaukset()), muita merkintöjä ei. Pitkä teksti latoutuu kymmeniä sekunteja, joten nappi kertoo edistymisen. */
+  var PDF_V = '5', pdfTyossa = false;
   function imuroiPdf(e, nappi) {
     var nayta = function (t) { if (nappi.isConnected) nappi.textContent = t; };
     if (pdfTyossa) { nayta('PDF on jo tekeillä'); return; }
@@ -4516,6 +4544,8 @@
     var oliArt = art, oliNyt = nyt, oliSama = samaKirj;
     try { art = a; nyt = { doc: doc }; merkitseAlkuteksti(); lomitusLuokat(); }
     finally { art = oliArt; nyt = oliNyt; samaKirj = oliSama; }
+    // Alleviivaukset (Imurointiasetukset, oletus pois) ennen tavutusta, jotta siirtymät ovat lohkotekstin.
+    if (aset.pdfAl) pdfAlleviivaukset(e, doc, a);
     tavutaArtikkeli(a);
     // Sisällys sivunumeroin (Sisällysluettelo-asetus): {{TOC}}:n paikalle tai otsikkolohkon jälkeen kuten lukimessa.
     var rivit = aset.sisallys ? sisalmysRivit(doc.toc, []).filter(function (t) { return t.text; }) : [];
@@ -4537,6 +4567,40 @@
       muoto: aset.pdfMuoto, koko: +aset.pdfKoko || 9, mustavalko: !!aset.pdfMv,
       css: $$('style').map(function (s) { return s.textContent; }).join('\n')
     };
+  }
+  /* PDF:n alleviivaukset (käyttäjän pyyntö; vain alleviivaukset, ei kirjauksia eikä kirjanmerkkejä): merkinnät paikannetaan kuten
+     imuroinnissa (imuMerkit()) PDF:n artikkelin lohkoihin, ja kunkin alleviivauksen teksti kääritään span.pdf-al:iin (data-al =
+     alleviivauksen numero). pdf.js:n kirjoitin piirtää ne alleviivattuna tekstinä (koriste()), ja saman alleviivauksen palat
+     yhdistyvät riviltään yhdeksi viivaksi. Vierekkäiset (vain tyhjää välissä) vuorottelevat ruostetta ja okraa kuten lukimessa. */
+  function pdfAlleviivaukset(e, doc, a) {
+    var v = { e: e, doc: doc, merk: merkit(e.id), blocks: [], txt: [] };
+    $$('[data-b]', a).forEach(function (el) { var b = +el.dataset.b; if (!v.blocks[b]) { v.blocks[b] = el; v.txt[b] = lohkoteksti(el); } });
+    var m = imuMerkit(v), lohkoittain = {};
+    m.al.forEach(function (h, i) { h.segs.forEach(function (q) { (lohkoittain[q.b] = lohkoittain[q.b] || []).push({ s: q.s, e: q.e, i: i }); }); });
+    Object.keys(lohkoittain).forEach(function (b) {
+      var t = v.txt[b], ed = null, okra = false;
+      lohkoittain[b].sort(function (x, y) { return x.s - y.s; }).forEach(function (q) {
+        okra = !!ed && ed.i !== q.i && !t.slice(ed.e, q.s).trim() ? !okra : false;
+        kaariValiin(v.blocks[b], q.s, q.e, 'pdf-al' + (okra ? ' pdf-al-okra' : ''), q.i);
+        ed = q;
+      });
+    });
+    return m.al.length;
+  }
+  // Lohkotekstin väli [s, e) span-elementteihin tekstisolmu kerrallaan (osat voivat olla eri elementeissä: em, linkki).
+  function kaariValiin(el, s, e, luokka, id) {
+    var c = 0;
+    solmut(el).forEach(function (n) {
+      var arvo = n.nodeValue, len = pituus(arvo), a0 = Math.max(s, c), z0 = Math.min(e, c + len), alku = c;
+      c += len;
+      if (z0 <= a0) return;
+      var x = n, r1 = raaka(arvo, z0 - alku), r0 = raaka(arvo, a0 - alku);
+      if (r1 < arvo.length) x.splitText(r1);
+      if (r0 > 0) x = x.splitText(r0);
+      var sp = x.ownerDocument.createElement('span');
+      sp.className = luokka; sp.setAttribute('data-al', id);
+      x.parentNode.insertBefore(sp, x); sp.appendChild(x);
+    });
   }
   function asetaOsoite(md, u) {
     md = String(md).replace(/^﻿/, '').replace(/\r\n?/g, '\n');

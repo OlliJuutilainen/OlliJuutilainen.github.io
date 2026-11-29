@@ -1,12 +1,12 @@
 // Imurointiasetukset (ULOSTUS › Imuroi › Imurointiasetukset; luin.html imuAsetHtml(), lataaMdTeksti(), imuTeksti(), tekstiksi(),
 // merkinnatLahteeseen(); luin/pdf/pdf.js sivuMitat()). Ajo repon juuressa:
 //   NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]
-// Tarkistaa: valikon rakenne (Imuroi: .md, PDF, Imurointiasetukset; TEKSTI ja PDF jakoviivan erottamina, oletukset, ketju
+// Tarkistaa: valikon rakenne (Imuroi: .md, PDF, Imurointiasetukset; TEKSTI ja PDF jakoviivan erottamina, supistettuina ja auki yksi kerrallaan, oletukset, ketju
 // avoimena ja aukko ULOSTUKSEN kohdalla); oletuksena .md tavulleen pinon teksti; merkinnät tiedostoon CriticMarkupina oikeissa
 // kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
 // jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
 // merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A4 9 pt oletuksena (tallennettu A5 → A4) ja
-// sähköpapyros (10,3″) sivukoot, rivin enimmäispituus marginaaleina, mustavalko (vain musta, ei harmaita) ja väri.
+// sähköpapyros (10,3″) sivukoot, rivin enimmäispituus marginaaleina, alleviivaukset PDF:ään (oletus pois) ja TÄYSIN MUSTAVALKO (vain musta).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -168,14 +168,31 @@ https://example.org/artikkeli
     return { nimi: d.suggestedFilename(), tavut: fs.readFileSync(await d.path()), viesti: await page.$eval('#viesti', v => v.textContent) };
   };
   const valikko = () => page.click('#nimikkeet button.jako[data-id="p-koe"]');
-  const aseta = async (k) => { await avaaOsa(page, k); await page.click('#pop button[data-k="' + k + '"]'); };
+  // Imurointiasetusten valinta on supistetussa osiossa: ensin osion otsikko, kuten käyttäjä.
+  const aseta = async (k) => {
+    await avaaOsa(page, k);
+    const osa = await page.$eval('#pop button[data-k="' + k + '"]', b => { const o = b.closest('.imu-osa'); return o && !o.classList.contains('auki') ? o.dataset.osa : ''; });
+    if (osa) await page.click('#pop button[data-k="imu:osa=' + osa + '"]');
+    await page.click('#pop button[data-k="' + k + '"]');
+  };
 
   // 1. Valikko.
   await valikko();
   await avaaOsa(page, 'pdf');
   const imuroi = await pop('button[data-k]', bs => bs.map(b => b.dataset.k + '=' + b.textContent.trim()).join(' | '));
   tulos('Imuroi: paluu, .md, PDF ja Imurointiasetukset', imuroi === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset', imuroi);
-  await avaaOsa(page, 'imu:imuMerk');
+  await avaaOsa(page, 'imu:osa=teksti');
+  // Osiot avautuvat ja supistuvat samassa laatikossa, auki enintään yksi (käyttäjän linjaus), eikä laatikko levene.
+  const osiot = () => page.$$eval('#pop .imu-osa', os => os.map(o => o.dataset.osa + ':' + o.querySelector('.imu-ots').getAttribute('aria-expanded') + ':' +
+    getComputedStyle(o.querySelector('.imu-sis')).visibility).join(' '));
+  const leveys = () => page.$eval('#pop', p => Math.round(p.getBoundingClientRect().width));
+  const k0 = await osiot(), l0 = await leveys();
+  await page.click('#pop button[data-k="imu:osa=teksti"]'); const k1 = await osiot();
+  await page.click('#pop button[data-k="imu:osa=pdf"]'); const k2 = await osiot(), l2 = await leveys();
+  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-pdf-osio.png') });
+  await page.click('#pop button[data-k="imu:osa=pdf"]'); const k3 = await osiot();
+  tulos('osiot supistettuina, auki yksi kerrallaan, laatikon leveys ennallaan', k0 === 'teksti:false:hidden pdf:false:hidden' && k1 === 'teksti:true:visible pdf:false:hidden' &&
+    k2 === 'teksti:false:hidden pdf:true:visible' && k3 === k0 && l0 === l2, [k0, k1, k2, k3, l0, l2].join(' / '));
   const as = await page.evaluate(() => {
     const a = document.querySelector('#pop .p-ali.auki'), osat = [...a.querySelectorAll('.imu-osa')];
     return {
@@ -188,7 +205,8 @@ https://example.org/artikkeli
     };
   });
   tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
-  tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, väri', as.valinnat === 'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros (10,3″)=false,Mustavalko=false,Väri=true' &&
+  tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, ei alleviivauksia, ei TÄYSIN MUSTAVALKO', as.valinnat ===
+    'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros (10,3″)=false,Alleviivaukset=false,TÄYSIN MUSTAVALKO=false' &&
     as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);
   tulos('ketju avoimena: ULOSTUS › Imuroi › Imurointiasetukset, aukko ULOSTUKSEN kohdalla', as.auki === 'ali:vienti,ali:imuroi,ali:imuraset' && as.aukko, as.auki);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
@@ -271,8 +289,9 @@ https://example.org/artikkeli
   const a5 = await page.evaluate(() => window.__luin.aset.pdfMuoto);
   tulos('tallennettu A5 on latauksen jälkeen A4', a5 === 'a4', a5);
 
-  // 6. Tekstikoon askeleet ja rajat.
+  // 6. Tekstikoon askeleet ja rajat (PDF-osio auki).
   await avaaOsa(page, 'imu:koko-1');
+  await page.click('#pop button[data-k="imu:osa=pdf"]');
   const koot = [];
   const koko = () => page.$eval('#pop .imu-koko', k => k.querySelector('.arvo').textContent + (k.querySelector('[data-k="imu:koko-1"]').disabled ? ' min' : '') + (k.querySelector('[data-k="imu:koko+1"]').disabled ? ' max' : ''));
   for (let i = 0; i < 3; i++) { await page.click('#pop button[data-k="imu:koko-1"]', { force: true }); koot.push(await koko()); }
@@ -310,23 +329,42 @@ https://example.org/artikkeli
     const pdf = await PDFLib.PDFDocument.load(r.tavut), s = pdf.getPage(0).getSize();
     // Täyttövärit sisältövirroista (pdf-lib pakkaa ne Flatella).
     const varit = new Set();
+    let suorakaiteita = 0, ruoste = 0;
     pdf.context.enumerateIndirectObjects().forEach(([, o]) => {
       if (!(o instanceof PDFLib.PDFRawStream)) return;
       let t; try { t = zlib.inflateSync(Buffer.from(o.contents)).toString('latin1'); } catch (e) { return; }
       (t.match(/(?:^|\s)([\d.]+) ([\d.]+) ([\d.]+) rg/g) || []).forEach(x => varit.add(x.trim().replace(/ rg$/, '')));
+      // pdf-libin drawRectangle on täytetty polku (q, rg, 0 w, … m l l l h f, Q), ei re-operaattori.
+      suorakaiteita += (t.match(/\nh\nf\nQ/g) || []).length;
+      // Ruosteella (#8c5426) täytetyt suorakaiteet ovat alleviivauksia (teksti saa värinsä BT:n sisällä ilman 0 w:tä).
+      ruoste += (t.match(/0\.5490196\d* 0\.3294117\d* 0\.1490196\d* rg\n0 w\n/g) || []).length;
     });
-    return { nimi: r.nimi, sivuja: pdf.getPageCount(), w: Math.round(s.width * 100) / 100, h: Math.round(s.height * 100) / 100, varit: [...varit] };
+    return { nimi: r.nimi, sivuja: pdf.getPageCount(), w: Math.round(s.width * 100) / 100, h: Math.round(s.height * 100) / 100, varit: [...varit], suorakaiteita, ruoste };
   };
   const harmaa = v => { const [a, b, c] = v.split(' ').map(Number); return a === b && b === c; };
   let p = await pdfTiedosto();
   tulos('PDF A4 (oletus): 595,28 × 841,89 pt, värillisiä sävyjä', p.w === 595.28 && p.h === 841.89 && p.varit.some(v => !harmaa(v)), JSON.stringify(p));
-  await valikko(); await aseta('imu:pdfMuoto=sp'); await aseta('imu:pdfMv=1');
+  // 8. Alleviivaukset PDF:ään (oletus pois): lukimen seitsemän paikannettavaa alleviivausta, palat span.pdf-al:ina, viivat ruosteella.
+  const ilman = p;
+  const spanit = await page.evaluate(async () => { const e = JSON.parse(localStorage.getItem('luin-lista'))[0]; return (window.__luin.pdfAineisto(e, await LuinTekstit.lue(e.id)).html.match(/data-al="/g) || []).length; });
+  await valikko(); await aseta('imu:pdfAl');
+  const alTallessa = await page.evaluate(() => JSON.parse(localStorage.getItem('luin-asetukset')).pdfAl);
+  const alHtml = await page.evaluate(async () => {
+    const e = JSON.parse(localStorage.getItem('luin-lista'))[0], h = window.__luin.pdfAineisto(e, await LuinTekstit.lue(e.id)).html;
+    return { n: new Set((h.match(/data-al="\d+"/g) || [])).size, palat: (h.match(/class="pdf-al/g) || []).length, okra: (h.match(/pdf-al-okra/g) || []).length };
+  });
+  p = await pdfTiedosto();
+  if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-alleviivaukset.pdf'), r.tavut);
+  tulos('PDF alleviivaukset: oletuksena ei, valinta tuo 7 alleviivausta paloina ja viivoina', spanit === 0 && alTallessa === 1 && alHtml.n === 7 && alHtml.palat >= 7 &&
+    p.suorakaiteita >= ilman.suorakaiteita + 7 && p.ruoste >= 5, JSON.stringify({ spanit, alTallessa, alHtml, ilman: [ilman.suorakaiteita, ilman.ruoste], kanssa: [p.suorakaiteita, p.ruoste] }));
+  await valikko(); await aseta('imu:pdfMuoto=sp'); await aseta('imu:pdfMv');
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-sp-mv.png') });
   p = await pdfTiedosto();
   if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-sp-mv.pdf'), r.tavut);
   tulos('PDF sähköpapyros (10,3″, Note Air3, 157,1 × 209,5 mm): 445,32 × 593,86 pt', p.w === 445.32 && p.h === 593.86, JSON.stringify(p));
   // Todella mustavalko (käyttäjän päätös): täytöt vain mustaa (tai valkoista), ei harmaasävyjä.
-  tulos('PDF mustavalko: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') && p.varit.includes('0 0 0'), p.varit.join(' | '));
+  tulos('PDF TÄYSIN MUSTAVALKO alleviivauksin: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') &&
+    p.varit.includes('0 0 0') && p.suorakaiteita >= ilman.suorakaiteita, p.varit.join(' | ') + ' / ' + p.suorakaiteita);
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await selain.close(); palvelin.close();
