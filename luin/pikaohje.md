@@ -18,11 +18,11 @@ marraskuu 2026
 >
 > –Olli
 
-## 1. Mikä luin on
+### 1. Mikä luin on
 
 Luin on internetin lukemisen tyyssija: verkon pitkät tekstit ja omat tekstisi luettavaksi kuin kirja, puhelimella, sähköpaperilla tai tietokoneella. Tunnuksia ei tarvita. Kaikki tallentuu siihen selaimeen, jossa luet.
 
-## 2. Teksti pinoon
+### 2. Teksti pinoon
 
 Tekstin saa pinoon kolmella tavalla:
 
@@ -32,31 +32,31 @@ Tekstin saa pinoon kolmella tavalla:
 
 Pino on lukimen etusivu. Nimikkeen napautus avaa tekstin siitä, mihin jäit.
 
-## 3. Lukeminen
+### 3. Lukeminen
 
 - **Sivu eteenpäin:** napauta ruudun oikeaa reunaa tai pyyhkäise. Vasen reuna kääntää taaksepäin. Tietokoneella teksti rullaa, ja sivua kääntävät myös nuolinäppäimet.
 - **Palkit:** puhelimessa ja sähköpaperilla napauta ruudun ylä- tai alareunaa. Esiin tulevat aikajana, jolla pääsee mihin tahansa kohtaan, sekä *Etsi*, *Sisälmys* ja *Merkinnät*. Tekstin napautus sulkee palkit.
 - **Takaisin pinoon:** yläpalkin vasemmasta kulmasta, kolmen kirjan pinosta.
 - **Alaviite** avautuu numerostaan.
 
-## 4. Merkinnät
+### 4. Merkinnät
 
 - **Kirjanmerkki:** alapalkin vasemman reunan nauha.
 - **Alleviivaus:** paina sanaa hetki ja vedä eteenpäin (hiirellä vedä), ja paina valikosta *asdf*-nappia. Alleviivauksen napautus antaa valikon, jossa voit kirjoittaa siihen kirjauksen tai poistaa sen.
 - **Sanan merkitys:** pitkä painallus sanaan (hiirellä tuplaklikkaus).
 
-## 5. Asetukset
+### 5. Asetukset
 
 Kiekko oikeassa yläkulmassa. Sähköpaperilla paina ensin *Sähköpapyrosoi asetukset*. Muuten tärkeimmät ovat *Teema*, *Liikkuminen* (rullaus tai sivunkääntö) ja *Kirjasinkoko*.
 
-## 6. Pino siivoaa itsensä
+### 6. Pino siivoaa itsensä
 
 Pinossa on enintään tusina tekstiä. Kun tulee kolmastoista, pisimpään koskematta ollut laskeutuu kellarin veivihyllystöön, josta sen saa takaisin. Mitään ei poisteta, ellet itse poista tai ellei selaimeen tallennettuja tietoja tyhjennetä.
 
-## 7. Toinen laite
+### 7. Toinen laite
 
 Tekstit ja merkinnät ovat vain tässä selaimessa. Saadaksesi ne toiseen laitteeseen avaa asetusten *Postihuilu*, paina *Arvo* (tai keksi oma laatikkolause: 24–52 merkkiä, a–z, numerot ja yhdysmerkki) ja *Soita huilua!*. Anna toisessa laitteessa sama lause. Sen jälkeen lähetä teksti nimikkeen valikosta (*ULOSTUS* → *Huiluta laatikkoon*), ja se ilmestyy toisen laitteen pinoon. Kuka tahansa lauseen tietävä pääsee laatikkoon. Jos et halua laatikkoa muille avoimeksi, pidä lause omana tietonasi.
 
-## 8. Ongelmia?
+### 8. Ongelmia?
 
 Kerro Ollille: asetusten alin linkki *palaute*. Kaikki toiminnot on kuvattu pitkässä ohjeessa (pinon alla linkki *TIETOPANKKI*).
