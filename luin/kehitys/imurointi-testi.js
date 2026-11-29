@@ -1,7 +1,7 @@
 // Imurointiasetukset (ULOSTUS › Imuroi › Imurointiasetukset; luin.html imuAsetHtml(), lataaMdTeksti(), imuTeksti(), tekstiksi(),
 // merkinnatLahteeseen(); luin/pdf/pdf.js sivuMitat()). Ajo repon juuressa:
 //   NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]
-// Tarkistaa: valikon rakenne (Imuroi: .md, PDF, Imurointiasetukset; TEKSTI ja PDF jakoviivan erottamina, supistettuina ja auki yksi kerrallaan, oletukset, ketju
+// Tarkistaa: valikon rakenne (Imuroi: .md, PDF, Imurointiasetukset; TEKSTITIEDOSTO ja PDF jakoviivan erottamina, supistettuina ja auki yksi kerrallaan, oletukset, ketju
 // avoimena ja aukko ULOSTUKSEN kohdalla); oletuksena .md tavulleen pinon teksti; merkinnät tiedostoon CriticMarkupina oikeissa
 // kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
 // jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
@@ -204,7 +204,7 @@ https://example.org/artikkeli
       aukko: getComputedStyle(document.querySelector('#pop .p-paa button[data-k="ali:vienti"]'), '::before').backgroundColor === getComputedStyle(document.getElementById('pop')).backgroundColor
     };
   });
-  tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
+  tulos('Imurointiasetukset: TEKSTITIEDOSTO ja PDF jakoviivan erottamina', as.ots === 'Tekstitiedosto:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
   tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, ei Muste ja valkoinen, ei alleviivauksia', as.valinnat ===
     'Markdown(.md)=true,Pelkkä teksti(.txt)=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros=false,Muste ja valkoinen=false,Alleviivaukset=false' &&
     as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);

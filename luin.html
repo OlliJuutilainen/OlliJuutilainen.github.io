@@ -3751,7 +3751,7 @@
     // Porrasvalikko (käyttäjän linjaus): ULOSTUS, SISUSTUS ja HYLLYTYS. Lähdeviite on ULOSTUKSEN ylimpänä, HYLLYTYKSESSÄ
     // siirrot ja alimpana punainen Poista. Linkittömällä tekstillä linkin paikalla Linkitä tiedostoon. ULOSTUKSEN alakategoria
     // Imuroi (käyttäjän nimet): .md (pelkkänä tekstinä .txt) ylempänä, sitten .pdf ja niiden alla oma alakategoria Imurointiasetukset.
-    // Imuroinnissa kohdat ovat tiedostopäätteinä, asetuksissa kirjoitettuina (Teksti, PDF; käyttäjän päätös).
+    // Imuroinnissa kohdat ovat tiedostopäätteinä, asetuksissa kirjoitettuina (Tekstitiedosto, PDF; käyttäjän päätös).
     naytaPorras(b.getBoundingClientRect(), '', [
       { k: 'vienti', nimi: ULOSTUS, html: '<div class="esi"><span class="v-teksti">' + viite(e, true) + '</span>' +
         '<button type="button" class="h-viit v-lisa" data-k="lisa" aria-pressed="' + !!aset.viiteLisa + '">' + SAL_IKONI + 'Lisää: luettu HTML-versiona</button></div>' +
@@ -3815,7 +3815,7 @@
     viesti('Ladattu: ' + a.download + (r.kuittaus ? ' (' + r.kuittaus + ')' : ''));
   }
   /* ---------- Imurointiasetukset (käyttäjän pyyntö) ----------
-     ULOSTUS › Imuroi › Imurointiasetukset: TEKSTI (Markdown tai pelkkä teksti, merkinnät tiedostoon) ja jakoviivan alla PDF
+     ULOSTUS › Imuroi › Imurointiasetukset: TEKSTITIEDOSTO (käyttäjän nimi: ei sekoitu PDF:n tekstiin; Markdown tai pelkkä teksti, merkinnät tiedostoon) ja jakoviivan alla PDF
      (formaatti, tekstikoko, Muste ja valkoinen, alleviivaukset). Osiot avautuvat ja supistuvat otsikostaan samassa laatikossa, ja
      auki on enintään yksi kerrallaan (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi). Supistettu
      osio pitää leveytensä (visibility), joten laatikko ei levene avattaessa. Valinnat ovat laitteen asetuksia (aset, OLETUS), ja
@@ -3839,7 +3839,7 @@
   }
   function imuAsetHtml() {
     var i = PDF_KOOT.indexOf(+aset.pdfKoko);
-    return '<div class="imu-osa" data-osa="teksti">' + imuOts('teksti', 'Teksti') + '<div class="imu-sis">' +
+    return '<div class="imu-osa" data-osa="teksti">' + imuOts('teksti', 'Tekstitiedosto') + '<div class="imu-sis">' +
       '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown<br>(.md)', 'kaksi') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti<br>(.txt)', 'kaksi') + '</div>' +
       imuKytkin('imuMerk', 'Sisällytä merkinnät tiedostoon') + '</div></div>' +
       '<div class="imu-osa" data-osa="pdf">' + imuOts('pdf', 'PDF') + '<div class="imu-sis">' +
