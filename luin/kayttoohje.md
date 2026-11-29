@@ -201,7 +201,7 @@ Pinon alla ovat
 
 - **Soita postihuilua** vasemmalla, kun laatikkolause on annettu. Se hakee laatikon heti ja lähettää odottavat merkinnät (luku 9.2).
 - **kellarin veivihyllystö** oikealla, kahtena rivinä kammen kanssa, kun kellarin veivihyllystössä on jotain.
-- linkit *Pikaohje* ja *Pitkä ohje* (tämä teksti), *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
+- linkit *Pikaohje* ja *TIETOPANKKI* (tämä ohje, pikaohje ja *Mikä on Markdown*), *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
 - pienen välin jälkeen *Uusi teksti latomossa*.
 
 ## 4. Kellarin veivihyllystö, ö-mappi ja käsikirjasto
@@ -371,7 +371,7 @@ Kun hyppäät tekstissä kauas, paluureitti katoaa helposti. Siksi hypyn lähtö
 
 ### 5.8 Tekstin rakenne lukimessa
 
-**Otsikkotasot** ovat luku, osio ja kohta. Lehtiartikkelin ja hakuteoksen artikkelin otsikot ovat osioita eivätkä lukuja, samoin jos tekstissä on korkeintaan kaksi otsikkotasoa ja ylimpiä otsikoita on yli kymmenen. Pykälä on korkeintaan kohta. Lihavoidulla numerolla alkavien kappaleiden sarja (*Corollary 1:*, *Corollary 2:* …) on kohtia eikä otsikoita.
+**Otsikkotasot** ovat luku, osio ja kohta. Luku on iso jakso. Jos tekstissä on vain yksi otsikkotaso, otsikot ovat osioita, ellei niiden jaksoissa ole hyvin paljon tekstiä. Kaksitasoisessa tekstissä lyhyet ylimmät jaksot ovat osioita ja niiden alaotsikot kohtia. Pitkien lukujen alaotsikot ovat osioita, kun niissä on kohtalaisesti tekstiä, ja muuten kohtia. Kolmitasoisessa tekstissä tasot ovat luku, osio ja kohta. Lehtiartikkelin ja hakuteoksen artikkelin otsikot ovat osioita eivätkä lukuja, samoin jos tekstissä on korkeintaan kaksi otsikkotasoa ja ylimpiä otsikoita on yli kymmenen. Pykälä on korkeintaan kohta. Lihavoidulla numerolla alkavien kappaleiden sarja (*Corollary 1:*, *Corollary 2:* …) on kohtia eikä otsikoita.
 
 **Osanvaihdot.** Jos teksti on jaettu osiin pelkillä viivoilla tai tähdillä ilman otsikoita (keskitetty –––, \* \* \*, ⁂), osat ovat kohtia (i), (ii), (iii) …, ja ne näkyvät Sisälmyksessä osan ensimmäisin sanoin ja aikajanalla, kun kohdat on valittu näkyviin.
 
@@ -778,7 +778,7 @@ Luin lukee Markdownia: tavallista tekstiä, jonka sekaan muotoilut kirjoitetaan 
 ### 11.1 Otsikkolohko ja otsikot
 
 - `# Otsikko`: tekstin nimi. Sen alle voi kirjoittaa kursivoidun alaotsikon ja tietorivejä, kuten tekijän ja päiväyksen. Rivin lopun kenoviiva `\` vaihtaa riviä kappaleen sisällä.
-- `## Luku`, `### Osio`, `#### Kohta`: otsikot hierarkioineen. Numeroitu otsikko (`## 2. Luku`, `### 2.1 Osio`) antaa kopioinnin sijainniksi numeron.
+- `## Luku`, `### Osio`, `#### Kohta`: otsikot hierarkioineen. Lyhyiden jaksojen `##`-otsikot ladotaan osioina, koska luku on iso jakso (luku 5.8). Numeroitu otsikko (`## 2. Luku`, `### 2.1 Osio`) antaa kopioinnin sijainniksi numeron.
 - `---` omalla rivillään: vaakaviiva. Otsikoton osanvaihto (`---`, `* * *`, `⁂`) tekee osista kohtia (i), (ii) …
 - `{{TOC}}` omalla rivillään: sisällysluettelon paikka. `+++`: sivutettuna uusi sivu.
 
@@ -907,7 +907,7 @@ Hyvä vikailmoitus kertoo laitteen ja selaimen, tekstin (tai sivuston, jolta se 
 - **luin-linkki**: lukimen osoite, joka avaa verkossa olevan tekstin.
 - **lukimessa, lukimeen**: *luin* taivutettuna (*lukimen pino*); myös lukunäkymä, johon teksti avautuu.
 - **lukimeen-lisäosa**: selainlisäosa *Lukimeen*.
-- **luku**: ylin otsikkotaso.
+- **luku**: ylin otsikkotaso, iso jakso (lyhyet jaksot ovat osioita).
 - **luonnos**: katkoviivainen maalaus ennen alleviivausta.
 - **lähdeviite**: tekstin koko lähdetieto; **lähdeviittaus**: tekstin osoitin kirjallisuusluetteloon.
 - **maalaus**: tekstin valitseminen vetämällä.

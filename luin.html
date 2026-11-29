@@ -29,7 +29,7 @@
           #u=<url>    teksti osoitteesta (lisätään lukulistaan; välimuisti, jos verkko ei toimi)
           #l=<koodi>  laatikkolause talteen ja laatikon haku
           #tuo        Latomosta (luin/latomo.html) siirretty teksti
-  Pikaohje ja käyttöohje: luin/pikaohje.md ja luin/kayttoohje.md (pinon linkit, #u=).
+  Pikaohje ja käyttöohje: luin/pikaohje.md ja luin/kayttoohje.md (#u=; pinossa Pikaohje ja TIETOPANKKI, luin/tietopankki.html).
   Kehittäjän opas: yksityinen tusina-rata-repo, oppaat/luin-kehittajan-opas.md.
 -->
 <style>
@@ -1728,10 +1728,10 @@
        on jotain. -->
   <p class="ark-linkki" id="ark-linkki" hidden><a href="#arkisto"><svg class="veivi viivasto" aria-hidden="true"><rect class="viiva" width="100%" height=".0977em"/><svg y=".0488em" overflow="visible"><svg x="-.894em" y="-1.788em" width="1.788em" height="1.788em" viewBox="0 -.047 2 2" overflow="visible"><clipPath id="veivi-leikkaus" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M-2 -2H4V4H-2ZM1.0448 1.0792L1.3552 .8268L1.2688 .7205L.9584 .9729Z"/></clipPath><path clip-path="url(#veivi-leikkaus)" d="M1.04 1.953H1A1 1 0 1 1 1.7071 .2459L1.0684 .7651A.2 .2 0 1 0 1.1932 .9012"/></svg></svg><svg x="100%" y=".0488em" overflow="visible"><svg class="karki" x="-.3076em" y="-.293em" width=".3662em" height=".5859em" viewBox="0 0 5 8" overflow="visible"><path d="M.2 .8L4.2 4L.2 7.2"/></svg></svg></svg><span class="kk-yla">kellarin</span> veivihyllystö</a></p>
   </div>
-  <!-- Pikaohje ja pitkä ohje, kokeiluteksti, lukemisto (Luettavaa), sanaselityssivu ja pienen välin jälkeen Latomo (käyttäjän päätös).
-       Kehittäjän opas ei ole julkisessa repossa. -->
+  <!-- Pikaohje, tietopankki (pitkä ohje ja muut lukimen omat tekstit; pitkään ohjeeseen ei suoraa linkkiä), kokeiluteksti, lukemisto
+       (Luettavaa), sanaselityssivu ja pienen välin jälkeen Latomo (käyttäjän päätös). Kehittäjän opas ei ole julkisessa repossa. -->
   <p class="lisaa"><a href="#u=luin/pikaohje.md">Pikaohje</a><br>
-    <a href="#u=luin/kayttoohje.md">Pitkä ohje</a><br>
+    <a href="luin/tietopankki.html">TIETOPANKKI</a><br>
     <!-- Väliaikainen kokeiluteksti (käyttäjän lupa 20.10.2026); poistetaan yhdessä luin/tekstit/-kansion kanssa. -->
     <a href="#u=luin/tekstit/kant-ja-elainetiikka.md">Kokeiluteksti: Kant ja eläinetiikka</a><br>
     <a href="luin/sivustot.html">LUETTAVAA</a><br>
@@ -1947,7 +1947,7 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=51be84ae"></script>
+<script src="luin/md.js?v=f997bc25"></script>
 <script src="luin/posti.js?v=a1e045d2"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
@@ -8851,7 +8851,8 @@
       // Ennen sivuseikkojen alentamista viety (## Kirjallisuus, nyt alaluku): sama nimi millä tasolla tahansa.
       // Samoin ennen ylimmän tason jättämistä käyttämättä viety (## 12. …, nyt osio; md.js laske).
       // Ja ennen ison kirjallisuusosion nostamista luvuksi viety (### Bibliography, nyt luku; md.js bibLuku()).
-      for (j = 0; j < toc.length; j++) if ((toc[j].alas || toc[j].laskettu || toc[j].bibLuku) && sama(toc[j].text) === sama(teksti)) return j;
+      // Samoin ennen pitkien lukujen lyhyiden alaotsikoiden kohdiksi ladontaa viety (### 2.1 …, nyt kohta; md.js kohdiksi).
+      for (j = 0; j < toc.length; j++) if ((toc[j].alas || toc[j].laskettu || toc[j].bibLuku || toc[j].kohdiksi) && sama(toc[j].text) === sama(teksti)) return j;
       return -2;
     }
     var osat = [], nyky = null, osio = -1, sek = 0, ed = -1;

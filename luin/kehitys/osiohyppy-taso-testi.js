@@ -29,8 +29,8 @@ const TEKSTIT = {
   valtioIlmanLukua: ETU + kohdat.join('\n\n') + '\n',
   // Pelkät numerokohdat (de Finibus): ei osioita.
   kohdatVain: ETU + Array.from({ length: 60 }, (_, i) => `^${i + 1}^ ${KPL}`).join('\n\n') + '\n',
-  // Artikkeli: 6 lukua, kussakin 2 osiota, lyhyet luvut.
-  artikkeli: '# Artikkeli\n\n' + Array.from({ length: 6 }, (_, i) => `## ${i + 1}. Luku\n\n` + [1, 2].map(j => `### ${i + 1}.${j} Osio\n\n` + Array(3).fill(KPL).join('\n\n')).join('\n\n')).join('\n\n') + '\n',
+  // Artikkeli: 6 lukua, kussakin 2 osiota; luvut ovat md.js:lle lukuja (luku on iso jakso, LUKU_PITUUS), mutta sivuina lyhyitä.
+  artikkeli: '# Artikkeli\n\n' + Array.from({ length: 6 }, (_, i) => `## ${i + 1}. Luku\n\n` + [1, 2].map(j => `### ${i + 1}.${j} Osio\n\n` + Array(12).fill(KPL).join('\n\n')).join('\n\n')).join('\n\n') + '\n',
   // Pitkä teksti: 3 pitkää lukua, kussakin 8 osiota.
   pitka: '# Kirja\n\n' + Array.from({ length: 3 }, (_, i) => `## ${i + 1}. Luku\n\n` + Array.from({ length: 8 }, (_, j) => `### ${i + 1}.${j + 1} Osio\n\n` + Array(10).fill(KPL).join('\n\n')).join('\n\n')).join('\n\n') + '\n',
   ilman: '# Ilman otsikoita\n\n' + Array(80).fill(KPL).join('\n\n') + '\n',
