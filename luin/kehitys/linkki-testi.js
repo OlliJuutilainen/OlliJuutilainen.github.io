@@ -78,7 +78,7 @@ const DB = 'https://www.dropbox.com/scl/fi/abc/koe.md?rlkey=x&dl=0';
   // 1. Järjestys.
   let j = await avaa('p-koeteksti');
   tulos('linkittömän valikko: linkita, Imuroi (.md, PDF, Imurointiasetukset), …, luin, poista', j === 'ali:vienti,ali:latomo,ali:luin,lisa,viite,linkita,ali:imuroi,viemerk,huiluta,lataa,pdf,ali:imuraset,' +
-    'imu:osa=teksti,imu:imuMuoto=md,imu:imuMuoto=txt,imu:imuMerk,imu:osa=pdf,imu:pdfMuoto=a4,imu:pdfMuoto=sp,imu:koko-1,imu:koko+1,imu:pdfAl,imu:pdfMv,' +
+    'imu:osa=teksti,imu:imuMuoto=md,imu:imuMuoto=txt,imu:imuMerk,imu:osa=pdf,imu:pdfMuoto=a4,imu:pdfMuoto=sp,imu:koko-1,imu:koko+1,imu:pdfMv,imu:pdfAl,' +
     'luokittele,tiedot,laitos,luin,kasikirja,merk,poista', j);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'linkki-valikko.png') });
 
@@ -141,7 +141,7 @@ const DB = 'https://www.dropbox.com/scl/fi/abc/koe.md?rlkey=x&dl=0';
   tulos('merkinnät ennallaan', JSON.stringify(await ls('luin-merkit:p-koeteksti')) === JSON.stringify(merkit0));
   j = await avaa('p-koeteksti');
   tulos('linkitetyn valikko: Kopioi linkki linkin paikalla', j === 'ali:vienti,ali:latomo,ali:luin,lisa,viite,linkki,ali:imuroi,viemerk,huiluta,lataa,pdf,ali:imuraset,' +
-    'imu:osa=teksti,imu:imuMuoto=md,imu:imuMuoto=txt,imu:imuMerk,imu:osa=pdf,imu:pdfMuoto=a4,imu:pdfMuoto=sp,imu:koko-1,imu:koko+1,imu:pdfAl,imu:pdfMv,' +
+    'imu:osa=teksti,imu:imuMuoto=md,imu:imuMuoto=txt,imu:imuMerk,imu:osa=pdf,imu:pdfMuoto=a4,imu:pdfMuoto=sp,imu:koko-1,imu:koko+1,imu:pdfMv,imu:pdfAl,' +
     'luokittele,tiedot,laitos,luin,kasikirja,merk,poista', j);
   await page.keyboard.press('Escape');
 

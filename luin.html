@@ -721,7 +721,6 @@
   .valikko .imu-osa:not(.auki) .imu-sis { height: 0; padding: 0; overflow: hidden; visibility: hidden; }
   .valikko .imu-nimi { font-size: .8rem; color: var(--harmaa); }
   .valikko .imu-sis > .imu-nimi { margin-top: 2px; }
-  .valikko .imu-vers { font-size: .8rem; letter-spacing: .12em; }
   .valikko .imu-rivi { display: flex; flex-wrap: wrap; column-gap: 18px; }
   .valikko .imu button.vk { width: auto; padding: 6px 0; min-height: 36px; gap: 8px; }
   .valikko .imu-koko { display: flex; align-items: center; gap: 2px; margin: 2px 0; }
@@ -2079,7 +2078,7 @@
     imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfAl: 0, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
   // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a4 (oletus) | sp (sähköpapyros, 10,3″; A5 poistettu, käyttäjän päätös), pdfKoko leipäteksti pisteinä
-  // (oletus 9, käyttäjän päätös), pdfAl alleviivaukset PDF:ään (oletus pois), pdfMv TÄYSIN MUSTAVALKO (oletus pois). Laitteen asetuksia, eivät tekstikohtaisia.
+  // (oletus 9, käyttäjän päätös), pdfAl alleviivaukset PDF:ään (oletus pois), pdfMv Muste ja valkoinen eli mustavalko (oletus pois). Laitteen asetuksia, eivät tekstikohtaisia.
   // kellariJarj, kellariPino (käyttäjän pyyntö 17.11.2026): kellarin veivihyllystön järjestys (JARJ) ja pinon tekstit mukana.
   // postiMerk (käyttäjän pyyntö 9.11.2026): Huiluta myös merkintöjä (ent. Lähetä myös merkinnät) postilaatikkoon (oletus pois); postiAl, postiKi, postiKm,
   // postiEd: lähetettävät lajit, oletuksena kaikki. Tekstikohtainen valinta ohittaa nämä (luin-posti:<id>).
@@ -3747,7 +3746,8 @@
     var url = jakoLinkki(e);
     // Porrasvalikko (käyttäjän linjaus): ULOSTUS, SISUSTUS ja HYLLYTYS. Lähdeviite on ULOSTUKSEN ylimpänä, HYLLYTYKSESSÄ
     // siirrot ja alimpana punainen Poista. Linkittömällä tekstillä linkin paikalla Linkitä tiedostoon. ULOSTUKSEN alakategoria
-    // Imuroi (käyttäjän nimet): .md (pelkkänä tekstinä .txt) ylempänä, sitten PDF ja niiden alla oma alakategoria Imurointiasetukset.
+    // Imuroi (käyttäjän nimet): .md (pelkkänä tekstinä .txt) ylempänä, sitten .pdf ja niiden alla oma alakategoria Imurointiasetukset.
+    // Imuroinnissa kohdat ovat tiedostopäätteinä, asetuksissa kirjoitettuina (Teksti, PDF; käyttäjän päätös).
     naytaPorras(b.getBoundingClientRect(), '', [
       { k: 'vienti', nimi: ULOSTUS, html: '<div class="esi"><span class="v-teksti">' + viite(e, true) + '</span>' +
         '<button type="button" class="h-viit v-lisa" data-k="lisa" aria-pressed="' + !!aset.viiteLisa + '">' + SAL_IKONI + 'Lisää: luettu HTML-versiona</button></div>' +
@@ -3759,7 +3759,7 @@
         // Huiluta laatikkoon: tekstin runko toisten laitteiden pinoihin (huiluta()).
         '<button type="button" data-k="huiluta" class="vihje" data-vihje="Toisten laitteittesi pinoihin">Huiluta laatikkoon</button>' },
       { k: 'imuroi', yla: 'vienti', nimi: 'Imuroi', html: '<button type="button" data-k="lataa">' + imuNimi() + '</button>' +
-        '<button type="button" data-k="pdf">PDF</button>' + porrasOts('imuraset', 'Imurointiasetukset') },
+        '<button type="button" data-k="pdf">.pdf</button>' + porrasOts('imuraset', 'Imurointiasetukset') },
       { k: 'imuraset', yla: 'imuroi', nimi: 'Imurointiasetukset', html: '<div class="imu">' + imuAsetHtml() + '</div>' },
       { k: 'latomo', nimi: SISUSTUS, html: '<button type="button" data-k="luokittele">Luokittele</button>' +
         '<button type="button" data-k="tiedot">Muuta metatietoja</button><button type="button" data-k="laitos">Lado uusi laitos</button>' },
@@ -3812,12 +3812,12 @@
   }
   /* ---------- Imurointiasetukset (käyttäjän pyyntö) ----------
      ULOSTUS › Imuroi › Imurointiasetukset: TEKSTI (Markdown tai pelkkä teksti, merkinnät tiedostoon) ja jakoviivan alla PDF
-     (formaatti, tekstikoko, alleviivaukset, TÄYSIN MUSTAVALKO). Osiot avautuvat ja supistuvat otsikostaan samassa laatikossa, ja
+     (formaatti, tekstikoko, Muste ja valkoinen, alleviivaukset). Osiot avautuvat ja supistuvat otsikostaan samassa laatikossa, ja
      auki on enintään yksi kerrallaan (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi). Supistettu
      osio pitää leveytensä (visibility), joten laatikko ei levene avattaessa. Valinnat ovat laitteen asetuksia (aset, OLETUS), ja
      Imuroin ensimmäinen kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
   var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
-  var PDF_MUODOT = [['a4', 'A4'], ['sp', 'Sähköpapyros (10,3″)']];
+  var PDF_MUODOT = [['a4', 'A4'], ['sp', 'Sähköpapyros']];
   function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
   function imuValinta(avain, arvo, nimi) {
     return '<button type="button" class="vk" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
@@ -3844,7 +3844,7 @@
       '<span class="arvo">' + imuKoko() + '</span>' +
       '<button type="button" class="askel" data-k="imu:koko+1" aria-label="Suurempi"' + (i === PDF_KOOT.length - 1 ? ' disabled' : '') + '>+</button></div>' +
       // PDF:ään vain alleviivaukset (käyttäjän linjaus: kirjaukset ja kirjanmerkit tekisivät sivusta suttuisen), oletus pois.
-      imuKytkin('pdfAl', 'Alleviivaukset') + imuKytkin('pdfMv', '<span class="imu-vers">TÄYSIN MUSTAVALKO</span>') + '</div></div>';
+      imuKytkin('pdfMv', 'Muste ja valkoinen') + imuKytkin('pdfAl', 'Alleviivaukset') + '</div></div>';
   }
   // Valinta päivittyy paikallaan (napit pysyvät, joten fokus ei katoa), ja Imuroin ensimmäinen kohta vaihtuu .md:stä .txt:ksi.
   // Osion otsikko avaa sen ja sulkee toisen; avoimen otsikko sulkee sen.

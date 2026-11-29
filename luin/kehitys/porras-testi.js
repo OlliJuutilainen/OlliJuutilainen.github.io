@@ -118,8 +118,8 @@ const polyinen = (page, id) => page.evaluate((id) => {
     await page.click('#pop button[data-k="ali:imuroi"]');
     const ti = await tila(page);
     const avoimet = await page.$$eval('#pop .p-ots[aria-expanded="true"]', bs => bs.map(b => b.dataset.k).join());
-    tulos('Imuroi: nuoli oikealla, alla paluu, .md, PDF ja Imurointiasetukset; ULOSTUS avoimena', imN && ti.ali === 'imuroi' &&
-      ti.kohdat.join(' | ') === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset' && avoimet === 'ali:vienti,ali:imuroi', ti.kohdat.join(' | ') + ' / ' + avoimet);
+    tulos('Imuroi: nuoli oikealla, alla paluu, .md, .pdf ja Imurointiasetukset; ULOSTUS avoimena', imN && ti.ali === 'imuroi' &&
+      ti.kohdat.join(' | ') === 'takaisin=Imuroi | lataa=.md | pdf=.pdf | ali:imuraset=Imurointiasetukset' && avoimet === 'ali:vienti,ali:imuroi', ti.kohdat.join(' | ') + ' / ' + avoimet);
     tulos('Imuroi: pääkohdat ja laatikon reunat paikallaan', JSON.stringify(ti.paa) === JSON.stringify(t0.paa) && ti.left === t1.left && ti.top === t1.top,
       JSON.stringify([ti.paa, ti.left, ti.right, t1.left, t1.right]));
     await kuva(page, '2b-imuroi');
@@ -148,8 +148,8 @@ const polyinen = (page, id) => page.evaluate((id) => {
     tulos('Poista alimpana punaisena', vaara);
     // Imurointiasetusten tekstikoon askelnapit (− ja +) ovat merkkejä, eivät kohtia.
     const kaikki = await page.$$eval('#pop button[data-k]:not(.p-ots):not(.p-takaisin):not(.h-viit):not(.askel)', bs => bs.map(b => b.textContent));
-    // .md on käyttäjän nimi (Imuroi › .md): tiedostopääte pienellä pisteineen.
-    const huono = kaikki.filter(x => x !== '.md' && (!/^[A-ZÄÖ]/.test(x) || /\.$/.test(x)));
+    // .md, .txt ja .pdf ovat käyttäjän nimiä (Imuroi): tiedostopäätteet pienellä pisteineen.
+    const huono = kaikki.filter(x => !/^\.[a-z]+$/.test(x) && (!/^[A-ZÄÖ]/.test(x) || /\.$/.test(x)));
     tulos('kohdat isolla alkukirjaimella ja ilman loppupistettä', !huono.length, huono.join(' | ') || kaikki.join(' | '));
     await kuva(page, '3-luin');
     await page.click('#pop button[data-k="poista"]');
