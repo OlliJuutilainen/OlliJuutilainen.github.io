@@ -5380,7 +5380,8 @@
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent), b = p.querySelector('strong, b');
       if (!t || t.length > 120 || !b || rivi(b.textContent) !== t || p.querySelector('a, img')) return;
-      const h = document.createElement('h2'); h.textContent = t.replace(/[.:]$/, ''); p.replaceWith(h);
+      // Lyhenteen piste jää (The Subject’s M.O.).
+      const h = document.createElement('h2'); h.textContent = t.replace(/(?<![.\s]\p{Lu})[.:]$/u, ''); p.replaceWith(h);
     });
   }
   /* The Conversation (theconversation.com, kaikki laitokset; mietintämyssy 22.11.2026, sivustoehdokkaat-4: Kun jatketaan 2): tutkijoiden
@@ -5479,7 +5480,19 @@
     const sis = document.querySelector('article .entry-content');
     if (!sis) return null;
     const el = sis.cloneNode(true);
-    el.querySelectorAll('script, style, .sharedaddy, .jp-relatedposts, .wp-block-buttons, figure img').forEach(x => x.remove());
+    // Sulkematon div tekstissä (mirror stage) vie artikkelin alatunnisteen (Tagged …) .entry-contentin sisään.
+    el.querySelectorAll('script, style, .sharedaddy, .jp-relatedposts, .wp-block-buttons, figure img, footer, .entry-footer, .tags-links, .cat-links').forEach(x => x.remove());
+    // <p><center><strong>Väliotsikko</strong></center></p> (pornography): selain sulkee kappaleen center-lohkon edellä, joten
+    // väliotsikko on center-lohko eikä kappale. Tyhjä lihavointi (<strong><br> </strong>) puretaan, ettei siitä jää irrallista
+    // **:ää; kokonaan lihavoitu lyhyt center kappaleeksi, jonka wpLihavatOtsikoiksi tekee otsikoksi, ja sen perän rivinvaihdot pois.
+    el.querySelectorAll('strong, b').forEach(x => { if (!rivi(x.textContent) && !x.querySelector('img')) x.replaceWith(...x.childNodes); });
+    el.querySelectorAll('center').forEach(c => {
+      const t = rivi(c.textContent), b = c.querySelector('strong, b');
+      if (!t || t.length > 120 || !b || rivi(b.textContent) !== t || c.querySelector('a, img')) return;
+      c.querySelectorAll('br').forEach(x => x.remove());
+      const p = document.createElement('p'); p.append(...c.childNodes); c.replaceWith(p);
+      for (let n = p.nextSibling; n && (n.nodeName === 'BR' || n.nodeType === 3 && !n.nodeValue.trim()); n = p.nextSibling) n.remove();
+    });
     let tekija = '';
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent);
@@ -5530,6 +5543,22 @@
       if (m) { const d = new Date(m[1] + ' 12:00 UTC'); if (!isNaN(d)) julkaistu = d.toISOString().slice(0, 10); }
       h.remove();
     });
+    // Lihavat osio-otsikot (Opening Comments: …, Amos 5:18-24) otsikoiksi kuten muilla kolmella sivustolla.
+    wpLihavatOtsikoiksi(el);
+    // Lainaukset ovat sisennettyjä kappaleita (style padding-left: 30px), peräkkäiset samaksi lainaukseksi.
+    let ed = null;
+    [...el.children].forEach(p => {
+      const s = /padding-left:\s*(\d+)px/i.exec(p.getAttribute('style') || '');
+      if (p.tagName !== 'P' || !s || +s[1] < 20) { ed = null; return; }
+      if (!ed || ed.nextElementSibling !== p) { ed = document.createElement('blockquote'); p.before(ed); }
+      ed.appendChild(p);
+    });
+    // Viikon tekstit tekstin alussa (PROPER 27 … — YEAR A / RCL: … / RoCa: …, rivit <br>:llä) lainaukseksi: lyhytrivisenä
+    // kappaleena md.js lukisi ne otsikkolohkon tietoriveiksi, ja etukentän tekijä ja päiväys jäisivät pois.
+    const alku = el.firstElementChild;
+    if (alku && alku.tagName === 'P' && alku.querySelector('br') && /\b(RCL|RoCa)\s*:/.test(alku.textContent)) {
+      const q = document.createElement('blockquote'); alku.before(q); q.appendChild(alku);
+    }
     if (kkSanoja(el) < 100) return null;
     const otsikko = rivi((document.querySelector('.entry-title, h1') || {}).textContent) || rivi(document.title);
     const oma = /\/reflections\//.test(location.pathname) || /^Nuechterlein on\b/i.test(otsikko);
