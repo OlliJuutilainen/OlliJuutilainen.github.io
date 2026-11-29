@@ -71,8 +71,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Verkko-osoitteet ovat paljaina sulkeissa, koska verkkolinkit ovat lukimessa oletuksena pois ja linkkiteksti näkyisi ilman osoitetta.
   Ei `luin/tekstit/`-kansioon (robots.txt estää sen).
 - `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinon linkeistä ylimpänä on versaalina
-  *TIETOPANKKI* (`luin/tietopankki.html`: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
-  linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään tietopankin listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
+  *LUiN-OPISTO* (`luin/opisto.html`, sivun nimi *LUiN-opisto*: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
+  linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään LUiN-opiston listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
   sanat ovat käyttäjän: älä siloittele. Kun käyttäjälle näkyvä toiminta muuttuu, tarkista ne. Vanha HTML-ohje on tusina-tavarassa.
   Ei `luin/tekstit/`-kansioon (robots.txt).
 - Kehittäjän opas ei ole julkisessa repossa eikä Luinissa (käyttäjän päätös). Kun toiminta muuttuu, päivitä opas tusina-radassa.
@@ -311,7 +311,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   ja sitten koko tiedostona: älä ohita todennusta. Merkintä, jota ei voi kirjoittaa muuttamatta tekstiä tai jonka kohtaa ei löydy, menee
   tiedoston loppuun eikä katoa. Testi `imurointi-testi.js`.
 - `luin/kehitys/logo.js` tulostaa logon SVG:n, joka on kopioitu seitsemään sivuun (luin.html, Latomo, Latomon ohje,
-  tietosuoja, palaute, tuetut sivustot, tietopankki). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
+  tietosuoja, palaute, tuetut sivustot, LUiN-opisto). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
   i:n piste on Lukimeen-salmiakki (`glis()`:n `ontto`): `kuvake.svg`:n mittasuhteet, kärki versaalien
   korkeudella, ja ulkoreunan koillissärmä jatkuu glissandoviivan yläreunaksi. Viiva on ruostetta N:n vinoviivaan asti ja kulkee N:n
   takaa (`vaijeri`; `'eteen'` toimii myös); N:n alta loppupisteeseen musteella. Loppupiste on
