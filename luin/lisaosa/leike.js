@@ -17443,7 +17443,8 @@
       if (tag === 'note') {
         const v = document.createElement('div'); v.append(...lapset());
         const t = muunna(irrota([v]).innerHTML, 'inlined').trim();
-        if (!t) return [];
+        // Pelkkä numero (Murrayn Ilias: Loebin viitemerkki 1 ilman viitteen tekstiä) ei ole huomautus.
+        if (!t || /^\d{1,3}$/.test(t)) return [];
         const tunnus = etu + (++laskuri);
         maar.push(maaritelma(tunnus, t));
         return [merkki(tunnus)];
@@ -17454,13 +17455,18 @@
         // Puheenvuoron tai kappaleen raja kappaleen sisällä (Burnetin kreikassa jokainen vuoro): kappaleenvaihdoksi alla.
         if (/^para$/i.test(u || '')) { const k = document.createElement('span'); k.dataset.psk = '1'; return [k]; }
         if (u === 'section' || u === 'card') { const s = document.createElement('sup'); s.textContent = viite(nn); s.dataset.ps = '1'; return [s, document.createTextNode(' ')]; }
+        // Painetun laitoksen rivi proosakäännöksessä (Murrayn Ilias: fulfillment,<milestone unit="line"/>from) on sanaväli.
+        if (/^line$/i.test(u || '')) return [document.createTextNode(' ')];
         return [];
       }
       if (tag === 'title') { const em = document.createElement('em'); em.append(...lapset()); return [em]; }
       if (tag === 'lb') return [document.createTextNode(' ')];
       if (tag === 'pb') return [];
       if (tag === 'gap') return [document.createTextNode('…')];
-      if (tag === 'del') return [];
+      // Toimittajan poisto ja lisäys painetun laitoksen merkein (Teubner): [poistettu] ja ⟨lisätty⟩. Poiston sisällä voi
+      // olla apparaatin huomautus (de Finibus: sapientia, om. cod. Eliens.), joten sisältö luetaan kuten muu teksti.
+      if (tag === 'del') return [document.createTextNode('['), ...lapset(), document.createTextNode(']')];
+      if (tag === 'add') return [document.createTextNode('⟨'), ...lapset(), document.createTextNode('⟩')];
       return lapset();
     }
     const uusiKpl = () => { kpl = document.createElement('p'); el.appendChild(kpl); return kpl; };
