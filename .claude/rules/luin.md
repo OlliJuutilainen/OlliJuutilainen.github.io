@@ -70,8 +70,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   käyttäjän (myös iA Writerin, MarkTextin, Typoran ja Obsidianin esittely; poikkeus Latomon ohjeen iA Writer -linjaan).
   Verkko-osoitteet ovat paljaina sulkeissa, koska verkkolinkit ovat lukimessa oletuksena pois ja linkkiteksti näkyisi ilman osoitetta.
   Ei `luin/tekstit/`-kansioon (robots.txt estää sen).
-- `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa, pinon linkit *Pikaohje* (ylempänä) ja *Pitkä ohje*
-  (`#u=`; käyttäjän päätös). Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
+- `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinossa on *Pikaohje* ja sen alla versaalina
+  *TIETOPANKKI* (`luin/tietopankki.html`: pikaohje, pitkä ohje ja *Mikä on Markdown*); pitkään ohjeeseen ei ole pinosta suoraa
+  linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään tietopankin listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
   sanat ovat käyttäjän: älä siloittele. Kun käyttäjälle näkyvä toiminta muuttuu, tarkista ne. Vanha HTML-ohje on tusina-tavarassa.
   Ei `luin/tekstit/`-kansioon (robots.txt).
 - Kehittäjän opas ei ole julkisessa repossa eikä Luinissa (käyttäjän päätös). Kun toiminta muuttuu, päivitä opas tusina-radassa.
@@ -291,8 +292,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `data-b`-lohko on sivuilla tasan kerran. Kirjoittimessa ligatuurin jälkimmäinen merkki saa leveydettömän laatikon (kuuluu sanaan),
   sanan mitattu leveys on merkkiväliä (Tc) ja sanaväli venytetty välilyönti (Tz), jotta tasattu rivi pysyy tekstinpoiminnassa koossa.
   PDF:ssä ei ole merkintöjä (kuten .md:ssä). Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
-- `luin/kehitys/logo.js` tulostaa logon SVG:n, joka on kopioitu kuuteen sivuun (luin.html, Latomo, Latomon ohje,
-  tietosuoja, palaute, tuetut sivustot). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
+- `luin/kehitys/logo.js` tulostaa logon SVG:n, joka on kopioitu seitsemään sivuun (luin.html, Latomo, Latomon ohje,
+  tietosuoja, palaute, tuetut sivustot, tietopankki). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
   i:n piste on Lukimeen-salmiakki (`glis()`:n `ontto`): `kuvake.svg`:n mittasuhteet, kärki versaalien
   korkeudella, ja ulkoreunan koillissärmä jatkuu glissandoviivan yläreunaksi. Viiva on ruostetta N:n vinoviivaan asti ja kulkee N:n
   takaa (`vaijeri`; `'eteen'` toimii myös); N:n alta loppupisteeseen musteella. Loppupiste on
@@ -648,6 +649,12 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - Uusi oletus koskee vain ensikäyttöä. Tallennettuja asetuksia muutetaan vain kerran, `aset.av`-numeron avulla. Tallennetut asetukset ohittavat OLETUKSEN, joten päätetty oletus ei näy vanhalla käyttäjällä ilman `av`-siirtoa. Muuttaessasi oletusta nosta `av` ja siirrä.
 
 ### Markdown-konventiot (opas 3)
+
+- **Luku on iso jakso** (käyttäjän sääntö, md.js `laske` ja `kohdiksi`, opas 3.2): yksi otsikkotaso on osio, ellei jaksoissa ole hyvin
+  paljon tekstiä (`LUKU_YKSIN`); kahdesta tasosta lyhyet ylimmät jaksot (`LUKU_PITUUS`) ovat osio ja kohta, pitkät luvut luku ja osio,
+  ja pitkien lukujen lyhyet alaotsikot (`OSIO_PITUUS`) kohtia; kolme tasoa on luku, osio ja kohta. Mitataan varsinaisten jaksojen
+  (ei sivuseikkoja) mediaanina. Vanhat säännöt menevät edelle: artikkeli ja yli 10 ylintä otsikkoa (osio ja kohta), pykälät, iso
+  kirjallisuus. Sama koskee Luinin omia tekstejä: ohjeet kirjoitetaan `##`-otsikoin, ja md.js päättää tason.
 
 - **Käyttäjän omat konventiot menevät yleisen Markdownin edelle**: otsikkolohko (`#`, kursiivi alaotsikko, tietorivit
   `<br>`:llä), `luku-2-1`-tunnisteet, numeroimaton `###` versaalikursiivina (`.caps`), alaviitteet sivuhuomioiksi,

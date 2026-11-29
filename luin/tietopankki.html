@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Tietopankki – LUiN.HTML</title>
+<link rel="icon" href="kuvakkeet/32.png" sizes="32x32">
+<link rel="icon" href="kuvakkeet/kuvake.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="kuvakkeet/180.png">
+<meta property="og:title" content="Tietopankki – LUiN.HTML">
+<meta property="og:image" content="https://ollijuutilainen.github.io/luin/kuvakkeet/jako-logo-tumma-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LUiN.HTML">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+  Tietopankki: lukimen ohjeet ja taustatekstit listana (käyttäjän päätös), pinon linkki TIETOPANKKI Pikaohjeen alla.
+  Tekstit avautuvat lukimeen (#u=) kuten pinon Pikaohje. Uusi lukimen oma teksti lisätään tähän listaan.
+  Rakenne ja tyylit kuten tietosuoja.html:ssä.
+-->
+<script>
+  try {
+    var a = JSON.parse(localStorage.getItem('luin-asetukset') || 'null');
+    var tumma = a ? a.teema === 'tumma' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.teema = tumma ? 'tumma' : 'vaalea';
+  } catch (e) {}
+</script>
+<style>
+  @font-face { font-family: Literata; src: url(fontit/literata.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap; }
+  :root {
+    --paperi: #faf5ea; --muste: #231c14; --harmaa: #67553f; --viiva: #cbb99c;
+    --ruoste: #8c5426; --okra: #b07a16;
+    --antiikva: Literata, Georgia, "Noto Serif", "Droid Serif", serif;
+  }
+  :root[data-teema="tumma"] {
+    --paperi: #120e0b; --muste: #ebdfca; --harmaa: #b09b7e; --viiva: #4b3e2f;
+    --ruoste: #b8794a; --okra: #d4a443;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paperi); color: var(--muste); font: 17px/1.55 var(--antiikva); overflow-wrap: break-word; }
+  main { max-width: 40rem; margin: 0 auto; padding: 24px 16px 40px; }
+  a { color: var(--ruoste); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--ruoste); outline-offset: 2px; }
+  a.koti { color: inherit; display: inline-block; }
+  svg.logo { display: block; height: 56px; width: auto; fill: currentColor; overflow: visible; margin: 4px 0 18px 2px; }
+  /* Pinomerkki (käyttäjän valinta 12.11.2026, luonnos *Ulkoneva*; ennen pirtti ja harjasalmiakki): kolmen kirjan pino.
+     Vaakapaikka on sama kuin kellarin veivihyllystön pinomerkillä eli pinon asetuskiekon vasemmalla puolella (käyttäjän pyyntö
+     12.11.2026): oikea reuna 44 px pinon 40rem-palstan sisäreunasta; kaava toimii myös Latomon 44rem-palstassa.
+     Pystysuunnassa musteen alareuna on logon loppupisteen alakärjen tasolla kuten ennen pirtin lattiaviiva ja kuten
+     kellarin veivihyllystössä (käyttäjän pyyntö 12.11.2026): kärki 24 + 4 + 56 · 110,48/138 = 72,83 px sivun yläreunasta, musteen
+     alareuna 36,58 px svg:n yläreunasta (viewBoxin y 21,95), joten svg 72,83 − 36,58 = 36,25 px ja laatikko (padding 2 px) 34,25 px; musteen oikea reuna ennallaan. Merkki on 40 px (suurennettu 12.11.2026 toisen kerran, ennen 28 px ja 22 px); viivan paksuus pysyi 1,05 px:ssä (0,9 viewBoxin yksikköä). */
+  main { position: relative; }
+  a.kotimerkki { position: absolute; top: 34.25px; right: calc(63.73px + (100% - min(40rem, 100%)) / 2); width: 40px;
+    height: 40px; padding: 2px; color: var(--harmaa); }
+  a.kotimerkki svg { display: block; width: 40px; height: 40px; overflow: visible; }
+  a.kotimerkki .k { fill: none; stroke: currentColor; stroke-width: .9; stroke-linejoin: miter; }
+  h1 { font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; margin: 0 0 6px; }
+  .johdanto { color: var(--harmaa); margin: 0 0 8px; font-size: .95rem; }
+  /* Tekstit: nimi linkkinä, alla sen oma alaotsikko tai nimen jatko himmeänä kursiivina. */
+  ul.pankki { list-style: none; margin: 22px 0 12px; padding: 0; }
+  ul.pankki li { margin: 0 0 16px; }
+  ul.pankki .kuvaus { display: block; color: var(--harmaa); font-size: .9rem; font-style: italic; }
+  .foot { margin: 0; padding: 0 16px 22px; text-align: center; color: var(--harmaa); font-size: .64rem; letter-spacing: .16em; }
+  /* ©: suora salmiakki, jonka sisällä Literatan oman ©-merkin C fonttiyksikköinä (käyttäjän pyyntö 29.10.2026);
+     keskikohta versaalin keskilinjalla. */
+  .foot svg { width: 1.4em; height: 1.1em; vertical-align: -.2em; margin-right: .15em; overflow: visible; fill: currentColor; }
+  .foot .k { fill: none; stroke: currentColor; stroke-width: 58; }
+</style>
+</head>
+<body>
+<main>
+  <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Pinoon" title="Pinoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
+  <h1>Tietopankki</h1>
+  <p class="johdanto">Lukimen ohjeet ja taustatekstit. Ne avautuvat lukimeen kuten mikä tahansa teksti.</p>
+  <ul class="pankki">
+    <li><a href="../luin.html#u=luin/pikaohje.md">Pikaohje</a>
+      <span class="kuvaus">Alkuun pääsemiseen välttämätön</span></li>
+    <li><a href="../luin.html#u=luin/kayttoohje.md">Pitkä ohje</a>
+      <span class="kuvaus">Pino, lukeminen, latomo ja lukimeen-lisäosa</span></li>
+    <li><a href="../luin.html#u=luin/mika-on-markdown.md">Mikä on Markdown</a>
+      <span class="kuvaus">ja miksi se on lukimen kannalta olennainen käsite?</span></li>
+  </ul>
+</main>
+<p class="foot"><svg viewBox="-700 -550 1400 1100" role="img" aria-label="©"><path class="k" d="M0 -607 L607 0 L0 607 L-607 0Z"/><path transform="scale(1.1)" d="M24 206.5Q-41 206.5 -84 177.5Q-127 148.5 -148.5 101Q-170 53.5 -170 -0.5Q-170 -65.5 -145.5 -111.5Q-121 -157.5 -79 -182Q-37 -206.5 15 -206.5Q47 -206.5 71.5 -195.5Q96 -184.5 106 -175.5L111 -207.5H142L164 -75.5L124 -68.5Q108 -118.5 82.5 -139Q57 -159.5 16 -159.5Q-14 -159.5 -38 -141Q-62 -122.5 -75.5 -87Q-89 -51.5 -89 -1.5Q-89 30.5 -80.5 59Q-72 87.5 -56.5 109.5Q-41 131.5 -19 144Q3 156.5 30 156.5Q68 156.5 93 141Q118 125.5 143 96.5L171 123.5Q154 145.5 133.5 164.5Q113 183.5 86.5 195Q60 206.5 24 206.5Z"/></svg> TUSINASOFT 2026</p>
+</body>
+</html>

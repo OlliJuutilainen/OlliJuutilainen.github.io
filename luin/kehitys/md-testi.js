@@ -97,7 +97,9 @@ sama('tutkielma: Kirjallisuus alalukuna', k.toc.filter(t => t.alas).map(t => t.l
 
 // Sivuseikkojen pääluvut (käyttäjän pyyntö 29.10.2026): vain tukevalla päälukurungolla.
 {
-  const proosa = n => Array.from({ length: n }, (_, i) => 'Leipätekstiä, jossa on asiaa ' + i + ' ja jatkoa niin, että kappale on proosaa eikä lyhyt rivi. '.repeat(4)).join('\n\n');
+  // Kappale (noin 9 400 merkkiä) ja kirjallisuus ovat 36-kertaisia, jotta jaksot ovat lukuja (md.js LUKU_PITUUS, kahdesta kappaleesta
+  // LUKU_YKSIN) ja kirjallisuuden osuus on ennallaan.
+  const proosa = n => Array.from({ length: n }, (_, i) => ('Leipätekstiä, jossa on asiaa ' + i + ' ja jatkoa niin, että kappale on proosaa eikä lyhyt rivi. '.repeat(4)).repeat(36)).join('\n\n');
   const luku = (ots, n) => '## ' + ots + '\n\n' + proosa(n) + '\n\n';
   const tasot = md => M.parse(md).toc.map(t => t.lvl + (t.alas ? '*' : '') + ' ' + t.text).join(' | ');
   const sep = '# T\n\n' + luku('1. Johdanto', 4) + luku('2. Teoria', 6) + '### 2.1 Osa\n\n' + proosa(2) + '\n\n' + luku('3. Kritiikki', 5) +
@@ -112,7 +114,7 @@ sama('tutkielma: Kirjallisuus alalukuna', k.toc.filter(t => t.alas).map(t => t.l
   sama('ylin taso: kolme tasoa pysyy', tasot(monta(11).replace('## 2. L2\n', '## 2. L2\n\n### 2.1 A\n\n#### 2.1.1 B\n')).split(' | ').slice(0, 2).join(' | '), '1 1. L1 | 1 2. L2');
   // Iso kirjallisuusosio luvuksi (käyttäjän sääntö 7.11.2026): ≥ 25 % otsikosta tekstin loppuun.
   const kohta = 'Kant, I. (1785). *Grundlegung zur Metaphysik der Sitten*. Riga: Hartknoch, Johann Friedrich.\n\n';
-  const bibOsa = k => '## Bibliography\n\n### Primary\n\n' + kohta.repeat(k) + '### Secondary\n\n' + kohta.repeat(k) + '## Other Internet Resources\n\n- [A](https://a.org)\n';
+  const bibOsa = k => '## Bibliography\n\n### Primary\n\n' + kohta.repeat(36 * k) + '### Secondary\n\n' + kohta.repeat(36 * k) + '## Other Internet Resources\n\n- [A](https://a.org)\n';
   const lopputasot = md => M.parse(md).toc.map(t => t.lvl + (t.alas ? '*' : '') + (t.laskettu ? 'L' : '') + ' ' + t.text).slice(-5).join(' | ');
   sama('iso kirjallisuus: pieni pysyy osiona', lopputasot(monta(11).replace(/## Bibliography[^]*$/, '') + bibOsa(5)),
     '2L 11. L11 | 2L Bibliography | 3L Primary | 3L Secondary | 2L Other Internet Resources');
@@ -120,7 +122,7 @@ sama('tutkielma: Kirjallisuus alalukuna', k.toc.filter(t => t.alas).map(t => t.l
     '2L 11. L11 | 1 Bibliography | 2 Primary | 2 Secondary | 2L Other Internet Resources');
   sama('iso kirjallisuus: sivuseikkojen alennus perutaan', lopputasot('# T\n\n' + [1, 2, 3, 4].map(i => luku(i + '. L' + i, 1)).join('') + bibOsa(5)),
     '1 4. L4 | 1 Bibliography | 2 Primary | 2 Secondary | 2* Other Internet Resources');
-  tulos('iso kirjallisuus: h2 ja p.bib', (h => h.includes('<h2 id="bibliography"') && h.includes('<h3 id="primary"') && lkm(h, /class="bib"/g) === 20)(M.parse(monta(11).replace(/## Bibliography[^]*$/, '') + bibOsa(10)).html));
+  tulos('iso kirjallisuus: h2 ja p.bib', (h => h.includes('<h2 id="bibliography"') && h.includes('<h3 id="primary"') && lkm(h, /class="bib"/g) === 720)(M.parse(monta(11).replace(/## Bibliography[^]*$/, '') + bibOsa(10)).html));
   const sd = M.parse(sep);
   tulos('sivuseikat: kirjallisuusluettelo säilyy', lkm(sd.html, /class="bib"/g) === 1 && sd.html.includes('<h3 id="bibliography" class="sec caps"') && sd.html.includes('<h4 id="primary" class="sec caps"'));
   sama('sivuseikat: lyhyt numeroimaton linkkiosio', tasot('# T\n\n' + luku('1. A', 3) + luku('2. B', 3) + luku('3. C', 3) + '## Linkit\n\n- [x](https://x.fi)\n'),
@@ -135,8 +137,27 @@ sama('tutkielma: Kirjallisuus alalukuna', k.toc.filter(t => t.alas).map(t => t.l
     '1 1. A | 1 2. B | 1 3. C | 1 Liitteet | 1 Kirjallisuus');
   sama('sivuseikat: keskellä ei alenneta', tasot('# T\n\n' + luku('1. A', 3) + luku('Kiitokset', 1) + luku('2. B', 3) + luku('3. C', 3)),
     '1 1. A | 1 Kiitokset | 1 2. B | 1 3. C');
-  sama('sivuseikat: numeroimattomat lyhyet luvut (runot) pysyvät', tasot('# T\n\n' + ['Syksy', 'Talvi', 'Kevät', 'Kesä'].map(x => '## ' + x + '\n\nLyhyt rivi\\\ntoinen rivi\n\n').join('')),
-    '1 Syksy | 1 Talvi | 1 Kevät | 1 Kesä');
+  // Lyhyet runot eivät ole sivuseikkoja; lyhyinä jaksoina ne ovat osioita (luku on iso jakso).
+  sama('sivuseikat: numeroimattomat lyhyet luvut (runot) pysyvät, osioina', tasot('# T\n\n' + ['Syksy', 'Talvi', 'Kevät', 'Kesä'].map(x => '## ' + x + '\n\nLyhyt rivi\\\ntoinen rivi\n\n').join('')),
+    '2 Syksy | 2 Talvi | 2 Kevät | 2 Kesä');
+}
+// Luku on iso jakso (käyttäjän sääntö): yksitasoinen lyhyt → osiot, pitkä → luvut; kaksitasoinen lyhyt → osiot ja kohdat,
+// pitkät luvut ja lyhyet alaotsikot → luvut ja kohdat, molemmat pitkiä (tutkielma) → luvut ja osiot; kolme tasoa pysyy.
+{
+  const pk = n => 'Jaksossa on asiaa ja jatkoa. '.repeat(Math.ceil(n / 29));
+  const tt = md => { const r = M.parse(md); return r.toc.map(t => t.lvl + (t.laskettu ? 'L' : '') + (t.kohdiksi ? 'K' : '') + (t.alas ? '*' : '')).join(' ') + ' ' + (r.tasoSyy || '') + (r.kohdiksi ? 'kohdiksi' : ''); };
+  const yksi = n => '# T\n\n' + [1, 2, 3].map(i => '## ' + i + '. Jakso\n\n' + pk(n) + '\n\n').join('');
+  sama('luku isona: yksitasoinen lyhyt → osiot', tt(yksi(3000)), '2L 2L 2L lyhyt');
+  sama('luku isona: yksitasoinen pitkä → luvut', tt(yksi(13000)), '1 1 1 ');
+  const kaksi = (nl, no) => '# T\n\n' + [1, 2, 3].map(i => '## ' + i + '. Luku\n\n' + pk(nl) + '\n\n### ' + i + '.1 Ala\n\n' + pk(no) + '\n\n### ' + i + '.2 Ala\n\n' + pk(no) + '\n\n').join('');
+  sama('luku isona: kaksitasoinen lyhyt → osiot ja kohdat', tt(kaksi(1000, 1000)), '2L 3L 3L 2L 3L 3L 2L 3L 3L lyhyt');
+  sama('luku isona: pitkät luvut, lyhyet alaotsikot → luvut ja kohdat', tt(kaksi(9000, 600)), '1 3K 3K 1 3K 3K 1 3K 3K kohdiksi');
+  sama('luku isona: tutkielman mittaiset → luvut ja osiot', tt(kaksi(2000, 3000)), '1 2 2 1 2 2 1 2 2 ');
+  tulos('luku isona: kohdat ovat h4', /<h4 id="luku-1-1"/.test(M.parse(kaksi(9000, 600)).html));
+  sama('luku isona: kolme tasoa pysyy', tt('# T\n\n## 1. A\n\nx\n\n### 1.1 B\n\ny\n\n#### 1.1.1 C\n\nz\n'), '1 2 3 ');
+  const po = M.parse(lue('../pikaohje.md')), ko = M.parse(lue('../kayttoohje.md'));
+  tulos('luku isona: pikaohjeessa vain osioita', po.toc.length > 5 && po.toc.every(t => t.lvl === 2), po.toc.map(t => t.lvl).join(''));
+  sama('luku isona: käyttöohjeessa luvut, osiot ja kohdat', [1, 2, 3].map(l => ko.toc.filter(t => t.lvl === l).length).join(' '), '17 83 3');
 }
 sama('tutkielma: tiedot', [k.title, k.sub, k.author, k.year].join(' | '), 'KANT JA ELÄINETIIKKA | Muulajisten arvokkuutta etsimässä | Olli Juutilainen | 2026');
 sama('tutkielma: viite etukentästä', k.viite, 'Juutilainen, Olli (2026). *Kant ja eläinetiikka: Muulajisten arvokkuutta etsimässä*. Uskonnonfilosofian kandidaatintutkielma. Helsingin yliopisto.');
@@ -362,7 +383,7 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
   sama('pykälät ilman yläotsikoita', ptoc('# CM\n\n## § 1. A\n\n' + hus(10) + '\n\n## § 2. B\n\n' + hus(10)), '3p § 1 | 3p § 2');
   sama('pykälät: kolmekymmentä lyhyttä numeroitua ilman yläotsikoita', ptoc('# P\n\n' + Array.from({ length: 30 }, (x, i) => '## ' + (i + 1) + '. Teema\n\n' + hus(10)).join('\n\n')).split(' | ')[0], '3p 1');
   sama('pykälät: neljätoista lyhyehköä numeroitua jaksoa (Beauvoir) ovat osioita (yli 10 lukua), eivät pykäliä', ptoc('# A\n\n' + Array.from({ length: 14 }, (x, i) => '## ' + (i + 1) + '. Teema\n\n' + hus(10)).join('\n\n')).split(' | ').slice(0, 3).join(' | '), '2 1 | 2 2 | 2 3');
-  sama('pykälät: lyhyen artikkelin viisi jaksoa ennallaan', ptoc('# A\n\n' + Array.from({ length: 5 }, (x, i) => '## ' + (i + 1) + '. Teema\n\n' + hus(10)).join('\n\n')), '1 1 | 1 2 | 1 3 | 1 4 | 1 5');
+  sama('pykälät: lyhyen artikkelin viisi jaksoa eivät ole pykäliä (lyhyinä osioita)', ptoc('# A\n\n' + Array.from({ length: 5 }, (x, i) => '## ' + (i + 1) + '. Teema\n\n' + hus(10)).join('\n\n')), '2 1 | 2 2 | 2 3 | 2 4 | 2 5');
   sama('pykälät: pitkät luvut osien yli ovat lukuja', ptoc('# K\n\n## Part I\n\n### 1 C\n\n' + hus(80) + '\n\n### 2 C\n\n' + hus(80) + '\n\n## Part II\n\n### 3 C\n\n' + hus(80)), '1 Part I | 2 1 | 2 2 | 1 Part II | 2 3');
   // Paikannin pykälän tarkkuudella (käyttäjän sääntö 6.11.2026): luvun alku 4.0.0 kolmitasoisessa, 4.0 kaksitasoisessa;
   // luvuittain alusta alkava pykälä alaluvun paikalla (5.2), jatkuva yksinään (§ 88).
@@ -402,7 +423,7 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
 {
   const v = M.parse('# Blogi\n\n## [Ensimmäinen kirjoitus][1]\n\nTeksti.\n\n## [Toinen][kakkos]\n\nTeksti.\n\n## Ei [linkki][9]\n\nTeksti.\n\n[1]: https://blogi.example/1.html\n[kakkos]: https://blogi.example/2.html\n');
   sama('viitelinkki otsikossa: Sisälmys', v.toc.map(t => t.text + '#' + t.id).join(' | '), 'Ensimmäinen kirjoitus#ensimmainen-kirjoitus | Toinen#toinen | Ei [linkki][9]#ei-linkki-9');
-  tulos('viitelinkki otsikossa: otsikko on linkki', /<h2[^>]*><a href="https:\/\/blogi\.example\/1\.html">Ensimmäinen kirjoitus<\/a><\/h2>/.test(v.html), (v.html.match(/<h2[^>]*>.*?<\/h2>/) || [])[0]);
+  tulos('viitelinkki otsikossa: otsikko on linkki', /<h3[^>]*><a href="https:\/\/blogi\.example\/1\.html">Ensimmäinen kirjoitus<\/a><\/h3>/.test(v.html), (v.html.match(/<h3[^>]*>.*?<\/h3>/) || [])[0]);
 }
 
 // Välimuistin ohitus (29.10.2026: selain piti vanhan md.js:n): sivujen ?v= on md.js:n SHA-1:n alku. Muutoksen jälkeen:
@@ -422,12 +443,14 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
 (function () {
   const ek = o => '---\noikeudet: ' + o + '\n---\n';
   const hs = h => (h.match(/<h[2-4][^>]*>[^<]*/g) || []).map(x => x.replace(/<h(\d)[^>]*>/, 'h$1 ')).join(' | ');
+  // Luvuissa ja osioissa pitkä kappale P, jotta ne ovat lukuja ja osioita (md.js LUKU_YKSIN, OSIO_PITUUS).
+  const P = 'Kappaleessa on asiaa ja jatkoa. '.repeat(420);
   const tap = [
     ['ei otsikoita → kohta', '# T\n\nKappale.\n', 'h4 Tekijänoikeudet'],
-    ['pelkät luvut → luku', '# T\n\n## Yksi\n\nA.\n\n## Kaksi\n\nB.\n', 'h2 Yksi | h2 Kaksi | h2 Tekijänoikeudet'],
+    ['pelkät luvut → luku', '# T\n\n## Yksi\n\n' + P + '\n\n## Kaksi\n\n' + P + '\n', 'h2 Yksi | h2 Kaksi | h2 Tekijänoikeudet'],
     ['pelkät osiot → osio', '# T\n\n### Yksi\n\nA.\n\n### Kaksi\n\nB.\n', 'h3 Yksi | h3 Kaksi | h3 Tekijänoikeudet'],
-    ['luvut ja osiot → kohta', '# T\n\n## Yksi\n\nA.\n\n### Ala\n\nB.\n', 'h2 Yksi | h3 Ala | h4 Tekijänoikeudet'],
-    ['pelkät luvut ja kirjallisuus → kohta', '# T\n\n## Yksi\n\nA.\n\n## Kirjallisuus\n\nKant, Immanuel (1781). *KrV*.\n', 'h2 Yksi | h2 Kirjallisuus | h4 Tekijänoikeudet']
+    ['luvut ja osiot → kohta', '# T\n\n## Yksi\n\n' + P + '\n\n### Ala\n\n' + P + '\n', 'h2 Yksi | h3 Ala | h4 Tekijänoikeudet'],
+    ['pelkät luvut ja kirjallisuus → kohta', '# T\n\n## Yksi\n\n' + P + '\n\n## Kirjallisuus\n\nKant, Immanuel (1781). *KrV*.\n', 'h2 Yksi | h2 Kirjallisuus | h4 Tekijänoikeudet']
   ];
   tap.forEach(([nimi, md, odotus]) => {
     const r = M.parse(ek('CC BY 4.0') + md), r0 = M.parse(md);
