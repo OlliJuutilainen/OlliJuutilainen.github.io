@@ -160,7 +160,7 @@ const ANDROID = /Android/i.test(navigator.userAgent);
 async function laheta(avaa, posti, lataa) {
   $('lukimeen').disabled = $('latomoon').disabled = $('lataa').disabled = $('soita').disabled = true;
   const taustalla = !!lataa && !ANDROID;
-  // Sarja (Perseuksen kirjat erikseen): ensimmäinen on md, muut sarjassa; Latomo latoo ne ja lukin tuo ne erillisinä.
+  // Sarja (Perseuksen kirjat erikseen): ensimmäinen on md, muut sarjassa; Latomo latoo ne ja luin tuo ne erillisinä.
   const sarja = !valittu() && leike.sarja ? leike.sarja.slice(1).map(x => x.md) : null;
   await api.storage.local.set({ odottaa: { md: valittu() ? leike.valinta : leike.koko, sarja, avaa, posti, lataa: !!lataa, taustalla, aika: Date.now() } });
   await api.tabs.create({ url: LATOMO, active: !taustalla });

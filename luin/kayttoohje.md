@@ -175,12 +175,12 @@ Imurointiasetuksissa on jakoviivan erottamina kaksi osaa.
 
 **TEKSTI** koskee kohtaa *.md*:
 
-- **Markdown** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti** antaa .txt-tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä lukin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
+- **Markdown** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti** antaa .txt-tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä luin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
 - **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna. Jos alleviivausta ei voi kirjoittaa Markdowniin muuttamatta tekstiä (esimerkiksi koodilohkossa tai etukentästä syntyvissä tiedoissa) tai sen kohtaa ei enää löydy, se on lainauksena tiedoston lopussa, ja latauksen ilmoitus kertoo, montako merkintää siellä on.
 
 **PDF** koskee kohtaa *PDF*:
 
-- **Formaatti**: *A5* (oletus), *A4* tai *Sähköpaperi 10,3″*, joka on 10,3 tuuman sähköpaperilaitteen ruudun kokoinen (157 × 209,5 mm), joten sivu täyttää ruudun ilman skaalausta.
+- **Formaatti**: *A5* (oletus), *A4* tai *Sähköpapyros (10,3″)*, joka on 10,3 tuuman sähköpaperilaitteen ruudun kokoinen (157 × 209,5 mm), joten sivu täyttää ruudun ilman skaalausta.
 - **Tekstikoko** 8–12 pistettä, oletuksena 9. Alaviitteet ja sivun otsakkeet seuraavat sitä. Rivi on enintään noin 70 merkin mittainen: pienellä tekstillä tai leveällä sivulla sivumarginaalit kasvavat.
 - **Mustavalko** tai **Väri** (oletus). Mustavalkoisessa PDF:ssä kaikki on mustaa valkoisella: teksti, alaviitteet, otsakkeet ja viivat, ilman harmaasävyjä. Se sopii mustavalkotulostimelle ja sähköpaperille.
 

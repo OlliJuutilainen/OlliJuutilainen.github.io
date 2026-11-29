@@ -95,4 +95,4 @@ Obsidianin yksi merkittävä vahvuus on sen laaja käyttöjärjestelmätuki ja h
 
 ---
 
-Kaikki tämä on kuitenkin vapaaehtoista. Latomo ottaa vastaan pelkän tekstin mistä tahansa ohjelmasta, ja lukin lukee sen. Markdown vain tekee lopputuloksesta kauniimman.
+Kaikki tämä on kuitenkin vapaaehtoista. Latomo ottaa vastaan pelkän tekstin mistä tahansa ohjelmasta, ja luin lukee sen. Markdown vain tekee lopputuloksesta kauniimman.

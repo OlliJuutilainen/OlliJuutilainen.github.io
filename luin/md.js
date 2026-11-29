@@ -672,7 +672,7 @@
     return { laji: laji, teksti: TILA[laji][0] + pv + '.', osoite: /^https?:\/\/\S+$/i.test(u) ? u : '', osoiteSana: TILA[laji][1] };
   }
   /* Luinin huomautus (sama kierros, käyttäjän pyyntö: omat rajat tiedostava muoto): lisäosa merkitsee hakasulkeisiin suomeksi sen,
-     mitä lukin ei näytä (\[kaava\] tekstissä, \[Kaava (3) on lähteessä kuvana.\], kuvatekstin perässä \[Taulukko on lähteessä
+     mitä luin ei näytä (\[kaava\] tekstissä, \[Kaava (3) on lähteessä kuvana.\], kuvatekstin perässä \[Taulukko on lähteessä
      kuvana.\], koneluetun tekstin alussa \[Teksti on lähteessä koneluettu …\]). Tunnistus: suojatut hakasulkeet ja Luinin
      sanasto (kaava tai lähte-sana), muuten hakasulkeet ovat tekstiä. → span.huom (harmaa kursiivi kuten [kuva]); kokonaan
      huomautuksesta koostuva kappale on p.huom. */
