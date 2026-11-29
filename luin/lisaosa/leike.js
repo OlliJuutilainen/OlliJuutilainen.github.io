@@ -18329,6 +18329,29 @@
       }
       if (k.tunnus === '-') a.remove(); else a.replaceWith(merkki(k.tunnus));
     });
+    // Sivuryhmän otsikko (Quintilianus: Chapters 1‑3) on Thayerin sivutusta, ei teoksen jako: pois, ja sivun luvut, joilla ei ole
+    // omaa otsikkoa (luvun numero kappaleen alussa, edellä ei otsikkoa), otsikoiksi samalle tasolle (Chapter 1); pykälä 1 pois.
+    const lukuAlut = [];
+    const ryhmaOts = el.querySelector('a.chapter') && [...el.querySelectorAll('h2, h3, h4')].find(h => /^Chapters?\s+\d+(?:\s*[‑–-]\s*\d+)?$/i.test(lcOtsikko(h)));
+    if (ryhmaOts) {
+      const taso = ryhmaOts.tagName;
+      ryhmaOts.remove();
+      el.querySelectorAll('a.chapter').forEach(a => {
+        const p = a.parentElement, lapset = p ? [...p.childNodes] : [];
+        if (!p || p.tagName !== 'P' || lapset.slice(0, lapset.indexOf(a)).some(c => c.nodeType === 3 ? rivi(c.nodeValue) : c.nodeType === 1 && lcTeksti(c) && !c.matches('.pagenum') && !c.querySelector('.pagenum'))) return;
+        let ed = p.previousElementSibling;
+        while (ed && !lcTeksti(ed)) ed = ed.previousElementSibling;
+        if (ed && /^H[1-6]$/.test(ed.tagName)) return;
+        const h = d.createElement(taso);
+        h.textContent = 'Chapter ' + lcTeksti(a);
+        p.before(h);
+        let s = a.nextSibling;
+        a.remove();
+        while (s && s.nodeType === 3 && !rivi(s.nodeValue)) s = s.nextSibling;
+        if (s && s.nodeType === 1 && s.matches('a.sec') && lcTeksti(s) === '1') s.remove();
+        lukuAlut.push(p);
+      });
+    }
     // Luvut ja pykälät; luvun alun pykälä 1 pois.
     const luvut = [...el.querySelectorAll('a.chapter')].map(a => {
       const b = d.createElement('strong');
@@ -18347,6 +18370,8 @@
       if (s.nextSibling && s.nextSibling.nodeType === 3 && /^\S/.test(s.nextSibling.nodeValue)) s.after(' ');
     });
     lcSiivoa(el, d, englanti, true);
+    // Otsikoksi siirretyn luvun kappale alkaa ilman välilyöntiä (sivunumeron ja luvun numeron jäljiltä).
+    lukuAlut.forEach(p => { const w = d.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) { t.nodeValue = t.nodeValue.replace(/^\s+/, ''); if (t.nodeValue) break; } });
     // Luvun numeron ja tekstin väliin yksi välilyönti (lippulinkin ympäriltä jäi kaksi).
     luvut.forEach(b => {
       while (b.nextSibling && b.nextSibling.nodeType === 3 && !b.nextSibling.nodeValue.trim()) b.nextSibling.remove();
@@ -18474,6 +18499,17 @@
       const yd = await hae(oma.ylos);
       const k = lcKaantaja(yd, [teos, ens.h2, rm[1]].join(' '));
       if (k) tulos.suomentaja = kkKaantaja([k]);
+    } else if (!rm && !art && oma.ylos) {
+      // Ilman otsakkeen lausetta (Frontinus) Loeb-tiedot teoksen etusivun lauseesta: Both the Latin text and the English
+      // translation are those of the Loeb edition, 1925 by Charles E. Bennett. Vain käännöksestä puhuva lause kelpaa.
+      const yd = await hae(oma.ylos), b = yd && yd.body && yd.body.cloneNode(true);
+      if (b) b.querySelectorAll('script, style, table.header, table.headerbox, table.footer').forEach(x => x.remove());
+      const lm = b && /\btranslations?\b[^.]{0,80}?\bof\s+the\s+Loeb\s+(?:Classical\s+Library\s+)?edition,?\s+((?:1[89]|20)\d\d)(?!\d)/i.exec(lcTeksti(b));
+      if (lm) {
+        tulos.sarja = 'Loeb Classical Library'; tulos.julkaistu = lm[1];
+        const k = lcKaantaja(yd, [teos, ens.h2].join(' '));
+        if (k) tulos.suomentaja = kkKaantaja([k]);
+      }
     }
     const pd = /The text is in the public domain\.?/i.exec(ot);
     if (pd) tulos.oikeus = { teksti: pd[0].replace(/\.?$/, '.'), lahde: location.origin + '/Thayer/E/HELP/Copyright/home.html' };
