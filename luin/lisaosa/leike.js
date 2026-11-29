@@ -6606,18 +6606,30 @@
      nav#toc (sisällys, tukijat ja Patreon) ja esimerkkiresepti kahdesti (.recipe.sidebar on leveän ruudun kopio). ttft:
      #EssayContents, otsake .HeroContainer (h1 ja .Subtitle: .Authors, .Date), kuvat (.PullRight, .HandheldsOnly), lopussa
      .Footer (kiitokset) jää. Otsake, sisällys ja kopiot pois. Matuschak pyytää tukea Patreonissa; mainoksia ei ole.
-     Mitattu 16.11.2026. */
+     Mitattu 16.11.2026.
+     Uudemmat pohjat: Next.js-essee (books) on sivupalkin jälkeen article > header h1 ja .PostBodyContainer; sivupalkissa on oma
+     header h1 (*Projects: tools for thought*), joten otsikko luetaan artikkelin otsakkeesta. Reunahuomautus on
+     span.MarginNoteContainer (tyhjä .MarginNoteMarker ja span.MarginNote), päiväys History-osion lauseesta *first published on
+     May 11, 2019* (muuten citation_publication_date), tekijä meta-tiedoista; uutiskirjelomake pois. Puheen litteraatio (hmwl):
+     article#Transcript, otsake sen edellä (p.Title, p.Subtitle *Andy Matuschak · May 8, 2024*, og:article:published_time) ja
+     väliotsikoiden perässä ankkurilinkki a.anchor *#*, joka pois. */
   const AM_KUUKAUDET = EN_KUUKAUDET;
   async function matuschak() {
     const am = /^(www\.)?andymatuschak\.org$/i.test(location.hostname), ttft = /^(www\.)?numinous\.productions$/i.test(location.hostname);
     if (!am && !ttft) return null;
     const runko = am ? document.querySelector('article') : document.querySelector('#EssayContents');
     if (!runko || !runko.querySelector('.sidenote, .marginnote, p')) return null;
+    const next = am && !!runko.querySelector('.PostBodyContainer'), puhe = am && runko.id === 'Transcript';
     const el = runko.cloneNode(true);
     el.querySelectorAll('header, nav, #toc, .recipe.sidebar, .HeroContainer, .DesktopOnly, .HandheldsOnly, img, figure, video, script, style, noscript, svg').forEach(x => x.remove());
+    if (next || puhe) {
+      el.querySelectorAll('.MailingListInterstitialContainer, form, a.anchor, .MarginNoteMarker').forEach(x => x.remove());
+      el.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => { const v = h.lastChild; if (v && v.nodeType === 3) v.nodeValue = v.nodeValue.replace(/\s+$/, ''); });
+      el.querySelectorAll('span.MarginNoteContainer').forEach(c => { const s = c.querySelector('span.MarginNote'); if (s) c.replaceWith(s); else c.remove(); });
+    }
     const maar = [];
     let n = 0;
-    el.querySelectorAll('span.sidenote, span.marginnote, aside.sidenote').forEach(s => {
+    el.querySelectorAll('span.sidenote, span.marginnote, aside.sidenote' + (next ? ', span.MarginNote' : '')).forEach(s => {
       const t = muunna(irrota([s.cloneNode(true)]).innerHTML, 'inlined').trim();
       const ed = s.previousSibling;
       if (ed && ed.nodeType === 3) ed.nodeValue = ed.nodeValue.replace(/\s+$/, '');
@@ -6629,6 +6641,18 @@
     el.querySelectorAll('p, div').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('br, hr, table')) x.remove(); });
     if (kkSanoja(el) < 100) return null;
     const t = sel => rivi((document.querySelector(sel) || {}).textContent);
+    if (next || puhe) {
+      const meta = n => rivi((document.querySelector('meta[name="' + n + '"], meta[property="' + n + '"]') || {}).content);
+      const ots = next ? rivi((runko.querySelector('header h1') || {}).textContent) : t('header .Title');
+      let pv = '';
+      if (next) {
+        const h = /first published on (\p{L}+) (\d{1,2}), (\d{4})/u.exec(rivi(runko.textContent)), k = h ? AM_KUUKAUDET.indexOf(h[1].toLowerCase()) : -1;
+        pv = k >= 0 ? h[3] + '-' + String(k + 1).padStart(2, '0') + '-' + h[2].padStart(2, '0') : meta('citation_publication_date');
+      } else pv = meta('og:article:published_time') || meta('citation_date');
+      return { html: irrota([el]).innerHTML, otsikko: ots || meta('og:title') || meta('citation_title'),
+        tekija: meta('author') || meta('og:article:author') || rivi((document.querySelector('header .Subtitle a') || {}).textContent),
+        sivusto: 'andymatuschak.org', julkaistu: /^\d{4}(-\d\d){0,2}$/.test(pv) ? pv : '', lahde: osoite, maar };
+    }
     const tekija = am ? t('header .author') : [...document.querySelectorAll('.Authors a')].map(a => rivi(a.textContent)).join(' & ') || t('.Authors').replace(/\s+and\s+/g, ' & ');
     const pv = am ? t('header .status') : t('.Date');
     const m = /(\p{L}+)\s+(\d{4})/u.exec(pv), k = m ? AM_KUUKAUDET.indexOf(m[1].toLowerCase()) : -1;
