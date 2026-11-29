@@ -65,7 +65,7 @@
     }
 
     /* Asennettu verkkosovellus käynnistyy tästä ilman #-osaa: silloin avataan laitteen oma tiedotus kuten paljaassa
-       säässä (tusinapaja.html): paneelin valittu salko, muuten viimeksi avattu sijaintilinkki. Paneelista vain t ja k. */
+       säässä (tusinapaja.html): viimeksi avattu sijaintilinkki, muuten paneelin valittu salko. Paneelista vain t ja k. */
     function storedParams(avain) {
       try {
         const p = new URLSearchParams(localStorage.getItem(avain) || '');
@@ -75,7 +75,7 @@
       } catch { return null; }
     }
 
-    const loc = readParams() || storedParams('tusinasaa.paneeli') || storedParams('tusinasaa.linkki');
+    const loc = readParams() || storedParams('tusinasaa.linkki') || storedParams('tusinasaa.paneeli');
     if (loc) {
       const frag = new URLSearchParams({ t: loc.t, k: loc.k }).toString();
       location.replace('./tusinapaja.html#' + frag);

@@ -388,16 +388,16 @@ let specialTitle = null;
    (kenttä lampo, oma-tusinasaa.html), kehityksessä myös ?lampo=tuntuu. */
 let FEELS_LIKE = q.get('lampo') === 'tuntuu';
 /* Viimeksi avattu sijaintilinkki talteen vain tälle laitteelle: asennettu verkkosovellus (index.html) ja paljas sää
-   avaavat tämän, kun laitteella ei ole paneelia. Avain ei lähde laitteelta. */
+   avaavat tämän. Avain ei lähde laitteelta. */
 const LINK_STORAGE_KEY = 'tusinasaa.linkki';
-/* Sää ilman linkkiä (ei #t/#k eikä kehityksen ?lat/?lon) avaa laitteen oman tiedotuksen: ensin paneelin (mää,
-   minun-tusinasaa.html) valitun salon, koska vain mää vaihtaa sitä, muuten viimeksi avatun katselulinkin. Paneelin
-   muistista vain t ja k: kirjoitusavain w ei tule osoiteriville. */
+/* Sää ilman linkkiä (ei #t/#k eikä kehityksen ?lat/?lon) avaa laitteella viimeksi avatun tiedotuksen; jos sellaista
+   ei ole, laitteen paneelin (mää, minun-tusinasaa.html) valitun salon. Paneelin muistista vain t ja k: kirjoitusavain
+   w ei tule osoiteriville. */
 (() => {
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));
   if (h.get('t') || h.get('k') || q.get('lat') != null || q.get('lon') != null) return;
   const lue = avain => { try { const p = new URLSearchParams(localStorage.getItem(avain) || ''); return (p.get('t') && p.get('k')) ? { t: p.get('t'), k: p.get('k') } : null; } catch { return null; } };
-  const oma = lue('tusinasaa.paneeli') || lue(LINK_STORAGE_KEY);
+  const oma = lue(LINK_STORAGE_KEY) || lue('tusinasaa.paneeli');
   if (oma) history.replaceState(history.state, '', location.pathname + location.search + '#' + new URLSearchParams(oma));
 })();
 
