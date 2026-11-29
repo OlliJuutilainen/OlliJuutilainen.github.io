@@ -1,6 +1,6 @@
 // Imuroi › PDF (luin/pdf/pdf.js, luin.html imuroiPdf(); käyttäjän pyyntö). Ajo repon juuressa:
 //   NODE_PATH=$(npm root -g) node luin/kehitys/pdf-testi.js [kuvakansio]
-// Tarkistaa: ULOSTUS › Imuroi › .md ja PDF; PDF latautuu nimellä <slug>.pdf, nappi kertoo edistymisen ja kuittaa; A5-sivut,
+// Tarkistaa: ULOSTUS › Imuroi › .md ja PDF; PDF latautuu nimellä <slug>.pdf, nappi kertoo edistymisen ja kuittaa; A4-sivut,
 // metatiedot, kirjanmerkit otsikoista ja linkit; PDF:n lohkojen sisennys, välit ja tasaus ovat lukimen (em-suhteina, erot vain
 // pääluvun ylävälissä ja sivunvaihdon katkaisemissa lohkoissa); kreikka, liettua, IAST, kyrillinen, nuoli ja ✓ ilman puuttuvia
 // merkkejä, emoji ilmoitetaan puuttuvana; lomitettu käännös pinosta ei muuta avointa tekstiä; piilokehys poistuu; toinen
@@ -94,8 +94,6 @@ ladonta: lomitettu käännös
       { id: 'p-lomitus', added: 1, title: 'Lomitettu koe', src: 'paikallinen' }]));
     localStorage.setItem('luin-teksti:p-koe', JSON.stringify(md));
     localStorage.setItem('luin-teksti:p-lomitus', JSON.stringify(lom));
-    // Ladonnan tarkistukset (tavutettu rivinvaihto, sivumäärä) on mitoitettu 10,5 pt:lle; oletus 9 pt imurointi-testi.js:ssä.
-    localStorage.setItem('luin-asetukset', JSON.stringify({ pdfKoko: 10.5 }));
   }, [MD, LOMITUS]);
   await page.reload(); await page.waitForSelector('#nimikkeet li');
 
@@ -136,7 +134,7 @@ ladonta: lomitettu käännös
   // 3. PDF:n rakenne pdf-libillä.
   const pdf = await PDFLib.PDFDocument.load(tavut);
   const sivut = pdf.getPages(), koko = sivut[0].getSize();
-  tulos('A5-sivut, vähintään kolme', sivut.length >= 3 && Math.abs(koko.width - 419.53) < .5 && Math.abs(koko.height - 595.28) < .5, sivut.length + ' s., ' + koko.width.toFixed(2) + ' × ' + koko.height.toFixed(2));
+  tulos('A4-sivut, vähintään kaksi', sivut.length >= 2 && Math.abs(koko.width - 595.28) < .5 && Math.abs(koko.height - 841.89) < .5, sivut.length + ' s., ' + koko.width.toFixed(2) + ' × ' + koko.height.toFixed(2));
   tulos('metatiedot: otsikko, tekijä, kieli', pdf.getTitle() === 'Koeteksti PDF:lle' && pdf.getAuthor() === 'Testi Kirjoittaja' && /fi/.test(String(pdf.catalog.get(PDFLib.PDFName.of('Lang')))),
     [pdf.getTitle(), pdf.getAuthor(), String(pdf.catalog.get(PDFLib.PDFName.of('Lang')))].join(' / '));
   const outl = pdf.catalog.lookup(PDFLib.PDFName.of('Outlines'));
@@ -155,7 +153,10 @@ ladonta: lomitettu käännös
     const puuttuu = ['Koeteksti PDF:lle', 'ἀρετὴ', 'Ąžuolas', 'šešėlis', 'dharmaḥ', 'ṛṣi', 'Толстой', '→', '✓', '≥', 'Alaviitteen teksti', '1. Ensimmäinen luku', 'numeroitu kaksi', 'Sarake']
       .filter(s => teksti.indexOf(s) < 0);
     tulos('teksti: sanat, merkit, alaviite ja luettelo PDF:ssä', !puuttuu.length, puuttuu.length ? 'puuttuu: ' + puuttuu.join(', ') : '');
-    const katkot = (teksti.match(/\p{L}-\n+\p{L}/gu) || []).length, pehmeat = teksti.split('\u00ad').length - 1;
+    // Rivit -layout-tilassa: ilman sit\u00e4 poppler yhdist\u00e4\u00e4 leve\u00e4marginaalisen A4-sivun kappaleen rivit ja poistaa rivinvaihdon
+    // tavuviivan, vaikka se on sivulla.
+    const rivit = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', tiedosto, '-'], { encoding: 'utf8' });
+    const katkot = (rivit.match(/\p{L}-[ \t]*\n/gu) || []).length, pehmeat = rivit.split('\u00ad').length - 1;
     tulos('teksti: ei pehmeitä tavuviivoja, rivinvaihdon tavuviiva näkyvä', !pehmeat && katkot > 0, pehmeat + ' pehmeää, ' + katkot + ' tavuviivalla katkaistua riviä');
   }
 
