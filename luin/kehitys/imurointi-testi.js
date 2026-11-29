@@ -216,11 +216,13 @@ https://example.org/artikkeli
     b.querySelectorAll('span').forEach(s => s.childNodes.forEach(n => { if (n.nodeType !== 3) return; const r = document.createRange(); r.selectNodeContents(n); rivit.push(...r.getClientRects()); }));
     const s = b.querySelector('svg').getBoundingClientRect(), t = rivit.map(r => r.left), y = (rivit[0].top + rivit[0].bottom) / 2;
     return { teksti: b.querySelector('span').innerText.replace(/\n/g, ' / '), rivejä: rivit.length, vasen: Math.round((t[1] - t[0]) * 100) / 100,
-      merkki: Math.round(((s.top + s.bottom) / 2 - y) * 100) / 100, eri: rivit.length > 1 && rivit[1].top > rivit[0].top };
+      merkki: Math.round(((s.top + s.bottom) / 2 - y) * 100) / 100, eri: rivit.length > 1 && rivit[1].top > rivit[0].top,
+      // Pääte selitteenä (käyttäjän pyyntö): haalea ja pienempi kuin nimi.
+      paate: (() => { const p = b.querySelector('span'), q = b.querySelector('.lk-selite'), a = getComputedStyle(p), c = q && getComputedStyle(q); return !!c && c.color !== a.color && parseFloat(c.fontSize) < parseFloat(a.fontSize); })() };
   }));
   const pdfNimi = await page.$eval('#pop .imu-osa[data-osa="pdf"] .imu-sis > .imu-nimi', n => n.textContent);
-  tulos('Markdown / (.md) ja Pelkkä teksti / (.txt) kahtena rivinä tasattuina, salmiakki ensimmäisellä; PDF:n Sivukoko',
-    kaksi.length === 2 && kaksi.every(k => k.rivejä === 2 && k.eri && Math.abs(k.vasen) < .5 && Math.abs(k.merkki) < 1) &&
+  tulos('Markdown / (.md) ja Pelkkä teksti / (.txt) kahtena rivinä tasattuina, pääte haaleana ja pienempänä, salmiakki ensimmäisellä; PDF:n Sivukoko',
+    kaksi.length === 2 && kaksi.every(k => k.rivejä === 2 && k.eri && k.paate && Math.abs(k.vasen) < .5 && Math.abs(k.merkki) < 1) &&
     kaksi.map(k => k.teksti).join(' | ') === 'Markdown / (.md) | Pelkkä teksti / (.txt)' && pdfNimi === 'Sivukoko', JSON.stringify({ kaksi, pdfNimi }));
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
   await page.keyboard.press('Escape'); await page.mouse.click(5, 880);
