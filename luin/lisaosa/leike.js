@@ -2134,12 +2134,14 @@
     el.querySelectorAll('p').forEach(p => {
       const { t, merkit } = ilmanMerkkeja(p);
       if (otsikoita && !OJS_LUETTELO.test(t.replace(/\s*[.:]$/, ''))) return;
-      if (!t || t.length > 160 || /[:;,]$/.test(t) || (/\.$/.test(t) && t.split(' ').length > 8) || p.closest('li, td, th, blockquote, .footnote, .footnotes, section')) return;
+      // Numeroitu otsikko saa päättyä pisteeseen (Con-Textos Kantianos 89492: 6. Razón y locura: el concepto de sinrazón positiva.);
+      // numeroimaton pitkä lihavoitu virke on korostus.
+      const nro = /^(\d+(?:\.\d+)*)\.?\s/.exec(t);
+      if (!t || t.length > 160 || /[:;,]$/.test(t) || (/\.$/.test(t) && t.split(' ').length > 8 && !nro) || p.closest('li, td, th, blockquote, .footnote, .footnotes, section')) return;
       const b = [...p.querySelectorAll('strong, b')].filter(x => !x.parentElement.closest('strong, b')).map(x => ilmanMerkkeja(x).t).join('');
       if (rivi(b).replace(/\s/g, '') !== t.replace(/\s/g, '')) return;
-      const nro = /^(\d+(?:\.\d+)*)\.?\s/.exec(t);
       const h = document.createElement('h' + Math.min(6, 1 + (nro ? nro[1].split('.').length : 1)));
-      h.append(t, ...merkit);
+      h.append(nro ? t.replace(/([^.])\.$/, '$1') : t, ...merkit);
       p.replaceWith(h);
     });
     // Otsikot tekstiksi (lihavoinnit pois); kuvien ja taulukoiden otsikot kursiivikappaleiksi; kirjallisuus luvuksi; muut
@@ -2173,6 +2175,28 @@
       if (vrt(t) === vrt(otsikko)) { h.remove(); continue; }
       const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); h.replaceWith(p);
     }
+    // Tiivistelmättömän arvion nimiö (Con-Textos Kantianos 89473: otsikko L’estetica come filosofia critica. Recensione di: Garroni, …
+    // kahtena lihavoituna rivinä, niiden välissä toisen kielen otsikko) ennen ensimmäistä pitkää kappaletta: otsikon osat pois,
+    // niiden väliin jäävä otsikko kursiivikappaleeksi. Otsikko oli kolmesti.
+    else {
+      const ennen = [];
+      for (const x of el.querySelectorAll('p, ' + OTSIKOT)) {
+        if (x.tagName === 'P' && rivi(x.textContent).split(' ').length >= 30) break;
+        if (x.tagName !== 'P') ennen.push(x);
+      }
+      const osa = h => { const v = vrt(h.textContent); return v.length >= 10 && vrt(otsikko).includes(v); };
+      const i0 = ennen.findIndex(osa), i1 = ennen.length - 1 - [...ennen].reverse().findIndex(osa);
+      if (i0 >= 0) ennen.slice(i0, i1 + 1).forEach(h => {
+        if (osa(h)) return h.remove();
+        const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(h.textContent); p.appendChild(em); h.replaceWith(p);
+      });
+    }
+    // Tekijän alaviite Wordin Symbol-kirjasimen pisteellä (Con-Textos Kantianos: Failla<a href="#_ftn1">·</a>, viitteessä laitos ja
+    // sähköposti) tähdeksi, jotta siitä tulee alaviite tekijän rivin perään: piste ei ole viitetunnus, joten merkki jäi nimen perään
+    // ja viite viivoineen irralliseksi riviksi tekstin loppuun.
+    el.querySelectorAll('a[href^="#"]').forEach(a => {
+      if (/^[·•]$/.test(rivi(a.textContent)) && onId(a.getAttribute('href').slice(1))) a.textContent = '*';
+    });
     ejpViittaukset(el);
     const maar = samanSivunViitteet(el, 'ojs');
     // Tyhjiksi jääneet alaviitelohkot ja niiden edellä oleva viiva pois.
