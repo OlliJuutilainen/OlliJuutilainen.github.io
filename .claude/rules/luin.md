@@ -298,7 +298,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   ei-valkoisen värin mustaksi. Älä palauta harmaita.
 - **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
   (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*),
-  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A5 (oletus) / A4 / *Sähköpapyros (10,3″)* (157,1 × 209,5 mm),
+  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A4 (oletus) / *Sähköpapyros (10,3″)* (A5 poistettu, käyttäjän päätös) (157,1 × 209,5 mm),
   *Tekstikoko* 8–12 pt (oletus 9, käyttäjän päätös), *Mustavalko* / *Väri* (oletus väri). Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
   Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
@@ -1037,7 +1037,7 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/linkki-testi.js [kuvakansio]`: Lataa md, Linkitä tiedostoon ja valikkojärjestys.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/ulkoklikkaus-testi.js [kuvakansio]`: laatikon ohi napautus hiirellä ja kosketuksella, kopioi linkki -napin vihje.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/valikko-testi.js [kuvakansio]`: ponnahdusvalikko pienellä ruudulla (vieritys, puolikas nappi, kierto, näppäimistö, leveys).
-- `NODE_PATH=$(npm root -g) node luin/kehitys/pdf-testi.js [kuvakansio]`: Imuroi › PDF (valikko, lataus, edistyminen, A5, metatiedot,
+- `NODE_PATH=$(npm root -g) node luin/kehitys/pdf-testi.js [kuvakansio]`: Imuroi › PDF (valikko, lataus, edistyminen, A4, metatiedot,
   kirjanmerkit, linkit, merkit kirjasimissa, lukimen lohkotyylit PDF:ssä, lomitettu käännös ei muuta avointa tekstiä; teksti pdftotextillä, jos se on).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]`: imurointiasetukset (valikko ja oletukset, .md tavulleen,
   merkinnät CriticMarkupina ja md.js:n todennus, pelkkä teksti, tekstikoko, PDF:n formaatit, rivin mitta ja mustavalko).

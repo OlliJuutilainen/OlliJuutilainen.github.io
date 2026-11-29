@@ -19,9 +19,8 @@
     merkit: 'luin-merkit.ttf' };
   // Formaatit (Imurointiasetukset, käyttäjän pyyntö): koko ja vähimmäismarginaalit millimetreinä (ylä, oikea, ala, vasen).
   // Sähköpapyros (10,3″) on Booxin Note Air3:n ruutu (1404 × 1872 px, 227 ppi = 157,1 × 209,5 mm), joten sivu täyttää ruudun
-  // skaalaamatta ja kehys riittää marginaaliksi.
+  // skaalaamatta ja kehys riittää marginaaliksi. A4 on oletus; A5 poistettiin (käyttäjän päätös).
   var MUODOT = {
-    a5: { lev: 148, kork: 210, marg: [17, 15, 19, 15] },
     a4: { lev: 210, kork: 297, marg: [22, 20, 25, 20] },
     sp: { lev: 157.1, kork: 209.5, marg: [10, 8, 12, 8] }
   };
@@ -33,9 +32,9 @@
   // Sivu: muoto, koko ja marginaalit (vaakamarginaali kasvaa, kun rivi olisi yli MITTA em:n), leipäteksti, alaviite ja
   // otsakkeet pisteinä. Asetetaan tee():ssä; PDF:iä tehdään yksi kerrallaan (luin.html pdfTyossa).
   function sivuMitat(o) {
-    var m = MUODOT[o && o.muoto] || MUODOT.a5, koko = +(o && o.koko) || KOKO;
+    var m = MUODOT[o && o.muoto] || MUODOT.a4, koko = +(o && o.koko) || KOKO;
     var vaaka = Math.max(m.marg[1], Math.ceil((m.lev - MITTA * koko * 25.4 / 72) / 2 * 10) / 10);
-    return { muoto: MUODOT[o && o.muoto] ? o.muoto : 'a5', lev: m.lev, kork: m.kork, marg: [m.marg[0], vaaka, m.marg[2], vaaka], koko: koko,
+    return { muoto: MUODOT[o && o.muoto] ? o.muoto : 'a4', lev: m.lev, kork: m.kork, marg: [m.marg[0], vaaka, m.marg[2], vaaka], koko: koko,
       viite: Math.round(koko * .8 * 10) / 10, otsake: Math.round(koko * .7 * 10) / 10, nro: Math.round(koko * .78 * 10) / 10 };
   }
   var SIVU = sivuMitat();
@@ -499,7 +498,7 @@
     pdf.catalog.set(L.PDFName.of('Outlines'), juuri.ref);
   }
 
-  // o: { html, luokat, kieli, otsikko, tekija, css, muoto: 'a5' | 'a4' | 'sp', koko: pt, mustavalko }; edistys({ vaihe: 'ladonta' | 'kirjoitus', sivu, sivuja }).
+  // o: { html, luokat, kieli, otsikko, tekija, css, muoto: 'a4' | 'sp', koko: pt, mustavalko }; edistys({ vaihe: 'ladonta' | 'kirjoitus', sivu, sivuja }).
   // Palauttaa { tavut: Uint8Array, sivuja, puuttuvat, puuttuvatMerkit, sivu } (merkit, joita kirjasimessa ei ole, jäävät pois).
   async function tee(o, edistys) {
     edistys = edistys || function () {};

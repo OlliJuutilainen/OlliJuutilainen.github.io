@@ -5,7 +5,7 @@
 // avoimena ja aukko ULOSTUKSEN kohdalla); oletuksena .md tavulleen pinon teksti; merkinnät tiedostoon CriticMarkupina oikeissa
 // kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
 // jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
-// merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A5 9 pt oletuksena, A4 ja
+// merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A4 9 pt oletuksena (tallennettu A5 → A4) ja
 // sähköpapyros (10,3″) sivukoot, rivin enimmäispituus marginaaleina, mustavalko (vain musta, ei harmaita) ja väri.
 const http = require('http');
 const fs = require('fs');
@@ -188,7 +188,7 @@ https://example.org/artikkeli
     };
   });
   tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
-  tulos('oletukset: Markdown, ei merkintöjä, A5, 9 pt, väri', as.valinnat === 'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A5=true,A4=false,Sähköpapyros (10,3″)=false,Mustavalko=false,Väri=true' &&
+  tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, väri', as.valinnat === 'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros (10,3″)=false,Mustavalko=false,Väri=true' &&
     as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);
   tulos('ketju avoimena: ULOSTUS › Imuroi › Imurointiasetukset, aukko ULOSTUKSEN kohdalla', as.auki === 'ali:vienti,ali:imuroi,ali:imuraset' && as.aukko, as.auki);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
@@ -261,12 +261,15 @@ https://example.org/artikkeli
   tulos('Pelkkä teksti: otsikot, lainaus, luettelot, taulukko, indeksit, alaviitteet ennen Lähdettä, koko osoite', txt0 === TXT && r.viesti === 'Ladattu: koeteksti.txt',
     txt0 === TXT ? r.viesti : JSON.stringify(txt0));
 
-  // 5. Valinnat säilyvät uudelleenlatauksessa.
+  // 5. Valinnat säilyvät uudelleenlatauksessa; poistetun A5:n tallennettu valinta on A4.
+  await page.evaluate(() => { const a = JSON.parse(localStorage.getItem('luin-asetukset')); a.pdfMuoto = 'a5'; localStorage.setItem('luin-asetukset', JSON.stringify(a)); });
   await page.reload(); await page.waitForSelector('#nimikkeet li');
   await valikko();
   await avaaOsa(page, 'lataa');
   const sailyi = await page.$eval('#pop .p-ali.auki button[data-k="lataa"]', b => b.textContent);
   tulos('valinnat säilyvät: .txt uudelleenlatauksen jälkeen', sailyi === '.txt', sailyi);
+  const a5 = await page.evaluate(() => window.__luin.aset.pdfMuoto);
+  tulos('tallennettu A5 on latauksen jälkeen A4', a5 === 'a4', a5);
 
   // 6. Tekstikoon askeleet ja rajat.
   await avaaOsa(page, 'imu:koko-1');
@@ -278,7 +281,7 @@ https://example.org/artikkeli
   for (let i = 0; i < 5; i++) await page.click('#pop button[data-k="imu:koko-1"]');
   tulos('tekstikoko talteen', await page.evaluate(() => JSON.parse(localStorage.getItem('luin-asetukset')).pdfKoko) === 9);
 
-  // 7. PDF: oletus A5 9 pt, rivin enimmäispituus; A4 ja sähköpaperi; mustavalko.
+  // 7. PDF: oletus A4 9 pt, rivin enimmäispituus; sähköpapyros; mustavalko.
   const mitat = await page.evaluate(async () => {
     const e = JSON.parse(localStorage.getItem('luin-lista'))[0];
     await new Promise((ok, ei) => { if (window.LuinPdf) return ok(); const s = document.createElement('script'); s.src = 'luin/pdf/pdf.js'; s.onload = ok; s.onerror = ei; document.head.appendChild(s); });
@@ -293,13 +296,13 @@ https://example.org/artikkeli
     return { muoto: o.muoto, koko: o.koko, mv: o.mustavalko, sivu: r.sivu, leipa, palsta: Math.round(palsta / 96 * 25.4 * 10) / 10,
       a4: LuinPdf.sivuMitat({ muoto: 'a4', koko: 9 }), sp10: LuinPdf.sivuMitat({ muoto: 'sp', koko: 10.5 }) };
   });
-  tulos('PDF: oletuksena A5 ja leipäteksti 9 pt, alaviite ja otsakkeet suhteessa', mitat.muoto === 'a5' && mitat.koko === 9 && !mitat.mv && mitat.leipa === '12px' && mitat.sivu.viite === 7.2,
+  tulos('PDF: oletuksena A4 ja leipäteksti 9 pt, alaviite ja otsakkeet suhteessa', mitat.muoto === 'a4' && mitat.koko === 9 && !mitat.mv && mitat.leipa === '12px' && mitat.sivu.viite === 7.2,
     JSON.stringify({ leipa: mitat.leipa, sivu: mitat.sivu }));
-  // 36 em 9 pt:llä on 114,3 mm; vaakamarginaali pyöristyy ylös (148 − 114,3) / 2 = 16,85 → 16,9 mm. Sähköpaperilla 10,5 pt (133,35 mm)
+  // 36 em 9 pt:llä on 114,3 mm; vaakamarginaali pyöristyy ylös (210 − 114,3) / 2 = 47,85 → 47,9 mm. Sähköpapyroksella 10,5 pt (133,35 mm)
   // marginaali 11,9 mm on yli vähimmäisen 8 mm:n.
-  tulos('PDF: rivi enintään 36 em (A5 9 pt palsta 114,2 mm, A4 sama palsta, sähköpaperi 10,5 pt)',
-    Math.abs(mitat.palsta - 114.2) < .15 && mitat.sivu.marg[1] === 16.9 && mitat.a4.marg[1] === 47.9 && mitat.sp10.marg[1] === 11.9 && mitat.sp10.marg[0] === 10,
-    JSON.stringify([mitat.palsta, mitat.sivu.marg, mitat.a4.marg, mitat.sp10.marg]));
+  tulos('PDF: rivi enintään 36 em (A4 9 pt palsta 114,2 mm, sähköpapyros 10,5 pt)',
+    Math.abs(mitat.palsta - 114.2) < .15 && mitat.sivu.marg[1] === 47.9 && mitat.sivu.marg[0] === 22 && mitat.sp10.marg[1] === 11.9 && mitat.sp10.marg[0] === 10,
+    JSON.stringify([mitat.palsta, mitat.sivu.marg, mitat.sp10.marg]));
 
   const pdfTiedosto = async () => {
     await valikko();
@@ -316,10 +319,7 @@ https://example.org/artikkeli
   };
   const harmaa = v => { const [a, b, c] = v.split(' ').map(Number); return a === b && b === c; };
   let p = await pdfTiedosto();
-  tulos('PDF A5: 419,53 × 595,28 pt, värillisiä sävyjä', p.w === 419.53 && p.h === 595.28 && p.varit.some(v => !harmaa(v)), JSON.stringify(p));
-  await valikko(); await aseta('imu:pdfMuoto=a4');
-  p = await pdfTiedosto();
-  tulos('PDF A4: 595,28 × 841,89 pt', p.w === 595.28 && p.h === 841.89, JSON.stringify(p));
+  tulos('PDF A4 (oletus): 595,28 × 841,89 pt, värillisiä sävyjä', p.w === 595.28 && p.h === 841.89 && p.varit.some(v => !harmaa(v)), JSON.stringify(p));
   await valikko(); await aseta('imu:pdfMuoto=sp'); await aseta('imu:pdfMv=1');
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-sp-mv.png') });
   p = await pdfTiedosto();

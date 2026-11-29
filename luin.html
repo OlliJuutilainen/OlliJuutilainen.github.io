@@ -2069,9 +2069,9 @@
     vieAl: 1, vieKm: 0, vieKi: 1, vieEd: 0, kmKiinni: 0, alKiinni: 0, hakuViit: 1, viiteLisa: 0,
     maalaus: 'luin', kopioViite: 'ei', sanakirja: 1, kaannos: 0, sukSana: 1, kokoruutu: 0, lomitus: 'molemmat',
     postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
-    imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a5', pdfKoko: 9, pdfMv: 0, av: 11 };
+    imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
-  // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a5 | a4 | sp (sähköpapyros, 10,3″), pdfKoko leipäteksti pisteinä
+  // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a4 (oletus) | sp (sähköpapyros, 10,3″; A5 poistettu, käyttäjän päätös), pdfKoko leipäteksti pisteinä
   // (oletus 9, käyttäjän päätös), pdfMv mustavalko (oletus väri). Laitteen asetuksia, eivät tekstikohtaisia.
   // kellariJarj, kellariPino (käyttäjän pyyntö 17.11.2026): kellarin veivihyllystön järjestys (JARJ) ja pinon tekstit mukana.
   // postiMerk (käyttäjän pyyntö 9.11.2026): Huiluta myös merkintöjä (ent. Lähetä myös merkinnät) postilaatikkoon (oletus pois); postiAl, postiKi, postiKm,
@@ -2089,6 +2089,8 @@
   delete aset.kirjasin;
   // Siirtymien kumous poistettiin 6.11.2026 (käyttäjän päätös); vanha kytkimen arvo ohitetaan.
   delete aset.kumoNapit;
+  // PDF:n A5-formaatti poistettiin (käyttäjän päätös): asetukset tallentuvat kokonaisina, joten vanha tai tuntematon arvo on A4.
+  if (aset.pdfMuoto !== 'a4' && aset.pdfMuoto !== 'sp') aset.pdfMuoto = 'a4';
   // av 2 (21.10.2026): sukkela alleviivaus ja aikajanan kaikki tasot tulivat oletuksiksi.
   // Aiemmin tallennetut asetukset sisälsivät vanhat oletukset, joten ne vaihdetaan kerran.
   if (tallennetut && !(tallennetut.av >= 2)) aset.auto = 1;
@@ -3806,7 +3808,7 @@
      (formaatti, tekstikoko, mustavalko tai väri). Valinnat ovat laitteen asetuksia (aset, OLETUS), ja Imuroin ensimmäinen
      kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
   var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
-  var PDF_MUODOT = [['a5', 'A5'], ['a4', 'A4'], ['sp', 'Sähköpapyros (10,3″)']];
+  var PDF_MUODOT = [['a4', 'A4'], ['sp', 'Sähköpapyros (10,3″)']];
   function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
   function imuValinta(avain, arvo, nimi) {
     return '<button type="button" class="vk" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
@@ -4465,7 +4467,7 @@
      (Blob + a.click()), joten Android-kääre tallentaa sen kansioon Download/Luin. pdf.js ja kirjastot ladataan vasta nyt.
      PDF seuraa lukimen asetuksista tavutusta, kappalejakoa, tasausta, lomitettua käännöstä ja Sisällysluetteloa; merkintöjä
      siinä ei ole (kuten .md:ssä). Pitkä teksti latoutuu kymmeniä sekunteja, joten nappi kertoo edistymisen. */
-  var PDF_V = '3', pdfTyossa = false;
+  var PDF_V = '4', pdfTyossa = false;
   function imuroiPdf(e, nappi) {
     var nayta = function (t) { if (nappi.isConnected) nappi.textContent = t; };
     if (pdfTyossa) { nayta('PDF on jo tekeillä'); return; }
