@@ -94,6 +94,8 @@ ladonta: lomitettu käännös
       { id: 'p-lomitus', added: 1, title: 'Lomitettu koe', src: 'paikallinen' }]));
     localStorage.setItem('luin-teksti:p-koe', JSON.stringify(md));
     localStorage.setItem('luin-teksti:p-lomitus', JSON.stringify(lom));
+    // Ladonnan tarkistukset (tavutettu rivinvaihto, sivumäärä) on mitoitettu 10,5 pt:lle; oletus 9 pt imurointi-testi.js:ssä.
+    localStorage.setItem('luin-asetukset', JSON.stringify({ pdfKoko: 10.5 }));
   }, [MD, LOMITUS]);
   await page.reload(); await page.waitForSelector('#nimikkeet li');
 
@@ -101,12 +103,14 @@ ladonta: lomitettu käännös
   await page.click('#nimikkeet button.jako[data-id="p-koe"]');
   await avaaOsa(page, 'pdf');
   const kohdat = await page.$$eval('#pop .p-ali.auki button[data-k]', bs => bs.map(b => b.dataset.k + '=' + b.textContent.trim()).join(' | '));
-  tulos('Imuroi: paluu, .md ja PDF', kohdat === 'takaisin=Imuroi | lataa=.md | pdf=PDF', kohdat);
+  tulos('Imuroi: paluu, .md, PDF ja Imurointiasetukset', kohdat === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset', kohdat);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'pdf-imuroi.png') });
 
   // 2. PDF: lataus, edistyminen, toinen painallus kesken, kuittaus.
+  // Napin tilat kirjataan sivulla jokaisesta muutoksesta (kysely 150 ms välein ohitti lyhyen ladontavaiheen).
+  await page.$eval('#pop button[data-k="pdf"]', b => { window.__pdfTilat = []; new MutationObserver(() => window.__pdfTilat.push(b.textContent)).observe(b, { childList: true, characterData: true, subtree: true }); });
   const tilat = [];
-  const vahti = setInterval(() => { page.$eval('#pop button[data-k="pdf"]', b => b.textContent).then(t => tilat.push(t), () => {}); }, 150);
+  const vahti = setInterval(() => {}, 1000);
   const t0 = Date.now();
   const latausP = page.waitForEvent('download', { timeout: 180000 });
   await page.click('#pop button[data-k="pdf"]');
@@ -115,6 +119,7 @@ ladonta: lomitettu käännös
   const kesken = await page.$eval('#pop button[data-k="pdf"]', b => b.textContent);
   const lataus = await latausP;
   clearInterval(vahti);
+  tilat.push(...await page.evaluate(() => window.__pdfTilat));
   const ms = Date.now() - t0;
   const tiedosto = await lataus.path();
   const tavut = fs.readFileSync(tiedosto);

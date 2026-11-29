@@ -707,6 +707,21 @@
   .valikko.vie-merk .vm-valinnat { padding: 4px 15px 6px; }
   .valikko.vie-merk button.vk { padding: 7px 0; min-height: 36px; }
   .valikko.vie-merk .napit button:disabled { color: var(--viiva); }
+  /* Imurointiasetukset (ULOSTUS › Imuroi › Imurointiasetukset, imuAsetHtml()): Teksti ja PDF jakoviivan erottamina, valinnat
+     asetusten salmiakein; osion nimi kuten luokittelun otsikko. */
+  .valikko .imu { padding: 0 0 4px; }
+  .valikko .imu-osa { padding: 0 14px 4px; }
+  .valikko .imu-osa + .imu-osa { border-top: 1px solid var(--viiva); margin-top: 4px; }
+  .valikko .imu-ots { margin: 10px 0 2px; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--harmaa); }
+  .valikko .imu-nimi { font-size: .8rem; color: var(--harmaa); }
+  .valikko .imu-osa > .imu-nimi { margin-top: 4px; }
+  .valikko .imu-rivi { display: flex; flex-wrap: wrap; column-gap: 18px; }
+  .valikko .imu button.vk { width: auto; padding: 6px 0; min-height: 36px; gap: 8px; }
+  .valikko .imu-koko { display: flex; align-items: center; gap: 2px; margin: 2px 0; }
+  .valikko .imu-koko .imu-nimi { margin-right: 8px; }
+  .valikko .imu-koko button.askel { width: 36px; min-height: 36px; padding: 0; text-align: center; font-size: 1.05rem; }
+  .valikko .imu-koko button.askel:disabled { color: var(--viiva); text-decoration: none; }
+  .valikko .imu-koko .arvo { min-width: 3.6em; text-align: center; font-size: .9rem; }
   .valikko .esi.poistuu { text-decoration: line-through; text-decoration-color: var(--ruoste); }
   /* kirjauksen muokkain: kasvaa tekstin mukana enintään 30vh:n korkuiseksi */
   .valikko.kirjaus { width: min(22rem, calc(100vw - 24px)); padding: 0; }
@@ -2053,7 +2068,11 @@
     sivutus: 'vieritys', sivunapit: 1, sivuReuna: 1, sivuPyyhka: 1, sivuLaite: 1, sisallys: 1, kmTekstissa: 1, alTekstissa: 1, auto: 0, verkkolinkit: 0, janaTasot: [1, 2, 3], kmJanalla: 1,
     vieAl: 1, vieKm: 0, vieKi: 1, vieEd: 0, kmKiinni: 0, alKiinni: 0, hakuViit: 1, viiteLisa: 0,
     maalaus: 'luin', kopioViite: 'ei', sanakirja: 1, kaannos: 0, sukSana: 1, kokoruutu: 0, lomitus: 'molemmat',
-    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0, av: 11 };
+    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
+    imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a5', pdfKoko: 9, pdfMv: 0, av: 11 };
+  // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
+  // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a5 | a4 | sp (sähköpaperi 10,3″), pdfKoko leipäteksti pisteinä
+  // (oletus 9, käyttäjän päätös), pdfMv mustavalko (oletus väri). Laitteen asetuksia, eivät tekstikohtaisia.
   // kellariJarj, kellariPino (käyttäjän pyyntö 17.11.2026): kellarin veivihyllystön järjestys (JARJ) ja pinon tekstit mukana.
   // postiMerk (käyttäjän pyyntö 9.11.2026): Huiluta myös merkintöjä (ent. Lähetä myös merkinnät) postilaatikkoon (oletus pois); postiAl, postiKi, postiKm,
   // postiEd: lähetettävät lajit, oletuksena kaikki. Tekstikohtainen valinta ohittaa nämä (luin-posti:<id>).
@@ -3719,7 +3738,7 @@
     var url = jakoLinkki(e);
     // Porrasvalikko (käyttäjän linjaus): ULOSTUS, SISUSTUS ja HYLLYTYS. Lähdeviite on ULOSTUKSEN ylimpänä, HYLLYTYKSESSÄ
     // siirrot ja alimpana punainen Poista. Linkittömällä tekstillä linkin paikalla Linkitä tiedostoon. ULOSTUKSEN alakategoria
-    // Imuroi (käyttäjän nimet): .md ylempänä, sitten PDF.
+    // Imuroi (käyttäjän nimet): .md (pelkkänä tekstinä .txt) ylempänä, sitten PDF ja niiden alla oma alakategoria Imurointiasetukset.
     naytaPorras(b.getBoundingClientRect(), '', [
       { k: 'vienti', nimi: ULOSTUS, html: '<div class="esi"><span class="v-teksti">' + viite(e, true) + '</span>' +
         '<button type="button" class="h-viit v-lisa" data-k="lisa" aria-pressed="' + !!aset.viiteLisa + '">' + SAL_IKONI + 'Lisää: luettu HTML-versiona</button></div>' +
@@ -3730,12 +3749,14 @@
         '<button type="button" data-k="viemerk">Vie merkinnät</button>' +
         // Huiluta laatikkoon: tekstin runko toisten laitteiden pinoihin (huiluta()).
         '<button type="button" data-k="huiluta" class="vihje" data-vihje="Toisten laitteittesi pinoihin">Huiluta laatikkoon</button>' },
-      { k: 'imuroi', yla: 'vienti', nimi: 'Imuroi', html: '<button type="button" data-k="lataa">.md</button>' +
-        '<button type="button" data-k="pdf">PDF</button>' },
+      { k: 'imuroi', yla: 'vienti', nimi: 'Imuroi', html: '<button type="button" data-k="lataa">' + imuNimi() + '</button>' +
+        '<button type="button" data-k="pdf">PDF</button>' + porrasOts('imuraset', 'Imurointiasetukset') },
+      { k: 'imuraset', yla: 'imuroi', nimi: 'Imurointiasetukset', html: '<div class="imu">' + imuAsetHtml() + '</div>' },
       { k: 'latomo', nimi: SISUSTUS, html: '<button type="button" data-k="luokittele">Luokittele</button>' +
         '<button type="button" data-k="tiedot">Muuta metatietoja</button><button type="button" data-k="laitos">Lado uusi laitos</button>' },
       { k: 'luin', nimi: HYLLYTYS, html: luinKohdat([e]) }
     ], function (k, nappi) {
+      if (k.indexOf('imu:') === 0) { imuAsetus(k); return true; }
       var lt = luinToiminto(k, nappi, [e], b);
       if (lt !== undefined) return lt;
       if (k === 'lataa') { lataaMd(e); return; }
@@ -3765,22 +3786,686 @@
   function lataaMd(e) {
     lkKirjoita(e).then(function () { return TX.lue(e.id); }).then(function (md) { lataaMdTeksti(e, md); });
   }
+  // Imurointiasetusten mukaan: Markdown sellaisenaan (oletus) tai merkinnöin, tai pelkkä teksti (imuTeksti()).
   function lataaMdTeksti(e, md) {
     if (md == null) { viesti('Tekstiä ei ole tämän laitteen pinossa.'); return; }
+    var txt = aset.imuMuoto === 'txt', r = { t: md, kuittaus: '' };
+    if (txt || aset.imuMerk) {
+      try { r = imuTeksti(e, md, txt, !!aset.imuMerk); }
+      catch (err) { if (window.console) console.error(err); viesti('Imurointi epäonnistui: ' + ((err && err.message) || err)); return; }
+    }
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
-    a.download = (LuinMD.slug(e.title || 'teksti').slice(0, 60) || 'teksti') + '.md';
+    a.href = URL.createObjectURL(new Blob([r.t], { type: (txt ? 'text/plain' : 'text/markdown') + ';charset=utf-8' }));
+    a.download = (LuinMD.slug(e.title || 'teksti').slice(0, 60) || 'teksti') + (txt ? '.txt' : '.md');
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    viesti('Ladattu: ' + a.download);
+    viesti('Ladattu: ' + a.download + (r.kuittaus ? ' (' + r.kuittaus + ')' : ''));
+  }
+  /* ---------- Imurointiasetukset (käyttäjän pyyntö) ----------
+     ULOSTUS › Imuroi › Imurointiasetukset: TEKSTI (Markdown tai pelkkä teksti, merkinnät tiedostoon) ja jakoviivan alla PDF
+     (formaatti, tekstikoko, mustavalko tai väri). Valinnat ovat laitteen asetuksia (aset, OLETUS), ja Imuroin ensimmäinen
+     kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
+  var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
+  var PDF_MUODOT = [['a5', 'A5'], ['a4', 'A4'], ['sp', 'Sähköpaperi 10,3″']];
+  function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
+  function imuValinta(avain, arvo, nimi) {
+    return '<button type="button" class="vk" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
+      VALITSE + '<span>' + nimi + '</span></button>';
+  }
+  function imuKoko() { return String(aset.pdfKoko).replace('.', ',') + ' pt'; }
+  function imuAsetHtml() {
+    var i = PDF_KOOT.indexOf(+aset.pdfKoko);
+    return '<div class="imu-osa"><div class="imu-ots">Teksti</div>' +
+      '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti') + '</div>' +
+      '<button type="button" class="vk" data-k="imu:imuMerk" aria-pressed="' + !!aset.imuMerk + '">' + VALITSE + '<span>Sisällytä merkinnät tiedostoon</span></button></div>' +
+      '<div class="imu-osa"><div class="imu-ots">PDF</div>' +
+      '<div class="imu-nimi">Formaatti</div><div class="imu-rivi">' + PDF_MUODOT.map(function (m) { return imuValinta('pdfMuoto', m[0], m[1]); }).join('') + '</div>' +
+      '<div class="imu-koko"><span class="imu-nimi">Tekstikoko</span>' +
+      '<button type="button" class="askel" data-k="imu:koko-1" aria-label="Pienempi"' + (i === 0 ? ' disabled' : '') + '>−</button>' +
+      '<span class="arvo">' + imuKoko() + '</span>' +
+      '<button type="button" class="askel" data-k="imu:koko+1" aria-label="Suurempi"' + (i === PDF_KOOT.length - 1 ? ' disabled' : '') + '>+</button></div>' +
+      '<div class="imu-rivi">' + imuValinta('pdfMv', 1, 'Mustavalko') + imuValinta('pdfMv', 0, 'Väri') + '</div></div>';
+  }
+  // Valinta päivittyy paikallaan (napit pysyvät, joten fokus ei katoa), ja Imuroin ensimmäinen kohta vaihtuu .md:stä .txt:ksi.
+  function imuAsetus(k) {
+    var m = /^imu:(\w+)(?:=(\w+))?$/.exec(k), x = /^imu:koko([+-]1)$/.exec(k);
+    if (x) {
+      var i = PDF_KOOT.indexOf(+aset.pdfKoko);
+      aset.pdfKoko = PDF_KOOT[clamp((i < 0 ? PDF_KOOT.indexOf(9) : i) + +x[1], 0, PDF_KOOT.length - 1)];
+    } else if (m && m[2] != null) aset[m[1]] = /^\d+$/.test(m[2]) ? +m[2] : m[2];
+    else if (m) aset[m[1]] = aset[m[1]] ? 0 : 1;
+    tallennaAset();
+    $$('.imu button[data-k]', pop).forEach(function (b) {
+      var v = /^imu:(\w+)=(\w+)$/.exec(b.dataset.k);
+      if (v) b.setAttribute('aria-pressed', String(String(aset[v[1]]) === v[2]));
+      else if (b.dataset.k === 'imu:imuMerk') b.setAttribute('aria-pressed', String(!!aset.imuMerk));
+    });
+    var j = PDF_KOOT.indexOf(+aset.pdfKoko), arvo = $('.imu-koko .arvo', pop), l = $('button[data-k="lataa"]', pop);
+    if (arvo) arvo.textContent = imuKoko();
+    $$('.imu-koko button.askel', pop).forEach(function (b) { b.disabled = b.dataset.k === 'imu:koko-1' ? j === 0 : j === PDF_KOOT.length - 1; });
+    if (l) l.textContent = imuNimi();
+  }
+
+  /* ---------- Imuroi: pelkkä teksti ja merkinnät tiedostoon (käyttäjän pyyntö) ----------
+     Pelkkä teksti (.txt) syntyy lukimen jäsentämästä tekstistä (virtuaaliNyt()), ei Markdownista: ei muotoilua, otsikot ja
+     kappaleet tyhjin rivein (luvun edellä kaksi), lainaus ja koodi sisennettyinä, luettelon merkit ja numerot, taulukon solut
+     pystyviivoin, alaviitteet [n] ja niiden tekstit ennen Lähde- ja Tekijänoikeudet-osiota, ylä- ja alaindeksit Unicodena kun
+     voi. Linkeistä teksti; lyhennetty osoite (Lähde-osio) koko osoitteena.
+     Merkinnät tiedostoon ovat CriticMarkupia (criticmarkup.com), pelkkää tekstiä varten tehtyä merkintäkieltä: alleviivaus
+     {==…==}, kirjaus perään {>>…<<} ja kirjanmerkki {>>kirjanmerkki<<} lohkon alkuun (otsikon loppuun). Sama kieli kelpaa
+     molempiin muotoihin; Markdownissa sisempi ==…== on myös iA Writerin ja md.js:n korostus. Kirjauksen rivinvaihto on ” / ”
+     ja kappaleraja ” ¶ ”, koska merkintä ei saa katkaista kappaletta. Pelkässä tekstissä merkit tulevat lukimen lohkojen
+     kohtiin suoraan. Markdownissa kohta haetaan lähteestä (merkinnatLahteeseen()), ja tulos todennetaan jäsentämällä se
+     md.js:llä; lohkon, jonka teksti tai korostus ei ole odotettu, merkinnät siirtyvät tiedoston loppuun lainauksina, samoin
+     merkinnät, joiden kohtaa ei enää löydy. */
+  var CM_KM = '{>>kirjanmerkki<<}', CM_LOPPU = 'Merkinnät, joita ei voitu sijoittaa tekstiin';
+  function cmKirjaus(n) {
+    return n.trim().replace(/\s*\n\s*\n\s*/g, ' ¶ ').replace(/\s*\n\s*/g, ' / ').replace(/<<\}/g, '<< }').replace(/\{>>/g, '{ >>');
+  }
+  function cmOte(x) { return x.replace(/\s+/g, ' ').trim().replace(/==\}/g, '== }').replace(/\{==/g, '{ =='); }
+  // Markdownin merkit kirjauksessa ja lainauksessa: md.js näyttää kenoviivan suojaaman merkin sellaisenaan.
+  function suojaaMd(x) { return x.replace(/[\\`*_[\]<|~^={}]/g, '\\$&'); }
+  function imuTeksti(e, md, txt, merk) {
+    var v = virtuaaliNyt(e, md), m = merk ? imuMerkit(v) : null, r;
+    if (txt) r = { t: tekstiksi(v, m), loppuun: m ? m.orvot.length : 0 };
+    else r = merkinnatLahteeseen(md, v, m);
+    var kuittaus = '';
+    if (m) {
+      var osat = [];
+      if (m.lkm.al) osat.push(lkm(m.lkm.al, 'alleviivaus', 'alleviivausta'));
+      if (m.lkm.ki) osat.push(lkm(m.lkm.ki, 'kirjaus', 'kirjausta'));
+      if (m.lkm.km) osat.push(lkm(m.lkm.km, 'kirjanmerkki', 'kirjanmerkkiä'));
+      kuittaus = osat.length ? 'merkinnät: ' + osat.join(', ') + (r.loppuun ? '; ' + r.loppuun + ' tiedoston lopussa' : '') : 'ei merkintöjä';
+    }
+    return { t: r.t, kuittaus: kuittaus, loppuun: r.loppuun };
+  }
+  // Merkinnät paikannettuina kuten viennissä (merkinnatTekstista()): alleviivausten osat lohkoittain (tyhjä reuna pois),
+  // kirjanmerkit ja ne, joiden kohtaa ei löydy (orvot: ote, kirjaus).
+  function imuMerkit(v) {
+    var oli = nyt, al = [], km = [], orvot = [], lk = { al: 0, ki: 0, km: 0 };
+    try {
+      nyt = v;
+      v.merk.km.forEach(function (k) {
+        lk.km++;
+        var p = paikanna(k);
+        if (p && v.txt[p.b] != null) km.push({ b: p.b, o: clamp(p.o, 0, v.txt[p.b].length) });
+        else orvot.push({ km: true, x: k.s || '' });
+      });
+      v.merk.al.forEach(function (h) {
+        lk.al++; if (h.n && h.n.trim()) lk.ki++;
+        var segs = [];
+        h.segs.forEach(function (q) {
+          var p = paikanna({ b: q.b, o: q.s, s: q.x }), t = p && v.txt[p.b];
+          if (t == null) return;
+          var s = clamp(p.o, 0, t.length), z = clamp(p.o + (q.e - q.s), s, t.length);
+          while (s < z && /\s/.test(t[s])) s++;
+          while (z > s && /\s/.test(t[z - 1])) z--;
+          if (z > s) segs.push({ b: p.b, s: s, e: z });
+        });
+        segs.sort(function (a, b) { return a.b - b.b || a.s - b.s; });
+        var n = h.n && h.n.trim() ? h.n : '';
+        if (segs.length) al.push({ segs: segs, n: n });
+        else orvot.push({ x: h.segs.map(function (q) { return q.x; }).join(' … '), n: n });
+      });
+    } finally { nyt = oli; }
+    return { al: al, km: km, orvot: orvot, lkm: lk };
+  }
+  // Merkintöjen lisäykset lukimen lohkojen kohtiin: { b: [{ o, r, t }] }, r = järjestys samassa kohdassa (sulku 0, kirjanmerkki 1,
+  // avaus 2). Pelkän tekstin merkit sellaisinaan.
+  function txtLisaykset(m, v) {
+    var L = {}, lisaa = function (b, o, r, t) { (L[b] = L[b] || []).push({ o: o, r: r, t: t }); };
+    m.km.forEach(function (k) { lisaa(k.b, k.o, 1, CM_KM + ' '); });
+    m.al.forEach(function (h) {
+      h.segs.forEach(function (q, i) {
+        lisaa(q.b, q.s, 2, '{==');
+        lisaa(q.b, q.e, 0, '==}' + (i === h.segs.length - 1 && h.n ? '{>>' + cmKirjaus(h.n) + '<<}' : ''));
+      });
+    });
+    Object.keys(L).forEach(function (b) { L[b].sort(function (x, y) { return x.o - y.o || x.r - y.r; }); });
+    return L;
+  }
+  var YLA_MERKIT = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼',
+    '(': '⁽', ')': '⁾', 'a': 'ᵃ', 'b': 'ᵇ', 'c': 'ᶜ', 'd': 'ᵈ', 'e': 'ᵉ', 'f': 'ᶠ', 'g': 'ᵍ', 'h': 'ʰ', 'i': 'ⁱ', 'j': 'ʲ', 'k': 'ᵏ', 'l': 'ˡ', 'm': 'ᵐ',
+    'n': 'ⁿ', 'o': 'ᵒ', 'p': 'ᵖ', 'r': 'ʳ', 's': 'ˢ', 't': 'ᵗ', 'u': 'ᵘ', 'v': 'ᵛ', 'w': 'ʷ', 'x': 'ˣ', 'y': 'ʸ', 'z': 'ᶻ' };
+  var ALA_MERKIT = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌',
+    '(': '₍', ')': '₎', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ',
+    't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ' };
+  // Lähde- ja tekijänoikeusosion ensimmäinen lohko (md.js lahdeOsio(), oikeudet(); kuten lohkot()) tai -1.
+  function generoituLoppu(v, juuri) {
+    var ots = {};
+    $$('h2,h3,h4,h5', juuri).forEach(function (h) { if (h.dataset.b) ots[h.textContent.trim()] = +h.dataset.b; });
+    if (v.doc.lahdeOsio && ots['Lähde'] != null) return ots['Lähde'];
+    if (v.doc.oikeudet && ots['Tekijänoikeudet'] != null) return ots['Tekijänoikeudet'];
+    return -1;
+  }
+  function tekstiksi(v, m) {
+    var juuri = v.juuri, L = m ? txtLisaykset(m, v) : {}, out = '', vali = 0, viitteet = [], tulostettu = false, loppu = generoituLoppu(v, juuri);
+    // kirjoita(teksti, tyhjiä rivinvaihtoja ennen, ensimmäisen rivin ja muiden rivien alku)
+    function kirjoita(t, n, eka, muut) {
+      if (out) out += '\n'.repeat(Math.max(n, vali));
+      out += t.split('\n').map(function (r, i) { return r ? (i ? muut : eka) + r : r; }).join('\n');
+      vali = 0;
+    }
+    // Lohkon teksti: lohkoteksti()n merkit (alaviitteet ja käyttöliittymä pois) siirtyminä, joihin merkinnät lisätään.
+    function rivi(el, lis, viite) {
+      var t = '', o = 0, k = 0, ins = lis || [];
+      var avaa = function () { while (k < ins.length && ins[k].o === o && ins[k].r > 0) t += ins[k++].t; };
+      var sulje = function () { while (k < ins.length && ins[k].o === o && ins[k].r === 0) t += ins[k++].t; };
+      var kay = function (n, muunnos) {
+        if (n.nodeType === 3) {
+          var s = n.nodeValue;
+          for (var i = 0; i < s.length; i++) {
+            var c = s[i];
+            if (c === '­') continue;
+            while (k < ins.length && ins[k].o < o) t += ins[k++].t;
+            avaa(); t += muunnos ? muunnos[c] || c : c; o++; sulje();
+          }
+          return;
+        }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName, cl = n.classList;
+        if (tag === 'BR') { t += '\n'; return; }
+        if (tag === 'INPUT' || cl.contains('luin-ui') || viite && cl.contains('fnnum')) return;
+        if (cl.contains('fnref')) { t += '[' + n.textContent.trim() + ']'; return; }
+        if (cl.contains('sidenote')) { if (!viite) viitteet.push('[' + (n.dataset.n || '') + '] ' + rivi(n, null, true).trim()); return; }
+        if ((tag === 'TD' || tag === 'TH') && n.previousElementSibling) t += ' | ';
+        // Vakiosivu ({4:429}) on lukimessa harmaa reunanumero; tekstissä hakasulkein, ettei se sulaudu sanoihin.
+        if (cl.contains('vsivu')) { t += '['; [].forEach.call(n.childNodes, function (c) { kay(c, muunnos); }); t += ']'; return; }
+        if (tag === 'SUP' || tag === 'SUB') {
+          var taulu = tag === 'SUP' ? YLA_MERKIT : ALA_MERKIT, sis = lohkoteksti(n);
+          if (sis && [].every.call(sis, function (c) { return taulu[c]; })) { [].forEach.call(n.childNodes, function (c) { kay(c, taulu); }); return; }
+          if (tag === 'SUP' && sis && !cl.contains('fnref')) t += '^';
+        }
+        if (tag === 'A' && /^https?:/i.test(n.getAttribute('href') || '')) {
+          var h = n.getAttribute('href'), tx = lohkoteksti(n);
+          if (tx.length > 3 && h !== tx && h.slice(-tx.length) === tx && /^(https?:\/\/)?(www\.)?$/i.test(h.slice(0, -tx.length))) t += h.slice(0, -tx.length);
+        }
+        [].forEach.call(n.childNodes, function (c) { kay(c, muunnos); });
+      };
+      [].forEach.call(el.childNodes, function (c) { kay(c, null); });
+      while (k < ins.length) t += ins[k++].t;
+      return t;
+    }
+    function viitteetNyt() {
+      if (tulostettu || !viitteet.length) return;
+      tulostettu = true;
+      kirjoita('Alaviitteet', 3, '', '');
+      viitteet.forEach(function (x) { kirjoita(x, 2, '', '    '); });
+      vali = 3;
+    }
+    function lapset(el, sis, lista) { [].forEach.call(el.children, function (c) { osa(c, sis, lista); }); }
+    function osa(el, sis, lista) {
+      var tag = el.tagName, cl = el.classList, b = el.dataset.b;
+      if (cl.contains('luin-ui') || cl.contains('toc-paikka') || tag === 'NAV' || tag === 'INPUT' || tag === 'LABEL') return;
+      if (b != null && +b === loppu) viitteetNyt();
+      if (/^H[1-6]$/.test(tag)) { kirjoita(rivi(el, L[b]), tag === 'H2' ? 3 : 2, sis, sis); return; }
+      if (tag === 'BLOCKQUOTE') { lapset(el, sis + '    '); return; }
+      if (tag === 'UL' || tag === 'OL') {
+        var nro = (parseInt(el.getAttribute('start'), 10) || 1) - 1, eka = true;
+        [].forEach.call(el.children, function (li) {
+          if (li.tagName !== 'LI') return;
+          if (li.classList.contains('sisus')) { lapset(li, sis + '   ', true); return; }
+          nro = li.hasAttribute('value') ? +li.getAttribute('value') : nro + 1;
+          var mk = tag === 'OL' ? nro + '. ' : '– ';
+          kirjoita(rivi(li, L[li.dataset.b]), eka && !lista ? 2 : 1, sis + mk, sis + ' '.repeat(mk.length));
+          eka = false;
+        });
+        if (!lista) vali = 2;
+        return;
+      }
+      // Lainauksen lähde (figure.lainaus: blockquote + figcaption) lainauksen sisennyksellä heti sen alla.
+      if (tag === 'FIGCAPTION' && el.parentElement.querySelector(':scope > blockquote')) { kirjoita(rivi(el, L[b]), 1, sis + '    ', sis + '    '); return; }
+      if (tag === 'TABLE') {
+        $$('tr', el).forEach(function (tr, i) { kirjoita(rivi(tr, L[tr.dataset.b]), i ? 1 : 2, sis, sis); });
+        vali = 2;
+        return;
+      }
+      if (tag === 'PRE') { kirjoita(rivi(el, L[b]), 2, sis + '    ', sis + '    '); return; }
+      if (tag === 'HR') { var n2 = el.nextElementSibling; if (!(n2 && n2.tagName === 'H2')) kirjoita('* * *', 2, sis, sis); return; }
+      if (b != null || tag === 'P' || tag === 'FIGCAPTION' || tag === 'SUMMARY') { kirjoita(rivi(el, L[b]), 2, sis, sis); return; }
+      lapset(el, sis);
+    }
+    lapset(juuri, '');
+    viitteetNyt();
+    if (m && m.orvot.length) {
+      kirjoita('{>>' + CM_LOPPU + '<<}', 3, '', '');
+      m.orvot.forEach(function (x) { kirjoita(x.km ? CM_KM + ' ' + cmOte(x.x) + '…' : '{==' + cmOte(x.x) + '==}' + (x.n ? '{>>' + cmKirjaus(x.n) + '<<}' : ''), 2, '', ''); });
+    }
+    return out.replace(/[ \t]+$/gm, '') + '\n';
+  }
+
+  /* Markdown merkinnöin. Lukimen lohkon kohta (b, o) haetaan lähteestä näin:
+     1. Lähteestä piilotetaan, mitä lohkoteksti ei sisällä (lahteenPiilo(): etukenttä, kommentit, alaviitteet määritelmineen,
+        linkkien kohteet, viitelinkkien määritelmät).
+     2. Kummastakin otetaan kirjainten ja numeroiden luuranko (pienellä, ilman tarkkeita) ja ne tahdistetaan (tahdista()):
+        samat merkit peräkkäin, ja eron kohdalla seuraava 12 merkin pala haetaan toisesta. Luuranko ohittaa korostusmerkit,
+        sulut ja välimerkit, joita md.js poistaa tai lisää.
+     3. Välimerkki tai välilyönti (alleviivauksen reunassa usein lopetusmerkki tai lainausmerkki) haetaan lähteestä
+        lähimmän kohdistetun kirjaimen vierestä.
+     4. Alleviivaus jaetaan paloiksi lohkon rivinsisäisten osien (em, linkki, solu …) rajoista, joita se ylittää osittain, ja
+        palan reuna siirretään niiden osien merkkien ulkopuolelle, jotka pala sisältää kokonaan (*…*, [[…](…)], ==…==).
+     5. Tulos jäsennetään md.js:llä: jokaisen lohkon tekstin on oltava lukimen teksti lisätyin merkein ja korostusten
+        paikallaan. Muuten lohkon merkinnät siirtyvät tiedoston loppuun, ja todennus toistetaan. */
+  function lahteenPiilo(S) {
+    var n = S.length, P = new Uint8Array(n), rivit = S.split('\n'), alut = [], c = 0, i, m;
+    rivit.forEach(function (r) { alut.push(c); c += r.length + 1; });
+    var pois = function (a, z) { a = Math.max(0, a); z = Math.min(n, z); if (z > a) P.fill(1, a, z); };
+    var ek = LuinMD.etukentta(S);
+    if (ek.ln > 1) pois(0, ek.ln - 1 < alut.length ? alut[ek.ln - 1] : n);
+    var re = /<!--[\s\S]*?(?:-->|$)/g;
+    while ((m = re.exec(S))) { pois(m.index, m.index + m[0].length); if (!m[0].length) re.lastIndex++; }
+    for (i = 0; i < rivit.length; i++) {
+      var r = rivit[i];
+      if (/^ {0,3}\/\//.test(r)) { pois(alut[i], alut[i] + r.length); continue; }
+      if (/^ {0,3}\[([^\]^#%][^\]]*)\]:[ \t]*<?([^\s>]+)>?(?:[ \t]+(?:"[^"]*"|'[^']*'|\([^)]*\)))?[ \t]*$/.test(r)) { pois(alut[i], alut[i] + r.length); continue; }
+      if (/^ {0,3}\[[\^#][^\]]+\]:/.test(r)) {
+        // Alaviitteen tai sitaatin määritelmä jatkoriveineen kuten md.js:n valmistele().
+        var k = i + 1;
+        while (k < rivit.length) {
+          var x = rivit[k];
+          if (!x.trim()) {
+            var j = k + 1;
+            while (j < rivit.length && !rivit[j].trim()) j++;
+            if (j < rivit.length && /^(?: {4}|\t)/.test(rivit[j])) { k = j; continue; }
+            break;
+          }
+          if (/^ {0,3}\[[\^#][^\]]+\]:/.test(x) || (!/^[ \t]/.test(x) && /^ {0,3}(#{1,6}(\s|$)|>|[-*+]\s|\d{1,9}[.)]\s|```|~~~)/.test(x))) break;
+          k++;
+        }
+        pois(alut[i], k < rivit.length ? alut[k] - 1 : n);
+        i = k - 1;
+      }
+    }
+    // Rivinsisäiset: [^…] ja ^[…] kokonaan, linkin ](kohde) ja ][tunnus]. Kenoviiva suojaa, koodi ohitetaan.
+    var sulje = function (a, auki, kiinni) {
+      for (var k = a, syv = 0; k < n; k++) {
+        var ch = S[k];
+        if (ch === '\\') { k++; continue; }
+        if (ch === '\n' && S[k + 1] === '\n') return -1;
+        if (ch === auki) syv++;
+        else if (ch === kiinni && !--syv) return k;
+      }
+      return -1;
+    };
+    for (i = 0; i < n; i++) {
+      var ch = S[i];
+      if (P[i]) continue;
+      if (ch === '\\') { i++; continue; }
+      if (ch === '`') { var ce = S.indexOf('`', i + 1); if (ce > 0 && S.slice(i, ce).indexOf('\n\n') < 0) { i = ce; continue; } }
+      if (ch === '[' && S[i + 1] === '^' || ch === '^' && S[i + 1] === '[') {
+        var fe = sulje(ch === '[' ? i : i + 1, '[', ']');
+        if (fe > 0) { pois(i, fe + 1); i = fe; continue; }
+      }
+      if (ch === ']' && S[i + 1] === '(') { var pe = sulje(i + 1, '(', ')'); if (pe > 0) { pois(i, pe + 1); i = pe; continue; } }
+      if (ch === ']' && S[i + 1] === '[') { var le = sulje(i + 1, '[', ']'); if (le > 0) { pois(i, le + 1); i = le; continue; } }
+    }
+    return P;
+  }
+  // Kirjain tai numero vertailumuotoon (pieni, ilman tarkkeita), muuten ''.
+  function luuMerkki(c) {
+    var k = c.charCodeAt(0);
+    if (k < 128) return k >= 48 && k <= 57 || k >= 97 && k <= 122 ? c : k >= 65 && k <= 90 ? String.fromCharCode(k + 32) : '';
+    if (!/[\p{L}\p{N}]/u.test(c)) return '';
+    return c.normalize('NFD').charAt(0).toLowerCase().charAt(0);
+  }
+  // Luuranko: { s: merkit, i: lähteen indeksit } (piilotetut ohi).
+  function lahdeLuu(S, P) {
+    var s = [], idx = [];
+    for (var i = 0; i < S.length;) {
+      var cp = S.codePointAt(i), c = String.fromCodePoint(cp), l = c.length;
+      if (!P[i]) { var x = luuMerkki(c); if (x) { s.push(x); idx.push(i); } }
+      i += l;
+    }
+    return { s: s.join(''), i: idx };
+  }
+  // R → L: kunkin R:n merkin indeksi L:ssä tai -1. Työn yläraja estää jumin, jos tekstit eivät vastaa toisiaan.
+  function tahdista(R, L) {
+    var map = new Int32Array(R.length).fill(-1), i = 0, j = 0, K = 12, tyo = 0;
+    while (i < R.length && j < L.length) {
+      if (R.charCodeAt(i) === L.charCodeAt(j)) { map[i++] = j++; continue; }
+      var kr = R.substr(i, K), kl = L.substr(j, K), dL = -1, dR = -1;
+      for (var W = 2000; W <= 32000 && dL < 0 && dR < 0; W *= 4) {
+        dL = L.substring(j + 1, j + W + K).indexOf(kr); if (dL >= 0) dL++;
+        dR = R.substring(i + 1, i + W + K).indexOf(kl); if (dR >= 0) dR++;
+        tyo += 2 * (W + K);
+      }
+      if (tyo > 4e8) break;
+      if (dL < 0 && dR < 0) { i += Math.min(K, R.length - i); j += Math.min(K, L.length - j); continue; }
+      if (dR < 0 || dL >= 0 && dL <= dR) j += dL; else i += dR;
+    }
+    return map;
+  }
+  // Lohkon rivinsisäiset osat lohkotekstin siirtyminä: { el, a, z, syv }.
+  function lohkonOsat(el) {
+    var c = 0, alku = new Map(), loppu = new Map(), osat = [];
+    solmut(el).forEach(function (n) {
+      var len = pituus(n.nodeValue);
+      if (!len) return;
+      for (var e = n.parentElement; e && e !== el; e = e.parentElement) { if (!alku.has(e)) alku.set(e, c); loppu.set(e, c + len); }
+      c += len;
+    });
+    alku.forEach(function (a, e) { var syv = 0; for (var x = e; x && x !== el; x = x.parentElement) syv++; osat.push({ el: e, a: a, z: loppu.get(e), syv: syv }); });
+    return osat;
+  }
+  // Osan avaavat merkit lähteessä juuri ennen kohtaa p (määrä) tai 0.
+  function osanAvaus(o, S, p) {
+    var ed = function (x) { return S.slice(p - x.length, p) === x ? x.length : 0; }, el = o.el, t = el.tagName;
+    if (t === 'EM') return ed('*') || ed('_');
+    if (t === 'STRONG') return ed('**') || ed('__');
+    if (t === 'DEL') return ed('~~');
+    if (t === 'SUP') return ed('^');
+    if (t === 'SUB') return ed('~');
+    if (t === 'CODE') return ed('`');
+    if (t === 'A') return ed('[') || ed('<');
+    if (t === 'SPAN' && el.classList.contains('korostus')) return ed('===') || ed('==');
+    if (t === 'SPAN' && el.classList.contains('vsivu')) return ed('{');
+    return 0;
+  }
+  // Osan sulkevat merkit lähteessä kohdasta p alkaen (määrä) tai 0; linkissä kohde ja tunnus.
+  function osanSulku(o, S, p) {
+    var se = function (x) { return S.substr(p, x.length) === x ? x.length : 0; }, el = o.el, t = el.tagName;
+    if (t === 'EM') return se('*') || se('_');
+    if (t === 'STRONG') return se('**') || se('__');
+    if (t === 'DEL') return se('~~');
+    if (t === 'SUP') return se('^');
+    if (t === 'SUB') return se('~');
+    if (t === 'CODE') return se('`');
+    if (t === 'SPAN' && el.classList.contains('korostus')) return se('===') || se('==');
+    if (t === 'SPAN' && el.classList.contains('vsivu')) return se('}');
+    if (t === 'A') {
+      if (S[p] === '>') return 1;
+      if (S[p] !== ']') return 0;
+      var auki = S[p + 1] === '(' ? '(' : S[p + 1] === '[' ? '[' : '', kiinni = auki === '(' ? ')' : ']';
+      if (!auki) return 1;
+      for (var k = p + 1, syv = 0; k < S.length && k < p + 4000; k++) {
+        if (S[k] === '\\') { k++; continue; }
+        if (S[k] === auki) syv++; else if (S[k] === kiinni && !--syv) return k + 1 - p;
+      }
+      return 1;
+    }
+    return 0;
+  }
+  function merkinnatLahteeseen(md, v, m) {
+    var S = String(md).replace(/^﻿/, '').replace(/\r\n?/g, '\n'), P = lahteenPiilo(S), LS0 = lahdeLuu(S, P);
+    // Lukimen luuranko: merkit ja kunkin lohkon ensimmäisen merkin indeksi.
+    var rs = [], alku = [];
+    v.txt.forEach(function (t, b) {
+      alku[b] = rs.length;
+      for (var i = 0; i < t.length;) { var c = String.fromCodePoint(t.codePointAt(i)), x = luuMerkki(c); if (x) rs.push(x); i += c.length; }
+    });
+    var map = tahdista(rs.join(''), LS0.s), osatV = {}, luut = {};
+    var luuOf = function (b) {
+      if (luut[b]) return luut[b];
+      var t = v.txt[b], a = new Int32Array(t.length).fill(-1), k = alku[b];
+      for (var i = 0; i < t.length;) { var c = String.fromCodePoint(t.codePointAt(i)); if (luuMerkki(c)) a[i] = k++; i += c.length; }
+      return (luut[b] = a);
+    };
+    var osatOf = function (b) { return osatV[b] || (osatV[b] = lohkonOsat(v.blocks[b])); };
+    var ws = function (c) { return /\s/.test(c); };
+    // Lukimen merkin (b, o) indeksi lähteessä tai -1.
+    function lahteessa(b, o) {
+      var t = v.txt[b], a = luuOf(b);
+      if (o < 0 || o >= t.length) return -1;
+      if (a[o] >= 0 && map[a[o]] >= 0) return LS0.i[map[a[o]]];
+      var o0 = o - 1, o1 = o + 1;
+      while (o0 >= 0 && !(a[o0] >= 0 && map[a[o0]] >= 0)) o0--;
+      while (o1 < t.length && !(a[o1] >= 0 && map[a[o1]] >= 0)) o1++;
+      if (o0 >= 0) {
+        var p = LS0.i[map[a[o0]]], raja = o1 < t.length ? LS0.i[map[a[o1]]] : p + 400;
+        p += String.fromCodePoint(S.codePointAt(p)).length;
+        for (var r = o0 + 1; r <= o; r++) {
+          var c = t[r];
+          while (p < raja && (P[p] || (ws(c) ? !ws(S[p]) : S[p] !== c))) p++;
+          if (p >= raja) return -1;
+          if (r < o) p++;
+        }
+        return p;
+      }
+      if (o1 < t.length) {
+        var q = LS0.i[map[a[o1]]], ala = Math.max(0, q - 400);
+        for (var r2 = o1 - 1; r2 >= o; r2--) {
+          var c2 = t[r2];
+          q--;
+          while (q >= ala && (P[q] || (ws(c2) ? !ws(S[q]) : S[q] !== c2))) q--;
+          if (q < ala) return -1;
+        }
+        return q;
+      }
+      return -1;
+    }
+    function loppuLahteessa(b, e) {
+      var p = lahteessa(b, e - 1);
+      return p < 0 ? -1 : p + String.fromCodePoint(S.codePointAt(p)).length;
+    }
+    // Palat: alleviivaus jaetaan osittain ylitettyjen osien rajoista.
+    // Taulukon solu ja kokonaan sisältyvä tekstin oma korostus ovat aina omia palojaan. Korostuksen (==…==) sisään ei voi
+    // lisätä toista, joten korostukseen osuva pala on koko korostus ja saa vain sulkeet sen ulkopuolelle (ulko: {==…==}).
+    // Koodin, vakiosivun ({4:429}) ja osoitelinkin sisään ei voi lisätä merkkejä, joten osittain ylitetty tulee alleviivaukseen kokonaan.
+    function paloiksi(b, s, e) {
+      var osat = osatOf(b), t = v.txt[b], muuttui = true;
+      osat.forEach(function (o) {
+        if (!o.el.matches('code, span.vsivu, a.url')) return;
+        if (o.a < s && o.z > s) s = o.a;
+        if (o.a < e && o.z > e) e = o.z;
+      });
+      var rajat = [s, e], kor = osat.filter(function (o) { return o.el.matches('span.korostus'); });
+      osat.forEach(function (o) {
+        if (/^T[DH]$/.test(o.el.tagName) || kor.indexOf(o) >= 0 && o.a >= s && o.z <= e)
+          [o.a, o.z].forEach(function (x) { if (x > s && x < e && rajat.indexOf(x) < 0) rajat.push(x); });
+      });
+      while (muuttui) {
+        muuttui = false;
+        rajat.sort(function (x, y) { return x - y; });
+        for (var i = 0; i + 1 < rajat.length && !muuttui; i++) {
+          var a = rajat[i], z = rajat[i + 1];
+          osat.forEach(function (o) {
+            if (o.a < z && o.z > a && !(o.a <= a && o.z >= z) && !(o.a >= a && o.z <= z)) {
+              [o.a, o.z].forEach(function (x) { if (x > a && x < z && rajat.indexOf(x) < 0) { rajat.push(x); muuttui = true; } });
+            }
+          });
+        }
+      }
+      var palat = [];
+      for (var k = 0; k + 1 < rajat.length; k++) {
+        var p0 = rajat[k], p1 = rajat[k + 1], ko = null;
+        kor.forEach(function (o) { if (o.a <= p0 && o.z >= p1 && (!ko || o.z - o.a < ko.z - ko.a)) ko = o; });
+        if (ko) { p0 = ko.a; p1 = ko.z; }
+        else {
+          while (p0 < p1 && ws(t[p0])) p0++;
+          while (p1 > p0 && ws(t[p1 - 1])) p1--;
+        }
+        var ed = palat[palat.length - 1];
+        if (p1 > p0 && !(ed && ed.e > p0)) palat.push({ s: p0, e: p1, ulko: !!ko });
+      }
+      return palat;
+    }
+    function avausKohta(b, s, e, kaikki) {
+      var p = lahteessa(b, s);
+      if (p < 0) return -1;
+      osatOf(b).filter(function (o) { return o.a === s && (kaikki || o.z <= e); })
+        .sort(function (x, y) { return (x.z - x.a) - (y.z - y.a) || y.syv - x.syv; })
+        .forEach(function (o) { p -= osanAvaus(o, S, p); });
+      return p;
+    }
+    function sulkuKohta(b, s, e, kaikki) {
+      var p = loppuLahteessa(b, e);
+      if (p < 0) return -1;
+      osatOf(b).filter(function (o) { return o.z === e && (kaikki || o.a >= s); })
+        .sort(function (x, y) { return (x.z - x.a) - (y.z - y.a) || y.syv - x.syv; })
+        .forEach(function (o) {
+          var d = osanSulku(o, S, p);
+          // Alaviite osan lopussa (*sana[^1]*): sulku on piilotetun jälkeen.
+          if (!d && P[p] && o.el.tagName !== 'A') { var q = p; while (q < S.length && P[q]) q++; d = osanSulku(o, S, q); if (d) d += q - p; }
+          p += d;
+        });
+      return p;
+    }
+    // Lohkoittain merkinnät: osat [{ id, lah: lähteeseen [{ p, r, t }], luk: lukimen tekstiin [{ o, r, t, kor }] }].
+    var lohkot = {}, otsikko = function (b) { return /^H[1-6]$/.test(v.blocks[b].tagName); }, kaaritty = {}, varattu = {};
+    var osa = function (b, id) {
+      var L = lohkot[b] || (lohkot[b] = { osat: [] }), o = L.osat.filter(function (x) { return x.id === id; })[0];
+      if (!o) L.osat.push(o = { id: id, lah: [], luk: [] });
+      return o;
+    };
+    m.al.forEach(function (h, hi) {
+      h.segs.forEach(function (q, i) {
+        var palat = paloiksi(q.b, q.s, q.e), O = osa(q.b, 'al' + hi);
+        palat.forEach(function (pa, j) {
+          var ki = i === h.segs.length - 1 && j === palat.length - 1 && h.n ? cmKirjaus(h.n) : '';
+          var kl = ki ? '{>>' + ki + '<<}' : '', kS = ki ? '{>>' + suojaaMd(ki) + '<<}' : '';
+          // Sama tekstin oma korostus kääritään kerran; toisen alleviivauksen kirjaus tulee sen perään.
+          if (pa.ulko && kaaritty[q.b + ':' + pa.s]) {
+            O.katettu = true;
+            if (ki) { O.lah.push({ p: sulkuKohta(q.b, pa.s, pa.e), r: 0, t: kS }); O.luk.push({ o: pa.e, r: 0, t: kl }); }
+            return;
+          }
+          if (pa.ulko) kaaritty[q.b + ':' + pa.s] = 1;
+          // Laajennus (koodi, osoite) voi viedä palan toisen alleviivauksen päälle: sisäkkäiset eivät kelpaa, myöhempi loppuun.
+          var va = varattu[q.b] || (varattu[q.b] = []);
+          if (va.some(function (x) { return x[0] < pa.e && x[1] > pa.s; })) O.ristiin = true;
+          va.push([pa.s, pa.e]);
+          O.lah.push({ p: avausKohta(q.b, pa.s, pa.e), r: 2, t: pa.ulko ? '{' : '{==' });
+          O.lah.push({ p: sulkuKohta(q.b, pa.s, pa.e), r: 0, t: (pa.ulko ? '}' : '==}') + kS });
+          O.luk.push({ o: pa.s, r: 2, t: '{', kor: 1 });
+          O.luk.push({ o: pa.e, r: 0, t: '}' + kl, kor: 0 });
+        });
+      });
+    });
+    m.km.forEach(function (k, ki) {
+      var O = osa(k.b, 'km' + ki), t = v.txt[k.b];
+      // Otsikossa loppuun: alussa se muuttaisi numeroinnin ja tunnisteen.
+      if (otsikko(k.b) && t.length) {
+        O.lah.push({ p: sulkuKohta(k.b, 0, t.length, true), r: 1, t: ' ' + CM_KM });
+        O.luk.push({ o: t.length, r: 1, t: ' ' + CM_KM });
+      } else {
+        O.lah.push({ p: k.o === 0 ? avausKohta(k.b, 0, t.length, true) : lahteessa(k.b, k.o), r: 1, t: CM_KM + ' ' });
+        O.luk.push({ o: k.o, r: 1, t: CM_KM + ' ' });
+      }
+    });
+    // Lukimen odotettu teksti ja korostukset (siirtymä:loppu) osien lisäyksin. Lajittelu on vakaa, joten samassa kohdassa
+    // aiempi merkintä tulee ensin kuten lähteessä.
+    function odotus(b, osat) {
+      var t = v.txt[b], u = '', ed = 0, kor = [], auki = -1, luk = [];
+      osat.forEach(function (o) { luk = luk.concat(o.luk); });
+      luk.sort(function (x, y) { return x.o - y.o || x.r - y.r; }).forEach(function (x) {
+        u += t.slice(ed, x.o); ed = x.o;
+        if (x.kor === 0 && auki >= 0) { kor.push(auki + ':' + u.length); auki = -1; }
+        u += x.t;
+        if (x.kor === 1) auki = u.length;
+      });
+      return { u: u + t.slice(ed), kor: kor };
+    }
+    function rakenna(osat, a, z) {
+      var lis = [], s = '', ed = a;
+      osat.forEach(function (o) { lis = lis.concat(o.lah); });
+      lis.sort(function (x, y) { return x.p - y.p || x.r - y.r; }).forEach(function (x) {
+        if (x.p < a || x.p > z) return;
+        s += S.slice(ed, x.p) + x.t; ed = x.p;
+      });
+      return s + S.slice(ed, z);
+    }
+    var hylatyt = [];
+    Object.keys(lohkot).forEach(function (b) {
+      lohkot[b].osat = lohkot[b].osat.filter(function (o) {
+        var ok = !o.ristiin && (o.lah.length || o.katettu) && o.lah.every(function (x) { return x.p >= 0; });
+        if (!ok) hylatyt.push({ b: +b, id: o.id });
+        return ok;
+      });
+    });
+    // Lohkon useat merkinnät kokeillaan ensin pelkän sen kappaleen jäsennyksellä (etukenttä ja viitelinkkien määritelmät
+    // mukana), yhdessä ja epäonnistuessa yksitellen: yksi sijoittumaton (esim. paljaan osoitteen sisällä) ei vie muita loppuun.
+    var ekLoppu = 0, ek = LuinMD.etukentta(S);
+    if (ek.ln > 1) ekLoppu = Math.min(S.length, S.split('\n').slice(0, ek.ln - 1).join('\n').length + 1);
+    var maar = (S.match(/^ {0,3}\[[^\]^#%][^\]]*\]:[ \t]*\S.*$/gm) || []).join('\n');
+    if (maar.length > 200000) maar = '';
+    var etu = S.slice(0, ekLoppu), taka = maar ? '\n\n' + maar + '\n' : '';
+    var jasenna = function (src) {
+      var el = document.implementation.createHTMLDocument('').createElement('div'), out = [];
+      el.innerHTML = LuinMD.parse(src).html;
+      $$('[data-b]', el).forEach(function (x) { out[+x.dataset.b] = x; });
+      return out;
+    };
+    Object.keys(lohkot).forEach(function (b) {
+      var L = lohkot[b];
+      if (L.osat.length < 2) return;
+      var ps = [];
+      L.osat.forEach(function (o) { o.lah.forEach(function (x) { ps.push(x.p); }); });
+      if (!ps.length) return;
+      var a0 = Math.min.apply(null, ps), z0 = Math.max.apply(null, ps), a = S.lastIndexOf('\n\n', a0 - 1), z = S.indexOf('\n\n', z0);
+      a = a < ekLoppu ? ekLoppu : a + 2; if (z < 0) z = S.length;
+      if (z - a > 30000) return;
+      var pohja = jasenna(etu + S.slice(a, z) + taka).map(function (el) { return el ? lohkoteksti(el) : null; }), j = -1, n = 0;
+      pohja.forEach(function (t, i) { if (t === v.txt[b]) { j = i; n++; } });
+      if (n !== 1) return;
+      var kelpaa = function (osat) {
+        var els = jasenna(etu + rakenna(osat, a, z) + taka), od = odotus(b, osat);
+        if (els.length !== pohja.length || !els[j] || lohkoteksti(els[j]) !== od.u) return false;
+        var kor = lohkonOsat(els[j]).filter(function (o) { return o.el.matches('span.korostus'); }).map(function (o) { return o.a + ':' + o.z; });
+        return od.kor.every(function (k) { return kor.indexOf(k) >= 0; }) &&
+          pohja.every(function (t, i) { return i === j || (els[i] ? lohkoteksti(els[i]) : null) === t; });
+      };
+      if (kelpaa(L.osat)) return;
+      var hyvat = [];
+      L.osat.forEach(function (o) { if (kelpaa(hyvat.concat([o]))) hyvat.push(o); else hylatyt.push({ b: +b, id: o.id }); });
+      L.osat = hyvat;
+    });
+    Object.keys(lohkot).forEach(function (b) {
+      var L = lohkot[b];
+      if (!L.osat.length) { delete lohkot[b]; return; }
+      var od = odotus(+b, L.osat);
+      L.odotus = od.u; L.kor = od.kor;
+    });
+    // Koko tiedoston todennus; epäonnistuneen lohkon kaikki merkinnät loppuun.
+    var huonot = {}, tulos = null, kaikki = function () { var o = []; Object.keys(lohkot).forEach(function (b) { if (!huonot[b]) o = o.concat(lohkot[b].osat); }); return o; };
+    for (var kierros = 0; kierros < 8; kierros++) {
+      var S2 = rakenna(kaikki(), 0, S.length), ero = tarkistaLisaykset(S2, v, lohkot, huonot);
+      if (ero === null) { tulos = S2; break; }
+      if (ero === undefined || huonot[ero]) break;
+      huonot[ero] = 1;
+    }
+    if (tulos == null) { tulos = S; Object.keys(lohkot).forEach(function (b) { huonot[b] = 1; }); }
+    Object.keys(huonot).forEach(function (b) { if (lohkot[b]) lohkot[b].osat.forEach(function (o) { hylatyt.push({ b: +b, id: o.id }); }); });
+    // Tiedoston loppuun lainauksina: merkinnät, joiden kohtaa ei löydy, ja ne, joiden sijoitus ei onnistunut (kerran kukin).
+    var loppuun = m.orvot.map(function (x) {
+      return x.km ? CM_KM + ' ' + suojaaMd(cmOte(x.x)) + '…' : '{==' + suojaaMd(cmOte(x.x)) + '==}' + (x.n ? '{>>' + suojaaMd(cmKirjaus(x.n)) + '<<}' : '');
+    }), nahty = {};
+    hylatyt.forEach(function (x) {
+      if (nahty[x.id]) return;
+      nahty[x.id] = 1;
+      if (x.id.slice(0, 2) === 'km') { loppuun.push(CM_KM + ' ' + suojaaMd(cmOte(v.txt[x.b].slice(0, 60))) + '…'); return; }
+      var h = m.al[+x.id.slice(2)], ote = h.segs.map(function (q) { return v.txt[q.b].slice(q.s, q.e); }).join(' … ');
+      loppuun.push('{==' + suojaaMd(cmOte(ote)) + '==}' + (h.n ? '{>>' + suojaaMd(cmKirjaus(h.n)) + '<<}' : ''));
+    });
+    if (loppuun.length) tulos = tulos.replace(/\s*$/, '') + '\n\n---\n\n{>>' + CM_LOPPU + '<<}\n\n' + loppuun.join('\n\n') + '\n';
+    return { t: tulos, loppuun: loppuun.length };
+  }
+  // null, kun jokainen lohko on odotettu (lisätyt merkit tekstinä, korostukset paikallaan) ja muut ennallaan; muuten
+  // ensimmäinen lohko, jonka merkinnät on siirrettävä loppuun.
+  function tarkistaLisaykset(S2, v, lohkot, huonot) {
+    var doc = LuinMD.parse(S2), d = document.implementation.createHTMLDocument('').createElement('div'), els = [];
+    d.innerHTML = doc.html;
+    $$('[data-b]', d).forEach(function (el) { els[+el.dataset.b] = el; });
+    var kosketut = Object.keys(lohkot).filter(function (b) { return !huonot[b]; }).map(Number).sort(function (a, b) { return a - b; });
+    var syyllinen = function (b) { var s = null; kosketut.forEach(function (k) { if (k <= b) s = k; }); return s == null ? kosketut[0] : s; };
+    var n = Math.max(els.length, v.txt.length);
+    for (var b = 0; b < n; b++) {
+      var L = lohkot[b] && !huonot[b] ? lohkot[b] : null, el = els[b];
+      var odotus = L ? L.odotus : v.txt[b];
+      if (!el || odotus == null || lohkoteksti(el) !== odotus) return syyllinen(b);
+      if (L) {
+        var kor = lohkonOsat(el).filter(function (o) { return o.el.matches('span.korostus'); }).map(function (o) { return o.a + ':' + o.z; });
+        if (!L.kor.every(function (k) { return kor.indexOf(k) >= 0; })) return b;
+      }
+    }
+    return null;
   }
   /* ---------- Imuroi › PDF (käyttäjän pyyntö) ----------
      Tekstin PDF ilman tulostusikkunaa: luin/pdf/pdf.js latoo lukimen jäsentämän ja tavuttaman tekstin piilokehyksessä
-     sivuiksi (A5, alaviitteet sivun alalaitaan) ja kirjoittaa sivut pdf-libillä. Lataus kulkee kuten Lataa md:ssä
+     sivuiksi (Imurointiasetusten formaatti, tekstikoko ja värit; alaviitteet sivun alalaitaan) ja kirjoittaa sivut pdf-libillä. Lataus kulkee kuten Lataa md:ssä
      (Blob + a.click()), joten Android-kääre tallentaa sen kansioon Download/Luin. pdf.js ja kirjastot ladataan vasta nyt.
      PDF seuraa lukimen asetuksista tavutusta, kappalejakoa, tasausta, lomitettua käännöstä ja Sisällysluetteloa; merkintöjä
      siinä ei ole (kuten .md:ssä). Pitkä teksti latoutuu kymmeniä sekunteja, joten nappi kertoo edistymisen. */
-  var PDF_V = '1', pdfTyossa = false;
+  var PDF_V = '2', pdfTyossa = false;
   function imuroiPdf(e, nappi) {
     var nayta = function (t) { if (nappi.isConnected) nappi.textContent = t; };
     if (pdfTyossa) { nayta('PDF on jo tekeillä'); return; }
@@ -3846,6 +4531,8 @@
       kieli: k.p >= 3 ? k.k : '',
       otsikko: e.title || doc.title || '',
       tekija: e.author || doc.author || '',
+      // Imurointiasetukset: formaatti, leipätekstin koko pisteinä ja mustavalko.
+      muoto: aset.pdfMuoto, koko: +aset.pdfKoko || 9, mustavalko: !!aset.pdfMv,
       css: $$('style').map(function (s) { return s.textContent; }).join('\n')
     };
   }
@@ -4172,10 +4859,12 @@
     }
     pop.classList.toggle('ali-auki', !!k);
     porrasLukko = porrasHiiri;
-    // Alakategorian auetessa sen yläosan pääkohta pysyy avoimena (aukko väliviivassa).
-    var ali = k && $('.p-ali[data-ali="' + k + '"]', pop), yla = ali && ali.dataset.yla || '';
+    // Alakategorian auetessa sen yläosat pääkohtaan asti pysyvät avoimina (aukko väliviivassa; ULOSTUS › Imuroi › Imurointiasetukset).
+    var ketju = [];
+    for (var a = k && $('.p-ali[data-ali="' + k + '"]', pop); a && ketju.length < 5; a = a.dataset.yla && $('.p-ali[data-ali="' + a.dataset.yla + '"]', pop))
+      ketju.push('ali:' + a.dataset.ali);
     $$('.p-ali', pop).forEach(function (a) { a.classList.toggle('auki', a.dataset.ali === k); });
-    $$('.p-ots', pop).forEach(function (b) { b.setAttribute('aria-expanded', String(b.dataset.k === 'ali:' + k || !!yla && b.dataset.k === 'ali:' + yla)); });
+    $$('.p-ots', pop).forEach(function (b) { b.setAttribute('aria-expanded', String(ketju.indexOf(b.dataset.k) >= 0)); });
     pop.scrollTop = 0;
     sijoitaPop();
   }
@@ -8607,7 +9296,7 @@
     if (md == null) return null;
     var doc = LuinMD.parse(md), d = document.implementation.createHTMLDocument('').createElement('div');
     d.innerHTML = doc.html;
-    var v = { e: e, doc: doc, merk: merkit(e.id), blocks: [], txt: [], cum: [], total: 0, virt: true };
+    var v = { e: e, doc: doc, merk: merkit(e.id), blocks: [], txt: [], cum: [], total: 0, virt: true, juuri: d };
     $$('[data-b]', d).forEach(function (el) { var b = +el.dataset.b; v.blocks[b] = el; v.txt[b] = lohkoteksti(el); });
     return v;
   }
@@ -9099,6 +9788,11 @@
     selitysYmparisto: function (b, s, e) { var sg = { b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }, y = skYmparisto(sg); y.kieli = skKieli(sg, y); return y; },
     selitysKetju: function (kieli, y, monta, erisnimi) { return LuinSana.ketju(kieli, y, monta, erisnimi); },
     merkinnatMd: function (v) { return merkinnatMd(v); }, tuo: function (md) { return tuoMerkinnat(md); },
+    // Imuroi (imurointi-testi.js): tiedoston teksti tekstin id:stä nykyisillä tai annetuilla valinnoilla.
+    imuTeksti: function (id, txt, merk) {
+      var e = lista.filter(function (x) { return x.id === id; })[0];
+      return TX.lue(id).then(function (md) { return imuTeksti(e, md, !!txt, !!merk); });
+    },
     // Merkintäposti (posti-testi.js): tallennus kuten käyttäjän muutoksessa ja lähetys heti.
     tallennaMerkit: function () { return tallennaMerkit(); }, postiLaheta: function () { return postiLahetaLikaiset(); },
     haeLaatikko: function () { return haeLaatikko(true); },

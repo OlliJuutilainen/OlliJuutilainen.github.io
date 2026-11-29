@@ -164,11 +164,25 @@ Valikko mahtuu aina ruudulle. Jos se on ruutua korkeampi, se vierii sisältä, j
 - **Lähdeviite** ylimpänä. Viite on tekstin oma, tai luin kokoaa sen tiedoista Teologian tyylin mukaan (luku 10.5). Sen alla oleva kytkin *Lisää: luettu HTML-versiona* lisää viitteen perään, milloin luit tekstin ja verkosta avatulle tekstille mistä osoitteesta. Valinta muistetaan, ja se koskee myös merkintöjen viennin otsikkoa.
 - **Kopioi lähdeviite** kopioi viitteen tekstinä ja muotoiltuna, joten kursiivi säilyy esimerkiksi tekstinkäsittelyohjelmaan liitettäessä.
 - **Kopioi linkki** antaa jakolinkin verkosta avatulle tai tiedostoon linkitetylle tekstille (luku 12.1). Linkittömällä tekstillä sen paikalla on **Linkitä tiedostoon** (luku 12.2).
-- **Imuroi** antaa tekstin tiedostona. Sen alla on kaksi kohtaa:
-  - **.md** lataa tekstin Markdown-tiedostona etukenttineen. Tiedoston voi avata missä tahansa tekstieditorissa tai viedä verkkoon ja jakaa.
-  - **PDF** latoo tekstin A5-sivuiksi ja lataa sen PDF-tiedostona: alaviitteet ovat sivun alalaidassa lukimen numeroin, luvun nimi sivun ylälaidassa, ja otsikoista tulee PDF:n kirjanmerkit. Tavutus, kappalejako, tasaus, lomitettu käännös ja sisällysluettelo seuraavat lukimen asetuksia; merkintöjä PDF:ssä ei ole. Sivua pidempi alaviite on kappaleensa perässä. Pitkän kirjan ladonta voi kestää minuutteja, ja nappi kertoo edistymisen. Jos jotakin merkkiä ei ole PDF:n kirjasimissa (esimerkiksi emoji), se jää pois, ja ilmoitus kertoo, montako merkkiä puuttui.
+- **Imuroi** antaa tekstin tiedostona. Sen alla on kolme kohtaa:
+  - **.md** lataa tekstin Markdown-tiedostona etukenttineen. Tiedoston voi avata missä tahansa tekstieditorissa tai viedä verkkoon ja jakaa. Kun imurointiasetuksissa on valittu pelkkä teksti, kohdan nimi on **.txt**.
+  - **PDF** latoo tekstin sivuiksi ja lataa sen PDF-tiedostona: alaviitteet ovat sivun alalaidassa lukimen numeroin, luvun nimi sivun ylälaidassa, ja otsikoista tulee PDF:n kirjanmerkit. Tavutus, kappalejako, tasaus, lomitettu käännös ja sisällysluettelo seuraavat lukimen asetuksia; merkintöjä PDF:ssä ei ole. Sivua pidempi alaviite on kappaleensa perässä. Pitkän kirjan ladonta voi kestää minuutteja, ja nappi kertoo edistymisen. Jos jotakin merkkiä ei ole PDF:n kirjasimissa (esimerkiksi emoji), se jää pois, ja ilmoitus kertoo, montako merkkiä puuttui.
+  - **Imurointiasetukset** (alla) määräävät, millaisen tiedoston kaksi ensimmäistä antavat. Valinnat muistetaan tässä selaimessa, ja ne koskevat kaikkia tekstejä.
 - **Vie merkinnät** avaa laatikon *Vie merkinnät tekstitiedostoon*: valitse alleviivaukset, kirjaukset, kirjanmerkit ja edistymisen tilanne, ja saat tekstin merkinnät Markdown-tiedostona (luku 6.9). Tekstiä ei tarvitse avata.
 - **Huiluta laatikkoon** lähettää tekstin postihuilun laatikkoon, josta se kantautuu toisten laitteittesi pinoihin (luku 9.3).
+
+Imurointiasetuksissa on jakoviivan erottamina kaksi osaa.
+
+**TEKSTI** koskee kohtaa *.md*:
+
+- **Markdown** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti** antaa .txt-tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä lukin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
+- **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna. Jos alleviivausta ei voi kirjoittaa Markdowniin muuttamatta tekstiä (esimerkiksi koodilohkossa tai etukentästä syntyvissä tiedoissa) tai sen kohtaa ei enää löydy, se on lainauksena tiedoston lopussa, ja latauksen ilmoitus kertoo, montako merkintää siellä on.
+
+**PDF** koskee kohtaa *PDF*:
+
+- **Formaatti**: *A5* (oletus), *A4* tai *Sähköpaperi 10,3″*, joka on 10,3 tuuman sähköpaperilaitteen ruudun kokoinen (157 × 209,5 mm), joten sivu täyttää ruudun ilman skaalausta.
+- **Tekstikoko** 8–12 pistettä, oletuksena 9. Alaviitteet ja sivun otsakkeet seuraavat sitä. Rivi on enintään noin 70 merkin mittainen: pienellä tekstillä tai leveällä sivulla sivumarginaalit kasvavat.
+- **Mustavalko** tai **Väri** (oletus). Mustavalkoisessa PDF:ssä kaikki on mustaa valkoisella: teksti, alaviitteet, otsakkeet ja viivat, ilman harmaasävyjä. Se sopii mustavalkotulostimelle ja sähköpaperille.
 
 #### 3.4.2 SISUSTUS
 
@@ -832,7 +846,7 @@ Latomosta tai lisäosalla tuodulla tekstillä ei ole verkko-osoitetta, joten lin
 
 ### 12.3 Lähdeviite ja tiedosto
 
-*Kopioi lähdeviite* kopioi viitteen muotoiltuna, ja *Imuroi* antaa tekstin tiedostona (.md tai PDF). Merkintöjen tiedoston saa *Vie merkinnät* -kohdasta (luku 6.9).
+*Kopioi lähdeviite* kopioi viitteen muotoiltuna, ja *Imuroi* antaa tekstin tiedostona (.md, .txt tai PDF; luku 3.4.1). Merkintöjen tiedoston saa *Vie merkinnät* -kohdasta (luku 6.9).
 
 ## 13. Android-sovellus
 

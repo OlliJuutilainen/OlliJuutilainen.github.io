@@ -1,0 +1,335 @@
+// Imurointiasetukset (ULOSTUS › Imuroi › Imurointiasetukset; luin.html imuAsetHtml(), lataaMdTeksti(), imuTeksti(), tekstiksi(),
+// merkinnatLahteeseen(); luin/pdf/pdf.js sivuMitat()). Ajo repon juuressa:
+//   NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]
+// Tarkistaa: valikon rakenne (Imuroi: .md, PDF, Imurointiasetukset; TEKSTI ja PDF jakoviivan erottamina, oletukset, ketju
+// avoimena ja aukko ULOSTUKSEN kohdalla); oletuksena .md tavulleen pinon teksti; merkinnät tiedostoon CriticMarkupina oikeissa
+// kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
+// jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
+// merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A5 9 pt oletuksena, A4 ja
+// sähköpaperi 10,3″ sivukoot, rivin enimmäispituus marginaaleina, mustavalko (vain musta, ei harmaita) ja väri.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const { chromium } = require('playwright');
+const { avaaOsa } = require('./porras-apu');
+const PDFLib = require('../pdf/pdf-lib-1.17.1.min.js');
+
+const JUURI = path.resolve(__dirname, '../..');
+const KUVAT = process.argv[2];
+const TYYPIT = { '.html': 'text/html', '.js': 'text/javascript', '.md': 'text/markdown', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const palvelin = http.createServer((q, r) => {
+  const p = path.join(JUURI, decodeURIComponent(q.url.split(/[?#]/)[0]));
+  if (!p.startsWith(JUURI) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TYYPIT[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(r);
+});
+
+let virheita = 0;
+function tulos(nimi, ok, tieto) { if (!ok) virheita++; console.log((ok ? 'OK   ' : 'VIKA ') + nimi + (tieto ? ' – ' + tieto : '')); }
+
+const MD = `---
+tekijä: Testi Kirjoittaja
+lähde: https://example.org/artikkeli
+sivusto: Esimerkki
+haettu: 2026-11-01
+---
+
+# Koeteksti
+
+*Alaotsikko kursiivina*
+
+## 1. Ensimmäinen luku
+
+Kappale, jossa on *kursiivi*, **lihava** ja [linkki](https://example.org/x "otsikko") sekä alaviite.[^1] Toinen virke ==korostettuna== ja x^2^ ja H~2~O.
+
+[^1]: Alaviitteen teksti.
+
+> Lainaus, jossa on kaksi virkettä. Toinen virke.
+>
+> – Lainaaja
+
+- kohta yksi
+- kohta kaksi
+  - sisäkkäinen
+
+1. numero yksi
+2. numero kaksi
+
+| A | B |
+| --- | --- |
+| a1 | b1 |
+
+Rivi yksi\\
+rivi kaksi
+
+---
+
+### 1.1 Alaluku
+
+Inline-alaviite.^[Inline-viitteen teksti.] Ja \`koodia\`.
+
+    sisennetty koodi
+`;
+
+const TXT = `Koeteksti
+
+Alaotsikko kursiivina
+
+Testi Kirjoittaja
+Esimerkki
+
+1. Ensimmäinen luku
+
+Kappale, jossa on kursiivi, lihava ja linkki sekä alaviite.[1] Toinen virke korostettuna ja x² ja H₂O.
+
+    Lainaus, jossa on kaksi virkettä. Toinen virke.
+    – Lainaaja
+
+– kohta yksi
+– kohta kaksi
+   – sisäkkäinen
+
+1. numero yksi
+2. numero kaksi
+
+A | B
+a1 | b1
+
+Rivi yksi
+rivi kaksi
+
+* * *
+
+1.1 Alaluku
+
+Inline-alaviite.[2] Ja koodia.
+
+    sisennetty koodi
+
+
+Alaviitteet
+
+[1] Alaviitteen teksti.
+
+[2] Inline-viitteen teksti.
+
+
+Lähde
+
+Teksti on haettu lukimeen 1.11.2026 sivustolta Esimerkki.
+Osoite:
+https://example.org/artikkeli
+`;
+
+(async () => {
+  await new Promise(r => palvelin.listen(0, r));
+  const U = 'http://localhost:' + palvelin.address().port + '/';
+  const selain = await chromium.launch();
+  const ctx = await selain.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const page = await ctx.newPage();
+  const virheet = [];
+  page.on('pageerror', e => virheet.push(e.message));
+
+  await page.goto(U + 'luin.html#');
+  await page.evaluate((md) => {
+    localStorage.setItem('luin-lista', JSON.stringify([{ id: 'p-koe', added: 2, title: 'Koeteksti', src: 'paikallinen' }]));
+    localStorage.setItem('luin-teksti:p-koe', JSON.stringify(md));
+  }, MD);
+  await page.reload(); await page.waitForSelector('#nimikkeet li');
+  // Merkinnät haetaan lukimen lohkoteksteistä (kuten lukin ne tallentaa): alleviivaus kursiivin, lihavan ja linkin yli kirjauksin,
+  // tekijän korostuksen yli, lainauksessa, luettelossa, taulukon solujen yli, alaviitteen edellä ja koodin; kirjanmerkit
+  // otsikossa ja kappaleessa; orpo alleviivaus, jonka tekstiä ei ole.
+  const lohkot = await page.evaluate(async () => {
+    const md = await LuinTekstit.lue('p-koe'), d = LuinMD.parse(md), el = document.createElement('div');
+    el.innerHTML = d.html;
+    const txt = [...el.querySelectorAll('[data-b]')].map(x => {
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); let s = '', n;
+      while ((n = w.nextNode())) if (!n.parentElement.closest('.sidenote,.fnref,.luin-ui,input')) s += n.nodeValue;
+      return s;
+    });
+    const al = [], hae = (b, x, n) => { const s = txt[b].indexOf(x); al.push({ segs: [{ b, s, e: s + x.length, x }], n: n || '' }); };
+    hae(4, 'kursiivi, lihava ja linkki', 'Kirjaus\n\nkahdella kappaleella');
+    hae(4, 'Toinen virke korostettuna');
+    hae(5, 'Lainaus, jossa');
+    hae(8, 'kohta kaksi', 'luettelon kirjaus');
+    hae(13, 'a1b1');
+    hae(16, 'Inline-alaviite.');
+    hae(16, 'koodia');
+    al.push({ segs: [{ b: 4, s: 0, e: 19, x: 'tekstiä, jota ei ole' }], n: 'orvon kirjaus' });
+    localStorage.setItem('luin-merkit:p-koe', JSON.stringify({ km: [{ b: 4, o: 0 }, { b: 3, o: 0 }], al }));
+    return txt;
+  });
+  await page.reload(); await page.waitForSelector('#nimikkeet li');
+  const pop = (s, f) => page.$$eval('#pop .p-ali.auki ' + s, f);
+  const lataa = async (k) => {
+    await avaaOsa(page, k);
+    const [d] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.click('#pop button[data-k="' + k + '"]')]);
+    return { nimi: d.suggestedFilename(), tavut: fs.readFileSync(await d.path()), viesti: await page.$eval('#viesti', v => v.textContent) };
+  };
+  const valikko = () => page.click('#nimikkeet button.jako[data-id="p-koe"]');
+  const aseta = async (k) => { await avaaOsa(page, k); await page.click('#pop button[data-k="' + k + '"]'); };
+
+  // 1. Valikko.
+  await valikko();
+  await avaaOsa(page, 'pdf');
+  const imuroi = await pop('button[data-k]', bs => bs.map(b => b.dataset.k + '=' + b.textContent.trim()).join(' | '));
+  tulos('Imuroi: paluu, .md, PDF ja Imurointiasetukset', imuroi === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset', imuroi);
+  await avaaOsa(page, 'imu:imuMerk');
+  const as = await page.evaluate(() => {
+    const a = document.querySelector('#pop .p-ali.auki'), osat = [...a.querySelectorAll('.imu-osa')];
+    return {
+      ots: osat.map(o => o.querySelector('.imu-ots').textContent + ':' + getComputedStyle(o.querySelector('.imu-ots')).textTransform).join(),
+      jako: osat.map(o => getComputedStyle(o).borderTopWidth + ' ' + getComputedStyle(o).borderTopStyle).join(),
+      valinnat: [...a.querySelectorAll('button.vk')].map(b => b.textContent + '=' + b.getAttribute('aria-pressed')).join(),
+      koko: a.querySelector('.imu-koko').textContent, paluu: a.querySelector('.p-takaisin').textContent,
+      auki: [...document.querySelectorAll('#pop .p-ots[aria-expanded="true"]')].map(b => b.dataset.k).join(),
+      aukko: getComputedStyle(document.querySelector('#pop .p-paa button[data-k="ali:vienti"]'), '::before').backgroundColor === getComputedStyle(document.getElementById('pop')).backgroundColor
+    };
+  });
+  tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
+  tulos('oletukset: Markdown, ei merkintöjä, A5, 9 pt, väri', as.valinnat === 'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A5=true,A4=false,Sähköpaperi 10,3″=false,Mustavalko=false,Väri=true' &&
+    as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);
+  tulos('ketju avoimena: ULOSTUS › Imuroi › Imurointiasetukset, aukko ULOSTUKSEN kohdalla', as.auki === 'ali:vienti,ali:imuroi,ali:imuraset' && as.aukko, as.auki);
+  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
+  await page.keyboard.press('Escape'); await page.mouse.click(5, 880);
+
+  // 2. Oletuksena .md tavulleen pinon teksti (merkinnät tallessa, mutta valinta pois).
+  await valikko();
+  let r = await lataa('lataa');
+  tulos('oletus: .md tavulleen pinon teksti', r.nimi === 'koeteksti.md' && r.tavut.toString('utf8') === MD && r.viesti === 'Ladattu: koeteksti.md', r.nimi + ' / ' + r.viesti);
+
+  // 3. Merkinnät tiedostoon (Markdown).
+  await valikko();
+  await aseta('imu:imuMerk');
+  const merkPainettu = await page.$eval('#pop button[data-k="imu:imuMerk"]', b => b.getAttribute('aria-pressed'));
+  const asTallessa = await page.evaluate(() => JSON.parse(localStorage.getItem('luin-asetukset')).imuMerk);
+  await page.click('#pop .p-ali.auki button[data-k="takaisin"]');
+  const mdNimi = await page.$eval('#pop .p-ali.auki button[data-k="lataa"]', b => b.textContent);
+  tulos('Sisällytä merkinnät: valinta päälle ja talteen, kohta yhä .md', merkPainettu === 'true' && asTallessa === 1 && mdNimi === '.md', merkPainettu + ' ' + asTallessa + ' ' + mdNimi);
+  r = await lataa('lataa');
+  const mdM = r.tavut.toString('utf8');
+  if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-merkinnat.md.txt'), mdM);
+  const odotetut = ['## 1. Ensimmäinen luku {>>kirjanmerkki<<}\n',
+    '{>>kirjanmerkki<<} Kappale, jossa on {==*kursiivi*, **lihava** ja [linkki](https://example.org/x "otsikko")==}{>>Kirjaus ¶ kahdella kappaleella<<} sekä alaviite.[^1]',
+    '{==Toinen virke==} {==korostettuna==} ja', '> {==Lainaus, jossa==} on', '- {==kohta kaksi==}{>>luettelon kirjaus<<}\n', '| {==a1==} | {==b1==} |',
+    '{==Inline-alaviite.==}^[Inline-viitteen teksti.] Ja {==`koodia`==}.',
+    '\n\n---\n\n{>>Merkinnät, joita ei voitu sijoittaa tekstiin<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
+  const puuttuu = odotetut.filter(x => mdM.indexOf(x) < 0);
+  tulos('Markdown: CriticMarkup oikeissa kohdissa, orpo lopussa', !puuttuu.length && mdM.startsWith(MD.slice(0, 120)), puuttuu.map(x => JSON.stringify(x)).join(' ; '));
+  tulos('Markdown: kuittaus kertoo merkinnät', r.viesti === 'Ladattu: koeteksti.md (merkinnät: 8 alleviivausta, 3 kirjausta, 2 kirjanmerkkiä; 1 tiedoston lopussa)', r.viesti);
+  // Erillinen tarkistus: md.js:n lohkot ovat lukimen lohkot, kun CriticMarkupin näkyvät merkit poistetaan.
+  const eroja = await page.evaluate(([md, txt]) => {
+    const runko = md.split('\n\n---\n\n{>>Merkinnät, joita ei voitu')[0], d = LuinMD.parse(runko), el = document.createElement('div');
+    el.innerHTML = d.html;
+    const ero = [];
+    [...el.querySelectorAll('[data-b]')].forEach((x, i) => {
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); let s = '', n;
+      while ((n = w.nextNode())) if (!n.parentElement.closest('.sidenote,.fnref,.luin-ui,input')) s += n.nodeValue;
+      s = s.replace(/^\{>>kirjanmerkki<<\} /, '').replace(/ \{>>kirjanmerkki<<\}$/, '').replace(/\{>>(?:(?!<<\}).)*<<\}/g, '');
+      [...x.querySelectorAll('span.korostus')].forEach(k => { const t = k.textContent, j = s.indexOf('{' + t + '}'); if (j >= 0) s = s.slice(0, j) + t + s.slice(j + t.length + 2); });
+      if (s !== txt[i]) ero.push(i + ': ' + s);
+    });
+    return { ero, n: el.querySelectorAll('[data-b]').length, korostuksia: el.querySelectorAll('span.korostus').length };
+  }, [mdM, lohkot]);
+  // Korostuksia 9: alleviivausten palat, joista taulukon rivi on soluittain kaksi ja ”Toinen virke korostettuna” kaksi (tekijän
+  // oma ==korostettuna== saa vain sulkeet ympärilleen, joten se on sama korostus).
+  tulos('Markdown: md.js:n lohkot ennallaan merkit poistettuina, korostukset paikallaan', !eroja.ero.length && eroja.n === lohkot.length && eroja.korostuksia === 9, JSON.stringify(eroja));
+
+  // 4. Pelkkä teksti merkinnöin, sitten ilman.
+  await valikko();
+  await aseta('imu:imuMuoto=txt');
+  const txtNapit = await pop('button.vk', bs => bs.slice(0, 2).map(b => b.getAttribute('aria-pressed')).join());
+  await page.click('#pop .p-ali.auki button[data-k="takaisin"]');
+  const txtNimi = await page.$eval('#pop .p-ali.auki button[data-k="lataa"]', b => b.textContent);
+  tulos('Pelkkä teksti: valinta ja Imuroin kohta .txt', txtNapit === 'false,true' && txtNimi === '.txt', txtNapit + ' ' + txtNimi);
+  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-txt.png') });
+  r = await lataa('lataa');
+  const txtM = r.tavut.toString('utf8');
+  if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-merkinnat.txt'), txtM);
+  const txtOdot = ['{>>kirjanmerkki<<} 1. Ensimmäinen luku', '{>>kirjanmerkki<<} Kappale, jossa on {==kursiivi, lihava ja linkki==}{>>Kirjaus ¶ kahdella kappaleella<<} sekä alaviite.[1] {==Toinen virke korostettuna==} ja',
+    '    {==Lainaus, jossa==} on', '– {==kohta kaksi==}{>>luettelon kirjaus<<}', '{==a1 | b1==}', '{==Inline-alaviite.==}[2] Ja {==koodia==}.',
+    '\n\n\n{>>Merkinnät, joita ei voitu sijoittaa tekstiin<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
+  const txtPuuttuu = txtOdot.filter(x => txtM.indexOf(x) < 0);
+  tulos('Pelkkä teksti merkinnöin: koeteksti.txt ja CriticMarkup', r.nimi === 'koeteksti.txt' && !txtPuuttuu.length, r.nimi + ' ' + txtPuuttuu.map(x => JSON.stringify(x)).join(' ; '));
+  await valikko();
+  await aseta('imu:imuMerk');
+  await page.keyboard.press('Escape'); await page.mouse.click(5, 880);
+  await valikko();
+  r = await lataa('lataa');
+  const txt0 = r.tavut.toString('utf8');
+  tulos('Pelkkä teksti: otsikot, lainaus, luettelot, taulukko, indeksit, alaviitteet ennen Lähdettä, koko osoite', txt0 === TXT && r.viesti === 'Ladattu: koeteksti.txt',
+    txt0 === TXT ? r.viesti : JSON.stringify(txt0));
+
+  // 5. Valinnat säilyvät uudelleenlatauksessa.
+  await page.reload(); await page.waitForSelector('#nimikkeet li');
+  await valikko();
+  await avaaOsa(page, 'lataa');
+  const sailyi = await page.$eval('#pop .p-ali.auki button[data-k="lataa"]', b => b.textContent);
+  tulos('valinnat säilyvät: .txt uudelleenlatauksen jälkeen', sailyi === '.txt', sailyi);
+
+  // 6. Tekstikoon askeleet ja rajat.
+  await avaaOsa(page, 'imu:koko-1');
+  const koot = [];
+  const koko = () => page.$eval('#pop .imu-koko', k => k.querySelector('.arvo').textContent + (k.querySelector('[data-k="imu:koko-1"]').disabled ? ' min' : '') + (k.querySelector('[data-k="imu:koko+1"]').disabled ? ' max' : ''));
+  for (let i = 0; i < 3; i++) { await page.click('#pop button[data-k="imu:koko-1"]', { force: true }); koot.push(await koko()); }
+  for (let i = 0; i < 7; i++) { await page.click('#pop button[data-k="imu:koko+1"]', { force: true }).catch(() => {}); koot.push(await koko()); }
+  tulos('tekstikoko: 8–12 pt puolen pisteen ja pisteen askelin, rajoilla nappi pois', koot.join(' | ') === '8,5 pt | 8 pt min | 8 pt min | 8,5 pt | 9 pt | 9,5 pt | 10 pt | 10,5 pt | 11 pt | 12 pt max', koot.join(' | '));
+  for (let i = 0; i < 5; i++) await page.click('#pop button[data-k="imu:koko-1"]');
+  tulos('tekstikoko talteen', await page.evaluate(() => JSON.parse(localStorage.getItem('luin-asetukset')).pdfKoko) === 9);
+
+  // 7. PDF: oletus A5 9 pt, rivin enimmäispituus; A4 ja sähköpaperi; mustavalko.
+  const mitat = await page.evaluate(async () => {
+    const e = JSON.parse(localStorage.getItem('luin-lista'))[0];
+    await new Promise((ok, ei) => { if (window.LuinPdf) return ok(); const s = document.createElement('script'); s.src = 'luin/pdf/pdf.js'; s.onload = ok; s.onerror = ei; document.head.appendChild(s); });
+    const o = window.__luin.pdfAineisto(e, await LuinTekstit.lue(e.id));
+    let leipa = '', palsta = 0;
+    const r = await LuinPdf.tee(o, (x) => {
+      if (x.vaihe !== 'kirjoitus' || x.sivu !== 1) return;
+      const f = document.querySelector('iframe'), p = f.contentDocument.querySelector('.pagedjs_page p[data-b="4"]');
+      leipa = f.contentWindow.getComputedStyle(p).fontSize;
+      palsta = f.contentDocument.querySelector('.pagedjs_page .pagedjs_area').getBoundingClientRect().width;
+    });
+    return { muoto: o.muoto, koko: o.koko, mv: o.mustavalko, sivu: r.sivu, leipa, palsta: Math.round(palsta / 96 * 25.4 * 10) / 10,
+      a4: LuinPdf.sivuMitat({ muoto: 'a4', koko: 9 }), sp10: LuinPdf.sivuMitat({ muoto: 'sp', koko: 10.5 }) };
+  });
+  tulos('PDF: oletuksena A5 ja leipäteksti 9 pt, alaviite ja otsakkeet suhteessa', mitat.muoto === 'a5' && mitat.koko === 9 && !mitat.mv && mitat.leipa === '12px' && mitat.sivu.viite === 7.2,
+    JSON.stringify({ leipa: mitat.leipa, sivu: mitat.sivu }));
+  // 36 em 9 pt:llä on 114,3 mm; vaakamarginaali pyöristyy ylös (148 − 114,3) / 2 = 16,85 → 16,9 mm. Sähköpaperilla 10,5 pt (133,35 mm)
+  // marginaali 11,9 mm on yli vähimmäisen 8 mm:n.
+  tulos('PDF: rivi enintään 36 em (A5 9 pt palsta 114,2 mm, A4 sama palsta, sähköpaperi 10,5 pt)',
+    Math.abs(mitat.palsta - 114.2) < .15 && mitat.sivu.marg[1] === 16.9 && mitat.a4.marg[1] === 47.9 && mitat.sp10.marg[1] === 11.9 && mitat.sp10.marg[0] === 10,
+    JSON.stringify([mitat.palsta, mitat.sivu.marg, mitat.a4.marg, mitat.sp10.marg]));
+
+  const pdfTiedosto = async () => {
+    await valikko();
+    r = await lataa('pdf');
+    const pdf = await PDFLib.PDFDocument.load(r.tavut), s = pdf.getPage(0).getSize();
+    // Täyttövärit sisältövirroista (pdf-lib pakkaa ne Flatella).
+    const varit = new Set();
+    pdf.context.enumerateIndirectObjects().forEach(([, o]) => {
+      if (!(o instanceof PDFLib.PDFRawStream)) return;
+      let t; try { t = zlib.inflateSync(Buffer.from(o.contents)).toString('latin1'); } catch (e) { return; }
+      (t.match(/(?:^|\s)([\d.]+) ([\d.]+) ([\d.]+) rg/g) || []).forEach(x => varit.add(x.trim().replace(/ rg$/, '')));
+    });
+    return { nimi: r.nimi, sivuja: pdf.getPageCount(), w: Math.round(s.width * 100) / 100, h: Math.round(s.height * 100) / 100, varit: [...varit] };
+  };
+  const harmaa = v => { const [a, b, c] = v.split(' ').map(Number); return a === b && b === c; };
+  let p = await pdfTiedosto();
+  tulos('PDF A5: 419,53 × 595,28 pt, värillisiä sävyjä', p.w === 419.53 && p.h === 595.28 && p.varit.some(v => !harmaa(v)), JSON.stringify(p));
+  await valikko(); await aseta('imu:pdfMuoto=a4');
+  p = await pdfTiedosto();
+  tulos('PDF A4: 595,28 × 841,89 pt', p.w === 595.28 && p.h === 841.89, JSON.stringify(p));
+  await valikko(); await aseta('imu:pdfMuoto=sp'); await aseta('imu:pdfMv=1');
+  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-sp-mv.png') });
+  p = await pdfTiedosto();
+  if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-sp-mv.pdf'), r.tavut);
+  tulos('PDF sähköpaperi 10,3″ (Note Air3, 157,1 × 209,5 mm): 445,32 × 593,86 pt', p.w === 445.32 && p.h === 593.86, JSON.stringify(p));
+  // Todella mustavalko (käyttäjän päätös): täytöt vain mustaa (tai valkoista), ei harmaasävyjä.
+  tulos('PDF mustavalko: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') && p.varit.includes('0 0 0'), p.varit.join(' | '));
+
+  tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
+  await selain.close(); palvelin.close();
+  console.log(virheita ? virheita + ' virhettä' : 'Kaikki kunnossa');
+  process.exit(virheita ? 1 : 0);
+})();
