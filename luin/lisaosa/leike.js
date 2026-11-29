@@ -16526,7 +16526,12 @@
       if (koottu) {
         const eka = [...r.el.children].find(x => rivi(x.textContent));
         const h = document.createElement('h2');
-        if (eka && /^H[3-6]$/.test(eka.tagName)) { h.append(...eka.childNodes); eka.remove(); } else h.textContent = s.nimi;
+        // Sivun ensimmäinen väliotsikko on sivun otsikko, ellei sivun h1 vahvista osaluettelon nimeä ja väliotsikko ole eri
+        // (Darius 5: h1 Darius the Great: Civil War, osa 5: Civil War, ensimmäinen väliotsikko First phase: Babylon on sen osio).
+        // Ilman osaluettelon riviä nimi on h1:n viimeinen osa.
+        const h1 = rivi((s.d.querySelector('article#content header h1') || {}).textContent), lyhyt = s.nimi.replace(/^[\divxlc.-]+:\s*/i, '').toLowerCase();
+        const vahvistaa = lyhyt && h1.toLowerCase().endsWith(lyhyt) && eka && rivi(eka.textContent).toLowerCase() !== lyhyt;
+        if (eka && /^H[3-6]$/.test(eka.tagName) && !vahvistaa) { h.append(...eka.childNodes); eka.remove(); } else h.textContent = s.nimi || h1.split(/:\s+/).pop();
         if (rivi(h.textContent)) el.appendChild(h);
       }
       el.append(...r.el.childNodes);
