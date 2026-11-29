@@ -59,4 +59,4 @@ Tekstit ja merkinnät ovat vain tässä selaimessa. Saadaksesi ne toiseen laitte
 
 ### 8. Ongelmia?
 
-Kerro Ollille: asetusten alin linkki *palaute*. Kaikki toiminnot on kuvattu pitkässä ohjeessa (pinon alla linkki *TIETOPANKKI*).
+Kerro Ollille: asetusten alin linkki *palaute*. Kaikki toiminnot on kuvattu pitkässä ohjeessa (pinon alla linkki *LUiN-OPISTO*).
