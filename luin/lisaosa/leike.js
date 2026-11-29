@@ -47,8 +47,53 @@
         return (i === 0 ? '| ' : ' ') + t + ' |';
       }
     });
+    // Vierekkäiset korostukset (29.11.2026, Access to Insight: <b><i>Arahantship</i></b><i>. This …</i>; 3:16: ∃<em>x</em><strong>∀</strong>):
+    // samat merkit sulautuivat (***Arahantship****. This …*, ∃*x***∀**), eikä md.js erota niitä.
+    // Korostus, jonka edellä on heti toinen korostus, saa alaviivan (_X_, __X__), jos sen perässä ei ole kirjainta tai numeroa
+    // (alaviiva ei sulje sanan sisällä) ja jos edellinen ei itse saanut alaviivaa (ketju vuorottelee: ∃*x*__∀__*y*). Muuten
+    // tulos on ennallaan. Perässä oleva merkki haetaan vain samasta lohkosta: kappaleen loppu ei jatka sanaa.
+    const KOROSTUS = /^(EM|I|STRONG|B)$/;
+    const LOHKO = /^(P|DIV|LI|DD|DT|TD|TH|BLOCKQUOTE|H[1-6]|SECTION|ARTICLE|BODY|X-TURNDOWN)$/;
+    const perassa = n => {
+      while (n && !n.nextSibling) { n = n.parentNode; if (!n || LOHKO.test(n.nodeName)) return ''; }
+      const s = n.nextSibling;
+      return s.nodeType === 1 && (LOHKO.test(s.nodeName) || KOROSTUS.test(s.nodeName)) ? '' : (s.textContent || '').charAt(0);
+    };
+    const alaviiva = n => !!n && KOROSTUS.test(n.nodeName) && !!n.previousSibling && KOROSTUS.test(n.previousSibling.nodeName) &&
+      /\S$/.test(n.previousSibling.textContent) && /^\S/.test(n.textContent) && !/[\p{L}\p{N}]/u.test(perassa(n)) &&
+      !alaviiva(n.previousSibling);
+    td.addRule('vierekkainenKorostus', {
+      filter: alaviiva,
+      // Reunojen välilyönti (myös sitova) merkkien ulkopuolelle: alaviiva ei sulje välilyönnin jälkeen (OECS: *x*_~t~ _).
+      replacement: (s, n) => {
+        const o = /^([\s ]*)([\s\S]*?)([\s ]*)$/.exec(s);
+        if (!o[2]) return s;
+        const m = /^(STRONG|B)$/.test(n.nodeName) ? '__' : '_';
+        return o[1] + m + o[2] + m + o[3];
+      }
+    });
     td.remove(['script', 'style', 'noscript', 'iframe', 'button', 'form', 'svg']);
-    td.addRule('kuvat', { filter: 'img', replacement: () => '' });
+    // Sisältökuva: kuva figure-elementissä tai sovitteen merkitsemä (data-luin-kuva) jää md-kuvaksi ![alt](osoite), jonka md.js
+    // näyttää linkkinä [kuva: alt] hakematta sitä (lukija ei hae kuvia). Muuten kaavioon tai kuvaan viittaava teksti jäi tyhjän
+    // päälle (Wait But Why, LessWrong, Hypotheses). Muut kuvat (koristeet, kuvakkeet, seurantapikselit) pois kuten ennen.
+    td.addRule('kuvat', { filter: 'img', replacement: (s, n) => {
+      if (!n.hasAttribute('data-luin-kuva') && !n.closest('figure')) return '';
+      if (['width', 'height'].some(a => /^\d+$/.test(n.getAttribute(a) || '') && +n.getAttribute(a) <= 32)) return '';
+      const ehd = [n.getAttribute('data-luin-kuva'), n.getAttribute('src'), n.getAttribute('data-src'), n.getAttribute('data-lazy-src'),
+        (n.getAttribute('srcset') || '').trim().split(/\s+/)[0]].filter(x => x && !/^data:/i.test(x));
+      let u = '';
+      try { u = ehd.length ? new URL(ehd[0], osoite).href : ''; } catch (e) { u = ''; }
+      const alt = rivi(n.getAttribute('alt')).replace(/[[\]\\]/g, '');
+      return '\n\n![' + alt + '](' + u.replace(/[()\s]/g, c => encodeURIComponent(c)) + ')\n\n';
+    } });
+    // Sisältökuvan kuvateksti kursiiviksi (md.js: tunnisteella alkava kursiivikappale on kuvateksti, Fig. 2 …).
+    td.addRule('kuvateksti', {
+      filter: n => n.nodeName === 'FIGCAPTION' && !!n.closest('figure') && !!n.closest('figure').querySelector('img') && !!rivi(n.textContent),
+      replacement: s => {
+        const t = rivi(s.replace(/\\\n/g, ' '));
+        return !t ? '' : /[*_]/.test(t.replace(/\\[*_]/g, '')) ? '\n\n' + t + '\n\n' : '\n\n*' + t + '*\n\n';
+      }
+    });
     // Kuvan poistuttua linkistä jäisi [](…) tai [][4].
     td.addRule('tyhjaLinkki', { filter: n => n.nodeName === 'A' && !n.textContent.trim(), replacement: () => '' });
     td.addRule('pre', {
@@ -7097,8 +7142,55 @@
      (Black No More 2026). Standard Ebooksin nimiö, Imprint, Colophon ja Uncopyright pois.
      Ei mainoksia eikä lahjoituspyyntöä (palvelimet ovat kustantajien ja yliopistojen). Mitattu 17.11.2026. */
   const MF_POIS = /^(cover|half\s*-?title( ?page)?|series( list| page)?|title ?page|imprint|colophon|uncopyright|copyright( page)?|contents|table of contents|index|plates|also by .*|other books .*)$/i;
+  /* Palvelimen HTML (muiden osioiden haku ja sivu ennen sen omaa skriptiä): uudessa Manifoldissa osion teksti ei ole
+     .manifold-text-section-elementtinä vaan sivun tilassa (window.__INITIAL_STATE__, osion bodyJSON-puu: tag, attributes,
+     children, text-solmun content). Tila on JavaScript-olio (authToken: undefined), joten vain bodyJSON irrotetaan sulkeita
+     laskien ja jäsennetään JSONina; puu rakennetaan erilliseen asiakirjaan (ei skriptejä, ei on*-attribuutteja). */
+  const mfTilat = new WeakMap();
+  function mfTilasta(d) {
+    if (!d || !d.querySelectorAll) return null;
+    if (mfTilat.has(d)) return mfTilat.get(d);
+    let tulos = null;
+    const t = [...d.querySelectorAll('script')].map(x => x.textContent).find(x => x.includes('"bodyJSON":{'));
+    if (t) {
+      const a = t.indexOf('"bodyJSON":{') + 11;
+      let syv = 0, mj = false, l = -1;
+      for (let i = a; i < t.length; i++) {
+        const c = t[i];
+        if (mj) { if (c === '\\') i++; else if (c === '"') mj = false; continue; }
+        if (c === '"') mj = true; else if (c === '{' || c === '[') syv++; else if ((c === '}' || c === ']') && --syv === 0) { l = i + 1; break; }
+      }
+      let puu = null;
+      try { puu = l > 0 ? JSON.parse(t.slice(a, l)) : null; } catch (e) { puu = null; }
+      if (puu) {
+        const ad = document.implementation.createHTMLDocument('');
+        const el = ad.createElement('div');
+        el.className = 'manifold-text-section';
+        const rakenna = (n, yla) => {
+          if (!n || typeof n !== 'object') return;
+          if (n.nodeType === 'text') { yla.appendChild(ad.createTextNode(String(n.content || ''))); return; }
+          if (n.tag && /^[a-z][a-z0-9-]*$/i.test(n.tag) && !/^(script|style|iframe|object|embed)$/i.test(n.tag)) {
+            const e = ad.createElement(n.tag);
+            Object.entries(n.attributes || {}).forEach(([k, v]) => {
+              const nimi = k === 'className' ? 'class' : k;
+              if (/^[a-z][a-z0-9:_-]*$/i.test(nimi) && !/^on/i.test(nimi)) e.setAttribute(nimi, Array.isArray(v) ? v.join(' ') : String(v));
+            });
+            (n.children || []).forEach(c => rakenna(c, e));
+            yla.appendChild(e);
+            return;
+          }
+          (n.children || []).forEach(c => rakenna(c, yla));
+        };
+        rakenna(puu, el);
+        if (rivi(el.textContent)) tulos = el;
+      }
+    }
+    mfTilat.set(d, tulos);
+    return tulos;
+  }
+  const mfOsio = d => d && (d.querySelector('.manifold-text-section') || mfTilasta(d));
   function mfRunko(d) {
-    const s = d && d.querySelector('.manifold-text-section');
+    const s = mfOsio(d);
     if (!s) return null;
     const el = s.cloneNode(true);
     el.querySelectorAll('style, script, button, svg, .annotation-selection, [class*="annotation-"], .screen-reader-text').forEach(x => x.remove());
@@ -7106,9 +7198,16 @@
   }
   async function manifold() {
     const m = /^\/read\/([^/]+)\/section\/([^/?#]+)/.exec(location.pathname);
-    if (!m || !document.querySelector('.manifold-text-section')) return null;
+    if (!m || !mfOsio(document)) return null;
     const api = await pbJson(location.origin + '/api/v1/texts/' + m[1]);
     const a = (api && api.data && api.data.attributes) || {};
+    // Ilman rajapintaa (haku estetty) teoksen nimi ja tekijät sivun tilasta (osion textTitle, tekstin creatorNames).
+    if (!a.title && !a.titlePlaintext) {
+      const tila = [...document.querySelectorAll('script')].map(x => x.textContent).find(x => x.includes('"textTitle":')) || '';
+      const arvo = k => { const v = new RegExp('"' + k + '":("(?:[^"\\\\]|\\\\.)*")').exec(tila); try { return v ? JSON.parse(v[1]) : ''; } catch (e) { return ''; } };
+      a.titlePlaintext = arvo('textTitle');
+      if (!a.creatorNames) a.creatorNames = arvo('creatorNames');
+    }
     const md = a.metadata || {};
     const osiot = [];
     const kay = (t, syv) => (t || []).forEach(x => { if (x && x.id && !osiot.some(o => o.id === x.id)) osiot.push({ id: x.id, nimi: rivi(x.label), syv }); kay(x && x.children, syv + 1); });
@@ -7130,7 +7229,7 @@
       const d = sid && runko.get(sid) || (sid ? null : d0) || (u.pathname === location.pathname ? document : null);
       const id = decodeURIComponent(u.hash.slice(1));
       if (!d || !id) return null;
-      try { return d.querySelector('.manifold-text-section [id="' + CSS.escape(id) + '"]') || d.querySelector('[id="' + CSS.escape(id) + '"]'); } catch (e) { return null; }
+      try { const s = mfOsio(d); return (s && s.querySelector('[id="' + CSS.escape(id) + '"]')) || d.querySelector('[id="' + CSS.escape(id) + '"]'); } catch (e) { return null; }
     };
     let luettu = 0;
     valitut.forEach(o => {
@@ -18504,6 +18603,21 @@
     // sivulle vievästä yläindeksilinkistä pelkän numeron. Readability jättää #-linkit ennalleen.
     d.querySelectorAll('a[href^="#"]').forEach(a => a.setAttribute('href', osoite + a.getAttribute('href')));
     const maar = await viitteet(d);
+    // Viiteotsikko, jonka alle ei jäänyt mitään, kun viitteet siirtyivät alaviitteiksi (EOS:n Fußnoten, Pressbooksin
+    // Footnotes for Section N, marxists.orgin Toimituksen viitteet:): pois, ettei se näy Sisälmyksessä tyhjänä lukuna.
+    d.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
+      if (!/^(foot\s*notes?|end\s*notes?|notes?|fu(ß|ss)noten|anmerkungen|endnoten|noter|notes de bas de page|viitteet|alaviitteet|huomautukset|kirjoittajan huomautukset|toimituksen (viitteet|huomautukset))\b[^.]{0,40}:?$/i.test(rivi(h.textContent))) return;
+      // Asiakirjan järjestyksessä otsikon jälkeen seuraavaan samantasoiseen tai ylempään otsikkoon asti (myös kääreen yli).
+      const taso = +h.tagName[1], w = d.createTreeWalker(d.body, 5);
+      w.currentNode = h;
+      let n = w.nextSibling() || (() => { let p = h; while (p && !p.nextSibling) p = p.parentNode; return p && p.nextSibling; })(), sisalto = false;
+      if (n) w.currentNode = n;
+      for (; n; n = w.nextNode()) {
+        if (n.nodeType === 1 && /^H[1-6]$/.test(n.tagName) && +n.tagName[1] <= taso) break;
+        if (n.nodeType === 3 && rivi(n.nodeValue)) { sisalto = true; break; }
+      }
+      if (!sisalto) h.remove();
+    });
     let md = muunna(d.body.innerHTML).replace(MERKKI, '[^viite-$1]');
     // Sovitteen omat alaviitteet vain, jos niiden merkki on mukana (valinta voi olla osa tekstistä) tekstissä tai mukaan
     // otetussa alaviitteessä. Alaviitteen sisäinen merkki (22.11.2026, JAMA Netw Open PMC13583879: taulukon huomautuksessa

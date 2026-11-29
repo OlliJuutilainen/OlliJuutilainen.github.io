@@ -25,6 +25,18 @@ tulos('otsikkolohkon kenoviiva pois tietoriviltä', d.lines[0] === 'Lokakuussa 2
 tulos('yliviivaus, korostus, ylä- ja alaindeksit', h.includes('<del>yliviivattu</del>') && h.includes('<span class="korostus">korostettu</span>') &&
   h.includes('100m<sup>2</sup>') && h.includes('y<sup>(a+b)</sup>') && h.includes('H<sub>2</sub>O'));
 tulos('suojaus', h.includes('Suojattu *tähti* ja ==.'));
+// Sisäkkäinen korostus (verkkoleikkeen <b><i>X</i> Y</b>: Access to Insightin lemmat, LARB:n kirjatiedot) ja vierekkäiset
+// korostukset alaviivalla (lisäosan muunna()). Kolme tähteä ilman paria jää tekstiksi.
+[['***X* Y**', '<strong><em>X</em> Y</strong>'], ['***X** Y*', '<em><strong>X</strong> Y</em>'], ['**Y *X***', '<strong>Y <em>X</em></strong>'],
+  ['*Y **X***', '<em>Y <strong>X</strong></em>'], ['***X***', '<strong><em>X</em></strong>'], ['a *** b ***', 'a *** b ***'],
+  ['***Arahantship***_. This._', '<strong><em>Arahantship</em></strong><em>. This.</em>'], ['∃*x*__∀__*y*', '∃<em>x</em><strong>∀</strong><em>y</em>']]
+  .forEach(([md, odotus]) => { const t = M.parse(md).html.replace(/<p[^>]*>|<\/p>/g, ''); tulos('korostus ' + md, t === odotus, t); });
+{
+  // Vihamielinen syöte: tuhansia kolmen tähden avaajia ilman paria ei saa tehdä jäsennyksestä neliöllistä.
+  const alku = Date.now();
+  M.parse('***a** '.repeat(20000) + '\n\n' + '***a* '.repeat(20000) + '\n\n' + '*** '.repeat(20000));
+  tulos('kolmen tähden avaajat lineaarisesti', Date.now() - alku < 3000, (Date.now() - alku) + ' ms');
+}
 tulos('paljas osoite ja sulut', h.includes('<a class="url" href="https://example.com/polku_(sulku)">https://example.com/polku_(sulku)</a>. ja'));
 sama('sisäkkäiset luettelot kääreissä', lkm(h, /<li class="sisus">/g), 3);
 tulos('lohkot eivät ole sisäkkäin', !/<li[^>]*data-b="\d+"[^>]*>(?:(?!<\/li>).)*<li[^>]*data-b/s.test(h));
