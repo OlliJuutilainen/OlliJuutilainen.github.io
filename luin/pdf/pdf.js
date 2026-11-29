@@ -102,6 +102,10 @@
       'nav.pdf-sis .pdf-sivu { flex: none; min-width: 2.2em; text-align: right; color: var(--harmaa); }',
       '.pdf-ei-before::before { content: none !important; } .pdf-ei-after::after { content: none !important; }',
       'li.pdf-merkitty { list-style: none !important; }',
+      // Lukijan alleviivaukset (Imurointiasetusten valinta): ruoste, vierekkäinen okra; mustavalkona musta (MV_CSS).
+      '#teksti .pdf-al { text-decoration-line: underline !important; text-decoration-style: solid !important; text-decoration-color: var(--ruoste) !important;',
+      '  text-decoration-thickness: .08em !important; text-underline-offset: .14em !important; text-decoration-skip-ink: none !important; }',
+      '#teksti .pdf-al.pdf-al-okra { text-decoration-color: var(--okra) !important; }',
       '.pdf-merkki { display: inline-block; box-sizing: border-box; width: 1.8em; margin-left: -1.8em; padding-right: .45em; text-align: right; text-indent: 0; }'
     ].join('\n');
   }
@@ -462,7 +466,10 @@
       var cs = w.getComputedStyle(e);
       if (/underline/.test(cs.textDecorationLine)) {
         var koko = parseFloat(cs.fontSize), siirto = parseFloat(cs.textUnderlineOffset), paksu = parseFloat(cs.textDecorationThickness);
-        tulos = { el: e, v: vari(cs.textDecorationColor) || vari(cs.color), alas: (isNaN(siirto) ? .12 * koko : siirto + .06 * koko),
+        // Lukijan alleviivauksen (span.pdf-al, luin.html pdfAlleviivaukset()) palat ovat eri elementtejä (em, linkki), mutta
+        // sama data-al tekee niistä riviltään yhden viivan.
+        tulos = { el: e.getAttribute('data-al') != null ? 'al' + e.getAttribute('data-al') : e, v: vari(cs.textDecorationColor) || vari(cs.color),
+          alas: (isNaN(siirto) ? .12 * koko : siirto + .06 * koko),
           t: (isNaN(paksu) ? Math.max(.6, koko * .06) : paksu) * PX };
         break;
       }

@@ -166,12 +166,12 @@ Valikko mahtuu aina ruudulle. Jos se on ruutua korkeampi, se vierii sisältä, j
 - **Kopioi linkki** antaa jakolinkin verkosta avatulle tai tiedostoon linkitetylle tekstille (luku 12.1). Linkittömällä tekstillä sen paikalla on **Linkitä tiedostoon** (luku 12.2).
 - **Imuroi** antaa tekstin tiedostona. Sen alla on kolme kohtaa:
   - **.md** lataa tekstin Markdown-tiedostona etukenttineen. Tiedoston voi avata missä tahansa tekstieditorissa tai viedä verkkoon ja jakaa. Kun imurointiasetuksissa on valittu pelkkä teksti, kohdan nimi on **.txt**.
-  - **PDF** latoo tekstin sivuiksi ja lataa sen PDF-tiedostona: alaviitteet ovat sivun alalaidassa lukimen numeroin, luvun nimi sivun ylälaidassa, ja otsikoista tulee PDF:n kirjanmerkit. Tavutus, kappalejako, tasaus, lomitettu käännös ja sisällysluettelo seuraavat lukimen asetuksia; merkintöjä PDF:ssä ei ole. Sivua pidempi alaviite on kappaleensa perässä. Pitkän kirjan ladonta voi kestää minuutteja, ja nappi kertoo edistymisen. Jos jotakin merkkiä ei ole PDF:n kirjasimissa (esimerkiksi emoji), se jää pois, ja ilmoitus kertoo, montako merkkiä puuttui.
+  - **PDF** latoo tekstin sivuiksi ja lataa sen PDF-tiedostona: alaviitteet ovat sivun alalaidassa lukimen numeroin, luvun nimi sivun ylälaidassa, ja otsikoista tulee PDF:n kirjanmerkit. Tavutus, kappalejako, tasaus, lomitettu käännös ja sisällysluettelo seuraavat lukimen asetuksia. Alleviivaukset tulevat PDF:ään vain imurointiasetusten valinnasta; kirjauksia ja kirjanmerkkejä PDF:ssä ei ole. Sivua pidempi alaviite on kappaleensa perässä. Pitkän kirjan ladonta voi kestää minuutteja, ja nappi kertoo edistymisen. Jos jotakin merkkiä ei ole PDF:n kirjasimissa (esimerkiksi emoji), se jää pois, ja ilmoitus kertoo, montako merkkiä puuttui.
   - **Imurointiasetukset** (alla) määräävät, millaisen tiedoston kaksi ensimmäistä antavat. Valinnat muistetaan tässä selaimessa, ja ne koskevat kaikkia tekstejä.
 - **Vie merkinnät** avaa laatikon *Vie merkinnät tekstitiedostoon*: valitse alleviivaukset, kirjaukset, kirjanmerkit ja edistymisen tilanne, ja saat tekstin merkinnät Markdown-tiedostona (luku 6.9). Tekstiä ei tarvitse avata.
 - **Huiluta laatikkoon** lähettää tekstin postihuilun laatikkoon, josta se kantautuu toisten laitteittesi pinoihin (luku 9.3).
 
-Imurointiasetuksissa on jakoviivan erottamina kaksi osaa.
+Imurointiasetuksissa on jakoviivan erottamina kaksi osaa, TEKSTI ja PDF. Kumpikin avautuu ja supistuu otsikostaan, ja auki on yksi kerrallaan: kunkin osan valinnat koskevat vain sen omaa tiedostoa.
 
 **TEKSTI** koskee kohtaa *.md*:
 
@@ -182,7 +182,8 @@ Imurointiasetuksissa on jakoviivan erottamina kaksi osaa.
 
 - **Formaatti**: *A4* (oletus) tai *Sähköpapyros (10,3″)*, joka on 10,3 tuuman sähköpaperilaitteen ruudun kokoinen (157 × 209,5 mm), joten sivu täyttää ruudun ilman skaalausta.
 - **Tekstikoko** 8–12 pistettä, oletuksena 9. Alaviitteet ja sivun otsakkeet seuraavat sitä. Rivi on enintään noin 70 merkin mittainen: pienellä tekstillä tai leveällä sivulla sivumarginaalit kasvavat.
-- **Mustavalko** tai **Väri** (oletus). Mustavalkoisessa PDF:ssä kaikki on mustaa valkoisella: teksti, alaviitteet, otsakkeet ja viivat, ilman harmaasävyjä. Se sopii mustavalkotulostimelle ja sähköpaperille.
+- **Alleviivaukset** (oletuksena pois) piirtää tekstin alleviivaukset PDF:ään viivoina tekstin alle, ruosteella ja vierekkäiset okralla kuten lukimessa. Kirjaukset ja kirjanmerkit eivät tule PDF:ään (niistä tulisi sivulle sotkua); ne saa tekstitiedostoon.
+- **TÄYSIN MUSTAVALKO** (oletuksena pois): kaikki on mustaa valkoisella, teksti, alaviitteet, otsakkeet, viivat ja alleviivaukset, ilman harmaasävyjä. Se sopii mustavalkotulostimelle ja sähköpaperille.
 
 #### 3.4.2 SISUSTUS
 

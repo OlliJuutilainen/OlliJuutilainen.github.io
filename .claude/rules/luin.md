@@ -291,15 +291,20 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (alkaa alusta, loppuu kesken), joten yli `PITKA_VIITE` sivusta on lohkona kappaleensa perässä; kirjoitin tarkistaa, että jokainen
   `data-b`-lohko on sivuilla tasan kerran. Kirjoittimessa ligatuurin jälkimmäinen merkki saa leveydettömän laatikon (kuuluu sanaan),
   sanan mitattu leveys on merkkiväliä (Tc) ja sanaväli venytetty välilyönti (Tz), jotta tasattu rivi pysyy tekstinpoiminnassa koossa.
-  PDF:ssä ei ole merkintöjä. Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
+  PDF:ään tulevat merkinnöistä vain alleviivaukset ja vain valinnasta (käyttäjän linjaus: kirjaukset ja kirjanmerkit tekisivät jäljestä
+  suttuisen; ei lisävipuja niille): `pdfAlleviivaukset()` käärii ne ennen tavutusta `span.pdf-al`:iin (`data-al`), ja kirjoittimen `koriste()`
+  yhdistää saman alleviivauksen palat riviltään yhdeksi viivaksi. Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
   Formaatti, tekstikoko ja mustavalko tulevat imurointiasetuksista (`pdfAineisto()`:n `muoto`, `koko`, `mustavalko`; pdf.js `sivuMitat()`):
   vaakamarginaali kasvaa, kun rivi ylittäisi `MITTA` (36 em); alaviite ja otsakkeet suhteessa leipätekstiin. **Mustavalko on todella
   mustavalko, ei harmaasävy** (käyttäjän päätös): `MV_CSS` tekee teemamuuttujista mustia, ja kirjoittimen `vari()` muuntaa jokaisen
   ei-valkoisen värin mustaksi. Älä palauta harmaita.
 - **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
-  (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*),
-  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A4 (oletus) / *Sähköpapyros (10,3″)* (A5 poistettu, käyttäjän päätös) (157,1 × 209,5 mm),
-  *Tekstikoko* 8–12 pt (oletus 9, käyttäjän päätös), *Mustavalko* / *Väri* (oletus väri). Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
+  (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). Osiot TEKSTI ja PDF avautuvat ja supistuvat otsikostaan samassa laatikossa,
+  auki enintään yksi (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi); supistettu osio pitää leveytensä.
+  TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*), *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva;
+  PDF: *Formaatti* A4 (oletus) / *Sähköpapyros (10,3″)* (A5 poistettu, käyttäjän päätös) (157,1 × 209,5 mm), *Tekstikoko* 8–12 pt (oletus 9,
+  käyttäjän päätös), *Alleviivaukset* (oletus pois) ja yksi kytkin versaalina *TÄYSIN MUSTAVALKO* (oletus pois; käyttäjän päätökset).
+  Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
   Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
   kummassakin muodossa). Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen ensin kappaleittain
@@ -1040,7 +1045,7 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/pdf-testi.js [kuvakansio]`: Imuroi › PDF (valikko, lataus, edistyminen, A4, metatiedot,
   kirjanmerkit, linkit, merkit kirjasimissa, lukimen lohkotyylit PDF:ssä, lomitettu käännös ei muuta avointa tekstiä; teksti pdftotextillä, jos se on).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]`: imurointiasetukset (valikko ja oletukset, .md tavulleen,
-  merkinnät CriticMarkupina ja md.js:n todennus, pelkkä teksti, tekstikoko, PDF:n formaatit, rivin mitta ja mustavalko).
+  merkinnät CriticMarkupina ja md.js:n todennus, pelkkä teksti, osioiden avaus, tekstikoko, PDF:n formaatit, rivin mitta, alleviivaukset ja mustavalko).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/porras-testi.js [kuvakansio]`: porrasvalikko (rakenne, rinnakkain ja sisäkkäin, ankkurit, kierto, HYLLYTYS eri sijainneissa, pöly ja sen säilyminen siirroissa).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/sahkopaperi-testi.js [kuvakansio]`: sähköpapyrosointi, vatkaus, Oletusasetukset, Sysi ja TCF-valkaisu.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/raskas-testi.js [kuvakansio]`: raskaan tekstin ladonta kerralla Asetusten sulkiessa.
