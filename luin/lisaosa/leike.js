@@ -6217,6 +6217,26 @@
      yläindekseiksi ja etukenttään kohdat: yläindeksit (aikajanan kohdiksi kuten Perseuksessa), pelkästä lihavoinnista koostuva
      kappale (Colloquia: In Primo Congressu) otsikoksi, viivat (p.border ym.) ja murupolku pois. Ei mainoksia eikä lahjoituspyyntöä.
      Mitattu 20.11.2026. */
+  // Kreikka Beta-koodina latinan keskellä (Colloquia: W)= GE/RON): sanajono, jonka sanat ovat isoja Beta-kirjaimia merkkeineen,
+  // muunnetaan Perseuksen psBeta():lla vain, kun sen päiden sanoissa on henkäys tai aksentti vokaalin perässä ja kirjaimen tai
+  // merkin edellä (W)=, GE/RON), jolloin se on varmasti Beta-koodia; latinan versaalisanat (ERASMVS, (ITALIA)) ja merkitön sana
+  // jonon laidalla jäävät.
+  const LL_BETA = /^\*?[)(\/\\=+|]{0,3}[A-IK-Z][A-IK-Z)(\/\\=+|]*[.,:;']?$/, LL_BETA_VARMA = /[AEHIOUWR][)(](?=[A-Z\/\\=|+])|[AEHIOUW][)(+]?[\/\\=](?=[A-Z|])/;
+  function llBeta(t) {
+    if (!/[A-Z][)(\/\\=]/.test(t)) return t;
+    const osat = t.split(/(\s+)/);
+    for (let i = 0; i < osat.length; i += 2) {
+      if (!LL_BETA.test(osat[i])) continue;
+      let j = i;
+      while (j + 2 < osat.length && LL_BETA.test(osat[j + 2])) j += 2;
+      let a = i, b = j;
+      while (a <= b && !LL_BETA_VARMA.test(osat[a])) a += 2;
+      while (b >= a && !LL_BETA_VARMA.test(osat[b])) b -= 2;
+      for (let k = a; k <= b; k += 2) osat[k] = psBeta(osat[k]);
+      i = j;
+    }
+    return osat.join('');
+  }
   function latinLibrary() {
     if (!/(^|\.)thelatinlibrary\.com$/i.test(location.hostname)) return null;
     const otsake = document.querySelector('p.pagehead');
@@ -6233,6 +6253,7 @@
       const solmut = [];
       while (tekstit.nextNode()) solmut.push(tekstit.currentNode);
       solmut.forEach(t => {
+        t.nodeValue = llBeta(t.nodeValue);
         // Lähteen virhe De officiisissa: [40 [Secundo … (sulkeva hakasulje puuttuu).
         t.nodeValue = t.nodeValue.replace(/\[(\d+[a-z]?)\s+(?=\[)/g, '[$1] ');
         if (!/\[(?:\d+[a-z]?|[IVXLC]+)\]/.test(t.nodeValue)) return;
@@ -6252,7 +6273,13 @@
     const murupolku = document.querySelector('.footer a[href], table a[href]');
     const tekija = murupolku && !/latin library|classics/i.test(murupolku.textContent) ? rivi(murupolku.textContent) : '';
     const t = rivi(document.title), kp = t.indexOf(':');
-    return { html: irrota([el]).innerHTML, otsikko: kp > 0 ? rivi(t.slice(kp + 1)) : t || rivi(otsake.textContent),
+    let otsikko = kp > 0 ? rivi(t.slice(kp + 1)) : t || rivi(otsake.textContent);
+    // <title>:n nimi voi olla englanniksi (Moriae encomium: The Praise of Folly): kun sen sanoja ei ole sivun otsakkeessa, nimi on
+    // otsakkeen ensimmäinen rivi, joka ei ole tekijä (ERASMUS<br>MORIAE ENCOMIUM).
+    const otsRivit = otsake.innerHTML.split(/<br\s*\/?>/i).map(x => rivi(jasenna(x).body.textContent)).filter(x => x && x.toLowerCase() !== tekija.toLowerCase());
+    const sanat = otsikko.toLowerCase().match(/\p{L}{4,}/gu) || [], otsTeksti = rivi(otsake.textContent).toLowerCase();
+    if (otsRivit.length && sanat.length && !sanat.some(w => otsTeksti.includes(w))) otsikko = nvNimi(otsRivit[0]);
+    return { html: irrota([el]).innerHTML, otsikko,
       tekija, kohdat: kohtia > 2 ? 'yläindeksit' : '', sivusto: 'The Latin Library', lahde: osoite, maar: [], naytto: 'The Latin Library' };
   }
 
