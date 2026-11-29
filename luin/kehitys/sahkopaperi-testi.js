@@ -226,7 +226,7 @@ async function aja(selain, U, kosketus) {
   await page.evaluate(() => { const o = document.getElementById('palkkiopas'); if (o) o.hidden = true; });
   const tp = await page.evaluate(() => getComputedStyle(document.body).backgroundColor + ' ' + getComputedStyle(document.body).color);
   tulos(`${laji}: Sysi lukimessa`, tp === 'rgb(0, 0, 0) rgb(201, 181, 146)', tp);
-  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, `sahkopaperi-lukin-sysi-${kosketus ? 'kapea' : 'levea'}.png`) });
+  if (KUVAT) await page.screenshot({ path: path.join(KUVAT, `sahkopaperi-luin-sysi-${kosketus ? 'kapea' : 'levea'}.png`) });
 
   // 7. CLARVS·ET·DISTINCTVS ja teeman ruudukko (käyttäjän pyynnöt 20.11.2026): CLARVS on sama valinta kummassakin teemassa,
   // sulkee Sysin/TCF:n pois, kaksi välisävyä. Ruudukossa kiinteät paikat: Vaalea, TCF ja CLARVS samassa vasemmassa laidassa,

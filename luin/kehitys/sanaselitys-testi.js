@@ -847,7 +847,7 @@ palvelin.listen(0, async () => {
   r = await selita('kuvaannon');
   tulos('fi: pituusehto ei estä tulosta, kun lyhyitä ei tule (kuvaannon → kuvaannollinen)', r.ots === 'kuvaannollinen' && /figurative/.test(r.maar[0]), JSON.stringify(r));
 
-  tulos('lukin ei hae Tieteen termipankista (vain sanaselityssivu)', !tpPyynnot.length, tpPyynnot.join(' · '));
+  tulos('luin ei hae Tieteen termipankista (vain sanaselityssivu)', !tpPyynnot.length, tpPyynnot.join(' · '));
 
   // Sanaselityssivu (luin/sanaselitys.html): sama moottori ilman lukijaa. Kieli on tuntematon, ellei alussa ole kielikoodia
   // ja kaksoispistettä (fi:, en: …), jolloin haku on kuin sen kielen leipätekstissä.

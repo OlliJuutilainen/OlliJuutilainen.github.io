@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="LUiN.HTML">
 <meta name="twitter:card" content="summary_large_image">
 <!--
-  Luin: pino (ent. hylly ja lukulista; koodissa yhä lista) ja lukin. Tekstit ovat Markdownia (luin/md.js), ja ne tallentuvat vain
+  Luin: pino (ent. hylly ja lukulista; koodissa yhä lista) ja lukunäkymä. Tekstit ovat Markdownia (luin/md.js), ja ne tallentuvat vain
   tähän selaimeen: tekstit IndexedDB:hen (luin/tekstit.js), lukulista, lukukohta, kirjanmerkit, alleviivaukset ja kirjaukset
   localStorageen.
   Sivu ei lähetä mitään verkkoon. Verkosta luetaan vain #u=-osoitteen teksti ja asetuksissa annetun
@@ -915,7 +915,7 @@
     color: var(--sitaatti); }
   #teksti p.saate-k, #teksti.sisennys p.saate-k, #teksti.sisennys p + p.saate-k { margin: 0; text-indent: 0; text-align: left; }
   #teksti p.saate-k + p.saate-k { margin-top: .8em; }
-  /* Luinin huomautus (md.js huomautus(): [kaava], [Kaava (3) on lähteessä kuvana.]): lisäosan oma ääni siitä, mitä lukin ei näytä,
+  /* Luinin huomautus (md.js huomautus(): [kaava], [Kaava (3) on lähteessä kuvana.]): lisäosan oma ääni siitä, mitä luin ei näytä,
      samalla tavalla kuin kuvan paikka [kuva]. Kokonainen huomautuskappale ilman sisennystä ja tasausta. */
   #teksti .huom { color: var(--harmaa); font-style: italic; font-size: .92em; }
   #teksti p.huom, #teksti.sisennys p.huom, #teksti.sisennys p + p.huom { text-indent: 0; text-align: left; }
@@ -1962,7 +1962,7 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=56f16541"></script>
+<script src="luin/md.js?v=86d1c21c"></script>
 <script src="luin/posti.js?v=a1e045d2"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
@@ -2071,7 +2071,7 @@
     postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
     imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a5', pdfKoko: 9, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
-  // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a5 | a4 | sp (sähköpaperi 10,3″), pdfKoko leipäteksti pisteinä
+  // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a5 | a4 | sp (sähköpapyros, 10,3″), pdfKoko leipäteksti pisteinä
   // (oletus 9, käyttäjän päätös), pdfMv mustavalko (oletus väri). Laitteen asetuksia, eivät tekstikohtaisia.
   // kellariJarj, kellariPino (käyttäjän pyyntö 17.11.2026): kellarin veivihyllystön järjestys (JARJ) ja pinon tekstit mukana.
   // postiMerk (käyttäjän pyyntö 9.11.2026): Huiluta myös merkintöjä (ent. Lähetä myös merkinnät) postilaatikkoon (oletus pois); postiAl, postiKi, postiKm,
@@ -3489,7 +3489,7 @@
   function kello(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
   /* Huiluta laatikkoon (käyttäjän pyyntö 18.11.2026): pinon tekstin runko laatikkoon nimikkeen valikosta. Ennen tätä
-     tekstin lähettivät vain latomo ja lukimeen-lisäosa; lukin lähetti vain merkinnät, joten pinossa jo ollut teksti ei
+     tekstin lähettivät vain latomo ja lukimeen-lisäosa; luin lähetti vain merkinnät, joten pinossa jo ollut teksti ei
      siirtynyt toiseen laitteeseen, vaikka i-ohje lupasi. Laatikon tunnus on merkintäpostin avain (P.avain), joten toisen
      laitteen pino saa saman tunnuksen (p-<slug>) ja merkinnät osuvat siihen. Osoitteesta avatun (u-<tiiviste>) mukaan
      kirjoitetaan etukentän osoite:, jotta vastaanottaja tuntee lähteen (Kopioi linkki) ja saman osoitteen avaus löytää
@@ -3806,7 +3806,7 @@
      (formaatti, tekstikoko, mustavalko tai väri). Valinnat ovat laitteen asetuksia (aset, OLETUS), ja Imuroin ensimmäinen
      kohta on valinnan mukaan .md tai .txt. Valinnan merkki on asetusten kytkimen salmiakki. */
   var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
-  var PDF_MUODOT = [['a5', 'A5'], ['a4', 'A4'], ['sp', 'Sähköpaperi 10,3″']];
+  var PDF_MUODOT = [['a5', 'A5'], ['a4', 'A4'], ['sp', 'Sähköpapyros (10,3″)']];
   function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
   function imuValinta(avain, arvo, nimi) {
     return '<button type="button" class="vk" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
@@ -4465,7 +4465,7 @@
      (Blob + a.click()), joten Android-kääre tallentaa sen kansioon Download/Luin. pdf.js ja kirjastot ladataan vasta nyt.
      PDF seuraa lukimen asetuksista tavutusta, kappalejakoa, tasausta, lomitettua käännöstä ja Sisällysluetteloa; merkintöjä
      siinä ei ole (kuten .md:ssä). Pitkä teksti latoutuu kymmeniä sekunteja, joten nappi kertoo edistymisen. */
-  var PDF_V = '2', pdfTyossa = false;
+  var PDF_V = '3', pdfTyossa = false;
   function imuroiPdf(e, nappi) {
     var nayta = function (t) { if (nappi.isConnected) nappi.textContent = t; };
     if (pdfTyossa) { nayta('PDF on jo tekeillä'); return; }

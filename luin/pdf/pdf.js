@@ -18,7 +18,7 @@
     // Varakirjasin Literatasta puuttuville merkeille (nuolet, matematiikka, ⁂, ✓, heprea): DejaVu Sansin osajoukko.
     merkit: 'luin-merkit.ttf' };
   // Formaatit (Imurointiasetukset, käyttäjän pyyntö): koko ja vähimmäismarginaalit millimetreinä (ylä, oikea, ala, vasen).
-  // Sähköpaperi 10,3″ on Booxin Note Air3:n ruutu (1404 × 1872 px, 227 ppi = 157,1 × 209,5 mm), joten sivu täyttää ruudun
+  // Sähköpapyros (10,3″) on Booxin Note Air3:n ruutu (1404 × 1872 px, 227 ppi = 157,1 × 209,5 mm), joten sivu täyttää ruudun
   // skaalaamatta ja kehys riittää marginaaliksi.
   var MUODOT = {
     a5: { lev: 148, kork: 210, marg: [17, 15, 19, 15] },

@@ -85,9 +85,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   leikesiivouksen (`siivoa()`: yläindeksit, otsikkoriviton HTML-taulukko, tyhjät linkit, peräkkäiset alaviitemerkit yhdeksi `[^ryhma-N]`:ksi,
   jotta yksi merkki avaa kaikki); muuta niitä yhdessä. Haetut alaviitteet
   (`[^viite-N]`, jatkorivit sisennettyinä ilman `>`:tä) ja SEP-sovite toistavat md.js:n `sivunViitteet()`:n ja
-  kirjallisuusluettelon (`p.bib` vain kappaleista) sääntöjä: kun muutat niitä, aja `lisaosa-testi.js`. Lukevasta osasta käytetään
-  sanaa *lukin* (*Poimi lukimeen*), tuotteesta *Luin* (käyttäjän päätös); asetusten Maalaus-valinta on *Lukimen*. Koko nimistö
-  (pääotsikko *Luin.*, alaotsikko *HTML*, virallinen *LUiN.HTML*, osoite, lyhyt muoto, työkalu *lukin*, lisäosa): opas 1.3.
+  kirjallisuusluettelon (`p.bib` vain kappaleista) sääntöjä: kun muutat niitä, aja `lisaosa-testi.js`. Lukevasta osasta taivutetut
+  muodot (*Poimi lukimeen*), tuotteesta *Luin* (käyttäjän päätös); asetusten Maalaus-valinta on *Lukimen*. Koko nimistö
+  (pääotsikko *Luin.*, alaotsikko *HTML*, virallinen *LUiN.HTML*, osoite, lyhyt muoto, lisäosa): opas 1.3.
   Lisäosan nimi on *Lukimeen* (juoksevassa tekstissä *lukimeen-lisäosa*) ja sen ensimmäinen nappi *Poimi lukimeen*
   (käyttäjän päätös), pienin alkukirjaimin, i-napissa hakasulkeet. Versiota ei nosteta eikä zippejä anneta pyytämättä; sivuston
   uudet nimi- ja ulkoasulinjaukset viedään lisäosaan vasta silloin (kirjaa odottavat tähän). Odottaa: *kellarin veivihyllystö*
@@ -298,7 +298,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   ei-valkoisen värin mustaksi. Älä palauta harmaita.
 - **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
   (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*),
-  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A5 (oletus) / A4 / *Sähköpaperi 10,3″* (157,1 × 209,5 mm),
+  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A5 (oletus) / A4 / *Sähköpapyros (10,3″)* (157,1 × 209,5 mm),
   *Tekstikoko* 8–12 pt (oletus 9, käyttäjän päätös), *Mustavalko* / *Väri* (oletus väri). Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
   Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
@@ -395,7 +395,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   *luin*, *latomo*, *postihuilu*, *pino*, *laatikkolause*, *lukimeen-lisäosa*, *luin-linkki*. Iso alkukirjain vain virkkeen,
   otsikon, sivun nimen ja nappinimen alussa (*Luin.*, *Pinoon*, *Latomon ohje*), napin tai kentän nimen lainauksessa
   (`span.ui`: *Postihuilu*, *Arvo*, *Merkinnät*) ja englanninkielisessä tekstissä. Ei koske koodin kommentteja eikä kehittäjän opasta.
-- **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutettuna *lukin* (*lukimen pino*,
+- **Perusmuoto on aina *luin*; sanaa *lukin* ei ole** (käyttäjän päätös): se ei ole taivutusten muunnelma vaan yksiselitteisesti
+  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*).
+- **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
   *lukimessa*, *lukimeen*, *lukinta*), ei *luinin*, *luinissa*, *luiniin*. *Luinin* vain vahvasti koko organisaation laajuisesta
   entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä.
 - **Pino ja kellarin veivihyllystö**: käyttöliittymässä lukulista on *Pino* ja luettujen

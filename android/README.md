@@ -185,7 +185,7 @@ Toiminta:
   Sovellus ei kysy sitä, mutta soitto toimii ilmankin. Halutessasi:
   `adb -s LP3LHMA541401108 shell pm grant fi.tusinasaa.soitin android.permission.POST_NOTIFICATIONS`
 
-## Luin. (lukin)
+## Luin.
 
 Moduuli `:luin` (`fi.tusinasaa.luin`, nimi "Luin.") avaa Luinin (`https://ollijuutilainen.github.io/luin.html`)
 WebView-näkymässä. Sivu ladataan verkosta, joten Luin päivittyy itsestään; APK päivitetään vain, kun kääre muuttuu.

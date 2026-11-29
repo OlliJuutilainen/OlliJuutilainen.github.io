@@ -172,7 +172,7 @@ ladonta: lomitettu käännös
       });
       return o;
     };
-    const lukin = mitat(document.querySelector('#teksti'), window);
+    const lukimessa = mitat(document.querySelector('#teksti'), window);
     const e = JSON.parse(localStorage.getItem('luin-lista')).filter(x => x.id === 'p-koe')[0];
     await new Promise((ok, ei) => { if (window.LuinPdf) return ok(); const s = document.createElement('script'); s.src = 'luin/pdf/pdf.js'; s.onload = ok; s.onerror = ei; document.head.appendChild(s); });
     let pdf = null;
@@ -180,15 +180,15 @@ ladonta: lomitettu käännös
       if (x.vaihe === 'kirjoitus' && x.sivu === 1) { const f = document.querySelector('iframe'); pdf = mitat(f.contentDocument.querySelector('.pagedjs_pages'), f.contentWindow, ':not([data-split-from])'); }
     });
     const erot = [];
-    Object.keys(lukin).forEach(k => {
-      const a = lukin[k], b = pdf[k];
+    Object.keys(lukimessa).forEach(k => {
+      const a = lukimessa[k], b = pdf[k];
       if (a === b) return;
       // Pääluku alkaa sivun ylälaidasta ilman yläväliä; sivunvaihdon katkaisema lohko menettää alavälinsä.
       if (/^H2 /.test(a) && b === a.replace(/^(H2 [-\d.]+) [\d.]+ /, '$1 0 ')) return;
       if (b && /\(katk\)/.test(b)) return;
       erot.push(k + ': ' + a + ' | ' + b);
     });
-    return { n: Object.keys(lukin).length, erot };
+    return { n: Object.keys(lukimessa).length, erot };
   });
   tulos('PDF:n sisennys, välit ja tasaus ovat lukimen', vertailu.n > 20 && !vertailu.erot.length, vertailu.n + ' lohkoa' + (vertailu.erot.length ? ': ' + vertailu.erot.slice(0, 5).join(' ; ') : ''));
 

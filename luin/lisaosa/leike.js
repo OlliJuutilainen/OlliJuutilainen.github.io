@@ -17560,7 +17560,7 @@
      kerrallaan otsikoin (kuten koko teos). Ilman valintoja leike on sama kuin ennen: osoitteen kirja, lomitus jos käännös on.
      Tulokseen ps: teoksen kirjat ja tehty valinta, joista ikkuna piirtää valitsimet. */
   /* Kirjat erillisinä teksteinä (V.erikseen, käyttäjän pyyntö 19.11.2026, mietintämyssyn luin-perseus-valinnat.md): kukin
-     valittu kirja leikataan kuten yksittäinen kirja, ja tulokseen tulee sarja; Latomo latoo jokaisen ja lukin tuo ne pinoon
+     valittu kirja leikataan kuten yksittäinen kirja, ja tulokseen tulee sarja; Latomo latoo jokaisen ja luin tuo ne pinoon
      erillisinä. Ensimmäinen kirja on myös tavallinen leike (esikatselu, vanha Latomo). */
   async function perseus() {
     const V = PS_VALINNAT || {};
