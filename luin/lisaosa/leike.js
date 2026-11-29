@@ -17825,15 +17825,38 @@
       if (km) { kaannos = km[1]; p.remove(); }
     });
     el.querySelectorAll('table, script, style, hr').forEach(x => x.remove());
-    // Viitteet: <a name="1"> kappaleen alussa; teksti ilman numeroa ja Taylorin merkkiä.
+    // Alleviivattu kappale (<p><u>Manuscripts</u></p>) on väliotsikko; taso vasta kootussa teoksessa (tertullian()).
+    el.querySelectorAll('p > u:only-child').forEach(u => {
+      const p = u.parentElement, t = rivi(p.textContent);
+      if (!t || t !== rivi(u.textContent) || t.length > 80) return;
+      const h = document.createElement('h6');
+      h.setAttribute('data-tt-u', '');
+      h.textContent = t;
+      p.replaceWith(h);
+    });
+    // Viitteet: <a name="1"> kappaleen alussa, myös yläindeksissä (<sup><a name="8"></a></sup>8.); teksti ilman numeroa ja
+    // Taylorin merkkiä (*, +, §), joka voi olla kursiivissa tai yläindeksissä (<i>+ viz. </i>, <sup>&nbsp;+</sup>).
     const kohteet = new Map();
-    el.querySelectorAll('p > a[name]:first-child').forEach(a => {
-      const p = a.parentElement, id = a.getAttribute('name');
+    el.querySelectorAll('p > a[name]:first-child, p > sup:first-child > a[name]:first-child').forEach(a => {
+      const p = a.closest('p'), id = a.getAttribute('name');
       if (!/^\d+$/.test(id)) return;
       const k = p.cloneNode(true);
       k.querySelector('a[name]').remove();
-      let t = muunna(irrota([k]).innerHTML, 'inlined').trim().replace(/^\d+\\?\.\s*/, '').replace(/^(?:\\?\*+|\+|<sup>[^<]*<\/sup>|§|\\?\[?[†‡§+*]\]?)\s*/, '');
-      kohteet.set(id, t);
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      let vaihe = 0;
+      for (let x = w.nextNode(); x && vaihe < 2; x = w.nextNode()) {
+        if (!rivi(x.nodeValue.replace(/\u00a0/g, ' '))) continue;
+        if (!vaihe) {
+          const m = /^[\s\u00a0]*\d+\.[\s\u00a0]*/.exec(x.nodeValue);
+          if (m) x.nodeValue = x.nodeValue.slice(m[0].length);
+          vaihe = 1;
+          if (!rivi(x.nodeValue.replace(/\u00a0/g, ' '))) continue;
+        }
+        x.nodeValue = x.nodeValue.replace(/^[\s\u00a0]*\[?[†‡§+*]+\]?[\s\u00a0]*/, '');
+        vaihe = 2;
+      }
+      k.querySelectorAll('i, em, b, strong, sup, span').forEach(x => { if (!x.textContent && !x.querySelector('img')) x.remove(); });
+      kohteet.set(id, muunna(irrota([k]).innerHTML, 'inlined').trim());
       p.remove();
     });
     el.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -17887,6 +17910,10 @@
       kaannos = kaannos || s.kaannos; vapaa = vapaa || s.vapaa;
       el.append(...s.el.childNodes);
     });
+    // Alleviivatut väliotsikot teoksen ylimpien otsikoiden alle (johdannon Manuscripts ja Bibliography kirjojen alle).
+    const uOts = [...el.querySelectorAll('[data-tt-u]')], muut = [...el.querySelectorAll(OTSIKOT)].filter(h => !h.hasAttribute('data-tt-u'));
+    const ylin = muut.length ? Math.min(...muut.map(h => +h.tagName[1])) : 1;
+    uOts.forEach(h => { const u = document.createElement('h' + Math.min(6, ylin + 1)); u.textContent = h.textContent; h.replaceWith(u); });
     kkTasoita(el);
     el.normalize();
     // Otsake: Porphyry, On abstinence from animal food (1823) Book 1. pp.11-44 → tekijä, nimi, vuosi.
