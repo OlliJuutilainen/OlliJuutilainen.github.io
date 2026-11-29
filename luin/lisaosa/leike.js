@@ -5641,8 +5641,20 @@
     el.normalize();
     const h1 = rivi((document.querySelector('h1') || {}).textContent), kp = h1.indexOf(':');
     const lisenssi = document.querySelector('a[href*="creativecommons.org/licenses"]');
+    // Lähdepainos (Source) on teos, jonka laitoksesta teksti on, ei alaotsikko: toimittaja kaksoispisteen edeltä, kun se on nimi
+    // (S. K. De: Megha-dūta …; Yoshiyasu Yonezawa: "Vigrahavyāvartanī …"), ja lopun Paikka : Kustantaja vuosi omiin kenttiinsä.
+    const painos = { teos: '', toimittaja: '', paikka: '', kustantaja: '', vuosi: '' };
+    const lahdeTeksti = lahdeLi.length > 3 ? lahdeLi.replace(/\s*=\s*[A-Za-z]{1,6}\.?\s*$/, '').replace(/\.$/, '') : '';
+    if (lahdeTeksti) {
+      const nm = /^((?:\p{Lu}\.\s?)*\p{Lu}[\p{L}'’-]+(?:\s(?:\p{Lu}\.\s?)*\p{Lu}[\p{L}'’-]+){0,3}):\s+(\S.*)$/u.exec(lahdeTeksti);
+      painos.teos = nm ? nm[2] : lahdeTeksti;
+      if (nm) painos.toimittaja = nm[1];
+      const jm = /^(.+)\.\s+([^.:,]{2,40}?)\s:\s([^.:,]{2,60}?)\s((?:1[5-9]|20)\d\d)$/.exec(painos.teos);
+      if (jm) { painos.teos = jm[1]; painos.paikka = jm[2]; painos.kustantaja = jm[3]; painos.vuosi = jm[4]; }
+    }
     return { html: irrota([el]).innerHTML, otsikko: kp > 0 ? rivi(h1.slice(kp + 1)) : h1 || rivi(document.title).replace(/\s*\(GRETIL\)\s*$/, ''),
-      tekija: kp > 0 ? rivi(h1.slice(0, kp)) : '', alaotsikko: lahdeLi.length > 3 ? lahdeLi.replace(/\s*=\s*[A-Za-z]{1,6}\.?\s*$/, '') : '',
+      tekija: kp > 0 ? rivi(h1.slice(0, kp)) : '', teos: painos.teos, toimittaja: painos.toimittaja, paikka: painos.paikka, kustantaja: painos.kustantaja,
+      julkaistu: painos.vuosi,
       sivusto: 'GRETIL', kohdat: kohtia > 2 ? 'yläindeksit' : '', vakiosivut: sivuja && lyh ? lyh : '', ladonta: analyyseja ? 'lomitettu käännös' : '', lahde: osoite,
       oikeus: lisenssi ? { teksti: rivi(lisenssi.textContent).replace(/^Distributed under an? /i, '').replace(/\.$/, ''), lahde: lisenssi.href } : null,
       maar, naytto: 'GRETIL' };
