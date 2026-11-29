@@ -14451,7 +14451,7 @@
      yhdeksi otsikoksi sivuston sisällysluettelon tapaan (Book I: Of the Understanding, I: How Many Kinds …) ja alaotsikko kursiivina
      otsikon alle. Sivuston sisäiset linkit tekstiksi, sanaliitokset (U+2060 ajatusviivojen ympärillä) pois. Etukenttään nimiöstä
      tekijä, colophonista kääntäjä (nimiössä voi olla painovirhe: The Princen Marriot, colophonissa Marriott; nimiön kääntäjä, jos
-     colophon ei kerro) ja alkuteoksen julkaisuvuosi (was published in 1739; written in -vuotta ei oteta), puolinimiöstä alaotsikko
+     colophon ei kerro) ja alkuteoksen julkaisuvuosi (was published in 1739, sen puuttuessa was written in 1513), puolinimiöstä alaotsikko
      ja imprintistä oikeudet (teksti vapaa Yhdysvalloissa, Standard Ebooksin työ CC0). Kirja on yksi iso sivu (Taikavuori 2 Mt),
      joten haun aikaraja on 60 s kuten Perseuksen XML:ssä; jos haku epäonnistuu, lukusivulta leikataan sen luku ja viitteet
      endnotes-sivulta. Ei mainoksia, lahjoitukset (/donate). */
@@ -14496,6 +14496,16 @@
       if (!kaytetyt.has(tunnus)) { kaytetyt.add(tunnus); maar.push(maaritelma(tunnus, t)); }
     });
     [...el.querySelectorAll('section, nav, article, aside')].filter(x => x.tagName === 'NAV' || SE_POIS.some(t => seOn(x, t))).forEach(x => x.remove());
+    // Otsikoton omistus (header-kappale Niccolò Machiavelli \ to \ … \ Health.) saa otsikoksi sisällysluettelon nimen (Dedication):
+    // nimen perässä md.js lukisi rivit otsikkolohkon tietoriveiksi, ja ensimmäinen niistä syrjäyttäisi etukentän tekijän.
+    [...el.querySelectorAll('section')].filter(s => seOn(s, 'dedication') && s.id && !s.querySelector(OTSIKOT)).forEach(s => {
+      const a = [...d.querySelectorAll('nav a[href]')].find(x => { const h = x.getAttribute('href'); return h === '#' + s.id || h.endsWith('/' + s.id); });
+      const nimi = rivi(a && a.textContent);
+      if (!nimi) return;
+      const h = d.createElement('h2');
+      h.textContent = nimi;
+      s.prepend(h);
+    });
     // hgroup: numero (Book I, I) ja nimi yhdeksi otsikoksi kuten sivuston sisällysluettelossa; alaotsikko kursiivina perään.
     el.querySelectorAll('hgroup').forEach(g => {
       const h = g.querySelector(OTSIKOT);
@@ -14581,7 +14591,9 @@
     let kaantajat = seKaantajat(col);
     if (!kaantajat.length) kaantajat = nimet(tp, 'z3998:translator');
     const ct = rivi(col && (col.querySelector('p') || {}).textContent);
-    const vuosi = (/\b(?:was|were) published (?:in|between) (\d{3,4})\b/i.exec(ct) || [])[1] || '';
+    // Julkaisuvuosi; kun colophon kertoo vain kirjoitusvuoden (The Prince was written in 1513), se: Standard Ebooks käyttää samaa
+    // lausetta alkuteoksen vuodesta, ja ilman sitä viitteestä puuttuisi alkuteoksen vuosi kokonaan.
+    const vuosi = (/\b(?:was|were) published (?:in|between) (\d{3,4})\b/i.exec(ct) || /\b(?:was|were) written (?:in|between) (\d{3,4})\b/i.exec(ct) || [])[1] || '';
     const ala = puoli && [...puoli.querySelectorAll('p')].find(p => seOn(p, 'subtitle'));
     // Oikeudet imprintin kappaleesta, jossa CC0 (viittaus kirjan loppuun pois: uncopyright ei tule leikkeeseen).
     const ip = imp && [...imp.querySelectorAll('p')].find(p => /public domain/i.test(p.textContent) && p.querySelector('a[href*="publicdomain/zero"]'));
