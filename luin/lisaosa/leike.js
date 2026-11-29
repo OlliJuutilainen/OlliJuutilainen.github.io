@@ -14297,6 +14297,20 @@
       if (x.tagName === 'DIV' ? /^whole text$/i.test(t) : x.tagName === 'H3' ? /^edited by\b/i.test(t) : x.tagName === 'H2' && !x.classList.contains('page-title') ? ei(t) || (tieto.author || []).includes(t) : x.tagName === 'H1' && t.toLowerCase() === otsikko.toLowerCase()) x.remove();
     }
     el.querySelectorAll('script, style, noscript, span.lbn, span.fa-bookmark, span.fa-book, span.flag, a[name]:not([href])').forEach(x => x.remove());
+    // Jako, jota sivu ei renderöi (Berkeleyn pykälät, Gulliverin osat): TEI:n tagi näkyy tekstinä span.missingissa
+    // (<div1 type="section" n="2" …>), ja jaon otsikko on vain renderöijän kommentissa (<!--div1: … head="INTRODUCTION"-->),
+    // kun perässä ei ole Heading quâ heading -kommenttia (otsikko on silloin renderöity). Luetaan ennen tagin poistoa, käytetään alla.
+    const jaot = [...el.querySelectorAll('span.missing')].map(m => {
+      const t = [...m.childNodes].find(c => c.nodeType === 3 && rivi(c.nodeValue));
+      const tagi = t && /^\s*<(div\d?)\s([^<>]*)>\s*$/.exec(t.nodeValue);
+      if (!tagi) return null;
+      const arvo = k => (new RegExp('(?:^|\\s)' + k + '="([^"]*)"').exec(tagi[2]) || [])[1] || '';
+      const sis = [...m.children].find(c => c.classList.contains('inactive')), lapset = sis ? [...sis.childNodes] : [];
+      const i = lapset.findIndex(c => c.nodeType === 8 && rivi(c.nodeValue).startsWith(tagi[1] + ':'));
+      let ots = i < 0 ? '' : rivi((/\bhead="([^"]*)"/.exec(lapset[i].nodeValue) || [])[1] || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      for (let k = i + 1; ots && k < lapset.length && (lapset[k].nodeType === 8 || lapset[k].nodeType === 3 && !rivi(lapset[k].nodeValue)); k++) if (lapset[k].nodeType === 8 && /^\s*Heading\b/.test(lapset[k].nodeValue)) ots = '';
+      return { m, taso: tagi[1], tyyppi: arvo('type').toLowerCase(), n: arvo('n'), ots };
+    }).filter(Boolean);
     // Ratkaisematon TEI-merkintä: näkyvä tagi pois, sisältö jää.
     el.querySelectorAll('.missing').forEach(m => [...m.childNodes].forEach(c => { if (c.nodeType === 3 && /^\s*<\/?[A-Za-z][^<>]*>\s*$/.test(c.nodeValue)) c.remove(); }));
     // Aukko {⬌} → …
@@ -14359,6 +14373,25 @@
         const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), x = w.nextNode();
         if (x && new RegExp('^\\s*' + nro + '\\.\\s*').test(x.nodeValue)) x.nodeValue = x.nodeValue.replace(/^\s*\d+\.\s*/, '');
       });
+    });
+    // Renderöimätön jako (jaot yllä), kun numero-otsikoista ei tullut kohtia: pykälä (section) kohdaksi ensimmäisen kappaleensa
+    // alkuun, osa (part; tyypitön numeroitu div1 osien rinnalla, Gulliver 3 ja 4) luvuksi Part N ja kommentin otsikko. Jaon oma
+    // otsikko kommentista sen eteen (Berkeley: INTRODUCTION), otsikottoman etuosan (Gulliverin foreword) otsikot osien tasolle.
+    const osat = jaot.some(j => j.taso === 'div1' && j.tyyppi === 'part') ? jaot.filter(j => j.taso === 'div1' && /^\d+$/.test(j.n) && (!j.tyyppi || j.tyyppi === 'part')) : [];
+    const pykalat = kohtia ? [] : jaot.filter(j => j.tyyppi === 'section' && /^\d+[a-z]?$/.test(j.n));
+    const ots = t => { const h = document.createElement('h2'); h.textContent = t; return h; };
+    jaot.forEach(j => {
+      if (osat.includes(j)) { j.m.before(ots('Part ' + j.n + (j.ots ? '. ' + j.ots : ''))); return; }
+      if (osat.length && j.taso === 'div1' && !j.n) {
+        const hs = [...j.m.querySelectorAll('h2, h3, h4, h5')], ylin = Math.min(...hs.map(h => +h.tagName[1]));
+        hs.filter(h => +h.tagName[1] === ylin && ylin > 2).forEach(h => { const u = ots(''); u.append(...h.childNodes); h.replaceWith(u); });
+        return;
+      }
+      if (!pykalat.includes(j)) return;
+      if (j.ots) j.m.before(ots(j.ots));
+      const p = j.m.querySelector('p');
+      if (!p || p.querySelector(':scope > sup:first-child')) return;
+      const s = document.createElement('sup'); s.textContent = j.n; p.prepend(s, ' '); kohtia++;
     });
     // Annaalin merkinnän tunnus kappaleen alkuun lihavoituna.
     el.querySelectorAll('span.fa-folder').forEach(s => {
