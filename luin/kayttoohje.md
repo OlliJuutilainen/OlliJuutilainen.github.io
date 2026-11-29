@@ -171,9 +171,9 @@ Valikko mahtuu aina ruudulle. Jos se on ruutua korkeampi, se vierii sisältä, j
 - **Vie merkinnät** avaa laatikon *Vie merkinnät tekstitiedostoon*: valitse alleviivaukset, kirjaukset, kirjanmerkit ja edistymisen tilanne, ja saat tekstin merkinnät Markdown-tiedostona (luku 6.9). Tekstiä ei tarvitse avata.
 - **Huiluta laatikkoon** lähettää tekstin postihuilun laatikkoon, josta se kantautuu toisten laitteittesi pinoihin (luku 9.3).
 
-Imurointiasetuksissa on jakoviivan erottamina kaksi osaa, TEKSTI ja PDF. Kumpikin avautuu ja supistuu otsikostaan, ja auki on yksi kerrallaan: kunkin osan valinnat koskevat vain sen omaa tiedostoa.
+Imurointiasetuksissa on jakoviivan erottamina kaksi osaa, TEKSTITIEDOSTO ja PDF. Kumpikin avautuu ja supistuu otsikostaan, ja auki on yksi kerrallaan: kunkin osan valinnat koskevat vain sen omaa tiedostoa.
 
-**TEKSTI** koskee kohtaa *.md*:
+**TEKSTITIEDOSTO** koskee kohtaa *.md* (tai *.txt*):
 
 - **Markdown (.md)** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti (.txt)** antaa tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä luin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
 - **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna. Jos alleviivausta ei voi kirjoittaa Markdowniin muuttamatta tekstiä (esimerkiksi koodilohkossa tai etukentästä syntyvissä tiedoissa) tai sen kohtaa ei enää löydy, se on lainauksena tiedoston lopussa, ja latauksen ilmoitus kertoo, montako merkintää siellä on.
