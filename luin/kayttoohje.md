@@ -201,7 +201,7 @@ Pinon alla ovat
 
 - **Soita postihuilua** vasemmalla, kun laatikkolause on annettu. Se hakee laatikon heti ja lähettää odottavat merkinnät (luku 9.2).
 - **kellarin veivihyllystö** oikealla, kahtena rivinä kammen kanssa, kun kellarin veivihyllystössä on jotain.
-- linkit *Pikaohje* ja *TIETOPANKKI* (tämä ohje, pikaohje ja *Mikä on Markdown*), *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
+- linkit *TIETOPANKKI* (tämä ohje, pikaohje ja *Mikä on Markdown*), *Pikaohje*, *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
 - pienen välin jälkeen *Uusi teksti latomossa*.
 
 ## 4. Kellarin veivihyllystö, ö-mappi ja käsikirjasto
