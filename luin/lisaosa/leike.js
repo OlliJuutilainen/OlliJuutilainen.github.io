@@ -128,6 +128,11 @@
     if (document.getElementById('aueditable') && document.getElementById('main-text') && document.getElementById('preamble')) {
       const osat = ['preamble', 'main-text', 'bibliography', 'other-internet-resources']
         .map(id => document.getElementById(id)).filter(Boolean).map(e => e.cloneNode(true));
+      // Julkaisutieto (#pubinfo: First published …; substantive revision …) kappaleena otsikon alle: md.js lukee sen
+      // otsikkolohkon tietoriviksi (julkRivi) ja julkaisuajaksi luetun version, ja etukentän tekijä tulee sen edelle.
+      // Ilman kursiivia, koska kursiivirivi otsikon alla poistaa sivuston nimen alaotsikon paikalta (md.js:n kehys).
+      const pub = rivi(document.getElementById('pubinfo') && document.getElementById('pubinfo').textContent);
+      if (pub) { const p = document.createElement('p'); p.textContent = pub; osat.unshift(p); }
       // Bibliografia on luettelo, mutta Luinin kirjallisuusluettelo (p.bib, opas 3.4) syntyy kappaleista.
       const bib = osat.find(e => e.id === 'bibliography');
       if (bib) bib.querySelectorAll('ul').forEach(ul => {
