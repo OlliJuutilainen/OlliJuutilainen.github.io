@@ -723,7 +723,8 @@
   .valikko .imu-sis > .imu-nimi { margin-top: 2px; }
   .valikko .imu-rivi { display: flex; flex-wrap: wrap; column-gap: 18px; }
   .valikko .imu button.vk { width: auto; padding: 6px 0; min-height: 36px; gap: 8px; }
-  /* Kaksirivinen valinta (Markdown / (.md), Pelkkä teksti / (.txt)): rivit tasattu vasemmalta toisiinsa, salmiakki ensimmäisen rivin
+  /* Kaksirivinen valinta (Markdown / (.md), Pelkkä teksti / (.txt)): pääte selitteenä (lk-selite: pienempi ja harmaa, kuten luokittelussa),
+     rivit tasattu vasemmalta toisiinsa, salmiakki ensimmäisen rivin
      keskellä (rivikorkeus 1.35, merkki 10 px). */
   .valikko .imu button.vk.kaksi { align-items: flex-start; text-align: left; }
   .valikko .imu button.vk.kaksi svg { margin-top: calc(.675em - 5px); }
@@ -3840,7 +3841,7 @@
   function imuAsetHtml() {
     var i = PDF_KOOT.indexOf(+aset.pdfKoko);
     return '<div class="imu-osa" data-osa="teksti">' + imuOts('teksti', 'Tekstitiedosto') + '<div class="imu-sis">' +
-      '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown<br>(.md)', 'kaksi') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti<br>(.txt)', 'kaksi') + '</div>' +
+      '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown<span class="lk-selite">(.md)</span>', 'kaksi') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti<span class="lk-selite">(.txt)</span>', 'kaksi') + '</div>' +
       imuKytkin('imuMerk', 'Sisällytä merkinnät tiedostoon') + '</div></div>' +
       '<div class="imu-osa" data-osa="pdf">' + imuOts('pdf', 'PDF') + '<div class="imu-sis">' +
       '<div class="imu-nimi">Sivukoko</div><div class="imu-rivi">' + PDF_MUODOT.map(function (m) { return imuValinta('pdfMuoto', m[0], m[1]); }).join('') + '</div>' +
