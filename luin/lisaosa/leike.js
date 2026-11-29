@@ -8346,6 +8346,12 @@
       x.replaceWith(nyt && alk && vuosi ? nyt + ' ($' + alk + ' vuonna ' + vuosi + ')' : rivi(x.textContent));
     });
     el.querySelectorAll('.subsup').forEach(s => s.replaceWith(rivi(s.textContent)));
+    // Sivun skriptin sisällyttämän palan paikka ([page summary], [see previous entry]; vanha osoite note/variance-component
+    // ohjautuu tunnistehakemistoon /doc/…/index) on tyhjä hakasulkeinen linkki: pois.
+    el.querySelectorAll('a[class*="include"]').forEach(a => { if (/^\[[^\]]*\]$/.test(rivi(a.textContent))) a.remove(); });
+    // Kuvan alt toistaa kuvatekstin päivämäärän etäisyyksineen (Stahl et al 201016ya): etäisyys pois, jotta yhteinen kuvasääntö
+    // tunnistaa altin kuvatekstin toistoksi.
+    el.querySelectorAll('figure img[alt]').forEach(i => i.setAttribute('alt', i.getAttribute('alt').replace(/((?:1[5-9]|20)\d\d)\d{1,4}ya(?![\p{L}\p{N}])/gu, '$1')));
     const maar = [], laskuri = { n: 0 };
     el.querySelectorAll('a.footnote-ref[href^="#"]').forEach(a => {
       let li = null;
