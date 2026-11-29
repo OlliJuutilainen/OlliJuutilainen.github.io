@@ -17,10 +17,34 @@
   var KIRJASIN = { '400': 'literata-pdf-400.ttf', '400i': 'literata-pdf-400-kursiivi.ttf', '700': 'literata-pdf-700.ttf', '700i': 'literata-pdf-700-kursiivi.ttf',
     // Varakirjasin Literatasta puuttuville merkeille (nuolet, matematiikka, ⁂, ✓, heprea): DejaVu Sansin osajoukko.
     merkit: 'luin-merkit.ttf' };
-  // A5, marginaalit millimetreinä (ylä, oikea, ala, vasen), leipäteksti pisteinä.
-  var SIVU = { lev: 148, kork: 210, marg: [17, 15, 19, 15], koko: 10.5 };
+  // Formaatit (Imurointiasetukset, käyttäjän pyyntö): koko ja vähimmäismarginaalit millimetreinä (ylä, oikea, ala, vasen).
+  // Sähköpaperi 10,3″ on Booxin Note Air3:n ruutu (1404 × 1872 px, 227 ppi = 157,1 × 209,5 mm), joten sivu täyttää ruudun
+  // skaalaamatta ja kehys riittää marginaaliksi.
+  var MUODOT = {
+    a5: { lev: 148, kork: 210, marg: [17, 15, 19, 15] },
+    a4: { lev: 210, kork: 297, marg: [22, 20, 25, 20] },
+    sp: { lev: 157.1, kork: 209.5, marg: [10, 8, 12, 8] }
+  };
+  // Rivin enimmäispituus em:inä: pienellä kirjasimella tai leveällä sivulla sivumarginaalit kasvavat (noin 70 merkkiä riville;
+  // Literatan keskimääräinen merkki on .5 em).
+  var MITTA = 36;
+  // Leipätekstin oletuskoko pisteinä: Literatan x-korkeus on .507 em, joten 9 pt vastaa kirjojen tavallista 10,5–11 pt:n antiikvaa.
+  var KOKO = 9;
+  // Sivu: muoto, koko ja marginaalit (vaakamarginaali kasvaa, kun rivi olisi yli MITTA em:n), leipäteksti, alaviite ja
+  // otsakkeet pisteinä. Asetetaan tee():ssä; PDF:iä tehdään yksi kerrallaan (luin.html pdfTyossa).
+  function sivuMitat(o) {
+    var m = MUODOT[o && o.muoto] || MUODOT.a5, koko = +(o && o.koko) || KOKO;
+    var vaaka = Math.max(m.marg[1], Math.ceil((m.lev - MITTA * koko * 25.4 / 72) / 2 * 10) / 10);
+    return { muoto: MUODOT[o && o.muoto] ? o.muoto : 'a5', lev: m.lev, kork: m.kork, marg: [m.marg[0], vaaka, m.marg[2], vaaka], koko: koko,
+      viite: Math.round(koko * .8 * 10) / 10, otsake: Math.round(koko * .7 * 10) / 10, nro: Math.round(koko * .78 * 10) / 10 };
+  }
+  var SIVU = sivuMitat();
   var PT = 72 / 25.4, PX = 0.75; // mm → pt, CSS px → pt
-  var HARMAA = '#67553f', VIIVA = '#cbb99c';
+  // Värit: Luinin vaalean teeman sävyt. Mustavalko (käyttäjän pyyntö): muste ja ruoste mustaksi, muut sävyt saman
+  // luminanssin harmaiksi (hierarkia pysyy, vain värisävy lähtee); kirjoitin muuntaa lisäksi jokaisen värin harmaaksi.
+  var VARI = { harmaa: '#67553f', viiva: '#cbb99c' }, MV = { harmaa: '#585858', viiva: '#bbbbbb' }, PALETTI = VARI, mv = false;
+  var MV_CSS = ':root { --muste: #000000; --harmaa: #585858; --viiva: #bbbbbb; --ruoste: #000000; --okra: #848484; --huomio: #656565;' +
+    ' --sitaatti: #454545; --hius: #d8d8d8; --valo: #fdfdfd; }';
   // Merkit, joita Literatassa ei ole mutta joilla on näköisvastine (md.js:n sitova yhdysmerkki).
   var KORVAA = { '\u2011': '-', '\u2010': '-' };
 
@@ -45,7 +69,8 @@
       f(400, 'normal', KIRJASIN['400']), f(400, 'italic', KIRJASIN['400i']), f(700, 'normal', KIRJASIN['700']), f(700, 'italic', KIRJASIN['700i']),
       '@font-face { font-family: LuinMerkit; src: url(' + FONTIT + KIRJASIN.merkit + ') format("truetype"); }',
       '@page { size: ' + SIVU.lev + 'mm ' + SIVU.kork + 'mm; margin: ' + m.join('mm ') + 'mm;',
-      '  @footnote { border-top: .5pt solid ' + VIIVA + '; padding-top: 2.2mm; margin-top: 4mm; } }',
+      '  @footnote { border-top: .5pt solid ' + PALETTI.viiva + '; padding-top: 2.2mm; margin-top: 4mm; } }',
+      mv ? MV_CSS : '',
       ':root { --paperi: #fff; --koko: ' + SIVU.koko + 'pt; --antiikva: LiterataPDF, LuinMerkit, serif; --groteski: LiterataPDF, LuinMerkit, serif; }',
       'html, body { background: #fff !important; } body { margin: 0; padding: 0 !important; }',
       '#lukija, #sivu { position: static !important; padding: 0 !important; display: block !important; }',
@@ -63,12 +88,12 @@
       '.luin-ui, .sn-lisaa, .fntoggle { display: none !important; }',
       // Alaviite sivun alalaitaan; numerot ovat lukimen omat (fnref tekstissä, fnnum huomiossa), Paged.js:n kutsu piiloon.
       '[data-footnote-call] { font-size: 0 !important; line-height: 0 !important; }',
-      '.sidenote { float: footnote; display: inline !important; font-size: 8pt; line-height: 1.38; color: var(--huomio); text-indent: 0; text-align: left; }',
+      '.sidenote { float: footnote; display: inline !important; font-size: ' + SIVU.viite + 'pt; line-height: 1.38; color: var(--huomio); text-indent: 0; text-align: left; }',
       '.pagedjs_footnote_inner_content .sidenote { display: block !important; list-style: none !important; margin: 0 0 1.2mm; padding: 0; border: 0; }',
       '.sidenote::footnote-marker { content: none; }',
       '.sidenote .fnnum, .pdf-pitka-viite .fnnum { font-size: .78em; vertical-align: baseline; line-height: inherit; margin-right: .45em; }',
-      '.pdf-pitka-viite { display: block; font-size: 8pt; line-height: 1.38; color: var(--huomio); text-indent: 0; text-align: left;',
-      '  margin: .5em 0 1em; padding-left: .9em; border-left: .5pt solid ' + VIIVA + '; }',
+      '.pdf-pitka-viite { display: block; font-size: ' + SIVU.viite + 'pt; line-height: 1.38; color: var(--huomio); text-indent: 0; text-align: left;',
+      '  margin: .5em 0 1em; padding-left: .9em; border-left: .5pt solid ' + PALETTI.viiva + '; }',
       'nav.pdf-sis { break-after: page; margin: 2.4em 0 0; }',
       'nav.pdf-sis .sis-ots { text-transform: uppercase; letter-spacing: .16em; font-size: .78em; color: var(--harmaa); margin: 0 0 1em; text-indent: 0; }',
       'nav.pdf-sis ol { list-style: none; margin: 0; padding: 0; }',
@@ -143,7 +168,7 @@
     // Pitkä alaviite (yli PITKA_VIITE sivun korkeudesta) on siksi lohkona kappaleensa perässä kuten kapean ruudun lukimessa.
     var mitta = d.createElement('div'), raja = (SIVU.kork - SIVU.marg[0] - SIVU.marg[2]) * 96 / 25.4 * PITKA_VIITE;
     mitta.style.cssText = 'position: absolute; visibility: hidden; left: 0; top: 0; width: ' + (SIVU.lev - SIVU.marg[1] - SIVU.marg[3]) +
-      'mm; font-size: 8pt; line-height: 1.38;';
+      'mm; font-size: ' + SIVU.viite + 'pt; line-height: 1.38;';
     d.body.appendChild(mitta);
     [].forEach.call(art.querySelectorAll('.sidenote'), function (sn) {
       mitta.innerHTML = sn.innerHTML;
@@ -211,6 +236,13 @@
   function vari(c) {
     var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c || '');
     if (!m || m[4] != null && +m[4] < 0.05) return null;
+    if (mv) {
+      // Mustavalko: suhteellinen luminanssi (sRGB), takaisin gammaan; lähes musta mustaksi.
+      var lin = function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+      var Y = .2126 * lin(+m[1]) + .7152 * lin(+m[2]) + .0722 * lin(+m[3]);
+      var g = Y < .02 ? 0 : Y <= .0031308 ? 12.92 * Y : 1.055 * Math.pow(Y, 1 / 2.4) - .055;
+      return PDFLib.rgb(g, g, g);
+    }
     return PDFLib.rgb(m[1] / 255, m[2] / 255, m[3] / 255);
   }
   function kattaa(F, g) {
@@ -398,17 +430,18 @@
       await new Promise(function (ok) { setTimeout(ok, 0); });
     }
     // Juokseva otsake (luvun nimi, ei luvun alkusivulla) ja sivunumero; ensimmäisellä sivulla ei kumpaakaan.
-    var P = (await fontti('400')).pdf, harmaa = vari(hex(HARMAA)), kentta = W - (SIVU.marg[1] + SIVU.marg[3]) * PT;
+    var P = (await fontti('400')).pdf, harmaa = vari(hex(PALETTI.harmaa)), kentta = W - (SIVU.marg[1] + SIVU.marg[3]) * PT;
+    var nk = SIVU.nro, ok = SIVU.otsake;
     ps.forEach(function (sivu, i) {
       if (!i) return;
       var nro = String(i + 1);
-      sivu.drawText(nro, { x: W / 2 - P.widthOfTextAtSize(nro, 8) / 2, y: SIVU.marg[2] * PT / 2, size: 8, font: P, color: harmaa });
+      sivu.drawText(nro, { x: W / 2 - P.widthOfTextAtSize(nro, nk) / 2, y: SIVU.marg[2] * PT / 2, size: nk, font: P, color: harmaa });
       var t = otsakkeet[i] && otsakkeet[i].toLocaleUpperCase(lang);
       if (!t) return;
-      var harv = 7 * .14, lev = function (s) { return P.widthOfTextAtSize(s, 7) + harv * (s.length - 1); };
+      var harv = ok * .14, lev = function (s) { return P.widthOfTextAtSize(s, ok) + harv * (s.length - 1); };
       while (t.length > 3 && lev(t) > kentta) t = t.slice(0, -2).replace(/\s+$/, '') + '…';
       sivu.pushOperators(PDFLib.setCharacterSpacing(harv));
-      sivu.drawText(t, { x: W / 2 - lev(t) / 2, y: H - SIVU.marg[0] * PT / 2 - 2, size: 7, font: P, color: harmaa });
+      sivu.drawText(t, { x: W / 2 - lev(t) / 2, y: H - SIVU.marg[0] * PT / 2 - ok * .3, size: ok, font: P, color: harmaa });
       sivu.pushOperators(PDFLib.setCharacterSpacing(0));
     });
     linkit.forEach(function (l) {
@@ -471,14 +504,15 @@
     pdf.catalog.set(L.PDFName.of('Outlines'), juuri.ref);
   }
 
-  // o: { html, luokat, kieli, otsikko, tekija, css }; edistys({ vaihe: 'ladonta' | 'kirjoitus', sivu, sivuja }).
-  // Palauttaa { tavut: Uint8Array, sivuja, puuttuvat, puuttuvatMerkit } (merkit, joita kirjasimessa ei ole, jäävät pois).
+  // o: { html, luokat, kieli, otsikko, tekija, css, muoto: 'a5' | 'a4' | 'sp', koko: pt, mustavalko }; edistys({ vaihe: 'ladonta' | 'kirjoitus', sivu, sivuja }).
+  // Palauttaa { tavut: Uint8Array, sivuja, puuttuvat, puuttuvatMerkit, sivu } (merkit, joita kirjasimessa ei ole, jäävät pois).
   async function tee(o, edistys) {
     edistys = edistys || function () {};
+    SIVU = sivuMitat(o); mv = !!o.mustavalko; PALETTI = mv ? MV : VARI;
     await Promise.all(KIRJASTOT.map(lataaSkripti));
     var f = await kehys(o, edistys);
-    try { return await kirjoita(f, o, edistys); }
+    try { var r = await kirjoita(f, o, edistys); r.sivu = SIVU; return r; }
     finally { f.remove(); }
   }
-  window.LuinPdf = { tee: tee, SIVU: SIVU };
+  window.LuinPdf = { tee: tee, sivuMitat: sivuMitat, MUODOT: MUODOT, KOKO: KOKO };
 })();

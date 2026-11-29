@@ -291,7 +291,19 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (alkaa alusta, loppuu kesken), joten yli `PITKA_VIITE` sivusta on lohkona kappaleensa perässä; kirjoitin tarkistaa, että jokainen
   `data-b`-lohko on sivuilla tasan kerran. Kirjoittimessa ligatuurin jälkimmäinen merkki saa leveydettömän laatikon (kuuluu sanaan),
   sanan mitattu leveys on merkkiväliä (Tc) ja sanaväli venytetty välilyönti (Tz), jotta tasattu rivi pysyy tekstinpoiminnassa koossa.
-  PDF:ssä ei ole merkintöjä (kuten .md:ssä). Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
+  PDF:ssä ei ole merkintöjä. Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
+  Formaatti, tekstikoko ja mustavalko tulevat imurointiasetuksista (`pdfAineisto()`:n `muoto`, `koko`, `mustavalko`; pdf.js `sivuMitat()`):
+  vaakamarginaali kasvaa, kun rivi ylittäisi `MITTA` (36 em); alaviite ja otsakkeet suhteessa leipätekstiin. Mustavalko korvaa
+  teemamuuttujat saman luminanssin harmailla (`MV_CSS`) ja kirjoittimen `vari()` muuntaa jokaisen värin harmaaksi.
+- **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
+  (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*),
+  *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A5 (oletus) / A4 / *Sähköpaperi 10,3″* (157,1 × 209,5 mm),
+  *Tekstikoko* 8–12 pt (oletus 9, käyttäjän päätös), *Mustavalko* / *Väri* (oletus väri). Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
+  Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
+  Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
+  kummassakin muodossa). Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen ensin kappaleittain
+  ja sitten koko tiedostona: älä ohita todennusta. Merkintä, jota ei voi kirjoittaa muuttamatta tekstiä tai jonka kohtaa ei löydy, menee
+  tiedoston loppuun eikä katoa. Testi `imurointi-testi.js`.
 - `luin/kehitys/logo.js` tulostaa logon SVG:n, joka on kopioitu seitsemään sivuun (luin.html, Latomo, Latomon ohje,
   tietosuoja, palaute, tuetut sivustot, tietopankki). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
   i:n piste on Lukimeen-salmiakki (`glis()`:n `ontto`): `kuvake.svg`:n mittasuhteet, kärki versaalien
@@ -461,7 +473,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   yksinkertainen natsanuoli (käyttäjän linjaus: ei koristeellista kärkeä). Pääkohdat ja ULOSTUKSEN ja SISUSTUKSEN kohdat ovat samat
   kaikissa näkymissä (pino, kellarin veivihyllystö, ö-mappi); vain HYLLYTYKSEN kohdat vaihtelevat näkymän mukaan (käyttäjän päätös). ULOSTUS:
   lähdeviite ylimpänä, *Kopioi lähdeviite*, *Kopioi linkki* tai *Linkitä tiedostoon*, *Imuroi* (alakategoria, käyttäjän nimet: *.md* ylempänä,
-  sitten *PDF*; osa `yla`-kentällä, paluurivi vie yläosaan myös rinnakkain, viipymäavaus vain pääkohdille), *Vie merkinnät*
+  sitten *PDF* ja niiden alla alakategoria *Imurointiasetukset*; osa `yla`-kentällä, paluurivi vie yläosaan myös rinnakkain, viipymäavaus vain pääkohdille), *Vie merkinnät*
   (`vieMerkPinosta()`: laatikko otsikolla *Vie merkinnät tekstitiedostoon*, asetusten viennin valinnat `aset.vieAl` ym. ilman
   asetusten pitkää selitystä, tiedosto kuten tekstin oma vienti, `merkinnatTekstista()`), *Huiluta laatikkoon*. SISUSTUS: *Luokittele*, *Muuta metatietoja*, *Lado uusi laitos*. HYLLYTYS (`luinKohdat()`, sijainnin mukaan, käyttäjän nimet):
   pinossa *Hyllytä* (pino valuu kellariin itsestään, eikä nimi saa vihjata, että käyttäjän pitäisi siivota; vahvistus *Oletko aivan hylly?*,
@@ -1024,6 +1036,8 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/valikko-testi.js [kuvakansio]`: ponnahdusvalikko pienellä ruudulla (vieritys, puolikas nappi, kierto, näppäimistö, leveys).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/pdf-testi.js [kuvakansio]`: Imuroi › PDF (valikko, lataus, edistyminen, A5, metatiedot,
   kirjanmerkit, linkit, merkit kirjasimissa, lukimen lohkotyylit PDF:ssä, lomitettu käännös ei muuta avointa tekstiä; teksti pdftotextillä, jos se on).
+- `NODE_PATH=$(npm root -g) node luin/kehitys/imurointi-testi.js [kuvakansio]`: imurointiasetukset (valikko ja oletukset, .md tavulleen,
+  merkinnät CriticMarkupina ja md.js:n todennus, pelkkä teksti, tekstikoko, PDF:n formaatit, rivin mitta ja mustavalko).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/porras-testi.js [kuvakansio]`: porrasvalikko (rakenne, rinnakkain ja sisäkkäin, ankkurit, kierto, HYLLYTYS eri sijainneissa, pöly ja sen säilyminen siirroissa).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/sahkopaperi-testi.js [kuvakansio]`: sähköpapyrosointi, vatkaus, Oletusasetukset, Sysi ja TCF-valkaisu.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/raskas-testi.js [kuvakansio]`: raskaan tekstin ladonta kerralla Asetusten sulkiessa.
