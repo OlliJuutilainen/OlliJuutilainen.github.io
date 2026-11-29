@@ -12,7 +12,7 @@ Koordinaattilinkki `60.2633, 25.3244` saa otsikon **"TUSINASÄÄ 12 · LEMMINKÄ
 ## Valmis APK
 
 Julkinen APK on **https://ollijuutilainen.github.io/tusinasaa.apk** (perusversio, release). Sen latauslinkki on
-Minun oma tusinasää -sivulla ja `oma-tusinasaa.html`:ssä. Uusi versio: nosta `versionCode`/`versionName` tiedostossa
+Tusina·mää-sivulla (`minun-tusinasaa.html`) ja `oma-tusinasaa.html`:ssä. Uusi versio: nosta `versionCode`/`versionName` tiedostossa
 `app/build.gradle`, rakenna ja kopioi:
 
 ```bash
