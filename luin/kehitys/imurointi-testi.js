@@ -6,7 +6,7 @@
 // kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
 // jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
 // merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A5 9 pt oletuksena, A4 ja
-// sähköpaperi 10,3″ sivukoot, rivin enimmäispituus marginaaleina, mustavalko (vain harmaita täyttöjä) ja väri.
+// sähköpaperi 10,3″ sivukoot, rivin enimmäispituus marginaaleina, mustavalko (vain musta, ei harmaita) ja väri.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -325,7 +325,8 @@ https://example.org/artikkeli
   p = await pdfTiedosto();
   if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-sp-mv.pdf'), r.tavut);
   tulos('PDF sähköpaperi 10,3″ (Note Air3, 157,1 × 209,5 mm): 445,32 × 593,86 pt', p.w === 445.32 && p.h === 593.86, JSON.stringify(p));
-  tulos('PDF mustavalko: vain harmaita täyttöjä, leipäteksti musta', p.varit.length > 0 && p.varit.every(harmaa) && p.varit.includes('0 0 0'), p.varit.join(' | '));
+  // Todella mustavalko (käyttäjän päätös): täytöt vain mustaa (tai valkoista), ei harmaasävyjä.
+  tulos('PDF mustavalko: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') && p.varit.includes('0 0 0'), p.varit.join(' | '));
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await selain.close(); palvelin.close();

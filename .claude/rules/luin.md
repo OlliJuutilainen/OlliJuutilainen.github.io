@@ -293,8 +293,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sanan mitattu leveys on merkkiväliä (Tc) ja sanaväli venytetty välilyönti (Tz), jotta tasattu rivi pysyy tekstinpoiminnassa koossa.
   PDF:ssä ei ole merkintöjä. Testi `pdf-testi.js` (vertaa myös lukimen ja PDF:n lohkotyylit).
   Formaatti, tekstikoko ja mustavalko tulevat imurointiasetuksista (`pdfAineisto()`:n `muoto`, `koko`, `mustavalko`; pdf.js `sivuMitat()`):
-  vaakamarginaali kasvaa, kun rivi ylittäisi `MITTA` (36 em); alaviite ja otsakkeet suhteessa leipätekstiin. Mustavalko korvaa
-  teemamuuttujat saman luminanssin harmailla (`MV_CSS`) ja kirjoittimen `vari()` muuntaa jokaisen värin harmaaksi.
+  vaakamarginaali kasvaa, kun rivi ylittäisi `MITTA` (36 em); alaviite ja otsakkeet suhteessa leipätekstiin. **Mustavalko on todella
+  mustavalko, ei harmaasävy** (käyttäjän päätös): `MV_CSS` tekee teemamuuttujista mustia, ja kirjoittimen `vari()` muuntaa jokaisen
+  ei-valkoisen värin mustaksi. Älä palauta harmaita.
 - **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
   (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*),
   *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva; PDF: *Formaatti* A5 (oletus) / A4 / *Sähköpaperi 10,3″* (157,1 × 209,5 mm),

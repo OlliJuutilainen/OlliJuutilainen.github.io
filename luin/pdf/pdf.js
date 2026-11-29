@@ -40,11 +40,11 @@
   }
   var SIVU = sivuMitat();
   var PT = 72 / 25.4, PX = 0.75; // mm → pt, CSS px → pt
-  // Värit: Luinin vaalean teeman sävyt. Mustavalko (käyttäjän pyyntö): muste ja ruoste mustaksi, muut sävyt saman
-  // luminanssin harmaiksi (hierarkia pysyy, vain värisävy lähtee); kirjoitin muuntaa lisäksi jokaisen värin harmaaksi.
-  var VARI = { harmaa: '#67553f', viiva: '#cbb99c' }, MV = { harmaa: '#585858', viiva: '#bbbbbb' }, PALETTI = VARI, mv = false;
-  var MV_CSS = ':root { --muste: #000000; --harmaa: #585858; --viiva: #bbbbbb; --ruoste: #000000; --okra: #848484; --huomio: #656565;' +
-    ' --sitaatti: #454545; --hius: #d8d8d8; --valo: #fdfdfd; }';
+  // Värit: Luinin vaalean teeman sävyt. Mustavalko (käyttäjän päätös: todella mustavalko, ei harmaasävyjä): kaikki teksti,
+  // viivat ja täytöt mustaa valkoisella; kirjoittimen vari() muuntaa lisäksi jokaisen ei-valkoisen värin mustaksi.
+  var VARI = { harmaa: '#67553f', viiva: '#cbb99c' }, MV = { harmaa: '#000000', viiva: '#000000' }, PALETTI = VARI, mv = false;
+  var MV_CSS = ':root { --muste: #000000; --harmaa: #000000; --viiva: #000000; --ruoste: #000000; --okra: #000000; --huomio: #000000;' +
+    ' --sitaatti: #000000; --hius: #000000; --valo: #ffffff; }';
   // Merkit, joita Literatassa ei ole mutta joilla on näköisvastine (md.js:n sitova yhdysmerkki).
   var KORVAA = { '\u2011': '-', '\u2010': '-' };
 
@@ -236,13 +236,8 @@
   function vari(c) {
     var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c || '');
     if (!m || m[4] != null && +m[4] < 0.05) return null;
-    if (mv) {
-      // Mustavalko: suhteellinen luminanssi (sRGB), takaisin gammaan; lähes musta mustaksi.
-      var lin = function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
-      var Y = .2126 * lin(+m[1]) + .7152 * lin(+m[2]) + .0722 * lin(+m[3]);
-      var g = Y < .02 ? 0 : Y <= .0031308 ? 12.92 * Y : 1.055 * Math.pow(Y, 1 / 2.4) - .055;
-      return PDFLib.rgb(g, g, g);
-    }
+    // Mustavalko: valkoinen (paperi) pysyy, kaikki muu mustaksi.
+    if (mv) return +m[1] > 250 && +m[2] > 250 && +m[3] > 250 ? PDFLib.rgb(1, 1, 1) : PDFLib.rgb(0, 0, 0);
     return PDFLib.rgb(m[1] / 255, m[2] / 255, m[3] / 255);
   }
   function kattaa(F, g) {

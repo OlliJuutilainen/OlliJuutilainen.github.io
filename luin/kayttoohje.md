@@ -182,7 +182,7 @@ Imurointiasetuksissa on jakoviivan erottamina kaksi osaa.
 
 - **Formaatti**: *A5* (oletus), *A4* tai *Sähköpaperi 10,3″*, joka on 10,3 tuuman sähköpaperilaitteen ruudun kokoinen (157 × 209,5 mm), joten sivu täyttää ruudun ilman skaalausta.
 - **Tekstikoko** 8–12 pistettä, oletuksena 9. Alaviitteet ja sivun otsakkeet seuraavat sitä. Rivi on enintään noin 70 merkin mittainen: pienellä tekstillä tai leveällä sivulla sivumarginaalit kasvavat.
-- **Mustavalko** tai **Väri** (oletus). Mustavalkoisessa PDF:ssä teksti on mustaa ja lukimen värisävyt saman tummuuden harmaita, mikä sopii mustavalkotulostimelle ja sähköpaperille.
+- **Mustavalko** tai **Väri** (oletus). Mustavalkoisessa PDF:ssä kaikki on mustaa valkoisella: teksti, alaviitteet, otsakkeet ja viivat, ilman harmaasävyjä. Se sopii mustavalkotulostimelle ja sähköpaperille.
 
 #### 3.4.2 SISUSTUS
 
