@@ -301,8 +301,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Imurointiasetukset** (käyttäjän pyyntö; ULOSTUS › Imuroi › Imurointiasetukset, `imuAsetHtml()`, `imuAsetus()`): kolmas porrastaso
   (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). Osiot TEKSTI ja PDF avautuvat ja supistuvat otsikostaan samassa laatikossa,
   auki enintään yksi (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi); supistettu osio pitää leveytensä.
-  TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*), *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva;
-  PDF: *Formaatti* A4 (oletus) / *Sähköpapyros* (157,1 × 209,5 mm; A5 poistettu, käyttäjän päätös), *Tekstikoko* 8–12 pt (oletus 9,
+  TEKSTI: *Markdown* (oletus) / *Pelkkä teksti*, kumpikin kahtena rivinä tiedostopäätteineen (*(.md)*, *(.txt)*; käyttäjän päätös; pelkällä tekstillä Imuroin kohta on *.txt*), *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva;
+  PDF: *Sivukoko* (ei vierasperäistä *Formaatti*a, käyttäjän päätös) A4 (oletus) / *Sähköpapyros* (157,1 × 209,5 mm; A5 poistettu, käyttäjän päätös), *Tekstikoko* 8–12 pt (oletus 9,
   käyttäjän päätös), yksi kytkin *Muste ja valkoinen* (mustavalko, oletus pois) ja sen alla *Alleviivaukset* (oletus pois; käyttäjän päätökset).
   Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.

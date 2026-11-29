@@ -723,6 +723,10 @@
   .valikko .imu-sis > .imu-nimi { margin-top: 2px; }
   .valikko .imu-rivi { display: flex; flex-wrap: wrap; column-gap: 18px; }
   .valikko .imu button.vk { width: auto; padding: 6px 0; min-height: 36px; gap: 8px; }
+  /* Kaksirivinen valinta (Markdown / (.md), Pelkkä teksti / (.txt)): rivit tasattu vasemmalta toisiinsa, salmiakki ensimmäisen rivin
+     keskellä (rivikorkeus 1.35, merkki 10 px). */
+  .valikko .imu button.vk.kaksi { align-items: flex-start; text-align: left; }
+  .valikko .imu button.vk.kaksi svg { margin-top: calc(.675em - 5px); }
   .valikko .imu-koko { display: flex; align-items: center; gap: 2px; margin: 2px 0; }
   .valikko .imu-koko .imu-nimi { margin-right: 8px; }
   .valikko .imu-koko button.askel { width: 36px; min-height: 36px; padding: 0; text-align: center; font-size: 1.05rem; }
@@ -3819,8 +3823,9 @@
   var PDF_KOOT = [8, 8.5, 9, 9.5, 10, 10.5, 11, 12];
   var PDF_MUODOT = [['a4', 'A4'], ['sp', 'Sähköpapyros']];
   function imuNimi() { return aset.imuMuoto === 'txt' ? '.txt' : '.md'; }
-  function imuValinta(avain, arvo, nimi) {
-    return '<button type="button" class="vk" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
+  // luokka kaksi: nimi ja tiedostopääte kahtena rivinä (Markdown / (.md)), salmiakki ensimmäisellä rivillä.
+  function imuValinta(avain, arvo, nimi, luokka) {
+    return '<button type="button" class="vk' + (luokka ? ' ' + luokka : '') + '" data-k="imu:' + avain + '=' + arvo + '" aria-pressed="' + (String(aset[avain]) === String(arvo)) + '">' +
       VALITSE + '<span>' + nimi + '</span></button>';
   }
   function imuKoko() { return String(aset.pdfKoko).replace('.', ',') + ' pt'; }
@@ -3835,10 +3840,10 @@
   function imuAsetHtml() {
     var i = PDF_KOOT.indexOf(+aset.pdfKoko);
     return '<div class="imu-osa" data-osa="teksti">' + imuOts('teksti', 'Teksti') + '<div class="imu-sis">' +
-      '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti') + '</div>' +
+      '<div class="imu-rivi">' + imuValinta('imuMuoto', 'md', 'Markdown<br>(.md)', 'kaksi') + imuValinta('imuMuoto', 'txt', 'Pelkkä teksti<br>(.txt)', 'kaksi') + '</div>' +
       imuKytkin('imuMerk', 'Sisällytä merkinnät tiedostoon') + '</div></div>' +
       '<div class="imu-osa" data-osa="pdf">' + imuOts('pdf', 'PDF') + '<div class="imu-sis">' +
-      '<div class="imu-nimi">Formaatti</div><div class="imu-rivi">' + PDF_MUODOT.map(function (m) { return imuValinta('pdfMuoto', m[0], m[1]); }).join('') + '</div>' +
+      '<div class="imu-nimi">Sivukoko</div><div class="imu-rivi">' + PDF_MUODOT.map(function (m) { return imuValinta('pdfMuoto', m[0], m[1]); }).join('') + '</div>' +
       '<div class="imu-koko"><span class="imu-nimi">Tekstikoko</span>' +
       '<button type="button" class="askel" data-k="imu:koko-1" aria-label="Pienempi"' + (i === 0 ? ' disabled' : '') + '>−</button>' +
       '<span class="arvo">' + imuKoko() + '</span>' +

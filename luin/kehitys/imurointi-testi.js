@@ -206,9 +206,22 @@ https://example.org/artikkeli
   });
   tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
   tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, ei Muste ja valkoinen, ei alleviivauksia', as.valinnat ===
-    'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros=false,Muste ja valkoinen=false,Alleviivaukset=false' &&
+    'Markdown(.md)=true,Pelkkä teksti(.txt)=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros=false,Muste ja valkoinen=false,Alleviivaukset=false' &&
     as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);
   tulos('ketju avoimena: ULOSTUS › Imuroi › Imurointiasetukset, aukko ULOSTUKSEN kohdalla', as.auki === 'ali:vienti,ali:imuroi,ali:imuraset' && as.aukko, as.auki);
+  // Kaksirivinen valinta (käyttäjän pyyntö): nimi ja pääte omilla riveillään vasemmalta tasattuina, salmiakki ensimmäisen rivin keskellä.
+  await page.click('#pop button[data-k="imu:osa=teksti"]');
+  const kaksi = await page.$$eval('#pop .imu button.vk.kaksi', bs => bs.map(b => {
+    const rivit = [];
+    b.querySelectorAll('span').forEach(s => s.childNodes.forEach(n => { if (n.nodeType !== 3) return; const r = document.createRange(); r.selectNodeContents(n); rivit.push(...r.getClientRects()); }));
+    const s = b.querySelector('svg').getBoundingClientRect(), t = rivit.map(r => r.left), y = (rivit[0].top + rivit[0].bottom) / 2;
+    return { teksti: b.querySelector('span').innerText.replace(/\n/g, ' / '), rivejä: rivit.length, vasen: Math.round((t[1] - t[0]) * 100) / 100,
+      merkki: Math.round(((s.top + s.bottom) / 2 - y) * 100) / 100, eri: rivit.length > 1 && rivit[1].top > rivit[0].top };
+  }));
+  const pdfNimi = await page.$eval('#pop .imu-osa[data-osa="pdf"] .imu-sis > .imu-nimi', n => n.textContent);
+  tulos('Markdown / (.md) ja Pelkkä teksti / (.txt) kahtena rivinä tasattuina, salmiakki ensimmäisellä; PDF:n Sivukoko',
+    kaksi.length === 2 && kaksi.every(k => k.rivejä === 2 && k.eri && Math.abs(k.vasen) < .5 && Math.abs(k.merkki) < 1) &&
+    kaksi.map(k => k.teksti).join(' | ') === 'Markdown / (.md) | Pelkkä teksti / (.txt)' && pdfNimi === 'Sivukoko', JSON.stringify({ kaksi, pdfNimi }));
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
   await page.keyboard.press('Escape'); await page.mouse.click(5, 880);
 
