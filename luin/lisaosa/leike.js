@@ -11678,13 +11678,44 @@
     const el = document.body.cloneNode(true);
     el.querySelectorAll('header, section#metadata, footer, script, style, img, nav').forEach(x => x.remove());
     el.querySelectorAll('.pagenumber, .pagecounter, hr.pagination, hr.pagereset').forEach(x => x.remove());
+    const linkkeja = x => [...x.querySelectorAll('a[href^="#"]')].reduce((n, a) => n + rivi(a.textContent).length, 0);
+    el.querySelectorAll('table').forEach(t => { if (linkkeja(t) > rivi(t.textContent).length * 0.4) t.remove(); });
+    // Verkkolaitoksen lisäämä sisällys kappaleena (The Emperor of the Moon: CONTENTS.* ja #-linkit kohtauksiin) otsakkeineen pois.
+    el.querySelectorAll('p').forEach(p => {
+      if (p.querySelectorAll('a[href^="#"]').length < 3 || linkkeja(p) <= rivi(p.textContent).length * 0.5) return;
+      const ed = p.previousElementSibling;
+      if (ed && ed.tagName === 'P' && /^(the\s+)?(table|contents)\.?\s*\*?$/i.test(rivi(ed.textContent))) ed.remove();
+      p.remove();
+    });
+    // Viitteet: merkki on #-linkki ([1], (2)) viitetaulukon soluun (TD ID="MR-1", "64-1"), teksti on rivin seuraava solu. Kun
+    // taulukosta jää vain lyhyitä rivejä (runon nimi Myra Reynoldsin viitteiden välissä), se pois, ja samoin sen edellä oleva
+    // viiteotsake (EXPLANATORY NOTES.).
+    const rivit = t => [...t.rows].filter(r => rivi(r.textContent)).length;
+    const ennen = new Map([...el.querySelectorAll('table')].map(t => [t, rivit(t)]));
+    const maar = samanSivunViitteet(el, 'cw');
+    ennen.forEach((n, t) => {
+      if (!el.contains(t) || rivit(t) === n || [...t.rows].some(r => rivi(r.textContent).length > 80)) return;
+      const ed = t.previousElementSibling;
+      if (ed && ed.tagName === 'P' && /\bnotes?\.?$/i.test(rivi(ed.textContent)) && rivi(ed.textContent).length < 40) ed.remove();
+      t.remove();
+    });
     el.querySelectorAll('table').forEach(t => {
-      const linkit = [...t.querySelectorAll('a[href^="#"]')].reduce((n, a) => n + rivi(a.textContent).length, 0);
-      if (linkit > rivi(t.textContent).length * 0.4) return t.remove();
       const pala = document.createDocumentFragment();
       t.querySelectorAll('td, th').forEach(c => { if (!rivi(c.textContent)) return; const kpl = c.querySelectorAll('p, h1, h2, h3, h4'); if (kpl.length) pala.append(...kpl); else { const p = document.createElement('p'); p.append(...c.childNodes); pala.appendChild(p); } });
       (t.closest('blockquote') && rivi(t.closest('blockquote').textContent) === rivi(t.textContent) ? t.closest('blockquote') : t).replaceWith(pala);
     });
+    // Näytelmän kohtausrivi (p.scene: ACT I. SCENE I., SCENE II. A Garden.) otsikoksi: näytös luvuksi ja kohtaus osioksi.
+    el.querySelectorAll('p.scene').forEach(p => {
+      const m = !p.children.length && /^(ACT\s+[IVXLC]+\.)\s+(\S.*)$/i.exec(rivi(p.textContent));
+      const h = document.createElement('h3');
+      if (m) h.textContent = m[2]; else h.append(...p.childNodes);
+      if (!m) return p.replaceWith(h);
+      const n = document.createElement('h2');
+      n.textContent = m[1];
+      p.replaceWith(n, h);
+    });
+    // Yläindeksin &c. (WORCESTER,<sup>&amp;c.</sup>) tekstiksi: Latomon ^…^ ottaa yläindeksin HTML:nä, ja &amp; näkyisi sellaisenaan.
+    el.querySelectorAll('sup, sub').forEach(x => { if (/[&<>]/.test(x.textContent)) x.replaceWith(...x.childNodes); });
     el.querySelectorAll('h1, h2, h3, h4, h5').forEach(h => { h.querySelectorAll('br').forEach(b => b.replaceWith(' ')); const t = rivi(h.textContent); if (!t) return h.remove(); h.textContent = t; });
     el.querySelectorAll('section#about a').forEach(a => { if (a.querySelector('h2')) a.replaceWith(...a.childNodes); });
     el.querySelectorAll('[style]').forEach(x => x.removeAttribute('style'));
@@ -11707,7 +11738,7 @@
     const pub = metat.querySelector('[itemprop="publisher"]');
     return { html: irrota([el]).innerHTML, otsikko: ip('name').replace(/\.$/, ''), tekija, julkaistu: ip('copyrightYear') || ip('datePublished'),
       paikka: pub ? ip('addressLocality', pub) : '', kustantaja: pub ? rivi((pub.querySelector('[itemprop="address"] [itemprop="name"], [itemprop="name"]') || {}).textContent) : '',
-      sivusto: 'A Celebration of Women Writers', lahde: osoite };
+      sivusto: 'A Celebration of Women Writers', lahde: osoite, maar };
   }
 
   /* Center for Hellenic Studies: Classical Inquiries ja Classics@ (classical-inquiries.chs.harvard.edu, classics-at.chs.harvard.edu;
