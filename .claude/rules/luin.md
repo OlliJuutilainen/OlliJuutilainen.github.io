@@ -302,8 +302,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (`yla: 'imuroi'`; `avaaAli()` pitää koko ketjun avoimena). Osiot TEKSTI ja PDF avautuvat ja supistuvat otsikostaan samassa laatikossa,
   auki enintään yksi (käyttäjän linjaus: kummankaan osion valintaa ei saa luulla molempia ohjaavaksi); supistettu osio pitää leveytensä.
   TEKSTI: *Markdown* (oletus) / *Pelkkä teksti* (silloin Imuroin kohta on *.txt*), *Sisällytä merkinnät tiedostoon* (oletus pois); jakoviiva;
-  PDF: *Formaatti* A4 (oletus) / *Sähköpapyros (10,3″)* (A5 poistettu, käyttäjän päätös) (157,1 × 209,5 mm), *Tekstikoko* 8–12 pt (oletus 9,
-  käyttäjän päätös), *Alleviivaukset* (oletus pois) ja yksi kytkin versaalina *TÄYSIN MUSTAVALKO* (oletus pois; käyttäjän päätökset).
+  PDF: *Formaatti* A4 (oletus) / *Sähköpapyros* (157,1 × 209,5 mm; A5 poistettu, käyttäjän päätös), *Tekstikoko* 8–12 pt (oletus 9,
+  käyttäjän päätös), yksi kytkin *Muste ja valkoinen* (mustavalko, oletus pois) ja sen alla *Alleviivaukset* (oletus pois; käyttäjän päätökset).
   Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
   Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
@@ -481,7 +481,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   yksinkertainen natsanuoli (käyttäjän linjaus: ei koristeellista kärkeä). Pääkohdat ja ULOSTUKSEN ja SISUSTUKSEN kohdat ovat samat
   kaikissa näkymissä (pino, kellarin veivihyllystö, ö-mappi); vain HYLLYTYKSEN kohdat vaihtelevat näkymän mukaan (käyttäjän päätös). ULOSTUS:
   lähdeviite ylimpänä, *Kopioi lähdeviite*, *Kopioi linkki* tai *Linkitä tiedostoon*, *Imuroi* (alakategoria, käyttäjän nimet: *.md* ylempänä,
-  sitten *PDF* ja niiden alla alakategoria *Imurointiasetukset*; osa `yla`-kentällä, paluurivi vie yläosaan myös rinnakkain, viipymäavaus vain pääkohdille), *Vie merkinnät*
+  sitten *.pdf* ja niiden alla alakategoria *Imurointiasetukset*; Imuroinnissa tiedostopäätteinä, asetuksissa kirjoitettuina (*Teksti*, *PDF*); osa `yla`-kentällä, paluurivi vie yläosaan myös rinnakkain, viipymäavaus vain pääkohdille), *Vie merkinnät*
   (`vieMerkPinosta()`: laatikko otsikolla *Vie merkinnät tekstitiedostoon*, asetusten viennin valinnat `aset.vieAl` ym. ilman
   asetusten pitkää selitystä, tiedosto kuten tekstin oma vienti, `merkinnatTekstista()`), *Huiluta laatikkoon*. SISUSTUS: *Luokittele*, *Muuta metatietoja*, *Lado uusi laitos*. HYLLYTYS (`luinKohdat()`, sijainnin mukaan, käyttäjän nimet):
   pinossa *Hyllytä* (pino valuu kellariin itsestään, eikä nimi saa vihjata, että käyttäjän pitäisi siivota; vahvistus *Oletko aivan hylly?*,

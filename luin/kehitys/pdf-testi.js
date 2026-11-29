@@ -101,7 +101,7 @@ ladonta: lomitettu käännös
   await page.click('#nimikkeet button.jako[data-id="p-koe"]');
   await avaaOsa(page, 'pdf');
   const kohdat = await page.$$eval('#pop .p-ali.auki button[data-k]', bs => bs.map(b => b.dataset.k + '=' + b.textContent.trim()).join(' | '));
-  tulos('Imuroi: paluu, .md, PDF ja Imurointiasetukset', kohdat === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset', kohdat);
+  tulos('Imuroi: paluu, .md, .pdf ja Imurointiasetukset', kohdat === 'takaisin=Imuroi | lataa=.md | pdf=.pdf | ali:imuraset=Imurointiasetukset', kohdat);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'pdf-imuroi.png') });
 
   // 2. PDF: lataus, edistyminen, toinen painallus kesken, kuittaus.

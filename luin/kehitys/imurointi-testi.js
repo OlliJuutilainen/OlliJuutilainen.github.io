@@ -6,7 +6,7 @@
 // kohdissa (korostus, linkki, solu, tekijän oma korostus, otsikon ja kappaleen kirjanmerkki, kirjauksen kappaleraja), md.js:n
 // jäsentämänä lohkojen teksti ennallaan merkit poistettuina, ja orpo merkintä tiedoston lopussa; pelkkä teksti (.txt) ja sen
 // merkinnät, .md-kohdan nimi .txt:ksi ja valintojen säilyminen; tekstikoon askeleet ja rajat; PDF: A4 9 pt oletuksena (tallennettu A5 → A4) ja
-// sähköpapyros (10,3″) sivukoot, rivin enimmäispituus marginaaleina, alleviivaukset PDF:ään (oletus pois) ja TÄYSIN MUSTAVALKO (vain musta).
+// sähköpapyros (10,3″) sivukoot, rivin enimmäispituus marginaaleina, Muste ja valkoinen (vain musta) ja alleviivaukset PDF:ään (oletus pois).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -180,7 +180,7 @@ https://example.org/artikkeli
   await valikko();
   await avaaOsa(page, 'pdf');
   const imuroi = await pop('button[data-k]', bs => bs.map(b => b.dataset.k + '=' + b.textContent.trim()).join(' | '));
-  tulos('Imuroi: paluu, .md, PDF ja Imurointiasetukset', imuroi === 'takaisin=Imuroi | lataa=.md | pdf=PDF | ali:imuraset=Imurointiasetukset', imuroi);
+  tulos('Imuroi: paluu, .md, .pdf ja Imurointiasetukset', imuroi === 'takaisin=Imuroi | lataa=.md | pdf=.pdf | ali:imuraset=Imurointiasetukset', imuroi);
   await avaaOsa(page, 'imu:osa=teksti');
   // Osiot avautuvat ja supistuvat samassa laatikossa, auki enintään yksi (käyttäjän linjaus), eikä laatikko levene.
   const osiot = () => page.$$eval('#pop .imu-osa', os => os.map(o => o.dataset.osa + ':' + o.querySelector('.imu-ots').getAttribute('aria-expanded') + ':' +
@@ -205,8 +205,8 @@ https://example.org/artikkeli
     };
   });
   tulos('Imurointiasetukset: TEKSTI ja PDF jakoviivan erottamina', as.ots === 'Teksti:uppercase,PDF:uppercase' && as.jako === '0px none,1px solid' && as.paluu === 'Imurointiasetukset', JSON.stringify(as));
-  tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, ei alleviivauksia, ei TÄYSIN MUSTAVALKO', as.valinnat ===
-    'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros (10,3″)=false,Alleviivaukset=false,TÄYSIN MUSTAVALKO=false' &&
+  tulos('oletukset: Markdown, ei merkintöjä, A4 (ei A5:tä), 9 pt, ei Muste ja valkoinen, ei alleviivauksia', as.valinnat ===
+    'Markdown=true,Pelkkä teksti=false,Sisällytä merkinnät tiedostoon=false,A4=true,Sähköpapyros=false,Muste ja valkoinen=false,Alleviivaukset=false' &&
     as.koko === 'Tekstikoko−9 pt+', as.valinnat + ' / ' + as.koko);
   tulos('ketju avoimena: ULOSTUS › Imuroi › Imurointiasetukset, aukko ULOSTUKSEN kohdalla', as.auki === 'ali:vienti,ali:imuroi,ali:imuraset' && as.aukko, as.auki);
   if (KUVAT) await page.screenshot({ path: path.join(KUVAT, 'imurointi-asetukset.png') });
@@ -363,7 +363,7 @@ https://example.org/artikkeli
   if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-sp-mv.pdf'), r.tavut);
   tulos('PDF sähköpapyros (10,3″, Note Air3, 157,1 × 209,5 mm): 445,32 × 593,86 pt', p.w === 445.32 && p.h === 593.86, JSON.stringify(p));
   // Todella mustavalko (käyttäjän päätös): täytöt vain mustaa (tai valkoista), ei harmaasävyjä.
-  tulos('PDF TÄYSIN MUSTAVALKO alleviivauksin: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') &&
+  tulos('PDF Muste ja valkoinen alleviivauksin: vain musta, ei harmaita eikä värejä', p.varit.length > 0 && p.varit.every(v => v === '0 0 0' || v === '1 1 1') &&
     p.varit.includes('0 0 0') && p.suorakaiteita >= ilman.suorakaiteita, p.varit.join(' | ') + ' / ' + p.suorakaiteita);
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
