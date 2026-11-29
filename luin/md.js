@@ -7,8 +7,8 @@
     kursiivista koostuva kappale on alaotsikko (.sub), muut lyhytriviset kappaleet tietoriveja
     (.meta), joissa rivinvaihdot säilyvät. Pitkäriviset kappaleet (yli 100 merkkiä) ovat jo
     leipätekstiä (verkkoleikkeen johdanto).
-  - Numeroitu otsikko (## 2. …, ### 2.1 …) saa tunnisteen luku-2 / luku-2-1. Numeroimaton
-    ###-otsikko on versaali kursiivi (.caps), tunnisteena nimestä tehty lyhenne.
+  - Numeroitu otsikko (## 2. …, ### 2.1 …) saa tunnisteen luku-2 / luku-2-1, numeroimaton nimestä tehdyn lyhenteen.
+    Versaalikursiivi (.caps): lukujen alla numeroimaton osio, ilman lukuja numeroitu osio.
   - Alaviite on iA Writerin tapaan [^…] tekstin seassa tai [^tunnus] ja määritelmä [^tunnus]: …,
     tai Pandocin tapaan ^[…] (käyttäjän päätös 22.10.2026: iA Writerin konventio on ensisijainen,
     vanha kirjoitustapa toimii yhä). Numeroitu sivuhuomio (label.fnref + input.fntoggle + span.sidenote).
@@ -2666,6 +2666,20 @@
       if (oik.linkki) tokens.push({ t: 'p', text: 'Lisätietoja: ' + suojaaMd(oik.linkkiTeksti) + ' osoitteessa <' + oik.linkki.replace(/[<>\s]/g, encodeURIComponent) + '>', ln: oln, oik: true });
       res.oikeudet = oik;
     }
+    // Versaalikursiivi (.caps, käyttäjän päätös): lukujen (h2) alla numeroimaton osio; tekstissä ilman lukuja numeroitu osio,
+    // koska silloin osiot ovat tekstin luvut (ohje), ja numeroimattomat ovat kevyitä (essee). Kirjallisuus, Lähde ja
+    // Tekijänoikeudet eivät ole lukuja: loppuun lisätty otsikko ei saa kääntää muiden tyyliä. Lähde ja Tekijänoikeudet ovat
+    // versaaleja kuten ennen.
+    var lukuja = false;
+    for (var li = t0; li < tokens.length && !lukuja; li++) {
+      var lt = tokens[li];
+      if (lt.t !== 'h' || lt.oik || BIB.test(plain(lt.text).trim())) continue;
+      var l0 = lt.lvl === 1 ? 2 : Math.min(lt.lvl, 4), ll = lt.alas && !laske ? Math.min(l0 + 1, 4) : l0;
+      if (lt.pykala) l0 = ll = 4;
+      if (laske) ll = Math.min(l0 + 1, 4);
+      if (lt.bibLuku) ll = l0;
+      if (ll === 2) lukuja = true;
+    }
     function renderList(items, inQuote) {
       var i = 0;
       function ryhma(lvl) {
@@ -2760,6 +2774,7 @@
             }
             nums = parts.slice();
             numTaso = lvl0 - d;
+            if (lvl === 3 && !lukuja && !inQuote) cls += ' caps';
           } else {
             // Numeroimaton otsikko numeroitujen yläpuolella aloittaa uuden numeroinnin: lexikonin jokainen hakusana (##)
             // numeroi omat väliotsikkonsa (### 1 …) alusta (käyttäjän pyyntö 4.11.2026). Saman tason numeroimaton
@@ -2767,7 +2782,7 @@
             if (numTaso && lvl0 < numTaso) { if (tn) jaksoAlkaa = true; else { nums = []; numTaso = 0; } }
             id = slug(txt);
             // Muu tunniste (Part II, a), § 12) on numero siinä missä 2.1: ei versaalikursiivia.
-            if (lvl >= 3 && !tn) cls += ' caps';
+            if (lvl >= 3 && !tn && (lukuja || inQuote || t.oik)) cls += ' caps';
           }
           id = uniq(id);
           if (BIB.test(txt)) { inBib = true; bibTaso = lvl0; } else if (inBib && lvl0 <= bibTaso || t.oik) inBib = false;

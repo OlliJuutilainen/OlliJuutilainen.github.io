@@ -677,9 +677,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tasoa on luku, osio ja kohta. Luinin omat tekstit kirjoitetaan valmiiksi oikealle tasolle: lyhytjaksoinen pikaohje `###`-otsikoin.
 
 - **Käyttäjän omat konventiot menevät yleisen Markdownin edelle**: otsikkolohko (`#`, kursiivi alaotsikko, tietorivit
-  `<br>`:llä), `luku-2-1`-tunnisteet, numeroimaton `###` versaalikursiivina (`.caps`), alaviitteet sivuhuomioiksi,
+  `<br>`:llä), `luku-2-1`-tunnisteet, versaalikursiivi (`.caps`), alaviitteet sivuhuomioiksi,
   kirjallisuusluettelo `p.bib`:ksi. Lainausmerkkejä ei muuteta. Muuten noudatetaan iA Writerin protokollaa;
   Pandocin `^[…]` toimii yhä.
+- **Versaalikursiivi** (`.caps`, käyttäjän päätös): lukujen (`h2`) alla numeroimaton osio on versaali ja numeroitu kevyt kursiivi;
+  tekstissä ilman lukuja päinvastoin: numeroidut osiot ovat tekstin luvut (ohje), numeroimattomat proosan väliotsikoita (essee).
+  Kirjallisuus, Lähde ja Tekijänoikeudet eivät ole lukuja (yksi loppuotsikko ei saa kääntää tyyliä). Artikkeli (`laske`) on teksti
+  ilman lukuja. Kirjoittajan vipu on numero; käsin kirjoitettua versaalia ei tarvita. Testi `md-testi.js` (*versaali:*).
 - Linkin kohde kulkee `sallittuHref()`n läpi (verkko- ja postiosoite, suhteellinen, #): `javascript:`, `data:` ym. ovat pelkkää
   linkkitekstiä myös viitelinkin määritelmästä.
 - Lähdeviittaus- ja lyhennelinkit (opas 3.4) syntyvät md.js:n omasta päättelystä (`viittaukset()`) **vain varmalla
