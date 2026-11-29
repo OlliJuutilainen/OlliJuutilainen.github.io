@@ -83,7 +83,11 @@
         (n.getAttribute('srcset') || '').trim().split(/\s+/)[0]].filter(x => x && !/^data:/i.test(x));
       let u = '';
       try { u = ehd.length ? new URL(ehd[0], osoite).href : ''; } catch (e) { u = ''; }
-      const alt = rivi(n.getAttribute('alt')).replace(/[[\]\\]/g, '');
+      // Alt pois, jos kuvateksti jo sanoo saman (Pressbooks: alt = kuvaajan kiitos, joka on myös kuvatekstissä).
+      const kirj = s => rivi(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const kt = n.closest('figure') && n.closest('figure').querySelector('figcaption');
+      let alt = rivi(n.getAttribute('alt')).replace(/[[\]\\]/g, '');
+      if (alt && kt && (kirj(kt.textContent).includes(kirj(alt)) || kirj(alt).includes(kirj(kt.textContent)))) alt = '';
       return '\n\n![' + alt + '](' + u.replace(/[()\s]/g, c => encodeURIComponent(c)) + ')\n\n';
     } });
     // Sisältökuvan kuvateksti kursiiviksi (md.js: tunnisteella alkava kursiivikappale on kuvateksti, Fig. 2 …).
