@@ -13855,7 +13855,8 @@
         o.maar.push(maaritelma(tun, (n.getAttribute('editorial') === 'true' ? 'Kalliope: ' : '') + teksti));
         return [merkki(tun)];
       }
-      if (t === 'pb') { const s = rivi(n.getAttribute('n')); if (!/^\d{1,4}$/.test(s)) return []; o.sivuja++; return [document.createTextNode('{' + s + '}')]; }
+      // <pb n="124"/> ei ole HTML:n tyhjä elementti: jäsennin avaa sen, ja rivin loppu on sen sisällä (säe katoaisi).
+      if (t === 'pb') { const s = rivi(n.getAttribute('n')); if (!/^\d{1,4}$/.test(s)) return sis(); o.sivuja++; return [document.createTextNode('{' + s + '}'), ...sis()]; }
       if (t === 'hr') { const e = document.createElement('hr'); return [e]; }
       return sis();
     };
@@ -14109,6 +14110,11 @@
     const vastuu = {};
     kolofon.querySelectorAll('.respStmt').forEach(r => { const a = r.querySelector('.resp'); if (a) vastuu[rivi(a.textContent).toLowerCase()] = rivi(r.textContent.replace(a.textContent, '')); });
     const el = sisalto.cloneNode(true);
+    // Käsikirjoitukseen perustuvan tekstin (Fjeldfuglen) luokat ovat painetun luokkia HW-päätteellä (speakerHW, textStageHW,
+    // actHeadHW, sceneHeadHW): samaan käsittelyyn. Yliviivaus (overstrikeHW) ~~yliviivaukseksi~~.
+    el.querySelectorAll('[class*="HW"]').forEach(x => { x.className = x.className.replace(/\b([a-z][A-Za-z]*)HW\b/g, '$1'); });
+    el.querySelectorAll('.overstrike').forEach(x => { const d = document.createElement('del'); d.append(...x.childNodes); x.replaceWith(d); });
+    kirjeYliviivaus(el);
     const kol = el.querySelector('[class$="Kolofon"]');
     if (kol && kol.parentElement && kol.parentElement !== el) kol.parentElement.remove(); else if (kol) kol.remove();
     // Asetus- ja latauslaatikko (Innstillinger for teksten) ja runokokoelman sisällys.
@@ -14156,7 +14162,7 @@
     const sisus = n => { const v = n.cloneNode(true); v.querySelectorAll('.spStage, .textStage').forEach(s => s.replaceWith(kursiivi(s))); v.querySelectorAll('.hevet').forEach(s => { const u = document.createElement('sup'); u.append(...s.childNodes); s.replaceWith(u); });
       // Kirjeen sivunvaihto (taulukossa vaakaviiva ja faksimilelinkki) pois, muu tekstin sisäinen taulukko tekstiksi.
       v.querySelectorAll('table').forEach(t => { if (t.querySelector('hr')) t.remove(); else t.replaceWith(' ' + rivi(t.textContent) + ' '); }); return [...v.childNodes]; };
-    const otsikko = (teksti, n) => { const h = document.createElement('h2'); if (n) { const v = n.cloneNode(true); odottavat.push(...sivutPois(v)); h.append(...sisus(v)); } else h.textContent = teksti; if (rivi(h.textContent)) ulos.appendChild(h); };
+    const otsikko = (teksti, n, taso) => { const h = document.createElement('h' + (taso || 2)); if (n) { const v = n.cloneNode(true); odottavat.push(...sivutPois(v)); h.append(...sisus(v)); } else h.textContent = teksti; if (rivi(h.textContent)) ulos.appendChild(h); };
     let alaotsikko = '';
     const kay = solmu => {
       for (const n of [...solmu.children]) {
@@ -14172,6 +14178,7 @@
         }
         if (c.contains('castListSet') || c.contains('textStage')) { kpl(kursiivi(n.cloneNode(true))); continue; }
         if (c.contains('actHead') || c.contains('poemMainHead') || c.contains('poemGenericHead') || /^H[1-6]$/.test(n.tagName)) { otsikko('', n); continue; }
+        if (c.contains('sceneHead')) { otsikko('', n, 3); continue; }
         if (c.contains('sp')) {
           let p = null, eka = true, rivia = 0;
           const uusi = () => {
@@ -14179,7 +14186,10 @@
             if (!eka) return;
             eka = false;
             const sp = n.querySelector('.speaker'), st = n.querySelector('.spOpenerStage');
-            if (sp) { const v = sp.cloneNode(true); p.append(...sivutPois(v)); const b = document.createElement('strong'); b.append(...sisus(v)); p.append(b, ' '); }
+            // Monta puhujaa (Svend og Ingeborg.): avaus ilman näyttämöohjetta ja loppupistettä.
+            const avaus = sp && sp.parentElement && sp.parentElement.classList.contains('spOpener') && sp.parentElement.querySelectorAll('.speaker').length > 1 ? sp.parentElement : null;
+            if (avaus) { const v = avaus.cloneNode(true); v.querySelectorAll('.spOpenerStage').forEach(x => x.remove()); p.append(...sivutPois(v)); const b = document.createElement('strong'); b.textContent = rivi(v.textContent).replace(/\s*\.$/, ''); p.append(b, ' '); }
+            else if (sp) { const v = sp.cloneNode(true); p.append(...sivutPois(v)); const b = document.createElement('strong'); b.append(...sisus(v)); p.append(b, ' '); }
             if (st) p.append(kursiivi(st.cloneNode(true)), ' ');
           };
           const sulje = () => { if (p && (rivi(p.textContent) || p.querySelector('[data-v]'))) ulos.appendChild(p); p = null; };
@@ -14196,6 +14206,11 @@
           continue;
         }
         if (n.tagName === 'HR') { ulos.appendChild(document.createElement('hr')); continue; }
+        if (n.tagName === 'TABLE' && n.querySelector('.sp')) {
+          // Samanaikaiset repliikit (käsikirjoituksessa sulkeen vieressä paa engang.): ohje näyttämöohjeeksi, repliikit järjestyksessä.
+          [...n.rows].forEach(tr => [...tr.cells].forEach(td => { if (td.querySelector('.sp')) kay(td); else if (rivi(td.textContent)) kpl(kursiivi(td.cloneNode(true))); }));
+          continue;
+        }
         if (n.tagName === 'TABLE') {
           // Runon säkeet: tekstisolu on rivin kolmas tai ensimmäinen ei-numeerinen; tyhjä rivi erottaa säkeistöt.
           let p = null;
