@@ -634,6 +634,53 @@
     });
     kkTasoita(el);
   }
+  /* Huomion (efn, note) sisäiset viitteet: alaviite ei voi sisältää alaviitettä, ja ennen ne pudotettiin (Age of Enlightenment,
+     huomio a: neljä viitettä). Nyt viitteen teksti sulkeisiin merkin paikalle (European Enlightenment (Kates 2022), the …),
+     vierekkäiset samoihin sulkeisiin puolipisteellä, ja merkkiä edeltävä välimerkki sulkujen perään. Lyhyt tekijä–vuosi
+     linkittyy md.js:ssä kirjallisuusluetteloon kuten muissa alaviitteissä. k: huomion tekstin kopio, d: viiteluettelon sivu. */
+  function wikiSisaViitteet(k, d) {
+    const SUP = 'sup.reference, sup.mw-ref', on = n => n && n.nodeType === 1 && n.matches(SUP);
+    const teksti = sup => {
+      const a = sup.querySelector('a[href*="#"]'), id = a && decodeURIComponent(a.getAttribute('href').split('#')[1] || '');
+      const li = id && d.getElementById(id), rt = li && (li.querySelector('.reference-text, .mw-reference-text') || li);
+      if (!rt) return null;
+      const c = rt.cloneNode(true);
+      c.querySelectorAll('.mw-cite-backlink, .Z3988, .cs1-maint, .cs1-hidden-error, style, link, ' + SUP).forEach(x => x.remove());
+      // Loppupiste pois (Kates 2022. → Kates 2022).
+      const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), tekstit = [];
+      for (let n; (n = w.nextNode());) tekstit.push(n);
+      for (let i = tekstit.length - 1; i >= 0; i--) {
+        if (!tekstit[i].data.trim()) { tekstit[i].data = ''; continue; }
+        tekstit[i].data = tekstit[i].data.trimEnd().replace(/\.$/, '');
+        break;
+      }
+      return rivi(c.textContent) ? [...c.childNodes] : null;
+    };
+    [...k.querySelectorAll(SUP)].forEach(s => {
+      if (!k.contains(s)) return;
+      const ryhma = [s];
+      for (let n = s.nextSibling; n && (on(n) || n.nodeType === 3 && !n.data.trim()); n = n.nextSibling) if (on(n)) ryhma.push(n);
+      const osat = ryhma.map(teksti).filter(Boolean);
+      const pala = document.createDocumentFragment();
+      if (osat.length) {
+        // Edeltävän tekstin lopun välimerkit (ilman regexiä: pitkä välimerkkijono ei saa jumittaa).
+        const ed = s.previousSibling;
+        let va = '';
+        if (ed && ed.nodeType === 3) {
+          const t = ed.data.trimEnd();
+          let i = t.length;
+          while (i && ',.;:'.includes(t[i - 1])) i--;
+          if (i < t.length) { va = t.slice(i); ed.data = t.slice(0, i); }
+        }
+        pala.append(' (');
+        osat.forEach((o, i) => { if (i) pala.append('; '); pala.append(...o); });
+        pala.append(')' + va);
+      }
+      const loppu = ryhma[ryhma.length - 1].nextSibling;
+      for (let n = s.nextSibling; n && n !== loppu;) { const x = n.nextSibling; n.remove(); n = x; }
+      s.replaceWith(pala);
+    });
+  }
   async function wikipedia() {
     const ws = /(^|\.)wikisource\.org$/.test(location.hostname);
     const alku = (ws || /(^|\.)wikipedia\.org$/.test(location.hostname)) && /^\/wiki\/./.test(location.pathname) &&
@@ -704,6 +751,7 @@
       if (!rt) return sup.remove();
       if (!viiteTunnus.has(id)) {
         const k = rt.cloneNode(true);
+        wikiSisaViitteet(k, d);
         k.querySelectorAll('.mw-cite-backlink, .Z3988, .cs1-maint, .cs1-hidden-error, style, link, sup.reference, sup.mw-ref').forEach(x => x.remove());
         // Viitteen sisäiset merkinnät (full citation needed) hakasulkeisiin kursiivina; alaviite ei voi sisältää alaviitettä.
         k.querySelectorAll('sup.Inline-Template, sup.noprint, span.noprint').forEach(x => {
