@@ -237,7 +237,7 @@ Kellarin veivihyllystön tekstejä voi avata, valita ja käsitellä kuten pinoss
 Nimikkeen valikon HYLLYTYKSESSÄ ovat kellarin veivihyllystössä:
 
 - **Poimi pinoon** nostaa tekstin takaisin pinon kärkeen (pölyttyneen pinon pohjalle).
-- **Laita ö-mappiin** siirtää tekstin vielä syvemmälle (vahvistus *Laitetaanko mappiin ö?*, *Joo* tai *Öö ei*).
+- **Laita ö-mappiin** siirtää tekstin vielä syvemmälle (vahvistus *Laitetaanko mappiin ö?*, *Jöö* tai *Öö ei*).
 - **Nosta käsikirjastoon**.
 - **Anna pölyyntyä** tai **Puhalla pölyt** ja **Poista**.
 
