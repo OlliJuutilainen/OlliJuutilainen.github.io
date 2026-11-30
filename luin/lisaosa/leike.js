@@ -6061,6 +6061,17 @@
       const r = bocRunko(doc(k));
       if (!r || kkSanoja(r) < 3) continue;
       sivuja++;
+      // Sivun väliotsikot yhdelle tasolle sivun otsikon alle (Ison katekismuksen käskyt ovat h4, Ninth and Tenth h3), ja
+      // sivun nimi pois, kun heti perässä on sen loppuosa (The Large Catechism - Introduction ennen Introductionia).
+      const hs = [...r.querySelectorAll(OTSIKOT)], ylin = hs.length ? Math.min(...hs.map(h => +h.tagName[1])) : 0;
+      hs.forEach(h => {
+        if (+h.tagName[1] <= ylin + 1) return;
+        const u = document.createElement('h' + (ylin + 1));
+        while (h.firstChild) u.appendChild(h.firstChild);
+        h.replaceWith(u);
+      });
+      const h1 = r.querySelector(OTSIKOT), h2 = h1 && h1.nextElementSibling;
+      if (h2 && h2.tagName === h1.tagName && rivi(h1.textContent).endsWith(' - ' + rivi(h2.textContent))) h1.remove();
       kkSiirra(r, 1 + k.syvyys);
       el.append(...r.childNodes);
     }
