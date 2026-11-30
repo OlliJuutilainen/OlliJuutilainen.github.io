@@ -13977,8 +13977,9 @@
      Alaviitteet: <a href="#n21"><sup>[21]</sup></a> → <hr>:n jälkeinen div.block#n21 .content.note (numero span.before pois),
      monikappaleisen jatko n22.1, n22.2 … samaan alaviitteeseen. Koko teoksen sivulla viitteet on numeroitu esseittäin ja luvuittain
      (sama #n1 monta kertaa), joten merkki ratkaistaan seuraavasta viiteryhmästä. Alaviitteen oma alaviite (T 3.2.3.4) hakasulkeisiin.
-     Toimituksen muutokset kuten sivun oletusnäkymässä (Edited Version): <del> pois, <ins> tekstiksi; käyttäjän valitsemassa
-     alkuperäisessä näkymässä toisin päin ja lisätyt kappaleet (.added) pois. Sivun tyylit: <b> on kapiteeli ja <strong> anfangi
+     Toimituksen muutokset näkyviin kuten sivun Show Changes -näkymässä ja kirje-editioissa (käyttäjän päätös): <del>
+     ~~yliviivaukseksi~~, <ins> Humen muutoksena (title: handwritten, ERRATA, Appendix, manuscript) ⸂…⸃:ksi ja toimittajan
+     [hakasulkeisiin]; käyttäjän valitsemassa alkuperäisessä näkymässä <del> tekstiksi, <ins> ja lisätyt kappaleet (.added) pois. Sivun tyylit: <b> on kapiteeli ja <strong> anfangi
      tai harvennus (tekstiksi, ei lihavoinniksi), <i>, <u> ja <cite> pystyä, kursiivin sisäinen kursiivi pystyä, <q>
      lainausmerkeiksi, marginaalimerkintä <label> (Historyn vuosiluku, Letterin Treatise-sivu) hakasulkeisiin, Dissertationin
      kappalenumero (span.before) pois, kun se on sama kuin vakioviitteen.
@@ -14028,10 +14029,28 @@
   // Otsikkotason polku: vakioviitteen numerot ilman kappaletta (T 1.1.1.1 → 1,1,1; E 10.1 → 10; T App.21 → App). Yhden teoksen
   // sivulla sivuteoksen lyhenne (Ad1739) on yksi taso, monen teoksen sivulla (esseet) lyhenne on ylin taso.
   const huTasoPolku = (m, paaLyh) => { const n = m.viite.split('.').slice(0, -1); return paaLyh ? (m.lyh === paaLyh ? n : [m.lyh]) : [m.lyh, ...n]; };
-  // Toimituksen muutokset: oletusnäkymässä ins jää ja del pois, alkuperäisessä toisin päin.
+  // Muutoksen title (comment) kertoo tekijän: Humen oma (käsin tehty korjaus, ERRATA, Appendix, käsikirjoitus) tai toimittajan.
+  const HU_TEKIJAN = /^\s*(handwritten|errata|appendix|manuscript)\b/i;
+  // Toimituksen muutokset näkyviin kuten sivun Show Changes -näkymässä ja kirje-editioissa (HKB): poisto ~~yliviivaukseksi~~,
+  // Humen lisäys ⸂…⸃:ksi, toimittajan lisäys [hakasulkeisiin]; reunojen välilyönnit merkkien ulkopuolelle. Alkuperäisessä
+  // näkymässä (Edited Version pois) del on tekstiä ja ins pois kuten sivulla.
   function huMuutokset(k, alkup) {
-    k.querySelectorAll(alkup ? 'ins' : 'del').forEach(x => x.remove());
-    k.querySelectorAll(alkup ? 'del' : 'ins').forEach(x => x.replaceWith(...x.childNodes));
+    if (alkup) {
+      k.querySelectorAll('ins').forEach(x => x.remove());
+      k.querySelectorAll('del').forEach(x => x.replaceWith(...x.childNodes));
+      return;
+    }
+    k.querySelectorAll('ins').forEach(x => {
+      const t = x.textContent;
+      if (!t.trim()) { x.replaceWith(...x.childNodes); return; }
+      const toim = !HU_TEKIJAN.test(x.getAttribute('title') || x.getAttribute('comment') || 'handwritten');
+      const w = k.ownerDocument.createTreeWalker(x, NodeFilter.SHOW_TEXT), tekstit = [];
+      for (let n = w.nextNode(); n; n = w.nextNode()) tekstit.push(n);
+      tekstit[0].nodeValue = tekstit[0].nodeValue.replace(/^\s+/, '');
+      tekstit[tekstit.length - 1].nodeValue = tekstit[tekstit.length - 1].nodeValue.replace(/\s+$/, '');
+      x.replaceWith(/^\s/.test(t) ? ' ' : '', toim ? '[' : '⸂', ...x.childNodes, toim ? ']' : '⸃', /\s$/.test(t) ? ' ' : '');
+    });
+    kirjeYliviivaus(k);
   }
   // Sivun tyylit tekstiksi (ks. yllä).
   function huSiivoa(k) {
