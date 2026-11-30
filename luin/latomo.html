@@ -415,7 +415,7 @@
 <p class="foot"><svg viewBox="-700 -550 1400 1100" role="img" aria-label="©"><path class="k" d="M0 -607 L607 0 L0 607 L-607 0Z"/><path transform="scale(1.1)" d="M24 206.5Q-41 206.5 -84 177.5Q-127 148.5 -148.5 101Q-170 53.5 -170 -0.5Q-170 -65.5 -145.5 -111.5Q-121 -157.5 -79 -182Q-37 -206.5 15 -206.5Q47 -206.5 71.5 -195.5Q96 -184.5 106 -175.5L111 -207.5H142L164 -75.5L124 -68.5Q108 -118.5 82.5 -139Q57 -159.5 16 -159.5Q-14 -159.5 -38 -141Q-62 -122.5 -75.5 -87Q-89 -51.5 -89 -1.5Q-89 30.5 -80.5 59Q-72 87.5 -56.5 109.5Q-41 131.5 -19 144Q3 156.5 30 156.5Q68 156.5 93 141Q118 125.5 143 96.5L171 123.5Q154 145.5 133.5 164.5Q113 183.5 86.5 195Q60 206.5 24 206.5Z"/></svg> TUSINASOFT 2026</p>
 
 <script src="tekstit.js?v=965ce6bf"></script>
-<script src="md.js?v=9ab92ff5"></script>
+<script src="md.js?v=22b9cea2"></script>
 <script src="posti.js?v=a1e045d2"></script>
 <script src="laatikkolause.js?v=29cb216a"></script>
 <script>
@@ -485,8 +485,10 @@
   /* Merkitty tiedosto (käyttäjän pyyntö): lukimen merkinnöin imuroima .md tai .txt. Napista tekstikenttä lukitaan ja Avaa
      lukimessa vie tiedoston sellaisenaan (siirron merkitty: 'md' tai 'txt'; ilman: merkinnät pois), ja luin tekee siitä
      uuden tekstin merkintöineen tai ilman (luin.html tuoMerkitty()). Latomo ei muuta tekstiä, koska muutos siirtäisi
-     merkintöjä, ja merkit poistetaan samalla jäsennyksellä kuin merkinnät luetaan. */
-  var tuontiMuoto = null, tuontiIlman = false, paate = '';
+     merkintöjä, ja merkit poistetaan samalla jäsennyksellä kuin merkinnät luetaan. Tekstin omat CriticMarkupin merkit vienti
+     luettelee tiedoston loppuun; jos se ei pystynyt erottamaan niitä (huomautus EI_TUOTAVISSA), tuonti vaatii kirurgisen
+     valinnan (siirron kaikki): kaikki merkit merkintöinä tai kaikki pois, ja tekstin omat merkit katoavat tekstistä. */
+  var tuontiMuoto = null, tuontiIlman = false, tuontiKaikki = false, paate = '';
   var RE_MERKINTA = /\{==[^\n]*?==\}|\{>>kirjanmerkki<<\}/, EI_TUOTAVISSA = '{>>Tekstissä on jo omia CriticMarkupin merkkejä';
   function merkittyMuoto(src) {
     if (paate === 'txt') return 'txt';
@@ -494,8 +496,8 @@
     var r = src.replace(/^\uFEFF/, '').replace(/^\s+/, '');
     return /^---\s*\n/.test(r) || /^#\s/.test(r) ? 'md' : 'txt';
   }
-  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; tuontiIlman = false; md.readOnly = !!pino && pino.tila === 'tiedot'; }
-  function merkittyTuonti(ilman) { return function () { tuontiMuoto = merkittyMuoto(md.value); tuontiIlman = ilman; md.readOnly = true; }; }
+  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; tuontiIlman = tuontiKaikki = false; md.readOnly = !!pino && pino.tila === 'tiedot'; }
+  function merkittyTuonti(ilman, kaikki) { return function () { tuontiMuoto = merkittyMuoto(md.value); tuontiIlman = ilman; tuontiKaikki = !!kaikki; md.readOnly = true; }; }
 
   function koodi() { return KOODI[tila.tyyppi] || 'e'; }
   function tyypin(f) { return (f.tyypille && f.tyypille[koodi()]) || f; }
@@ -1270,11 +1272,16 @@
     if (tiedotLukittu()) ehdotukset = [];
     // Merkitty tiedosto: vain tuonti (muut ehdotukset muuttaisivat tekstiä).
     if (tuontiMuoto) ehdotukset = [{ t: 'Teksti tuodaan lukimeen uutena tekstinä ' + (tuontiIlman ? 'ilman merkintöjä' : 'merkintöineen') + ' (' +
-      (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') + '). Tekstikenttä on lukittu ja tietojen kentät piilossa, koska ' +
+      (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') + '). ' +
+      (tuontiKaikki ? (tuontiIlman ? 'Kaikki CriticMarkupin merkit poistetaan, myös tekstin omat' : 'Kaikki CriticMarkupin merkit tuodaan merkintöinä, myös tekstin omat') +
+        ', joten ne katoavat tekstistä. ' : '') + 'Tekstikenttä on lukittu ja tietojen kentät piilossa, koska ' +
       (tuontiIlman ? 'merkit poistetaan vasta lukimessa' : 'muutos siirtäisi merkintöjä') + '. Tietoja voi säätää tuonnin jälkeen pinon valikosta (Muuta metatietoja).',
       napit: [['Peru', merkittyPois]] }];
     else if (!pino && RE_MERKINTA.test(raw)) ehdotukset.unshift(raw.indexOf(EI_TUOTAVISSA) >= 0 ?
-      { t: 'Tekstissä on lukimen merkintöjä, mutta myös tekstin omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda.', napit: [] } :
+      { t: 'Tekstissä on lukimen merkintöjä ja tekstin omia CriticMarkupin merkkejä, joita ei voi erottaa toisistaan. Tuonti vaatii ' +
+        'valinnan, joka muuttaa tekstiä: joko kaikki merkit tuodaan merkintöinä tai kaikki poistetaan, ja kummassakin tekstin omat merkit ' +
+        'katoavat tekstistä. Tuoreempi imurointi lukimesta erottaa merkit itse.',
+        napit: [['Kaikki merkit merkintöinä', merkittyTuonti(false, true)], ['Poista kaikki merkit', merkittyTuonti(true, true)]] } :
       { t: 'Tekstissä on lukimen merkintöjä (alleviivauksia, kirjauksia tai kirjanmerkkejä). Sen voi tuoda lukimeen uutena tekstinä merkintöineen ' +
         'tai ilman niitä; olemassa olevaan tekstiin sitä ei yhdistetä. Merkinnät osuvat kohdalleen varmasti vain, jos tiedostoa ei ole muokattu viennin jälkeen.',
         napit: [['Tuo merkintöineen', merkittyTuonti(false)], ['Tuo ilman merkintöjä', merkittyTuonti(true)]] });
@@ -1466,7 +1473,7 @@
     var t = tuontiMuoto ? { md: md.value } : nykyinen();
     if (!t) return;
     var siirto = { md: t.md, nimi: nimi };
-    if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; }
+    if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; if (tuontiKaikki) siirto.kaikki = true; }
     else if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
     else if (sarja.length) siirto.sarja = sarjaLadottu().map(function (x) { return x.md; });
     // Siirto kulkee tekstikannassa (luin/tekstit.js, 19.11.2026); localStorage vain, jos kanta ei avaudu.

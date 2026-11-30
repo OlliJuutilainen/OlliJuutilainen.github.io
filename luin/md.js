@@ -630,8 +630,8 @@
      etukentässä ja lähdeviitteessä), kunnioituksesta tekstin julkaisijaa kohtaan. Syntyy etukentän `lähde:`-osoitteesta
      tekijänoikeusosion edelle; muut tiedot vain, jos ne ovat etukentässä: `sivusto`, `ylläpitäjä` (sivuston pitäjä, ei
      teoksen kustantaja), `polku` (sivuston osasto, lisäosan murupolusta), `haettu` ja `alkuteksti` (alkukielinen laitos,
-     esim. Snellmanin koottujen teosten pdf). Osoite näkyy kirjoitettuna kuten tekijänoikeusosiossa (verkkolinkit ovat
-     oletuksena pois); prosenttikoodaus puretaan näkyvästä tekstistä (1826%E2%80%9328 → 1826–28). → { kappaleet } tai null */
+     esim. Snellmanin koottujen teosten pdf) ja `lähdepainos` (painos, josta sivuston teksti on digitoitu). Osoite näkyy
+     kirjoitettuna kuten tekijänoikeusosiossa (verkkolinkit ovat oletuksena pois); prosenttikoodaus puretaan näkyvästä tekstistä (1826%E2%80%9328 → 1826–28). → { kappaleet } tai null */
   var LAHDE_OTSIKKO = 'Lähde';
   function suojaaMd(x) { return String(x).replace(/[\\`*_[\]<>#|~^=$]/g, '\\$&'); }
   function osoiteMd(u) {
@@ -654,6 +654,8 @@
     // Osoitteet rivinvaihdoin samaan kappaleeseen (omina kappaleinaan Osoite sai kappalesisennyksen) ja omille riveilleen
     // (pitkä osoite rivittyi muuten seuraavalle riville, ja tasaus harvensi edellisen). Nimiöt kursiivina: niistä tulee em.etiketti.
     t += '<br>*Osoite:*<br>' + osoiteMd(u);
+    var lp = k('lähdepainos');
+    if (lp) t += '<br>*Lähdepainos:*<br>' + suojaaMd(lp);
     if (/^https?:\/\/[^\s]+$/i.test(alku)) t += '<br>*Alkukielinen teksti' + (/\.pdf([?#]|$)/i.test(alku) ? ' (pdf)' : '') + ':*<br>' + osoiteMd(alku);
     return { kappaleet: [t], osoite: u };
   }

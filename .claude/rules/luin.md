@@ -37,8 +37,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - `luin/sanaselitys.js` (`LuinSana`): sanaselityksen moottori (ketju, määritelmät, perusmuoto, alkuperä, istunto), yhteinen
   luin.html:lle ja sanaselityssivulle; luin.html:ssä vain tekstin ympäristö (`skYmparisto()`, `skKieli()`). `?v=` kuten md.js:n
   (sivut luin.html ja `luin/sanaselitys.html`). Muutos koskee molempia: aja `sanaselitys-testi.js`, joka testaa myös sivun.
-- `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan, käyttäjän oikotie; pinon linkeissä *LUETTAVAA*-linkin alla
-  (käyttäjän päätös). Ei logoa eikä pinomerkkiä. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
+- `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan, käyttäjän oikotie; pinon linkeissä omana kappaleenaan
+  *LUKIMESSA LUETTAVAA* -linkin ja Latomon välissä, tekstinä *Sanaselitys* (kursiivi), sanaselityksen merkki ja *lukimen ulkopuolisena* (käyttäjän päätös). Ei logoa eikä pinomerkkiä. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
   alussa on kielikoodi ja kaksoispiste (`fi:`, `en:`, käyttäjän päätös): silloin haku on kuin sen kielen leipätekstissä.
   Osoitteen #-osa on haku (`#fi:käsitteen`; selaimen hakusanaksi `#%s`). Raksin paikka on mitattu erikseen (ei ikkunan yläreunusta).
   **Kielivalikko** (käyttäjän päätös: oletus *kaikki kielet*, ei muistia) rajaa ketjun ja selityksen kieleen (`LuinSana.rajaa()`,
@@ -71,7 +71,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Verkko-osoitteet ovat paljaina sulkeissa, koska verkkolinkit ovat lukimessa oletuksena pois ja linkkiteksti näkyisi ilman osoitetta.
   Ei `luin/tekstit/`-kansioon (robots.txt estää sen).
 - `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinon linkeistä ylimpänä on versaalina
-  *LUiN-OPISTO* (`luin/opisto.html`, sivun nimi *LUiN-opisto*: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
+  *LUiN-OPISTO* (`luin/opisto.html`, sivun nimi *LUiN-opisto*: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla sisennettynä *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
   linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään LUiN-opiston listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
   sanat ovat käyttäjän: älä siloittele. Kun käyttäjälle näkyvä toiminta muuttuu, tarkista ne. Vanha HTML-ohje on tusina-tavarassa.
   Ei `luin/tekstit/`-kansioon (robots.txt).
@@ -150,6 +150,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `***X* Y**`:n (`md-testi.js`). `valmista()` poistaa viiteotsikon, jonka alle ei jäänyt mitään. Manifold lukee osion sivun
   tilasta (`window.__INITIAL_STATE__`:n bodyJSON, `mfTilasta()`), koska palvelimen HTML:ssä ei ole `.manifold-text-section`ia;
   Manifoldin robots.txt kieltää Clauden, joten koko kirjan kokoamista ei voi mitata pesukoneella.
+  **Editioiden muutoskerros näkyy** (käyttäjän päätös; HKB, PROPYLÄEN, Hume, Schelling, schleiermacher, WvH): tekijän poisto
+  `~~…~~` (`kirjeYliviivaus()`: ei `<del>`ia Turndownille, joka tekisi alaindeksin; reunavälit merkkien ulkopuolelle), tekijän
+  lisäys ⸂…⸃ (`kirjeLisays()`), toimittajan lisäys [hakasulkein]; myös kun sivuston oletusnäkymä piilottaa kerroksen.
+  TextGridin lähdepainos menee etukentän `lähdepainos`-avaimeen, jonka md.js näyttää Lähde-osiossa.
   Taulukon lyhyt solu (`td.lyhyt`) katkeaa vain välilyönnistä, ellei `ahtaatTaulukot()` merkitse taulukkoa ahtaaksi (opas 3.2).
   Rivinvaihto lisäosan leikkeessä on kenoviiva (Turndown `br: '\\'`), ei kaksi välilyöntiä; md.js:n `p.rivit` (kenoviivarivit tai
   lyhyt yksirivinen) on sisentämätön kummallakin kappalejaolla (käyttäjän päätös: sisennys vain leipätekstiin, opas 3.2).
@@ -324,7 +328,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   osoite `<…>`:ksi, kun merkki osuisi sen loppuun (GFM nielaisee `=`:n ja `}`:n osoitteeseen), koodissa merkit kirjaimellisina.
   Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen koko tiedostona (lohkojen määrän pysyessä
   kaikki hylätyt kerralla): älä ohita todennusta. Mitä ei voi kirjoittaa, menee vaakaviivan jälkeiseen loppuosaan (`CM_LISATYT`, `CM_MUUT`,
-  `CM_ORVOT`; vanha `CM_LOPPU` luetaan yhä) eikä katoa. Tekstin omat CriticMarkupin merkit: loppuun `CM_EI`, eikä tiedostoa tuoda takaisin.
+  `CM_ORVOT`; vanhat `CM_LOPPU` ja *Luinin lisäämissä* luetaan yhä) eikä katoa. **Tekstin omat CriticMarkupin merkit** luetellaan loppuosan
+  alkuun järjestysnumeroin `cmMerkit()`in luettelossa (`CM_OMAT`, `omatMerkit()`: vienti ja sama vienti omat merkit peitettyinä), ja
+  vienti kokeilee takaisinluvun (`omatToimivat()`); jos merkit sekoittuvat tai koe ei anna samaa tekstiä, tilalle `CM_EI`. Siitä tuonti
+  vaatii Latomossa valinnan (siirron `kaikki`: kaikki merkit merkintöinä tai kaikki pois; käyttäjän linjaus: valinta, joka muuttaa tekstiä,
+  ei estoa). Kenoviivan jälkeinen merkki on `esc`: koodissa merkintä (kenoviiva on tekstiä), muualla suojattu tekstin merkki.
   **Takaisinluku** (`merkitystaTekstiksi()`, `tuoMerkitty()`; Latomon `tuontiMuoto`): merkitty tiedosto tulee aina **uutena tekstinä**
   merkintöineen tai ilman (käyttäjän päätös: ei yhdistetä olemassa oleviin merkintöihin) ja päättyy pinoon ilmoituksin kuten uusi
   laitos. Ohjeissa ei kannusteta muokkaamaan merkintöjä muissa ohjelmissa (käyttäjän linjaus), vaan niissä sanotaan, että merkinnät
@@ -424,7 +432,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*).
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
   *lukimessa*, *lukimeen*, *lukinta*), ei *luinin*, *luinissa*, *luiniin*. *Luinin* vain vahvasti koko organisaation laajuisesta
-  entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä.
+  entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä. Raja (käyttäjän linjaus):
+  luin-työkalu on toimija, joten sen itse tuottama on *lukimen* (etukentästä syntyvät Lähde, Tekijänoikeudet ja otsikkolohko: vienti
+  *Merkinnät lukimen lisäämissä kohdissa*; sovitteen leikkaama teksti). *Luinin* on porukan käsityötä tai sivuston osaa: käyttäjän
+  lukimessa luettavaksi kirjoittamat tekstit, *Luinin Latomo-osio*. Latomo on paikka Luinin sivustolla, ei toimija.
 - **Pino ja kellarin veivihyllystö**: käyttöliittymässä lukulista on *Pino* ja luettujen
   näkymä *Kellarin veivihyllystö* (kaikilla Luinin sivuilla ja lisäosassa; k:lla). Nimi on aina kokonainen, ei pelkkä
   *veivihyllystö* (pituus on käyttäjän valinta: sana toistuu harvoin). *Veivi-* eikä *kampi-* (käyttäjän päätös): hyllystöä
@@ -849,6 +860,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   alareunaan, ja kahvan jatke ja varsi ovat saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`); vain nuppi on SVG.
   Viivan paksuus ja varren korkeus ovat kokonaisia laitepikseleitä, muuten varren pohja karkaa. Älä palauta
   `text-decorationia` äläkä siirrä varsia pseudo-elementteihin (laatikko pyöristyy 1 px eri tavoin). Testi mittaa sauman. Eleen jälkeinen haamuklikkaus nielaistaan (`tila.niele`).
+- **Verkko-osoite kokonaan tai ei ollenkaan** (käyttäjän päätös): osoitteeseen (`a.url`) osuva pala laajenee koko osoitteeksi
+  (`osoitteetKokonaan()` valinnassa, maalauksessa, sanassa ja kahvan vedossa), ja törmäyksen rajaama reuna osoitteen sisällä jättää osoitteen
+  pois (`osoitteetPois()`). Vanhoja osittaisia ei korjata. Testi `takaisinluku-testi.js`.
 - **Törmäys ja värit** (käyttäjän päätös): uusi alleviivaus pysähtyy vanhan rajaan, ei lomitu eikä yhdisty.
   Vierekkäiset vuorottelevat ruostetta ja okraa (ketjun vanhin ruoste); muita värejä ei tarvita. Kahvat ovat aina
   samaa väriä kuin viiva (`.kahva.okra`, `kahvaVari()`). Samoin okrat ovat kirjauksen kynä
@@ -1068,7 +1082,8 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin
   (myös tekijä- ja aikarivin päivitys).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/takaisinluku-testi.js [kuvakansio]`: merkinnöin imuroitu .md ja .txt Latomon kautta
-  uudeksi tekstiksi (merkinnät tasan samoissa kohdissa, Peru, ilman merkintöjä, muokattu tiedosto, omat CriticMarkupin merkit).
+  uudeksi tekstiksi (merkinnät tasan samoissa kohdissa, Peru, ilman merkintöjä, muokattu tiedosto, omat CriticMarkupin merkit ja
+  erottumattomien kirurginen valinta) sekä verkko-osoitteen alleviivaus kokonaan tai ei ollenkaan.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/omappi-testi.js [kuvakansio]`: ö-mappi, sen linkin rengas ja kellarin otsikon kampi.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/sivustot-testi.js [kuvakansio]`: tuettujen sivustojen haku, korisuodattimet ja otsikkohaku.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/linkki-testi.js [kuvakansio]`: Lataa md, Linkitä tiedostoon ja valikkojärjestys.
