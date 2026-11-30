@@ -83,7 +83,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Sarja (Perseuksen kirjat erikseen) käyttää lisäksi `#sarja`a; saman tunnuksen saavat kirjat (*Republic Αʹ*, *Βʹ*) erotetaan
   `LuinMD.sarjanTunnukset()`illa sekä lukimen tuonnissa että Latomon postihuilussa. Leikkeen etukentän korvamerkki `leikattu:` kytkee Latomon
   leikesiivouksen (`siivoa()`: yläindeksit, otsikkoriviton HTML-taulukko, tyhjät linkit, peräkkäiset alaviitemerkit yhdeksi `[^ryhma-N]`:ksi,
-  jotta yksi merkki avaa kaikki); muuta niitä yhdessä. Haetut alaviitteet
+  jotta yksi merkki avaa kaikki); muuta niitä yhdessä. Sisennetty taulukko (alaviitteen tai luettelon jatko) tulee riveiksi
+  välipistein, koska md.js ei piirrä taulukkoa niissä. Haetut alaviitteet
   (`[^viite-N]`, jatkorivit sisennettyinä ilman `>`:tä) ja SEP-sovite toistavat md.js:n `sivunViitteet()`:n ja
   kirjallisuusluettelon (`p.bib` vain kappaleista) sääntöjä: kun muutat niitä, aja `lisaosa-testi.js`. Lukevasta osasta taivutetut
   muodot (*Poimi lukimeen*), tuotteesta *Luin* (käyttäjän päätös); asetusten Maalaus-valinta on *Lukimen*. Koko nimistö
@@ -204,6 +205,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sitovin välilyönnein sisennetystä rivistä (lähdekoodin tavalliset välilyönnit eivät näy selaimessa, joten ne eivät sisennä),
   porro-ketjua seurataan vain saman tiedostoetuliitteen sivuille ja hakemiston linkkiteksti on luvun otsikko; testi `--sarja ba`.
   Access to Insight (`accesstoinsight()`) lukee tiedot sivun ATIDoc-kommentista; testi `--sarja ati`.
+  Pensées de Blaise Pascal (`penseesPascal()`, penseesdepascal.fr, opas 7.5): Wordin HTML:ää; yksisarakkeinen taulukko on tekstilaatikko,
+  ja sen rivi taustalla `#8294AC` on Pascalin pystyviivalla yliviivaama kohta (`~~…~~` ja Luinin huomautus avertissementin paikalle).
+  Fragmentin alun tietorivit ovat yksi rivikappale (erillisinä md.js jakaa ne otsikkolohkoon ja leipätekstiin). Nipun sivulta
+  koko nippu; pesukoneen ensimmäinen ajo täyttää välimuistin, vasta toinen kokoaa (`--sarja pdp`).
   Perseids CTS (`cts()`) käyttää Perseus-sovitteen apufunktioita (`psXml`, `psJaksot`, `psKirja`, `psKreikkaNimi`): kun muutat
   niitä, aja myös `--sarja cts`. Standard Ebooksin lukusivut ovat XHTML-asiakirjoja (`application/xhtml+xml`; pesukone antaa ne
   samalla tyypillä): `standardEbooks()` tuo sivun HTML-asiakirjaan, koska XML-asiakirjassa `epub:type` ei osu CSS-valitsimeen

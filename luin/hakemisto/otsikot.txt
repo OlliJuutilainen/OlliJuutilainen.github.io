@@ -17672,6 +17672,529 @@ Zaccuri: “dice il vero, chi dice ombra”	Chiara De Nardi	0	bi	it	x
 Zagrebelsky: fare memoria	Ambrogio Arienti	1	bi	it	x	
 Zone grigie: Say Nothing e Ghosts of Beirut	Daniele Martino	0zone-grigie-say-nothing-e-ghosts-beirut	i	it	26	
 Zuzu: il Ragazzo che c'è in noi	Paola Bristot	1uzu-il-ragazzo-che-ce-in-noi	i	it	h3	
+#Édition électronique des Pensées de Blaise Pascal	https://www.penseesdepascal.fr/	.php
+A P. R.	Blaise Pascal	0APR/APR	a	fr		
+A P. R. 1	"	71-moderne	a	fr		
+A P. R. 2	"	72-moderne	a	fr		
+Religion aimable	"	1imable/Aimable	a	fr		
+Religion aimable 1	"	?1-moderne	a	fr		
+Religion aimable 2	"	?2-moderne	a	fr		
+Le Souverain bien	"	0Bien/Bien	a	fr		
+Le Souverain bien 1	"	91-moderne	a	fr		
+Le Souverain bien 2	"	92-moderne	a	fr		
+Commencement	"	0Commencement/Commencement	a	fr		
+Commencement 1	"	I1-moderne	a	fr		
+Commencement 10	"	J0-moderne	a	fr		
+Commencement 11	"	J1-moderne	a	fr		
+Commencement 12	"	J2-moderne	a	fr		
+Commencement 13	"	J3-moderne	a	fr		
+Commencement 14	"	J4-moderne	a	fr		
+Commencement 15	"	J5-moderne	a	fr		
+Commencement 16	"	J6-moderne	a	fr		
+Commencement 2	"	I2-moderne	a	fr		
+Commencement 3	"	I3-moderne	a	fr		
+Commencement 4	"	I4-moderne	a	fr		
+Commencement 5	"	I5-moderne	a	fr		
+Commencement 6	"	I6-moderne	a	fr		
+Commencement 7	"	I7-moderne	a	fr		
+Commencement 8	"	I8-moderne	a	fr		
+Commencement 9	"	I9-moderne	a	fr		
+Conclusion	"	2nclusion/Conclusion	a	fr		
+Conclusion 1	"	E1-moderne	a	fr		
+Conclusion 2	"	E2-moderne	a	fr		
+Conclusion 3	"	E3-moderne	a	fr		
+Conclusion 4	"	E4-moderne	a	fr		
+Conclusion 5	"	E5-moderne	a	fr		
+Conclusion 6	"	E6-moderne	a	fr		
+Contrariétés	"	3trarietes/Contrarietes	a	fr		
+Contrariétés 1	"	I1-moderne	a	fr		
+Contrariétés 10	"	J0-moderne	a	fr		
+Contrariétés 11	"	J1-moderne	a	fr		
+Contrariétés 12	"	J2-moderne	a	fr		
+Contrariétés 13	"	J3-moderne	a	fr		
+Contrariétés 14	"	J4-moderne	a	fr		
+Contrariétés 2	"	I2-moderne	a	fr		
+Contrariétés 3	"	I3-moderne	a	fr		
+Contrariétés 4	"	I4-moderne	a	fr		
+Contrariétés 5	"	I5-moderne	a	fr		
+Contrariétés 6	"	I6-moderne	a	fr		
+Contrariétés 7	"	I7-moderne	a	fr		
+Contrariétés 8	"	I8-moderne	a	fr		
+Contrariétés 9	"	I9-moderne	a	fr		
+Divertissement	"	0Divertissement/Divertissement	a	fr		
+Divertissement 1	"	M1-moderne	a	fr		
+Divertissement 2	"	M2-moderne	a	fr		
+Divertissement 3	"	M3-moderne	a	fr		
+Divertissement 4	"	M4-moderne	a	fr		
+Divertissement 5	"	M5-moderne	a	fr		
+Divertissement 6	"	M6-moderne	a	fr		
+Divertissement 7	"	M7-moderne	a	fr		
+Ennui	"	0Ennui/Ennui	a	fr		
+Ennui 1	"	;1-moderne	a	fr		
+Ennui 2	"	;2-moderne	a	fr		
+Ennui 3	"	;3-moderne	a	fr		
+Excellence	"	1xcellence/Excellence	a	fr		
+Excellence 1	"	E1-moderne	a	fr		
+Excellence 2	"	E2-moderne	a	fr		
+Excellence 3	"	E3-moderne	a	fr		
+Excellence 4	"	E4-moderne	a	fr		
+Excellence 5	"	E5-moderne	a	fr		
+Fausseté des autres religions	"	0Faussete/Faussete	a	fr		
+Fausseté des autres religions 1	"	A1-moderne	a	fr		
+Fausseté des autres religions 10	"	B0-moderne	a	fr		
+Fausseté des autres religions 11	"	B1-moderne	a	fr		
+Fausseté des autres religions 12	"	B2-moderne	a	fr		
+Fausseté des autres religions 13	"	B3-moderne	a	fr		
+Fausseté des autres religions 14	"	B4-moderne	a	fr		
+Fausseté des autres religions 15	"	B5-moderne	a	fr		
+Fausseté des autres religions 16	"	B6-moderne	a	fr		
+Fausseté des autres religions 17	"	B7-moderne	a	fr		
+Fausseté des autres religions 18	"	B8-moderne	a	fr		
+Fausseté des autres religions 2	"	A2-moderne	a	fr		
+Fausseté des autres religions 3	"	A3-moderne	a	fr		
+Fausseté des autres religions 4	"	A4-moderne	a	fr		
+Fausseté des autres religions 5	"	A5-moderne	a	fr		
+Fausseté des autres religions 6	"	A6-moderne	a	fr		
+Fausseté des autres religions 7	"	A7-moderne	a	fr		
+Fausseté des autres religions 8	"	A8-moderne	a	fr		
+Fausseté des autres religions 9	"	A9-moderne	a	fr		
+Figures	"	1igures/Figures	a	fr		
+Figures 1	"	?1-moderne	a	fr		
+Figures 2	"	?2-moderne	a	fr		
+Fondement	"	1ondement/Fondement	a	fr		
+Fondement 1	"	C1-moderne	a	fr		
+Fondement 10	"	D0-moderne	a	fr		
+Fondement 11	"	D1-moderne	a	fr		
+Fondement 12	"	D2-moderne	a	fr		
+Fondement 13	"	D3-moderne	a	fr		
+Fondement 14	"	D4-moderne	a	fr		
+Fondement 15	"	D5-moderne	a	fr		
+Fondement 16	"	D6-moderne	a	fr		
+Fondement 17	"	D7-moderne	a	fr		
+Fondement 18	"	D8-moderne	a	fr		
+Fondement 19	"	D9-moderne	a	fr		
+Fondement 2	"	C2-moderne	a	fr		
+Fondement 20	"	D0-moderne	a	fr		
+Fondement 21	"	D1-moderne	a	fr		
+Fondement 3	"	C3-moderne	a	fr		
+Fondement 4	"	C4-moderne	a	fr		
+Fondement 5	"	C5-moderne	a	fr		
+Fondement 6	"	C6-moderne	a	fr		
+Fondement 7	"	C7-moderne	a	fr		
+Fondement 8	"	C8-moderne	a	fr		
+Fondement 9	"	C9-moderne	a	fr		
+Accolades	"	0General/Accolades	a	fr		
+L'Antéchrist	"	9ntechrist	a	fr		
+Projet apologétique	"	9pologie	a	fr		
+Aristote	"	9ristote	a	fr		
+St Augustin	"	9ugustin	a	fr		
+L'autorité	"	:torite	a	fr		
+Copies C0, C1, C2	"	8Copies	a	fr		
+Déchiffrer l'écriture de Pascal	"	8Dechiffrage	a	fr		
+Les deux délectations	"	:lectation	a	fr		
+Le désespoir	"	:sespoir	a	fr		
+Les dessins de Pascal	"	;sins	a	fr		
+Dieu caché	"	9ieucache	a	fr		
+Les Écoles de P-R	"	8Ecoles-PR	a	fr		
+Éditions modernes (1842-2010)	"	9d-modernes	a	fr		
+Esdras	"	9sdras	a	fr		
+Hugo Grotius	"	8Grotius	a	fr		
+L'honnête homme	"	8Honnete	a	fr		
+Infaillibilité du pape	"	8Infaillibilite	a	fr		
+L'infini	"	;ini	a	fr		
+► Suite	"	:troduction	a	fr		
+Jésus-Christ	"	8Jesus-Christ	a	fr		
+Le Livre de Job	"	9ob	a	fr		
+La Fronde	"	8LaFronde	a	fr		
+La concupiscence	"	:concupiscence	a	fr		
+La coutume	"	<utume	a	fr		
+La foi selon Pascal	"	:foi	a	fr		
+La justice	"	:justice	a	fr		
+Les maximes	"	:maxime	a	fr		
+L'âme des bêtes	"	;edesbetes	a	fr		
+Recherche de Dieu	"	:recherche	a	fr		
+L'athéisme	"	:theisme	a	fr		
+La tyrannie	"	;yrannie	a	fr		
+Le bon sens	"	9ebonsens	a	fr		
+Le cœur	"	:coeur	a	fr		
+Le déisme	"	:deisme	a	fr		
+Le dialogue	"	;ialogue	a	fr		
+Le libertinage	"	:libertinage	a	fr		
+Le milieu	"	:milieu	a	fr		
+Le moi	"	;oi	a	fr		
+Les demi-habiles	"	:sdemi-habiles	a	fr		
+Les dévots	"	=vots	a	fr		
+Le sermon	"	;ermon	a	fr		
+Les lois	"	;lois	a	fr		
+Le Temple	"	:temple	a	fr		
+Les règles de l'héritage	"	9heritage	a	fr		
+► Liens...	"	9iens	a	fr		
+L'imagination	"	:magination	a	fr		
+L'orgueil	"	9orgueil	a	fr		
+Montaigne	"	8Montaigne	a	fr		
+Éd. de Port-Royal	"	8P-R	a	fr		
+Types de papiers	"	9apiers	a	fr		
+Façon de parler	"	:rler	a	fr		
+Pélagianisme	"	9elagianisme	a	fr		
+Le peuple juif	"	:uplejuif	a	fr		
+Platon	"	9laton	a	fr		
+Renversement du pour au contre	"	9ouretcontre	a	fr		
+Recueil des originaux	"	8RO	a	fr		
+Bibliographie	"	9hetorique	a	fr		
+Schisme, hérésie	"	8Schisme-heresie	a	fr		
+Miracle de Ste Epine	"	9teEpine	a	fr		
+Table des matières	"	8TDM	a	fr		
+Grandeur	"	1randeur/Grandeur	a	fr		
+Grandeur 1	"	A1-moderne	a	fr		
+Grandeur 10	"	B0-moderne	a	fr		
+Grandeur 11	"	B1-moderne	a	fr		
+Grandeur 12	"	B2-moderne	a	fr		
+Grandeur 13	"	B3-moderne	a	fr		
+Grandeur 14	"	B4-moderne	a	fr		
+Grandeur 2	"	A2-moderne	a	fr		
+Grandeur 3	"	A3-moderne	a	fr		
+Grandeur 4	"	A4-moderne	a	fr		
+Grandeur 5	"	A5-moderne	a	fr		
+Grandeur 6	"	A6-moderne	a	fr		
+Grandeur 7	"	A7-moderne	a	fr		
+Grandeur 8	"	A8-moderne	a	fr		
+Grandeur 9	"	A9-moderne	a	fr		
+Dossier de travail	"	0I/I	a	fr		
+Dossier de travail 1	"	31-moderne	a	fr		
+Dossier de travail 10	"	40-moderne	a	fr		
+Dossier de travail 11	"	41-moderne	a	fr		
+Dossier de travail 12	"	42-moderne	a	fr		
+Dossier de travail 13	"	43-moderne	a	fr		
+Dossier de travail 14	"	44-moderne	a	fr		
+Dossier de travail 15	"	45-moderne	a	fr		
+Dossier de travail 16	"	46-moderne	a	fr		
+Dossier de travail 17	"	47-moderne	a	fr		
+Dossier de travail 18	"	48-moderne	a	fr		
+Dossier de travail 19	"	49-moderne	a	fr		
+Dossier de travail 2	"	32-moderne	a	fr		
+Dossier de travail 20	"	40-moderne	a	fr		
+Dossier de travail 21	"	41-moderne	a	fr		
+Dossier de travail 22	"	42-moderne	a	fr		
+Dossier de travail 23	"	43-moderne	a	fr		
+Dossier de travail 24	"	44-moderne	a	fr		
+Dossier de travail 25	"	45-moderne	a	fr		
+Dossier de travail 26	"	46-moderne	a	fr		
+Dossier de travail 27	"	47-moderne	a	fr		
+Dossier de travail 28	"	48-moderne	a	fr		
+Dossier de travail 29	"	49-moderne	a	fr		
+Dossier de travail 3	"	33-moderne	a	fr		
+Dossier de travail 30	"	40-moderne	a	fr		
+Dossier de travail 31	"	41-moderne	a	fr		
+Dossier de travail 32	"	42-moderne	a	fr		
+Dossier de travail 33	"	43-moderne	a	fr		
+Dossier de travail 34	"	44-moderne	a	fr		
+Dossier de travail 35	"	45-moderne	a	fr		
+Dossier de travail 4	"	34-moderne	a	fr		
+Dossier de travail 5	"	35-moderne	a	fr		
+Dossier de travail 6	"	36-moderne	a	fr		
+Dossier de travail 7	"	37-moderne	a	fr		
+Dossier de travail 8	"	38-moderne	a	fr		
+Dossier de travail 9	"	39-moderne	a	fr		
+Discours I	"	1I/II	a	fr		
+Discours I 1	"	51-moderne	a	fr		
+Discours II	"	2I/III	a	fr		
+Discours II 1	"	71-moderne	a	fr		
+Discours II 2	"	72-moderne	a	fr		
+Discours II 3	"	73-moderne	a	fr		
+Preuves de J.-C.	"	0JC/JC	a	fr		
+Preuves de J.-C. 1	"	51-moderne	a	fr		
+Preuves de J.-C. 10	"	60-moderne	a	fr		
+Preuves de J.-C. 11	"	61-moderne	a	fr		
+Preuves de J.-C. 12	"	62-moderne	a	fr		
+Preuves de J.-C. 13	"	63-moderne	a	fr		
+Preuves de J.-C. 14	"	64-moderne	a	fr		
+Preuves de J.-C. 15	"	65-moderne	a	fr		
+Preuves de J.-C. 16	"	66-moderne	a	fr		
+Preuves de J.-C. 17	"	67-moderne	a	fr		
+Preuves de J.-C. 18	"	68-moderne	a	fr		
+Preuves de J.-C. 19	"	69-moderne	a	fr		
+Preuves de J.-C. 2	"	52-moderne	a	fr		
+Preuves de J.-C. 20	"	60-moderne	a	fr		
+Preuves de J.-C. 21	"	61-moderne	a	fr		
+Preuves de J.-C. 22	"	62-moderne	a	fr		
+Preuves de J.-C. 23	"	63-moderne	a	fr		
+Preuves de J.-C. 24	"	64-moderne	a	fr		
+Preuves de J.-C. 3	"	53-moderne	a	fr		
+Preuves de J.-C. 4	"	54-moderne	a	fr		
+Preuves de J.-C. 5	"	55-moderne	a	fr		
+Preuves de J.-C. 6	"	56-moderne	a	fr		
+Preuves de J.-C. 7	"	57-moderne	a	fr		
+Preuves de J.-C. 8	"	58-moderne	a	fr		
+Preuves de J.-C. 9	"	59-moderne	a	fr		
+Loi figurative	"	0Loi/Loi	a	fr		
+Loi figurative 1	"	71-moderne	a	fr		
+Loi figurative 10	"	80-moderne	a	fr		
+Loi figurative 11	"	81-moderne	a	fr		
+Loi figurative 12	"	82-moderne	a	fr		
+Loi figurative 13	"	83-moderne	a	fr		
+Loi figurative 14	"	84-moderne	a	fr		
+Loi figurative 15	"	85-moderne	a	fr		
+Loi figurative 16	"	86-moderne	a	fr		
+Loi figurative 17	"	87-moderne	a	fr		
+Loi figurative 18	"	88-moderne	a	fr		
+Loi figurative 19	"	89-moderne	a	fr		
+Loi figurative 2	"	72-moderne	a	fr		
+Loi figurative 20	"	80-moderne	a	fr		
+Loi figurative 21	"	81-moderne	a	fr		
+Loi figurative 22	"	82-moderne	a	fr		
+Loi figurative 23	"	83-moderne	a	fr		
+Loi figurative 24	"	84-moderne	a	fr		
+Loi figurative 25	"	85-moderne	a	fr		
+Loi figurative 26	"	86-moderne	a	fr		
+Loi figurative 27	"	87-moderne	a	fr		
+Loi figurative 28	"	88-moderne	a	fr		
+Loi figurative 29	"	89-moderne	a	fr		
+Loi figurative 3	"	73-moderne	a	fr		
+Loi figurative 30	"	80-moderne	a	fr		
+Loi figurative 31	"	81-moderne	a	fr		
+Loi figurative 4	"	74-moderne	a	fr		
+Loi figurative 5	"	75-moderne	a	fr		
+Loi figurative 6	"	76-moderne	a	fr		
+Loi figurative 7	"	77-moderne	a	fr		
+Loi figurative 8	"	78-moderne	a	fr		
+Loi figurative 9	"	79-moderne	a	fr		
+Misère	"	0Misere/Misere	a	fr		
+Misère 1	"	=1-moderne	a	fr		
+Misère 10	"	>0-moderne	a	fr		
+Misère 11	"	>1-moderne	a	fr		
+Misère 12	"	>2-moderne	a	fr		
+Misère 13	"	>3-moderne	a	fr		
+Misère 14	"	>4-moderne	a	fr		
+Misère 15	"	>5-moderne	a	fr		
+Misère 16	"	>6-moderne	a	fr		
+Misère 17	"	>7-moderne	a	fr		
+Misère 18	"	>8-moderne	a	fr		
+Misère 19	"	>9-moderne	a	fr		
+Misère 2	"	=2-moderne	a	fr		
+Misère 20	"	>0-moderne	a	fr		
+Misère 21	"	>1-moderne	a	fr		
+Misère 22	"	>2-moderne	a	fr		
+Misère 23	"	>3-moderne	a	fr		
+Misère 24	"	>4-moderne	a	fr		
+Misère 3	"	=3-moderne	a	fr		
+Misère 4	"	=4-moderne	a	fr		
+Misère 5	"	=5-moderne	a	fr		
+Misère 6	"	=6-moderne	a	fr		
+Misère 7	"	=7-moderne	a	fr		
+Misère 8	"	=8-moderne	a	fr		
+Misère 9	"	=9-moderne	a	fr		
+Preuves de Moïse	"	1oise/Moise	a	fr		
+Preuves de Moïse 1	"	;1-moderne	a	fr		
+Preuves de Moïse 2	"	;2-moderne	a	fr		
+Preuves de Moïse 3	"	;3-moderne	a	fr		
+Preuves de Moïse 4	"	;4-moderne	a	fr		
+Preuves de Moïse 5	"	;5-moderne	a	fr		
+Preuves de Moïse 6	"	;6-moderne	a	fr		
+Preuves de Moïse 7	"	;7-moderne	a	fr		
+Morale chrétienne	"	2rale/Morale	a	fr		
+Morale chrétienne 1	"	=1-moderne	a	fr		
+Morale chrétienne 10	"	>0-moderne	a	fr		
+Morale chrétienne 11	"	>1-moderne	a	fr		
+Morale chrétienne 12	"	>2-moderne	a	fr		
+Morale chrétienne 13	"	>3-moderne	a	fr		
+Morale chrétienne 14	"	>4-moderne	a	fr		
+Morale chrétienne 15	"	>5-moderne	a	fr		
+Morale chrétienne 16	"	>6-moderne	a	fr		
+Morale chrétienne 17	"	>7-moderne	a	fr		
+Morale chrétienne 18	"	>8-moderne	a	fr		
+Morale chrétienne 19	"	>9-moderne	a	fr		
+Morale chrétienne 2	"	=2-moderne	a	fr		
+Morale chrétienne 20	"	>0-moderne	a	fr		
+Morale chrétienne 21	"	>1-moderne	a	fr		
+Morale chrétienne 22	"	>2-moderne	a	fr		
+Morale chrétienne 23	"	>3-moderne	a	fr		
+Morale chrétienne 24	"	>4-moderne	a	fr		
+Morale chrétienne 25	"	>5-moderne	a	fr		
+Morale chrétienne 3	"	=3-moderne	a	fr		
+Morale chrétienne 4	"	=4-moderne	a	fr		
+Morale chrétienne 5	"	=5-moderne	a	fr		
+Morale chrétienne 6	"	=6-moderne	a	fr		
+Morale chrétienne 7	"	=7-moderne	a	fr		
+Morale chrétienne 8	"	=8-moderne	a	fr		
+Morale chrétienne 9	"	=9-moderne	a	fr		
+Ordre	"	0Ordre/Ordre	a	fr		
+Ordre 1	"	;1-moderne	a	fr		
+Ordre 10	"	<0-moderne	a	fr		
+Ordre 2	"	;2-moderne	a	fr		
+Ordre 3	"	;3-moderne	a	fr		
+Ordre 4	"	;4-moderne	a	fr		
+Ordre 5	"	;5-moderne	a	fr		
+Ordre 6	"	;6-moderne	a	fr		
+Ordre 7	"	;7-moderne	a	fr		
+Ordre 8	"	;8-moderne	a	fr		
+Ordre 9	"	;9-moderne	a	fr		
+Perpétuité	"	0Perpetuite/Perpetuite	a	fr		
+Perpétuité 1	"	E1-moderne	a	fr		
+Perpétuité 10	"	F0-moderne	a	fr		
+Perpétuité 11	"	F1-moderne	a	fr		
+Perpétuité 2	"	E2-moderne	a	fr		
+Perpétuité 3	"	E3-moderne	a	fr		
+Perpétuité 4	"	E4-moderne	a	fr		
+Perpétuité 5	"	E5-moderne	a	fr		
+Perpétuité 6	"	E6-moderne	a	fr		
+Perpétuité 7	"	E7-moderne	a	fr		
+Perpétuité 8	"	E8-moderne	a	fr		
+Perpétuité 9	"	E9-moderne	a	fr		
+Philosophes	"	1hilosophes/Philosophes	a	fr		
+Philosophes 1	"	G1-moderne	a	fr		
+Philosophes 2	"	G2-moderne	a	fr		
+Philosophes 3	"	G3-moderne	a	fr		
+Philosophes 4	"	G4-moderne	a	fr		
+Philosophes 5	"	G5-moderne	a	fr		
+Philosophes 6	"	G6-moderne	a	fr		
+Philosophes 7	"	G7-moderne	a	fr		
+Philosophes 8	"	G8-moderne	a	fr		
+Prophéties	"	1ropheties/Propheties	a	fr		
+Prophéties 1	"	E1-moderne	a	fr		
+Prophéties 10	"	F0-moderne	a	fr		
+Prophéties 11	"	F1-moderne	a	fr		
+Prophéties 12	"	F2-moderne	a	fr		
+Prophéties 13	"	F3-moderne	a	fr		
+Prophéties 14	"	F4-moderne	a	fr		
+Prophéties 15	"	F5-moderne	a	fr		
+Prophéties 16	"	F6-moderne	a	fr		
+Prophéties 17	"	F7-moderne	a	fr		
+Prophéties 18	"	F8-moderne	a	fr		
+Prophéties 19	"	F9-moderne	a	fr		
+Prophéties 2	"	E2-moderne	a	fr		
+Prophéties 20	"	F0-moderne	a	fr		
+Prophéties 21	"	F1-moderne	a	fr		
+Prophéties 22	"	F2-moderne	a	fr		
+Prophéties 23	"	F3-moderne	a	fr		
+Prophéties 24	"	F4-moderne	a	fr		
+Prophéties 25	"	F5-moderne	a	fr		
+Prophéties 26	"	F6-moderne	a	fr		
+Prophéties 27	"	F7-moderne	a	fr		
+Prophéties 3	"	E3-moderne	a	fr		
+Prophéties 4	"	E4-moderne	a	fr		
+Prophéties 5	"	E5-moderne	a	fr		
+Prophéties 6	"	E6-moderne	a	fr		
+Prophéties 7	"	E7-moderne	a	fr		
+Prophéties 8	"	E8-moderne	a	fr		
+Prophéties 9	"	E9-moderne	a	fr		
+Rabbinage	"	0Rabbinage/Rabbinage	a	fr		
+Rabbinage 1	"	C1-moderne	a	fr		
+Rabbinage 2	"	C2-moderne	a	fr		
+Rabbinage 3	"	C3-moderne	a	fr		
+Raisons des effets	"	2isons/Raisons	a	fr		
+Raisons des effets 1	"	?1-moderne	a	fr		
+Raisons des effets 10	"	@0-moderne	a	fr		
+Raisons des effets 11	"	@1-moderne	a	fr		
+Raisons des effets 12	"	@2-moderne	a	fr		
+Raisons des effets 13	"	@3-moderne	a	fr		
+Raisons des effets 14	"	@4-moderne	a	fr		
+Raisons des effets 15	"	@5-moderne	a	fr		
+Raisons des effets 16	"	@6-moderne	a	fr		
+Raisons des effets 17	"	@7-moderne	a	fr		
+Raisons des effets 18	"	@8-moderne	a	fr		
+Raisons des effets 19	"	@9-moderne	a	fr		
+Raisons des effets 2	"	?2-moderne	a	fr		
+Raisons des effets 20	"	@0-moderne	a	fr		
+Raisons des effets 21	"	@1-moderne	a	fr		
+Raisons des effets 3	"	?3-moderne	a	fr		
+Raisons des effets 4	"	?4-moderne	a	fr		
+Raisons des effets 5	"	?5-moderne	a	fr		
+Raisons des effets 6	"	?6-moderne	a	fr		
+Raisons des effets 7	"	?7-moderne	a	fr		
+Raisons des effets 8	"	?8-moderne	a	fr		
+Raisons des effets 9	"	?9-moderne	a	fr		
+Soumission et usage de la raison	"	0Soumission/Soumission	a	fr		
+Soumission et usage de la raison 1	"	E1-moderne	a	fr		
+Soumission et usage de la raison 10	"	F0-moderne	a	fr		
+Soumission et usage de la raison 11	"	F1-moderne	a	fr		
+Soumission et usage de la raison 12	"	F2-moderne	a	fr		
+Soumission et usage de la raison 13	"	F3-moderne	a	fr		
+Soumission et usage de la raison 14	"	F4-moderne	a	fr		
+Soumission et usage de la raison 15	"	F5-moderne	a	fr		
+Soumission et usage de la raison 16	"	F6-moderne	a	fr		
+Soumission et usage de la raison 17	"	F7-moderne	a	fr		
+Soumission et usage de la raison 18	"	F8-moderne	a	fr		
+Soumission et usage de la raison 19	"	F9-moderne	a	fr		
+Soumission et usage de la raison 2	"	E2-moderne	a	fr		
+Soumission et usage de la raison 20	"	F0-moderne	a	fr		
+Soumission et usage de la raison 21	"	F1-moderne	a	fr		
+Soumission et usage de la raison 22	"	F2-moderne	a	fr		
+Soumission et usage de la raison 23	"	F3-moderne	a	fr		
+Soumission et usage de la raison 3	"	E3-moderne	a	fr		
+Soumission et usage de la raison 4	"	E4-moderne	a	fr		
+Soumission et usage de la raison 5	"	E5-moderne	a	fr		
+Soumission et usage de la raison 6	"	E6-moderne	a	fr		
+Soumission et usage de la raison 7	"	E7-moderne	a	fr		
+Soumission et usage de la raison 8	"	E8-moderne	a	fr		
+Soumission et usage de la raison 9	"	E9-moderne	a	fr		
+Transition	"	0Transition/Transition	a	fr		
+Transition 1	"	E1-moderne	a	fr		
+Transition 2	"	E2-moderne	a	fr		
+Transition 3	"	E3-moderne	a	fr		
+Transition 4	"	E4-moderne	a	fr		
+Transition 5	"	E5-moderne	a	fr		
+Transition 6	"	E6-moderne	a	fr		
+Transition 7	"	E7-moderne	a	fr		
+Transition 8	"	E8-moderne	a	fr		
+Discours III	"	0V/V	a	fr		
+Discours III 1	"	31-moderne	a	fr		
+Discours III 10	"	40-moderne	a	fr		
+Discours III 2	"	32-moderne	a	fr		
+Discours III 3	"	33-moderne	a	fr		
+Discours III 4	"	34-moderne	a	fr		
+Discours III 5	"	35-moderne	a	fr		
+Discours III 6	"	36-moderne	a	fr		
+Discours III 7	"	37-moderne	a	fr		
+Discours III 8	"	38-moderne	a	fr		
+Discours III 9	"	39-moderne	a	fr		
+Les Juifs	"	1I-XI/VI-XI	a	fr		
+Vanité	"	1anite/Vanite	a	fr		
+Vanité 1	"	=1-moderne	a	fr		
+Vanité 10	"	>0-moderne	a	fr		
+Vanité 11	"	>1-moderne	a	fr		
+Vanité 12	"	>2-moderne	a	fr		
+Vanité 13	"	>3-moderne	a	fr		
+Vanité 15	"	>5-moderne	a	fr		
+Vanité 16	"	>6-moderne	a	fr		
+Vanité 17	"	>7-moderne	a	fr		
+Vanité 18	"	>8-moderne	a	fr		
+Vanité 19	"	>9-moderne	a	fr		
+Vanité 2	"	=2-moderne	a	fr		
+Vanité 20	"	>0-moderne	a	fr		
+Vanité 21	"	>1-moderne	a	fr		
+Vanité 22	"	>2-moderne	a	fr		
+Vanité 24	"	>4-moderne	a	fr		
+Vanité 28	"	>8-moderne	a	fr		
+Vanité 29	"	>9-moderne	a	fr		
+Vanité 3	"	=3-moderne	a	fr		
+Vanité 30	"	>0-moderne	a	fr		
+Vanité 31	"	>1-moderne	a	fr		
+Vanité 32	"	>2-moderne	a	fr		
+Vanité 38	"	>8-moderne	a	fr		
+Vanité 4	"	=4-moderne	a	fr		
+Vanité 5	"	=5-moderne	a	fr		
+Vanité 6	"	=6-moderne	a	fr		
+Vanité 7	"	=7-moderne	a	fr		
+Vanité 8	"	=8-moderne	a	fr		
+Vanité 9	"	=9-moderne	a	fr		
+Les prophéties	"	0XII-XIX/XII-XIX	a	fr		
+Règle de la créance	"	1X/XX	a	fr		
+Règle de la créance 1	"	51-moderne	a	fr		
+Règle de la créance 2	"	52-moderne	a	fr		
+Règle de la créance 3	"	53-moderne	a	fr		
+Règle de la créance 4	"	54-moderne	a	fr		
+Règle de la créance 5	"	55-moderne	a	fr		
+Règle de la créance 6	"	56-moderne	a	fr		
+Règle de la créance 7	"	57-moderne	a	fr		
+Règle de la créance 8	"	58-moderne	a	fr		
+Géométrie-Finesse	"	2I-XXII/XXI-XXII	a	fr		
+Pensées diverses	"	3II-XXXI/XXIII-XXXI	a	fr		
+Miracles	"	2XII-XXXIV/XXXII-XXXIV	a	fr		
+Contre la fable d'Esdras	"	3V/XXXV	a	fr		
+Contre la fable d'Esdras 1	"	91-moderne	a	fr		
+Contre la fable d'Esdras 2	"	92-moderne	a	fr		
+Contre la fable d'Esdras 3	"	93-moderne	a	fr		
+Contre la fable d'Esdras 4	"	94-moderne	a	fr		
 #Edition Open Sources	https://	/index.html
 Guidobaldo del Monte's Mechanicorum Liber	Jürgen Renn, Peter Damerow	0edition-open-sources.org/sources/1	g		b	
 Quantum Gravity in the First Half of the Twentieth Century	Alexander S. Blum, Dean Rickles	R0	g		b	
@@ -24502,7 +25025,7 @@ Cognitive Penetrability of Perception and Epistemic Justification		1	a	en
 Cognitive Phenomenology		1	a	en		
 Cognitive Relativism		1-truth	a	en		
 Coherentism in Epistemology		1	a	en		
-Collective Intentionality		1	a	en		
+Collective Intentionality		1	a	en		Intentionality, Collective
 Moral Responsibility, Collective		0collective-moral-responsibility	a	en		Collective Moral Responsibility|Responsibility, Collective Moral
 Color		0	a	en		
 Compactness		1	a	en		Compactness Theorem
@@ -24695,6 +25218,7 @@ Gouges, Olympe de		0gouges	a	en
 Gournay, Marie Le Jars de		3rnay	a	en		Gournay, Marie
 Gregory of Nyssa		1regoryn	a	en		
 Grimke, Sarah and Weld, Angelina Grimke		2imke	a	en		Grimké, Sarah and Angelina
+Grotius, Hugo		2otius	a	en		
 Xiang, Guo		1uoxiang	a	en		Guo Xiang|Kuo Hsiang (Guo Xiang)
 Health Care Ethics		0h-c-ethi	a	en		
 Habermas, Jürgen		1abermas	a	en		
@@ -24869,7 +25393,7 @@ Lucretius		0lucretiu	a	en
 Luther, Martin		2ther	a	en		
 Lyotard, Jean-François		1yotard	a	en		Lyotard, Jean-Francois
 Morality and Cognitive Science		0m-cog-sc	a	en		
-Moral Permissibility of Punishment		2p-puni	a	en		Punishment, The Moral Permissibility of
+Moral Permissibility of Punishment		2p-puni	a	en		Moral Permissibility of Punishment, The|Punishment, The Moral Permissibility of
 Metaphysics of Quantum Gravity		2quantum-gravity	a	en		
 Structuralism, Mathematical		2struct	a	en		
 MacIntyre		1ac-over	a	en		MacIntyre, Alasdair Chalmers
@@ -24941,7 +25465,7 @@ Moral Relativism		0moral-re	a	en
 Moral Development		5dev	a	en		
 Moral Luck		5luc	a	en		
 Moral Realism		5rea	a	en		Realism, Moral
-Moral Particularism		3lpat	a	en		
+Moral Particularism		3lpat	a	en		Particularism, Moral
 Mozi (Mo-tzu)		2zi	a	en		
 Multiple Realizability, Mind and		1ult-rea	a	en		
 Multiculturalism		4icul	a	en		
@@ -24979,7 +25503,7 @@ Objectivity		1bjectiv	a	en
 Occasionalism		1ccasion	a	en		
 Ockham (Occam), William of		2kham	a	en		
 Omnipotence		1mnipote	a	en		
-Omniscience and Divine Foreknowledge		4sci	a	en		
+Omniscience and Divine Foreknowledge		4sci	a	en		Foreknowledge (Divine) and Omniscience
 Ordinary Language Philosophy		1rd-lang	a	en		
 Origen of Alexandria		0	a	en		
 MacIntyre: Political Philosophy		0p-macint	a	en		
@@ -24994,7 +25518,8 @@ Paradox of Hedonism		0	a	en		Hedonism, Paradox of
 Parental Rights and Obligations		0parentri	a	en		Rights and Obligations of Parents
 Parmenides		3menid	a	en		
 Pascal’s Wager about God		2sc-wag	a	en		God, Pascal’s Wager about
-Pascal, Jacqueline		4al-j	a	en		
+Pascal, Blaise		4al-b	a	en		
+Pascal, Jacqueline		7j	a	en		
 Philosophy of Peace		1eace	a	en		Peace, Philosophy of
 Peirce’s Logic		2ir-log	a	en		
 Peirce, Charles Sanders		0	a	en		
@@ -25212,7 +25737,7 @@ Thoreau, Henry David		3reau	a	en
 Thrasymachus		0	a	en		
 Tibetan Philosophy		0tibetan	a	en		
 Plato: The Timaeus		2maeus	a	en		Timaeus, Plato’s
-Arrow of Time		3e-arrow-of-2	a	en		
+Arrow of Time		3e-arrow-of	a	en		
 Time		0	a	en		
 Time Travel		0timetrav	a	en		
 Toleration		1olerati	a	en		
@@ -25248,7 +25773,8 @@ Wasa, Kristina		2sa	a	en
 Du Bois, William Edward Burghardt		1eb-dubois	a	en		
 Simone Weil		2il	a	en		Weil, Simone
 Whitehead, Alfred North		1hitehead	a	en		
-Wisdom, John		1isdom	a	en		
+Wiredu, Kwasi		1iredu	a	en		
+Wisdom, John		2sdom	a	en		
 Wittgenstein: Epistemology		2tt-epi	a	en		
 Wittgenstein, Ludwig		4gens	a	en		
 Wittgenstein, Ludwig: Later Philosophy of Mathematics		4math	a	en		
