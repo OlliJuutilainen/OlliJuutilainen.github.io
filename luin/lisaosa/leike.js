@@ -2345,10 +2345,26 @@
       });
     }
     // Tekijän alaviite Wordin Symbol-kirjasimen pisteellä (Con-Textos Kantianos: Failla<a href="#_ftn1">·</a>, viitteessä laitos ja
-    // sähköposti) tähdeksi, jotta siitä tulee alaviite tekijän rivin perään: piste ei ole viitetunnus, joten merkki jäi nimen perään
-    // ja viite viivoineen irralliseksi riviksi tekstin loppuun.
+    // sähköposti): piste ei ole viitetunnus, joten merkki jäi nimen perään ja viite irralliseksi riviksi tekstin loppuun. Laitos
+    // tekijän alle omaksi rivikseen (md.js: otsikkolohkon tietorivi) ilman sähköpostia. Ei alaviitteeksi: Luin numeroi
+    // sivuhuomiot juoksevasti, ja tekstin viitteiden numerot (1–9) siirtyisivät lähteeseen nähden yhdellä.
     el.querySelectorAll('a[href^="#"]').forEach(a => {
-      if (/^[·•]$/.test(rivi(a.textContent)) && onId(a.getAttribute('href').slice(1))) a.textContent = '*';
+      if (!/^[·•]$/.test(rivi(a.textContent))) return;
+      const id = a.getAttribute('href').slice(1);
+      let k = null;
+      try { k = el.querySelector('[id="' + CSS.escape(id) + '"], a[name="' + CSS.escape(id) + '"]'); } catch (e) { k = null; }
+      if (!k) return;
+      const lohko = k.closest('div[id]') || k.closest('p') || k;
+      const kopio = lohko.cloneNode(true);
+      kopio.querySelectorAll('a[href^="#"], a[href^="mailto:"]').forEach(x => x.remove());
+      // Sähköpostin johdanto (E-mail for contact:, Correo electrónico:) pois osoitteen mukana.
+      const laitos = rivi(kopio.textContent).replace(/\s*\b(?:e-?mail|correo(?: electrónico)?|contact)\b[^.]{0,30}:?$/i, '').replace(/[\s,;·•\\-]+$/, '');
+      // Ei toistoa, jos laitos on jo tekijän alla omana kappaleenaan (89492: Universidad de Murcia, España).
+      const vrt = s => rivi(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const seur = a.closest('p') && a.closest('p').nextElementSibling;
+      const toisto = laitos && seur && vrt(seur.textContent).includes(vrt(laitos));
+      a.replaceWith(...(laitos && !toisto ? [document.createElement('br'), document.createTextNode(laitos)] : []));
+      lohko.remove();
     });
     ejpViittaukset(el);
     const maar = samanSivunViitteet(el, 'ojs');
