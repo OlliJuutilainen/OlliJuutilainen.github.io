@@ -40,7 +40,10 @@
   .lause span { display: block; }
   .lause .nimi { font-size: 1.4em; margin-bottom: .62em; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
   .lause .r { font-size: .78em; margin-left: 1em; }
-  .tavoite { margin: 1.4rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .tavoite p, .tavoite ul { margin: 0; }
+  .tavoite ul { padding-left: 1.2em; }
+  .tavoite li { margin-top: .25em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
   h2 {
@@ -71,8 +74,13 @@
 <main>
   <header>
     <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span class="r">pullantuoksuisin</span> <span class="r">digitaalinen kotileipomo</span></h1>
-    <p class="tavoite">Tusinasoft tavoittelee digitaalista maailmaa, jossa vietetyllä ajalla olisi painoarvoa, ja vietetty aika
-      olisi ylimalkaan vähäisempi.</p>
+    <div class="tavoite">
+      <p>Tusinasoft tavoittelee digitaalista maailmaa, jossa</p>
+      <ul>
+        <li>vietetyllä ajalla olisi painoarvoa, ja</li>
+        <li>digitaalisesti vietetty aika olisi vähäisempi.</li>
+      </ul>
+    </div>
   </header>
 
   <section aria-labelledby="uuni">
