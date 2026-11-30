@@ -245,33 +245,12 @@ hyväksyvät `https://ollijuutilainen.github.io/...`,
 `https://localhost/...` sekä `tusinasaa://...` -linkit. Deeplink täyttää automaattisesti
 WebView:lle välitettävät parametrit (lat/lon, otsikko sekä mahdolliset hash-tunnisteet).
 
-## Manifestimuistio (kevät 2024)
+## Aktiviteetin elinkaari
 
-Kevään 2024 paikalliseen Android-bildiin (`Tusinasää`) on lisätty seuraavat
-manifestikovennukset. Ne eivät ole tällä hetkellä gitissä, joten muista kopioida ne
-manifestiin, kun teet seuraavan APK:n:
-
-- `android:noHistory="true"` ja `android:excludeFromRecents="true"`, jotta sovellus
-  sulkeutuu WebView:n poistuttua eikä jää viimeisimpien sovellusten listalle.
-- `android:screenOrientation="portrait"`, jotta näkymä lukittuu pystysuuntaan.
-- `android:resizeableActivity="false"`, jotta moniajo/pienennys ei ole käytössä.
-- Manifestissa käytetään paketilla `fi.tusinasaa` ja
-  `@string/app_name` -resurssia sovelluksen nimenä.
-
-Alla muistutus koko aktiviteettilohkosta:
-
-```xml
-<activity
-    android:name=".MainActivity"
-    android:exported="true"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:noHistory="true"
-    android:excludeFromRecents="true"
-    android:screenOrientation="portrait"
-    android:resizeableActivity="false">
-    <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LAUNCHER" />
-    </intent-filter>
-</activity>
-```
+- `android:launchMode="singleTask"`: sovellus jää taustalle, kun vaihdetaan toiseen sovellukseen, ja näkyy
+  viimeisimmissä. Käynnistimestä (myös Key Mapperista) avattu sovellus jatkaa siitä, mihin jäi; linkki
+  (`tusinasaa://`, https) ladataan aina.
+- Sulkeminen: säätiedotuksen oikean yläkulman raksi (`tusinapaja.html`, näkyy vain, kun sovelluksen
+  `TusinaSovellus`-rajapinta on olemassa) kutsuu `finishAndRemoveTask()`.
+- Taustalta palatessa sivu ladataan uudelleen, jos edellisestä latauksesta on yli 10 minuuttia (`STALE_MS`).
+- `android:screenOrientation="portrait"` ja `android:resizeableActivity="false"` lukitsevat pystysuunnan.

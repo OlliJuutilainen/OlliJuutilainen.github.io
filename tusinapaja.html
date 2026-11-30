@@ -170,11 +170,20 @@
   /* Alatunniste samaan tapaan kuin soittimen ja Luinin sivuilla. */
   .foot{ margin:28px 0 0; text-align:center; color:var(--color-muted); opacity:.6;
     font-size:11px; font-weight:300; letter-spacing:.14em }
+  /* Android-sovelluksen sulkuraksi otsikkorivin oikeassa päässä: sovellus ei sulkeudu, kun siitä vaihdetaan toiseen.
+     Kosketusalue 44 px; risti 14 px, oikea reuna sivun reunuksen kohdalla ja keskikohta otsikkorivin keskellä. */
+  .sulje{ position:absolute; top:11px; right:0; width:44px; height:44px; padding:0; border:0; background:none;
+    color:var(--color-muted); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    -webkit-tap-highlight-color:transparent }
+  .sulje[hidden]{ display:none }
+  .sulje svg{ width:14px; height:14px; display:block }
+  body.sovellus .pageTitle{ padding-right:30px; min-height:1.5em }
 </style>
 </head>
 <body>
 
 <h1 id="pageTitle" class="pageTitle" style="display:none"></h1>
+<button id="sulje" class="sulje" type="button" aria-label="Sulje" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>
 
 <div class="hdr">
   <div></div><div></div><div></div>
@@ -576,6 +585,15 @@ if (!specialTitle){
 if (specialTitle){
   pageTitle.textContent = specialTitle;
   pageTitle.style.display = '';
+}
+/* Android-sovellus antaa rajapinnan TusinaSovellus; selaimessa sitä ei ole eikä raksia näytetä.
+   Otsikkorivi näkyy sovelluksessa tyhjänäkin, jotta raksi ei osu sarakeotsakkeisiin. */
+if (window.TusinaSovellus && typeof window.TusinaSovellus.sulje === 'function'){
+  document.body.classList.add('sovellus');
+  pageTitle.style.display = '';
+  const sulje = document.getElementById('sulje');
+  sulje.hidden = false;
+  sulje.addEventListener('click', () => window.TusinaSovellus.sulje());
 }
 /* Sarakeotsikko TK (tuntuu kuin) kertoo, että luvut ovat tuntuu kuin -arvoja (käyttäjän päätös: lyhenne TK). */
 if (FEELS_LIKE){

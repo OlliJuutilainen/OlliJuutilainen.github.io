@@ -322,3 +322,6 @@ Salkosutkautus (nimi: käyttäjän päätös) avaa paneelin laitteella, jolla ha
   `tusinasaa://open/v1#t=…&k=…`-osoitteena, jonka `TusinaWebViewClient` ohjaa `MainActivity.openLink`ille. Ilman parametria
   tulos avautuu säätiedotuksena. Kelpaa myös kokonainen katselu-, hallinta- tai Android-linkki; `w`:tä ei käytetä.
   Ensiavauksen muutokset (esim. *Aloita paalutus*) tehdään tälle sivulle, ei APK:hon.
+- **Sulkuraksi** (käyttäjän päätös): sovellus ei sulkeudu, kun siitä vaihdetaan toiseen (ei `noHistory`); se suljetaan
+  säätiedotuksen oikean yläkulman raksista. Raksi näkyy vain, kun WebView antaa rajapinnan `TusinaSovellus`, ja
+  sovelluksessa otsikkorivi näkyy tyhjänäkin, jotta raksi ei osu sarakeotsakkeisiin (ks. `android/README.md`).

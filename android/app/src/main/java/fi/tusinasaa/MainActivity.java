@@ -5,7 +5,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.TextUtils;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -32,7 +34,11 @@ public class MainActivity extends AppCompatActivity {
     private static final String PREFS = "tusinasaa";
     private static final String PREF_TOKEN = "linkki.t";
     private static final String PREF_KEY = "linkki.k";
+    // Sovellus jää taustalle, kun vaihdetaan toiseen sovellukseen; sulkeminen on sivun sulkuraksi.
+    // Taustalta palatessa ennuste ladataan uudelleen, jos edellisestä latauksesta on kulunut näin kauan.
+    private static final long STALE_MS = 10 * 60 * 1000L;
     private WebView webView;
+    private long loadedAt;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -62,6 +68,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         webView.setWebViewClient(new TusinaWebViewClient(this));
+        // Sivu näyttää sulkuraksin vain, kun tämä rajapinta on olemassa (selaimessa ei ole).
+        webView.addJavascriptInterface(new Sovellus(), "TusinaSovellus");
         loadFromIntent(getIntent());
     }
 
@@ -69,7 +77,27 @@ public class MainActivity extends AppCompatActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        loadFromIntent(intent);
+        // Käynnistimestä (myös Key Mapper) avattu sovellus jatkaa siitä, mihin jäi; linkki avataan aina.
+        if (intent != null && intent.getData() != null) {
+            loadFromIntent(intent);
+        }
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        if (webView != null && SystemClock.elapsedRealtime() - loadedAt > STALE_MS) {
+            loadedAt = SystemClock.elapsedRealtime();
+            webView.reload();
+        }
+    }
+
+    /** Sivun sulkuraksi kutsuu tätä. */
+    public final class Sovellus {
+        @JavascriptInterface
+        public void sulje() {
+            runOnUiThread(MainActivity.this::finishAndRemoveTask);
+        }
     }
 
     /** Sivulta tullut tusinasaa://-linkki: tallennetaan ja avataan kuin sovellus olisi avattu sillä.
@@ -86,6 +114,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         webView.stopLoading();
+        loadedAt = SystemClock.elapsedRealtime();
         webView.loadUrl(buildStartUrl(intent, REMOTE_BASE_URL));
     }
 
