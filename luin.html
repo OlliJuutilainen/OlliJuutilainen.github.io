@@ -348,7 +348,9 @@
   .tyhja { color: var(--harmaa); font-style: italic; margin: 18px 0; line-height: 1.55; }
   .lisaa { margin: 22px 0 0; font-size: .88rem; line-height: 1.8; color: var(--harmaa); }
   .lisaa a { color: var(--ruoste); text-underline-offset: 3px; }
-  .lisaa.uusi { margin-top: 12px; }
+  .lisaa.uusi, .lisaa.erillinen { margin-top: 12px; }
+  .lisaa a.ala { margin-left: 1.5em; }
+  .lisaa svg.sanasto { width: 1.2em; height: 1.067em; margin-left: .2em; vertical-align: -.128em; }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */
@@ -371,7 +373,7 @@
      kellarilinkki oikeassa laidassa, alareunat tasan; jos linkki ei mahdu napin rinnalle, se rivittyy napin alle oikeaan
      laitaan. Linkin koko on alalaidan linkkien yhteinen (.ark-linkki), ei napin korkeus (käyttäjän päätös). */
   #lista { --osiovali: 52px; }
-  #lista .vain-lista > .lisaa:not(.uusi) { margin-top: var(--osiovali); }
+  #lista .vain-lista > .lisaa:not(.uusi):not(.erillinen) { margin-top: var(--osiovali); }
   #lista .ark-linkki { margin-top: var(--osiovali); }
   /* Pinon kellarilinkki päällekkäisinä riveinä KELLARIN / VEIVIHYLLYSTÖ (käyttäjän päätös; alalaidan linkeissä ei
      paikallissijoja). Rivikorkeus pysyy (kammen napa ja alleviivaus mitattu sen mukaan); ylärivi vedetään lähemmäs reunuksella. Koko .64rem, pienempi kuin muut alalaidan linkit
@@ -1754,14 +1756,16 @@
        on jotain. -->
   <p class="ark-linkki" id="ark-linkki" hidden><a href="#arkisto"><svg class="veivi viivasto" aria-hidden="true"><rect class="viiva" width="100%" height=".0977em"/><svg y=".0488em" overflow="visible"><svg x="-.894em" y="-1.788em" width="1.788em" height="1.788em" viewBox="0 -.047 2 2" overflow="visible"><clipPath id="veivi-leikkaus" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M-2 -2H4V4H-2ZM1.0448 1.0792L1.3552 .8268L1.2688 .7205L.9584 .9729Z"/></clipPath><path clip-path="url(#veivi-leikkaus)" d="M1.04 1.953H1A1 1 0 1 1 1.7071 .2459L1.0684 .7651A.2 .2 0 1 0 1.1932 .9012"/></svg></svg><svg x="100%" y=".0488em" overflow="visible"><svg class="karki" x="-.3076em" y="-.293em" width=".3662em" height=".5859em" viewBox="0 0 5 8" overflow="visible"><path d="M.2 .8L4.2 4L.2 7.2"/></svg></svg></svg><span class="kk-yla">kellarin</span> veivihyllystö</a></p>
   </div>
-  <!-- LUiN-opisto (pitkä ohje ja muut lukimen omat tekstit; pitkään ohjeeseen ei suoraa linkkiä), pikaohje, kokeiluteksti, lukemisto
-       (Luettavaa), sanaselityssivu ja pienen välin jälkeen Latomo (käyttäjän päätös). Kehittäjän opas ei ole julkisessa repossa. -->
+  <!-- LUiN-opisto (pitkä ohje ja muut lukimen omat tekstit; pitkään ohjeeseen ei suoraa linkkiä), sen alla sisennettynä pikaohje,
+       kokeiluteksti ja lukemisto (Lukimessa luettavaa); pienen välin jälkeen sanaselityssivu ja vielä välin jälkeen Latomo
+       (käyttäjän päätös). Kehittäjän opas ei ole julkisessa repossa. -->
   <p class="lisaa"><a href="luin/opisto.html">LUiN-OPISTO</a><br>
-    <a href="#u=luin/pikaohje.md">Pikaohje</a><br>
+    <a class="ala" href="#u=luin/pikaohje.md">Pikaohje</a><br>
     <!-- Väliaikainen kokeiluteksti (käyttäjän lupa 20.10.2026); poistetaan yhdessä luin/tekstit/-kansion kanssa. -->
     <a href="#u=luin/tekstit/kant-ja-elainetiikka.md">Kokeiluteksti: Kant ja eläinetiikka</a><br>
-    <a href="luin/sivustot.html">LUETTAVAA</a><br>
-    <a href="luin/sanaselitys.html">Sanaselitys</a></p>
+    <a href="luin/sivustot.html">LUKIMESSA LUETTAVAA</a></p>
+  <!-- Sanaselityksen merkki kuten IK_SANASTO (lambda ja linssi), linkin värinen. -->
+  <p class="lisaa erillinen"><a href="luin/sanaselitys.html"><i>Sanaselitys</i><svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="currentColor"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg> lukimen ulkopuolisena</a></p>
   <p class="lisaa uusi"><a href="luin/latomo.html">Uusi teksti LATOMOSSA</a></p>
   </div>
   <!-- Alarivi: vasemmalla paluu (kellarista pinoon, ö-mapista kellarin veivihyllystöön), oikealla ö-mappiin. -->
