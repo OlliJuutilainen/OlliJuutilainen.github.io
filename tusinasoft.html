@@ -49,11 +49,12 @@
   }
   .lause span { display: block; }
   .lause .nimi { font-size: 1.4em; margin-bottom: .62em; white-space: nowrap; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
-  /* Nimen perässä Tusinasoftin merkki (savitaulu) versaalin korkuisena, ilman kaksoispistettä (käyttäjän päätökset).
-     Muste perusviivalta versaalin korkeuteen: Literatan versaali on .718 em, svg:n korkeus .718 / (20,4 / 21,4) ja tasaus
-     puolet erotuksesta alas. Polku tulee android/scripts/tusinasoft-kuvake.js:stä. Nimi ja merkki ovat noin 9 peruskoon
+  /* Nimen perässä Tusinasoftin merkki (savitaulu) ilman kaksoispistettä, 1,1 × versaalin korkuinen ja keskitetty nimen
+     musteen painopisteeseen (käyttäjän päätökset). Nimi on pienaakkosia, joten painopiste (.296 em perusviivasta, Literatan
+     musteesta mitattu) on versaalin keskikohtaa (.359 em) alempana. Muste .79 em, svg .79 / (20,4 / 21,4) = .829 em,
+     tasaus .296 − .829 / 2. Polku tulee android/scripts/tusinasoft-kuvake.js:stä. Nimi ja merkki ovat noin 9 peruskoon
      em:ää, pisintä riviä kapeampia, joten nowrap ei levennä sivua. */
-  .merkki { display: inline-block; height: .753em; width: auto; vertical-align: -.018em; margin-left: .3em; fill: currentColor; }
+  .merkki { display: inline-block; height: .829em; width: auto; vertical-align: -.118em; margin-left: .3em; fill: currentColor; }
   .lause .r { font-size: .78em; margin-left: 1em; font-style: italic; } /* jatkorivit kursiivilla (käyttäjän päätös) */
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   .tavoite p { margin: 0; }
