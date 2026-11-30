@@ -2836,7 +2836,8 @@
      Luvun teksti on .book-reader__chapter-content-wrapper (sama teksti on toisen kerran lukutilassa #gl-reading-mode, ei siitä),
      otsikko h2.book-reader__chapter-heading. Alaviitteet ovat tekstin sisällä span.footnote-elementteinä (title on numero):
      alaviitteiksi. Harvennus ja korostus span.em ja span.spaced kursiiviksi. Sivumerkit (a[name^=page], a.pageref) pois kuten
-     Gutenbergissä. Titelseite-luku pois (nimiö toistaa otsikon), samoin luvut, joissa on vain kuvia (Hegelin Lesarten). Luvun
+     Gutenbergissä. Titelseite-luku pois (nimiö toistaa otsikon), samoin luvut, joissa on vain kuvia (Hegelin Lesarten); luku, jota ei saatu
+     (tarkistussivu), haetaan kerran uudelleen ja jää muuten otsikoksi ja Luinin huomautukseksi. Luvun
      alun otsikko pois, kun se toistaa luvun nimen; sivuston lukuotsikossa on sivunumero ja se katkeaa <br>:ään (Freud: 151 IV), joten
      silloin nimeksi siivottu sisäotsikko (IV. Die Traumentstellung). Pelkkä osan nimi (Kapitel I, Erster Abschnitt) yhdistetään luvun
      alun otsikkoon (Kapitel I. Grundeinteilung). Otsikoton asettelutaulukko riveittäin kappaleiksi. Etukenttään tekijä
@@ -2846,6 +2847,7 @@
   const PGDE_NIMI = 'Projekt Gutenberg-DE';
   const PGDE_ISANTA = /^https?:\/\/([a-z0-9-]+\.)*projekt-gutenberg\.org(\/|$)/i;
   const PGDE_OSA = /^(?:(?:kapitel|teil|buch|abschnitt|band|book|chapter|part)\s+(?:[IVXLC]+|\d+)|(?:erster|zweiter|dritter|vierter|fünfter|sechster|siebenter|siebter|achter|neunter|zehnter)\s+(?:abschnitt|teil|band|buch))\.?$/i;
+  const PGDE_OHI = /^(titelseite|titelblatt|impressum|inhalt|inhaltsverzeichnis)\.?$/i;
   function pgdeLuku(d, maar, laskuri) {
     const w = d && [...d.querySelectorAll('.book-reader__chapter-content-wrapper')].find(x => !x.closest('#gl-reading-mode'));
     if (!w) return null;
@@ -2907,14 +2909,29 @@
       if (nro && !luvut.some(l => l.u === u)) luvut.push({ u, nro: +nro, nimi: rivi((a.querySelector('.book-reader__chapter-title') || a).textContent) });
     });
     const valitut = luvut.length && luvut.length <= KK_RAJA ? luvut : [{ u: osoite, nro: nykyNro, nimi: '' }];
-    const haettavat = valitut.filter(l => l.nro !== nykyNro);
+    const haettavat = valitut.filter(l => l.nro !== nykyNro && !PGDE_OHI.test(l.nimi));
     const haetut = await kkHae(haettavat.map(l => l.u));
+    // Luvun haku voi palauttaa tarkistussivun (One moment, please…) tai epäonnistua: ne haetaan kerran uudelleen hetken päästä
+    // yksi kerrallaan, ja jos luku ei vieläkään tule, sen paikalle jää Luinin huomautus, ettei luku katoa leikkeestä hiljaa.
+    const lukuOk = d => !!(d && [...d.querySelectorAll('.book-reader__chapter-content-wrapper')].some(x => !x.closest('#gl-reading-mode')));
+    if (haetut.some(d => !lukuOk(d))) {
+      await new Promise(r => setTimeout(r, 2000));
+      for (let i = 0; i < haettavat.length; i++) if (!lukuOk(haetut[i])) { sivut.delete(haettavat[i].u); haetut[i] = await hae(haettavat[i].u); }
+    }
     const doc = l => l.nro === nykyNro ? document : haetut[haettavat.indexOf(l)];
     const maar = [], laskuri = { n: 0 }, el = document.createElement('div');
     const tiivis = x => rivi(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     let sivuja = 0;
     for (const l of valitut) {
-      if (/^(titelseite|titelblatt|impressum|inhalt|inhaltsverzeichnis)\.?$/i.test(l.nimi)) continue;
+      if (PGDE_OHI.test(l.nimi)) continue;
+      if (valitut.length > 1 && !lukuOk(doc(l))) {
+        const t = doc(l) && /one moment|just a moment|checking your browser/i.test(rivi(doc(l).title));
+        if (l.nimi) { const h = document.createElement('h2'); h.textContent = l.nimi; el.appendChild(h); }
+        const p = document.createElement('p');
+        p.textContent = '[Teksti ei latautunut lähteestä' + (t ? ' (sivusto antoi tarkistussivun)' : '') + '.]';
+        el.appendChild(p);
+        continue;
+      }
       const r = pgdeLuku(doc(l), maar, laskuri);
       if (!r || kkSanoja(r.el) < 3) continue;
       sivuja++;
@@ -2941,7 +2958,8 @@
     return { html: irrota([el]).innerHTML, otsikko: rivi((document.querySelector('h1.book-reader__title') || {}).textContent) || rivi(document.title),
       tekija: rivi((document.querySelector('.book-reader__author-link') || {}).textContent),
       kustantaja: kust && !/gutenberg/i.test(kust) ? rivi(kust) : '', julkaistu: vuosi || '',
-      sivusto: PGDE_NIMI, lahde: valitut.length > 1 ? location.origin + polku[1] + '/' : osoite, maar,
+      // Sivun BreadcrumbList on Rank Mathin eikä kerro osastoa (EPUBs auf einem Lesegerät speichern).
+      sivusto: PGDE_NIMI, lahde: valitut.length > 1 ? location.origin + polku[1] + '/' : osoite, maar, eiPolkua: true,
       naytto: PGDE_NIMI + (sivuja > 1 ? ' (' + sivuja + ' lukua)' : '') };
   }
 
