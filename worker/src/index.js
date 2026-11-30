@@ -726,6 +726,90 @@ async function handlePalaute(req, env) {
   return jsonResponse({ ok: true, t }, { headers: { "Cache-Control": "no-store" } });
 }
 
+// ---- Luinin nouto ------------------------------------------------------
+// Lukemiston (luin/sivustot.html) otsikkohaun osuma avautuu lukimeen ilman Lukimeen-lisäosaa: Latomo (luin/nouto.js) hakee
+// sivun tämän kautta ja leikkaa sen lisäosan leikkurilla selaimessa. Selain ei saa hakea toisen sivuston sivua itse (CORS).
+// POST /api/nouto, runko on pelkkä osoite (text/plain, jolloin selain ei tee esikyselyä). Osoite kulkee rungossa eikä URL:ssa,
+// jotta se ei jää pyyntölokeihin; tätä reittiä ei lokiteta. Vain luettelon palvelimet (NOUTO_LISTA, luettelon julkaisun
+// tuote) ja vain tekstiä: tämä ei ole avoin välityspalvelin. Uudelleenohjauksen kohdekin tarkistetaan. Vastaus on sivun tavut
+// sellaisinaan alkuperäisellä Content-Typellä (merkistö), ja X-Luin-Osoite kertoo lopullisen osoitteen. Virheet JSONina:
+// not_listed 403, upstream 502 (kentässä status), too_large 413, not_text 415.
+const NOUTO_LISTA = "https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt";
+const NOUTO_MAX = 30 * 1024 * 1024;
+const NOUTO_UA = "Mozilla/5.0 (compatible; LuinNouto/1.0; +https://ollijuutilainen.github.io/luin/sivustot.html)";
+const NOUTO_TEKSTI = /^(text\/|application\/(xhtml\+xml|xml|json|ld\+json|rss\+xml|atom\+xml|tei\+xml)\b)/i;
+let noutoPalvelimet = null;
+let noutoHaettu = 0;
+
+async function noutoSallitut() {
+  if (noutoPalvelimet && Date.now() - noutoHaettu < 600000) return noutoPalvelimet;
+  try {
+    const r = await fetch(NOUTO_LISTA, { cf: { cacheTtl: 600 } });
+    if (!r.ok) throw new Error("lista " + r.status);
+    const t = await r.text();
+    noutoPalvelimet = new Set(t.split("\n").map((s) => s.trim().toLowerCase()).filter((s) => s && !s.startsWith("#")));
+    noutoHaettu = Date.now();
+  } catch (e) {
+    if (!noutoPalvelimet) throw e;
+  }
+  return noutoPalvelimet;
+}
+
+function noutoOsoite(s) {
+  let u;
+  try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && u.port !== "80" && u.port !== "443")) return null;
+  u.hash = "";
+  return u;
+}
+
+async function handleNouto(req) {
+  if (req.method !== "POST") return errorResponse("bad_method", 405);
+  const alku = noutoOsoite(await req.text());
+  if (!alku) return errorResponse("bad_url", 400);
+  let sallitut;
+  try { sallitut = await noutoSallitut(); } catch (e) { return errorResponse("no_list", 503); }
+  let osoite = alku, res = null;
+  for (let i = 0; i < 6; i++) {
+    if (!sallitut.has(osoite.hostname.toLowerCase())) return errorResponse("not_listed", 403);
+    try {
+      res = await fetch(osoite.href, {
+        redirect: "manual",
+        headers: { "User-Agent": NOUTO_UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "fi,en;q=0.8" },
+      });
+    } catch (e) {
+      return jsonResponse({ error: "upstream", status: 0 }, { status: 502, headers: { "Cache-Control": "no-store" } });
+    }
+    const seuraava = res.status >= 300 && res.status < 400 && res.headers.get("location");
+    if (!seuraava) break;
+    osoite = noutoOsoite(new URL(seuraava, osoite).href);
+    if (!osoite) return errorResponse("bad_url", 400);
+    res = null;
+  }
+  if (!res) return errorResponse("redirects", 502);
+  if (!res.ok) return jsonResponse({ error: "upstream", status: res.status }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  const tyyppi = res.headers.get("content-type") || "";
+  if (tyyppi && !NOUTO_TEKSTI.test(tyyppi)) return errorResponse("not_text", 415);
+  if (+(res.headers.get("content-length") || 0) > NOUTO_MAX) return errorResponse("too_large", 413);
+  // Pituudeton vastaus katkaistaan rajalla (virhe kesken rungon).
+  let n = 0;
+  const raja = new TransformStream({
+    transform(pala, ohjain) {
+      n += pala.byteLength;
+      if (n > NOUTO_MAX) ohjain.error(new Error("too_large")); else ohjain.enqueue(pala);
+    },
+  });
+  return new Response(res.body ? res.body.pipeThrough(raja) : null, {
+    status: 200,
+    headers: {
+      "Content-Type": tyyppi || "text/html",
+      "X-Luin-Osoite": osoite.href,
+      "Access-Control-Expose-Headers": "X-Luin-Osoite",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 // ---- Lisäominaisuus: kansio soittolistana -----------------------------
 // Tavallinen keikka (audio + tracks) ei käytä mitään tämän osion koodista.
 //
@@ -1088,6 +1172,13 @@ export default {
       }
       if (url.pathname === "/api/palaute") {
         return corsify(await handlePalaute(req, env), {
+          origin,
+          requestHeaders: acrHeaders,
+          allowedOrigins,
+        });
+      }
+      if (url.pathname === "/api/nouto") {
+        return corsify(await handleNouto(req), {
           origin,
           requestHeaders: acrHeaders,
           allowedOrigins,

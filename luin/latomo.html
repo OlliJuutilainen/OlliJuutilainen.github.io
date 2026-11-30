@@ -256,7 +256,7 @@
   <h1>Latomo</h1>
   <p class="johdanto">Latoo Markdown-tekstin lukimeen helposti luettavaksi, seurattavaksi ja merkittäväksi. Kaikki
     tapahtuu tässä selaimessa; mitään ei lähetetä verkkoon, ellet käytä postihuilua toiseen laitteeseen lähettämiseen
-    (ks. alempana). <a href="latomo-ohje.html">Pitkä ohje</a>.</p>
+    (ks. alempana) tai avaa tekstiä lukemistosta (silloin sivun osoite kulkee Tusinasoftin välityspalvelimen kautta). <a href="latomo-ohje.html">Pitkä ohje</a>.</p>
   <!-- Mikä on Markdown (käyttäjän pyyntö 12.11.2026): oma teksti lukimessa, ei ponnahdus; uusi välilehti, jotta Latomo jää auki. -->
   <p class="mika-md"><a href="../luin.html#u=luin/mika-on-markdown.md" target="_blank" rel="noopener"><span class="mika-md-nimi">Mikä on Markdown</span>
     <span class="mika-md-avaa">(avaa lukimeen uudessa välilehdessä)</span></a></p>
@@ -280,6 +280,12 @@
     <p class="otsake" id="pinosta-lappu"></p>
     <p class="pinosta-nimi" id="pinosta-nimi"></p>
     <p class="pieni" id="pinosta-ohje"></p>
+  </section>
+  <!-- Nouto: lukemiston otsikkohaun osuma (sivustot.html, latomo.html#nouda=<osoite>). Tekstit kirjoittaa nouda(). -->
+  <section class="pinosta" id="nouto" hidden>
+    <p class="otsake">Lukemistosta</p>
+    <p class="pinosta-nimi" id="nouto-nimi"></p>
+    <p class="pieni" id="nouto-tila" aria-live="polite"></p>
   </section>
   <h2 class="alaots" id="md-otsikko">Tai lisää teksti suoraan alla olevaan tekstikenttään</h2>
   <textarea id="md" aria-labelledby="md-otsikko" spellcheck="false" placeholder="# Otsikko&#10;&#10;*Alaotsikko*&#10;&#10;Tekijä&#10;&#10;## 1. Johdanto&#10;&#10;Tekstiä.[^Alaviite.]&#10;&#10;Pelkkä teksti käy myös: otsikon ja muut tiedot voi antaa alla."></textarea>
@@ -1741,6 +1747,46 @@
     if (/^#(tiedot|laitos)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   }
   pinoon();
+
+  /* Nouto: lukemiston otsikkohaun osuma avautuu lukimeen ilman lisäosaa (sivustot.html → latomo.html#nouda=<osoite>).
+     nouto.js hakee sivun välityspalvelimen kautta ja leikkaa sen lisäosan leikkurilla; leike tulee tekstikenttään ja sarja
+     #sarjaan kuten lisäosan Poimi lukimeen, ja Avaa lukimessa painetaan. Epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
+  function nouda() {
+    var m = /^#nouda=(.+)$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    var u = '';
+    try { u = new URL(decodeURIComponent(m[1])).href; } catch (e) { u = ''; }
+    if (!/^https?:/.test(u)) return;
+    var nayta = u.replace(/^https?:\/\/(www\.)?/, '');
+    $('#nouto').hidden = false;
+    $('#nouto-nimi').textContent = nayta;
+    $('#nouto-tila').textContent = 'Haetaan ja leikataan…';
+    var ladattu = window.LuinNouto ? Promise.resolve() : new Promise(function (ok, ei) {
+      var sk = document.createElement('script');
+      sk.src = 'nouto.js?v=5a413743'; sk.onload = ok; sk.onerror = function () { ei(new Error('noutoa ei saatu ladattua')); };
+      document.head.appendChild(sk);
+    });
+    ladattu.then(function () { return LuinNouto.leikkaa(u); }).then(function (r) {
+      if (!r || !r.koko) throw new Error('sivulta ei löytynyt leikattavaa tekstiä');
+      $('#nouto-tila').textContent = 'Leikattu. Viedään lukimeen…';
+      md.value = r.koko;
+      md.dispatchEvent(new Event('input', { bubbles: true }));
+      if (r.sarja && r.sarja.length > 1) {
+        $('#sarja').value = JSON.stringify(r.sarja.slice(1).map(function (x) { return x.md; }));
+        $('#sarja').dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      $('#avaa').click();
+    }).catch(function (e) {
+      var t = $('#nouto-tila');
+      t.textContent = 'Ei onnistunut: ' + (e && e.message || 'tuntematon virhe') + '. ';
+      var a = document.createElement('a');
+      a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Avaa sivu';
+      t.appendChild(a);
+      t.appendChild(document.createTextNode(' (uudessa välilehdessä); lukimeen-lisäosalla tai kopioimalla tekstin tänne se tulee lukimeen.'));
+    });
+  }
+  nouda();
 
   // Testien koukku: tila ja tulos.
   window.__latomo = { tila: function () { return tila; }, tulos: function () { return nykyinen(); }, paivita: paivita };
