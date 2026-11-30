@@ -44,12 +44,14 @@
   .lause .r { font-size: .78em; margin-left: 1em; }
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   .tavoite p { margin: 0; }
-  /* Luettelon merkit alkavat samasta vasemmasta reunasta kuin mainoslauseen jatkorivit, ja ne ovat kreikkalaisia
-     numeroita keraialla (αʹ βʹ), ei pisteellä (käyttäjän päätös). Literatassa ei ole kreikkaa; merkit tulevat varafontista. */
-  .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); list-style: none; counter-reset: kohta; }
+  /* Luettelon merkit alkavat samasta vasemmasta reunasta kuin mainoslauseen jatkorivit, ja ne ovat roomalaisia
+     numeroita suluissa: (i), (ii) (käyttäjän päätös). Merkkisarake on pisimmän merkin levyinen (subgrid), jotta
+     kohtien tekstit alkavat samasta kohdasta. */
+  .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); list-style: none; counter-reset: kohta;
+    display: grid; grid-template-columns: max-content 1fr; column-gap: .5em; }
   /* grid ottaa li:ltä list-item-näytön, joten list-item-laskuri ei kasva: oma laskuri */
-  .tavoite li { display: grid; grid-template-columns: 1.4em 1fr; counter-increment: kohta; }
-  .tavoite li::before { content: counter(kohta, lower-greek) "\0374"; }
+  .tavoite li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; counter-increment: kohta; }
+  .tavoite li::before { content: "(" counter(kohta, lower-roman) ")"; }
   .tavoite li + li { margin-top: .6em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
@@ -84,8 +86,8 @@
     <div class="tavoite">
       <p>Tusinasoft tavoittelee digitaalista maailmaa, jossa</p>
       <ol>
-        <li>vietetyllä ajalla olisi painoarvoa, ja</li>
-        <li>digitaalisesti vietetty aika olisi vähäisempi.</li>
+        <li>vietetyllä ajalla olisi painoarvoa</li>
+        <li>vietetty aika olisi vähäisempi</li>
       </ol>
     </div>
   </header>
