@@ -2412,8 +2412,9 @@
     });
   }
 
-  // Merkinnöin imuroitu tiedosto latomosta uudeksi tekstiksi pinoon merkintöineen (merkitystaTekstiksi()). Olemassa olevaan
-  // tekstiin sitä ei yhdistetä: saman otsikon teksti saa uuden tunnuksen (merkintäpostin avain on 60 merkkiä p-:n jälkeen).
+  // Merkinnöin imuroitu tiedosto latomosta uudeksi tekstiksi pinoon merkintöineen tai ilman (siirron ilman; merkitystaTekstiksi()).
+  // Olemassa olevaan tekstiin sitä ei yhdistetä: saman otsikon teksti saa uuden tunnuksen (merkintäpostin avain on 60 merkkiä
+  // p-:n jälkeen).
   function tuoMerkitty(t) {
     var r = merkitystaTekstiksi(t.md, t.merkitty);
     if (r.virhe) { viesti('Merkintöjä ei voitu tuoda: ' + r.virhe); return naytaLista(); }
@@ -2423,18 +2424,20 @@
       if (!ok) { viesti('Tallennustila on täynnä: tekstiä ei voitu tallentaa.'); return naytaLista(); }
       var e = lisaaListaan(id, doc, { src: 'paikallinen' });
       if (!e.kasikirja) pinoonTuli(e);
-      LS.set('luin-merkit:' + id, r.merk);
-      if (postiValinnat(id).on) postiLikainen(id);
+      if (!t.ilman) { LS.set('luin-merkit:' + id, r.merk); if (postiValinnat(id).on) postiLikainen(id); }
       tusina(e.kasikirja ? [] : [e]);
       tallennaLista();
-      var osat = [];
-      if (r.lkm.al) osat.push(lkm(r.lkm.al, 'alleviivaus', 'alleviivausta'));
-      if (r.lkm.ki) osat.push(lkm(r.lkm.ki, 'kirjaus', 'kirjausta'));
-      if (r.lkm.km) osat.push(lkm(r.lkm.km, 'kirjanmerkki', 'kirjanmerkkiä'));
+      var osat = [], lk = t.ilman ? {} : r.lkm, orvot = t.ilman ? 0 : r.orvot;
+      if (lk.al) osat.push(lkm(lk.al, 'alleviivaus', 'alleviivausta'));
+      if (lk.ki) osat.push(lkm(lk.ki, 'kirjaus', 'kirjausta'));
+      if (lk.km) osat.push(lkm(lk.km, 'kirjanmerkki', 'kirjanmerkkiä'));
       viesti('Tuotu uutena tekstinä ' + (osat.length ? 'merkintöineen (' + osat.join(', ') + ')' : 'ilman merkintöjä') +
-        (r.orvot ? '; ' + lkm(r.orvot, 'merkintä on', 'merkintää on') + ' ilman kohtaa (Merkinnät: kohtaa ei löydy)' : '') +
+        (orvot ? '; ' + lkm(orvot, 'merkintä on', 'merkintää on') + ' ilman kohtaa (Merkinnät: kohtaa ei löydy)' : '') +
         (r.eiTaattu || r.ohi ? '. Kaikki merkit eivät vastanneet tekstiä: tiedostoa on ehkä muokattu viennin jälkeen.' : '.') + tusinaLisa());
-      location.replace('#id=' + encodeURIComponent(id));
+      // Pinoon kuten uusi laitos: ilmoitus (orvot, muokkaus) näkyy vain pinossa, ja uusi teksti on päällimmäisenä.
+      // Osoitteesta #tuo pois, ettei uudelleenlataus etsi siirtoa, joka on jo käytetty.
+      history.replaceState(null, '', location.pathname + location.search + '#');
+      naytaLista();
     });
   }
 

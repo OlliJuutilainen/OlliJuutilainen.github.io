@@ -167,6 +167,7 @@
   .ehdotus .lohko .meta { font-size: .82rem; color: var(--harmaa); margin-top: 4px; font-style: italic; }
   .ehdotus .lohko .lisa { display: block; border-left: 1px dashed var(--harmaa); padding-left: 8px; margin-top: 2px; }
   section.tiedot-osio { margin-top: 30px; border-top: 1px solid var(--viiva); }
+  section.tiedot-osio.tuonti > :not(.toiminnot), section.tiedot-osio.tuonti #lataa, section.tiedot-osio.tuonti #laheta { display: none; }
   .tyyppi-rivi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 0; }
   .tyyppi-rivi .otsake { margin: 0; }
   .kentta { margin: 13px 0 0; }
@@ -349,7 +350,7 @@
     <p class="esikatselu" id="linkki" hidden></p>
 
     <div class="laitos-valinnat" id="laitos-valinnat" role="radiogroup" aria-labelledby="laitos-otsake" hidden></div>
-    <div class="rivi" style="margin-top:22px">
+    <div class="rivi toiminnot" style="margin-top:22px">
       <button type="button" class="paa" id="avaa">Avaa lukimessa</button>
       <button type="button" id="lataa">Lataa .md</button>
       <button type="button" id="laheta" aria-expanded="false">Postihuilu</button>
@@ -482,9 +483,10 @@
   var nimi = '', leike = false, ann = false;
   // leike: tekstikentässä on lisäosan leike (korvamerkki), joten tulos siivotaan (lahde()).
   /* Merkitty tiedosto (käyttäjän pyyntö): lukimen merkinnöin imuroima .md tai .txt. Napista tekstikenttä lukitaan ja Avaa
-     lukimessa vie tiedoston sellaisenaan (siirron merkitty: 'md' tai 'txt'), ja luin tekee siitä uuden tekstin
-     merkintöineen (luin.html tuoMerkitty()). Latomo ei muuta tekstiä, koska muutos siirtäisi merkintöjä. */
-  var tuontiMuoto = null, paate = '';
+     lukimessa vie tiedoston sellaisenaan (siirron merkitty: 'md' tai 'txt'; ilman: merkinnät pois), ja luin tekee siitä
+     uuden tekstin merkintöineen tai ilman (luin.html tuoMerkitty()). Latomo ei muuta tekstiä, koska muutos siirtäisi
+     merkintöjä, ja merkit poistetaan samalla jäsennyksellä kuin merkinnät luetaan. */
+  var tuontiMuoto = null, tuontiIlman = false, paate = '';
   var RE_MERKINTA = /\{==[^\n]*?==\}|\{>>kirjanmerkki<<\}/, EI_TUOTAVISSA = '{>>Tekstissä on jo omia CriticMarkupin merkkejä';
   function merkittyMuoto(src) {
     if (paate === 'txt') return 'txt';
@@ -492,7 +494,8 @@
     var r = src.replace(/^\uFEFF/, '').replace(/^\s+/, '');
     return /^---\s*\n/.test(r) || /^#\s/.test(r) ? 'md' : 'txt';
   }
-  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; md.readOnly = !!pino && pino.tila === 'tiedot'; }
+  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; tuontiIlman = false; md.readOnly = !!pino && pino.tila === 'tiedot'; }
+  function merkittyTuonti(ilman) { return function () { tuontiMuoto = merkittyMuoto(md.value); tuontiIlman = ilman; md.readOnly = true; }; }
 
   function koodi() { return KOODI[tila.tyyppi] || 'e'; }
   function tyypin(f) { return (f.tyypille && f.tyypille[koodi()]) || f; }
@@ -921,6 +924,8 @@
     tulos = valmis();
     var dv = tulos.doc;
     $('#tarkistus').hidden = $('#tiedot-osio').hidden = $('#rakenne-osio').hidden = false;
+    // Merkitty tiedosto viedään sellaisenaan: kenttiä, latausta eikä postihuilua käytetä (tiedot säädetään pinossa tuonnin jälkeen).
+    $('#tiedot-osio').classList.toggle('tuonti', !!tuontiMuoto);
     $('#tiedot').innerHTML = '<div class="nimi">' + esc(dv.title || nimi || 'Nimetön') + '</div>' +
       (dv.sub || dv.kehys ? '<div class="ala">' + esc(dv.sub || dv.kehys) + '</div>' : '') +
       (dv.lines.length ? '<div class="meta">' + dv.lines.map(esc).join('<br>') + '</div>' : '');
@@ -1255,14 +1260,16 @@
     }
     // Tietojen säädössä ei ehdotuksia: useimmat muuttavat tekstiä.
     if (tiedotLukittu()) ehdotukset = [];
-    // Merkitty tiedosto: vain tuonti merkintöineen (muut ehdotukset muuttaisivat tekstiä).
-    if (tuontiMuoto) ehdotukset = [{ t: 'Teksti tuodaan lukimeen uutena tekstinä merkintöineen (' + (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') +
-      '). Tekstikenttä on lukittu, koska muutos siirtäisi merkintöjä.', napit: [['Tuo ilman merkintöjä', merkittyPois]] }];
+    // Merkitty tiedosto: vain tuonti (muut ehdotukset muuttaisivat tekstiä).
+    if (tuontiMuoto) ehdotukset = [{ t: 'Teksti tuodaan lukimeen uutena tekstinä ' + (tuontiIlman ? 'ilman merkintöjä' : 'merkintöineen') + ' (' +
+      (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') + '). Tekstikenttä on lukittu ja tietojen kentät piilossa, koska ' +
+      (tuontiIlman ? 'merkit poistetaan vasta lukimessa' : 'muutos siirtäisi merkintöjä') + '. Tietoja voi säätää tuonnin jälkeen pinon valikosta (Muuta metatietoja).',
+      napit: [['Peru', merkittyPois]] }];
     else if (!pino && RE_MERKINTA.test(raw)) ehdotukset.unshift(raw.indexOf(EI_TUOTAVISSA) >= 0 ?
       { t: 'Tekstissä on lukimen merkintöjä, mutta myös tekstin omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda.', napit: [] } :
-      { t: 'Tekstissä on lukimen merkintöjä (alleviivauksia, kirjauksia tai kirjanmerkkejä). Sen voi tuoda lukimeen uutena tekstinä merkintöineen; ' +
-        'olemassa olevaan tekstiin niitä ei yhdistetä. Merkinnät osuvat kohdalleen varmasti vain, jos tiedostoa ei ole muokattu viennin jälkeen.',
-        napit: [['Tuo merkintöineen', function () { tuontiMuoto = merkittyMuoto(md.value); md.readOnly = true; }]] });
+      { t: 'Tekstissä on lukimen merkintöjä (alleviivauksia, kirjauksia tai kirjanmerkkejä). Sen voi tuoda lukimeen uutena tekstinä merkintöineen ' +
+        'tai ilman niitä; olemassa olevaan tekstiin sitä ei yhdistetä. Merkinnät osuvat kohdalleen varmasti vain, jos tiedostoa ei ole muokattu viennin jälkeen.',
+        napit: [['Tuo merkintöineen', merkittyTuonti(false)], ['Tuo ilman merkintöjä', merkittyTuonti(true)]] });
     $('#lataa').disabled = !!tuontiMuoto;
     $('#ehdotukset').innerHTML = ehdotukset.map(function (e, i) {
       return '<div class="ehdotus"><p>' + esc(e.t) + '</p>' + (e.html || '') + (e.napit.length ? '<div class="rivi">' + e.napit.map(function (n, j) {
@@ -1451,7 +1458,7 @@
     var t = tuontiMuoto ? { md: md.value } : nykyinen();
     if (!t) return;
     var siirto = { md: t.md, nimi: nimi };
-    if (tuontiMuoto) siirto.merkitty = tuontiMuoto;
+    if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; }
     else if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
     else if (sarja.length) siirto.sarja = sarjaLadottu().map(function (x) { return x.md; });
     // Siirto kulkee tekstikannassa (luin/tekstit.js, 19.11.2026); localStorage vain, jos kanta ei avaudu.
