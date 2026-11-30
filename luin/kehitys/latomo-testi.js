@@ -25,7 +25,7 @@ let virheita = 0;
 function tulos(nimi, ok, tieto) { if (!ok) virheita++; console.log((ok ? 'OK   ' : 'VIKA ') + nimi + (tieto ? ' – ' + tieto : '')); }
 const KANT = fs.readFileSync(path.join(JUURI, 'luin/tekstit/kant-ja-elainetiikka.md'), 'utf8');
 
-// MarkDownloadin oletuspohjalla tallennettu leike (muuttujat täytettyinä).
+// Korvamerkitön leike englanninkielisin avaimin: Excerpt-lainaus, **-rivi ja upotus jäävät tekstiin.
 const OLETUSLEIKE = `---
 created: 2026-10-08T10:15:42 (UTC +03:00)
 tags: [markdown, writing]
@@ -49,9 +49,8 @@ Ensimmäinen kappale on leipätekstiä, ja se on pitkä, jotta se ei näytä ots
 
 Toinen kappale.[^Alaviite iA Writerin tapaan.]
 `;
-// Ohjeen suositeltu pohja (leikattu: on korvamerkki): sivuston nimi puuttuu sivulta, joten muuttuja jää täyttämättä.
-// Rungossa MarkDownloadin (3.4.0, ajettu Chromiumissa 22.10.2026) tuottamat jäänteet: Strip Images jättää linkitetystä
-// kuvasta tyhjän viitelinkin, ja <sup> säilyy HTML:nä.
+// Korvamerkitty leike (leikattu:): sivuston nimi puuttuu sivulta, joten pohjan muuttuja jää täyttämättä.
+// Rungossa leikkeen jäänteet: linkitetystä kuvasta jää tyhjä viitelinkki, ja <sup> säilyy HTML:nä.
 const SUOSITUSLEIKE = `---
 tekijä: Risto Uro
 sivusto: {siteName}
@@ -133,9 +132,9 @@ palvelin.listen(0, async () => {
   await p.fill('#k-oikeudet', '');
   await p.waitForTimeout(200);
 
-  // 4. MarkDownloadin oletuspohja: oma tila kytkimineen ja ehdotuksineen poistettiin 9.11.2026; sivuston erotus toimii yhä.
+  // 4. Korvamerkitön leike: ei leikkeen ehdotusta eikä siivousta (leike tunnistetaan vain korvamerkistä); sivuston erotus toimii.
   await tiedostona('leike.md', OLETUSLEIKE);
-  tulos('ei MarkDownload-ehdotusta eikä kytkintä', !(await ehdotukset()).some(x => /MarkDownload/.test(x)) && !(await p.$('#mdl')) && !(await leikeTila()), (await ehdotukset()).join(' / '));
+  tulos('korvamerkitön leike: ei leike-ehdotusta eikä siivousta', !(await ehdotukset()).some(x => /leike/i.test(x)) && !(await leikeTila()), (await ehdotukset()).join(' / '));
   await p.click('.ehdotus button:has-text("Erota sivuston nimeksi")');
   await p.waitForTimeout(300);
   t = await T();
@@ -155,7 +154,10 @@ palvelin.listen(0, async () => {
   tulos('blogin viite Teologian tyylin mukaan', t.koottu === 'Uro, Risto (2017). Auttaako evoluutio ymmärtämään uskontoa? *Risto Uron blogi* huhtikuu/2017. http://blogs.helsinki.fi/uro/2017/04/ (luettu 23.10.2017).', t.koottu);
   tulos('yläindeksit ja tyhjä linkki', /^Kappale\.\^1\^ Toinen\^\[2\]\(https:\/\/example\.org\/x\)\^ ja H~2~O\.\n\n\n\n\[4\]:/m.test(t.md) &&
     /1 tyhjä linkki\. 3 HTML-indeksiä Markdowniksi\./.test(await p.textContent('#leike-tila')), await p.textContent('#leike-tila'));
-  tulos('kuukausi etukenttään', /^julkaistu: 2017-04$/m.test(t.md), etu(t).replace(/\n/g, ' | '));
+  // Leikkeen tekijä ja julkaisuaika tekstiin otsikkolohkon riveiksi (käyttäjän linjaus): kuukauden tarkkuus näkyy rivillä, ja
+  // etukenttään ei jää samaa tietoa.
+  tulos('leikkeen tekijä ja kuukausi tekstiin', /\n# Auttaako evoluutio ymmärtämään uskontoa\?\n\nRisto Uro\\\nhuhtikuu 2017\n\n/.test(t.md) &&
+    !/^julkaistu:/m.test(t.md) && !/^tekijä:/m.test(t.md), t.md.slice(0, 400).replace(/\n/g, ' | '));
 
   // 5b. Korvamerkki uudella sivulla: leikattu: kytkee siivouksen; tulokseen avain haettu, joten valmis teksti ei ole
   // enää merkitty.

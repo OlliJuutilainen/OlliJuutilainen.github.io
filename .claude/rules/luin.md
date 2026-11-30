@@ -314,9 +314,17 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Laitteen asetuksia (`aset.imu*`, `aset.pdf*`).
   Oletusvalinnoilla .md on tavulleen pinon teksti. Pelkkä teksti syntyy lukimen tekstistä (`tekstiksi()`), ei Markdownista.
   Merkinnät tiedostoon ovat **CriticMarkupia** (alleviivaus `{==…==}`, kirjaus perään `{>>…<<}`, kirjanmerkki `{>>kirjanmerkki<<}`; sama
-  kummassakin muodossa). Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen ensin kappaleittain
-  ja sitten koko tiedostona: älä ohita todennusta. Merkintä, jota ei voi kirjoittaa muuttamatta tekstiä tai jonka kohtaa ei löydy, menee
-  tiedoston loppuun eikä katoa. Testi `imurointi-testi.js`.
+  kummassakin muodossa). Lisäsopimukset ovat takaisinluvun ehto, älä poista: `{===…===}` tekijän `==…==`:n päällä, `{>><<}` erottaa
+  vierekkäiset kirjauksettomat, limittäinen kirjauksena `{>>Limittäinen alleviivaus: ”…”<<}`, palan reunan `=` suojataan (`\=`), paljas
+  osoite `<…>`:ksi, kun merkki osuisi sen loppuun (GFM nielaisee `=`:n ja `}`:n osoitteeseen), koodissa merkit kirjaimellisina.
+  Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen koko tiedostona (lohkojen määrän pysyessä
+  kaikki hylätyt kerralla): älä ohita todennusta. Mitä ei voi kirjoittaa, menee vaakaviivan jälkeiseen loppuosaan (`CM_LISATYT`, `CM_MUUT`,
+  `CM_ORVOT`; vanha `CM_LOPPU` luetaan yhä) eikä katoa. Tekstin omat CriticMarkupin merkit: loppuun `CM_EI`, eikä tiedostoa tuoda takaisin.
+  **Takaisinluku** (`merkitystaTekstiksi()`, `tuoMerkitty()`; Latomon `tuontiMuoto`): merkitty tiedosto tulee aina **uutena tekstinä**
+  merkintöineen tai ilman (käyttäjän päätös: ei yhdistetä olemassa oleviin merkintöihin) ja päättyy pinoon ilmoituksin kuten uusi
+  laitos. Ohjeissa ei kannusteta muokkaamaan merkintöjä muissa ohjelmissa (käyttäjän linjaus), vaan niissä sanotaan, että merkinnät
+  palaavat varmasti vain muokkaamattomasta tiedostosta ja .txt ilman muotoilua. .md ja .txt eroavat muotoilussa, merkintätapa on
+  sama: älä yhtenäistä muotoja. Testit `imurointi-testi.js` ja `takaisinluku-testi.js`.
 - `luin/kehitys/logo.js` tulostaa logon SVG:n, joka on kopioitu seitsemään sivuun (luin.html, Latomo, Latomon ohje,
   tietosuoja, palaute, tuetut sivustot, LUiN-opisto). Nimen tekstimuoto (aria-label, infolaatikko) on *LUiN.HTML*; tiedostonimet ja polut ovat `luin.html`.
   i:n piste on Lukimeen-salmiakki (`glis()`:n `ontto`): `kuvake.svg`:n mittasuhteet, kärki versaalien
@@ -532,7 +540,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Tiedot ja uusi laitos** (käyttäjän nimi, opas 7.1, `tuoPinosta()`): *Muuta metatietoja* lukitsee
   leipätekstin (merkinnät eivät saa voida irrota muualta kuin otsikkolohkosta); *Uusi laitos* antaa muokata ja kysyy
   tallennettaessa: toinen laitos merkintöineen, ilman merkintöjä vai korvaava. Merkinnät siirretään lohkot rinnastamalla
-  (`kohdista()`), ei pelkällä katkelmahaulla (se osuu naapurikappaleeseen). **Pino pysyy pinona**: laitos näkyy vain tietorivin
+  (`kohdista()`), ei pelkällä katkelmahaulla (se osuu naapurikappaleeseen). Tietojen säätö päivittää otsikkolohkon rivin, joka on
+  tekijä tai julkaisuaika sellaisenaan (`paivitaRivit()`), ja poistaa tyhjennetyn kentän rivin; muu leipäteksti pysyy lukittuna. **Pino pysyy pinona**: laitos näkyy vain tietorivin
   *2. laitos* -sanoina, ei kansioita, ryhmiä eikä erikoisvärejä (käyttäjän päätös). Testi `laitos-testi.js`. Lukutietoja ei lisätä viitteeseen pakolla (kytkin `aset.viiteLisa`, oletus pois).
 - **Luokittelu ja kellarin järjestys** (opas 2.5):
   pino pysyy omassa järjestyksessään (yllä) eikä näytä luokittelua; järjestykset ja välikortit (`li.valiots`) vain kellarin veivihyllystössä.
@@ -684,9 +693,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tasoa on luku, osio ja kohta. Luinin omat tekstit kirjoitetaan valmiiksi oikealle tasolle: lyhytjaksoinen pikaohje `###`-otsikoin.
 
 - **Käyttäjän omat konventiot menevät yleisen Markdownin edelle**: otsikkolohko (`#`, kursiivi alaotsikko, tietorivit
-  `<br>`:llä), `luku-2-1`-tunnisteet, numeroimaton `###` versaalikursiivina (`.caps`), alaviitteet sivuhuomioiksi,
+  `<br>`:llä), `luku-2-1`-tunnisteet, versaalikursiivi (`.caps`), alaviitteet sivuhuomioiksi,
   kirjallisuusluettelo `p.bib`:ksi. Lainausmerkkejä ei muuteta. Muuten noudatetaan iA Writerin protokollaa;
   Pandocin `^[…]` toimii yhä.
+- **Versaalikursiivi** (`.caps`, käyttäjän päätös): lukujen (`h2`) alla numeroimaton osio on versaali ja numeroitu kevyt kursiivi;
+  tekstissä ilman lukuja päinvastoin: numeroidut osiot ovat tekstin luvut (ohje), numeroimattomat proosan väliotsikoita (essee).
+  Kirjallisuus, Lähde ja Tekijänoikeudet eivät ole lukuja (yksi loppuotsikko ei saa kääntää tyyliä). Artikkeli (`laske`) on teksti
+  ilman lukuja. Kirjoittajan vipu on numero; käsin kirjoitettua versaalia ei tarvita. Testi `md-testi.js` (*versaali:*).
 - Linkin kohde kulkee `sallittuHref()`n läpi (verkko- ja postiosoite, suhteellinen, #): `javascript:`, `data:` ym. ovat pelkkää
   linkkitekstiä myös viitelinkin määritelmästä.
 - Lähdeviittaus- ja lyhennelinkit (opas 3.4) syntyvät md.js:n omasta päättelystä (`viittaukset()`) **vain varmalla
@@ -939,9 +952,13 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Kaunokirjallisen tekstin `teos`-kenttä on *Kokoelma* (käyttäjän sateenvarjosana, ei *novellikokoelma*).
 - Ehdotukset muuttavat tekstikenttää vain napista. Myös luurangotus (`luuranko()`, opas 7.1): hyvin merkitty teksti ei saa
   rakenne-ehdotusta (`md-testi.js` tarkistaa).
-- **Latomossa ei ole MarkDownload-tilaa** (käyttäjän päätös, koska lisäosa on Chrome Web Storessa): ei
-  kytkintä, ehdotusta, Excerpt-, validateUri- eikä leikkeen loppurivien käsittelyä. Leike siivotaan vain korvamerkistä.
-  Latomon ohjeen ja kehittäjän oppaan MarkDownload-osiot ovat vanhentuneita; käyttäjä ei halua niitä nyt korjattavan. Ohjeen alussa on huomautus *Ei tarkistettu, ei ajan tasalla*; poista vasta, kun ohje on tarkistettu.
+- **Leike tunnistetaan vain korvamerkistä `leikattu:`** (käyttäjän päätös): Latomossa ei ole muiden leiketyökalujen
+  tilaa, kytkintä eikä ehdotusta, eikä niiden pohjien jäänteitä (ote-lainaus, loppurivit) siivota tai linkkivirheitä korjata.
+  Leikkeen tekijä ja julkaisuaika kirjoitetaan runkoon otsikon alle (`nimiosivunRivit()`), kun alkulohkossa ei ole tietorivejä:
+  silloin niihin tehdyt merkinnät viedään tiedostoon paikalleen eivätkä loppuosaan.
+  Lisäosaa edeltänyttä leiketyökalua ei mainita sivuilla eikä koodissa (käyttäjän päätös). Kehittäjän opas kuvaa sitä yhä (etenkin
+  luku 7.4); käyttäjä ei halua opasta nyt korjattavan. Latomon ohjeen alussa on huomautus *Ei tarkistettu, ei ajan
+  tasalla*; poista vasta, kun ohje on tarkistettu.
 - **Postihuilu** (käyttäjän nimi: Latomossa, Luinissa ja lisäosassa; opas 2.2):
   käyttäjälle näkyvät tekstit (Postihuilu, Laatikkolause, *Soita huilua!*, *Huiluta myös merkintöjä*, i-ohje, Latomon
   *TOISEN LAITTEEN PÄÄSSÄ* ja lisäosan johdanto) ovat käyttäjän sanamuotoja: älä siloittele. Latomo ei lähetä merkintöjä
@@ -1043,7 +1060,10 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laatikkolause-testi.js [kuvakansio]`: laatikkolauseen arpoja ja Latomon Arvo.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/huiluta-testi.js [kuvakansio]`: pinon tekstin huilutus kahdella laitteella (myös `#u=`-tekstit).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/postihuilu-testi.js [kuvakansio]`: huilun geometria, `huilu.js?v=` kuvio asetuksissa, pinossa ei Postihuilua ja Soita postihuilua.
-- `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin
+  (myös tekijä- ja aikarivin päivitys).
+- `NODE_PATH=$(npm root -g) node luin/kehitys/takaisinluku-testi.js [kuvakansio]`: merkinnöin imuroitu .md ja .txt Latomon kautta
+  uudeksi tekstiksi (merkinnät tasan samoissa kohdissa, Peru, ilman merkintöjä, muokattu tiedosto, omat CriticMarkupin merkit).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/omappi-testi.js [kuvakansio]`: ö-mappi, sen linkin rengas ja kellarin otsikon kampi.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/sivustot-testi.js [kuvakansio]`: tuettujen sivustojen haku, korisuodattimet ja otsikkohaku.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/linkki-testi.js [kuvakansio]`: Lataa md, Linkitä tiedostoon ja valikkojärjestys.

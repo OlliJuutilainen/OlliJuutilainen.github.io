@@ -7,8 +7,8 @@
     kursiivista koostuva kappale on alaotsikko (.sub), muut lyhytriviset kappaleet tietoriveja
     (.meta), joissa rivinvaihdot säilyvät. Pitkäriviset kappaleet (yli 100 merkkiä) ovat jo
     leipätekstiä (verkkoleikkeen johdanto).
-  - Numeroitu otsikko (## 2. …, ### 2.1 …) saa tunnisteen luku-2 / luku-2-1. Numeroimaton
-    ###-otsikko on versaali kursiivi (.caps), tunnisteena nimestä tehty lyhenne.
+  - Numeroitu otsikko (## 2. …, ### 2.1 …) saa tunnisteen luku-2 / luku-2-1, numeroimaton nimestä tehdyn lyhenteen.
+    Versaalikursiivi (.caps): lukujen alla numeroimaton osio, ilman lukuja numeroitu osio.
   - Alaviite on iA Writerin tapaan [^…] tekstin seassa tai [^tunnus] ja määritelmä [^tunnus]: …,
     tai Pandocin tapaan ^[…] (käyttäjän päätös 22.10.2026: iA Writerin konventio on ensisijainen,
     vanha kirjoitustapa toimii yhä). Numeroitu sivuhuomio (label.fnref + input.fntoggle + span.sidenote).
@@ -78,7 +78,7 @@
   function closeBracket(s, i) { var v = parit(s).b[i]; return v === undefined ? -1 : v; }
   function closeParen(s, i) { var v = parit(s).p[i]; return v === undefined ? -1 : v; }
 
-  // Kenoviiva suojaa kaikki ASCII-välimerkit (CommonMark; MarkDownload suojaa oletuksena).
+  // Kenoviiva suojaa kaikki ASCII-välimerkit (CommonMark; leikkeissä Turndown suojaa oletuksena).
   var SUOJATTAVA = /[!-\/:-@\[-`{-~]/;
   // Vakiosivun merkki: valinnainen järjestelmän kirjain (KrV A/B), numero, valinnainen nide tai jakso (4:429) ja kirjain (327a, 1094a12).
   var RE_VSIVU = /^\{((?:[A-Za-z]{1,3}\s?)?\d{1,4}(?:[:.]\d{1,4})?[a-z]?\d{0,2})\}/;
@@ -1301,7 +1301,7 @@
   /* ---------- Lohkot ----------
      blocksOf(rivit, rivinumerot) → [{ t, ln, … }]. Tyypit: h, p, hr, bq (kids), pre, list (items:
      [{ lvl, ord, num, text, ln }]), table (rivit, tasaus), toc ({{TOC}}), sivu (+++), tyhja
-     (pelkät korostusmerkit, MarkDownload-leikkeen jäänne). */
+     (pelkät korostusmerkit, leikkeen jäänne). */
   var RE_H = /^ {0,3}#{1,6}(\s|$)/, RE_HR = /^ {0,3}([-*_])( *\1){2,} *$/, RE_BQ = /^ {0,3}>/,
     RE_OL = /^( *)(\d{1,9})([.)])(?:[ \t]+|$)/, RE_UL = /^( *)([-*+])(?:[ \t]+|$)/,
     RE_SETEXT = /^ {0,3}(=+|-{2,}) *$/, RE_TOC = /^ {0,3}\{\{TOC\}\} *$/i, RE_SIVU = /^ {0,3}\+{3} *$/,
@@ -1437,8 +1437,8 @@
 
   /* ---------- Etukenttä ----------
      --- avain: arvo --- tiedoston alussa (iA Writerin metadata, YAML-etukenttä). Avaimet pienaakkosin
-     ja yhtenäistettyinä (ALIAS): MarkDownloadin oletuspohjan source, author ja created ovat lähde, tekijä
-     ja haettu, samoin Latomon ohjeen pohjan leikattu (Latomon MarkDownload-korvamerkki). Sisennetyt
+     ja yhtenäistettyinä (ALIAS): englanninkieliset source, author ja created ovat lähde, tekijä
+     ja haettu, samoin leikattu (Latomon korvamerkki). Sisennetyt
      jatkorivit (YAML-luettelo) liitetään edelliseen arvoon. Täyttämättä jääneet pohjan muuttujat
      ({byline}) ohitetaan.
      → { meta: yhtenäistetyt avaimet, raaka: alkuperäiset avaimet pienaakkosin, body, ln: rungon ensimmäisen rivin numero } */
@@ -1457,7 +1457,7 @@
     pages: 'sivut', series: 'sarja', edition: 'painos', journal: 'teos', container: 'teos', lehti: 'teos', volume: 'numero', issue: 'numero',
     booktitle: 'teos', 'container-title': 'teos', 'publisher-location': 'paikka',
     // Luokittelu (käyttäjän pyyntö 17.11.2026): asiasanat ja ajoitus eivät kuulu viitteeseen (KENTAT), vaan lukimen
-    // kellarin veivihyllystön järjestyksiin. Obsidianin, iA Writerin ja MarkDownloadin tags käy sellaisenaan.
+    // kellarin veivihyllystön järjestyksiin. Obsidianin ja iA Writerin tags käy sellaisenaan.
     tags: 'asiasanat', tag: 'asiasanat', keywords: 'asiasanat', avainsanat: 'asiasanat', tunnisteet: 'asiasanat', asiasana: 'asiasanat'
   };
   function avain(a) { a = String(a || '').trim().toLowerCase(); return ALIAS[a] || a; }
@@ -1543,7 +1543,7 @@
   function pvmIso(p, t) {
     if (!p) return '';
     t = Math.min(p.t, t || 4);
-    // Kellonaika välilyönnillä ja pisteellä (2026-10-08 14:05): T-muotoinen aikaleima on koneen (MarkDownload), ja
+    // Kellonaika välilyönnillä ja pisteellä (2026-10-08 14:05): T-muotoinen aikaleima on koneen (leike), ja
     // Latomo ilmoittaa sen oletuksena vain kuukauden tarkkuudella.
     return p.y + (t >= 2 ? '-' + kaksi(p.m) : '') + (t >= 3 ? '-' + kaksi(p.d) : '') + (t >= 4 ? ' ' + kaksi(p.h) + ':' + kaksi(p.mi) : '');
   }
@@ -2690,6 +2690,20 @@
       if (oik.linkki) tokens.push({ t: 'p', text: 'Lisätietoja: ' + suojaaMd(oik.linkkiTeksti) + ' osoitteessa <' + oik.linkki.replace(/[<>\s]/g, encodeURIComponent) + '>', ln: oln, oik: true });
       res.oikeudet = oik;
     }
+    // Versaalikursiivi (.caps, käyttäjän päätös): lukujen (h2) alla numeroimaton osio; tekstissä ilman lukuja numeroitu osio,
+    // koska silloin osiot ovat tekstin luvut (ohje), ja numeroimattomat ovat kevyitä (essee). Kirjallisuus, Lähde ja
+    // Tekijänoikeudet eivät ole lukuja: loppuun lisätty otsikko ei saa kääntää muiden tyyliä. Lähde ja Tekijänoikeudet ovat
+    // versaaleja kuten ennen.
+    var lukuja = false;
+    for (var li = t0; li < tokens.length && !lukuja; li++) {
+      var lt = tokens[li];
+      if (lt.t !== 'h' || lt.oik || BIB.test(plain(lt.text).trim())) continue;
+      var l0 = lt.lvl === 1 ? 2 : Math.min(lt.lvl, 4), ll = lt.alas && !laske ? Math.min(l0 + 1, 4) : l0;
+      if (lt.pykala) l0 = ll = 4;
+      if (laske) ll = Math.min(l0 + 1, 4);
+      if (lt.bibLuku) ll = l0;
+      if (ll === 2) lukuja = true;
+    }
     function renderList(items, inQuote) {
       var i = 0;
       function ryhma(lvl) {
@@ -2770,7 +2784,7 @@
             // Tunnisteellisen yläotsikon (Part II, Kirja 3) alla luvut saavat alkaa alusta tai jatkua (Korsgaard: Part II alkaa luvusta 6).
             if (jaksoAlkaa && d === 0 && parts[0] === 1) prevN = 0;
             jaksoAlkaa = false;
-            // Ylemmän tason otsikko puuttuu, jos alaluku aloittaa seuraavan luvun (2.7 → 3.1 ilman 3:a; MarkDownload-leike).
+            // Ylemmän tason otsikko puuttuu, jos alaluku aloittaa seuraavan luvun (2.7 → 3.1 ilman 3:a; leike).
             var yla = d > 0 && parts[d] === 1 && parts[d - 1] === (nums[d - 1] || 0) + 1 &&
               parts.slice(0, d - 1).join('.') === nums.slice(0, d - 1).join('.');
             if (yla) {
@@ -2784,6 +2798,7 @@
             }
             nums = parts.slice();
             numTaso = lvl0 - d;
+            if (lvl === 3 && !lukuja && !inQuote) cls += ' caps';
           } else {
             // Numeroimaton otsikko numeroitujen yläpuolella aloittaa uuden numeroinnin: lexikonin jokainen hakusana (##)
             // numeroi omat väliotsikkonsa (### 1 …) alusta (käyttäjän pyyntö 4.11.2026). Saman tason numeroimaton
@@ -2791,7 +2806,7 @@
             if (numTaso && lvl0 < numTaso) { if (tn) jaksoAlkaa = true; else { nums = []; numTaso = 0; } }
             id = slug(txt);
             // Muu tunniste (Part II, a), § 12) on numero siinä missä 2.1: ei versaalikursiivia.
-            if (lvl >= 3 && !tn) cls += ' caps';
+            if (lvl >= 3 && !tn && (lukuja || inQuote || t.oik)) cls += ' caps';
           }
           id = uniq(id);
           if (BIB.test(txt)) { inBib = true; bibTaso = lvl0; } else if (inBib && lvl0 <= bibTaso || t.oik) inBib = false;
