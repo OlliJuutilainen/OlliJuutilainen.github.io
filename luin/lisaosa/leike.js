@@ -11611,9 +11611,10 @@
       // Yksittäinen satu (Grimm 053): h2 tekijänä (Jacob and Wilhelm Grimm).
       const h2k = keski.querySelector('h2');
       if (h2k) tekija = rivi(h2k.textContent);
-      const p = keski.querySelector('p');
+      // Otsakkeen tekstirivit ovat kappaleessa tai suoraan center-lohkossa (type0510a: kuvaus ja toimittaja <br>-riveinä h1:n perässä).
+      const p = keski.querySelector('p') || keski;
       if (p) {
-        const r = p.cloneNode(true); r.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+        const r = p.cloneNode(true); r.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => h.remove()); r.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
         const rivit = r.textContent.split('\n').map(rivi).filter(Boolean);
         const i = rivit.findIndex(x => /edited by|translated by/i.test(x));
         kuvaus = rivit.slice(0, i < 0 ? rivit.length : i).filter(x => !/^©/.test(x)).join(' ');
@@ -11658,7 +11659,8 @@
     el.querySelectorAll('font').forEach(x => x.replaceWith(...x.childNodes));
     el.querySelectorAll('ul, ol').forEach(l => { if (!rivi(l.textContent)) l.remove(); });
     el.querySelectorAll('hr + hr').forEach(h => h.remove());
-    while (el.firstElementChild && el.firstElementChild.tagName === 'HR') el.firstElementChild.remove();
+    // Alun viivat ja tyhjät kappaleet (<p><hr> otsakkeen jälkeen) pois.
+    while (el.firstElementChild && (el.firstElementChild.tagName === 'HR' || el.firstElementChild.tagName === 'P' && !rivi(el.firstElementChild.textContent))) el.firstElementChild.remove();
     while (el.lastElementChild && /^(HR|P)$/.test(el.lastElementChild.tagName) && !rivi(el.lastElementChild.textContent)) el.lastElementChild.remove();
     el.querySelectorAll('h2 a[name], h2 a:not([href])').forEach(a => a.replaceWith(...a.childNodes));
     kkLinkit(el, /^https?:\/\/([a-z0-9-]+\.)*pitt\.edu\//i);
