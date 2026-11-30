@@ -416,7 +416,7 @@
 
 <script src="tekstit.js?v=965ce6bf"></script>
 <script src="md.js?v=22b9cea2"></script>
-<script src="posti.js?v=a1e045d2"></script>
+<script src="posti.js?v=5dcd9dcd"></script>
 <script src="laatikkolause.js?v=29cb216a"></script>
 <script>
 (function () {
@@ -1507,10 +1507,11 @@
   });
   // ---- Postilaatikko ----
   // Laatikkolause tarkistetaan kuten Luinissa (posti.js): 24–52 merkkiä a–z, 0–9 ja -, jotta sillä voi sekä lähettää että lukea.
+  // Välilyönti on yhdysmerkki; kenttä ja toisen laitteen ohje näyttävät lauseen välilyönnein (P.valein), linkki yhdysmerkein.
   var P = window.LuinPosti;
   var lkKentta = $('#laatikko-koodi');
   function lueLS(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
-  lkKentta.value = lueLS('luin-laatikko', '') || '';
+  lkKentta.value = P.valein(lueLS('luin-laatikko', '') || '');
   var LAATIKKO_API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/luin';
   // Salakoodi oli käytössä hetken 9.11.2026 ennen kuin pitkä laatikon koodi korvasi sen.
   try { localStorage.removeItem('luin-salakoodi'); } catch (e) {}
@@ -1534,7 +1535,7 @@
     if (!ok) return ok;
     // Lukimeen-lisäosa ilman lukulistaan lisäämistä (esim. kaverin koneella): lause ei jää tämän selaimen muistiin.
     if (!lkKentta.hasAttribute('data-ei-muistia')) try { localStorage.setItem('luin-laatikko', JSON.stringify(d.k)); } catch (e) {}
-    $('#laatikko-lause').textContent = d.k;
+    $('#laatikko-lause').textContent = P.valein(d.k);
     $('#laatikko-linkki').textContent = new URL('../luin.html#l=' + d.k, location.href).href;
     return ok;
   }
@@ -1625,8 +1626,8 @@
   });
   $('#kk-laheta').addEventListener('click', lahetaKannykalle);
   lkKentta.addEventListener('input', function () { kkTila(''); paivitaLahetys(); });
-  // Pienillä kirjaimilla näkyviin, kun kentästä poistutaan (linkistä vain lause).
-  lkKentta.addEventListener('change', function () { var k = P.koodi(lkKentta.value); if (k && k !== lkKentta.value) { lkKentta.value = k; paivitaLahetys(); } });
+  // Pienillä kirjaimilla ja välilyönnein näkyviin, kun kentästä poistutaan (linkistä vain lause).
+  lkKentta.addEventListener('change', function () { var k = P.valein(P.koodi(lkKentta.value)); if (k && k !== lkKentta.value) { lkKentta.value = k; paivitaLahetys(); } });
   $('#laatikko-kysy').addEventListener('click', function () {
     var o = $('#laatikko-ohje'), auki = o.hidden;
     if (auki && !o.innerHTML) o.innerHTML = P.OHJE;
@@ -1646,7 +1647,7 @@
   }
   $('#laatikko-arvo').addEventListener('click', function () {
     arvottu = window.LuinLause.arvo();
-    lkKentta.value = arvottu.lause; kkTila(''); paivitaLahetys(); naytaArvottu();
+    lkKentta.value = P.valein(arvottu.lause); kkTila(''); paivitaLahetys(); naytaArvottu();
   });
   lkKentta.addEventListener('input', naytaArvottu);
   function kopioi(b, teksti, nimi) {

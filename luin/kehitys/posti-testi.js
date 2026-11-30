@@ -2,7 +2,7 @@
 //   NODE_PATH=$(npm root -g) node luin/kehitys/posti-testi.js [kuvakansio]
 // Kaksi laitetta (erilliset selainkontekstit, eri localStorage) ja yksi laatikko: workerin oikea koodi
 // (worker/src/index.js) muistissa olevalla KV:llä, johon sivujen kutsut reititetään. Tarkistaa: laatikkolauseen sääntö
-// (24–52 merkkiä a–z, 0–9, -; muut merkit hylätään, isot pieniksi; Luin, Lisää-kenttä, Latomo), i-ohje, Postihuilun
+// (24–52 merkkiä a–z, 0–9, -; välilyönnit yhdysmerkiksi, muut merkit hylätään, isot pieniksi; Luin, #l=, Latomo), i-ohje, Postihuilun
 // tekstit, asetusten kerrokset (lause → Huiluta myös merkintöjä → lajit), lähetys lukulistaan palattaessa, vastaanotto
 // toisessa laitteessa (alleviivaus, kirjaus, kirjanmerkki, lukukohta), poiston kulku poistomerkintänä, tekstikohtainen
 // valinta, luokittelun kulku (asiasanat, ajoitus ja käsikirjasto; uusin voittaa) ja Latomon Postihuilu (vain teksti, ei merkintöjä).
@@ -94,8 +94,8 @@ function muistiKV() {
   // Pinosta Postihuilu poistettiin 21.11.2026 (käyttäjän pyyntö); lause annetaan asetuksissa tai #l=-linkistä.
   tulos('Postihuilu: asetusten tekstit, pinossa ei kenttää', osio.ots === 'Postihuilu' && osio.rivi === 'Laatikkolause:' && osio.nappi === 'Soita huilua!' &&
     osio.teksti === 'Huilun soittaminen yhdistää kaikki valitulla laatikkolauseella varustetut pinot.' && !osio.pinossa, JSON.stringify(osio));
-  tulos('i-ohje: haarukka 24–52, muita merkkejä ei hyväksytä, esimerkit, 30 päivää', ohje.auki && /merkkihaarukka on 24–52/.test(ohje.t) &&
-    /MUITA MERKKEJÄ JA VÄLILYÖNTEJÄ EI HYVÄKSYTÄ\./.test(ohje.t) && /tori-kaffeilla-on-hemmetin-mukavaa/.test(ohje.t) &&
+  tulos('i-ohje: haarukka 24–52, välilyönti väliviivaksi, muita merkkejä ei hyväksytä, esimerkit, 30 päivää', ohje.auki && /merkkihaarukka on 24–52/.test(ohje.t) &&
+    /Välilyönti tuottaa automaattisesti väliviivan/.test(ohje.t) && /MUITA MERKKEJÄ EI HYVÄKSYTÄ\./.test(ohje.t) && /\(a\) torikaffeilla on hemmetin mukavaa TAI/.test(ohje.t) &&
     /torikaffeillaonhemmetinmukavaa/.test(ohje.t) && /kestää 30 päivää/.test(ohje.t), ohje.t.slice(0, 90));
   await a.fill('#laatikko-koodi', 'lyhytkoodi');
   await a.click('#laatikko-tallenna');
@@ -105,7 +105,7 @@ function muistiKV() {
   await a.fill('#laatikko-koodi', 'Torikaffeilla on hemmetin mukavaa.');
   await a.click('#laatikko-tallenna');
   const valit = await a.evaluate(() => ({ t: document.querySelector('#laatikko-tieto').textContent, ls: localStorage.getItem('luin-laatikko') }));
-  tulos('Luin: välilyönnit ja välimerkit hylätään', /Ei kelpaa: välilyönti, ”\.”\.$/.test(valit.t) && valit.ls === null, valit.t);
+  tulos('Luin: välimerkit hylätään, välilyönnit eivät', /Ei kelpaa: ”\.”\.$/.test(valit.t) && valit.ls === null, valit.t);
   await a.fill('#laatikko-koodi', 'Torikaffeillaönhemmetinmukavaa');
   await a.click('#laatikko-tallenna');
   const aakk = await a.evaluate(() => document.querySelector('#laatikko-tieto').textContent);
@@ -158,8 +158,8 @@ function muistiKV() {
   await b.goto(OSOITE + 'luin.html');
   tulos('B: ilman lausetta ei Soita postihuilua', !(await b.isVisible('#soita-postihuilua')));
   await b.goto(OSOITE + 'luin.html#l=' + encodeURIComponent('torikaffeilla on hemmetin mukavaa'));
-  await b.waitForFunction(() => /Ei kelpaa/.test(document.querySelector('#viesti').textContent));
-  tulos('B: #l= hylkää välilyönnit', (await LS(b, 'luin-laatikko')) === null);
+  await b.waitForFunction(() => /käytössä|Ei kelpaa/.test(document.querySelector('#viesti').textContent));
+  tulos('B: #l= tekee välilyönneistä yhdysmerkit', (await LS(b, 'luin-laatikko')) === 'torikaffeilla-on-hemmetin-mukavaa', await LS(b, 'luin-laatikko'));
   await b.goto(OSOITE + 'luin.html#l=' + encodeURIComponent('TORIKAFFEILLAonhemmetinmukavaa'));
   await b.waitForFunction(() => /teksti|käytössä/.test(document.querySelector('#viesti').textContent));
   const viestiB = await b.evaluate(() => document.querySelector('#viesti').textContent);
@@ -283,18 +283,24 @@ function muistiKV() {
   tulos('Latomo: lyhyt lause ei kelpaa', /vähintään 24 merkkiä \(nyt 11\)/.test(lat1.v) && lat1.nappi, lat1.v);
   await a.click('#laatikko-kysy');
   const lat2 = await a.evaluate(() => document.querySelector('#laatikko-ohje').textContent);
-  tulos('Latomo: i-ohje', /merkkihaarukka on 24–52/.test(lat2) && /tori-kaffeilla-on-hemmetin-mukavaa/.test(lat2) && /kestää 30 päivää/.test(lat2));
+  tulos('Latomo: i-ohje', /merkkihaarukka on 24–52/.test(lat2) && /Välilyönti tuottaa automaattisesti väliviivan/.test(lat2) &&
+    /\(a\) torikaffeilla on hemmetin mukavaa TAI/.test(lat2) && /kestää 30 päivää/.test(lat2));
   await a.fill('#laatikko-koodi', 'Torikaffeilla on hemmetin MUKAVAA');
-  const latV = await a.evaluate(() => ({ v: document.querySelector('#laatikko-virhe').textContent, nappi: document.querySelector('#kk-laheta').disabled }));
-  tulos('Latomo: välilyönnit hylätään', /Ei kelpaa: välilyönti\.$/.test(latV.v) && latV.nappi, latV.v);
+  const latV = await a.evaluate(() => ({ v: document.querySelector('#laatikko-virhe').textContent, nappi: document.querySelector('#kk-laheta').disabled,
+    lause: document.querySelector('#laatikko-lause').textContent, linkki: document.querySelector('#laatikko-linkki').textContent }));
+  tulos('Latomo: välilyönnit kelpaavat, ohjeessa välilyönnein, linkissä yhdysmerkein', !latV.nappi && latV.lause === 'torikaffeilla on hemmetin mukavaa' &&
+    /luin\.html#l=torikaffeilla-on-hemmetin-mukavaa$/.test(latV.linkki), JSON.stringify(latV));
+  await a.fill('#laatikko-koodi', 'Torikaffeilla on hemmetin mukavaa!');
+  const latH = await a.evaluate(() => ({ v: document.querySelector('#laatikko-virhe').textContent, nappi: document.querySelector('#kk-laheta').disabled }));
+  tulos('Latomo: välimerkki hylätään', /Ei kelpaa: ”!”\.$/.test(latH.v) && latH.nappi, latH.v);
   const LAUSE2 = 'tori-kaffeilla-on-hemmetin-mukavaa';
   await a.fill('#laatikko-koodi', 'Tori-Kaffeilla-on-hemmetin-MUKAVAA');
   const lat3 = await a.evaluate(() => ({ nappi: document.querySelector('#kk-laheta').disabled, lause: document.querySelector('#laatikko-lause').textContent,
     linkki: document.querySelector('#laatikko-linkki').textContent, ohje: document.querySelector('#laatikko-ohje-linkki').textContent.replace(/\s+/g, ' ').trim(),
     nakyy: !document.querySelector('#laatikko-ohje-linkki').hidden }));
-  tulos('Latomo: yhdysmerkillinen lause kelpaa, toisen laitteen ohje ja linkki', !lat3.nappi && lat3.nakyy && lat3.lause === LAUSE2 &&
+  tulos('Latomo: yhdysmerkillinen lause kelpaa, toisen laitteen ohje ja linkki', !lat3.nappi && lat3.nakyy && lat3.lause === 'tori kaffeilla on hemmetin mukavaa' &&
     new RegExp('luin\\.html#l=' + LAUSE2 + '$').test(lat3.linkki) && /^TOISEN LAITTEEN PÄÄSSÄ: Teksti kotiutuu/.test(lat3.ohje) &&
-    /ollessa tori-kaffeilla-on-hemmetin-mukavaa tai kopioimalla/.test(lat3.ohje) && /VAROITUS: Huilu lumoaa/.test(lat3.ohje), JSON.stringify(lat3));
+    /ollessa tori kaffeilla on hemmetin mukavaa tai kopioimalla/.test(lat3.ohje) && /VAROITUS: Huilu lumoaa/.test(lat3.ohje), JSON.stringify(lat3));
   if (KUVAT) await a.locator('#laatikko').screenshot({ path: path.join(KUVAT, 'posti-latomo.png') });
   await a.click('#kk-laheta');
   await a.waitForFunction(() => /^Ladottu postitettavaksi|ei onnistunut/.test(document.querySelector('#kk-tila').textContent + document.querySelector('#kk-virhe').textContent));

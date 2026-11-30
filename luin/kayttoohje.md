@@ -670,11 +670,12 @@ Laatikkolause on postilaatikon avain: vain sen tietävä pääsee lukemaan laati
 
 - 24–52 merkkiä,
 - pieniä kirjaimia a–z ilman ääkkösiä, halutessa myös yhdysmerkkejä (-) ja numeroita,
-- isot kirjaimet luetaan pieniksi; muita merkkejä ja välilyöntejä ei hyväksytä.
+- välilyönti tuottaa automaattisesti yhdysmerkin, joten yhdysmerkkejä ei tarvitse kirjoittaa itse,
+- isot kirjaimet luetaan pieniksi; muita merkkejä ei hyväksytä.
 
-Hyvä laatikkolause on sekä erikoinen että mieleenpainuva. Esimerkiksi *Torikaffeilla on hemmetin mukavaa* → `tori-kaffeilla-on-hemmetin-mukavaa`. Yhdysmerkit auttavat hahmottamaan lauseen ja huomaamaan virhelyönnit.
+Hyvä laatikkolause on sekä erikoinen että mieleenpainuva. Esimerkiksi *Torikaffeilla on hemmetin mukavaa* → `torikaffeilla on hemmetin mukavaa`. Sanavälit auttavat hahmottamaan lauseen ja huomaamaan virhelyönnit.
 
-Nappi *Arvo* ehdottaa arvottua, muistettavaa lausetta, kuten `uninen-merimies-paistaa-17-lettua-saunassa`. Arvottu lause ei ole vielä käytössä; se otetaan käyttöön soittamalla huilua. Lauseen ohje on myös asetuksissa i-napin takana.
+Nappi *Arvo* ehdottaa arvottua, muistettavaa lausetta, kuten `uninen merimies paistaa 17 lettua saunassa`. Arvottu lause ei ole vielä käytössä; se otetaan käyttöön soittamalla huilua. Lauseen ohje on myös asetuksissa i-napin takana.
 
 ### 9.2 Soita huilua ja Soita postihuilua
 

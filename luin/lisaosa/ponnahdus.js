@@ -27,13 +27,14 @@ let leike = null, arvottu = null, tab = null;
 const PS_ISO = 60000;
 let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin = null;
 
-// Sama kuin luin/posti.js: koodi() ja koodiVirhe().
+// Sama kuin luin/posti.js: koodi(), valein() ja koodiVirhe().
 function koodi(s) {
   s = String(s || '').trim();
   const m = /^https?:\/\/\S*#l=([^&\s]*)$/i.exec(s);
   if (m) { try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } }
-  return s.trim().toLowerCase();
+  return s.trim().toLowerCase().replace(/\s+/g, '-');
 }
+function valein(k) { return String(k || '').replace(/([^-])-(?=[^-])/g, '$1 '); }
 function koodiVirhe(k) {
   if (!k) return 'Anna laatikkolause.';
   const vaarat = [];
@@ -41,7 +42,7 @@ function koodiVirhe(k) {
     c = /\s/.test(c) ? 'välilyönti' : '”' + c + '”';
     if (!vaarat.includes(c)) vaarat.push(c);
   });
-  if (vaarat.length) return 'Laatikkolauseessa saa olla vain kirjaimia a–z, numeroita ja yhdysmerkkejä (-). Ei kelpaa: ' + vaarat.join(', ') + '.';
+  if (vaarat.length) return 'Laatikkolauseessa saa olla vain kirjaimia a–z, numeroita, yhdysmerkkejä (-) ja välilyöntejä. Ei kelpaa: ' + vaarat.join(', ') + '.';
   if (k.length < 24) return 'Laatikkolauseessa on oltava vähintään 24 merkkiä (nyt ' + k.length + ').';
   if (k.length > 52) return 'Laatikkolauseessa voi olla enintään 52 merkkiä (nyt ' + k.length + ').';
   return '';
@@ -176,7 +177,7 @@ async function aloita() {
     api.storage.local.set({ lisat: auki });
   });
   if (posti) {
-    $('koodi').value = posti.k || '';
+    $('koodi').value = valein(posti.k || '');
     // Ennen 10.11.2026 valinta oli Älä avaa nyt (alaAvaa) ja Postihuilu Lähetä postina (on).
     $('heti').checked = 'heti' in posti ? !!posti.heti : !posti.alaAvaa;
     if (posti.on) { $('posti-osa').hidden = false; $('postihuilu').setAttribute('aria-expanded', 'true'); }
@@ -188,9 +189,9 @@ async function aloita() {
     if (auki && !$('koodi').value) $('koodi').focus();
   });
   $('heti').addEventListener('change', muista);
-  $('arvo').addEventListener('click', () => { arvottu = globalThis.LuinLause.arvo(); $('koodi').value = arvottu.lause; muista(); nayta(); });
+  $('arvo').addEventListener('click', () => { arvottu = globalThis.LuinLause.arvo(); $('koodi').value = valein(arvottu.lause); muista(); nayta(); });
   $('koodi').addEventListener('input', () => { muista(); nayta(); });
-  $('koodi').addEventListener('change', () => { const k = koodi($('koodi').value); if (k) $('koodi').value = k; muista(); nayta(); });
+  $('koodi').addEventListener('change', () => { const k = valein(koodi($('koodi').value)); if (k) $('koodi').value = k; muista(); nayta(); });
   $('koodi').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('soita').disabled) $('soita').click(); });
   $('kysy').addEventListener('click', function () {
     const auki = $('ohje').hidden;

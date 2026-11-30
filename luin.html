@@ -1984,7 +1984,7 @@
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
 <script src="luin/md.js?v=22b9cea2"></script>
-<script src="luin/posti.js?v=a1e045d2"></script>
+<script src="luin/posti.js?v=5dcd9dcd"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
 <script src="luin/sanaselitys.js?v=4ea3cea5"></script>
@@ -3627,7 +3627,8 @@
     }
     piirraPosti();
   }
-  // Laatikkolauseen kentät: uuden lauseen on oltava 24–52 merkkiä a–z, 0–9 ja - (posti.js).
+  // Laatikkolauseen kentät: uuden lauseen on oltava 24–52 merkkiä a–z, 0–9 ja - (posti.js). Välilyönti on yhdysmerkki, ja
+  // kenttä näyttää lauseen välilyönnein (P.valein), jotta yhdysmerkkejä ei luulla pakollisiksi.
   function koodiTieto(k) {
     return k && k.length < P.MIN ? 'Nykyinen laatikkolause on lyhyt (' + k.length + ' merkkiä): sillä voi vain lukea. Vaihda vähintään ' +
       P.MIN + ' merkin lauseeseen, niin voit myös lähettää.' : '';
@@ -3652,7 +3653,7 @@
     if (!raaka.trim()) { LS.del('luin-laatikko'); tieto.textContent = 'Laatikkolause poistettu. Pino ei hae postilaatikosta.'; piirraPosti(); return; }
     var virhe = P.koodiVirhe(k);
     if (virhe) { tieto.textContent = virhe; return; }
-    LS.set('luin-laatikko', k); $('#laatikko-koodi').value = k;
+    LS.set('luin-laatikko', k); $('#laatikko-koodi').value = P.valein(k);
     soitaHuilua($('#huilulohko-aset'));
     tieto.textContent = 'Haetaan…'; piirraPosti();
     haeLaatikko(true).then(function (r) {
@@ -3675,7 +3676,7 @@
   }
   $('#laatikko-arvo').addEventListener('click', function () {
     arvottu = window.LuinLause.arvo();
-    $('#laatikko-koodi').value = arvottu.lause; $('#laatikko-tieto').textContent = ''; naytaArvottu();
+    $('#laatikko-koodi').value = P.valein(arvottu.lause); $('#laatikko-tieto').textContent = ''; naytaArvottu();
   });
   $('#laatikko-koodi').addEventListener('input', naytaArvottu);
   $('#laatikko-kysy').addEventListener('click', function () {
@@ -5883,7 +5884,7 @@
     $('#lomitus-rivi').hidden = !(nyt && nyt.doc.lomitettu);
     $('#raskas-tieto').hidden = !raskas();
     $('#laatikko-osio').open = false;
-    $('#laatikko-koodi').value = laatikonKoodi(); $('#laatikko-tieto').textContent = koodiTieto(laatikonKoodi());
+    $('#laatikko-koodi').value = P.valein(laatikonKoodi()); $('#laatikko-tieto').textContent = koodiTieto(laatikonKoodi());
     $('#laatikko-arvottu').hidden = true;
     $('#laatikko-ohje').hidden = true; $('#laatikko-kysy').setAttribute('aria-expanded', 'false');
     piirraPosti();

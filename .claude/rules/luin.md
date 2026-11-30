@@ -986,8 +986,11 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   koodi (≥ 24 merkkiä) on itse avain**: ei salaisuutta workeriin eikä Päätettä uudelle käyttäjälle,
   laatikolle tai laitteelle (salakoodi workeria kohti ei skaalaudu).
   **Uusi laatikkolause on aina 24–52 merkkiä** (käyttäjän päätös; lauseella on voitava sekä lähettää että lukea),
-  **vain a–z, 0–9 ja `-`** (käyttäjän päätös): isot kirjaimet luetaan pieniksi, muut merkit hylätään eikä niitä
-  siistitä pois. Sääntö ja ohje ovat `luin/posti.js`:ssä, lisäosassa kopiona: muuta yhdessä. Vanha lyhyt koodi toimii vain lukemiseen. Kirjoitukset kulkevat Durable Objectin laskurin `LuinRaja`
+  **vain a–z, 0–9 ja `-`** (käyttäjän päätös): isot kirjaimet luetaan pieniksi, **välilyönti (jaksokin) on yhdysmerkki**,
+  muut merkit hylätään eikä niitä siistitä pois. **Kenttä näyttää lauseen välilyönnein** (`P.valein()`: Arvo, tallennettu
+  lause, Latomon *TOISEN LAITTEEN PÄÄSSÄ*; käyttäjän päätös: muuten yhdysmerkit luullaan pakollisiksi); linkki ja ilmoitukset
+  yhdysmerkein. `valein()` muuttaa vain yksittäisen yhdysmerkin kahden muun merkin välissä, jotta `koodi(valein(k)) === k`.
+  Sääntö ja ohje ovat `luin/posti.js`:ssä, lisäosassa kopiona: muuta yhdessä. Vanha lyhyt koodi toimii vain lukemiseen. Kirjoitukset kulkevat Durable Objectin laskurin `LuinRaja`
   kautta (`LUIN_LASKURI`, `wrangler.toml`): 20 POSTia minuutissa osoitetta kohti ja 500 KV-kirjoitusta UTC-päivässä. Älä palauta
   Cloudflaren ratelimit-sidontaa tai isolaatin muistia: kumpikaan ei rajoita. Koodia ei kirjoiteta repoon.
   Worker hylkää merkintäpaketin ilman `v: 1`:tä ja pyynnön, jossa on sekä teksti että merkinnät; laatikon listaus on 1000 avainta.
