@@ -3927,11 +3927,11 @@
      Tiedoston voi tuoda latomon kautta takaisin uudeksi tekstiksi merkintöineen (merkitystaTekstiksi()), joten muoto on
      yksiselitteinen: kirjauksettoman alleviivauksen perään tyhjä kirjaus {>><<}, kun seuraava alkaa heti (muuten palat
      yhdistyisivät), limittäinen alleviivaus kirjauksena omaan loppukohtaansa, ja tekstin oma korostus alleviivattuna
-     {===…===}. Loppuosa: Luinin lisäämät kohdat (otsikkolohko, Lähde, Tekijänoikeudet), kohdat, joihin merkintää ei voinut
+     {===…===}. Loppuosa: lukimen lisäämät kohdat (otsikkolohko, Lähde, Tekijänoikeudet), kohdat, joihin merkintää ei voinut
      kirjoittaa, ja merkinnät, joiden kohtaa ei löydy. Jos lähteessä on jo CriticMarkupin merkkejä, loppuosa sanoo, ettei
      merkintöjä voi lukea takaisin. */
   var CM_KM = '{>>kirjanmerkki<<}', CM_LOPPU = 'Merkinnät, joita ei voitu sijoittaa tekstiin', CM_TYHJA = '{>><<}';
-  var CM_LISATYT = 'Merkinnät Luinin lisäämissä kohdissa', CM_LISATYT0 = 'Merkinnät lukimen lisäämissä kohdissa', CM_MUUT = 'Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa',
+  var CM_LISATYT = 'Merkinnät lukimen lisäämissä kohdissa', CM_LISATYT0 = 'Merkinnät Luinin lisäämissä kohdissa', CM_MUUT = 'Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa',
     CM_ORVOT = 'Merkinnät, joiden kohtaa ei löydy', CM_LIMIT = 'Limittäinen alleviivaus: ',
     CM_EI = 'Tekstissä on jo omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda tästä tiedostosta takaisin.',
     CM_OMAT = 'Tekstin omat CriticMarkupin merkit, eivät merkintöjä: ';
@@ -3994,7 +3994,7 @@
       if (m.lkm.al) osat.push(lkm(m.lkm.al, 'alleviivaus', 'alleviivausta'));
       if (m.lkm.ki) osat.push(lkm(m.lkm.ki, 'kirjaus', 'kirjausta'));
       if (m.lkm.km) osat.push(lkm(m.lkm.km, 'kirjanmerkki', 'kirjanmerkkiä'));
-      if (r.lisatyt) loppu.push(r.lisatyt + ' Luinin lisäämissä kohdissa');
+      if (r.lisatyt) loppu.push(r.lisatyt + ' lukimen lisäämissä kohdissa');
       if (r.muut) loppu.push(r.muut + ' kohdissa, joihin niitä ei voinut kirjoittaa');
       if (r.orvot) loppu.push(r.orvot + ' ilman kohtaa');
       kuittaus = osat.length ? 'merkinnät: ' + osat.join(', ') + (loppu.length ? '; tiedoston lopussa ' + loppu.join(', ') : '') +
