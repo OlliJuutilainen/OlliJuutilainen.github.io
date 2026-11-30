@@ -6293,6 +6293,16 @@
       else x.replaceWith(em);
     });
     let n = 0;
+    // Kappaleiden välissä oleva viitemerkki (THEM00073: </p><sup class="note">[Editorial Note 1]</sup><p>) edellisen kappaleen
+    // loppuun, ettei se jää omaksi kappaleekseen.
+    const paikalle = (x, m) => {
+      const ed = x.parentElement && x.parentElement.tagName === 'DIV' ? x.previousElementSibling : null;
+      if (!ed || ed.tagName !== 'P' || !rivi(ed.textContent)) return x.replaceWith(m);
+      const vika = ed.lastChild;
+      if (vika && vika.nodeType === 3) vika.nodeValue = vika.nodeValue.replace(/\s+$/, '');
+      x.remove();
+      ed.append(m);
+    };
     el.querySelectorAll('sup.note').forEach(sup => {
       // Toimittajan viite: sup#ed1-ref → div#ed1.
       const id = (/^((?:n|ed)\d+)-ref$/.exec(sup.id || '') || [])[1];
@@ -6306,7 +6316,7 @@
       const ulko = sup.parentElement;
       if (ulko && ulko.tagName === 'SUP' && ulko.childNodes.length === 2 && ulko.firstChild.nodeType === 3) {
         const m = rivi(ulko.firstChild.textContent), tunnus = 'np' + (++n);
-        ulko.replaceWith(merkki(tunnus));
+        paikalle(ulko, merkki(tunnus));
         // Merkki viitteen alkuun, jos viite ei jo ala sillä (THEM00054: n35).
         maar.push(maaritelma(tunnus, !m || teksti.startsWith(m) ? teksti : m + ' ' + teksti));
         return;
@@ -6314,7 +6324,7 @@
       const ed = sup.previousSibling;
       if (ed && ed.nodeName === 'SUP' && rivi(ed.textContent) && teksti.startsWith(rivi(ed.textContent))) ed.remove();
       const tunnus = 'np' + (++n);
-      sup.replaceWith(merkki(tunnus));
+      paikalle(sup, merkki(tunnus));
       maar.push(maaritelma(tunnus, teksti));
     });
     el.querySelectorAll('span').forEach(x => x.replaceWith(...x.childNodes));
