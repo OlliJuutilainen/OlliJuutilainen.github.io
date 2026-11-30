@@ -13529,7 +13529,10 @@
           const tun = kohde ? viite(kohde) : '';
           if (!tun) return [];
           const s = paikka(tun);
-          if (/^\s*(?:\[\[)?\s*#\d+[a-z]?†/.test(kohde.textContent)) s.dataset.tikari = '1';
+          // Vanhan lähteen merkki *), **) tai †) huomautuksen alussa ja tekstissä merkin perässä: pois kummastakin (skViite).
+          const vanha = /^\s*(?:\[\[)?\s*#\d+[a-z]?\.?\s*([*†]{1,4}\))/.exec(kohde.textContent);
+          if (vanha) s.dataset.vanha = vanha[1];
+          else if (/^\s*(?:\[\[)?\s*#\d+[a-z]?†/.test(kohde.textContent)) s.dataset.tikari = '1';
           return [s];
         }
         if (t === 'hi' || /^(SUP|SUB|KA|SMALLCAPS)$/.test(t)) {
@@ -13556,8 +13559,11 @@
     const el = document.createElement('div');
     const rivit = [], lonnrot = [];
     const SIVUUTA = /^(contents|blank|print1|print2)$/;
-    let saeN = 0, otsikkoMerkit = '', runoja = 0, kohtia = 0;
+    let saeN = 0, otsikkoMerkit = '', runoja = 0, kohtia = 0, skV = 0;
     const saeNro = /^\s*(\d{1,4})(?:\.\s*|\s+)/;
+    // SKVR ilman VNSUP-merkintöjä (inkeriläinen tarkekirjoitus): joka viidennen säkeen numero on säkeen alun tekstiä (5 vassa …).
+    // Vain, kun numero on viidellä jaollinen ja osuu säkeiden (rend V) laskuun: muuten se on säkeen sana (100 laian lainehella).
+    const skVapaaNro = o.skvr && ![...X.getElementsByTagNameNS('*', 'hi')].some(h => h.getAttribute('rend') === 'VNSUP');
     const sae = l => {
       const s = document.createElement('span');
       // Kantelettaren numeroitu säe: <l rend="number"><hi rend="emph">5</hi> Väinämöisen …</l>.
@@ -13566,6 +13572,18 @@
         || o.skvr && [...l.children].find(c => ln(c) === 'hi' && c.getAttribute('rend') === 'VNSUP' && rivi(c.textContent));
       s.append(...lapset(l).filter(c => c !== nroEl).flatMap(inline));
       saeN++;
+      if (skVapaaNro && /(^|\s)V(\s|$)/.test(l.getAttribute('rend') || '')) {
+        skV++;
+        const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+        let x = w.nextNode();
+        while (x && !rivi(x.nodeValue)) x = w.nextNode();
+        const m = x && /^\s*(\d{1,4})\s+(?=\D)/.exec(x.nodeValue);
+        if (m && +m[1] % 5 === 0 && Math.abs(+m[1] - skV) <= 2) {
+          x.nodeValue = x.nodeValue.slice(m[0].length);
+          const sup = document.createElement('sup'); sup.textContent = m[1];
+          s.insertBefore(document.createTextNode(' '), s.firstChild); s.insertBefore(sup, s.firstChild); kohtia++;
+        }
+      }
       if (nroEl) {
         const x = s.firstChild;
         if (x && x.nodeType === 3) x.nodeValue = x.nodeValue.replace(/^\s+/, '');
@@ -13829,6 +13847,16 @@
       x = x && x.nextSibling;
       if (x && x.nodeType === 3 && /^†/.test(x.nodeValue)) x.nodeValue = x.nodeValue.slice(1);
     });
+    if (o.skvr) el.querySelectorAll('span[data-vanha]').forEach(s => {
+      let x = s;
+      while (x && !x.nextSibling && x.parentNode && x.parentNode !== el && x.parentNode.nodeName !== 'P') x = x.parentNode;
+      x = x && x.nextSibling;
+      if (!x || x.nodeType !== 3 || !x.nodeValue.startsWith(s.dataset.vanha)) return;
+      x.nodeValue = x.nodeValue.slice(s.dataset.vanha.length);
+      // Painetun merkin edellä ollut väli (jatsakassa **)) pois alaviitteen merkin edeltä.
+      const e = s.previousSibling;
+      if (e && e.nodeType === 3) e.nodeValue = e.nodeValue.replace(/[ \t]+$/, '');
+    });
     if (o.skvr) skKorostukset(el);
     el.querySelectorAll('span[data-v]').forEach(s => s.replaceWith(merkki(s.dataset.v)));
     el.querySelectorAll('span').forEach(s => s.replaceWith(...s.childNodes));
@@ -13915,7 +13943,9 @@
     const w = k.ownerDocument.createTreeWalker(k, NodeFilter.SHOW_TEXT);
     for (let x = w.nextNode(); x; x = w.nextNode()) {
       if (!rivi(x.nodeValue)) continue;
-      x.nodeValue = x.nodeValue.replace(/^(\s*\[\[)?\s*#\d+(?:[a-z](?=[\s†*]))?\.?[ \t]*/, '$1');
+      const ilman = x.nodeValue.replace(/^(\s*\[\[)?\s*#\d+(?:[a-z](?=[\s†*]))?\.?[ \t]*/, '$1');
+      // Vanhan lähteen merkki (#2*) Minä …) pois: alaviitteen merkki korvaa sen.
+      x.nodeValue = ilman !== x.nodeValue ? ilman.replace(/^(\s*\[\[)?[*†]{1,4}\)[ \t]*/, '$1') : ilman;
       break;
     }
     return k;
