@@ -236,10 +236,12 @@ Kellarin veivihyllystön tekstejä voi avata, valita ja käsitellä kuten pinoss
 
 Nimikkeen valikon HYLLYTYKSESSÄ ovat kellarin veivihyllystössä:
 
+- **Nosta käsikirjastoon** (ylimpänä).
 - **Poimi pinoon** nostaa tekstin takaisin pinon kärkeen (pölyttyneen pinon pohjalle).
 - **Laita ö-mappiin** siirtää tekstin vielä syvemmälle (vahvistus *Laitetaanko mappiin ö?*, *Jöö* tai *Öö ei*).
-- **Nosta käsikirjastoon**.
-- **Anna pölyyntyä** tai **Puhalla pölyt** ja **Poista**.
+- **Poista**.
+
+Pölyvalintoja kellarin veivihyllystössä ei ole: pölyttynyt teksti on pölyinen, kunnes se poimitaan pinoon.
 
 Teksti palaa pinoon myös, jos se lähetetään uudelleen postihuilulla tai latomosta. Takaisin pinoon pääsee logosta tai vasemman alakulman linkistä *pino*. Oikeassa alakulmassa on linkki *ö-mappi*, kun siellä on jotain.
 
@@ -293,11 +295,11 @@ Käsikirjan HYLLYTYKSESSÄ ovat *Poimi pinoon*, *Laita ö-mappiin* ja *Irrota k�
 
 Ö-mappi on kellarin veivihyllystön alla: paikka teksteille, joita et halua enää nähdä mutta et raaski poistaa. Sen otsikko on *Mappi ö*. Ö-mapin tekstit eivät näy pinossa eivätkä kellarin veivihyllystössä.
 
-Ö-mappiin pääsee kellarin veivihyllystön oikean alakulman linkistä *ö-mappi*, joka näkyy, kun siellä on jotain. Ö-mapin HYLLYTYKSESSÄ ovat *Poimi kellarin veivihyllystöön*, joka tuo tekstin takaisin, ja *Poimi käsikirjastoon*. Ö-mapista pääsee pinoon logosta ja kellarin veivihyllystöön vasemman alakulman linkistä *kellarin veivihyllystö*.
+Ö-mappiin pääsee kellarin veivihyllystön oikean alakulman linkistä *ö-mappi*, joka näkyy, kun siellä on jotain. Ö-mapin HYLLYTYKSESSÄ ovat *Poimi kellarin veivihyllystöön*, joka tuo tekstin takaisin, ja *Poimi käsikirjastoon*; pölyvalintoja ei ole. Ö-mapista pääsee pinoon logosta ja kellarin veivihyllystöön vasemman alakulman linkistä *kellarin veivihyllystö*.
 
 ### 4.7 Pöly
 
-*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy kellarin veivihyllystöön, ö-mappiin tai takaisin pinoon; se lähtee vain puhaltamalla (*Puhalla pölyt*) ja käsikirjastoon siirtyessä. Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
+*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy kellarin veivihyllystöön, ö-mappiin tai takaisin pinoon; pölyvalinnat (*Anna pölyyntyä*, *Puhalla pölyt*) ovat vain pinossa, joten pölyn saa pois vain pinossa puhaltamalla; se lähtee myös käsikirjastoon siirtyessä. Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
 
 ### 4.8 Poistaminen
 

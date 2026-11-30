@@ -516,11 +516,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (`vieMerkPinosta()`: laatikko otsikolla *Vie merkinnät tekstitiedostoon*, asetusten viennin valinnat `aset.vieAl` ym. ilman
   asetusten pitkää selitystä, tiedosto kuten tekstin oma vienti, `merkinnatTekstista()`), *Huiluta laatikkoon*. SISUSTUS: *Luokittele*, *Muuta metatietoja*, *Lado uusi laitos*. HYLLYTYS (`luinKohdat()`, sijainnin mukaan, käyttäjän nimet):
   pinossa *Hyllytä* (pino valuu kellariin itsestään, eikä nimi saa vihjata, että käyttäjän pitäisi siivota; vahvistus *Oletko aivan hylly?*,
-  *Olen* / *En*, sama monelle tekstille) ja *Vie käsikirjastoon*; kellarin veivihyllystössä *Poimi pinoon*, *Laita ö-mappiin* ja *Nosta käsikirjastoon*;
-  käsikirjalle *Poimi pinoon*, *Laita ö-mappiin* ja *Irrota käsikirjastosta* (käyttäjän päätös; ULOSTUS ja SISUSTUS kuten muilla);
+  *Olen* / *En*, sama monelle tekstille) ja *Vie käsikirjastoon*; kellarin veivihyllystössä *Nosta käsikirjastoon*, *Poimi pinoon* ja *Laita ö-mappiin* (tässä järjestyksessä, käyttäjän päätös);
+  käsikirjalle *Irrota käsikirjastosta*, *Poimi pinoon* ja *Laita ö-mappiin* (käyttäjän päätös; ULOSTUS ja SISUSTUS kuten muilla);
   ö-mapissa *Poimi kellarin veivihyllystöön* ja *Poimi käsikirjastoon*; sekavalinnalle *Siirrä käsikirjastoon* (`kkSana()`; käsikirjaston
   vahvistusnappi on sama kuin valikon kohta, kysymys *Viedäänkö/Nostetaanko/Poimitaanko/Siirretäänkö/Irrotetaanko*), käsikirjoja ja muita
-  sekoittavalle ei käsikirjaston kohtaa (Luokittele hoitaa); kaikissa näkymissä *Anna pölyyntyä* / *Puhalla pölyt* (alla), paitsi käsikirjalle;
+  sekoittavalle ei käsikirjaston kohtaa (Luokittele hoitaa); *Anna pölyyntyä* / *Puhalla pölyt* (alla) vain pinossa;
   alimpana aina punainen *Poista* (ei *Poista ö-mapista* tms.). Valintojen tekstit isolla alkukirjaimella ja ilman
   loppupistettä. Alavalikko ei avaudu vasemmalle (käyttäjän
   päätös): pääkohtien oikealle samaan laatikkoon (`.rinn`, aukko väliviivassa avoimen kohdalla, hiirellä avaus viipymällä), kun se mahtuu
@@ -531,7 +531,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   hiiren todellista liikettä (`porrasLukko`). Kaikki on `#pop`issa, joten ulkoklikkaus ja mahtuminen ovat yhteiset. Testi `porras-testi.js`;
   muut testit avaavat pääkohdan `porras-apu.js`:n `avaaOsa()`lla.
 - **Pöly** (*Anna pölyyntyä*, käänteinen *Puhalla pölyt*; käyttäjän nimet): nimike hyvin himmeänä (`e.merkLuettu`, `li.luettu-merk`,
-  `--viiva`; vanhat nimet) kaikissa näkymissä. Pöly säilyy siirroissa kellariin, ö-mappiin ja pinoon (`pinoonTuli()` ei poista sitä;
+  `--viiva`; vanhat nimet) kaikissa näkymissä, mutta pölyvalinnat vain pinossa (käyttäjän päätös: kellarin veivihyllystöstä ja ö-mapista ei pääse pölystä, ulos vain pinoon, jossa pölyttää tai puhaltaa vapaasti; ö-mapista kellariin siirto ei pyyhi pölyä). Pöly säilyy siirroissa kellariin, ö-mappiin ja pinoon (`pinoonTuli()` ei poista sitä;
   käyttäjän päätös) ja lähtee vain puhaltamalla ja käsikirjastoon siirtyessä (myös merkintäpostin luokittelusta, `posti.js`
   `yhdistaLk()`, ja latauksessa jääneenä): käsikirjalla ei ole pölyä eikä pölykohtaa (käyttäjän päätös). Tusinan ja kellarin
   järjestykseen se ei vaikuta.

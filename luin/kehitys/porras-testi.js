@@ -5,7 +5,7 @@
 // laatikon leveys ei muutu alavalikkoa vaihdettaessa, aukko väliviivassa, hiirellä viipymäavaus), napin yllä avautunut kasvaa ylöspäin
 // pääkohtien pysyessä; 1280 px:n ikkunassa pitkäkin alavalikko mahtuu oikealle; ilman tilaa napin oikealla sisäkkäin, ei koskaan
 // vasemmalle; nuoli aina oikealla; kapealla sisäkkäin (paluu, yläreuna pysyy); kierto vaihtaa tavan avoimen alavalikon säilyessä; HYLLYTYS pinossa,
-// kellarin veivihyllystössä, ö-mapissa ja käsikirjalle; Anna pölyyntyä himmentää ja Puhalla pölyt palauttaa; pöly säilyy Hyllytä-,
+// kellarin veivihyllystössä (käsikirjasto, pino, ö-mappi, Poista), ö-mapissa ja käsikirjalle; pölyvalinnat vain pinossa: Anna pölyyntyä himmentää ja Puhalla pölyt palauttaa; pöly säilyy Hyllytä-,
 // ö-mappi- ja pinoon poiminnan siirroissa ja lähtee käsikirjastoon nostettaessa; Vie ja Nosta käsikirjastoon, Hyllytä ja Laita
 // ö-mappiin vahvistuksin; käsikirjan Poimi pinoon, Laita ö-mappiin ja Irrota käsikirjastosta (pois käsikirjastosta, lukematon
 // jää kellariin) ja käsikirjan sisältävä valinta; valittujen valikko; nimikkeen kolme salmiakkia.
@@ -232,13 +232,13 @@ const polyinen = (page, id) => page.evaluate((id) => {
     // Kellarin veivihyllystö, ö-mappi ja käsikirja: pääkohdat samat kaikissa näkymissä, HYLLYTYKSEN kohdat näkymän mukaan.
     await page.goto(U + 'luin.html#arkisto'); await page.waitForSelector('#nimikkeet button.jako[data-id="p-kellari"]');
     tulos('kellari: pääkohdat samat', (await paakohdat(page, 'p-kellari')) === 'ULOSTUS | SISUSTUS | HYLLYTYS');
-    tulos('kellari: Poimi pinoon, Laita ö-mappiin, Nosta käsikirjastoon, Anna pölyyntyä, Poista', (await luinKohdat(page, 'p-kellari')) ===
-      'HYLLYTYS: luin=Poimi pinoon | omappi=Laita ö-mappiin | kasikirja=Nosta käsikirjastoon | merk=Anna pölyyntyä | poista=Poista');
-    tulos('käsikirja: Poimi pinoon, Laita ö-mappiin, Irrota käsikirjastosta, Poista (ei pölyä)', (await luinKohdat(page, 'p-kasikirja')) ===
-      'HYLLYTYS: luin=Poimi pinoon | omappi=Laita ö-mappiin | kasikirja=Irrota käsikirjastosta | poista=Poista');
+    tulos('kellari: Nosta käsikirjastoon, Poimi pinoon, Laita ö-mappiin, Poista (ei pölyvalintoja)', (await luinKohdat(page, 'p-kellari')) ===
+      'HYLLYTYS: kasikirja=Nosta käsikirjastoon | luin=Poimi pinoon | omappi=Laita ö-mappiin | poista=Poista');
+    tulos('käsikirja: Irrota käsikirjastosta, Poimi pinoon, Laita ö-mappiin, Poista (ei pölyä)', (await luinKohdat(page, 'p-kasikirja')) ===
+      'HYLLYTYS: kasikirja=Irrota käsikirjastosta | luin=Poimi pinoon | omappi=Laita ö-mappiin | poista=Poista');
     tulos('käsikirja: pääkohdat samat', (await paakohdat(page, 'p-kasikirja')) === 'ULOSTUS | SISUSTUS | HYLLYTYS');
     tulos('kellari: pöly näkyy', await polyinen(page, 'p-t3'));
-    tulos('kellari: pölyiselle Puhalla pölyt', (await luinKohdat(page, 'p-t3')).includes('merk=Puhalla pölyt'));
+    tulos('kellari: pölyiselläkään ei pölyvalintoja', !(await luinKohdat(page, 'p-t3')).includes('merk='));
     // Laita ö-mappiin (Laitetaanko mappiin ö?, Jöö / Öö ei): pöly säilyy.
     await page.click('#nimikkeet button.jako[data-id="p-t3"]');
     await page.click('#pop button[data-k="ali:luin"]');
@@ -250,8 +250,8 @@ const polyinen = (page, id) => page.evaluate((id) => {
       e5.omappi > 0 && e5.merkLuettu > 0, JSON.stringify(om));
     await page.goto(U + 'luin.html#omappi'); await page.waitForSelector('#nimikkeet button.jako[data-id="p-omappi"]');
     tulos('ö-mappi: pääkohdat samat', (await paakohdat(page, 'p-omappi')) === 'ULOSTUS | SISUSTUS | HYLLYTYS');
-    tulos('ö-mappi: Poimi kellarin veivihyllystöön, Poimi käsikirjastoon, Anna pölyyntyä, Poista', (await luinKohdat(page, 'p-omappi')) ===
-      'HYLLYTYS: omappi=Poimi kellarin veivihyllystöön | kasikirja=Poimi käsikirjastoon | merk=Anna pölyyntyä | poista=Poista');
+    tulos('ö-mappi: Poimi kellarin veivihyllystöön, Poimi käsikirjastoon, Poista (ei pölyvalintoja)', (await luinKohdat(page, 'p-omappi')) ===
+      'HYLLYTYS: omappi=Poimi kellarin veivihyllystöön | kasikirja=Poimi käsikirjastoon | poista=Poista');
     tulos('ö-mappi: pöly näkyy', await polyinen(page, 'p-t3'));
     // Takaisin kellariin ja sieltä pinoon: pöly säilyy, ja pölyinen on pinon pohjalla.
     await page.click('#nimikkeet button.jako[data-id="p-t3"]');
@@ -269,9 +269,13 @@ const polyinen = (page, id) => page.evaluate((id) => {
     tulos('pinoon poimittu: pöly säilyy, pinon pohjalla', await polyinen(page, 'p-t3') && p3.viim === 'p-t3' && p3.e.merkLuettu > 0 && !p3.e.luettu, JSON.stringify(p3.viim));
     // Nosta käsikirjastoon kellarista (Nostetaanko teksti käsikirjastoon?): käsikirjalla ei ole pölyä.
     await page.goto(U + 'luin.html#arkisto'); await page.waitForSelector('#nimikkeet button.jako[data-id="p-kellari"]');
-    await page.click('#nimikkeet button.jako[data-id="p-kellari"]');
-    await page.click('#pop button[data-k="ali:luin"]');
-    await page.click('#pop button[data-k="merk"]');
+    // Kellarissa ei ole pölyvalintaa: pöly annetaan suoraan kantaan (se on tullut pinosta).
+    await page.evaluate(() => {
+      const l = JSON.parse(localStorage.getItem('luin-lista'));
+      l.find(e => e.id === 'p-kellari').merkLuettu = Date.now();
+      localStorage.setItem('luin-lista', JSON.stringify(l));
+    });
+    await page.reload(); await page.waitForSelector('#nimikkeet button.jako[data-id="p-kellari"]');
     await page.click('#nimikkeet button.jako[data-id="p-kellari"]');
     await page.click('#pop button[data-k="ali:luin"]');
     await page.click('#pop button[data-k="kasikirja"]');

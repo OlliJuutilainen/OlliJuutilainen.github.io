@@ -5316,21 +5316,25 @@
   });
   /* HYLLYTYS-alavalikko (käyttäjän nimet) tekstien sijainnin mukaan, sama nimikkeen ja valittujen valikossa:
      pinossa Hyllytä, Vie käsikirjastoon; kellarin veivihyllystössä Poimi pinoon, Laita ö-mappiin, Nosta käsikirjastoon;
-     käsikirjalle Poimi pinoon, Laita ö-mappiin, Irrota käsikirjastosta; ö-mapissa Poimi kellarin veivihyllystöön, Poimi
+     käsikirjalle Poimi pinoon, Laita ö-mappiin, Irrota käsikirjastosta (kellarin veivihyllystössä käsikirjastokohta ensin;
+     käyttäjän päätös); ö-mapissa Poimi kellarin veivihyllystöön, Poimi
      käsikirjastoon (suunnat: pinosta viedään, kellarissa nostetaan, ö-mapista poimitaan; sekavalinnalle siirretään, kkSana()).
      Käsikirjoja ja muita sekoittavalle valinnalle ei käsikirjaston kohtaa (sen hoitaa Luokittele). Anna pölyyntyä tai Puhalla
-     pölyt kaikissa näkymissä (pöly säilyy siirroissa, käyttäjän päätös), mutta ei käsikirjalle (sillä ei ole pölyä), ja alimpana
+     pölyt vain pinossa, ei kellarin veivihyllystössä eikä ö-mapissa (pöly säilyy siirroissa, käyttäjän päätös), eikä käsikirjalle (sillä ei ole pölyä), ja alimpana
      punainen Poista (ei *Poista ö-mapista* tms.: poisto on poistoa missä tahansa). */
   function luinKohdat(es) {
     var kk = es.filter(function (e) { return e.kasikirja; }).length, h = '';
     var pin = es.every(pinossa), kel = es.every(kellarissa), om = es.every(omapissa);
     // Hyllytä (käyttäjän nimi): teksti ei vaadi siirtämistä kellariin (tusina laskee sinne itsestään), vaan sen voi ottaa pois
     // silmistä heti, kun on sen aika; vahvistus kysyy leikillisesti *Oletko aivan hylly?*.
+    var kkNappi = (!kk || kk === es.length) ? '<button type="button" data-k="kasikirja">' + kkSana(es)[2] + '</button>' : '';
     if (pin) h += '<button type="button" data-k="luin">Hyllytä</button>';
-    if (kel) h += '<button type="button" data-k="luin">Poimi pinoon</button><button type="button" data-k="omappi">' + OM_VALIKKO + '</button>';
+    // Kellarin veivihyllystössä käsikirjasto ensin, sitten pino ja ö-mappi (käyttäjän päätös).
+    if (kel) h += kkNappi + '<button type="button" data-k="luin">Poimi pinoon</button><button type="button" data-k="omappi">' + OM_VALIKKO + '</button>';
     if (om) h += '<button type="button" data-k="omappi">' + OM_POIS + '</button>';
-    if (!kk || kk === es.length) h += '<button type="button" data-k="kasikirja">' + kkSana(es)[2] + '</button>';
-    if (!kk) h += '<button type="button" data-k="merk">' + (es.every(function (e) { return e.merkLuettu; }) ? 'Puhalla pölyt' : 'Anna pölyyntyä') + '</button>';
+    if (!kel) h += kkNappi;
+    // Pölyvalinnat vain pinossa: kellarin veivihyllystössä ja ö-mapissa ei (käyttäjän päätös); pöly säilyy siirroissa.
+    if (!kk && pin) h += '<button type="button" data-k="merk">' + (es.every(function (e) { return e.merkLuettu; }) ? 'Puhalla pölyt' : 'Anna pölyyntyä') + '</button>';
     return h + '<button type="button" data-k="poista" class="vaara">Poista</button>';
   }
   // HYLLYTYS-alavalikon toiminnot. Palauttaa undefined, jos k ei ole sen; true pitää valikon auki, false sulkee.
