@@ -5031,8 +5031,14 @@
       return tulos;
     };
     const otsikko = t => { const h = document.createElement('h2'); h.textContent = t; el.appendChild(h); };
-    let edLatina = null, odottavaOts = [], h3maara = 0, summaOts = '';
-    const purkaOts = () => { if (odottavaOts.length) { otsikko(odottavaOts.join('. ').replace(/\.\./g, '.')); odottavaOts = []; } };
+    // Rivipariotsikon latina englannin perään (Chapter 1. The Office of the Wise Man / Quod sit officium sapientis), paitsi pelkkä
+    // numero (Caput 1).
+    let edLatina = null, odottavaOts = [], odottavaLa = [], h3maara = 0, summaOts = '';
+    const yhteen = l => l.join('. ').replace(/\.\./g, '.');
+    const purkaOts = () => {
+      if (odottavaOts.length) otsikko(yhteen(odottavaOts) + (odottavaLa.length ? ' / ' + yhteen(odottavaLa) : ''));
+      odottavaOts = []; odottavaLa = [];
+    };
     const lihava = solu => { const t = rivi(solu.textContent); if (!t) return false; const b = [...solu.querySelectorAll('b, strong')].map(x => rivi(x.textContent)).join(' '); return rivi(b).length >= t.length * 0.9; };
     const kasittele = solmu => {
       if (solmu.nodeType !== 1) return;
@@ -5043,7 +5049,11 @@
         const eng = rivit.map(r => r.cells[r.cells.length - 1]).filter(Boolean);
         const kaikki = eng.reduce((n, c) => n + rivi(c.textContent).length, 0);
         const linkit = eng.reduce((n, c) => n + [...c.querySelectorAll('a[href*="#"]')].reduce((m, a) => m + rivi(a.textContent).length, 0), 0);
-        if (kaikki && linkit > kaikki * 0.5) return;
+        // Sisällysluettelo pois, mutta latinan linkitön artiklaluettelo (De veritate: Primo quid est veritas. …) jää kappaleeksi.
+        if (kaikki && linkit > kaikki * 0.5) {
+          rivit.forEach(r => { const c = r.cells; if (c.length === 2 && rivi(c[0].textContent) && !c[0].querySelector('a[href]')) el.appendChild(kappale(c[0])); });
+          return;
+        }
         rivit.forEach(r => {
           const c = [...r.cells];
           if (c.length === 2) {
@@ -5051,7 +5061,9 @@
             if (!tl && !te) return;
             const keski = c.every(x => /center/i.test((x.getAttribute('style') || '') + (x.getAttribute('align') || '')));
             if ((keski || (lihava(en) && (!tl || lihava(la)))) && te.split(/\s+/).length <= 20 && tl.split(/\s+/).length <= 20) {
-              odottavaOts.push(aqIso(te || tl).replace(/\.$/, '')); edLatina = null; return;
+              odottavaOts.push(aqIso(te || tl).replace(/\.$/, ''));
+              if (te && tl && tl !== te && !/^(caput|capitulum|articulus|quaestio|liber)\s+[\dIVXLC]+\.?$/i.test(tl)) odottavaLa.push(aqIso(tl).replace(/\.$/, ''));
+              edLatina = null; return;
             }
             purkaOts();
             if (tl) { const ps = kappaleet(la); el.append(...ps); edLatina = ps[ps.length - 1] || null; }
