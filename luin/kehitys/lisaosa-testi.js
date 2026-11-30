@@ -1062,11 +1062,20 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('CCEL: luvut koottuina; otsikko h3:sta, kappaleesta (katkaistu nimi) ja sisällysluettelosta; toisto ja viivat pois',
     cc.ots === '# The Epistle of Ignatius to the Koeans: Shorter and Longer Versions | ## Chapter I.—Praise of the Koeans. | ## Chapter II.—Congratulations and entreaties to the Koeans. | ## Chapter III.' &&
     /^Third chapter text\.$/m.test(ccRunko) && !/^III\.$|————|Prev|Next|Page|^49$|Must not be included/m.test(ccRunko), cc.ots + ' / ' + ccRunko.replace(/\n/g, ' | ').slice(0, 900));
-  tulos('CCEL: alaviitteet footer_note-lohkoista, marginaalin toisto ja numerot pois, Raamatun linkki tekstiksi',
-    /^\*Ignatius, to the Church which is at Koe\*\[\^viite-cc1\] \*in Asia\.\*$/m.test(ccRunko) && /followers\[\^viite-cc2\] of God\./.test(ccRunko) &&
+  tulos('CCEL: alaviitteet footer_note-lohkoista, marginaalin toisto ja numerot pois, painetun sivu yläindeksiksi seuraavan kappaleen alkuun, Raamatun linkki tekstiksi',
+    /^<sup>\[49\]<\/sup> \*Ignatius, to the Church which is at Koe\*\[\^viite-cc1\] \*in Asia\.\*$/m.test(ccRunko) && /followers\[\^viite-cc2\] of God\./.test(ccRunko) &&
     /^\[\^viite-cc1\]: Literally, “before the ages\.”$/m.test(ccRunko) && /^\[\^viite-cc2\]: Literally, “imitators;” comp\. Eph\. v\. 1\.$/m.test(ccRunko) && !/485|490|asv\.Eph/.test(ccRunko),
     ccRunko.replace(/\n/g, ' | ').slice(0, 900));
-  tulos('CCEL Luinissa: kaksi alaviitettä, ei varoituksia', cc.luin.sn.length === 2 && !cc.luin.varoitukset.length, JSON.stringify(cc.luin).slice(0, 400));
+  // Sivun yläindeksi on leikkeessä <sup>:na, jonka Latomo muuntaa (^\[49\]^) kuten LacusCurtiuksen pykälät.
+  const ccLat = await ctx.newPage();
+  await ccLat.goto('https://ollijuutilainen.github.io/luin/latomo.html');
+  await ccLat.evaluate(md => { const e = document.getElementById('md'); e.value = md; e.dispatchEvent(new Event('input', { bubbles: true })); }, cc.md);
+  await ccLat.waitForTimeout(900);
+  const ccL = await ccLat.evaluate(() => { const md = window.__latomo.tulos().md, r = window.LuinMD.parse(md);
+    const d = new DOMParser().parseFromString('<div>' + r.html + '</div>', 'text/html');
+    return { yla: /^\^\\\[49\\\]\^ \*Ignatius/m.test(md), sn: [...d.querySelectorAll('.sidenote')].map(x => x.textContent.replace(/­/g, '')), varoitukset: r.warnings.map(w => w.msg) }; });
+  await ccLat.close();
+  tulos('CCEL Latomon jälkeen Luinissa: sivu ^[49]^, kaksi alaviitettä, ei varoituksia', ccL.yla && ccL.sn.length === 2 && !ccL.varoitukset.length, JSON.stringify(ccL).slice(0, 400));
   // 20. Psyche ja Aeon (14.11.2026): opas lohkoineen ja Key points, nostolainaus, anfangi osanvaihdoksi, dialogi yhdeksi
   // lainaukseksi, tekijän esittely loppuun; Aeonin lyhyt otsikko ja loppuosa pois.
   const ps = await leikeLuin(PSYCHE);
