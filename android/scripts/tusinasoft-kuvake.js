@@ -2,8 +2,7 @@
 // painettuna limpun muotoiseen palaan. Kiilat ovat reikiä (evenodd), joten merkki on yhtä mustetta ja tausta näkyy läpi.
 // Limppu on superellipsi (puoliakselit 13,3 ja 10,2, eksponentti 2,7). Kiilat: kulmakiilan lovi syvä (kärki on kulma eikä
 // kolmio), pystykiilan pää kolmio ja häntä kapenee, jotta luku ei lue mediasoittimen napeiksi.
-// tusinasoft.html:n otsikossa on savitaulun sijaan pelkät kiilat nimen perässä ilman kaksoispistettä, ja savitaulu on pienenä
-// harmaana leimana alatunnisteen yllä, TUSINASOFT-sanan vasemmassa reunassa (käyttäjän päätökset).
+// tusinasoft.html:n otsikossa savitaulu on nimen perässä versaalin korkuisena ilman kaksoispistettä (käyttäjän päätös).
 //
 // Tuottaa:
 //   icons/tusinasoft.svg              välilehden kuvake: musta, tummassa teemassa valkoinen (prefers-color-scheme)
@@ -13,7 +12,7 @@
 //   icons/tusinasoft-180.png          apple-touch-icon: musta neliö, valkoinen savitaulu (iOS pyöristää kulmat)
 //   icons/tusinasoft-jako-N.png       linkin esikatselu 1200 × 630, tumma. Kun kuva muuttuu, nosta JAKO-numeroa (viestimet
 //                                     pitävät vanhan osoitteen kuvan välimuistissa); skripti päivittää og:image-osoitteen.
-//   tusinasoft.html                   ?v=<SHA-1:n alku> kuvakeosoitteisiin sekä upotetut <svg class="kiilat"> ja <svg class="leima">
+//   tusinasoft.html                   ?v=<SHA-1:n alku> kuvakeosoitteisiin sekä upotetut <svg class="merkki">
 //
 // Ajo repon juuressa: NODE_PATH=$(npm root -g) node android/scripts/tusinasoft-kuvake.js
 const fs = require('fs');
@@ -61,8 +60,6 @@ const KIILAT_TAULUSSA = kiilaPolut(mitta, -(KX0 + KX1) / 2 * mitta + oikealle, 0
 const SAVITAULU = TAULU + KIILAT_TAULUSSA;                      // evenodd: kiilat reikinä
 const VB_TAULU = `${n(-a - .5)} ${n(-b - .5)} ${n(2 * a + 1)} ${n(2 * b + 1)}`;
 const VB_NELIO = `${n(-a - .5)} ${n(-a - .5)} ${n(2 * a + 1)} ${n(2 * a + 1)}`;
-const KIILAT = kiilaPolut(1, -(KX0 + KX1) / 2, 0);
-const VB_KIILAT = `${n(-(KX1 - KX0) / 2 - .6)} ${n(-KIILA.h / 2 - .6)} ${n(KX1 - KX0 + 1.2)} ${n(KIILA.h + 1.2)}`;
 
 // 16 px käsin: # = muste, . = tyhjä. Limppu 14 × 11, kulmakiila 1 px:n kulma, pystykiilat 3 px:n pää ja 1 px:n häntä.
 const PIKSELIT = [
@@ -145,10 +142,8 @@ const sha = f => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('he
   for (const f of ['tusinasoft-16.png', 'tusinasoft-32.png', 'tusinasoft.svg', 'tusinasoft-180.png'])
     h = h.replace(new RegExp(`icons/${f.replace('.', '\\.')}\\?v=[0-9a-f]+`), `icons/${f}?v=${sha(path.join(IKONIT, f))}`);
   h = h.replace(/icons\/tusinasoft-jako-\d+\.png/g, `icons/tusinasoft-jako-${JAKO}.png`);
-  h = h.replace(/<svg class="kiilat"[^>]*>[\s\S]*?<\/svg>/,
-    `<svg class="kiilat" viewBox="${VB_KIILAT}" aria-hidden="true"><path d="${KIILAT}"/></svg>`);
-  h = h.replace(/<svg class="leima"[^>]*>[\s\S]*?<\/svg>/,
-    `<svg class="leima" viewBox="${VB_TAULU}" aria-hidden="true"><path fill-rule="evenodd" d="${SAVITAULU}"/></svg>`);
+  h = h.replace(/<svg class="merkki"[^>]*>[\s\S]*?<\/svg>/,
+    `<svg class="merkki" viewBox="${VB_TAULU}" aria-hidden="true"><path fill-rule="evenodd" d="${SAVITAULU}"/></svg>`);
   fs.writeFileSync(SIVU, h);
   console.log('valmis: icons/tusinasoft*, tusinasoft.html');
 })();
