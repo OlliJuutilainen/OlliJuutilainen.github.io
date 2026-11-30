@@ -245,15 +245,15 @@ https://example.org/artikkeli
   if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-merkinnat.md.txt'), mdM);
   const odotetut = ['## 1. Ensimmäinen luku {>>kirjanmerkki<<}\n',
     '{>>kirjanmerkki<<} Kappale, jossa on {==*kursiivi*, **lihava** ja [linkki](https://example.org/x "otsikko")==}{>>Kirjaus ¶ kahdella kappaleella<<} sekä alaviite.[^1]',
-    '{==Toinen virke==} {==korostettuna==} ja', '> {==Lainaus, jossa==} on', '- {==kohta kaksi==}{>>luettelon kirjaus<<}\n', '| {==a1==} | {==b1==} |',
+    '{==Toinen virke==} {===korostettuna===} ja', '> {==Lainaus, jossa==} on', '- {==kohta kaksi==}{>>luettelon kirjaus<<}\n', '| {==a1==} | {==b1==} |',
     '{==Inline-alaviite.==}^[Inline-viitteen teksti.] Ja {==`koodia`==}.',
-    '\n\n---\n\n{>>Merkinnät, joita ei voitu sijoittaa tekstiin<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
+    '\n\n---\n\n{>>Merkinnät, joiden kohtaa ei löydy<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
   const puuttuu = odotetut.filter(x => mdM.indexOf(x) < 0);
   tulos('Markdown: CriticMarkup oikeissa kohdissa, orpo lopussa', !puuttuu.length && mdM.startsWith(MD.slice(0, 120)), puuttuu.map(x => JSON.stringify(x)).join(' ; '));
-  tulos('Markdown: kuittaus kertoo merkinnät', r.viesti === 'Ladattu: koeteksti.md (merkinnät: 8 alleviivausta, 3 kirjausta, 2 kirjanmerkkiä; 1 tiedoston lopussa)', r.viesti);
+  tulos('Markdown: kuittaus kertoo merkinnät', r.viesti === 'Ladattu: koeteksti.md (merkinnät: 8 alleviivausta, 3 kirjausta, 2 kirjanmerkkiä; tiedoston lopussa 1 ilman kohtaa)', r.viesti);
   // Erillinen tarkistus: md.js:n lohkot ovat lukimen lohkot, kun CriticMarkupin näkyvät merkit poistetaan.
   const eroja = await page.evaluate(([md, txt]) => {
-    const runko = md.split('\n\n---\n\n{>>Merkinnät, joita ei voitu')[0], d = LuinMD.parse(runko), el = document.createElement('div');
+    const runko = md.split(/\n\n---\n\n\{>>Merkinnät/)[0], d = LuinMD.parse(runko), el = document.createElement('div');
     el.innerHTML = d.html;
     const ero = [];
     [...el.querySelectorAll('[data-b]')].forEach((x, i) => {
@@ -266,7 +266,7 @@ https://example.org/artikkeli
     return { ero, n: el.querySelectorAll('[data-b]').length, korostuksia: el.querySelectorAll('span.korostus').length };
   }, [mdM, lohkot]);
   // Korostuksia 9: alleviivausten palat, joista taulukon rivi on soluittain kaksi ja ”Toinen virke korostettuna” kaksi (tekijän
-  // oma ==korostettuna== saa vain sulkeet ympärilleen, joten se on sama korostus).
+  // oma ==korostettuna== saa ympärilleen {= =}, joten se on sama korostus).
   tulos('Markdown: md.js:n lohkot ennallaan merkit poistettuina, korostukset paikallaan', !eroja.ero.length && eroja.n === lohkot.length && eroja.korostuksia === 9, JSON.stringify(eroja));
 
   // 4. Pelkkä teksti merkinnöin, sitten ilman.
@@ -282,7 +282,7 @@ https://example.org/artikkeli
   if (KUVAT) fs.writeFileSync(path.join(KUVAT, 'imurointi-merkinnat.txt'), txtM);
   const txtOdot = ['{>>kirjanmerkki<<} 1. Ensimmäinen luku', '{>>kirjanmerkki<<} Kappale, jossa on {==kursiivi, lihava ja linkki==}{>>Kirjaus ¶ kahdella kappaleella<<} sekä alaviite.[1] {==Toinen virke korostettuna==} ja',
     '    {==Lainaus, jossa==} on', '– {==kohta kaksi==}{>>luettelon kirjaus<<}', '{==a1 | b1==}', '{==Inline-alaviite.==}[2] Ja {==koodia==}.',
-    '\n\n\n{>>Merkinnät, joita ei voitu sijoittaa tekstiin<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
+    '\n\n\n{>>Merkinnät, joiden kohtaa ei löydy<<}\n\n{==tekstiä, jota ei ole==}{>>orvon kirjaus<<}\n'];
   const txtPuuttuu = txtOdot.filter(x => txtM.indexOf(x) < 0);
   tulos('Pelkkä teksti merkinnöin: koeteksti.txt ja CriticMarkup', r.nimi === 'koeteksti.txt' && !txtPuuttuu.length, r.nimi + ' ' + txtPuuttuu.map(x => JSON.stringify(x)).join(' ; '));
   await valikko();

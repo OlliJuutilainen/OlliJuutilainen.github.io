@@ -101,7 +101,7 @@ Avoimen Kalevalan (kalevala.finlit.fi) runon sivulta poimitaan se runo, runoluet
 
 ### 2.3 Mitä leike tuo mukanaan
 
-Leikkeessä ovat otsikko, tekijä, sivusto ja julkaisuaika, mikäli sivu kertoo ne, sekä artikkelin alaviitteet ja kirjallisuusluettelo. Lisäksi luin lisää tekstiin muutaman asian, jotka eivät ole lähteessä samassa muodossa:
+Leikkeessä ovat otsikko, tekijä, sivusto ja julkaisuaika, mikäli sivu kertoo ne, sekä artikkelin alaviitteet ja kirjallisuusluettelo. Tekijä ja julkaisuaika kirjoitetaan tekstiin otsikon alle tietoriveiksi, jos tekstin alussa ei jo ole tietorivejä. Lisäksi luin lisää tekstiin muutaman asian, jotka eivät ole lähteessä samassa muodossa:
 
 - **Lähde.** Tekstin lopussa on otsikon *Lähde* alla, miltä sivustolta ja milloin teksti on haettu, sekä sen osoite. Lähteen kunnioitus kuuluu lukimen periaatteisiin, joten osiota ei voi poistaa.
 - **Tekijänoikeudet.** Jos sivu kertoo tekstin käyttöoikeuksista, ne ovat Lähteen jälkeen otsikon *Tekijänoikeudet* alla: merkintä sellaisenaan, lyhyt selitys ja linkki lisätietoihin.
@@ -176,7 +176,11 @@ Imurointiasetuksissa on jakoviivan erottamina kaksi osaa, TEKSTITIEDOSTO ja PDF.
 **TEKSTITIEDOSTO** koskee kohtaa *.md* (tai *.txt*):
 
 - **Markdown (.md)** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti (.txt)** antaa tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä luin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
-- **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna. Jos alleviivausta ei voi kirjoittaa Markdowniin muuttamatta tekstiä (esimerkiksi koodilohkossa tai etukentästä syntyvissä tiedoissa) tai sen kohtaa ei enää löydy, se on lainauksena tiedoston lopussa, ja latauksen ilmoitus kertoo, montako merkintää siellä on.
+- **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna.
+  - Vierekkäisten alleviivausten väliin tulee tyhjä kirjaus `{>><<}`, jotta ne pysyvät erillisinä. Toisen alleviivauksen päälle osuva alleviivaus on kirjauksena sen perässä: `{>>Limittäinen alleviivaus: ”…”<<}`.
+  - Markdownissa tekijän oman korostuksen (`==…==`) alleviivaus on `{===näin===}`, ja paljas verkko-osoite, jonka loppuun merkintä osuu, saa ympärilleen kulmasulkeet `<…>`, jottei merkki liity osoitteeseen. Koodin sisällä merkit ovat sellaisinaan, joten merkityn tiedoston koodia ei voi ajaa poistamatta niitä.
+  - Tiedoston lopussa vaakaviivan jälkeen ovat merkinnät, joita ei voi kirjoittaa tekstiin, kukin paikkansa nimen perässä: *Merkinnät lukimen lisäämissä kohdissa* (Markdownissa etukentästä syntyvät otsikkolohkon tiedot sekä Lähde ja Tekijänoikeudet, joita tiedoston tekstissä ei ole), *Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa* ja *Merkinnät, joiden kohtaa ei löydy*. Latauksen ilmoitus kertoo, montako merkintää lopussa on.
+  - Merkinnöin imuroidun tiedoston voi tuoda latomon kautta lukimeen uutena tekstinä merkintöineen (luku 10.10). **Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu, ja .txt palaa ilman muotoilua.** Jos tekstissä on jo omia CriticMarkupin merkkejä, tiedoston loppuun tulee siitä huomautus, eikä tiedostoa voi tuoda merkintöineen.
 
 **PDF** koskee kohtaa *.pdf*:
 
@@ -726,7 +730,7 @@ Latomon alussa ovat linkit sen pitkään ohjeeseen ja tekstiin *Mikä on Markdow
 
 Liitä teksti kenttään, valitse tiedosto tai pudota .md- tai .txt-tiedosto kenttään. Mitään vaatimusta ei ole, että teksti olisi jäsennelty Markdownin mukaan: pelkkä teksti käy. Merkinnät kuitenkin palkitaan, sillä otsikot, kursiivit, lainaukset ja alaviitteet latoutuvat lukimessa kauniisti (luku 11).
 
-Jos tekstissä on iA Writerin tekijyysmerkinnät, latomo tarjoaa niiden piilottamista.
+Jos tekstissä on iA Writerin tekijyysmerkinnät, latomo tarjoaa niiden piilottamista. Jos tiedostossa on lukimen merkintöjä, latomo tarjoaa sen tuontia merkintöineen (luku 10.10).
 
 ### 10.3 Tarkistus ja ehdotukset
 
@@ -779,10 +783,21 @@ Jos .md-tiedosto on verkossa, kirjoita sen osoite kenttään *Julkinen osoite*. 
 
 Pinon nimikkeen valikon SISUSTUKSESTA teksti avautuu latomoon kahdella tavalla:
 
-- **Muuta metatietoja**: voit muuttaa tekstin nimeä, kirjoittajaa ja julkaisutietoja. Itse teksti on lukittu, joten kirjanmerkit ja alleviivaukset pysyvät paikallaan. Vain otsikkoon tai tietoriveihin osuneet merkinnät voivat irrota. *Tallenna* vie tekstin takaisin pinoon.
+- **Muuta metatietoja**: voit muuttaa tekstin nimeä, kirjoittajaa ja julkaisutietoja. Itse teksti on lukittu, joten kirjanmerkit ja alleviivaukset pysyvät paikallaan. Jos kirjoittaja tai julkaisuaika on otsikon alla tietorivinä sellaisenaan (kuten leikkeissä), rivi muuttuu kentän mukana, ja tyhjennetyn kentän rivi poistuu. Vain otsikkoon tai tietoriveihin osuneet merkinnät voivat irrota. *Tallenna* vie tekstin takaisin pinoon.
 - **Lado uusi laitos**: voit muokata myös tekstiä. Tallennettaessa valitset, tuleeko pinoon *toinen laitos merkintöineen*, *toinen laitos ilman merkintöjä* vai *korvaava laitos*. Kahdessa ensimmäisessä alkuperäinen jää pinoon ennalleen, ja uuden nimikkeen tietorivillä lukee esimerkiksi *2. laitos*. Kun merkinnät siirretään, muuttuneista kohdista osa voi irrota. Irronneet eivät katoa: ne näkyvät Merkinnöissä merkinnällä *kohtaa ei löydy*, ja luin kertoo tallennuksen jälkeen, montako niitä on.
 
-### 10.10 Latomon ohje
+### 10.10 Merkinnöin imuroitu tiedosto
+
+Kun tiedostossa on lukimen merkintöjä (*Imuroi*, luku 3.4.1), latomon ehdotuksissa on kaksi nappia:
+
+- **Tuo merkintöineen** tuo tekstin pinoon alleviivauksineen, kirjauksineen ja kirjanmerkkeineen.
+- **Tuo ilman merkintöjä** tuo saman tekstin merkit poistettuina.
+
+Teksti tulee aina uutena tekstinä. Olemassa olevaan tekstiin sitä ei yhdistetä, vaikka otsikko olisi sama. Tuonnin ajaksi tekstikenttä lukitaan ja tietojen kentät piilotetaan, koska muutos siirtäisi merkintöjä; *Peru* palauttaa tavallisen latomon. Tiedot voi säätää tuonnin jälkeen pinon valikosta (*Muuta metatietoja*, luku 10.9). *Avaa lukimessa* vie pinoon, ja ilmoitus kertoo, mitä tuli ja montako merkintää jäi ilman kohtaa.
+
+**Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu imuroinnin jälkeen, ja .txt-tiedostosta tulee teksti ilman muotoilua.** Jos merkit eivät vastaa tekstiä, ilmoitus kertoo, että tiedostoa on ehkä muokattu. Tiedostoa, jonka tekstissä on omia CriticMarkupin merkkejä, ei voi tuoda merkintöineen.
+
+### 10.11 Latomon ohje
 
 Latomon alun linkki *Pitkä ohje* avaa latomon ohjeen kirjoittajalle. Ohjeen alussa on huomautus, ettei sitä ole tarkistettu eikä se ole ajan tasalla.
 

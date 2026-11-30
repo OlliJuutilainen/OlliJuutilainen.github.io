@@ -4,7 +4,7 @@
 // lohkoja, ja sama lyhyt sana naapurikappaleessa houkuttelisi katkelmahaun väärään kohtaan), muuttumaton tallennus
 // tavulleen samana ja muuttuneen leipätekstin hylkäys; uuden laitoksen kolme valintaa (toinen laitos merkintöineen,
 // ilman merkintöjä, korvaava) ja irronneen merkinnän ilmoitus; alkuperäisen koskemattomuus; osoitteesta haetun tekstin
-// suoja uudelleenhaulta.
+// suoja uudelleenhaulta; tekstiin kirjoitetun tekijä- ja aikarivin päivitys ja poisto tietojen säädössä.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -44,6 +44,20 @@ Viides kappale pysyy samana.
 const LAITOS = MD.replace('## 1. Johdanto\n\n', '## 1. Johdanto\n\nUusi alkukappale ennen muita.\n\n')
   .replace('Kolmas kappale poistetaan uudessa laitoksessa kokonaan, ja siinä on oma alleviivaus.\n\n', '')
   .replace('on kirjanmerkki.', 'on kirjanmerkki. Lisäys loppuun.');
+
+// Latomon leikkeestä tekstiin kirjoitetut tekijä- ja aikarivi otsikon alla.
+const RIVIT = `---
+tekijä: Risto Uro
+julkaistu: 2017-04
+---
+
+# Rivikoe
+
+Risto Uro\\
+huhtikuu 2017
+
+Leipäteksti on pitkä kappale, joka ei näytä tietoriviltä, koska siinä on paljon sanoja, pilkkuja ja vielä virkkeen loppu.
+`;
 
 (async () => {
   await new Promise(r => palvelin.listen(0, r));
@@ -221,6 +235,30 @@ const LAITOS = MD.replace('## 1. Johdanto\n\n', '## 1. Johdanto\n\nUusi alkukapp
   await page.goto(U + 'luin.html#u=' + encodeURIComponent('luin/mika-on-markdown.md'));
   await page.waitForFunction(() => window.__luin.nyt() && window.__luin.nyt().txt.length);
   tulos('osoitteen teksti: muokattu ei korvaudu uudelleenhaulla', /tekijä: Testi Tekijä/.test(await ls('luin-teksti:' + uid)));
+
+  // 7b. Tekstiin kirjoitettu tekijä- ja aikarivi (Latomon leike) seuraa tietojen säätöä; muu leipäteksti ennallaan.
+  await page.goto(U + 'luin.html#');
+  await page.evaluate(md => localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'rivit' })), RIVIT);
+  await page.goto(U + 'luin.html#tuo');
+  await page.waitForFunction(() => window.__luin.nyt() && window.__luin.nyt().txt.length);
+  const rid = (await lista())[0].id;
+  await pinoon();
+  await valikko(rid, 'tiedot');
+  await page.fill('.kentta[data-k="tekijä"] input', 'Kaisa Uro');
+  await page.fill('.kentta[data-k="julkaistu"] input', '5/2018');
+  await page.evaluate(() => window.__latomo.paivita());
+  v = await tallenna();
+  const mdR = await ls('luin-teksti:' + rid);
+  tulos('tietojen säätö: tekstin tekijä- ja aikarivi seuraavat kenttiä', /^Tiedot päivitetty/.test(v.trim()) && /(^|\n)# Rivikoe\n\nKaisa Uro\\\ntoukokuu 2018\n\n/.test(mdR) &&
+    mdR.endsWith(RIVIT.slice(RIVIT.indexOf('Leipäteksti'))), v + ' ' + JSON.stringify(mdR));
+  await pinoon();
+  await valikko(rid, 'tiedot');
+  await page.fill('.kentta[data-k="tekijä"] input', '');
+  await page.evaluate(() => window.__latomo.paivita());
+  v = await tallenna();
+  const mdR2 = await ls('luin-teksti:' + rid);
+  tulos('tietojen säätö: tyhjennetyn kentän rivi poistuu', /^Tiedot päivitetty/.test(v.trim()) && /(^|\n)# Rivikoe\n\ntoukokuu 2018\n\nLeipäteksti/.test(mdR2) && mdR2.indexOf('Kaisa') < 0,
+    v + ' ' + JSON.stringify(mdR2));
 
   // 8. Tyhjennys päättää pinotilan.
   await pinoon();
