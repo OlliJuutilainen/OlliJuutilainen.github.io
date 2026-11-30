@@ -16416,6 +16416,19 @@
       d.replaceWith(/^\s/.test(t) ? ' ' : '', '~~', ...d.childNodes, '~~', /\s$/.test(t) ? ' ' : '');
     });
   }
+  // Lisäys ⸂…⸃:ksi elementin sisään (sen omat ponnahdukset jäävät väliin), reunojen välilyönnit merkkien ulkopuolelle.
+  // ohita: valitsin, jonka sisäinen teksti ei ole lisäystä (schleiermacher digital: lisäyksen kommentti span.fussnote).
+  function kirjeLisays(x, ohita) {
+    const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), tekstit = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim() && !(ohita && n.parentElement.closest(ohita) && x.contains(n.parentElement.closest(ohita)))) tekstit.push(n);
+    if (!tekstit.length) return;
+    const a = tekstit[0], b = tekstit[tekstit.length - 1];
+    const alku = /^\s/.test(a.nodeValue), loppu = /\s$/.test(b.nodeValue);
+    a.nodeValue = a.nodeValue.replace(/^\s+/, '');
+    b.nodeValue = b.nodeValue.replace(/\s+$/, '');
+    a.before(alku ? ' ⸂' : '⸂');
+    b.after(loppu ? '⸃ ' : '⸃');
+  }
   // Tyhjät muotoilut ja kappaleet pois (uudelleen avatut muotoilut, sivumerkkien ja kommenttien jäljet).
   function kirjeTyhjat(el) {
     [...el.querySelectorAll('em, strong, sup, sub, del, span')].reverse().forEach(x => { if (!x.textContent.trim()) x.replaceWith(...x.childNodes); });
@@ -17044,9 +17057,10 @@
      Notizen, opiskelijan Nachschrift). Teksti on #transkriptionissa. Kriittinen teksti (view=k, oletus) sisältää toimittajan
      kommentit: span.tooltip, jonka ensimmäinen lapsi span.fussnote on kommentti ja muu sisältö sen lemma; Lesetext (view=l) jättää
      kommentit pois. Siksi teksti luetaan aina kriittisestä näkymästä (haetaan, jos avattu näkymä on muu: Lesetext, Seitenansicht,
-     Themenansicht) ja lukuteksti kootaan siitä Lesetextin säännöin: poistot (span.del) ja toimittajan poistamat (span.surplus) pois,
-     lisäykset (span.add) ja korjaukset (span.corr) ilman paikkahuomautusta (span.place.fussnote: über der Zeile, korr. v. Hg. aus),
-     täydennys [span.supplied] ilman hakasulkeita, lyhenteiden täydennykset (em; kriittisessä tekstissä kursiivilla: u<em>nd</em>)
+     Themenansicht). Muutoskerros näkyy kuten kriittisessä näkymässä ja HKB:ssä: poistot (span.del) ja toimittajan poistamat
+     (span.surplus) ~~yliviivauksiksi~~, lisäykset (span.add) ⸂…⸃:ksi ja toimittajan täydennys [span.supplied] hakasulkeisiin;
+     korjaukset (span.corr) korjattuina. Lisäyksen ja korjauksen paikkahuomautus (span.place.fussnote: über der Zeile, korr. v.
+     Hg. aus) jää pois, lyhenteiden täydennykset (em; kriittisessä tekstissä kursiivilla: u<em>nd</em>)
      tavallisena tekstinä, lisäyksen alkumerkki ⎡ pois, span.space välilyönniksi. Toimittajan kommentti alaviitteeksi lemman perään;
      kommentin toinen osa (span.second-comment: ⸻, lemma], selitys) ja lisäyksen paikka (span.add-place-info) omiksi kappaleikseen.
      Tekijän reunahuomautus (span.autorenfussnote: nimiö Autorfußnote (am rechten Rand) ja teksti) alaviitteeksi nimiöineen, tai
@@ -17118,21 +17132,20 @@
       const s = document.createElement('span'); s.className = 'sd-sivu'; s.textContent = n; f.replaceWith(s); sivuja++;
     });
     el.querySelectorAll('span.pipe').forEach(x => x.remove());
-    // Poistettavan sisältä sivumerkki talteen.
+    // Muutoskerros kuten kriittisessä näkymässä: tekijän poisto (span.del) ja toimittajan poistama (span.surplus; kommentti
+    // Vom Hg. korrigiert jää alaviitteeksi) ~~yliviivaukseksi~~, lisäys (span.add) ⸂…⸃:ksi; otsikossa vain lukuteksti. Poiston ja
+    // lisäyksen paikkahuomautuksen (span.place.fussnote) sisältä sivumerkki talteen sen eteen.
     el.querySelectorAll('span.del, span.surplus, span.place.fussnote').forEach(x => x.querySelectorAll('span.sd-sivu').forEach(s => x.before(s)));
-    el.querySelectorAll('span.del, span.surplus, span.place.fussnote').forEach(x => x.remove());
-    el.querySelectorAll('span.supplied').forEach(s => {
-      const p = s.parentElement;
-      if (p && p.tagName === 'SPAN' && !p.className && p.children.length === 1 && /^\[[\s\S]*\]$/.test(p.textContent.trim())) p.replaceWith(...s.childNodes);
-      else {
-        // Hakasulkeet täydennyksen sisällä (Klamroth: Exemplifica<span>[ti]</span>onen).
-        const ens = s.firstChild, viim = s.lastChild;
-        if (ens && viim && ens.nodeType === 3 && viim.nodeType === 3 && /^\[/.test(ens.nodeValue) && /\]$/.test(viim.nodeValue)) {
-          ens.nodeValue = ens.nodeValue.slice(1); viim.nodeValue = viim.nodeValue.slice(0, -1);
-        }
-        s.replaceWith(...s.childNodes);
-      }
+    el.querySelectorAll('span.place.fussnote').forEach(x => x.remove());
+    const sdOtsikko = 'h2, h3, h4, h5, h6';
+    el.querySelectorAll('span.del, span.surplus').forEach(x => {
+      if (x.closest(sdOtsikko)) { x.remove(); return; }
+      const d = document.createElement('del'); d.append(...x.childNodes); x.replaceWith(d);
     });
+    kirjeYliviivaus(el);
+    el.querySelectorAll('span.add').forEach(x => { if (!x.closest(sdOtsikko)) kirjeLisays(x, 'span.fussnote'); });
+    // Toimittajan täydennys jää hakasulkeisiin kuten kriittisessä näkymässä ([Empfindungen], Exemplifica[ti]onen).
+    el.querySelectorAll('span.supplied').forEach(s => s.replaceWith(...s.childNodes));
     // Lyhenteiden täydennykset (em) tekstiksi; toimittajan kommentin kursiivit jäävät.
     el.querySelectorAll('em').forEach(e => { if (!e.closest('span.fussnote')) e.replaceWith(...e.childNodes); });
     el.querySelectorAll('span.space').forEach(s => s.replaceWith(' '));
@@ -17258,9 +17271,9 @@
   }
 
   /* Wilhelm von Humboldt: Sprachwissenschaftliche Korrespondenz (wvh-briefe.bbaw.de, 899 kirjettä). Kirje on /Brief?id=N tai /N
-     (?view=leser, ?view=faksimile). Luetaan Lesetext, joka haetaan, jos avattu näkymä on muu: sivunvaihdot (span.pb |1*|),
-     poistot (span.del) ja antiikvan merkintä ovat vain kriittisessä tekstissä (haun epäonnistuessa ne poistetaan siitä). Välilehti-
-     rivi pois. Toimittajan ja kirjoittajan huomautukset (Anmerkungen: ol.editor, ol.orig; merkki a[href=#noteN] > sup [a])
+     (?view=leser, ?view=faksimile). Luetaan kriittinen teksti, joka haetaan, jos avattu näkymä on muu, koska vain siinä on
+     muutoskerros: poistot ~~yliviivauksiksi~~ ja lisäykset (sivulla <…>) ⸂…⸃:ksi kuten HKB:ssä (haun epäonnistuessa Lesetext
+     ilman muutoskerrosta). Sivunvaihdot (span.pb |1*|) ja välilehtirivi pois. Toimittajan ja kirjoittajan huomautukset (Anmerkungen: ol.editor, ol.orig; merkki a[href=#noteN] > sup [a])
      alaviitteiksi ilman |Editor|-nimiötä. Kirjoittajan vaihdon merkit (span.handschrift: |wvh|, |Schreiber|) pois; sic ja
      täydennys hakasulkeisiin ([sic], [für]; sivulla pystyviivoin). Sanskrit on sivulla kuvina, joiden perässä on translitterointi
      aaltosulkeissa ({tvā}): translitterointi jää, ja kuva on alaviitteenä sen perässä. Puhuttelu, osoiterivit, lopputervehdys ja jälkikirjoitus (span.opener,
@@ -17270,11 +17283,13 @@
   const WVH_ISANTA = /^https?:\/\/([a-z0-9-]+\.)*wvh-briefe\.bbaw\.de(\/|$)/i;
   async function wvh() {
     if (!/(^|\.)wvh-briefe\.bbaw\.de$/i.test(location.hostname)) return null;
-    const lk = document.querySelector('a[name="LeserLink"][href*="view=leser"]');
+    if (!document.querySelector('a[name="LeserLink"][href*="view=leser"]')) return null;
+    // Kriittinen teksti: välilehti ilman view-parametria (608; Lesetext 608?view=leser, Faksimile 608?view=faksimile).
+    const lk = [...document.querySelectorAll('a[name="LeserLink"]')].find(a => !/[?&]view=/.test(a.getAttribute('href') || ''));
     if (!lk) return null;
-    const lukuteksti = /[?&]view=leser\b/.test(location.search);
+    const kriittinen = !/[?&]view=/.test(location.search);
     const runko = x => { const a = x && x.querySelector('a[name="LeserLink"]'); return a ? a.closest('div.float-left') || a.closest('ul').parentElement.parentElement : null; };
-    let d = lukuteksti ? document : await hae(new URL(lk.getAttribute('href'), osoite).href);
+    let d = kriittinen ? document : await hae(new URL(lk.getAttribute('href'), osoite).href);
     if (!runko(d)) d = document;
     const juuri = runko(d);
     if (!juuri) return null;
@@ -17283,8 +17298,32 @@
     el.querySelectorAll('script, style, svg, img').forEach(x => { if (!x.matches(SANSKRIT)) x.remove(); });
     const valilehdet = el.querySelector('a[name="LeserLink"]');
     if (valilehdet) { const ul = valilehdet.closest('ul'); (ul.parentElement && ul.parentElement !== el ? ul.parentElement : ul).remove(); }
-    // Kriittinen teksti (vain, jos Lesetextiä ei saatu): sivunvaihdot ja poistot pois.
-    el.querySelectorAll('span.pb, span.del, span.delF').forEach(x => x.remove());
+    // Sivunvaihdot pois. Muutoskerros sivuston merkinnöin (Richtlinien) mutta HKB:n tapaan: tekijän poisto (span.del)
+    // ~~yliviivaukseksi~~, poisto poiston sisällä [hakasulkeisiin] ja poisto, jonka sana jäi kesken (span.delF), +-merkein (tex+).
+    el.querySelectorAll('span.pb').forEach(x => x.remove());
+    el.querySelectorAll('span.del span.del, span.del span.delF, span.delF span.del, span.delF span.delF').forEach(x => x.replaceWith('[', ...x.childNodes, ']'));
+    el.querySelectorAll('span.delF').forEach(x => {
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT);
+      let b = null;
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) b = n;
+      if (b) b.nodeValue = b.nodeValue.replace(/\s*$/, m => '+' + m);
+    });
+    // Poiston reunojen välit (TEI-sisennys useana tekstisolmuna: <del>⏎ <span>⏎ mons) yhdeksi väliksi sen ulkopuolelle.
+    el.querySelectorAll('span.del, span.delF').forEach(x => {
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), t = [];
+      for (let n = w.nextNode(); n; n = w.nextNode()) t.push(n);
+      const i = t.findIndex(n => n.nodeValue.trim()), j = t.length - 1 - [...t].reverse().findIndex(n => n.nodeValue.trim());
+      const d = document.createElement('del');
+      if (i >= 0) {
+        const alku = t.slice(0, i + 1).some(n => /^\s/.test(n.nodeValue)), loppu = t.slice(j).some(n => /\s$/.test(n.nodeValue));
+        t.forEach((n, k) => { if (k < i || k > j) n.nodeValue = ''; });
+        t[i].nodeValue = t[i].nodeValue.replace(/^\s+/, ''); t[j].nodeValue = t[j].nodeValue.replace(/\s+$/, '');
+        if (alku) x.before(' ');
+        if (loppu) x.after(' ');
+      }
+      d.append(...x.childNodes); x.replaceWith(d);
+    });
+    kirjeYliviivaus(el);
     // Huomautukset.
     const maar = [], huom = new Map();
     el.querySelectorAll('ol.editor li, ol.orig li').forEach(li => {
@@ -17338,6 +17377,15 @@
       s.replaceWith('[sic]');
     });
     el.querySelectorAll('span.supplied').forEach(s => { s.replaceWith('[' + rivi(s.textContent).replace(/^\||\|$/g, '') + ']'); });
+    // Tekijän lisäys <wie> ⸂…⸃:ksi (kulmasulkeet olisivat Markdownissa HTML:n näköisiä).
+    el.querySelectorAll('span.add').forEach(x => {
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), t = [];
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) t.push(n);
+      if (!t.length) return;
+      t[0].nodeValue = t[0].nodeValue.replace(/^(\s*)</, '$1');
+      t[t.length - 1].nodeValue = t[t.length - 1].nodeValue.replace(/>(\s*)$/, '$1');
+      kirjeLisays(x);
+    });
     el.querySelectorAll('span.italic, span.underline').forEach(s => { const em = document.createElement('em'); em.append(...s.childNodes); s.replaceWith(em); });
     el.querySelectorAll('span.superscript').forEach(s => { const sup = document.createElement('sup'); sup.append(...s.childNodes); s.replaceWith(sup); });
     // Puhuttelu, lopputervehdys, osoite ja jälkikirjoitus kappaleiksi (rivinvaihdot jäävät).
