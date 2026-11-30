@@ -101,6 +101,8 @@
         if (c === '_' && /[0-9A-Za-zÀ-ÿ]/.test(after)) { k += run - 1; continue; }
         if (run === n) return k;
         if (n === 1 && run === 3) return k + 2;
+        // **Y *X***: kolmen merkin sulkijasta ensimmäinen sulkee sisemmän kursiivin, kaksi viimeistä lihavoinnin.
+        if (n === 2 && run === 3) return k + 1;
       }
       k += run - 1;
     }
@@ -339,6 +341,28 @@
               : run === 2 ? '<strong>' + inner + '</strong>'
               : '<strong><em>' + inner + '</em></strong>';
             i = ee + run; continue;
+          }
+          // Sisäkkäinen korostus ***X* Y** tai ***X** Y* (verkkoleikkeen <b><i>X</i> Y</b>): kolmen merkin avaajalle ei löytynyt
+          // kolmen merkin sulkijaa, joten avaaja jaetaan ulompaan (ulo merkkiä) ja sisempään korostukseen. Kelpaa jako, jonka
+          // sisempi sulkija on ennen ulompaa; kummankin kelvatessa ulompi sulkija on myöhempi. Haut ovat kuin kahden ja yhden
+          // merkin avaajan haut kohdissa i ja i + ulo, joten ne käyttävät samoja eiSulje-avaimia (ei toistoa).
+          if (run === 3) {
+            var jako = null;
+            for (var ulo = 2; ulo >= 1; ulo--) {
+              var sisa = 3 - ulo;
+              if (eiSulje[c + ulo] <= i || eiSulje[c + sisa] <= i + ulo) continue;
+              var eu = findClose(s, i + ulo, c, ulo);
+              if (eu < 0) { eiSulje[c + ulo] = i; continue; }
+              var es = findClose(s, i + 3, c, sisa);
+              if (es < 0) { eiSulje[c + sisa] = i + ulo; continue; }
+              if (es < eu && (!jako || eu > jako.e)) jako = { u: ulo, e: eu };
+            }
+            if (jako) {
+              var sis = inline(s.slice(i + jako.u, jako.e), ctx);
+              flush();
+              out += jako.u === 2 ? '<strong>' + sis + '</strong>' : '<em>' + sis + '</em>';
+              i = jako.e + jako.u; continue;
+            }
           }
         }
         buf += s.slice(i, i + run); i += run; continue;

@@ -811,7 +811,7 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('SEP: ikkuna kertoo haetut alaviitteet', / · 2 alaviitettä haettu$/.test(sepMeta), sepMeta);
   const latomo3 = await paina('#latomoon', /latomo\.html$/);
   const sr = await latomo3.inputValue('#md'), st = await latomo3.evaluate(() => window.__latomo.tulos());
-  tulos('SEP: johdanto ja kaikki otsikot', /^# Koe\n\nJohdannon kappale/m.test(sr) && /^## 2\\\. Experience and Metaphysics$/m.test(sr) && /^### 2\.1 Alaluku$/m.test(sr),
+  tulos('SEP: julkaisutieto, johdanto ja kaikki otsikot', /^# Koe\n\nFirst published Thu Nov 1, 2018\n\nJohdannon kappale/m.test(sr) &&/^## 2\\\. Experience and Metaphysics$/m.test(sr) && /^### 2\.1 Alaluku$/m.test(sr),
     (sr.match(/^#+ .*$/gm) || []).join(' | '));
   tulos('SEP: bibliografia kappaleina, muut lähteet mukana, navigointi pois', /^## Bibliography\n\nDewey, John, 1925, \*Experience and Nature\*, Chicago: Open Court\.\n\nDykhuizen/m.test(sr) &&
     /^## Other Internet Resources$/m.test(sr) && !/Academic Tools|How to cite|Related Entries|sisällys|toc/i.test(sr.replace(/^---[\s\S]*?\n---\n/, '')), (sr.match(/## Bibliography[\s\S]{0,160}/) || ['ei bibliografiaa'])[0].replace(/\n/g, ' | '));
@@ -956,11 +956,13 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('OECS: etukenttä citation-metatiedoista (tekijät, päivä, DOI) ja lisenssi', /^---\ntekijä: Ada Aaltonen & Bo Berg\nsivusto: Open Encyclopedia of Cognitive Science\njulkaistu: 2024-07-24\ndoi: 10\.21428\/e2759450\.koe\nlähde: https:\/\/oecs\.mit\.edu\/pub\/koe123\noikeudet: Creative Commons Attribution-NonCommercial 4\.0 International License\noikeudet-lähde: https:\/\/creativecommons\.org\/licenses\/by-nc\/4\.0\/\n/.test(oe.md),
     oe.md.split('\n').slice(0, 9).join(' | '));
   tulos('OECS: otsikot, viittaukset tekstinä ilman APA-pilkkua, kaavat, kuvateksti, taulukko, ei tekijä- eikä sisällysosiota', oe.ots === '# Koe Entry | ## History | ### Sub section | ## Further reading | ## References' &&
-    /\(Mitchell 2009\)\./.test(oe.md) && /As Turing \(1937\) showed, the noise \*σ\* and `x\^2 \+ 1` matter\. See Figure 1\./.test(oe.md) && /^\*Figure 1\. A caption of the figure\.\*$/m.test(oe.md) &&
+    /\(Mitchell 2009\)\./.test(oe.md) && /As Turing \(1937\) showed, the noise \*σ\* and x<sup>2<\/sup> \+ 1 matter\. See Figure 1\./.test(oe.md) && /^\*Figure 1\. A caption of the figure\.\*$/m.test(oe.md) &&
     /^\*Table 1\*\n\n\| A \| B \|\n\| --- \| --- \|\n\| 1 \| 2 \|$/m.test(oe.md) && !/Authors|Contents|↩|Ada Aaltonen ·/.test(oe.md.split('---').slice(2).join('---')),
     oe.ots + ' / ' + (oe.md.match(/As Turing[^\n]*/) || [''])[0]);
   tulos('OECS Luinissa: kirjallisuus kappaleina, tekijä–vuosi linkittyy luetteloon (myös kertova)', oe.luin.bib === 3 && oe.luin.taulukko === 1 &&
-    oe.luin.lahde.join() === 'Mitchell 2009>#kirj-mitchell-2009,1937>#kirj-turing-1937' && !oe.luin.varoitukset.length, JSON.stringify(oe.luin).slice(0, 400));
+    oe.luin.lahde.join() === 'Mitchell 2009>#kirj-mitchell-2009,1937>#kirj-turing-1937' &&
+    // Kaavan <sup> on tarkoituksellinen (Latomo muuntaa sen ^2^-muotoon), joten sen varoitus ei ole vika.
+    !oe.luin.varoitukset.filter(v => !/näkyy tekstinä: <sup>\.$/.test(v)).length, JSON.stringify(oe.luin).slice(0, 400));
   // 14. Encyclopedia.com (13.11.2026): ylhäältä ensimmäinen artikkeli, valinnasta toinen; artikkelin oma osoite ja hakuteos.
   await artikkeli.goto(ENC);
   await avaaIkkuna(ENC);
@@ -1062,11 +1064,20 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('CCEL: luvut koottuina; otsikko h3:sta, kappaleesta (katkaistu nimi) ja sisällysluettelosta; toisto ja viivat pois',
     cc.ots === '# The Epistle of Ignatius to the Koeans: Shorter and Longer Versions | ## Chapter I.—Praise of the Koeans. | ## Chapter II.—Congratulations and entreaties to the Koeans. | ## Chapter III.' &&
     /^Third chapter text\.$/m.test(ccRunko) && !/^III\.$|————|Prev|Next|Page|^49$|Must not be included/m.test(ccRunko), cc.ots + ' / ' + ccRunko.replace(/\n/g, ' | ').slice(0, 900));
-  tulos('CCEL: alaviitteet footer_note-lohkoista, marginaalin toisto ja numerot pois, Raamatun linkki tekstiksi',
-    /^\*Ignatius, to the Church which is at Koe\*\[\^viite-cc1\] \*in Asia\.\*$/m.test(ccRunko) && /followers\[\^viite-cc2\] of God\./.test(ccRunko) &&
+  tulos('CCEL: alaviitteet footer_note-lohkoista, marginaalin toisto ja numerot pois, painetun sivu yläindeksiksi seuraavan kappaleen alkuun, Raamatun linkki tekstiksi',
+    /^<sup>\[49\]<\/sup> \*Ignatius, to the Church which is at Koe\*\[\^viite-cc1\] \*in Asia\.\*$/m.test(ccRunko) && /followers\[\^viite-cc2\] of God\./.test(ccRunko) &&
     /^\[\^viite-cc1\]: Literally, “before the ages\.”$/m.test(ccRunko) && /^\[\^viite-cc2\]: Literally, “imitators;” comp\. Eph\. v\. 1\.$/m.test(ccRunko) && !/485|490|asv\.Eph/.test(ccRunko),
     ccRunko.replace(/\n/g, ' | ').slice(0, 900));
-  tulos('CCEL Luinissa: kaksi alaviitettä, ei varoituksia', cc.luin.sn.length === 2 && !cc.luin.varoitukset.length, JSON.stringify(cc.luin).slice(0, 400));
+  // Sivun yläindeksi on leikkeessä <sup>:na, jonka Latomo muuntaa (^\[49\]^) kuten LacusCurtiuksen pykälät.
+  const ccLat = await ctx.newPage();
+  await ccLat.goto('https://ollijuutilainen.github.io/luin/latomo.html');
+  await ccLat.evaluate(md => { const e = document.getElementById('md'); e.value = md; e.dispatchEvent(new Event('input', { bubbles: true })); }, cc.md);
+  await ccLat.waitForTimeout(900);
+  const ccL = await ccLat.evaluate(() => { const md = window.__latomo.tulos().md, r = window.LuinMD.parse(md);
+    const d = new DOMParser().parseFromString('<div>' + r.html + '</div>', 'text/html');
+    return { yla: /^\^\\\[49\\\]\^ \*Ignatius/m.test(md), sn: [...d.querySelectorAll('.sidenote')].map(x => x.textContent.replace(/­/g, '')), varoitukset: r.warnings.map(w => w.msg) }; });
+  await ccLat.close();
+  tulos('CCEL Latomon jälkeen Luinissa: sivu ^[49]^, kaksi alaviitettä, ei varoituksia', ccL.yla && ccL.sn.length === 2 && !ccL.varoitukset.length, JSON.stringify(ccL).slice(0, 400));
   // 20. Psyche ja Aeon (14.11.2026): opas lohkoineen ja Key points, nostolainaus, anfangi osanvaihdoksi, dialogi yhdeksi
   // lainaukseksi, tekijän esittely loppuun; Aeonin lyhyt otsikko ja loppuosa pois.
   const ps = await leikeLuin(PSYCHE);

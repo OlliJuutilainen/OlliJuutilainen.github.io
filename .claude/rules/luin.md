@@ -142,6 +142,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
   lisäosarajapinta) → siirron `sarja` → lukimen `tuo()`. Muuta ketju yhdessä.
   Kuvateksti on sovitteissa kokonaan kursiivinen kappale, joka alkaa tunnisteella (`*Table 1. …*`; opas 3.2): md.js tunnistaa sen
   siitä (`kuvateksti()`, `p.kuvateksti`), joten älä vaihda muotoa; puuttuvan taulukon huomautus tulee perään hakasulkeissa.
+  **Sisältökuva** (`muunna()`): `figure`-elementin kuva tai sovitteen merkitsemä `img[data-luin-kuva]` (arvona saa olla kuvan
+  osoite) jää md-kuvaksi, jonka md.js näyttää linkkinä *[kuva: alt]* hakematta sitä; muut kuvat (koristeet, kuvakkeet) pois.
+  Ilman tätä kuvaan viittaava teksti jäi tyhjän päälle. Alt jää pois, kun kuvateksti sanoo saman. Korostus, jonka edellä on heti
+  toinen korostus, saa alaviivan (`***X***_. Y_`, `∃*x*__∀__*y*`), koska samat merkit sulautuvat; md.js jäsentää sisäkkäisen
+  `***X* Y**`:n (`md-testi.js`). `valmista()` poistaa viiteotsikon, jonka alle ei jäänyt mitään. Manifold lukee osion sivun
+  tilasta (`window.__INITIAL_STATE__`:n bodyJSON, `mfTilasta()`), koska palvelimen HTML:ssä ei ole `.manifold-text-section`ia;
+  Manifoldin robots.txt kieltää Clauden, joten koko kirjan kokoamista ei voi mitata pesukoneella.
   Taulukon lyhyt solu (`td.lyhyt`) katkeaa vain välilyönnistä, ellei `ahtaatTaulukot()` merkitse taulukkoa ahtaaksi (opas 3.2).
   Rivinvaihto lisäosan leikkeessä on kenoviiva (Turndown `br: '\\'`), ei kaksi välilyöntiä; md.js:n `p.rivit` (kenoviivarivit tai
   lyhyt yksirivinen) on sisentämätön kummallakin kappalejaolla (käyttäjän päätös: sisennys vain leipätekstiin, opas 3.2).
