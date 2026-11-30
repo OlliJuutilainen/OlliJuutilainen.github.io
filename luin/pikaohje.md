@@ -27,7 +27,7 @@ Luin on internetin lukemisen tyyssija: verkon pitkät tekstit ja omat tekstisi l
 Tekstin saa pinoon kolmella tavalla:
 
 1. **Linkistä.** Luin-linkki avaa tekstin suoraan lukimeen, ja teksti jää pinoosi.
-2. **Verkkosivulta.** Asenna selaimeen lukimeen-lisäosa (linkit latomon alussa; Androidilla vain Firefox). Avaa artikkeli ja paina lisäosan salmiakkia ja sitten *Poimi lukimeen*.
+2. **Verkkosivulta.** Asenna selaimeen lukimeen-lisäosa (linkit latomon alussa; Androidilla vain Firefox). Avaa artikkeli ja paina lisäosan salmiakkia ja sitten *Poimi lukimeen*. Hakemiston tekstit (pinon alalaidan *LUKIMESSA LUETTAVAA*, haku otsikolla) saa ilman lisäosaakin: osuman perässä on *lukimeen*.
 3. **Omasta tekstistä.** Pinon alalaidasta *Uusi teksti latomossa*: liitä teksti ja paina *Avaa lukimessa*.
 
 Pino on lukimen etusivu. Nimikkeen napautus avaa tekstin siitä, mihin jäit.
