@@ -9223,6 +9223,15 @@
     // Sarkaimin tasatut rivit (hovioikeuden Asia      R 706/2025/12270) yhdellä välilyönnillä.
     const w = document.createTreeWalker(tulos, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/[ \t\u00a0]{2,}/g, ' ');
+    // Puhujarivin kaksoispiste lihavoinnin perässä välilyönnin jälkeen (Esittelijäneuvos Pihlamaa : …): lihavointiin kuten
+    // muissa puhujariveissä (Oikeusneuvos Ojala: …).
+    tulos.normalize();
+    tulos.querySelectorAll('b, strong').forEach(b => {
+      const t = b.nextSibling;
+      if (!t || t.nodeType !== 3 || !/^\s+:/.test(t.data) || /:$/.test(rivi(b.textContent))) return;
+      t.data = t.data.replace(/^\s+:\s*/, ' ');
+      b.append(':');
+    });
     kkLinkit(tulos, /^https?:\/\/([a-z0-9-]+\.)*finlex\.fi\//i);
     if (kkSanoja(tulos) < 50) return null;
     return { html: irrota([tulos]).innerHTML, otsikko: otsikko || rivi(document.title).split('|')[0], alaotsikko: asiasanat, laji, numero,
