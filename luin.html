@@ -350,13 +350,12 @@
   .lisaa a { color: var(--ruoste); text-underline-offset: 3px; }
   .lisaa.uusi { margin-top: 12px; }
   .lisaa svg.sanasto { width: 1.2em; height: 1.067em; margin-left: .2em; vertical-align: -.128em; }
-  /* Sanaselitys-rivi (käyttäjän päätös): koko rivi on yksi linkki, mutta värit ovat omat: sana ruosteella, merkki kuten
-     IK_SANASTO (lambda musteella, linssi ruosteella) ja loppu haalea. Alleviivaus kulkee sanan alta lambdaan asti, ei
+  /* Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella, merkki kuten
+     IK_SANASTO (lambda musteella, linssi ruosteella). Alleviivaus kulkee sanan alta lambdaan asti, ei
      pidemmälle: väli on alleviivatun osan ohut sanaväli (&thinsp;), ei merkin marginaali. */
   .lisaa a.sk-rivi { text-decoration: none; }
   .lisaa a.sk-rivi .sk-sana { text-decoration: underline; }
   .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: 0; }
-  .lisaa .sk-loppu { color: color-mix(in srgb, var(--harmaa) 60%, var(--paperi)); }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */
@@ -1771,7 +1770,7 @@
     <a href="#u=luin/tekstit/kant-ja-elainetiikka.md">Kokeiluteksti: <i>Kant ja eläinetiikka</i></a><br>
     <a href="luin/sivustot.html">LUKIMESSA LUETTAVAA</a><br>
     <!-- Sanaselityksen merkki kuten IK_SANASTO (lambda ja linssi). -->
-    <a class="sk-rivi" href="luin/sanaselitys.html"><span class="sk-sana">Sanaselitys&thinsp;</span><svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="var(--ruoste)"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg><span class="sk-loppu"> lukimen ulkopuolisena</span></a></p>
+    <a class="sk-rivi" href="luin/sanaselitys.html"><span class="sk-sana">Sanaselitys&thinsp;</span><svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="var(--ruoste)"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg></a></p>
   <p class="lisaa uusi"><a href="luin/latomo.html">Uusi teksti LATOMOSSA</a></p>
   </div>
   <!-- Alarivi: vasemmalla paluu (kellarista pinoon, ö-mapista kellarin veivihyllystöön), oikealla ö-mappiin. -->
