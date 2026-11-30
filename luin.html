@@ -413,6 +413,8 @@
   /* Alleviivaus ja sen jatke renkaan keskelle ovat taustapalkkeja eivätkä reunaviivoja: selain pyöristää reunaviivan paksuuden
      alaspäin kokonaisiin laitepikseleihin, svg:tä ja taustaa ei, joten suurennetulla tekstillä reunaviiva ja renkaan pohja erosivat. */
   .om-linkki a::before, .om-linkki a::after { display: none; }
+  /* Ö-mapin linkki on pölyinen kuten mapin tekstit (käyttäjän päätös): nimikkeen pölyn väri (--viiva), muita alalaidan linkkejä himmeämpi. */
+  .om-linkki, .om-linkki a { color: var(--viiva); }
   .om-linkki .vika { letter-spacing: 0; }
   .om-linkki .oyv { display: inline-block; position: relative; width: .351em; height: 0; margin-right: .14em; }
   .om-linkki .oyv svg { position: absolute; left: .0313em; bottom: calc(.2651em - .0488em); width: .2813em; height: .0977em; fill: currentColor; }
