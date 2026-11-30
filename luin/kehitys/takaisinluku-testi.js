@@ -6,7 +6,8 @@
 // teksti tavulleen sama ja merkinnät tasan samoissa kohdissa (kursiivi, tekijän korostus, koodi, paljas osoite, kappaleraja,
 // vierekkäiset, limittäinen, kirjaus erikoismerkein, otsikon ja kappaleen kirjanmerkki, lukimen lisäämä otsikkolohkon rivi,
 // orpo), .txt:stä merkinnät samoille sanoille; alkuperäinen koskematon; Peru palauttaa tavallisen Latomon; muokattu tiedosto
-// tuodaan varoituksin; tekstin omat CriticMarkupin merkit estävät tuonnin; Tuo ilman merkintöjä antaa tekstin tavulleen.
+// tuodaan varoituksin; tekstin omat CriticMarkupin merkit erottuvat luettelon avulla (.md ja .txt), ja erottumattomista Latomo
+// tarjoaa kirurgisen valinnan; Tuo ilman merkintöjä antaa tekstin tavulleen; verkko-osoite alleviivataan kokonaan tai ei ollenkaan.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -51,12 +52,19 @@ Neljäs kappale ottaa sen vastaan ja jatkaa eteenpäin.
 
 Viimeinen kappale, jossa on vierekkäiset alleviivaukset ja limittäinen alleviivaus samassa virkkeessä.
 `;
-// Tekstin omat CriticMarkupin merkit: tiedostoa ei voi tuoda merkintöineen.
+// Tekstin omat CriticMarkupin merkit tekstissä ja koodissa: vienti luettelee ne, ja takaisinluku erottaa ne merkinnöistä.
 const OMAT = `# Omat merkit
 
 Merkintätapa {==näin==} kuvataan tekstissä itsessään.
 
+Koodissa \`x = "{>>huom<<}"\` on oma merkki, ja kenoviiva \`a\\b\` koodissa.
+
 Toinen kappale alleviivataan.
+`;
+// Verkko-osoite alleviivataan kokonaan tai ei ollenkaan.
+const OSOITE = `# Osoitekoe
+
+Ensin sana ja osoite https://example.org/pitka/polku ja loppu tähän.
 `;
 
 (async () => {
@@ -149,7 +157,7 @@ Toinen kappale alleviivataan.
 
   // 1. .md merkintöineen.
   const vMd = await page.evaluate(id => window.__luin.imuTeksti(id, false, true), ID);
-  tulos('.md: kuittaus', /^merkinnät: 11 alleviivausta, 5 kirjausta, 3 kirjanmerkkiä; tiedoston lopussa 1 lukimen lisäämissä kohdissa, 1 ilman kohtaa$/.test(vMd.kuittaus), vMd.kuittaus);
+  tulos('.md: kuittaus', /^merkinnät: 11 alleviivausta, 5 kirjausta, 3 kirjanmerkkiä; tiedoston lopussa 1 Luinin lisäämissä kohdissa, 1 ilman kohtaa$/.test(vMd.kuittaus), vMd.kuittaus);
   const e1 = await latomoon('takaisinluvun-koe.md', vMd.t);
   tulos('.md Latomossa: ehdotus ja Tuo merkintöineen', /lukimen merkintöjä/.test(e1.ehdotus) && /merkintöineen tai ilman niitä; olemassa olevaan tekstiin sitä ei yhdistetä/.test(e1.ehdotus) &&
     /varmasti vain, jos tiedostoa ei ole muokattu/.test(e1.ehdotus) && e1.napit.includes('Tuo merkintöineen') && e1.napit.includes('Tuo ilman merkintöjä'), e1.ehdotus.slice(0, 120));
@@ -207,14 +215,74 @@ Toinen kappale alleviivataan.
   const m3 = await merkinnat(a.id);
   tulos('muokattu: tuodut merkinnät osuvat tekstiinsä', m3.osuu, '');
 
-  // 4. Tekstin omat CriticMarkupin merkit: vienti kertoo, eikä Latomo tarjoa tuontia.
+  // 4. Tekstin omat CriticMarkupin merkit: vienti luettelee ne, ja tuonti erottaa ne merkinnöistä (.md ja .txt).
   const { id: ID2, txt: txt2 } = await tuoPinoon(OMAT, 'omat');
-  const bO = txt2.findIndex(x => x && x.startsWith('Toinen'));
-  await page.evaluate(([id, b]) => localStorage.setItem('luin-merkit:' + id, JSON.stringify({ km: [], al: [{ id: 'a1', t: 1, segs: [{ b, s: 0, e: 6, x: 'Toinen' }] }] })), [ID2, bO]);
+  const bO = txt2.findIndex(x => x && x.startsWith('Toinen')), bM = txt2.findIndex(x => x && x.startsWith('Merkintätapa')), bK = txt2.findIndex(x => x && x.startsWith('Koodissa'));
+  const MO = { km: [{ id: 'k1', b: bK, o: 0, s: txt2[bK].slice(0, 40), t: 1 }], al: [
+    { id: 'a1', t: 1, n: 'oma {==kirjaus==}', segs: [{ b: bO, s: 0, e: 6, x: 'Toinen' }] },
+    { id: 'a2', t: 1, segs: [{ b: bM, s: txt2[bM].indexOf('kuvataan'), e: txt2[bM].indexOf('kuvataan') + 8, x: 'kuvataan' }] },
+    { id: 'a3', t: 1, segs: [{ b: bK, s: txt2[bK].lastIndexOf('b'), e: txt2[bK].lastIndexOf('b') + 1, x: 'b' }] }] };
+  // Alleviivaus tekstin oman kommentin sisällä koodissa: merkit sekoittuvat ({>>{==huom==}<<}), joten vienti ei voi erottaa niitä (4b).
+  const A4 = { id: 'a4', t: 1, segs: [{ b: bK, s: txt2[bK].indexOf('huom'), e: txt2[bK].indexOf('huom') + 4, x: 'huom' }] };
+  await page.evaluate(([id, m]) => localStorage.setItem('luin-merkit:' + id, JSON.stringify(m)), [ID2, MO]);
+  const ennenO = await merkinnat(ID2);
+  tulos('omat merkit: lähtötilanne kohdallaan', ennenO.osuu && ennenO.al.length === 3 && ennenO.km.length === 1, JSON.stringify(ennenO.al));
   const vOmat = await page.evaluate(id => window.__luin.imuTeksti(id, false, true), ID2);
-  tulos('omat merkit: kuittaus', /omia CriticMarkupin merkkejä, joten tiedostoa ei voi tuoda merkintöineen takaisin/.test(vOmat.kuittaus), vOmat.kuittaus);
+  tulos('omat merkit: kuittaus ja luettelo tiedoston lopussa', /tekstin omat CriticMarkupin merkit lueteltu tiedoston lopussa/.test(vOmat.kuittaus) &&
+    /\{>>Tekstin omat CriticMarkupin merkit, eivät merkintöjä: [\d, ]+<<\}/.test(vOmat.t), vOmat.kuittaus);
   const e4 = await latomoon('omat-merkit.md', vOmat.t);
-  tulos('omat merkit: Latomo ei tarjoa tuontia', /merkintöjä ei voi tuoda/.test(e4.ehdotus) && !e4.napit.includes('Tuo merkintöineen'), e4.ehdotus.slice(0, 160));
+  tulos('omat merkit: Latomo tarjoaa tuonnin', e4.napit.includes('Tuo merkintöineen'), e4.ehdotus.slice(0, 100));
+  await page.click('#ehdotukset button:has-text("Tuo merkintöineen")');
+  a = await avaa();
+  tulos('omat merkit .md: teksti tavulleen sama', (await ls('luin-teksti:' + a.id)) === OMAT && !/muokattu/.test(a.viesti), a.viesti);
+  const mO = await merkinnat(a.id);
+  tulos('omat merkit .md: merkinnät tasan samoissa kohdissa', mO.osuu && mO.al.join('|') === ennenO.al.join('|') && mO.km.join() === ennenO.km.join(), JSON.stringify([mO.al, ennenO.al]));
+  const vOmatT = await page.evaluate(id => window.__luin.imuTeksti(id, true, true), ID2);
+  await latomoon('omat-merkit.txt', vOmatT.t);
+  await page.click('#ehdotukset button:has-text("Tuo merkintöineen")');
+  a = await avaa();
+  const mOT = await merkinnat(a.id);
+  tulos('omat merkit .txt: merkinnät samoilla sanoilla, omat merkit tekstinä', mOT.osuu && mOT.alTeksti.join('|') === ennenO.alTeksti.join('|') &&
+    (await ls('luin-teksti:' + a.id)).replace(/\\(.)/g, '$1').indexOf('{>>huom<<}') >= 0, JSON.stringify([mOT.alTeksti, ennenO.alTeksti]));
+
+  // 4b. Tiedosto, jossa merkkejä ei voi erottaa (huomautus): kirurginen valinta, joka muuttaa tekstiä.
+  await page.evaluate(([id, m, a4]) => { m.al.push(a4); localStorage.setItem('luin-merkit:' + id, JSON.stringify(m)); }, [ID2, MO, A4]);
+  const vEi = await page.evaluate(id => window.__luin.imuTeksti(id, false, true), ID2), eiErotu = vEi.t;
+  tulos('erottumattomat: vienti huomauttaa', /joita ei voi erottaa merkinnöistä/.test(vEi.kuittaus) && /\{>>Tekstissä on jo omia CriticMarkupin merkkejä/.test(eiErotu), vEi.kuittaus);
+  const e5 = await latomoon('omat-merkit.md', eiErotu);
+  tulos('erottumattomat: Latomo vaatii valinnan', /ei voi erottaa toisistaan/.test(e5.ehdotus) && e5.napit.join() === 'Kaikki merkit merkintöinä,Poista kaikki merkit', e5.napit.join());
+  await page.click('#ehdotukset button:has-text("Poista kaikki merkit")');
+  t = await tila();
+  tulos('erottumattomat: tuontitila kertoo tekstin muuttuvan', t.ro && /Kaikki CriticMarkupin merkit poistetaan, myös tekstin omat/.test(t.ehdotus), t.ehdotus.slice(0, 160));
+  a = await avaa();
+  const mdPois = await ls('luin-teksti:' + a.id);
+  tulos('erottumattomat, kaikki pois: ilman merkintöjä, tekstin omat merkit poissa', a.viesti === 'Tuotu uutena tekstinä ilman merkintöjä.' && !/\{==|\{>>/.test(mdPois) && /Merkintätapa näin kuvataan/.test(mdPois), a.viesti + ' ' + JSON.stringify(mdPois.slice(0, 120)));
+  await latomoon('omat-merkit.md', eiErotu);
+  await page.click('#ehdotukset button:has-text("Kaikki merkit merkintöinä")');
+  a = await avaa();
+  const mKaikki = await merkinnat(a.id);
+  // Tekstin oma {==näin==} on nyt alleviivaus ja yhdistyy viereiseen ({==kuvataan==} ilman kirjausta), kuten vierekkäiset palat.
+  tulos('erottumattomat, kaikki merkintöinä: tekstin oma korostus on nyt alleviivaus', /^Tuotu uutena tekstinä merkintöineen/.test(a.viesti) && mKaikki.osuu &&
+    mKaikki.alTeksti.some(x => /^näin kuvataan#/.test(x)) && !/\{==/.test(await ls('luin-teksti:' + a.id)), a.viesti + ' ' + JSON.stringify(mKaikki.alTeksti));
+
+  // 4c. Verkko-osoite kokonaan tai ei ollenkaan: sana, maalaus ja törmäys.
+  const { id: ID3, txt: txt3 } = await tuoPinoon(OSOITE, 'osoite');
+  const bU = txt3.findIndex(x => x && x.startsWith('Ensin')), tU = txt3[bU], uA = tU.indexOf('https'), uZ = tU.indexOf(' ja loppu');
+  const pal = await page.evaluate(([b, t]) => {
+    const P = window.__luin.palat, x = (q) => q.map(g => g.x).join('|');
+    return { sana: x(P.sana({ b, o: t.indexOf('pitka') + 2 })), maalaus: x(P.valilta({ b, o: t.indexOf('sana') }, { b, o: t.indexOf('example') + 3 })),
+      takaperin: x(P.valilta({ b, o: t.indexOf('tähän') }, { b, o: t.indexOf('polku') })) };
+  }, [bU, tU]);
+  const url = tU.slice(uA, uZ);
+  tulos('osoite: sana osoitteessa on koko osoite', pal.sana === url, pal.sana);
+  tulos('osoite: osoitteeseen päättyvä maalaus ulottuu sen loppuun', pal.maalaus === tU.slice(tU.indexOf('sana'), uZ), pal.maalaus);
+  tulos('osoite: osoitteesta alkava maalaus alkaa sen alusta', pal.takaperin === tU.slice(uA, tU.indexOf(' tähän')), pal.takaperin);
+  // Vanha alleviivaus osittain osoitteessa: törmäyksen rajaama uusi alleviivaus jättää osoitteen pois.
+  await page.evaluate(([id, b, s, e, x]) => localStorage.setItem('luin-merkit:' + id, JSON.stringify({ km: [], al: [{ id: 'vanha', t: 1, segs: [{ b, s, e, x }] }] })),
+    [ID3, bU, tU.indexOf('polku'), tU.indexOf(' loppu'), tU.slice(tU.indexOf('polku'), tU.indexOf(' loppu'))]);
+  await merkinnat(ID3);
+  const rajattu = await page.evaluate(([b, t]) => window.__luin.palat.rajattu({ b, o: t.indexOf('sana') }, { b, o: t.indexOf('tähän') }).map(g => g.x).join('|'), [bU, tU]);
+  tulos('osoite: törmäyksen rajaama alleviivaus jättää osoitteen pois', rajattu === 'sana ja osoite', rajattu);
 
   // 5. Tuo ilman merkintöjä: sama teksti tavulleen, ei merkintöjä.
   await latomoon('takaisinluvun-koe.md', vMd.t);
