@@ -293,11 +293,11 @@ Käsikirjan HYLLYTYKSESSÄ ovat *Poimi pinoon*, *Laita ö-mappiin* ja *Irrota k�
 
 Ö-mappi on kellarin veivihyllystön alla: paikka teksteille, joita et halua enää nähdä mutta et raaski poistaa. Sen otsikko on *Mappi ö*. Ö-mapin tekstit eivät näy pinossa eivätkä kellarin veivihyllystössä.
 
-Ö-mappiin pääsee kellarin veivihyllystön oikean alakulman linkistä *ö-mappi*, joka näkyy, kun siellä on jotain. Ö-mapin HYLLYTYKSESSÄ ovat *Poimi kellarin veivihyllystöön*, joka tuo tekstin takaisin, ja *Poimi käsikirjastoon*. Ö-mapista pääsee pinoon logosta ja kellarin veivihyllystöön vasemman alakulman linkistä *kellarin veivihyllystö*.
+Ö-mappiin pääsee kellarin veivihyllystön oikean alakulman linkistä *ö-mappi*, joka näkyy, kun siellä on jotain. Ö-mapin HYLLYTYKSESSÄ ovat *Poimi kellarin veivihyllystöön*, joka tuo tekstin takaisin, ja *Poimi käsikirjastoon*. Ö-mapista pääsee pinoon logosta ja kellarin veivihyllystöön vasemman alakulman linkistä *kellarin veivihyllystö*. Ö-mappiin laitettu teksti pölyyntyy aina, ja ö-mapista poimitulta pölyt puhaltuvat pois; siksi ö-mapin HYLLYTYKSESSÄ ei ole pölykohtaa.
 
 ### 4.7 Pöly
 
-*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy kellarin veivihyllystöön, ö-mappiin tai takaisin pinoon; se lähtee vain puhaltamalla (*Puhalla pölyt*) ja käsikirjastoon siirtyessä. Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
+*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy pinon ja kellarin veivihyllystön välillä; se lähtee puhaltamalla (*Puhalla pölyt*) ja käsikirjastoon siirtyessä. Ö-mappiin laitettu teksti pölyyntyy aina itsestään, ja ö-mapista poimitulta pölyt puhaltuvat pois itsestään (ö-mapissa ei siksi ole pölykohtaa). Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
 
 ### 4.8 Poistaminen
 

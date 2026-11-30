@@ -2281,8 +2281,9 @@
 
   /* ---------- tila ---------- */
   var lista = LS.get('luin-lista', []);
-  // Käsikirjalla ei ole pölyä (Anna pölyyntyä; käyttäjän päätös): pöly pois myös silloin, kun se on jäänyt.
-  lista.forEach(function (e) { if (e.kasikirja) delete e.merkLuettu; });
+  // Käsikirjalla ei ole pölyä (Anna pölyyntyä; käyttäjän päätös): pöly pois myös silloin, kun se on jäänyt. Ö-mapin teksti on aina
+  // pölyinen (käyttäjän päätös): pöly puuttuu vain ennen tätä sääntöä mappiin laitetulta.
+  lista.forEach(function (e) { if (e.kasikirja) delete e.merkLuettu; else if (e.omappi && !e.merkLuettu) e.merkLuettu = e.omappi; });
   var nyt = null;      // { e, doc, blocks, txt, cum, total, merk }
   var tila = { nakyma: '', sivu: 0, sivuja: 1, stride: 1, W: 0, ankkuri: null, hiljaa: 0, asetteluja: 0, asetteluMs: 0 };
   var art = $('#teksti'), sivuEl = $('#sivu'), pop = $('#pop');
@@ -2327,8 +2328,9 @@
      (sijainti kuten luetulla, kellarissa()) ja merkin e.laskeutui, jotta tietorivi sanoo laskeutui eikä luettu; pinoon
      palatessa kumpikin poistuu. Laskeutuneet kerrotaan viestillä. */
   var TUSINA = 12;
-  // Pöly (e.merkLuettu) säilyy pinoon tullessa (käyttäjän päätös: pöly säilyy kaikissa näkymissä).
-  function pinoonTuli(e) { delete e.luettu; delete e.laskeutui; delete e.omappi; e.pinoon = Date.now(); }
+  // Pöly (e.merkLuettu) säilyy pinoon tullessa (käyttäjän päätös: pöly säilyy kaikissa näkymissä), paitsi ö-mapista: sieltä
+  // lähtiessä pölyt puhaltuvat pois (käyttäjän päätös).
+  function pinoonTuli(e) { if (e.omappi) delete e.merkLuettu; delete e.luettu; delete e.laskeutui; delete e.omappi; e.pinoon = Date.now(); }
   // Viimeisin kosketus: pinoon tulo (latomo, linkki, Postihuilun kautta kantautunut, kellarista poimittu) tai avaus.
   function pinoAika(e) { return Math.max(e.pinoon || e.added || 0, e.opened || 0); }
   /* Pinon järjestys (käyttäjän päätös): pölyiset (Anna pölyyntyä) pohjalla, muuten viimeksi koskettu ensin (pinoAika(): avaus ja
@@ -5319,7 +5321,8 @@
      käsikirjalle Poimi pinoon, Laita ö-mappiin, Irrota käsikirjastosta; ö-mapissa Poimi kellarin veivihyllystöön, Poimi
      käsikirjastoon (suunnat: pinosta viedään, kellarissa nostetaan, ö-mapista poimitaan; sekavalinnalle siirretään, kkSana()).
      Käsikirjoja ja muita sekoittavalle valinnalle ei käsikirjaston kohtaa (sen hoitaa Luokittele). Anna pölyyntyä tai Puhalla
-     pölyt kaikissa näkymissä (pöly säilyy siirroissa, käyttäjän päätös), mutta ei käsikirjalle (sillä ei ole pölyä), ja alimpana
+     pölyt kaikissa näkymissä (pöly säilyy siirroissa, käyttäjän päätös), mutta ei käsikirjalle (sillä ei ole pölyä) eikä ö-mapin
+     tekstille (se on aina pölyinen), ja alimpana
      punainen Poista (ei *Poista ö-mapista* tms.: poisto on poistoa missä tahansa). */
   function luinKohdat(es) {
     var kk = es.filter(function (e) { return e.kasikirja; }).length, h = '';
@@ -5330,7 +5333,7 @@
     if (kel) h += '<button type="button" data-k="luin">Poimi pinoon</button><button type="button" data-k="omappi">' + OM_VALIKKO + '</button>';
     if (om) h += '<button type="button" data-k="omappi">' + OM_POIS + '</button>';
     if (!kk || kk === es.length) h += '<button type="button" data-k="kasikirja">' + kkSana(es)[2] + '</button>';
-    if (!kk) h += '<button type="button" data-k="merk">' + (es.every(function (e) { return e.merkLuettu; }) ? 'Puhalla pölyt' : 'Anna pölyyntyä') + '</button>';
+    if (!kk && !om) h += '<button type="button" data-k="merk">' + (es.every(function (e) { return e.merkLuettu; }) ? 'Puhalla pölyt' : 'Anna pölyyntyä') + '</button>';
     return h + '<button type="button" data-k="poista" class="vaara">Poista</button>';
   }
   // HYLLYTYS-alavalikon toiminnot. Palauttaa undefined, jos k ei ole sen; true pitää valikon auki, false sulkee.
@@ -5352,7 +5355,8 @@
   }
   /* Anna pölyyntyä (käyttäjän nimi): nimike himmenee hyvin haaleaksi (li.luettu-merk, e.merkLuettu = aika; vanhat nimet).
      Sama kohta palauttaa kaikkien valittujen ollessa pölyisiä (Puhalla pölyt). Pöly säilyy kaikissa näkymissä ja siirroissa
-     (käyttäjän päätös): pois vain puhaltamalla ja käsikirjastoon siirtyessä (käsikirjalla ei ole pölyä). Pölyinen on pinon
+     (käyttäjän päätös): pois vain puhaltamalla ja käsikirjastoon siirtyessä (käsikirjalla ei ole pölyä). Ö-mappiin laitettu
+     pölyyntyy aina ja sieltä poimittu puhdistuu itsestään (käyttäjän päätös). Pölyinen on pinon
      pohjalla (pinoJarj()); kellarin järjestykseen ja tusinaan se ei vaikuta. */
   function merkitseLuetuksi(es) {
     var pois = es.every(function (e) { return e.merkLuettu; }), t = Date.now();
@@ -5429,8 +5433,9 @@
       if (k !== 'ok') return;
       var t = Date.now();
       // Käsikirja irtoaa käsikirjastosta; lukematon saa e.luettu-ajan, jotta ö-mapista poimittu palaa kellariin eikä pinoon.
+      // Ö-mappiin laitettu pölyyntyy aina, ja ö-mapista poimitulta pölyt puhaltuvat pois (käyttäjän päätös).
       es.forEach(function (e) {
-        if (om) delete e.omappi; else { irrotaKk(e); e.omappi = t; if (!e.luettu) { e.luettu = t; delete e.laskeutui; } }
+        if (om) { delete e.omappi; delete e.merkLuettu; } else { irrotaKk(e); e.omappi = t; e.merkLuettu = t; if (!e.luettu) { e.luettu = t; delete e.laskeutui; } }
         delete valitut[e.id];
       });
       tallennaLista();
