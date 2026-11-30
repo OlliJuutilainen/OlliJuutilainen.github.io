@@ -295,6 +295,9 @@
   .clear{ text-align:center; font-size:13px; color:var(--muted); margin:18px 0 0 }
   .clear .link{ color:var(--muted) }
   .clear .danger{ color:var(--text) }
+  /* Purkukysymyksen vastine omana repliikkinään (repliikkiviiva ja välilyönti), vastausnapit selvästi irti siitä (käyttäjän päätös). */
+  .clear .vastine{ display:block; margin-top:12px }
+  .clear .vastaus{ margin-left:1.4em; white-space:nowrap }
   .clearIdle{ font-size:11.5px; opacity:.8 }
   /* Poistuminen (käyttäjän päätös): keskellä versaali, laajentuva POISTU kuten sovellusosion otsake (+ / −), josta aukeavat
      (a) räjäytys ja (b) vähin äänin poistuminen (valintarivi, alla). Merkki riippuu sanan perässä tasauksen ulkopuolella,
@@ -1008,7 +1011,7 @@ function renderPanel(){
   if (creds) $('omaanSalkoon').href = katseluLinkki();
   /* Pura kaataa salot palvelusta kaikilta linkin haltijoilta; poistuminen vain unohtaa paneelin tältä laitteelta. */
   $('clear').innerHTML = state.confirmClear
-    ? `Puretaanko koko salosto?<br>Kaikki salot kaadetaan.<br>Maa möyhitään perustuksia myöten.<br>Ai maa vai? <button class="link danger" type="button" id="clearYes">kyllä</button> · <button class="link" type="button" id="clearNo">ei</button>`
+    ? `Puretaanko koko salosto?<br>Kaikki salot kaadetaan, ja<br>maa möyhitään perustuksia myöten.<span class="vastine"><i>–&nbsp;Ai maa vai?</i><span class="vastaus"><button class="link danger" type="button" id="clearYes">kyllä</button> · <button class="link" type="button" id="clearNo">ei</button></span></span>`
     : state.confirmLeave
     ? `Poistutaanko paalupaikalta? Salot jäävät pystyyn, vain tämä laite unohtaa paneelin. <button class="link danger" type="button" id="leaveYes">POISTU</button> · <button class="link" type="button" id="clearNo">peru</button>` +
       `<span class="clearNote">${state.lause ? 'Takaisin pääset salkosutkautuksella tai hallintalinkillä.'
