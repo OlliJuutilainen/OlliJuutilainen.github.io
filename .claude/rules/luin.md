@@ -328,7 +328,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   osoite `<…>`:ksi, kun merkki osuisi sen loppuun (GFM nielaisee `=`:n ja `}`:n osoitteeseen), koodissa merkit kirjaimellisina.
   Markdownissa kohta haetaan lähteestä (`merkinnatLahteeseen()`), ja md.js todentaa tuloksen koko tiedostona (lohkojen määrän pysyessä
   kaikki hylätyt kerralla): älä ohita todennusta. Mitä ei voi kirjoittaa, menee vaakaviivan jälkeiseen loppuosaan (`CM_LISATYT`, `CM_MUUT`,
-  `CM_ORVOT`; vanhat `CM_LOPPU` ja *lukimen lisäämissä* luetaan yhä) eikä katoa. **Tekstin omat CriticMarkupin merkit** luetellaan loppuosan
+  `CM_ORVOT`; vanhat `CM_LOPPU` ja *Luinin lisäämissä* luetaan yhä) eikä katoa. **Tekstin omat CriticMarkupin merkit** luetellaan loppuosan
   alkuun järjestysnumeroin `cmMerkit()`in luettelossa (`CM_OMAT`, `omatMerkit()`: vienti ja sama vienti omat merkit peitettyinä), ja
   vienti kokeilee takaisinluvun (`omatToimivat()`); jos merkit sekoittuvat tai koe ei anna samaa tekstiä, tilalle `CM_EI`. Siitä tuonti
   vaatii Latomossa valinnan (siirron `kaikki`: kaikki merkit merkintöinä tai kaikki pois; käyttäjän linjaus: valinta, joka muuttaa tekstiä,
@@ -432,9 +432,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*).
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
   *lukimessa*, *lukimeen*, *lukinta*), ei *luinin*, *luinissa*, *luiniin*. *Luinin* vain vahvasti koko organisaation laajuisesta
-  entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä. Raja (käyttäjän päätös):
-  *lukimen* on ohjelma, *Luinin* koko hanke ja sen taustaväki; Luinin omaa tekstisisältöä ovat esimerkiksi tekstiin lisätyt osiot
-  (Lähde, Tekijänoikeudet, etukentästä syntyvä otsikkolohko: vienti *Merkinnät Luinin lisäämissä kohdissa*) ja Latomon tekstit.
+  entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä. Raja (käyttäjän linjaus):
+  luin-työkalu on toimija, joten sen itse tuottama on *lukimen* (etukentästä syntyvät Lähde, Tekijänoikeudet ja otsikkolohko: vienti
+  *Merkinnät lukimen lisäämissä kohdissa*; sovitteen leikkaama teksti). *Luinin* on porukan käsityötä tai sivuston osaa: käyttäjän
+  lukimessa luettavaksi kirjoittamat tekstit, *Luinin Latomo-osio*. Latomo on paikka Luinin sivustolla, ei toimija.
 - **Pino ja kellarin veivihyllystö**: käyttöliittymässä lukulista on *Pino* ja luettujen
   näkymä *Kellarin veivihyllystö* (kaikilla Luinin sivuilla ja lisäosassa; k:lla). Nimi on aina kokonainen, ei pelkkä
   *veivihyllystö* (pituus on käyttäjän valinta: sana toistuu harvoin). *Veivi-* eikä *kampi-* (käyttäjän päätös): hyllystöä

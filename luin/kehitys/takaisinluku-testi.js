@@ -157,7 +157,7 @@ Ensin sana ja osoite https://example.org/pitka/polku ja loppu tähän.
 
   // 1. .md merkintöineen.
   const vMd = await page.evaluate(id => window.__luin.imuTeksti(id, false, true), ID);
-  tulos('.md: kuittaus', /^merkinnät: 11 alleviivausta, 5 kirjausta, 3 kirjanmerkkiä; tiedoston lopussa 1 Luinin lisäämissä kohdissa, 1 ilman kohtaa$/.test(vMd.kuittaus), vMd.kuittaus);
+  tulos('.md: kuittaus', /^merkinnät: 11 alleviivausta, 5 kirjausta, 3 kirjanmerkkiä; tiedoston lopussa 1 lukimen lisäämissä kohdissa, 1 ilman kohtaa$/.test(vMd.kuittaus), vMd.kuittaus);
   const e1 = await latomoon('takaisinluvun-koe.md', vMd.t);
   tulos('.md Latomossa: ehdotus ja Tuo merkintöineen', /lukimen merkintöjä/.test(e1.ehdotus) && /merkintöineen tai ilman niitä; olemassa olevaan tekstiin sitä ei yhdistetä/.test(e1.ehdotus) &&
     /varmasti vain, jos tiedostoa ei ole muokattu/.test(e1.ehdotus) && e1.napit.includes('Tuo merkintöineen') && e1.napit.includes('Tuo ilman merkintöjä'), e1.ehdotus.slice(0, 120));
