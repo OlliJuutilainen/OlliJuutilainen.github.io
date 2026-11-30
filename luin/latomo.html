@@ -1475,19 +1475,21 @@
       ' merkkiä muuta (pinon tekstit ja merkinnät). Selain antaa koko sivustolle noin 5 miljoonaa merkkiä.\n\n' +
       'Tee tilaa poistamalla pinosta tekstejä, joita et tarvitse, tai ota pienempi paketti (esimerkiksi kirja kerrallaan tai yksi kieli).';
   }
-  $('#avaa').addEventListener('click', function () {
+  // Avaa lukimessa: teksti siirtoon ja lukimeen. valmis ja virhe korvaavat siirtymän ja ilmoituksen (nouto lukimen kehyksessä).
+  function vieLukimeen(valmis, virhe) {
     var t = tuontiMuoto ? { md: md.value } : nykyinen();
-    if (!t) return;
+    if (!t) { if (virhe) virhe('tekstiä ei syntynyt'); return; }
     var siirto = { md: t.md, nimi: nimi };
     if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; if (tuontiKaikki) siirto.kaikki = true; }
     else if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
     else if (sarja.length) siirto.sarja = sarjaLadottu().map(function (x) { return x.md; });
     // Siirto kulkee tekstikannassa (luin/tekstit.js, 19.11.2026); localStorage vain, jos kanta ei avaudu.
     LuinTekstit.asetaSiirto(siirto).then(function (ok) {
-      if (!ok) { alert(tilaLoppui(JSON.stringify(siirto).length)); return; }
-      location.href = '../luin.html#tuo';
+      if (!ok) { var syy = tilaLoppui(JSON.stringify(siirto).length); if (virhe) virhe(syy); else alert(syy); return; }
+      if (valmis) valmis(); else location.href = '../luin.html#tuo';
     });
-  });
+  }
+  $('#avaa').addEventListener('click', function () { vieLukimeen(); });
   $('#lataa').addEventListener('click', function () {
     var t = nykyinen();
     if (!t) return;
@@ -1748,16 +1750,20 @@
   }
   pinoon();
 
-  /* Nouto: lukemiston otsikkohaun osuma avautuu lukimeen ilman lisäosaa (sivustot.html → latomo.html#nouda=<osoite>).
+  /* Nouto: lukemiston otsikkohaun osuma avautuu lukimeen ilman lisäosaa (sivustot.html → luin.html#nouda=<osoite>, joka
+     lataa tämän sivun näkymättömään kehykseen osoitteella latomo.html#nouda=<osoite>; suoraan avattuna sama toimii näkyvänä).
      nouto.js hakee sivun välityspalvelimen kautta ja leikkaa sen lisäosan leikkurilla; leike tulee tekstikenttään ja sarja
-     #sarjaan kuten lisäosan Poimi lukimeen, ja Avaa lukimessa painetaan. Epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
+     #sarjaan kuten lisäosan Poimi lukimeen, ja teksti viedään lukimeen (vieLukimeen). Kehyksessä tulos kerrotaan lukimelle
+     viestinä { luinNouto: { ok, syy, u } }; näkyvänä epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
   function nouda() {
     var m = /^#nouda=(.+)$/.exec(location.hash);
     if (!m) return;
     history.replaceState(null, '', location.pathname + location.search);
-    var u = '';
+    var u = '', kehys = false;
     try { u = new URL(decodeURIComponent(m[1])).href; } catch (e) { u = ''; }
-    if (!/^https?:/.test(u)) return;
+    try { kehys = window.parent !== window && parent.location.origin === location.origin; } catch (e) { kehys = false; }
+    var kerro = function (x) { parent.postMessage({ luinNouto: x }, location.origin); };
+    if (!/^https?:/.test(u)) { if (kehys) kerro({ ok: false, syy: 'osoite ei kelpaa', u: u }); return; }
     var nayta = u.replace(/^https?:\/\/(www\.)?/, '');
     $('#nouto').hidden = false;
     $('#nouto-nimi').textContent = nayta;
@@ -1776,8 +1782,10 @@
         $('#sarja').value = JSON.stringify(r.sarja.slice(1).map(function (x) { return x.md; }));
         $('#sarja').dispatchEvent(new Event('input', { bubbles: true }));
       }
-      $('#avaa').click();
+      if (kehys) vieLukimeen(function () { kerro({ ok: true, u: u }); }, function (syy) { kerro({ ok: false, syy: syy, u: u }); });
+      else vieLukimeen();
     }).catch(function (e) {
+      if (kehys) { kerro({ ok: false, syy: e && e.message || 'tuntematon virhe', u: u }); return; }
       var t = $('#nouto-tila');
       t.textContent = 'Ei onnistunut: ' + (e && e.message || 'tuntematon virhe') + '. ';
       var a = document.createElement('a');

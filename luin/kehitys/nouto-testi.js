@@ -1,11 +1,13 @@
 // Noudon testi: lukemiston osuma lukimeen ilman lisäosaa. Ajo repon juuressa:
 //   NODE_PATH=$(npm root -g) node luin/kehitys/nouto-testi.js
 // 1. Workerin reitti /api/nouto (oikea koodi, Noden fetch korvattu keksityillä sivustoilla): vain POST, vain luettelon
-//    palvelimet, uudelleenohjauksen kohdekin tarkistetaan, vain teksti, kokoraja, virheet JSONina, lopullinen osoite otsakkeessa.
+//    palvelimet (www. ja ilman samat), uudelleenohjauksen kohdekin tarkistetaan, ohjausketjun evästeet, vain teksti, kokoraja,
+//    virheet JSONina, lopullinen osoite otsakkeessa.
 // 2. Palvelinlista luin/hakemisto/palvelimet.txt = luettelon osoitteiden palvelimet (julkaise.js:n tuote).
-// 3. Selain: sivustot.html:n osumassa on lukimeen-linkki; latomo.html#nouda= hakee keksityn sivun workerin kautta
-//    (sovitteeton, windows-1252, alaviite toisella sivulla), leikkaa sen lisäosan leikkurilla ja vie lukimeen; yksikään pyyntö ei mene
-//    sivustolle suoraan. Luettelon ulkopuolinen osoite jättää Latomoon syyn ja linkin sivulle.
+// 3. Selain: sivustot.html:n osumassa on lukimeen-linkki (ei Finlexille eikä torjuville); luin.html#nouda= hakee keksityn sivun
+//    workerin kautta (sovitteeton, windows-1252, alaviite toisella sivulla) Latomolla näkymättömässä kehyksessä ja avaa sen
+//    lukimessa: pääikkuna ei käy Latomossa, eikä yksikään pyyntö mene sivustolle suoraan. Luettelon ulkopuolinen osoite jättää
+//    pinoon syyn ja linkin sivulle; samoin suoraan avattu latomo.html#nouda= Latomoon.
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
 const JUURI = path.resolve(__dirname, '../..');
@@ -32,13 +34,23 @@ const SIVUT = {
   'https://www.marxists.org/ulos': { tila: 302, location: 'https://example.com/' },
   'https://www.marxists.org/kuva.png': { tyyppi: 'image/png', body: Buffer.from([137, 80, 78, 71]) },
   'https://www.marxists.org/iso.htm': { tyyppi: 'text/html', pituus: 40 * 1024 * 1024, body: '<p>x</p>' },
+  // www. ohjaa paljaaseen, jota listassa ei ole (Access to Insight).
+  'https://www.kirjasto.example.org/x': { tila: 301, location: 'https://kirjasto.example.org/testi/viitteet.htm' },
+  // OJS: kielieväste ja ohjaus samaan osoitteeseen; evästeen kanssa sivu.
+  'https://kirjasto.example.org/ojs': { eväste: 'currentLocale=fi; path=/', body: '<p>Artikkeli.</p>', tyyppi: 'text/html' },
 };
 const pyynnot = [];
 globalThis.fetch = async (u, o) => {
   u = typeof u === 'string' ? u : u.url;
-  pyynnot.push({ u, ua: o && o.headers && o.headers['User-Agent'] });
+  const otsakkeet = (o && o.headers) || {};
+  pyynnot.push({ u, ua: otsakkeet['User-Agent'], keksi: otsakkeet.Cookie || '' });
   const s = SIVUT[u];
   if (!s) return new Response('ei ole', { status: 404, headers: { 'Content-Type': 'text/html' } });
+  if (s.eväste && !/currentLocale=fi/.test(otsakkeet.Cookie || '')) {
+    const h = new Headers({ Location: u });
+    h.append('Set-Cookie', s.eväste); h.append('Set-Cookie', 'session=abc; path=/; secure; httponly');
+    return new Response(null, { status: 302, headers: h });
+  }
   if (s.tila) return new Response(null, { status: s.tila, headers: { Location: s.location } });
   const h = { 'Content-Type': s.tyyppi };
   if (s.pituus) h['Content-Length'] = String(s.pituus);
@@ -83,6 +95,14 @@ globalThis.fetch = async (u, o) => {
     tulos('worker: vain teksti', r.status === 415 && (await json(r)).error === 'not_text', r.status);
     r = await kutsu('https://www.marxists.org/iso.htm');
     tulos('worker: kokoraja', r.status === 413, r.status);
+    r = await kutsu('https://www.kirjasto.example.org/x');
+    tulos('worker: www. ja paljas verkkotunnus ovat sama palvelin', r.status === 200 &&
+      r.headers.get('X-Luin-Osoite') === 'https://kirjasto.example.org/testi/viitteet.htm', r.status);
+    const e0 = pyynnot.length;
+    r = await kutsu('https://kirjasto.example.org/ojs');
+    const ojs = pyynnot.slice(e0);
+    tulos('worker: ohjausketjun evästeet seuraavalle pyynnölle', r.status === 200 && ojs.length === 2 && !ojs[0].keksi &&
+      ojs[1].keksi === 'currentLocale=fi; session=abc', r.status + ' ' + JSON.stringify(ojs.map(p => p.keksi)));
   }
 
   // 2. Palvelinlista.
@@ -140,8 +160,15 @@ globalThis.fetch = async (u, o) => {
     const n = document.querySelector('#osumat a.lukimeen'), a = n && n.parentElement.querySelector('a');
     return n && { teksti: n.textContent, href: n.getAttribute('href'), alkup: a.getAttribute('href'), kohde: n.target };
   });
-  tulos('lukemisto: osumassa lukimeen-linkki Latomon noutoon', !!osuma && osuma.teksti === 'lukimeen' && osuma.kohde === '_blank' &&
-    osuma.href === 'latomo.html#nouda=' + encodeURIComponent(osuma.alkup), JSON.stringify(osuma));
+  tulos('lukemisto: osumassa lukimeen-linkki lukimen noutoon', !!osuma && osuma.teksti === 'lukimeen' && osuma.kohde === '_blank' &&
+    osuma.href === '../luin.html#nouda=' + encodeURIComponent(osuma.alkup), JSON.stringify(osuma));
+  const tyyli = await s.evaluate(() => {
+    const n = document.querySelector('#osumat a.lukimeen'), c = getComputedStyle(n), v = n.previousSibling;
+    const r = document.createRange(); r.selectNodeContents(v);
+    return { tt: c.textTransform, ls: c.letterSpacing, deko: c.textDecorationLine, vali: v.className, valiLeveys: Math.round(r.getBoundingClientRect().width) };
+  });
+  tulos('lukemisto: linkki versaalina ilman alleviivausta, hajurako välilyönnissä', tyyli.tt === 'uppercase' && tyyli.deko === 'none' &&
+    tyyli.vali === 'lk-vali' && tyyli.valiLeveys >= 14, JSON.stringify(tyyli));
 
   // Finlex (teksti syntyy sivun skriptistä): osuma ilman lukimeen-linkkiä.
   await s.fill('#s-haku', 'KKO:2002:55');
@@ -153,28 +180,52 @@ globalThis.fetch = async (u, o) => {
   });
   tulos('lukemisto: Finlexin osumassa ei lukimeen-linkkiä', !!fx && fx.osumia > 0 && fx.linkkeja === 0, JSON.stringify(fx));
 
-  // Nouto lukimeen.
-  await s.goto(OSOITE + 'luin/latomo.html#nouda=' + encodeURIComponent('https://kirjasto.example.org/testi/teesit.htm'));
-  await s.waitForURL(/luin\.html/, { timeout: 30000 }).catch(() => {});
-  await s.waitForTimeout(800);
+  // Torjuvat sivustot (Logos) ilman linkkiä.
+  await s.fill('#s-haku', 'Descartes, René');
+  await s.waitForFunction(() => [...document.querySelectorAll('#osumat > li')].some(li => /Logos/.test(li.getAttribute('data-sivu'))), null, { timeout: 30000 }).catch(() => {});
+  const lg = await s.evaluate(() => {
+    const li = [...document.querySelectorAll('#osumat > li')].find(x => /Logos/.test(x.getAttribute('data-sivu')));
+    if (!li) return null;
+    const b = li.querySelector('button.r-otsake'); if (b.getAttribute('aria-expanded') !== 'true') b.click();
+    return { osumia: li.querySelectorAll('ol.osumat li').length, linkkeja: li.querySelectorAll('a.lukimeen').length };
+  });
+  tulos('lukemisto: torjuvan sivuston (Logos) osumassa ei lukimeen-linkkiä', !!lg && lg.osumia > 0 && lg.linkkeja === 0, JSON.stringify(lg));
+
+  // Nouto suoraan lukimeen: pääikkuna ei käy Latomossa.
+  const kaynnit = [];
+  s.on('framenavigated', fr => { if (fr === s.mainFrame()) kaynnit.push(fr.url()); });
+  await s.goto(OSOITE + 'luin.html#nouda=' + encodeURIComponent('https://kirjasto.example.org/testi/teesit.htm'));
+  const haetaan = await s.evaluate(() => document.querySelector('#viesti').textContent);
+  await s.waitForFunction(() => /#id=/.test(location.hash), null, { timeout: 40000 }).catch(() => {});
+  await s.waitForTimeout(500);
   const pino = await s.evaluate(async () => {
     const l = JSON.parse(localStorage.getItem('luin-lista') || '[]'), e = l[0];
-    return e && { title: e.title, md: await LuinTekstit.lue(e.id) };
+    return e && { title: e.title, md: await LuinTekstit.lue(e.id), kehyksia: document.querySelectorAll('iframe').length, lukija: !document.querySelector('#lukija').hidden };
   });
-  tulos('nouto: teksti pinoon otsikolla', !!pino && pino.title === 'Teesit Feuerbachista', JSON.stringify(pino && pino.title) + ' ' + s.url());
+  tulos('nouto: pino ilmoittaa haun', /^Haetaan lukimeen: kirjasto\.example\.org\/testi\/teesit\.htm…$/.test(haetaan), haetaan);
+  tulos('nouto: teksti pinoon ja auki lukimessa', !!pino && pino.title === 'Teesit Feuerbachista' && pino.lukija && /#id=p-teesit-feuerbachista$/.test(s.url()),
+    JSON.stringify(pino && pino.title) + ' ' + s.url());
+  tulos('nouto: pääikkuna ei käy Latomossa, kehys poistettu', !kaynnit.some(u => /latomo/.test(u)) && !!pino && pino.kehyksia === 0, kaynnit.join(' '));
   tulos('nouto: merkistö metasta (windows-1252)', !!pino && /Ensimmäinen teesi/.test(pino.md) && !/�/.test(pino.md));
   tulos('nouto: toisen sivun alaviite haettu välityksellä', !!pino && /\[\^viite-1\]:\s*Viitteen teksti kertoo, mistä teesit löytyivät/.test(pino.md),
     pino && (pino.md.match(/\^1\^|\[\^viite[^\n]*/g) || []).join(' | '));
   tulos('nouto: lähde-kenttä on sivun osoite', !!pino && /lähde: https:\/\/kirjasto\.example\.org\/testi\/teesit\.htm/.test(pino.md));
   tulos('nouto: ei suoria pyyntöjä sivustolle', !suorat.some(u => /kirjasto\.example/.test(u)), suorat.join(' '));
 
-  // Luettelon ulkopuolinen.
+  // Luettelon ulkopuolinen: syy ja linkki pinoon.
+  kaynnit.length = 0;
+  await s.goto(OSOITE + 'luin.html#nouda=' + encodeURIComponent('https://example.com/artikkeli'));
+  await s.waitForFunction(() => /ei saatu lukimeen/.test(document.querySelector('#viesti').textContent), null, { timeout: 20000 }).catch(() => {});
+  const virhe = await s.evaluate(() => ({ t: document.querySelector('#viesti').textContent, a: (document.querySelector('#viesti a') || {}).href,
+    kehyksia: document.querySelectorAll('iframe').length, hash: location.hash, url: location.pathname }));
+  tulos('nouto: luettelon ulkopuolinen jää pinoon syyn ja linkin kanssa', /Tekstiä ei saatu lukimeen: sivusto ei ole lukemiston luettelossa/.test(virhe.t) &&
+    virhe.a === 'https://example.com/artikkeli' && !virhe.kehyksia && /luin\.html$/.test(virhe.url) && !kaynnit.some(u => /latomo/.test(u)), JSON.stringify(virhe));
+
+  // Suoraan avattu latomo.html#nouda= toimii yhä näkyvänä.
   await s.goto(OSOITE + 'luin/latomo.html#nouda=' + encodeURIComponent('https://example.com/artikkeli'));
   await s.waitForFunction(() => /Ei onnistunut/.test(document.querySelector('#nouto-tila').textContent), null, { timeout: 15000 }).catch(() => {});
-  const virhe = await s.evaluate(() => ({ t: document.querySelector('#nouto-tila').textContent, a: (document.querySelector('#nouto-tila a') || {}).href,
-    nakyy: !document.querySelector('#nouto').hidden, hash: location.hash, url: location.pathname }));
-  tulos('nouto: luettelon ulkopuolinen jää Latomoon syyn ja linkin kanssa', virhe.nakyy && /lukemiston luettelossa/.test(virhe.t) &&
-    virhe.a === 'https://example.com/artikkeli' && !virhe.hash && /latomo\.html$/.test(virhe.url), JSON.stringify(virhe));
+  const lv = await s.evaluate(() => ({ t: document.querySelector('#nouto-tila').textContent, nakyy: !document.querySelector('#nouto').hidden }));
+  tulos('nouto: suoraan avattu Latomo näyttää syyn', lv.nakyy && /lukemiston luettelossa/.test(lv.t), JSON.stringify(lv));
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await b.close(); palvelin.close();

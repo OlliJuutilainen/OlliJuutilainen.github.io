@@ -21,7 +21,8 @@
   tähän selaimeen: tekstit IndexedDB:hen (luin/tekstit.js), lukulista, lukukohta, kirjanmerkit, alleviivaukset ja kirjaukset
   localStorageen.
   Sivu ei lähetä mitään verkkoon. Verkosta luetaan vain #u=-osoitteen teksti ja asetuksissa annetun
-  postilaatikon tekstit (workerin /api/luin; Postihuilu Latomossa, Lukimeen-lisäosassa ja täällä).
+  postilaatikon tekstit (workerin /api/luin; Postihuilu Latomossa, Lukimeen-lisäosassa ja täällä); #nouda= lähettää
+  kehyksessään sivun osoitteen workerin noutoon (/api/nouto).
   Reitit: #           pino
           #arkisto    kellarin veivihyllystö (luetuiksi merkityt)
           #omappi     ö-mappi (kellarin veivihyllystöstä siirretyt)
@@ -29,6 +30,7 @@
           #u=<url>    teksti osoitteesta (lisätään lukulistaan; välimuisti, jos verkko ei toimi)
           #l=<koodi>  laatikkolause talteen ja laatikon haku
           #tuo        Latomosta (luin/latomo.html) siirretty teksti
+          #nouda=<url> lukemiston osuma: Latomo näkymättömässä kehyksessä hakee ja latoo sen (luin/nouto.js), sitten kuten #tuo
   Pikaohje ja käyttöohje: luin/pikaohje.md ja luin/kayttoohje.md (#u=; pinossa LUiN-OPISTO, luin/opisto.html, ja Pikaohje).
   Kehittäjän opas: yksityinen tusina-rata-repo, oppaat/luin-kehittajan-opas.md.
 -->
@@ -2373,9 +2375,48 @@
     if (p.get('id')) return avaaId(p.get('id'));
     if (p.get('u')) return avaaOsoite(p.get('u'));
     if (p.get('l')) return otaLaatikko(p.get('l'));
+    if (p.get('nouda')) return nouda(p.get('nouda'));
     naytaLista(h === 'arkisto' || h === 'omappi', h === 'omappi');
   }
   window.addEventListener('hashchange', reitti);
+
+  /* Nouto: lukemiston (luin/sivustot.html) osuma suoraan lukimeen ilman lisäosaa ja ilman Latomon näkymää. Pino näkyy
+     ilmoituksin, ja Latomo ladotaan näkymättömään kehykseen (latomo.html#nouda=): se hakee sivun workerin kautta, leikkaa sen
+     lisäosan leikkurilla (luin/nouto.js), latoo ja jättää tekstin siirtoon, ja kertoo tuloksen viestillä. Onnistunut tuodaan
+     kuten #tuo; virheestä ilmoitus ja linkki sivulle. NOUTO_MS: koottava kirja voi olla satoja sivuja. */
+  var noutoKehys = null, noutoAjastin = 0, NOUTO_MS = 240000;
+  function noutoNimi(u) { return String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
+  function noutoPois() { clearTimeout(noutoAjastin); if (noutoKehys) noutoKehys.remove(); noutoKehys = null; }
+  function noutoVirhe(syy, u) {
+    var v = $('#viesti'), a = document.createElement('a');
+    v.textContent = 'Tekstiä ei saatu lukimeen: ' + syy + '. ';
+    a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Avaa sivu';
+    v.appendChild(a);
+    v.appendChild(document.createTextNode(' (uudessa välilehdessä); lukimeen-lisäosalla tai latomoon liittämällä se tulee lukimeen.'));
+    v.hidden = false;
+  }
+  function nouda(u) {
+    history.replaceState(null, '', location.pathname + location.search + '#');
+    naytaLista();
+    if (!/^https?:\/\//.test(u)) { viesti('Osoite ei kelpaa: ' + u); return; }
+    noutoPois();
+    viesti('Haetaan lukimeen: ' + noutoNimi(u) + '…');
+    var k = document.createElement('iframe');
+    k.hidden = true; k.tabIndex = -1; k.setAttribute('aria-hidden', 'true'); k.title = 'nouto';
+    k.src = 'luin/latomo.html#nouda=' + encodeURIComponent(u);
+    document.body.appendChild(k);
+    noutoKehys = k;
+    noutoAjastin = setTimeout(function () { noutoPois(); noutoVirhe('haku ei valmistunut', u); }, NOUTO_MS);
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data && e.data.luinNouto;
+    if (!d || e.origin !== location.origin || !noutoKehys || e.source !== noutoKehys.contentWindow) return;
+    noutoPois();
+    if (!d.ok) return noutoVirhe(d.syy || 'tuntematon virhe', d.u);
+    viesti('');
+    history.replaceState(null, '', location.pathname + location.search + '#tuo');
+    tuo();
+  });
 
   // Siirto poistuu kannasta heti luettaessa (otaSiirto()). Jos jäsennys tai tallennus kaatuu, siirto palautetaan kantaan ja
   // lukija kuulee siitä, jottei teksti katoa hiljaa eikä näkymä jää tyhjäksi; sivun uudelleenlataus (#tuo) yrittää uudelleen.

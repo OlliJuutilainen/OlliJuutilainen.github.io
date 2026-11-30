@@ -733,7 +733,9 @@ async function handlePalaute(req, env) {
 // jotta se ei jää pyyntölokeihin; tätä reittiä ei lokiteta. Vain luettelon palvelimet (NOUTO_LISTA, luettelon julkaisun
 // tuote) ja vain tekstiä: tämä ei ole avoin välityspalvelin. Uudelleenohjauksen kohdekin tarkistetaan. Vastaus on sivun tavut
 // sellaisinaan alkuperäisellä Content-Typellä (merkistö), ja X-Luin-Osoite kertoo lopullisen osoitteen. Virheet JSONina:
-// not_listed 403, upstream 502 (kentässä status), too_large 413, not_text 415.
+// not_listed 403, upstream 502 (kentässä status), too_large 413, not_text 415. Palvelin www.-etuliitteellä ja ilman on sama
+// (www.accesstoinsight.org ohjaa paljaaseen). Ohjausketjun aikana asetetut evästeet lähetetään ketjun seuraaville pyynnöille
+// kuten selain (OJS asettaa kielievästeen ja ohjaa samaan osoitteeseen); niitä ei säilytetä pyyntöjen välillä.
 const NOUTO_LISTA = "https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt";
 const NOUTO_MAX = 30 * 1024 * 1024;
 const NOUTO_UA = "Mozilla/5.0 (compatible; LuinNouto/1.0; +https://ollijuutilainen.github.io/luin/sivustot.html)";
@@ -755,6 +757,20 @@ async function noutoSallitut() {
   return noutoPalvelimet;
 }
 
+function noutoSallittu(sallitut, isanta) {
+  const h = isanta.toLowerCase();
+  return sallitut.has(h) || sallitut.has(h.startsWith("www.") ? h.slice(4) : "www." + h);
+}
+
+function noutoEvasteet(res, purkki) {
+  const h = res.headers;
+  const rivit = typeof h.getSetCookie === "function" ? h.getSetCookie() : typeof h.getAll === "function" ? h.getAll("set-cookie") : [];
+  for (const r of rivit) {
+    const m = /^\s*([^=;\s]+)=([^;]*)/.exec(r);
+    if (m) purkki.set(m[1], m[2]);
+  }
+}
+
 function noutoOsoite(s) {
   let u;
   try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
@@ -770,18 +786,19 @@ async function handleNouto(req) {
   let sallitut;
   try { sallitut = await noutoSallitut(); } catch (e) { return errorResponse("no_list", 503); }
   let osoite = alku, res = null;
+  const purkki = new Map();
   for (let i = 0; i < 6; i++) {
-    if (!sallitut.has(osoite.hostname.toLowerCase())) return errorResponse("not_listed", 403);
+    if (!noutoSallittu(sallitut, osoite.hostname)) return errorResponse("not_listed", 403);
+    const otsakkeet = { "User-Agent": NOUTO_UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "fi,en;q=0.8" };
+    if (purkki.size) otsakkeet.Cookie = [...purkki].map(([k, v]) => k + "=" + v).join("; ");
     try {
-      res = await fetch(osoite.href, {
-        redirect: "manual",
-        headers: { "User-Agent": NOUTO_UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "fi,en;q=0.8" },
-      });
+      res = await fetch(osoite.href, { redirect: "manual", headers: otsakkeet });
     } catch (e) {
       return jsonResponse({ error: "upstream", status: 0 }, { status: 502, headers: { "Cache-Control": "no-store" } });
     }
     const seuraava = res.status >= 300 && res.status < 400 && res.headers.get("location");
     if (!seuraava) break;
+    noutoEvasteet(res, purkki);
     osoite = noutoOsoite(new URL(seuraava, osoite).href);
     if (!osoite) return errorResponse("bad_url", 400);
     res = null;
