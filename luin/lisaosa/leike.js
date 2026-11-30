@@ -1712,6 +1712,25 @@
     el.querySelectorAll('script, style, noscript, button, svg, img, figure, iframe').forEach(x => x.remove());
     // Wordin tyhjät viiteankkurit (<a href="#_ftnref1" name="_ftn1"></a>).
     el.querySelectorAll('a').forEach(a => { if (tyhja(a)) a.remove(); });
+    // Lihavoitu väliotsikko kappaleen alussa rivinvaihtojen edellä (Consciousness: <strong>The recent consciousness boom</strong>
+    // <b><br> </b><br> In the …) omaksi kappaleekseen, josta tulee alla väliotsikko; tyhjä lihavointi auki. Ennen otsikko jäi
+    // kappaleen alkuun jäänteineen (**…****\ **\).
+    el.querySelectorAll('b, strong').forEach(x => { if (!rivi(x.textContent) && !x.querySelector('img')) x.replaceWith(...x.childNodes); });
+    el.querySelectorAll('p').forEach(p => {
+      const alku = [];
+      let n = p.firstChild;
+      for (; n && !(n.nodeType === 1 && n.tagName === 'BR'); n = n.nextSibling) {
+        if (n.nodeType === 3 && !rivi(n.nodeValue)) { alku.push(n); continue; }
+        if (n.nodeType !== 1 || !/^(B|STRONG)$/.test(n.tagName)) return;
+        alku.push(n);
+      }
+      if (!n || !alku.some(x => rivi(x.textContent))) return;
+      for (; n && ((n.nodeType === 1 && n.tagName === 'BR') || (n.nodeType === 3 && !rivi(n.nodeValue))); n = n.nextSibling) alku.push(n);
+      if (!n) return;
+      const ots = document.createElement('p');
+      alku.forEach(x => (x.nodeType === 1 && x.tagName === 'BR') ? x.remove() : ots.appendChild(x));
+      p.before(ots);
+    });
     // Väliotsikot: kappale, jonka koko teksti on lihavoitu.
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent);
@@ -1914,9 +1933,10 @@
      (Problemos 109: liettuankielinen artikkeli, englanninkielinen citation_title ja citation_language en), joten otsikko on
      kokotekstin h1. Mitattu 16.11.2026 Problemosin vuosikerroilla 2019–2026 sekä Literatūrassa, Religija ir kultūrassa,
      Politologijassa ja Kalbotyrassa. Problemos: ei mainoksia eikä lahjoituspyyntöä, CC BY 4.0. */
-  const OJS_ABSTRAKTI = /^(santrauka|anotacija|abstract|summary|résumé|resume|zusammenfassung|tiivistelmä|аннотация|резюме)$/i;
-  const OJS_AVAINSANAT = /^(pagrindiniai žodžiai|reikšminiai žodžiai|raktiniai žodžiai|raktažodžiai|esminiai žodžiai|keywords|key words|schlüsselwörter|mots-clés|avainsanat|asiasanat|ключевые слова)$/i;
-  const OJS_LUETTELO = /^(literatūra|literatūros sąrašas|naudota literatūra|cituota literatūra|šaltiniai|šaltinių sąrašas|šaltiniai ir literatūra|literatūra ir šaltiniai|bibliografija|references|reference list|bibliography|literature|sources|works cited|kirjallisuus|lähteet|literatur|bibliographie)$/i;
+  const OJS_ABSTRAKTI = /^(santrauka|anotacija|abstract|summary|résumé|resume|zusammenfassung|tiivistelmä|resumen|resumo|resum|riassunto|аннотация|резюме)$/i;
+  const OJS_AVAINSANAT = /^(pagrindiniai žodžiai|reikšminiai žodžiai|raktiniai žodžiai|raktažodžiai|esminiai žodžiai|keywords|key words|schlüsselwörter|mots-clés|palabras clave|palavras-chave|paraules clau|parole chiave|avainsanat|asiasanat|ключевые слова)$/i;
+  const OJS_LUETTELO = /^(literatūra|literatūros sąrašas|naudota literatūra|cituota literatūra|šaltiniai|šaltinių sąrašas|šaltiniai ir literatūra|literatūra ir šaltiniai|bibliografija|references|reference list|bibliography|literature|sources|works cited|kirjallisuus|lähteet|literatur|bibliographie|referencias( bibliográficas)?|referências( bibliográficas)?|referències|bibliografía|bibliografia)$/i;
+  const OJS_TEKIJAT = /^(der autor|die autorin|die autor(inn)?en|die autor\*innen|zu den autor\*?innen|about the authors?|notes on contributors|sobre (el|la|los|las) autor(a|es|as)?|sobre (o|a|os|as) autor(a|es|as)?)$/i;
   const OJS_KUVATEKSTI = /^(\d+\s*(lentelė|pav\.|paveikslas|schema|diagrama|grafikas)|(table|figure|fig\.|chart|diagram)\s*\d+)/i;
   const OJS_OIKEUS = /copyright\s*©|creative commons|open access article/i;
   // OJS:n vika (revistas.ucm.es 89492): tekijänä PHP:n taulukon tyyppinimi Array Array; tyhjäksi.
@@ -2077,6 +2097,7 @@
     });
     el.querySelectorAll('script, style, noscript, img, iframe, svg, button').forEach(x => x.remove());
     const tyhja = p => !rivi(p.textContent.replace(/_/g, ''));
+    const vrt = x => rivi(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     const otsikko = rivi(h1 ? h1.textContent : ojsMeta(L, 'citation_title')[0]);
     const tekijat = ojsMeta(L, 'citation_author');
     const tunnetut = new Set(tekijat.map(t => t.toLowerCase()));
@@ -2145,10 +2166,113 @@
       lapset.slice(oa, oi + 1).forEach(e => { const k = e.cloneNode(true); k.querySelectorAll('br').forEach(b => b.replaceWith(' ')); oik.append(k, ' '); });
       const cc = oik.querySelector('a[href*="creativecommons.org"]');
       const t = rivi(oik.textContent), c = t.search(/copyright/i);
-      if (c >= 0) oikeus = { teksti: t.slice(c), lahde: cc ? cc.getAttribute('href') : osoite };
+      // Oikeuskappaleen perässä oleva alaviivarivi (Problemos 42215, Literatūra: ________) ei kuulu merkintään.
+      if (c >= 0) oikeus = { teksti: rivi(t.slice(c).replace(/_{2,}/g, ' ')), lahde: cc ? cc.getAttribute('href') : osoite };
       etu.forEach(e => e.remove());
     }
+    // Otsikkoa heti seuraava toinen h1 (Journal für Psychologie: h1.Hauptuebersub) on alaotsikko: kursiivikappaleeksi, jonka md.js
+    // lukee otsikkolohkon alaotsikoksi. Muut h1:t pois kuten ennen.
+    const ots1 = [...el.querySelectorAll('h1')].find(h => rivi(h.textContent)), ali = ots1 && ots1.nextElementSibling;
+    if (ali && ali.tagName === 'H1' && rivi(ali.textContent) && vrt(ali.textContent) !== vrt(otsikko)) {
+      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(ali.textContent); p.appendChild(em); ali.replaceWith(p);
+    }
+    // Pandocin tekemä galleria sivuston kuoressa (Athenea Digital: numeroidut h1[data-number]-pääosiot, aside.footnotes).
+    // Piilotetut ikkunat (sisällys, tekijäkortit, käsittelypäivät, sitaattiehdotus, DOI, pdf, lisenssi) pois; kielivälilehtien
+    // tiivistelmät välilehden nimellä (Resumen, Abstract) kuten muiden OJS-lehtien; pääosiot otsikoiksi tasoa alemmas, koska
+    // otsikon h1:t poistetaan; kirjallisuuden otsikosta numero pois, jotta md.js tunnistaa luettelon.
+    if (ots1 && el.querySelector('h1[data-number], h2[data-number]')) {
+      el.querySelectorAll('[style]').forEach(x => { if (el.contains(x) && /display\s*:\s*none/i.test(x.getAttribute('style'))) x.remove(); });
+      el.querySelectorAll('nav#TOC, nav[role="doc-toc"], [role="tablist"]').forEach(x => x.remove());
+      el.querySelectorAll('[role="tabpanel"]').forEach(pan => {
+        let nappi = null;
+        try { nappi = pan.id && G.querySelector('[role="tab"][aria-controls="' + CSS.escape(pan.id) + '"]'); } catch (e) {}
+        const nimi = nappi ? rivi(nappi.textContent).replace(/\s*[.:]$/, '') : '';
+        if (!nimi) return;
+        const st = document.createElement('strong'); st.textContent = nimi + '.';
+        const irto = [];
+        for (let n = pan.firstChild; n && !(n.nodeType === 1 && /^(P|DIV|UL|OL|TABLE|BLOCKQUOTE|H[1-6])$/.test(n.tagName)); n = n.nextSibling) irto.push(n);
+        if (irto.some(n => rivi(n.textContent))) { const p = document.createElement('p'); p.append(st, ' ', ...irto); pan.prepend(p); }
+        else if (pan.firstElementChild && pan.firstElementChild.tagName === 'P') pan.firstElementChild.prepend(st, ' ');
+      });
+      el.querySelectorAll('h1, h2, h3, h4, h5').forEach(h => {
+        if (h === ots1) return;
+        const nro = h.querySelector('.header-section-number'), k = h.cloneNode(true);
+        k.querySelectorAll('.header-section-number').forEach(x => x.remove());
+        if (nro && OJS_LUETTELO.test(rivi(k.textContent).replace(/\s*[.:]$/, ''))) nro.remove();
+        const u = document.createElement('h' + (+h.tagName[1] + 1)); u.append(...h.childNodes); h.replaceWith(u);
+      });
+    }
+    // Avainsanaluettelo (Athenea Digital: ul.list-inline, jossa otsake Palabras clave: ja sanat kohtina) yhdeksi riviksi.
+    el.querySelectorAll('ul, ol').forEach(u => {
+      const k = u.cloneNode(true); k.querySelectorAll('li').forEach(x => x.remove());
+      const otsake = rivi(k.textContent).replace(/\s*[.:]$/, ''), sanat = [...u.querySelectorAll('li')].map(x => rivi(x.textContent)).filter(Boolean);
+      if (!OJS_AVAINSANAT.test(otsake) || !sanat.length) return;
+      const p = document.createElement('p'), st = document.createElement('strong'); st.textContent = otsake + ':';
+      p.append(st, ' ', sanat.join(', '));
+      u.replaceWith(p);
+    });
+    // Nimiön kuori ennen otsikkoa (Quaderns de Psicologia: lehtirivi ja DOI; Athenea Digital: lehden nimi, numero ja rubriikki) pois.
+    if (ots1) for (let x = ots1; x && x !== el; x = x.parentElement) while (x.previousSibling) x.previousSibling.remove();
+    // Otsikon perään tulevat tekijärivit (pelkkä etukentän tekijän nimi tai luettelo niistä; Quaderns p.name, Athenea ul, Journal
+    // für Psychologie p.Autor) ja niiden ja tiivistelmän tai väliotsikon väliset lyhyet rivit (laitos, lehden tiedot) pois: tekijät
+    // ovat etukentässä. Samoin artikkelisivun metatiedoissa oleva toisen kielen otsikko (DC.Title.Alternative, Quaderns).
+    // Viitteellinen tekijärivi (Con-Textos Kantianos) jää alaviitteen paikaksi.
+    if (ots1) {
+      const nimet = new Set(ojsMeta(L, 'citation_author').map(vrt));
+      const vaihto = new Set([...L.querySelectorAll('meta[name="DC.Title.Alternative"]')].map(m => vrt(ojsArvo(m))).filter(v => v && v !== vrt(otsikko)));
+      const nimea = x => { const li = [...x.querySelectorAll('li')]; return li.length ? li.every(y => nimet.has(vrt(y.textContent))) : nimet.has(vrt(x.textContent)); };
+      const pois = [];
+      let tekijoita = 0;
+      for (let x = ots1.nextElementSibling; x; x = x.nextElementSibling) {
+        const t = rivi(x.textContent);
+        if (!/^(P|DIV|UL|OL)$/.test(x.tagName) || OJS_ABSTRAKTI.test(t.replace(/\s*[.:]$/, '')) || x.querySelector(OTSIKOT + ', [role="tabpanel"]')) break;
+        if (!t) continue;
+        if (vaihto.has(vrt(t))) { pois.push(x); continue; }
+        if (nimea(x) && !x.querySelector('a[href]')) { pois.push(x); tekijoita++; continue; }
+        // Alaotsikko tai toisen kielen otsikko kursiivina ennen tekijöitä jää.
+        if (!tekijoita && x.tagName === 'P' && [...x.querySelectorAll('em, i')].map(y => y.textContent).join('').replace(/\s/g, '') === t.replace(/\s/g, '')) continue;
+        if (tekijoita && t.split(' ').length <= 25 && !x.querySelector('a[href]')) { pois.push(x); continue; }
+        break;
+      }
+      if (tekijoita) pois.forEach(x => x.remove());
+    }
+    // Tiivistelmän otsake omana kappaleenaan ennen ensimmäistä väliotsikkoa (Quaderns: p.titleabstract Resumo, Abstract) tekstinsä
+    // alkuun kuten muissa OJS-lehdissä (Resumo. …); yksinään otsikon perässä md.js lukisi sen tekijäriviksi. Avainsanojen otsake
+    // lihavaksi ja sanat tavallisiksi (Quaderns: Palavras-chave: <b>…</b>).
+    // Vain kun otsake on otsikon jälkeinen ensimmäinen kappale (muualla lihavoitu otsake tulee väliotsikoksi).
+    const ensVali = el.querySelector('h2, h3, h4, h5, h6');
+    const ensKpl = ots1 && [...el.querySelectorAll('p, h2, h3, h4, h5, h6')].find(x => rivi(x.textContent) && (ots1.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const otsakkeet = !!ensKpl && ensKpl.tagName === 'P' && OJS_ABSTRAKTI.test(rivi(ensKpl.textContent).replace(/\s*[.:]$/, ''));
+    el.querySelectorAll('p').forEach(p => {
+      if (!el.contains(p) || (ensVali && !(p.compareDocumentPosition(ensVali) & Node.DOCUMENT_POSITION_FOLLOWING))) return;
+      const t = rivi(p.textContent), seur = p.nextElementSibling;
+      if (otsakkeet && OJS_ABSTRAKTI.test(t.replace(/\s*[.:]$/, '')) && seur && seur.tagName === 'P' && rivi(seur.textContent) && !OJS_ABSTRAKTI.test(rivi(seur.textContent).replace(/\s*[.:]$/, ''))) {
+        const st = document.createElement('strong'); st.textContent = t.replace(/\s*[.:]$/, '') + '.';
+        seur.prepend(st, ' ');
+        return p.remove();
+      }
+      const m = /^([^:]{3,30}):\s*(\S.*)$/.exec(t);
+      if (m && OJS_AVAINSANAT.test(m[1]) && !(p.firstElementChild && /^(STRONG|B)$/.test(p.firstElementChild.tagName) && rivi(p.firstElementChild.textContent).startsWith(m[1]))) {
+        const st = document.createElement('strong'); st.textContent = m[1] + ':';
+        p.replaceChildren(st, ' ' + m[2]);
+      }
+    });
     el.querySelectorAll('h1').forEach(h => h.remove());
+    // Nimiön linkkirivi ennen ensimmäistä väliotsikkoa (Journal für Psychologie: DOI, CC-lisenssi ja lehden etusivu paljaina
+    // linkkeinä) pois: DOI ja lisenssi ovat etukentässä. Kappale vain, jos siinä on pelkkiä tällaisia linkkejä.
+    const ensOts = el.querySelector('h2, h3, h4, h5, h6');
+    const nimioLinkki = a => /^https?:\/\/((dx\.)?doi\.org|creativecommons\.org)\/|^https?:\/\/[^/]+\/?$/i.test(a.getAttribute('href') || '');
+    const tunnistelinkki = a => /^https?:\/\/((dx\.)?doi\.org|creativecommons\.org)\//i.test(a.getAttribute('href') || '');
+    const irralliset = [];
+    if (ensOts) el.querySelectorAll('a[href]').forEach(a => {
+      if (!el.contains(a) || !(a.compareDocumentPosition(ensOts) & Node.DOCUMENT_POSITION_FOLLOWING) || !nimioLinkki(a)) return;
+      const p = a.closest('p, li, td, h1, h2, h3, h4, h5, h6, blockquote');
+      if (!p) return irralliset.push(a);
+      const linkit = [...p.querySelectorAll('a[href]')], k = p.cloneNode(true);
+      k.querySelectorAll('a[href]').forEach(x => x.remove());
+      if (p.tagName === 'P' && !rivi(k.textContent) && linkit.every(nimioLinkki) && linkit.some(tunnistelinkki)) p.remove();
+    });
+    if (irralliset.some(tunnistelinkki)) irralliset.forEach(a => a.remove());
     el.querySelectorAll('p').forEach(p => { if (tyhja(p)) p.remove(); });
     // Väliotsikot lihavoituina kappaleina (Kalbotyra: 1 Įvadas, 2.1 …), vain jos oikeita otsikoita ei ole; taso numeroinnista.
     // Lihavoitu luettelon otsikko (Politologija: Literatūra ir šaltiniai) aina.
@@ -2163,12 +2287,14 @@
     el.querySelectorAll('p').forEach(p => {
       const { t, merkit } = ilmanMerkkeja(p);
       if (otsikoita && !OJS_LUETTELO.test(t.replace(/\s*[.:]$/, ''))) return;
-      if (!t || t.length > 160 || /[:;,]$/.test(t) || (/\.$/.test(t) && t.split(' ').length > 8) || p.closest('li, td, th, blockquote, .footnote, .footnotes, section')) return;
+      // Numeroitu otsikko saa päättyä pisteeseen (Con-Textos Kantianos 89492: 6. Razón y locura: el concepto de sinrazón positiva.);
+      // numeroimaton pitkä lihavoitu virke on korostus.
+      const nro = /^(\d+(?:\.\d+)*)\.?\s/.exec(t);
+      if (!t || t.length > 160 || /[:;,]$/.test(t) || (/\.$/.test(t) && t.split(' ').length > 8 && !nro) || p.closest('li, td, th, blockquote, .footnote, .footnotes, section')) return;
       const b = [...p.querySelectorAll('strong, b')].filter(x => !x.parentElement.closest('strong, b')).map(x => ilmanMerkkeja(x).t).join('');
       if (rivi(b).replace(/\s/g, '') !== t.replace(/\s/g, '')) return;
-      const nro = /^(\d+(?:\.\d+)*)\.?\s/.exec(t);
       const h = document.createElement('h' + Math.min(6, 1 + (nro ? nro[1].split('.').length : 1)));
-      h.append(t, ...merkit);
+      h.append(nro ? t.replace(/([^.])\.$/, '$1') : t, ...merkit);
       p.replaceWith(h);
     });
     // Otsikot tekstiksi (lihavoinnit pois); kuvien ja taulukoiden otsikot kursiivikappaleiksi; kirjallisuus luvuksi; muut
@@ -2180,7 +2306,8 @@
       if (OJS_KUVATEKSTI.test(t)) { const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.append(em, ...merkit); return h.replaceWith(p); }
       const u = document.createElement(h.tagName);
       u.append(t, ...merkit);
-      if (OJS_LUETTELO.test(t.replace(/\s*[.:]$/, ''))) u.dataset.luettelo = '1'; else tasot.add(+h.tagName[1]);
+      // Tekijäesittely (Journal für Psychologie: h3 Der Autor kirjallisuuden h2:n perässä) on loppuosa kuten kirjallisuus, ei sen alaosio.
+      if (OJS_LUETTELO.test(t.replace(/\s*[.:]$/, '')) || OJS_TEKIJAT.test(t.replace(/\s*[.:]$/, ''))) u.dataset.luettelo = '1'; else tasot.add(+h.tagName[1]);
       h.replaceWith(u);
     });
     const jarjestys = [...tasot].sort();
@@ -2194,7 +2321,6 @@
     el.querySelectorAll('sup, sub').forEach(x => [...x.attributes].forEach(a => x.removeAttribute(a.name)));
     // Otsikot ennen tiivistelmää (revistas.ucm.es: h2 toistaa otsikon, seuraava h2 on toisen kielen otsikko): toisto pois,
     // toisen kielen otsikko kursiivikappaleeksi.
-    const vrt = x => rivi(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     const alkuOts = [...el.querySelectorAll(OTSIKOT)];
     if (alkuOts.some(x => OJS_ABSTRAKTI.test(rivi(x.textContent).replace(/\s*[.:]$/, '')))) for (const h of alkuOts) {
       const t = rivi(h.textContent).replace(/\s*[.:]$/, '');
@@ -2202,10 +2328,32 @@
       if (vrt(t) === vrt(otsikko)) { h.remove(); continue; }
       const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); h.replaceWith(p);
     }
+    // Tiivistelmättömän arvion nimiö (Con-Textos Kantianos 89473: otsikko L’estetica come filosofia critica. Recensione di: Garroni, …
+    // kahtena lihavoituna rivinä, niiden välissä toisen kielen otsikko) ennen ensimmäistä pitkää kappaletta: otsikon osat pois,
+    // niiden väliin jäävä otsikko kursiivikappaleeksi. Otsikko oli kolmesti.
+    else {
+      const ennen = [];
+      for (const x of el.querySelectorAll('p, ' + OTSIKOT)) {
+        if (x.tagName === 'P' && rivi(x.textContent).split(' ').length >= 30) break;
+        if (x.tagName !== 'P') ennen.push(x);
+      }
+      const osa = h => { const v = vrt(h.textContent); return v.length >= 10 && vrt(otsikko).includes(v); };
+      const i0 = ennen.findIndex(osa), i1 = ennen.length - 1 - [...ennen].reverse().findIndex(osa);
+      if (i0 >= 0) ennen.slice(i0, i1 + 1).forEach(h => {
+        if (osa(h)) return h.remove();
+        const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(h.textContent); p.appendChild(em); h.replaceWith(p);
+      });
+    }
+    // Tekijän alaviite Wordin Symbol-kirjasimen pisteellä (Con-Textos Kantianos: Failla<a href="#_ftn1">·</a>, viitteessä laitos ja
+    // sähköposti) tähdeksi, jotta siitä tulee alaviite tekijän rivin perään: piste ei ole viitetunnus, joten merkki jäi nimen perään
+    // ja viite viivoineen irralliseksi riviksi tekstin loppuun.
+    el.querySelectorAll('a[href^="#"]').forEach(a => {
+      if (/^[·•]$/.test(rivi(a.textContent)) && onId(a.getAttribute('href').slice(1))) a.textContent = '*';
+    });
     ejpViittaukset(el);
     const maar = samanSivunViitteet(el, 'ojs');
-    // Tyhjiksi jääneet alaviitelohkot ja niiden edellä oleva viiva pois.
-    [...el.querySelectorAll('section, ol, ul, div')].reverse().forEach(x => { if (!rivi(x.textContent) && !x.querySelector('table')) x.remove(); });
+    // Tyhjiksi jääneet alaviitelohkot ja niiden edellä oleva viiva pois (myös Pandocin aside.footnotes).
+    [...el.querySelectorAll('section, aside, ol, ul, div')].reverse().forEach(x => { if (!rivi(x.textContent) && !x.querySelector('table')) x.remove(); });
     while (el.lastElementChild && /^HR$/.test(el.lastElementChild.tagName)) el.lastElementChild.remove();
     el.querySelectorAll('table').forEach(t => { if (!t.parentElement.closest('table')) ojsTaulukko(t); });
     if (alku.length) el.prepend(...alku, document.createElement('hr'));
@@ -7928,8 +8076,10 @@
         el.append(...(k.tagName === 'P' && k.querySelector('p') ? [...k.querySelectorAll('p')] : [k]));
       }
     }
+    // Avainsanat metatiedoista vain, jos tiivistelmän kortissa ei jo ole niitä (Michigan Publishing: Keywords kahdesti).
     const avain = meta('citation_keywords')[0];
-    if (avain) { const p = document.createElement('p'), b = document.createElement('strong'); b.textContent = 'Keywords:'; p.append(b, ' ', avain); el.appendChild(p); }
+    const avainOn = [...el.querySelectorAll('p')].some(p => /^(key ?words?|schlüsselwörter|mots[- ]clés|palabras clave|parole chiave)\s*:/i.test(rivi(p.textContent)));
+    if (avain && !avainOn) { const p = document.createElement('p'), b = document.createElement('strong'); b.textContent = 'Keywords:'; p.append(b, ' ', avain); el.appendChild(p); }
     if (el.children.length) el.appendChild(document.createElement('hr'));
     const k = (runko.querySelector('.card-content') || runko).cloneNode(true);
     k.querySelectorAll('#metatags, meta, script, style, #article_footer_block, .fig-inline-img, .fig-expansion > a, button').forEach(x => x.remove());
@@ -7940,7 +8090,14 @@
     const viiteTeksti = li => {
       const c = li.cloneNode(true);
       c.querySelectorAll('sup em, sup i, sub em, sub i').forEach(x => x.replaceWith(...x.childNodes));
-      c.querySelectorAll('a.footnotemarker').forEach(x => x.remove());
+      // Paluulinkki hakasulkeineen ([<a class="footnotemarker">^</a>]); ennen sulut jäivät viitteen loppuun (Glossa: \[\]).
+      c.querySelectorAll('a.footnotemarker').forEach(x => {
+        const e = x.previousSibling, j = x.nextSibling;
+        if (e && e.nodeType === 3 && j && j.nodeType === 3 && /\[\s*$/.test(e.nodeValue) && /^\s*\]/.test(j.nodeValue)) {
+          e.nodeValue = e.nodeValue.replace(/\[\s*$/, ''); j.nodeValue = j.nodeValue.replace(/^\s*\]/, '');
+        }
+        x.remove();
+      });
       c.querySelectorAll('a.xref-bibr, a[href^="#"]').forEach(x => x.replaceWith(...x.childNodes));
       return muunna(c.innerHTML, 'inlined').trim();
     };
@@ -10790,6 +10947,12 @@
       el.appendChild(document.createElement('hr'));
     }
     const k = xml.cloneNode(true);
+    // Kuvan sisältökuva (div#F1 > button > img) talteen ennen nappien ja kuvien poistoa.
+    const kuvat = new Map();
+    k.querySelectorAll('[id^="F"]').forEach(f => {
+      const i = /^F\d+$/.test(f.id) && f.querySelector('img[src]');
+      try { if (i) kuvat.set(f.id, { src: new URL(i.getAttribute('src'), osoite).href, alt: rivi(i.getAttribute('alt')) }); } catch (e) {}
+    });
     k.querySelectorAll('script, style, button, img, svg, a[style*="display:none"], a[aria-label^="Jump to citation"]').forEach(x => x.remove());
     // Lähdeviittaukset tekstiksi ilman APA-pilkkua (Neequaye, 2023 → Neequaye 2023).
     k.querySelectorAll('a[href^="#B"]').forEach(a => {
@@ -10800,14 +10963,18 @@
     k.querySelectorAll('span.xref').forEach(x => x.replaceWith(...x.childNodes));
     // Kuva- ja taulukkoviittaukset tekstiksi.
     k.querySelectorAll('a[href^="#F"], a[href^="#T"]').forEach(a => a.replaceWith(...a.childNodes));
-    // Kuvat: kuvan kehys pois, kuvateksti (Figure 1 ja otsikko) kursiivikappaleeksi.
+    // Kuvat: kuvan kehys pois, sisältökuva yhteiselle kuvasäännölle (kuvalinkki, alt kuvauksena) ja kuvateksti (Figure 1 ja
+    // otsikko) kursiivikappaleeksi.
     k.querySelectorAll('[id^="F"]').forEach(f => {
       if (!/^F\d+$/.test(f.id)) return;
-      const c = f.nextElementSibling;
+      const c = f.nextElementSibling, kuva = kuvat.get(f.id);
       if (c && /^(figure|fig\.?)\s*\d/i.test(rivi(c.textContent))) {
         const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(c.textContent); p.appendChild(em); c.replaceWith(p);
       }
-      f.remove();
+      if (!kuva) return f.remove();
+      const p = document.createElement('p'), i = document.createElement('img');
+      i.setAttribute('data-luin-kuva', kuva.src); i.setAttribute('alt', kuva.alt); p.appendChild(i);
+      f.replaceWith(p);
     });
     // Taulukot: otsikko kursiiviksi, viivarivit pois, ruudukoksi. Myös liitteiden tunnuksettomat taulukot (.table-wrapper:
     // IRSP:n Table X1, 22.11.2026): niiden viivarivit (<tr><th colspan=4><hr>) ja solujen rivinvaihdot rikkoivat Markdown-taulukon.
@@ -10838,7 +11005,7 @@
       k.querySelectorAll('h2').forEach(h => { if (/^\(\d+\)\s/.test(rivi(h.textContent))) h.textContent = rivi(h.textContent).replace(/^\((\d+)\)\s+/, '$1. '); });
     el.append(...[...k.childNodes]);
     el.querySelectorAll('[class]').forEach(x => x.removeAttribute('class'));
-    el.querySelectorAll('p, div').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('table, hr')) x.remove(); });
+    el.querySelectorAll('p, div').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('table, hr, img[data-luin-kuva]')) x.remove(); });
     kkLinkit(el, /^https?:\/\/([a-z0-9-]+\.)*(ubiquitypress\.com)\//i);
     el.querySelectorAll('a[href^="/"]').forEach(a => a.replaceWith(...a.childNodes));
     if (kkSanoja(el) < 100) return null;
@@ -11514,7 +11681,9 @@
     el.append(...[...k.childNodes]);
     const bib = runko.querySelector('#bibliographie');
     if (bib && bib.querySelector('p')) {
-      const h = document.createElement('h2'); h.textContent = 'Bibliographie'; el.appendChild(h);
+      // Lukujen tasolle (tekstin ylin otsikkotaso; BAP:n luvut ovat h1:iä), ei viimeisen luvun alaosioksi.
+      const tasot = [...el.querySelectorAll(OTSIKOT)].map(x => +x.tagName[1]), ylin = tasot.length ? Math.min(...tasot) : 2;
+      const h = document.createElement('h' + ylin); h.textContent = 'Bibliographie'; el.appendChild(h);
       const b = bib.cloneNode(true); oeSiivoa(b);
       el.append(...b.querySelectorAll('p'));
     }
@@ -12093,8 +12262,8 @@
      Anmerkungen:-kappaleen (p.Anmerkungen) jälkeen, kuvat media-lohkoina kuvateksteineen, tekijä .all-author, päivä .datetime
      (16. Juni 2026), lisenssi .lizenz (CC BY-SA 4.0), sitaatti .zitation (… 22 (2026), H. 1, … DOI: …, Druckausgabe: S. 201-212).
      Readability antoi tekstin, mutta otsikon ilman avaavaa lainausmerkkiä ja sivuston nimen kanssa, viitteet linkkeinä (alaviitteitä
-     0), kuvatekstit ja kuvien oikeusrivit tekstin väliin eikä alaotsikkoa, lehteä eikä numeroa. Sovite: kuvat ja videot
-     kuvateksteineen pois, Anmerkungen-otsake, tyhjä ankkurikappale ja viiva pois, viitteet samanSivunViitteet():llä; etukenttään
+     0), kuvatekstit ja kuvien oikeusrivit tekstin väliin eikä alaotsikkoa, lehteä eikä numeroa. Sovite: kuvat kuvalinkeiksi ja videot
+     huomautuksiksi kuvateksteineen, Anmerkungen-otsake, tyhjä ankkurikappale ja viiva pois, viitteet samanSivunViitteet():llä; etukenttään
      tyyppi tieteellinen, alaotsikko, tekijät, teos, numero (vuosikerta:vihko sitaatista), julkaistu, sivut (Druckausgabe), DOI ja
      lisenssi. Ei mainoksia eikä lahjoituspyyntöä. Mitattu 18.11.2026. */
   const ZF_KUUKAUDET = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
@@ -12103,7 +12272,36 @@
     const runko = document.querySelector('.node--type-beitrag .field--name-body'), h1 = document.querySelector('h1.page-title');
     if (!runko || !h1) return null;
     const el = runko.cloneNode(true);
-    el.querySelectorAll('script, style, img, iframe, .media, figure, drupal-media, .caption').forEach(x => x.remove());
+    // Kuva (figure > .media > a.colorbox > img, figcaption) puhtaaksi figure-elementiksi, jonka yhteinen kuvasääntö tekee md-kuvaksi
+    // (osoitteena täysikokoinen kuva) ja kuvatekstiksi; video (oembed-iframe) Luinin huomautukseksi kuvatekstinsä kanssa.
+    el.querySelectorAll('figure').forEach(f => {
+      const i = f.querySelector('img'), kt = f.querySelector('figcaption'), a = i && i.closest('a[href]');
+      const teksti = kt && rivi(kt.textContent) ? kt.cloneNode(true) : null;
+      // Kuvatekstin korostukset auki: korostettu kuvateksti ei olisi kursiivina kuvateksti (Art brut).
+      if (teksti) teksti.querySelectorAll('br, em, i, strong, b').forEach(b => b.tagName === 'BR' ? b.replaceWith(' ') : b.replaceWith(...b.childNodes));
+      if (i) {
+        const u = document.createElement('figure'), k = document.createElement('img');
+        u.setAttribute('data-zf', '');
+        try { k.setAttribute('data-luin-kuva', new URL(a ? a.getAttribute('href') : i.getAttribute('src'), osoite).href); } catch (e) { return f.remove(); }
+        k.setAttribute('alt', rivi(i.getAttribute('alt')));
+        u.appendChild(k);
+        if (teksti) { const c = document.createElement('figcaption'); c.append(...teksti.childNodes); u.appendChild(c); }
+        return f.replaceWith(u);
+      }
+      if (!f.querySelector('iframe, video')) return f.remove();
+      const pala = [huomKappale('Video on lähteessä.')];
+      if (teksti) { const p = document.createElement('p'), em = document.createElement('em'); em.append(...teksti.childNodes); p.appendChild(em); pala.push(p); }
+      f.replaceWith(...pala);
+    });
+    el.querySelectorAll('script, style, img:not([data-luin-kuva]), iframe, .media, figure:not([data-zf]), drupal-media, .caption').forEach(x => x.remove());
+    el.querySelectorAll('figure[data-zf]').forEach(f => f.removeAttribute('data-zf'));
+    // Lukuotsikot ovat lähteessä kappaleita (p.KapitelUeberschrift, toimituksen lisäyksessä p.h2): otsikoiksi.
+    el.querySelectorAll('p.KapitelUeberschrift, p.h2').forEach(p => {
+      const h = document.createElement('h2'); h.append(...p.childNodes); h.querySelectorAll('br').forEach(b => b.replaceWith(' ')); h.normalize();
+      const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) t.nodeValue = t.nodeValue.replace(/\s{2,}/g, ' ');
+      p.replaceWith(h);
+    });
     el.querySelectorAll('p.Anmerkungen').forEach(x => x.remove());
     el.querySelectorAll('a#anm, a[name="anm"]').forEach(a => { const p = a.closest('p'); (p && !rivi(p.textContent) ? p : a).remove(); });
     const maar = samanSivunViitteet(el, 'zf');
@@ -12118,7 +12316,9 @@
     const pm = /(\d{1,2})\.\s*(\p{L}+)\s+(\d{4})/u.exec(rivi((document.querySelector('.datetime') || {}).textContent));
     const kk = pm ? ZF_KUUKAUDET.indexOf(pm[2].toLowerCase()) : -1;
     const liz = rivi((document.querySelector('.lizenz') || {}).textContent), cc = /CC\s+[A-Z-]+\s+\d\.\d/.exec(liz);
-    const tekijat = [...new Set([...document.querySelectorAll('.all-author')].map(x => rivi(x.textContent)).filter(Boolean))];
+    // Tekijät kukin omasta linkistään (.all-author .author > a); koko lohkon teksti liimasi nimet yhteen (Heiner Fangerau Volker Hess …).
+    let tekijat = [...new Set([...document.querySelectorAll('.all-author .author')].map(x => rivi((x.querySelector('a') || x).textContent)).filter(Boolean))];
+    if (!tekijat.length) tekijat = [...new Set([...document.querySelectorAll('.all-author')].map(x => rivi(x.textContent)).filter(Boolean))];
     return { html: irrota([el]).innerHTML, otsikko: rivi(h1.textContent), alaotsikko: rivi((document.querySelector('.untertitel') || {}).textContent),
       tyyppi: 'tieteellinen', tekija: kkLuettelo(tekijat), teos: 'Zeithistorische Forschungen', numero: vk ? vk[1] + ':' + vk[3] : '',
       sivut: sv ? sv[1].replace(/-/g, '–') : '', julkaistu: kk >= 0 ? pm[3] + '-' + String(kk + 1).padStart(2, '0') + '-' + pm[1].padStart(2, '0') : vk ? vk[2] : '',
@@ -12178,7 +12378,7 @@
      citation_fulltext_html_url → iframe (kaksi hakua; muilla OJS-lehdillä ensimmäinen haku on sama, jonka ojs() tekee, ja välimuisti
      jakaa sen). Tiivistelmät (.abstracts: Abstract, Highlights) ja avainsanat, osanvaihto, teksti (h3/h4.section-title otsikoiksi),
      lähdeviittaukset a.reftooltip tekstiksi ilman APA-pilkkua, viitteet a.notetooltip → .footnote#fnN (samanSivunViitteet), kuvat
-     pois ja kuvateksti kursiiviksi, taulukot otsikkoineen ruudukoiksi, kirjallisuus ul.ref-list p.citation kappaleiksi. Etukenttään
+     kuvalinkeiksi ja kuvateksti kursiiviksi, taulukot otsikkoineen ruudukoiksi, kirjallisuus ul.ref-list p.citation kappaleiksi. Etukenttään
      gallerian tiedoista: tekijät (.contrib-group .authors), teos ja numero (Article information: Social Psychological Bulletin,
      2026, Vol. 21, Article e12465), julkaistu (Published (VoR)), DOI, CC-lisenssi. Ei mainoksia eikä lahjoituspyyntöä.
      Mitattu 18.11.2026. */
@@ -12199,7 +12399,8 @@
     if (!G) return null;
     const el = document.createElement('div');
     const etu = G.querySelector('#article-front');
-    G.querySelectorAll('#abstracts .abstract').forEach(a => {
+    // Vain lohkot: otsikollakin on luokka abstract (h2.abstract), ja sen teksti jäi irralliseksi riviksi (Abstract, Highlights).
+    G.querySelectorAll('#abstracts div.abstract').forEach(a => {
       const k = a.cloneNode(true);
       const h = k.querySelector('h2'); if (h) { const u = document.createElement('h2'); u.textContent = rivi(h.textContent); h.replaceWith(u); }
       el.append(...[...k.childNodes]);
@@ -12211,6 +12412,14 @@
     k.append(G.querySelector('#article-body').cloneNode(true));
     const taka = G.querySelector('#article-back');
     if (taka) k.append(taka.cloneNode(true));
+    // Kuvan otsake, otsikko ja huomautus välilyönnein (textContent liimasi: Higher Order FactorNote.).
+    const poTeksti = x => { if (!x) return ''; const c = x.cloneNode(true); c.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div, br').forEach(y => y.after(' ')); return rivi(c.textContent); };
+    // Kuvan sisältökuva (a.fancybox > img.graphic) talteen ennen kuvien poistoa: yhteinen kuvasääntö tekee siitä md-kuvan.
+    const kuvat = new Map();
+    k.querySelectorAll('.fig').forEach(f => {
+      const i = f.querySelector('img.graphic, img');
+      try { if (i && i.getAttribute('src') && !kuvat.has(f)) kuvat.set(f, new URL(i.getAttribute('src'), osoite).href); } catch (e) {}
+    });
     k.querySelectorAll('script, style, svg, img, .fancybox').forEach(x => x.remove());
     k.querySelectorAll('a.reftooltip').forEach(a => a.replaceWith(rivi(a.textContent).replace(/(\p{L}[^,()]*?),\s+((?:1[5-9]|20)\d\d[a-z]?)\b/gu, '$1 $2')));
     k.querySelectorAll('a[href^="#"]:not(.notetooltip)').forEach(a => { if (!/^fn/.test(a.getAttribute('href').slice(1))) a.replaceWith(...a.childNodes); });
@@ -12218,13 +12427,16 @@
     k.querySelectorAll('.back-section#notes').forEach(n => { if (!n.querySelector('.footnote')) n.remove(); });
     // Kuvat: kuvateksti kursiiviksi.
     k.querySelectorAll('.fig').forEach(f => {
-      const t = [rivi((f.querySelector('.label') || {}).textContent), rivi((f.querySelector('.caption') || {}).textContent)].filter(Boolean).join(' ');
-      if (!t) return f.remove();
-      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); f.replaceWith(p);
+      const t = [poTeksti(f.querySelector('.label')), poTeksti(f.querySelector('.caption'))].filter(Boolean).join(' ');
+      const kuva = kuvat.get(f) && document.createElement('p');
+      if (kuva) { const i = document.createElement('img'); i.setAttribute('data-luin-kuva', kuvat.get(f)); i.setAttribute('alt', ''); kuva.appendChild(i); }
+      if (!t) return kuva ? f.replaceWith(kuva) : f.remove();
+      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em);
+      f.replaceWith(...(kuva ? [kuva, p] : [p]));
     });
     k.querySelectorAll('.table-wrap.panel, .table-wrap.body').forEach(w => {
       if (!k.contains(w) || w.parentElement.closest('.table-wrap')) return;
-      const t = [rivi((w.querySelector('.label') || {}).textContent), rivi((w.querySelector('.caption') || {}).textContent)].filter(Boolean).join(' ');
+      const t = [poTeksti(w.querySelector('.label')), poTeksti(w.querySelector('.caption'))].filter(Boolean).join(' ');
       const pala = document.createDocumentFragment();
       if (t) { const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); pala.appendChild(p); }
       w.querySelectorAll('table').forEach(tb => { const d = document.createElement('div'); d.appendChild(tb); pala.appendChild(d); ojsTaulukko(tb); });
