@@ -475,7 +475,7 @@
         <div class="avainOhje" id="avainOhje" hidden>
           <p><b>Salkosutkautus</b> on oikopolku tähän paneeliin. Hallintalinkki ja salkosutkautus ovat sama avain kahdella kirjoituksella: linkki koneen, salkosutkautus ihmisen. Kumpi tahansa avaa paneelin millä laitteella tahansa, vaikkapa hotellin koneella, jolla linkkiä ei ole.</p>
           <p>Kirjoita salkosutkautus kenttään ja paina <i>Sutkauta</i> tai Enter. Laitteella, jolla paneeli on jo auki, salkosutkautus kiinnittyy siihen; muilla laitteilla sama salkosutkautus avaa paneelin. <i>Arvo</i> antaa valmiin salkosutkautuksen, jota on vaikea arvata ja helppo muistaa. Uusi salkosutkautus korvaa vanhan, ja tyhjä kenttä irrottaa sen.</p>
-          <p>Salkosutkautuksessa on 24–52 merkkiä: pieniä kirjaimia a–z ilman ääkkösiä, numeroita ja yhdysmerkkejä (-). Välilyöntejä ei hyväksytä.</p>
+          <p>Salkosutkautuksessa on 24–52 merkkiä: pieniä kirjaimia a–z ilman ääkkösiä, numeroita ja yhdysmerkkejä (-). Välilyönti tuottaa automaattisesti väliviivan, joten väliviivoja ei tarvitse kirjoittaa itse.</p>
           <p>Salkosutkautus antaa salkoihin samat oikeudet kuin hallintalinkki. Jaa muille katselulinkki, älä salkosutkautusta, äläkä käytä samaa lausetta missään muualla.</p>
           <p>Uusi salkosutkautus toimii muilla laitteilla viimeistään minuutin kuluttua.</p>
         </div>
@@ -1598,15 +1598,20 @@ async function puraLause(){
    Lauseesta johdetaan PBKDF2:lla tunnus a (24 tavua), salausavain (32) ja kirjoitusavain (32). Älä muuta suolaa,
    kierroksia äläkä tavujakoa: jokainen jo annettu lause lakkaisi toimimasta. Worker säilyttää hallintalinkin {t, k, w}
    salattuna eikä näe lausetta. Profiilin avain-kentässä on lause itse salattuna hallintalinkin kirjoitusavaimesta
-   johdetulla avaimella: jokainen hallintalaite näkee nykyisen lauseen ja voi irrottaa sen, katselulinkin haltija ei. */
+   johdetulla avaimella: jokainen hallintalaite näkee nykyisen lauseen ja voi irrottaa sen, katselulinkin haltija ei.
+   Välilyönti (myös useampi peräkkäin) on yhdysmerkki ennen johtamista; aiemmin annetuissa lauseissa ei voinut olla
+   välilyöntejä, joten ne toimivat ennallaan. Kenttä näyttää lauseen välilyönnein (lauseValein, sama kuin luin/posti.js:n
+   valein), jotta yhdysmerkkejä ei luulla pakollisiksi (käyttäjän päätös); koska vain yksittäinen yhdysmerkki kahden muun
+   merkin välissä muuttuu, lauseMuoto(lauseValein(l)) === l. */
 const AVAIN_SUOLA = 'tusinasaa-avain-1';
 const AVAIN_KIERROKSET = 300000;
 const LAUSE_MIN = 24, LAUSE_MAX = 52;
-const lauseMuoto = s => String(s || '').trim().toLowerCase();
+const lauseMuoto = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '-');
+const lauseValein = l => String(l || '').replace(/([^-])-(?=[^-])/g, '$1 ');
 function lauseVirhe(l){
   const vaarat = [];
   l.replace(/[^a-z0-9-]/g, c => { c = /\s/.test(c) ? 'välilyönti' : `”${c}”`; if (!vaarat.includes(c)) vaarat.push(c); return c; });
-  if (vaarat.length) return `Salkosutkautuksessa saa olla vain kirjaimia a–z, numeroita ja yhdysmerkkejä (-). Ei kelpaa: ${vaarat.join(', ')}.`;
+  if (vaarat.length) return `Salkosutkautuksessa saa olla vain kirjaimia a–z, numeroita, yhdysmerkkejä (-) ja välilyöntejä. Ei kelpaa: ${vaarat.join(', ')}.`;
   if (l.length < LAUSE_MIN) return `Salkosutkautuksessa on oltava vähintään ${LAUSE_MIN} merkkiä (nyt ${l.length}).`;
   if (l.length > LAUSE_MAX) return `Salkosutkautuksessa voi olla enintään ${LAUSE_MAX} merkkiä (nyt ${l.length}).`;
   return '';
@@ -1702,7 +1707,7 @@ function avaaNakyma(kohdista){
       (avausHaivytys || []).forEach(a => a.cancel());   // piilossa nyt; sulkiessa näkymä palaa täysin näkyvänä
       avausHaivytys = null;
     }, [$('avainLomake')], [$('avainNimi')]);
-    kentta.value = state.lause || '';
+    kentta.value = lauseValein(state.lause);
     $('arvo').hidden = !creds;          // lauseen voi kiinnittää vain olemassa olevaan paneeliin
     avainTila(''); vahvistus = null;
     paivitaSutkauta();
@@ -1758,7 +1763,7 @@ $('avainInfo').addEventListener('click', () => {
 function paivitaSutkauta(){ $('sutkauta').hidden = !lauseMuoto(kentta.value) && !(creds && state.lause); }
 $('arvo').addEventListener('click', () => {
   if (!window.LuinLause) return;
-  kentta.value = window.LuinLause.arvo().lause;
+  kentta.value = lauseValein(window.LuinLause.arvo().lause);
   vahvistus = null; avainTila(''); paivitaSutkauta();
 });
 kentta.addEventListener('input', () => { vahvistus = null; if (!kaynnissa) avainTila(''); paivitaSutkauta(); });

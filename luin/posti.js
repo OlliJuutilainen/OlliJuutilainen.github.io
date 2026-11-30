@@ -1,8 +1,10 @@
 /* Luinin postilaatikko eli Postihuilu: yhteinen osa luin.html:lle ja Latomolle (käyttäjän pyynnöt 9.11.2026; nimi
    Postihuilu ja avaimen nimi laatikkolause 10.11.2026).
-   - Laatikkolause: isot kirjaimet luetaan pieniksi ja reunojen tyhjä pois, muuten lause kelpaa vain sellaisenaan
-     (a–z, numerot ja yhdysmerkki; ääkköset, muut merkit ja välilyönnit hylätään, käyttäjän päätös 10.11.2026: ennen ne
-     siistittiin pois, mikä hämärsi, mikä lause oikeastaan on). Uusi lause on 24–52 merkkiä, jotta sillä voi sekä lähettää
+   - Laatikkolause: isot kirjaimet luetaan pieniksi, reunojen tyhjä pois ja välilyönti (myös useampi peräkkäin) on
+     yhdysmerkki, muuten lause kelpaa vain sellaisenaan (a–z, numerot ja yhdysmerkki; ääkköset ja muut merkit hylätään
+     eikä niitä siistitä pois, koska se hämärtäisi, mikä lause oikeastaan on; käyttäjän päätös). Kenttään lause kirjoitetaan
+     välilyönnein (valein()), jotta käyttäjä ei luule, että yhdysmerkit on kirjoitettava itse (käyttäjän päätös); muunnos on
+     kääntyvä, koska vain yksittäinen yhdysmerkki kahden muun merkin välissä muuttuu. Uusi lause on 24–52 merkkiä, jotta sillä voi sekä lähettää
      että lukea (worker kelpuuttaa kirjoitukset vain vähintään 24 merkin lauseella). Luin-linkki (…#l=<lause>) kelpaa
      lauseen paikalle. Lukimeen-lisäosassa on sama sääntö ja ohje omana kopionaan (luin/lisaosa/ponnahdus.js ja
      ponnahdus.html), koska lisäosa ei lataa sivuston tiedostoja.
@@ -18,13 +20,17 @@
   var MIN = 24, MAX = 52;
   var RE = /^[a-z0-9-]{8,52}$/;          // workerin hyväksymä muoto (lukeminen); vanhat lyhyet koodit toimivat lukemiseen
 
-  // Lauseen kirjoitusasu: Luin-linkistä #l=-osa, reunojen tyhjä pois, isot kirjaimet pieniksi. Muuta ei muuteta.
+  // Lauseen kirjoitusasu: Luin-linkistä #l=-osa, reunojen tyhjä pois, isot kirjaimet pieniksi, välilyönnit yhdysmerkiksi.
+  // Muuta ei muuteta.
   function koodi(s) {
     s = String(s || '').trim();
     var m = /^https?:\/\/\S*#l=([^&\s]*)$/i.exec(s);
     if (m) { try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } }
-    return s.trim().toLowerCase();
+    return s.trim().toLowerCase().replace(/\s+/g, '-');
   }
+  // Kentän näyttömuoto: sanojen väliset yhdysmerkit välilyönneiksi. koodi(valein(k)) === k jokaiselle koodi()n tulokselle:
+  // peräkkäiset tai reunan yhdysmerkit jäävät, koska välilyöntijakso tai reunan välilyönti ei palaisi samaksi.
+  function valein(k) { return String(k || '').replace(/([^-])-(?=[^-])/g, '$1 '); }
   // Uuden lauseen tarkistus: '' kun kelpaa, muuten syy.
   function koodiVirhe(k) {
     if (!k) return 'Anna laatikkolause.';
@@ -33,7 +39,7 @@
       c = /\s/.test(c) ? 'välilyönti' : '”' + c + '”';
       if (vaarat.indexOf(c) < 0) vaarat.push(c);
     });
-    if (vaarat.length) return 'Laatikkolauseessa saa olla vain kirjaimia a–z, numeroita ja yhdysmerkkejä (-). Ei kelpaa: ' + vaarat.join(', ') + '.';
+    if (vaarat.length) return 'Laatikkolauseessa saa olla vain kirjaimia a–z, numeroita, yhdysmerkkejä (-) ja välilyöntejä. Ei kelpaa: ' + vaarat.join(', ') + '.';
     if (k.length < MIN) return 'Laatikkolauseessa on oltava vähintään ' + MIN + ' merkkiä (nyt ' + k.length + ').';
     if (k.length > MAX) return 'Laatikkolauseessa voi olla enintään ' + MAX + ' merkkiä (nyt ' + k.length + ').';
     return '';
@@ -43,10 +49,10 @@
   var OHJE_YDIN = '<p>Laatikkolause on postilaatikon avain: vain sen tietävä pääsee sekä lukemaan laatikon tekstit että ' +
     'lähettämään laatikkoon.</p>' +
     '<p>Lauseen merkkihaarukka on 24–52 koostuen pienistä ei-ääkkösellisistä kirjaimista, joiden lisäksi halutessa myös ' +
-    'yhdysmerkeistä (väliviiva eli ”-”) ja numeroista. Isot kirjaimet luetaan pieniksi. MUITA <b>MERKKEJÄ JA VÄLILYÖNTEJÄ ' +
-    'EI HYVÄKSYTÄ</b>.</p>' +
+    'yhdysmerkeistä (väliviiva eli ”-”) ja numeroista. Välilyönti tuottaa automaattisesti väliviivan, joten väliviivoja ei ' +
+    'tarvitse kirjoittaa itse. Isot kirjaimet luetaan pieniksi. MUITA <b>MERKKEJÄ EI HYVÄKSYTÄ</b>.</p>' +
     '<p>Hyvät tyyli- ja turvallisuuspisteet saava laatikkolause on sekä erikoinen että mieleenpainuva.</p>' +
-    '<blockquote><i>”Torikaffeilla on hemmetin mukavaa.”</i> → (a) <b>tori-kaffeilla-on-hemmetin-mukavaa</b> TAI ' +
+    '<blockquote><i>”Torikaffeilla on hemmetin mukavaa.”</i> → (a) <b>torikaffeilla on hemmetin mukavaa</b> TAI ' +
     '(b) <b>torikaffeillaonhemmetinmukavaa</b></blockquote>' +
     '<p>Torikahvittelun ystävä voisi päätyä yhteen kahdesta yllä esitetystä laatikkolauseesta (a) tai (b). Esimerkin (a) ' +
     'edustama viivapilkontataktiikka voi edistää laatikkolauseiden hahmottamista ja siten kenties myös esimerkiksi ' +
@@ -200,7 +206,7 @@
     return r;
   }
 
-  g.LuinPosti = { MIN: MIN, MAX: MAX, RE: RE, koodi: koodi, koodiVirhe: koodiVirhe, OHJE: OHJE, OHJE_YDIN: OHJE_YDIN, avain: avain,
+  g.LuinPosti = { MIN: MIN, MAX: MAX, RE: RE, koodi: koodi, valein: valein, koodiVirhe: koodiVirhe, OHJE: OHJE, OHJE_YDIN: OHJE_YDIN, avain: avain,
     paikalliset: paikalliset, kuva: kuva, kirjaaMuutokset: kirjaaMuutokset, paketti: paketti, sisalto: sisalto, yhdista: yhdista,
     luokittelu: luokittelu, yhdistaLk: yhdistaLk };
 })(typeof window !== 'undefined' ? window : globalThis);

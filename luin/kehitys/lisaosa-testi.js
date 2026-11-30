@@ -1200,9 +1200,11 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('Postihuilu: kenttä, Soita huilua!, heti valittuna', pk1.auki && pk1.paikka === 'Laatikkolause' && pk1.soita === 'Soita huilua!' && pk1.heti &&
     pk1.hetiTeksti === 'Lisää tämän selaimen pinoon heti' && pk1.ruutu === 'koodi', JSON.stringify(pk1));
   const virhe = async lause => { await ikkuna.fill('#koodi', lause); return ikkuna.evaluate(() => ({ v: document.querySelector('#koodi-virhe').textContent, pois: document.querySelector('#soita').disabled })); };
-  const v1 = await virhe('liianlyhyt'), v2 = await virhe('Torikaffeilla on hemmetin mukavaa.'), v3 = await virhe('TorikaffeillaOnHemmetinMukavaa');
-  tulos('Postihuilu: lyhyt ja välilyönnit estävät, isot kirjaimet kelpaavat', v1.pois && /vähintään 24 merkkiä \(nyt 10\)/.test(v1.v) &&
-    v2.pois && /Ei kelpaa: välilyönti, ”\.”\.$/.test(v2.v) && !v3.pois && v3.v === '', JSON.stringify([v1, v2, v3]));
+  // Viimeinen täyttö jättää kenttään KOODIn, jota seuraavat vaiheet käyttävät.
+  const v1 = await virhe('liianlyhyt'), v2 = await virhe('Torikaffeilla on hemmetin mukavaa.'), v4 = await virhe('Torikaffeilla on hemmetin mukavaa'),
+    v3 = await virhe('TorikaffeillaOnHemmetinMukavaa');
+  tulos('Postihuilu: lyhyt ja välimerkit estävät, isot kirjaimet ja välilyönnit kelpaavat', v1.pois && /vähintään 24 merkkiä \(nyt 10\)/.test(v1.v) &&
+    v2.pois && /Ei kelpaa: ”\.”\.$/.test(v2.v) && !v3.pois && v3.v === '' && !v4.pois && v4.v === '', JSON.stringify([v1, v2, v3, v4]));
   await ikkuna.click('#kysy');
   const pk2 = await ikkuna.evaluate(() => ({ auki: !document.querySelector('#ohje').hidden, t: document.querySelector('#ohje').textContent }));
   tulos('Postihuilu: i-ohje johdantoineen, ilman soiton kestoa', pk2.auki && /^\s*Lähetä teksti esimerkiksi tietokoneelta kännykälle/.test(pk2.t) &&

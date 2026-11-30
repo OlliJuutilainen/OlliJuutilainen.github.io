@@ -55,7 +55,7 @@ Pinossa on enintään tusina tekstiä. Kun tulee kolmastoista, pisimpään koske
 
 ### 7. Toinen laite
 
-Tekstit ja merkinnät ovat vain tässä selaimessa. Saadaksesi ne toiseen laitteeseen avaa asetusten *Postihuilu*, paina *Arvo* (tai keksi oma laatikkolause: 24–52 merkkiä, a–z, numerot ja yhdysmerkki) ja *Soita huilua!*. Anna toisessa laitteessa sama lause. Sen jälkeen lähetä teksti nimikkeen valikosta (*ULOSTUS* → *Huiluta laatikkoon*), ja se ilmestyy toisen laitteen pinoon. Kuka tahansa lauseen tietävä pääsee laatikkoon. Jos et halua laatikkoa muille avoimeksi, pidä lause omana tietonasi.
+Tekstit ja merkinnät ovat vain tässä selaimessa. Saadaksesi ne toiseen laitteeseen avaa asetusten *Postihuilu*, paina *Arvo* (tai keksi oma laatikkolause: 24–52 merkkiä, a–z, numerot ja välilyönti tai yhdysmerkki) ja *Soita huilua!*. Anna toisessa laitteessa sama lause. Sen jälkeen lähetä teksti nimikkeen valikosta (*ULOSTUS* → *Huiluta laatikkoon*), ja se ilmestyy toisen laitteen pinoon. Kuka tahansa lauseen tietävä pääsee laatikkoon. Jos et halua laatikkoa muille avoimeksi, pidä lause omana tietonasi.
 
 ### 8. Ongelmia?
 
