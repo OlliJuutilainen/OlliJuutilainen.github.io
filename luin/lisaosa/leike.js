@@ -10195,7 +10195,7 @@
      (Presidential address …) ja toimittajan huomautus tavallisiksi kappaleiksi alkuun, laitos ja Posted pois; väliotsikot (keskitetty, lihavoitu tai versaali lyhyt kappale)
      otsikoiksi, sivumerkki otsikosta seuraavan kappaleen alkuun; alaviitteet alaviitteiksi ja numeroidut lähdeviitteet kuten PMC:ssä
      (pmcNumeroviitteet: alaviite, jossa on kohdan teksti; luettelo jää); DIR lainaukseksi; Table N ja seuraava rivi kuvatekstiksi
-     (*Table 1. …*) ja taulukon rivit yhdeksi rivitetyksi kappaleeksi, HTML-taulukot ruudukoksi (ojsTaulukko). Hakemistosivulta ja luvun sivulta koko kirja (enintään KK_RAJA
+     (*Table 1. …*) ja taulukon rivit yhdeksi rivitetyksi kappaleeksi, HTML-taulukot ruudukoksi (ojsTaulukko), kuvat sisältökuviksi, käännöksen linkki ([Click here … translation]) pois. Hakemistosivulta ja luvun sivulta koko kirja (enintään KK_RAJA
      sivua; luvun nimi hakemiston linkkitekstistä, luvun alun CHAPTER-rivi ja nimen toisto pois, osan eri tekijä kursiivina luvun alkuun,
      niteet osiksi). Ei mainoksia, analytiikkaa eikä lahjoituspyyntöä (Jamesin hakemiston Amazon-haku on rikkinäistä merkintää, joka ei
      näy). Mitattu 27.11.2026. */
@@ -10281,11 +10281,18 @@
     return tulos;
   }
   // Sivu: kokoelman nimiö pois, tekstin nimiö talteen, viitteet ja numeroidut lähdeviitteet alaviitteiksi.
-  function chpSivu(d, maar, laskuri) {
+  function chpSivu(d, maar, laskuri, pohja = osoite) {
     if (!d || !d.body) return null;
     const el = document.createElement('div');
     d.body.childNodes.forEach(n => el.appendChild(document.importNode(n, true)));
-    el.querySelectorAll('script, style, noscript, img, map, form, iframe, object, embed').forEach(x => x.remove());
+    el.querySelectorAll('script, style, noscript, map, form, iframe, object, embed').forEach(x => x.remove());
+    // Kuvat ovat sisältöä (Tripletin tulostaulukot ja kaava, Sherifin sosiogrammit, kuviot): sisältökuviksi sivun osoitteesta.
+    // Kuvakkeen kokoiset (S8.gif 24 × 12) yhteinen kuvasääntö jättää pois.
+    el.querySelectorAll('img').forEach(x => {
+      let u = '';
+      try { u = x.getAttribute('src') ? new URL(x.getAttribute('src'), pohja).href : ''; } catch (e) { u = ''; }
+      if (u) x.setAttribute('data-luin-kuva', u); else x.remove();
+    });
     [...el.querySelectorAll('*')].forEach(x => { if (/:/.test(x.tagName) || /^(FONT|SPAN|U)$/.test(x.tagName)) x.replaceWith(...x.childNodes); });
     // Lohkoja käärivä lihavointi tai kursiivi (<B><P ALIGN=CENTER>THE TRACES OF EMOTIONS</P></B>): kääre pois.
     [...el.querySelectorAll('b, strong, i, em')].reverse().forEach(w => {
@@ -10358,6 +10365,9 @@
     // Kokoelman nimiö: alusta (Return to … index) -kappaleeseen asti.
     const paluu = [...el.querySelectorAll('a[href]')].find(a => /index\.html?$|\/$/i.test(a.getAttribute('href')) && /^\(?\s*return to\b/i.test(rivi(lohkoOf(a).textContent)));
     if (paluu) { const r = document.createRange(); r.setStart(el, 0); r.setEndAfter(lohkoOf(paluu)); r.deleteContents(); }
+    // Käännöksen linkki ennen nimiötä (Bateson: [Click here for … Belorussian translation …]): muuten se luettaisiin nimiöksi, ja
+    // varsinainen nimiö (otsikko, tekijä, julkaisutiedot) jäisi tekstiin otsikoiksi.
+    el.querySelectorAll('p').forEach(p => { const t = rivi(p.textContent); if (t.length < 300 && /^\[\s*click here\b[^\]]*\btranslation\b[^\]]*\]$/i.test(t)) p.remove(); });
     // Tekstin nimiö: ensimmäinen viivojen rajaama jakso, jossa on tekstiä; toimittajan huomautukset talteen.
     const huom = [];
     let nimio = null;
@@ -10404,8 +10414,24 @@
     [...el.querySelectorAll('blockquote blockquote')].reverse().forEach(x => x.replaceWith(...x.childNodes));
     // Paluurivit, tyhjät kappaleet ja jäljelle jäänyt viiteotsake pois.
     el.querySelectorAll('p, center, div, blockquote').forEach(p => { if (el.contains(p) && /^\(?\s*return to\b.*index\s*\)?$/i.test(rivi(p.textContent))) p.remove(); });
-    const tyhja = x => !rivi(x.textContent.replace(/\u00a0/g, ' ')) && !x.querySelector('hr, table');
+    // Kuva korostuksen tai linkin sisältä sen perään (Jamesin <i>Other facts may be <img></i>: kuvan omat rivit katkaisivat
+    // kursiivin) ja kuvan viereiset rivinvaihdot ja sitovat välilyönnit pois (Sherif: <img><br>&nbsp;<br>&nbsp;).
+    const tyhjaSolmu = n => n && (n.nodeName === 'BR' || n.nodeType === 3 && !rivi(n.nodeValue.replace(/\u00a0/g, ' ')));
+    el.querySelectorAll('img').forEach(x => {
+      let y = x;
+      while (y.parentElement && y.parentElement !== el && /^(I|EM|B|STRONG|A|SUP|SUB)$/.test(y.parentElement.tagName)) y = y.parentElement;
+      if (y !== x) y.after(x);
+      while (tyhjaSolmu(x.nextSibling)) x.nextSibling.remove();
+      while (tyhjaSolmu(x.previousSibling)) x.previousSibling.remove();
+      if (x.nextSibling && x.nextSibling.nodeType === 3) x.nextSibling.nodeValue = x.nextSibling.nodeValue.replace(/^\s+/, '');
+      if (x.previousSibling && x.previousSibling.nodeType === 3) x.previousSibling.nodeValue = x.previousSibling.nodeValue.replace(/\s+$/, '');
+    });
+    const tyhja = x => !rivi(x.textContent.replace(/\u00a0/g, ' ')) && !x.querySelector('hr, table, img');
     [...el.querySelectorAll('p, center, div, blockquote, b, i, strong, em')].reverse().forEach(x => { if (el.contains(x) && tyhja(x)) x.remove(); });
+    // Kuvan kääre, jossa ei ole muuta tekstiä kuin välilyöntejä: kääreeseen vain kuvat (välilyönneistä ja rivinvaihdoista jäisi tyhjä kappale).
+    [...el.querySelectorAll('p, center, div')].reverse().forEach(x => {
+      if (el.contains(x) && x.querySelector('img') && !x.querySelector('hr, table') && !rivi(x.textContent.replace(/\u00a0/g, ' '))) x.replaceChildren(...x.querySelectorAll('img'));
+    });
     [...el.querySelectorAll('p, center, div, b, h1, h2, h3, h4, h5, h6')].forEach(x => {
       if (!el.contains(x) || !/^(foot ?notes?|notes?|endnotes?)\.?$/i.test(rivi(x.textContent))) return;
       let n = x.nextElementSibling;
@@ -10541,7 +10567,7 @@
     const lisaaHuom = huom => huom.forEach(h => { const p = document.createElement('p'); p.textContent = h; el.appendChild(p); });
     const lisaaKuvaus = n => n && n.kuvaus.forEach(k => { const p = document.createElement('p'); p.textContent = k; el.appendChild(p); });
     if (hak) {
-      const k = chpSivu(hakD, maar, laskuri);
+      const k = chpSivu(hakD, maar, laskuri, hakU);
       tiedot = k && k.nimio;
       if (k) lisaaHuom(k.huom);
       const haettavat = hak.osat.map(o => o.href).filter(h => h !== osoite);
@@ -10551,7 +10577,7 @@
       let ryhma = '';
       const tekijat = [];
       hak.osat.forEach(o => {
-        const s = chpSivu(docOf(o.href), maar, laskuri);
+        const s = chpSivu(docOf(o.href), maar, laskuri, o.href);
         if (!s) return;
         sivuja++;
         if (hak.ryhmia > 1 && o.ryhma !== ryhma) { ryhma = o.ryhma; const h = document.createElement('h2'); h.textContent = ryhma; el.appendChild(h); }
@@ -10587,7 +10613,7 @@
       if (tiedot && !tiedot.tekija) tiedot.tekija = kkLuettelo([...new Set(tekijat)]);
       if (!sivuja) return null;
     } else {
-      const s = chpSivu(document, maar, laskuri);
+      const s = chpSivu(document, maar, laskuri, osoite);
       if (!s) return null;
       tiedot = s.nimio;
       lisaaKuvaus(tiedot);
