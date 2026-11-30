@@ -61,6 +61,9 @@
   :focus-visible { outline: 2px solid var(--ruoste); outline-offset: 2px; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   h1 { font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; margin: 0 0 14px; }
+  /* Alaotsikko kuten lukimen tekstin alaotsikko: kursiivi otsikon alla (käyttäjän päätös). */
+  h1:has(+ .alaots) { margin-bottom: 0; }
+  .alaots { margin: 0 0 14px; font-style: italic; color: var(--harmaa); }
 
   /* Hakukenttä: pelkkä viiva alla, lähetysnappina sanaselityksen merkki (lambda ja linssi kuten lukimen valikossa). */
   form { display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--viiva); }
@@ -216,6 +219,7 @@
 <body>
 <main>
   <h1>Sanaselitys</h1>
+  <p class="alaots">lukimen ulkopuolisena</p>
   <form id="haku" role="search" autocomplete="off">
     <input id="sana" type="search" aria-label="Sana tai ilmaus" placeholder="sana tai ilmaus" autofocus
       autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
