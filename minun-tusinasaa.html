@@ -106,7 +106,7 @@
   .toOwn{ margin:36px 0 0 }
   /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit pienempinä, etteivät pomppaa (käyttäjän päätös). */
   .avm{ font-size:.75em }
-  /* Hiirellä osoitettaessa merkin alle viiveellä alaviitteen teksti (käyttäjän päätös; ei linkkiä, ei kosketuksella).
+  /* Hiirellä osoitettaessa merkin alle viiveellä alaviitteen teksti, napautuksella heti (käyttäjän päätös; ei linkkiä).
      Laajempi osuma-alue, koska merkki on pieni; teksti luetaan alaviitteestä (avVihje). */
   .avm{ position:relative }
   .avm::before{ content:''; position:absolute; inset:-6px -5px }
@@ -114,6 +114,8 @@
     border-radius:6px; background:var(--bg); color:var(--text); font-size:11.5px; line-height:1.45; pointer-events:none;
     opacity:0; visibility:hidden; transition:opacity .12s, visibility 0s .12s }
   .avVihje.esilla{ opacity:1; visibility:visible; transition:opacity .15s .6s, visibility 0s .6s }
+  .avVihje.kiinni{ opacity:1; visibility:visible; transition:opacity .15s, visibility 0s }
+  @media (pointer:coarse){ .avm::before{ inset:-14px -12px } }   /* sormelle isompi osuma-alue */
   .alaviitteet{ margin-top:72px; font-size:11.5px; line-height:1.45; color:var(--muted) }
   .alaviitteet p{ margin:0 0 8px }
   .alaviitteet a{ text-underline-offset:2px }
@@ -689,25 +691,50 @@ function alignCredit(){
   c.style.paddingLeft = Math.max(0, kloLeft - cb.left) + 'px';
 }
 addEventListener('resize', alignCredit);
-/* Alaviitteen vihje: merkin alle, keskitettynä merkkiin mutta palstan sisällä. Viive CSS:ssä (.esilla). */
+/* Alaviitteen vihje: merkin alle, keskitettynä merkkiin mutta palstan sisällä. Hiirellä osoitus näyttää viiveellä
+   (.esilla, viive CSS:ssä); napautus (myös hiirellä) kiinnittää heti (.kiinni). Sulkee napautus mihin tahansa: merkkiin,
+   laatikkoon tai muualle, eikä sulkeva napautus avaa mitään muuta (CLAUDE.md, Ponnahdukset). Esc vain lisänä. */
 (() => {
-  if (!matchMedia('(hover:hover)').matches) return;
-  const v = document.createElement('div'); v.className = 'avVihje'; v.setAttribute('aria-hidden', 'true'); document.body.append(v);
-  const piilota = () => v.classList.remove('esilla');
+  const v = document.createElement('div'); v.className = 'avVihje'; v.setAttribute('role', 'note'); document.body.append(v);
+  let kohde = null;
+  const sijoita = m => {
+    v.textContent = $(m.dataset.av).textContent.replace(/^\*+\s*/, '');
+    const r = m.getBoundingClientRect(), P = document.querySelector('.wrap').getBoundingClientRect();
+    const reuna = Math.max(P.left + 8, 8), oikea = Math.min(P.right - 8, innerWidth - 8);
+    v.style.maxWidth = Math.min(300, oikea - reuna) + 'px'; v.style.left = '0px';   // leveys mitataan täydellä tilalla
+    const w = v.offsetWidth, x = Math.min(Math.max(r.left + r.width / 2 - w / 2, reuna), oikea - w);
+    v.style.left = (x + scrollX) + 'px'; v.style.top = (r.bottom + 6 + scrollY) + 'px';
+  };
+  const sulje = () => { v.classList.remove('esilla', 'kiinni'); kohde = null; };
   document.querySelectorAll('.avm[data-av]').forEach(m => {
     m.addEventListener('pointerenter', e => {
-      if (e.pointerType !== 'mouse') return;
-      v.textContent = $(m.dataset.av).textContent.replace(/^\*+\s*/, '');
-      const r = m.getBoundingClientRect(), P = document.querySelector('.wrap').getBoundingClientRect();
-      const reuna = Math.max(P.left + 8, 8), oikea = Math.min(P.right - 8, innerWidth - 8);
-      v.style.maxWidth = Math.min(300, oikea - reuna) + 'px'; v.style.left = '0px';   // leveys mitataan täydellä tilalla
-      const w = v.offsetWidth, x = Math.min(Math.max(r.left + r.width / 2 - w / 2, reuna), oikea - w);
-      v.style.left = (x + scrollX) + 'px'; v.style.top = (r.bottom + 6 + scrollY) + 'px';
-      v.classList.add('esilla');
+      if (e.pointerType !== 'mouse' || v.classList.contains('kiinni')) return;
+      sijoita(m); kohde = m; v.classList.add('esilla');
     });
-    m.addEventListener('pointerleave', piilota);
+    m.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse' && !v.classList.contains('kiinni')) sulje();
+    });
+    m.addEventListener('click', () => {
+      if (kohde === m && v.classList.contains('kiinni')) { sulje(); return; }
+      sijoita(m); kohde = m;
+      // Osoituksen viiveellinen siirtymä on jo käynnissä samaan loppuarvoon, eikä selain aloita uutta: katkaistaan se.
+      v.style.transition = 'none'; v.classList.remove('esilla'); v.classList.add('kiinni'); v.offsetWidth; v.style.transition = '';
+    });
   });
-  addEventListener('resize', piilota);
+  // Napautus muualle sulkee ja niellään. Sulku pointerdownilla, koska iOS ei lähetä clickiä tavallisesta tekstistä;
+  // saman napautuksen click pysäytetään kaappausvaiheessa, jottei linkki tai nappi aukea. Laatikko ei ota osoitusta
+  // (pointer-events:none), joten sen napautus on tässä "muualle". Vierityksen aloittava kosketus sulkee ilman clickiä,
+  // ja seuraava pointerdown nollaa nielaisun, jottei myöhempi napautus jää turhaan nielaistuksi.
+  let nielaise = false;
+  document.addEventListener('pointerdown', e => {
+    nielaise = false;
+    if (kohde && !kohde.contains(e.target)) { sulje(); nielaise = true; }
+  }, true);
+  document.addEventListener('click', e => {
+    if (nielaise){ e.preventDefault(); e.stopPropagation(); nielaise = false; }
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && kohde) sulje(); });
+  addEventListener('resize', () => { if (kohde && !v.classList.contains('kiinni')) sulje(); else if (kohde) sijoita(kohde); });
 })();
 if (document.fonts){
   document.fonts.ready.then(alignCredit);
