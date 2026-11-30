@@ -40,7 +40,16 @@ tulos('kuvat linkkeinä', d.kuvia === 2 && h.includes('<a class="kuva" href="htt
 tulos('kommentit pois', !/kommentti|Tämäkään/.test(h));
 tulos('{{TOC}} ja +++', h.includes('<div class="toc-paikka"></div>') && h.includes('<div class="sivunvaihto"'));
 // Lyhyt numeroimaton loppuosio numeroitujen lukujen perässä on sivuseikka (alalukuna, ks. alempana).
-tulos('setext-otsikko', h.includes('<h3 id="setext-otsikko" class="sec caps"'));
+tulos('setext-otsikko', h.includes('<h3 id="setext-otsikko" class="sec"'));
+// Versaalikursiivi: artikkelissa ei ole lukuja, joten numeroidut osiot ovat versaaleja ja numeroimattomat kevyitä.
+tulos('versaali: ilman lukuja numeroitu osio', h.includes('<h3 id="luku-1" class="sec caps"') && !/<h[34] id="nimioity-otsikko" class="sec caps"/.test(h));
+(function () {
+  const ots = md => (M.parse(md).html.match(/<h[34][^>]*>/g) || []).map(x => /caps/.test(x) ? 'V' : 'k').join('');
+  const kpl = '\n\nTekstiä.\n\n';
+  tulos('versaali: essee kevyt, myös kirjallisuuden kanssa', ots('# E' + kpl + '### Yksi' + kpl + '### Kaksi' + kpl + '## Kirjallisuus\n\nA. (2000). B.\n') === 'kk');
+  tulos('versaali: ohje ilman lukuja', ots('# O' + kpl + '### 1. Yksi' + kpl + '### 2. Kaksi' + kpl) === 'VV');
+  tulos('versaali: lukujen alla ennallaan', ots('# T' + kpl + '## 1. Luku' + kpl + '### 1.1 Osio' + kpl + '### Sivu' + kpl) === 'kV');
+})();
 tulos('sisennetty koodi ja nelinkertainen aita', h.includes('<code>Sarkaimella sisennetty koodi.</code>') && h.includes('<code>```\naita aidan sisällä\n```</code>'));
 tulos('matematiikan huomautus', d.warnings.some(w => /Matematiikkaa/.test(w.msg)));
 sama('julkaisuaika tietoriviltä', d.paatelty.julkaistu, '2026-10');
