@@ -16854,6 +16854,24 @@
     });
     el.querySelectorAll('p').forEach(p => { if (!rivi(p.textContent)) p.remove(); });
     el.querySelectorAll('hr').forEach(x => { if (!x.previousElementSibling || !x.nextElementSibling || /^HR$/.test(x.nextElementSibling.tagName)) x.remove(); });
+    // SBE-käännösten säkeistönumerot kappaleen alussa (1. Ahura Mazda spake …; sivun {68} perässä) kohdiksi yläindekseinä, kun
+    // ne erottuvat varmasti: vähintään viisi numeroitua kappaletta, ja numerot juoksevat yhden askelin (vähintään 80 % vaihdoista).
+    // Muuten numerot jäävät tekstiksi (luettelo, Dhallan huomautukset).
+    const numeroidut = [...el.querySelectorAll('p')].filter(p => !p.closest('blockquote, table, li')).map(p => {
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), t = w.nextNode();
+      const m = t && /^(\s*(?:\{\d{1,4}\}\s*)*)(\d{1,3})\.(?=\s|XLUINVIITE|$)/.exec(t.nodeValue);
+      return m && (m[0].length < t.nodeValue.length || t.nextSibling) ? { t, m } : null;
+    }).filter(Boolean);
+    let kohtia = 0;
+    const askelia = numeroidut.filter((x, i) => i && +x.m[2] === +numeroidut[i - 1].m[2] + 1).length;
+    if (numeroidut.length >= 5 && askelia >= 0.8 * (numeroidut.length - 1)) numeroidut.forEach(({ t, m }) => {
+      const sup = document.createElement('sup'); sup.textContent = m[2];
+      const loppu = t.splitText(m[0].length);
+      t.nodeValue = m[1];
+      loppu.nodeValue = loppu.nodeValue.replace(/^\s+/, '');
+      t.after(sup, ' ');
+      kohtia++;
+    });
     kkTasoita(el);
     el.normalize();
     if (kkSanoja(el) < 20) { SULKUNUMEROT = false; return null; }
@@ -16861,7 +16879,7 @@
     const vakiosivut = sivuja ? (tekija ? tekija.split(/\s+/).pop() : 's.') : '';
     return { html: irrota([el]).innerHTML, otsikko, tekija, suomentaja: tieto.suomentaja || '', teos: tieto.teos || '', numero: tieto.numero || '',
       kustantaja: tieto.kustantaja || '', julkaistu: julkaistu || tieto.vuosi || '', sivusto: AV_NIMI, yllapitaja: tieto.yllapitaja || '',
-      lahde: osoite, maar, oikeus: tieto.oikeus || null, vakiosivut, ladonta: tila.pareja ? 'lomitettu käännös' : '', naytto: AV_NIMI };
+      lahde: osoite, maar, oikeus: tieto.oikeus || null, vakiosivut, ladonta: tila.pareja ? 'lomitettu käännös' : '', kohdat: kohtia ? 'yläindeksit' : '', naytto: AV_NIMI };
   }
 
   /* Bibliotheca Augustana (www.tha.de/~harsch, ent. hs-augsburg.de/~harsch; sivustoehdokkaat-5, 22.11.2026: Hamann, Goethe,
