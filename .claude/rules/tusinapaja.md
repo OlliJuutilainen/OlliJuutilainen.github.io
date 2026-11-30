@@ -170,16 +170,19 @@ Sivuilla lyhennettä ei käytetä: nimi on *Tusina·mää*, myös etusivun napis
 interpunktilla: napissa välilyöntien kanssa, paneelin otsikossa ilman (käyttäjän päätös). Napin koko teksti on kursiivilla (käyttäjän päätös). Paneelin otsikko
 (aforismi) on *TUSINA·MÄÄ* ja sen alla *eli oma tusinasää*, ilman ≈-merkkiä ja lyhenteitä (käyttäjän päätös); kapealla ruudulla
 `fitQuote()` pienentää sen palstaan (koko em-mitoin, ei rivitystä). Logo on paneelissa samankokoinen kuin etusivulla, jossa
-sen koko tulee rivivälistä (käyttäjän päätös); aforismin paikka sekä avainnäkymän avain ja nimi mitoitetaan logosta.
+sen koko tulee rivivälistä (käyttäjän päätös); avainnäkymän avain ja nimi mitoitetaan logosta. Paneelissa logo on keskellä
+ja aforismi keskitettynä sen yläpuolella, etusivulla logo on vasemmalla anfangina (käyttäjän päätökset). Logon napautus
+liu'uttaa logon paikasta toiseen 1,2 s:ssa lähes tasaisella nopeudella (`cubic-bezier(.2, .1, .8, .9)`), ja muu sisältö
+häivyttyy esiin 0,3 s:n tauon jälkeen 0,7 s:ssa (`siirraLogo`; käyttäjän päätös).
 
-`minun-tusinasaa.html` hallitsee salkoprofiilia: enintään kuusi salkoa, valittu salko ja yhteinen lämpötilavalinta.
+`minun-tusinasaa.html` hallitsee salkoprofiilia: enintään kolme salkoa, piilomuisti, valittu salko ja yhteinen lämpötilavalinta.
 Katselulinkki (`#t=…&k=…`, myös Android-sovellus ja QR-koodi) näyttää aina valitun salon, joten paneelin valinta ohjaa
 kaikkia laitteita, joilla linkki on. Ulkoasu ja sanasto (salko, paalutus, sulata/jäädytä) tulevat tusina-radan mallista
 `oppaat/tusinasaa-oma-paneeli-malli.html`.
 Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsalko*, *salon*, *salkoa*, *salot*), ei *pylväs*
 (käyttäjän päätös). Profiilin avain `pylvaat` ja koodin tunnisteet säilyvät, koska tallennetut profiilit ja muut sivut lukevat niitä.
 
-- Purettu profiili on `{pylvaat: [{lat, lon, title, z?, paikka?}], valittu, lampo?, avain?, muutettu}`. `tusinapaja.html` tunnistaa
+- Purettu profiili on `{pylvaat: [{lat, lon, title, z?, paikka?}], valittu, muisti?, lampo?, avain?, muutettu}`. `tusinapaja.html` tunnistaa
   sen `pylvaat`-taulukosta ja näyttää valitun salon kuin tavallisen paketin. `lampo` on profiilin, ei salon.
   Tyhjä profiili näyttää virheen *tähän linkkiin ei ole paalutettu sääsalkoa*.
 - **Kirjoitusavain `w` on vain hallintalinkissä** `minun-tusinasaa.html#t=…&k=…&w=…`, ei koskaan katselulinkissä: muuten
@@ -190,7 +193,12 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
   jaetut linkit, QR-koodit ja sijaintiversion APK (esim. Haakis) seuraavat paneelia ilman vaihtoa. Generaattori ei
   edelleenkään lähetä mitään verkkoon, eikä `w` päädy one-paste-komentoon (vain `wh`).
 - Rajat: muutoksilla oma `LuinRaja`-olio `locmuutos` (20 minuutissa osoitetta kohden, 300 UTC-päivässä). Profiilin `ct`
-  enintään 8192 merkkiä; yksittäinen sijainti edelleen 1024.
+  enintään 8192 merkkiä (12 paikkaa pisimmillä nimillä noin 8100: älä pidennä nimien rajoja nostamatta sitä); yksittäinen sijainti edelleen 1024.
+- **Piilomuisti** (`muisti`, käyttäjän päätös): 12 viimeksi käytettyä paikkaa kiteen salot mukaan lukien, eli muistissa
+  enintään 9. Sulatuslomakkeen *vaihda paikka* ja uuden salon lomake näyttävät ne *Muistista:* hakutulosten tyylisinä
+  valintanappeina (`naytaMuisti`; tarkistettuja, joten ei FMI-tarkistusta). Vaihdettu ja kaadettu paikka menee muistin kärkeen,
+  täydestä putoaa vanhin. Kuuden salon ajan profiilista valittu ja kaksi seuraavaa paalutusjärjestyksessä jäävät kiteeseen ja
+  muut siirtyvät muistiin (`fromProfile`); tallentuu seuraavan muutoksen mukana. `tusinapaja.html` ei lue muistia.
 - Jokainen muutos tallennetaan heti koko profiilina. Onnistunut tallennus ei näytä ilmoitusta, jotta asettelu ei hypi
   (välit kuten mallissa). Virhe näkyy valitun salon rivin alla ja tarjoaa *yritä uudelleen*. Rivin otsake on *MAAILMAN KESKUS:*
   (käyttäjän päätös; lähteessä *Maailman keskus:*, CSS tekee versaalin), ja valitun salon nimi on linkki säätiedotukseen. Otsakkeen yllä on salko (käyttäjän päätös): kuin
@@ -200,23 +208,28 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
   (kuva, hiutale, otsake ja nimi) on yhtä väriä, sivun kirkkainta `--brand` (tummassa valkoinen; käyttäjän päätös).
   Jalka (käyttäjän päätös): nouseva aurinko eli horisontti otsakkeen MAAILMAN KESKUS kursiivin ylälaidan päästä päähän (ilman
   kaksoispistettä; ei koskaan yli: päät `VAS`/`OIK` mitattu musteesta; mittaa uudelleen, jos otsake tai fontti muuttuu),
-  sen päällä kuusikulmion (kärjet sivuilla) yläpuolisko ääriviivana ja kuusi sädettä (12°, 40° ja 64° kummallakin puolella;
-  käyttäjän päätös). Ei lisää korkeutta.
-- **Saloston järjestys** (käyttäjän päätös): valittu salko on aina kiteen alakärjessä. Salot ovat kärjillä
-  paalutusjärjestyksessä myötäpäivään valitusta alkaen, ja paaluta on jonon lopussa. Valinta kiertää kidettä kehää pitkin
+  sen päällä kuusikulmion (kärjet sivuilla) yläpuolisko ääriviivana ja 2 + 2 ohutta suoraa sädettä (24° ja 54° kummallakin
+  puolella; käyttäjän päätös). Ei lisää korkeutta.
+- **Saloston järjestys** (käyttäjän päätös): valittu salko on aina kiteen alakärjessä ja muut kärjet yläkulmissa (kolmio, ei
+  koskaan neljää kärkeä eikä kärkeä ylhäällä keskellä). Salot ovat kärjillä paalutusjärjestyksessä vastapäivään valitusta
+  alkaen, ja paaluta on jonon lopussa: yhdellä salolla vapaa paikka on oikealla ylhäällä ja vasen yläkulma tyhjä
+  (`KUVIOT` `[0]`, `[0, 4]`, `[0, 4, 2]`). Vastapäivään siksi, että myötäpäiväisellä järjestyksellä toisen salon paalutus
+  kiertäisi kärjet ristiin. Valinta kiertää kidettä kehää pitkin
   (`kierra`: JS-animaatio, koska kärjet kulkevat kaarta). Kaikki kierrot ovat rauhallisia:
   nopeus kasvaa rauhallisesti huippuunsa kultaisen leikkauksen kohdalla ja laskee siitä liukuvana jarrutuksena
   (`KIERTO`; huippunopeus ei saa olla korkea), kesto 2,4 s × √(kulma / 180°) (käyttäjän päätös). Valitun vaihtuessa
-  hiutaleiden väri ja koko seuraavat kiertoa (`--siirto`): lähtevä himmenee alussa, saapuva kirkastuu lopussa. Kärkikuviot (`KUVIOT`) ovat pystyakselin suhteen symmetrisiä.
+  hiutaleiden väri ja koko seuraavat kiertoa (`--siirto`): lähtevä himmenee alussa, saapuva kirkastuu lopussa.
   Uusi salko ilmestyy paaluta-paikalle ja kiertyy alas.
+  **Kide uhmaa aurinkoa** (käyttäjän päätös): kide on niin ylhäällä, että yläkautta kiertävä nimi kulkee logon kohdalta.
+  Kierron alkaessa logo häipyy 0,4 s:ssa (`pyorii`) ja palaa 0,75 s pysähtymisen jälkeen 1,1 s:ssa, kun uuden keskuksen nimi on
+  jo tullut. **Väistö** (käyttäjän päätös): yhden salon kiteessä logo liukuu tyhjään vasempaan yläkärkeen paaluta-paikan
+  peilikuvaksi, otsikko pysyy keskellä (`asetaVaisto`, CSS `translate`, jotta logon sivunvaihtoanimaatio ei sotkeudu).
   Muun kuin valitun salon napautus ei kierrä (käyttäjän päätös). Ensimmäinen napautus kehystää hiutaleen haalealla
-  katkoviivakuusikulmiolla (13 px) ja tuo kiertonapin 34 px hiutaleesta suoraan ulospäin (kaikissa kärjissä samoin; kide on
-  siksi alempana): samankokoinen kuusikulmio ja sisällä logon tyylinen aurinko ilman lukua, joka toinen säde kohti
-  kuusikulmion kulmaa, keskellä pieni täytetty kuusikulmio (käyttäjän päätös). Kuusikulmion ulkopuolella ohut, pieni
-  yksikulmainen suuntanuoli, joka mukailee kuusikulmion ulospäin osoittavaa kulmaa loivennettuna ja reilusti irti siitä: sisäkulma
-  kultainen kulma 137,5°, kärkipuoli vajaan puolen kärjen verran häntää pidempi. Kuusikulmion säteen suuntaisten sivujen jatkeista
-  (yläkärjessä pystysivujen linjoista) kärjen huippu on täsmälleen omallaan eikä yli, ja häntä jää omastaan vajaaksi. Kärki sinne, minne salko kiertäisi (`suuntaNuoli`, sama
-  `kierros` kuin kierrossa; käyttäjän päätökset).
+  katkoviivakuusikulmiolla (13 px) ja tuo kiertonapin 34 px hiutaleesta suoraan ulospäin (kaikissa kärjissä samoin): samankokoinen kuusikulmio ja sisällä logon tyylinen aurinko ilman lukua, joka toinen säde kohti
+  kuusikulmion kulmaa, keskellä pieni täytetty kuusikulmio (käyttäjän päätös). Kuusikulmion ulkopuolella yksikulmainen
+  suuntanuoli, joka mukailee kuusikulmion ulospäin osoittavaa kulmaa loivennettuna ja reilusti irti siitä: sisäkulma kultainen
+  kulma 137,5°, iso ja tukeva (`SUUNTA`, pyöreät päät; käyttäjän päätös). Kärki sinne, minne salko kiertäisi (`suuntaNuoli`, sama
+  `kierros` kuin kierrossa).
   Napin tai nuolen osoitus hiirellä näyttää viiveellä vihjeen *KESKUKSEEN* kuten avaimen vihje (käyttäjän päätös); nuoli
   on osa nappia, joten sen napautus kiertää. Vihjeen paikka valitaan osoitettaessa (`sijoitaVihje`) niin, ettei se peitä tekstiä,
   hiutaleita, Salkoni-kuvaa eikä nappia. Kehykset ja nappi tulevat esiin ja häipyvät
@@ -234,7 +247,7 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
 - **Valintarivi** (`valinnat`, käyttäjän päätös): (a) … (b) … kursiivilla, vaihtoehto ei katkea. Mahtuessaan yksi keskitetty rivi,
   muuten (`pinoaValinnat`) allekkain vasemmalle tasattuna listana, joka on keskitetty kokonaisuutena.
   Nimet ovat kiteen ulkopuolella (käyttäjän päätös): yläpuoliskon kärjissä hiutaleen yllä, alapuoliskon alla, joten sakarat
-  eivät osu nimiin. Nimeä ei rivitetä eikä sakaraa lyhennetä (rivitys olisi pahin, sakaran lyhennys lievempi keino). Täydestä kuusikosta ei ilmoiteta tekstillä (käyttäjän päätös): paaluta-paikan
+  eivät osu nimiin. Nimeä ei rivitetä eikä sakaraa lyhennetä (rivitys olisi pahin, sakaran lyhennys lievempi keino). Täydestä kiteestä ei ilmoiteta tekstillä (käyttäjän päätös): paaluta-paikan
   puuttuminen kertoo sen.
 - Laitteen muistissa `tusinasaa.paneeli` (hallintalinkki) ja `tusinasaa.paneeli.kopio` (viimeksi tallennettu salattu
   paketti). Latauksessa voittaa tuoreempi `muutettu`, koska KV:n muutos näkyy muualle viiveellä.
@@ -285,10 +298,13 @@ Salkosutkautus (nimi: käyttäjän päätös) avaa paneelin laitteella, jolla ha
   hampaina; kahvan ulkokulmien ja varren alapään pyöristys 1,5 px isossa avaimessa, käyttäjän päätös; pieni ja hiukan himmeä `--avain`, koska toiminto on harvinainen; osoitettaessa `--text`, ei `--brand`, jotta avauksen värisiirtymä säilyy) avaa näkymän, jossa on vain kenttä, *Arvo*,
   *Sutkauta* ja i-nappi. Avautuessa avain siirtyy kentän yläpuolelle niin, että kahvan
   kuusikulmio on logon kuusikulmion kokoinen ja vasen reuna kentän tekstin alun kohdalla (ei linjausta logoon), ja muuttuu sivun kirkkaimmaksi (`--brand`, käyttäjän päätös); sen tai logon napautus
-  sulkee näkymän. Avatessa ensin paalupaikka häipyy (0,2 s), ja avain lähtee liikkeelle vasta 0,11 s:n tauon jälkeen
-  (käyttäjän päätös). Siirtymä (`SIIRTYMA`) noudattaa kiteen kierron kultaisen leikkauksen käyrää (`KIERTO`), 420 ms
-  (käyttäjän päätös); koko kasvaa suhteellisesti, väri ja lomakkeen häivytys samassa tahdissa, nimi SALKOSUTKAUTUS
-  syttyy pehmeästi vasta, kun avain on asettunut. Avaimen värille ei CSS-transitiota: se voittaisi animaation kaskadissa.
+  sulkee näkymän. Rauhallinen siirtymä (käyttäjän päätös): avatessa ensin paalupaikka häipyy (0,35 s), tauko 0,25 s, ja avain
+  kulkee suoraan 1,2 s lähes tasaisella nopeudella (`SIIRTYMA`, sama käyrä kuin logon siirtymä); koko kasvaa suhteellisesti ja
+  väri samassa tahdissa. Kenttä tulee esiin 0,3 s:n ja nimi SALKOSUTKAUTUS 0,55 s:n tauon jälkeen 0,7 s:ssa. Paneelissa logo
+  häipyy avaimen tieltä ennen liikettä ja syttyy samaan aikaan ja samalla käyrällä kuin nimi (`aurinkoPois`, `aurinkoTakaisin`);
+  sulkiessa ensin logo pois, sitten avain. Yhden salon kiteessä logo on avainnäkymän ajan vasemmassa yläkulmassa etusivun
+  kohdalla, koska väistön yläkärjessä se jäisi avaimen ja kentän tielle. Avaimen värille ei CSS-transitiota: se voittaisi
+  animaation kaskadissa.
   Nimet (käyttäjän päätös): nurkan avainta hiirellä osoitettaessa 1,2 s:n viiveellä (käyttäjän päätös) vihje *SALKOSUTKAUTUKSEEN* avaimen
   vasemmalla puolella (ei kosketuksella), alareuna kahvan alareunassa, jotta laatikko ei leikkaa etusivun ylärivin kirjaimia.
   Avoimessa näkymässä avaimen oikealla puolella *SALKOSUTKAUTUS* (ilman interpunktia; käyttäjän päätös) pystynä versaalina (paino 400:n ja 600:n väliltä),
