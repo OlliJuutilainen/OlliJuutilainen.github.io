@@ -481,6 +481,18 @@
   alusta();
   var nimi = '', leike = false, ann = false;
   // leike: tekstikentässä on lisäosan leike (korvamerkki), joten tulos siivotaan (lahde()).
+  /* Merkitty tiedosto (käyttäjän pyyntö): lukimen merkinnöin imuroima .md tai .txt. Napista tekstikenttä lukitaan ja Avaa
+     lukimessa vie tiedoston sellaisenaan (siirron merkitty: 'md' tai 'txt'), ja lukin tekee siitä uuden tekstin
+     merkintöineen (luin.html tuoMerkitty()). Latomo ei muuta tekstiä, koska muutos siirtäisi merkintöjä. */
+  var merkitty = null, paate = '';
+  var RE_MERKINTA = /\{==[^\n]*?==\}|\{>>kirjanmerkki<<\}/, EI_TUOTAVISSA = '{>>Tekstissä on jo omia CriticMarkupin merkkejä';
+  function merkittyMuoto(src) {
+    if (paate === 'txt') return 'txt';
+    if (paate === 'md' || paate === 'markdown') return 'md';
+    var r = src.replace(/^\uFEFF/, '').replace(/^\s+/, '');
+    return /^---\s*\n/.test(r) || /^#\s/.test(r) ? 'md' : 'txt';
+  }
+  function merkittyPois() { if (!merkitty) return; merkitty = null; md.readOnly = !!pino && pino.tila === 'tiedot'; }
 
   function koodi() { return KOODI[tila.tyyppi] || 'e'; }
   function tyypin(f) { return (f.tyypille && f.tyypille[koodi()]) || f; }
@@ -750,6 +762,19 @@
       lisatty = '# ' + ots + '\n\n' + (ala ? '*' + ala + '*\n\n' : '');
       body = lisatty + body;
       d0 = L.parse(lad + body);
+    }
+    // Tekijä ja julkaisuaika ovat teoksen nimiösivun tietoja, joten ne ovat tekstissä otsikkolohkon riveinä, eivät vain
+    // etukentässä (käyttäjän linjaus): tietojen säädössä kentän muutos kirjoitetaan riville, ja leikkeeseen rivit lisätään,
+    // jos niitä ei ole. Sivusto (kehys alaotsikon paikalla), Lähde ja Tekijänoikeudet jäävät md.js:lle.
+    if (tiedotLukittu()) {
+      var b2 = paivitaRivit(body, d0.paatelty);
+      if (b2 !== body) { body = b2; d0 = L.parse(lad + body); }
+    } else if (leike && !merkitty) {
+      var lohko = alkulohko(body), rv = nimiosivunRivit();
+      if (lohko && rv.length && !lohko.kpl.some(function (k) { return !k.ala; })) {
+        body = body.slice(0, lohko.loppu) + '\n\n' + rv.join('\\\n') + body.slice(lohko.loppu);
+        d0 = L.parse(lad + body);
+      }
     }
     var pt = d0.paatelty, m = {}, tunnetut = { viite: 1, osoite: 1, vuosi: 1, tyyppi: 1 };
     if (tila.tyyppi) m.tyyppi = tila.tyyppi;
@@ -1106,6 +1131,36 @@
     out.forEach(function (s) { var v = rivit.length - 1; if (v >= 0 && (rivit[v] + ' ' + s).length <= 100) rivit[v] += ' ' + s; else if (s.length <= 100) rivit.push(s); });
     return rivit;
   }
+  // Tekijän ja julkaisuajan rivit kenttien arvoista kuten kenttaRivit() (aika paikan ja kustantajan perässä).
+  function nimiosivunRivit() {
+    var a = function (k) { return yksi(tila.arvot[k]); }, r = [];
+    if (a('tekijä')) r.push(a('tekijä'));
+    var p = L.pvm(a('julkaistu')), aika = p ? L.pvmMuoto(p, 'meta', Math.min(tila.tarkkuus, MAKS[koodi()])) : '';
+    var pk = [a('paikka'), a('kustantaja')].filter(Boolean).join(': ');
+    if (aika) r.push(pk ? pk + ' ' + aika : aika);
+    return r.filter(function (x) { return x.length <= 100; });
+  }
+  // Tietojen säätö: otsikkolohkon rivi, joka on tekijä tai julkaisuaika sellaisenaan (tekstistä päätelty arvo), saa kentän
+  // uuden arvon; tyhjennetyn kentän rivi poistuu. Muut rivit ennallaan.
+  function paivitaRivit(body, pt) {
+    var lohko = alkulohko(body);
+    if (!lohko) return body;
+    var vaihda = {}, p0 = L.pvm(pt.julkaistu), p1 = L.pvm(yksi(tila.arvot.julkaistu));
+    if (pt['tekijä']) vaihda[pt['tekijä']] = yksi(tila.arvot['tekijä']);
+    if (p0) vaihda[L.pvmMuoto(p0, 'meta', p0.t)] = p1 ? L.pvmMuoto(p1, 'meta', Math.min(tila.tarkkuus, MAKS[koodi()])) : '';
+    var osa = body.slice(lohko.alku, lohko.loppu).split('\n'), muuttui = false;
+    osa = osa.map(function (r, i) {
+      if (!i) return r;
+      var ydin = r.replace(/\\\s*$/, '').trim();
+      if (!Object.prototype.hasOwnProperty.call(vaihda, ydin) || vaihda[ydin] === ydin) return r;
+      muuttui = true;
+      return vaihda[ydin] ? r.replace(ydin, function () { return vaihda[ydin]; }) : null;
+    }).filter(function (r) { return r !== null; });
+    if (!muuttui) return body;
+    // Poistetun rivin edellisen rivin kenoviiva kappaleen lopussa jää pois.
+    var uusi = osa.join('\n').replace(/\\(\s*)$/, '$1');
+    return body.slice(0, lohko.alku) + uusi + body.slice(lohko.loppu);
+  }
   function kirjoitaLohko(rivit, ots, ala) {
     return ['# ' + ots].concat(ala ? ['*' + ala + '*'] : [], rivit.length ? [rivit.join('\\\n')] : []).join('\n\n');
   }
@@ -1200,6 +1255,15 @@
     }
     // Tietojen säädössä ei ehdotuksia: useimmat muuttavat tekstiä.
     if (tiedotLukittu()) ehdotukset = [];
+    // Merkitty tiedosto: vain tuonti merkintöineen (muut ehdotukset muuttaisivat tekstiä).
+    if (merkitty) ehdotukset = [{ t: 'Teksti tuodaan lukimeen uutena tekstinä merkintöineen (' + (merkitty === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') +
+      '). Tekstikenttä on lukittu, koska muutos siirtäisi merkintöjä.', napit: [['Tuo ilman merkintöjä', merkittyPois]] }];
+    else if (!pino && RE_MERKINTA.test(raw)) ehdotukset.unshift(raw.indexOf(EI_TUOTAVISSA) >= 0 ?
+      { t: 'Tekstissä on lukimen merkintöjä, mutta myös tekstin omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda.', napit: [] } :
+      { t: 'Tekstissä on lukimen merkintöjä (alleviivauksia, kirjauksia tai kirjanmerkkejä). Sen voi tuoda lukimeen uutena tekstinä merkintöineen; ' +
+        'olemassa olevaan tekstiin niitä ei yhdistetä. Merkinnät osuvat kohdalleen varmasti vain, jos tiedostoa ei ole muokattu viennin jälkeen.',
+        napit: [['Tuo merkintöineen', function () { merkitty = merkittyMuoto(md.value); md.readOnly = true; }]] });
+    $('#lataa').disabled = !!merkitty;
     $('#ehdotukset').innerHTML = ehdotukset.map(function (e, i) {
       return '<div class="ehdotus"><p>' + esc(e.t) + '</p>' + (e.html || '') + (e.napit.length ? '<div class="rivi">' + e.napit.map(function (n, j) {
         return '<button type="button" class="pieni-nappi" data-e="' + i + '" data-n="' + j + '">' + esc(n[0]) + '</button>';
@@ -1218,7 +1282,7 @@
   function myohemmin(ms) { clearTimeout(ajastin); ajastin = setTimeout(paivita, ms || 200); }
   md.addEventListener('input', function () {
     $('#lataa-tila').hidden = true;
-    if (!md.value.trim()) { alusta(); nimi = ''; if (sarja.length) { $('#sarja').value = ''; lueSarja(); } }
+    if (!md.value.trim()) { alusta(); nimi = ''; merkittyPois(); paate = ''; if (sarja.length) { $('#sarja').value = ''; lueSarja(); } }
     myohemmin(250);
   });
   $('#kentat').addEventListener('input', function (ev) {
@@ -1295,7 +1359,7 @@
   $('#tyhjenna-kylla').addEventListener('click', function () {
     clearTimeout(ajastin);
     pinostaPois();
-    alusta(); nimi = '';
+    alusta(); nimi = ''; merkittyPois(); paate = '';
     ann = false;
     md.value = ''; osoite.value = ''; $('#viite').value = ''; $('#tiedosto').value = '';
     $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
@@ -1324,8 +1388,8 @@
       pinostaPois();
       var liite = md.value.trim() && alaviitesivu(md.value, String(r.result));
       if (liite) { md.value = liite; $('#tiedostonimi').textContent = 'Alaviitteet liitetty: ' + f.name; paivita(); return; }
-      alusta();
-      ann = false; md.value = String(r.result); nimi = f.name.replace(/\.[^.]+$/, '');
+      alusta(); merkittyPois();
+      ann = false; md.value = String(r.result); nimi = f.name.replace(/\.[^.]+$/, ''); paate = (/\.([^.]+)$/.exec(f.name) || ['', ''])[1].toLowerCase();
       $('#tiedostonimi').textContent = f.name; osoite.value = '';
       paivita();
     };
@@ -1384,10 +1448,11 @@
       'Tee tilaa poistamalla pinosta tekstejä, joita et tarvitse, tai ota pienempi paketti (esimerkiksi kirja kerrallaan tai yksi kieli).';
   }
   $('#avaa').addEventListener('click', function () {
-    var t = nykyinen();
+    var t = merkitty ? { md: md.value } : nykyinen();
     if (!t) return;
     var siirto = { md: t.md, nimi: nimi };
-    if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
+    if (merkitty) siirto.merkitty = merkitty;
+    else if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
     else if (sarja.length) siirto.sarja = sarjaLadottu().map(function (x) { return x.md; });
     // Siirto kulkee tekstikannassa (luin/tekstit.js, 19.11.2026); localStorage vain, jos kanta ei avaudu.
     LuinTekstit.asetaSiirto(siirto).then(function (ok) {
@@ -1439,8 +1504,8 @@
   }
   function paivitaLahetys() {
     var d = lahetysTiedot(), virhe = $('#laatikko-virhe'), kv = P.koodiVirhe(d.k);
-    var ok = !kv && !!d.t;
-    virhe.hidden = ok || (!lkKentta.value.trim() && !!d.t);
+    var ok = !kv && !!d.t && !merkitty;
+    virhe.hidden = ok || merkitty || (!lkKentta.value.trim() && !!d.t);
     virhe.textContent = !d.t ? 'Tekstikenttä on tyhjä.' : kv;
     $('#laatikko-ohje-linkki').hidden = !ok;
     $('#kk-laheta').disabled = !ok;
