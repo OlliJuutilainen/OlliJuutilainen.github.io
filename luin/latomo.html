@@ -562,7 +562,9 @@
     m[2].replace(/<tr\b[^>]*>(.*?)<\/tr>/gi, function (k, tr) {
       var solut = [];
       tr.replace(/<t([dh])\b[^>]*>(.*?)<\/t\1>/gi, function (k2, x, c) {
-        c = c.replace(/<br\s*\/?>/gi, ' ').replace(/<img\b[^>]*>/gi, '')
+        // Kapiteeli tekstiksi kuten leikkeessä muualla (Gutenberg ja Wikisource: span.sc).
+        c = c.replace(/<span\s+class="(?:sc|smallcaps|small-caps)"\s*>([^<]*)<\/span>/gi, '$1')
+          .replace(/<br\s*\/?>/gi, ' ').replace(/<img\b[^>]*>/gi, '')
           .replace(/<(strong|b)\b[^>]*>(.*?)<\/\1>/gi, '**$2**').replace(/<(em|i)\b[^>]*>(.*?)<\/\1>/gi, '*$2*')
           .replace(/<a\s+href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, function (k3, u, t) {
             u = u.replace(/&amp;/g, '&');
@@ -585,6 +587,12 @@
       var kpl = [];
       rivit.forEach(function (x) { if (!x[0]) return; if (kpl.length) kpl.push(tyhja); kpl.push(alku + x[0]); });
       return kpl;
+    }
+    // Sisennetty taulukko on alaviitteen tai luettelon jatkoa, jossa md.js ei piirrä taulukkoa (rivit sulautuisivat
+    // pystyviivojen jonoksi): rivi kerrallaan, solut välipistein (Brunschvicgin vedonlyöntitaulukot fr. 233:n alaviitteessä).
+    if (/^\s+$/.test(alku)) {
+      var r = rivit.map(function (x) { return x.filter(Boolean).join(' · '); }).filter(Boolean);
+      return r.map(function (x, j) { return alku + x + (j < r.length - 1 ? '\\' : ''); });
     }
     var md = rivit.map(function (x, j) {
       // Otsikkorivi on lihavoitu muutenkin.

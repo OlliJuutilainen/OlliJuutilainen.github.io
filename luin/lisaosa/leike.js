@@ -6,7 +6,7 @@
    pois, Markdown-merkit suojattuina, yläindeksit HTML:nä (Latomo muuntaa ne ^1^-muotoon). Lisäksi tunnettujen sivujen
    sisältö ilman Readabilityn karsintaa (sovite) ja toiselle sivulle viittaavat alaviitteet haettuina Luinin
    alaviitteiksi. Omat sovitteet: SEP, Blogger, Ensyklopedia Logos (filosofia.fi) ja Wikipedia
-   (käyttäjän pyyntö 10.11.2026) sekä marxists.org, Wait But Why ja Open Encyclopedia of Cognitive Science (11.11.2026) sekä Encyclopedia.com ja IPA:n Inter-Regional Encyclopedic Dictionary of Psychoanalysis (13.11.2026) sekä St Andrews Encyclopaedia of Theology, Project Gutenberg, New Advent, Christian Classics Ethereal Library sekä Psyche ja Aeon (14.11.2026) sekä European Journal of Psychoanalysis (15.11.2026) sekä Open Journal Systems -lehdet, ensimmäisenä Vilnan yliopiston Problemos, LacusCurtius, Korpora.org/kant, dhammatalks.org, Wikisource, Substack, Internet Encyclopedia of Philosophy, Open Yale Courses, Notre Dame Philosophical Reviews, Il Tascabile, Doppiozero, Bryn Mawr Classical Review, Noema, Emergence Magazine, Andy Matuschakin esseet, Five Books, Perseus, Paul Grahamin esseet ja Tertullian Project (16.11.2026) sekä Pressbooks, OpenEdition, Hypotheses.org, Manifold, ForumMagnum (LessWrong, EA Forum) Janeway (Open Library of Humanities), SciELO, Open Book Publishers, Faded Page, Internet Archiven tekstiversiot, Folger Shakespeare, Gwern.net, Los Angeles Review of Books ja 3:16 (17.11.2026) sekä EUR-Lex, Find Case Law, PubMed Central, Ubiquity Press, SPIP, Political Concepts, Project Vox, Embryo Project, CDLI:n lehdet, Журнальный зал, Fabula, Folktexts, A Celebration of Women Writers, Center for Hellenic Studies, Zeithistorische Forschungen, BOMB ja PsychOpen GOLD (18.11.2026) sekä Projekt Gutenberg-DE, SLS:n digitaaliset editiot, Snellmanin kootut teokset, PoPuPS, Religion Online, isidore.co:n Akvinolainen, Det Kgl. Biblioteks tekstportal, The Philological Museum, Book of Concord, Nova Vulgata, Edition Open Sources ja MPRL, The Newton Project ja The Latin Library (20.11.2026) sekä Springer Nature (BMC, Springer Link, nature.com), PLOS ja Frontiers (21.11.2026) sekä laparola.netin Uusi testamentti, PubMed, The Conversation ja Duodecim (22.11.2026) sekä Wisdom Library, Bibliotheca Augustana, Access to Insight, Hume Texts Online, Perseids CTS, CELT, Standard Ebooks, Rousseau Online, PROPYLÄEN, Hamannin HKB, schleiermacher digital, Wilhelm von Humboldtin kirjeet, Livius ja avesta.org (22.11.2026, sivustoehdokkaat-5) sekä zettelkasten.de, Projekt Runeberg ja Litteraturbanken ja Wikisourcen teokset sisällysluettelosivulta (26.11.2026) sekä Avoin Kalevala ja Kanteletar, Henrik Ibsens skrifter ja Henry Parlands Skrifter sekä HUDOC ja Finlexin oikeuskäytäntö sekä WiBiLex, Themelios, Persée, Cambridge Core, TextGrid ja Schelling Nachlass-Edition sekä Bokselskap.no ja Ludvig Holbergs Skrifter sekä Classics in the History of Psychology sekä SKVR ja Kalliope (27.11.2026). */
+   (käyttäjän pyyntö 10.11.2026) sekä marxists.org, Wait But Why ja Open Encyclopedia of Cognitive Science (11.11.2026) sekä Encyclopedia.com ja IPA:n Inter-Regional Encyclopedic Dictionary of Psychoanalysis (13.11.2026) sekä St Andrews Encyclopaedia of Theology, Project Gutenberg, New Advent, Christian Classics Ethereal Library sekä Psyche ja Aeon (14.11.2026) sekä European Journal of Psychoanalysis (15.11.2026) sekä Open Journal Systems -lehdet, ensimmäisenä Vilnan yliopiston Problemos, LacusCurtius, Korpora.org/kant, dhammatalks.org, Wikisource, Substack, Internet Encyclopedia of Philosophy, Open Yale Courses, Notre Dame Philosophical Reviews, Il Tascabile, Doppiozero, Bryn Mawr Classical Review, Noema, Emergence Magazine, Andy Matuschakin esseet, Five Books, Perseus, Paul Grahamin esseet ja Tertullian Project (16.11.2026) sekä Pressbooks, OpenEdition, Hypotheses.org, Manifold, ForumMagnum (LessWrong, EA Forum) Janeway (Open Library of Humanities), SciELO, Open Book Publishers, Faded Page, Internet Archiven tekstiversiot, Folger Shakespeare, Gwern.net, Los Angeles Review of Books ja 3:16 (17.11.2026) sekä EUR-Lex, Find Case Law, PubMed Central, Ubiquity Press, SPIP, Political Concepts, Project Vox, Embryo Project, CDLI:n lehdet, Журнальный зал, Fabula, Folktexts, A Celebration of Women Writers, Center for Hellenic Studies, Zeithistorische Forschungen, BOMB ja PsychOpen GOLD (18.11.2026) sekä Projekt Gutenberg-DE, SLS:n digitaaliset editiot, Snellmanin kootut teokset, PoPuPS, Religion Online, isidore.co:n Akvinolainen, Det Kgl. Biblioteks tekstportal, The Philological Museum, Book of Concord, Nova Vulgata, Edition Open Sources ja MPRL, The Newton Project ja The Latin Library (20.11.2026) sekä Springer Nature (BMC, Springer Link, nature.com), PLOS ja Frontiers (21.11.2026) sekä laparola.netin Uusi testamentti, PubMed, The Conversation ja Duodecim (22.11.2026) sekä Wisdom Library, Bibliotheca Augustana, Access to Insight, Hume Texts Online, Perseids CTS, CELT, Standard Ebooks, Rousseau Online, PROPYLÄEN, Hamannin HKB, schleiermacher digital, Wilhelm von Humboldtin kirjeet, Livius ja avesta.org (22.11.2026, sivustoehdokkaat-5) sekä zettelkasten.de, Projekt Runeberg ja Litteraturbanken ja Wikisourcen teokset sisällysluettelosivulta (26.11.2026) sekä Avoin Kalevala ja Kanteletar, Henrik Ibsens skrifter ja Henry Parlands Skrifter sekä HUDOC ja Finlexin oikeuskäytäntö sekä WiBiLex, Themelios, Persée, Cambridge Core, TextGrid ja Schelling Nachlass-Edition sekä Bokselskap.no ja Ludvig Holbergs Skrifter sekä Classics in the History of Psychology sekä SKVR ja Kalliope (27.11.2026) sekä Pensées de Blaise Pascal (30.11.2026). */
 (async () => {
   // Näkymättömät merkit pois; pehmeä tavuviiva sotkisi Luinin oman tavutuksen.
   const NAKYMATON = /[\u0000-\u0009\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u2028\u2029\ufeff\ufff9-\ufffc]/g;
@@ -20679,7 +20679,162 @@
   try { artikkeli = new Readability(document.cloneNode(true)).parse(); } catch (e) { artikkeli = null; }
   const sep = sovite();
   let blogi = null, sovitin = sep ? 'sep' : '';
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  /* Pensées de Blaise Pascal (penseesdepascal.fr; Dominique Descotesin ja Gilles Proustin sähköinen laitos, Université
+     Clermont Auvergne; myssyn vanha lista, käyttäjän pyyntö 30.11.2026). Sivut ovat Wordista vietyä HTML:ää; teksti on #texte,
+     jonka alussa sivun skriptin kirjoittama navigaatio (#menu-texte). Yksisarakkeinen taulukko on tekstilaatikko (fragmentin
+     teksti, analyysi): se puretaan kappaleiksi. Pascalin pystyviivalla yliviivaamat kohdat ovat sen rivejä taustalla #8294AC
+     (teksti valkoinen): kappaleet ~~yliviivauksiksi~~ (Turndownin GFM tekisi <del>:stä ~x~:n, jonka md.js lukee alaindeksiksi)
+     ja sivun avertissementin (fond bleuté) paikalle Luinin huomautus. Pascalin sitaatit kommentaarissa ovat värillä #8294AC:
+     kursiiviksi. Monisarakkeiset taulukot (nipun käsitteet × fragmentit) jäävät taulukoiksi. Nipun sivulta (<nippu>/<nippu>.php)
+     kootaan nippu: sivun oma teksti ja sen linkittämät fragmentit (<nippu><n>-moderne.php, numerojärjestyksessä, enintään
+     KK_RAJA) luvuiksi; fragmentin sivulta vain fragmentti. Ei mainoksia eikä lahjoituspyyntöä (ei RAHOITUSta); tekijänoikeus
+     pidätetty (Crédits et mentions légales). */
+  const PDP_NIMI = 'Édition électronique des Pensées de Blaise Pascal';
+  const PDP_ISANTA = /^https?:\/\/([a-z0-9-]+\.)*penseesdepascal\.fr(\/|$)/i;
+  const PDP_YLIVIIVA = /8294AC/i;
+  const PDP_HUOM = '[Teksti on lähteessä osin Pascalin pystyviivalla yliviivaamaa; yliviivatut kohdat ovat tässä yliviivattuina.]';
+  function pdpRunko(d) {
+    const t = d && d.getElementById('texte');
+    if (!t) return null;
+    const k = t.cloneNode(true);
+    k.querySelectorAll('#menu-texte, script, style, noscript, form, img, .spacer').forEach(x => x.remove());
+    let yliviivattu = false;
+    // Tekstilaatikko kappaleiksi; yliviivatun rivin kappaleet yliviivauksiksi (pelkät erotinviivat ja pisteet sellaisinaan).
+    k.querySelectorAll('table').forEach(tb => {
+      const rivit = [...tb.rows];
+      if (!rivit.length || rivit.some(r => r.cells.length !== 1)) return;
+      const ulos = [];
+      rivit.forEach(r => {
+        const td = r.cells[0], yli = PDP_YLIVIIVA.test((td.getAttribute('style') || '') + ' ' + (td.getAttribute('bgcolor') || ''));
+        td.querySelectorAll('p').forEach(p => {
+          if (yli && /[\p{L}\p{N}]/u.test(p.textContent)) {
+            yliviivattu = true;
+            p.querySelectorAll('span, font').forEach(s => s.replaceWith(...s.childNodes));
+            p.normalize();
+            const a = p.firstChild, b = p.lastChild;
+            if (a && a.nodeType === 3) a.nodeValue = a.nodeValue.replace(/^[\s\u00a0]+/, '');
+            if (b && b.nodeType === 3) b.nodeValue = b.nodeValue.replace(/[\s\u00a0]+$/, '');
+            p.prepend('~~');
+            p.append('~~');
+          }
+          ulos.push(p);
+        });
+      });
+      tb.replaceWith(...ulos);
+    });
+    // Monisarakkeisen taulukon solu yhdeksi riviksi: kappaleet rivinvaihdoin, yliviivaus (kriittinen transkriptio) merkein.
+    k.querySelectorAll('td, th').forEach(td => {
+      td.querySelectorAll('s, strike, del').forEach(x => x.replaceWith('~~', ...x.childNodes, '~~'));
+      const pp = [...td.querySelectorAll('p')].filter(p => rivi(p.textContent.replace(/\u00a0/g, ' ')));
+      td.querySelectorAll('p').forEach(p => { if (!pp.includes(p)) p.remove(); });
+      pp.forEach((p, i) => { if (i) p.before(document.createElement('br')); p.replaceWith(...p.childNodes); });
+      // Wordin tasaus sitovin välilyönnein (kriittisen transkription rivit) yhdeksi välilyönniksi.
+      const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/[\s ]{2,}/g, ' ');
+    });
+    // Sitaatit kursiiviksi, muut värit pois.
+    k.querySelectorAll('span[style*="8294AC" i]').forEach(s => {
+      if (!rivi(s.textContent) || s.closest('em, i')) return;
+      const em = document.createElement('em');
+      em.append(...s.childNodes);
+      s.replaceWith(em);
+    });
+    k.querySelectorAll('span, font').forEach(s => s.replaceWith(...s.childNodes));
+    // Wordin tyhjät korostukset ja indeksit (käsitetaulukon <strong><sup></sup></strong>).
+    k.querySelectorAll('sup, sub, strong, b, em, i').forEach(x => { if (!rivi(x.textContent.replace(/\u00a0/g, ' ')) && !x.querySelector('br')) x.remove(); });
+    k.querySelectorAll('p').forEach(p => {
+      const x = rivi(p.textContent.replace(/\u00a0/g, ' '));
+      if (!x) { p.remove(); return; }
+      if (/^Avertissement\s*:/i.test(x) && /barrés/i.test(x)) { if (yliviivattu) p.textContent = PDP_HUOM; else p.remove(); return; }
+      // Navigaatio: linkki analyysiin tai jatkosivulle, alatunniste.
+      if (/^(Analyse détaillée|Pour approfondir)\s*(\.{3}|…)$/i.test(x) || /^©\s*Crédits et Mentions légales$/i.test(x)) { p.remove(); return; }
+      // Kokonaan lihavoitu lyhyt kappale on väliotsikko (Fragments connexes, Composition de la liasse …).
+      const s = p.querySelectorAll('strong, b'), tiivis = v => v.replace(/[\s\u00a0]+/g, '');
+      if ((x.length <= 80 || /^[♦◆]/.test(x) && x.length <= 240) && s.length && !p.closest('td, th') && tiivis([...s].map(e => e.textContent).join('')) === tiivis(x) && !/\b(n°|Fragment)\b/.test(x)) {
+        const h = document.createElement('h3');
+        // Lihavointi pois ja koristesalmiakki (♦ L’infini) alusta; yläindeksit jäävät (XVII<sup>e</sup>).
+        h.append(...p.childNodes);
+        h.querySelectorAll('strong, b').forEach(e => e.replaceWith(...e.childNodes));
+        h.normalize();
+        const a = h.firstChild, b = h.lastChild;
+        if (a && a.nodeType === 3) a.nodeValue = a.nodeValue.replace(/^[♦◆\s]+/, '');
+        if (b && b.nodeType === 3) b.nodeValue = b.nodeValue.trimEnd().replace(/:$/, '').trimEnd();
+        p.replaceWith(h);
+      }
+    });
+    k.querySelectorAll('[style], [align], [class], [width], [valign], [bgcolor], [lang]').forEach(x => {
+      ['style', 'align', 'class', 'width', 'valign', 'bgcolor', 'lang'].forEach(a => x.removeAttribute(a));
+    });
+    // Fragmentin alun tietorivit (Fragment … n°, Copies manuscrites, Éditions de Port-Royal, Éditions savantes) yhdeksi
+    // rivinvaihdoin jaetuksi kappaleeksi: erillisinä md.js ottaisi lyhyet otsikkolohkoon ja pitkät leipätekstiksi.
+    const tieto = [];
+    for (let e = k.querySelector('p'); e && e.tagName === 'P' && /^(Fragment\b|.{1,60}\s[–-]\s+Fragment\s+n°|Copies manuscrites|Éditions (de Port-Royal|savantes)|Papier original)/.test(rivi(e.textContent.replace(/\u00a0/g, ' '))); e = e.nextElementSibling) tieto.push(e);
+    if (tieto.length > 1) {
+      tieto.slice(1).forEach(e => { tieto[0].append(document.createElement('br'), ...e.childNodes); e.remove(); });
+    }
+    kkLinkit(k, PDP_ISANTA);
+    k.normalize();
+    return k;
+  }
+  // Fragmentin nimi sen otsikkoriviltä (Fragment Divertissement n° 4 / 7; sarjoissa Pensées diverses III – Fragment n° 12 / 85)
+  // ja Lafuman ja Sellierin numerot laitosriviltä (Lafuma 654 (série XXV) / Sellier 538), vain sivun alun kappaleista.
+  function pdpNimi(el) {
+    const pp = el ? [...el.querySelectorAll('p')].slice(0, 6).map(p => rivi(p.textContent.replace(/\u00a0/g, ' '))) : [];
+    if (!pp.length) return '';
+    const f = /^Fragment\s+(.{1,60}?)\s+n°\s*(\d+)\s*\/\s*\d+/.exec(pp[0]) || /^(.{1,60}?)\s+[–-]\s+Fragment\s+n°\s*(\d+)\s*\/\s*\d+/.exec(pp[0]);
+    if (!f) return '';
+    const x = pp.join(' '), laf = /Lafuma\s+(\d+)/.exec(x), sel = /Sellier\s+(\d+)/.exec(x);
+    const nrot = [laf && 'Laf. ' + laf[1], sel && 'Sel. ' + sel[1]].filter(Boolean).join(', ');
+    return f[1] + ' ' + f[2] + (nrot ? ' (' + nrot + ')' : '');
+  }
+  async function penseesPascal() {
+    if (!PDP_ISANTA.test(osoite)) return null;
+    const oma = pdpRunko(document);
+    if (!oma) return null;
+    const polku = location.pathname.split('/').filter(Boolean), kansio = polku.length > 1 ? polku[polku.length - 2] : '';
+    const tiedosto = polku[polku.length - 1] || '';
+    let el = oma, otsikko = pdpNimi(oma), sivuja = 1;
+    // Muun sivun nimiö on sen ensimmäinen kappale tai väliotsikko (La liasse DIVERTISSEMENT, Dossier thématique : L’infini).
+    if (!otsikko) {
+      const ens = oma.querySelector('p, h3');
+      if (ens) { otsikko = rivi(ens.textContent.replace(/ /g, ' ')); ens.remove(); }
+    }
+    if (kansio && tiedosto === kansio + '.php') {
+      // Nipun sivu: sen fragmentit.
+      const re = new RegExp('^' + kansio.replace(/[-]/g, '\\-') + '(\\d+)-moderne\\.php$');
+      const nrot = new Set();
+      t: for (const a of document.querySelectorAll('#texte a[href]')) {
+        const m = re.exec(a.getAttribute('href') || '');
+        if (m) nrot.add(+m[1]);
+        if (nrot.size >= KK_RAJA) break t;
+      }
+      const lista = [...nrot].sort((a, b) => a - b), uu = lista.map(n => new URL(kansio + n + '-moderne.php', location.href).href);
+      if (lista.length) {
+        const ds = await kkHae(uu);
+        el = document.createElement('div');
+        el.append(...oma.childNodes);
+        ds.forEach((d, i) => {
+          const r = pdpRunko(d);
+          if (!r || !rivi(r.textContent)) return;
+          const h = document.createElement('h2');
+          h.textContent = pdpNimi(r) || kansio + ' ' + lista[i];
+          el.appendChild(h);
+          el.append(...r.childNodes);
+          sivuja++;
+        });
+      }
+    }
+    kkTasoita(el);
+    el.normalize();
+    if (kkSanoja(el) < 20) return null;
+    return { html: irrota([el]).innerHTML, otsikko: otsikko || rivi(document.title),
+      tekija: 'Blaise Pascal', teos: 'Pensées', toimittaja: 'Dominique Descotes', sivusto: PDP_NIMI,
+      yllapitaja: 'Dominique Descotes ja Gilles Proust', lahde: osoite, maar: [],
+      oikeus: { teksti: '© Dominique Descotes, Gilles Proust', lahde: location.origin + '/General/CML.php' },
+      naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
+  }
+
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }

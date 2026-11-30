@@ -2896,7 +2896,8 @@
     ['cts.perseids.org', ['antiikki', 'uskonto', 'filosofia']],
     ['celt.ucc.ie', ['historia', 'kirjallisuus']],
     ['rousseauonline.ch', ['filosofia', 'yhteiskunta']],
-    ['hamann-ausgabe.de', ['filosofia', 'uskonto']]
+    ['hamann-ausgabe.de', ['filosofia', 'uskonto']],
+    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']]
   ].map(function (x) {
     return [new RegExp('(^|\\.)(' + x[0].split(' ').map(function (h) { return h.replace(/\./g, '\\.'); }).join('|') + ')$'), x[1]];
   });
