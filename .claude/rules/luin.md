@@ -392,17 +392,23 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `OR`, `NOT` ja sulut, operaattorit vain isoin kirjaimin; lainausmerkeissä kokonainen sana tai fraasi kuten lukimen haussa.
   `OR` sitoo tiukemmin kuin `AND` (`"paul" st OR saint` = paul AND (st OR saint)). Haku ilman operaattoreita ja lainausmerkkejä antaa
   tavulleen samat osumat kuin ennen hakukieltä; kun muutat jäsennintä, vertaa vanhaan.
-- **Nouto** (`luin/nouto.js`, `LuinNouto`): otsikkohaun osuman *lukimeen* (`latomo.html#nouda=<osoite>`, uusi välilehti) tuo tekstin
-  lukimeen ilman lisäosaa. Latomo lataa nouto.js:n (`?v=` kuten md.js:n, vain Latomo), joka hakee sivun workerin reitiltä
+- **Nouto** (`luin/nouto.js`, `LuinNouto`): otsikkohaun osuman *lukimeen* (`../luin.html#nouda=<osoite>`, uusi välilehti) tuo tekstin
+  lukimeen ilman lisäosaa ja ilman Latomon näkymää (käyttäjän päätös): lukin näyttää pinon ilmoituksin ja lataa Latomon näkymättömään
+  kehykseen (`latomo.html#nouda=`), joka kertoo tuloksen `postMessage`lla `{ luinNouto: { ok, syy, u } }`; onnistunut tuodaan kuten
+  `#tuo`, virheestä ilmoitus ja linkki sivulle. Suoraan avattu `latomo.html#nouda=` toimii näkyvänä. Latomo lataa nouto.js:n (`?v=` kuten
+  md.js:n, vain Latomo), joka hakee sivun workerin reitiltä
   `POST /api/nouto` (osoite rungossa, ei URL:ssa: ei pyyntölokeihin; reittiä ei lokiteta), jäsentää sen DOMParserilla (sivun skriptit eivät
   aja Luinin alkuperässä) ja ajaa **saman `lisaosa/leike.js`:n** funktiona, jonka parametrit varjostavat `document`, `location`, `window`
   (`getSelection` null), `fetch` (välityksellä), `DOMParser` (HTML saa sivun osoitteen pohjaksi) ja `Readability` (`baseURI`/`documentURI`
   sivun osoitteeksi). Jos leike.js alkaa käyttää muuta sivuun sidottua (asettelu, `document.URL`, uusi globaali), lisää se varjoihin ja aja
   `nouto-vertailu.js` (lisäosan tapa vs. nouto samasta välimuistista; rivit eroavat 0). leike.js ladataan `no-cache`lla, ei `?v=`:llä.
-  Tulos tekstikenttään ja `#sarja`an kuten latomoon.js:ssä, ja `#avaa` painetaan; virhe jää `#nouto-tila`an linkin kera.
-  Worker välittää vain `luin/hakemisto/palvelimet.txt`:n palvelimille (julkaise.js:n tuote kuten otsikot; uudelleenohjauksen kohdekin),
-  vain tekstiä ja enintään 30 Mt. User-Agent on rehellinen (`LuinNouto`); **älä naamioi sitä selaimeksi**: torjuva sivusto jää noudon
-  ulkopuolelle. `EI_NOUTOA` (sivustot.html): sivustot, joiden teksti syntyy sivun skriptistä (Finlex), ilman linkkiä. Testi `nouto-testi.js`.
+  Tulos tekstikenttään ja `#sarja`an kuten latomoon.js:ssä, ja `vieLukimeen()` (sama kuin *Avaa lukimessa*).
+  Worker välittää vain `luin/hakemisto/palvelimet.txt`:n palvelimille (julkaise.js:n tuote kuten otsikot; `www.` ja ilman ovat sama;
+  uudelleenohjauksen kohdekin; ketjun evästeet seuraaville pyynnöille), vain tekstiä ja enintään 30 Mt. User-Agent on rehellinen
+  (`LuinNouto`); **älä naamioi sitä selaimeksi**: torjuva sivusto jää noudon ulkopuolelle. `EI_NOUTOA` ja `EI_NOUTOA_OSOITE`
+  (sivustot.html): skriptistä syntyvä teksti (Finlex) ja torjuvat sivustot ilman linkkiä. Linkki (käyttäjän päätös): pienet
+  harvennetut versaalit ilman alleviivausta, ei nappia; hajurako on välilyönnin `word-spacing` (`.lk-vali`), ei marginaali, jotta
+  rivittynyt linkki ei sisenny. Testi `nouto-testi.js`.
 - **Laji *kaunokirjallinen*** on pääkorina vain sivustoilla, joiden tekstit ovat enimmäkseen kaunokirjallisuutta (Standard Ebooks,
   Folger, Faded Page, Folktexts, Gutenberg-DE, TextGrid, Litteraturbanken, Avoin Kalevala, SKVR, Henrik Ibsens skrifter, Kalliope, Журнальный зал); kaikkiruokaisilla ja sekakirjastoilla
   (Gutenberg, Wikisource, Projekt Runeberg, Perseus …) se on toisena, jotta pois-valinta ei karsi niitä.

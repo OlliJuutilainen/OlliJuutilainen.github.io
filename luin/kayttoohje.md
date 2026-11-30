@@ -115,11 +115,11 @@ Lukimeen-lisäosa leikkaa minkä tahansa artikkelisivun yleisin keinoin, mutta y
 
 Lista on sivulla *Lukimessa luettavaa*. Sinne pääsee pinon alalaidan linkistä *LUETTAVAA* ja latomon lisäosarivin plussan takaa.
 
-- **Haku.** Kenttä *Etsi sivustoa tai otsikkoa* etsii sivuston nimestä ja kuvauksesta. Kolmannesta kirjaimesta alkaen se etsii myös noin 150 000 tekstin nimestä, jotka on kerätty tuetuilta sivustoilta (myös Project Gutenbergin kirjat). Osumat näkyvät sivustoittain, yksi rivi sivustoa kohden osumien määrineen; rivin napautus avaa sivuston osumat 25 kerrallaan (*näytä lisää*), ja toinen napautus sulkee. Osuma avaa tekstin sivustolla uuteen välilehteen, josta sen voi poimia lukimeen. Osuman perässä oleva *lukimeen* tuo tekstin suoraan lukimeen ilman lisäosaa (alla *Lukimeen ilman lisäosaa*). Rivi *otsikko · tekijä · asiasana* rajaa, mistä kentistä hakusanaa etsitään.
+- **Haku.** Kenttä *Etsi sivustoa tai otsikkoa* etsii sivuston nimestä ja kuvauksesta. Kolmannesta kirjaimesta alkaen se etsii myös noin 150 000 tekstin nimestä, jotka on kerätty tuetuilta sivustoilta (myös Project Gutenbergin kirjat). Osumat näkyvät sivustoittain, yksi rivi sivustoa kohden osumien määrineen; rivin napautus avaa sivuston osumat 25 kerrallaan (*näytä lisää*), ja toinen napautus sulkee. Osuma avaa tekstin sivustolla uuteen välilehteen, josta sen voi poimia lukimeen. Osuman perässä oleva *LUKIMEEN* tuo tekstin suoraan lukimeen ilman lisäosaa (alla *Lukimeen ilman lisäosaa*). Rivi *otsikko · tekijä · asiasana* rajaa, mistä kentistä hakusanaa etsitään.
 - **Korit.** Hakukentän alla on kolme riviä koreja: aihe (esimerkiksi filosofia, uskonto, antiikki, yleiset), laji (alkuteksti, tutkimus, essee, hakuteos…) ja kieli. Rivit ovat aluksi supistettuina: rivin nimen napautus avaa sen ja toinen supistaa, ja supistetulla rivillä näkyvät vain valitut korit. Korin ensimmäinen napautus ottaa sen mukaan (alleviivattu), toinen jättää sen pois (yliviivattu) ja kolmas palauttaa ennalleen. Korin luku kertoo, montako sivustoa tai otsikko-osumaa siinä on.
 - **Supersalmiakki.** Ruosteinen salmiakki nimen vasemmalla puolella merkitsee Luinin sertifioimaa sivustoa, jonka tekstit Olli on itse käynyt läpi: Stanford Encyclopedia of Philosophy, Wikipedia (suomeksi ja englanniksi), Marxists Internet Archive, Ensyklopedia Logos, J. V. Snellmanin kootut teokset ja Perseus Digital Library. Korien alla, kielirivin alapuolella, on pelkkä salmiakki, joka toimii kuten kori: ensimmäinen napautus näyttää vain nämä sivustot (ja otsikkohaun osumatkin vain niiltä), toinen jättää ne pois ja kolmas palauttaa ennalleen. Valinnan aikana salmiakin oikealla lukee himmeästi, mitä se rajaa, ja pois jätettäessä sama teksti on yliviivattu.
 
-**Lukimeen ilman lisäosaa.** Otsikkohaun osuman perässä on linkki *lukimeen*. Se avaa uuteen välilehteen latomon, joka hakee sivun, leikkaa sen samalla tavalla kuin lukimeen-lisäosa (sovitteet ja alaviitteet mukaan lukien) ja vie tekstin pinoon ja lukimeen. Näin hakemiston tekstejä saa lukimeen myös selaimessa, johon lisäosaa ei saa, kuten Androidin Chromessa ja sähköpaperilaitteen selaimessa. Sivu haetaan Tusinasoftin välityspalvelimen kautta, koska selain ei saa hakea toisen sivuston sivua itse. Välityspalvelin hakee vain hakemiston sivustoja eikä tallenna osoitteita. Jos sivusto ei vastaa tai torjuu välityspalvelimen, latomo kertoo syyn ja antaa linkin sivulle: silloin teksti tulee lukimeen lisäosalla tai liittämällä sen latomoon. Finlexin ratkaisuissa linkkiä ei ole, koska niiden teksti syntyy vasta sivun omasta ohjelmasta, ja maksumuurin takaista tekstiä välityspalvelin ei näe.
+**Lukimeen ilman lisäosaa.** Otsikkohaun osuman perässä on pienin versaalein *LUKIMEEN*. Se avaa lukimen uuteen välilehteen: pinossa lukee *Haetaan lukimeen*, ja hetken päästä teksti on pinossa ja auki. Lukin hakee sivun ja leikkaa sen samalla tavalla kuin lukimeen-lisäosa (sovitteet ja alaviitteet mukaan lukien) ja latoo sen latomossa näkymättä. Näin hakemiston tekstejä saa lukimeen myös selaimessa, johon lisäosaa ei saa, kuten Androidin Chromessa ja sähköpaperilaitteen selaimessa. Sivu haetaan Tusinasoftin välityspalvelimen kautta, koska selain ei saa hakea toisen sivuston sivua itse. Välityspalvelin hakee vain hakemiston sivustoja eikä tallenna osoitteita. Jos haku ei onnistu, pino kertoo syyn ja antaa linkin sivulle: silloin teksti tulee lukimeen lisäosalla tai liittämällä sen latomoon. Osalta sivustoista linkki puuttuu: Finlexin ratkaisujen teksti syntyy vasta sivun omasta ohjelmasta, ja muutama sivusto (Ensyklopedia Logos, Project Gutenberg, Standard Ebooks, European Journal of Psychoanalysis, Girardian Lectionary ja Patreon) torjuu välityspalvelimen. Niiltä teksti tulee lisäosalla. Maksumuurin takaista tekstiä välityspalvelin ei näe.
 
 Puuttuuko suosikkisi? Sivustoa voi ehdottaa palautesivulla. Maksumuurien kiertämistä luin ei tarjoa: Luinin ystäviä ovat ensisijaisesti omaa tekstiä epäkaupallisesti jakavat ihmiset, tekijänoikeusvapaan tekstin jakaminen ja omaan käyttöön ostetun tekstin lukeminen.
 
@@ -895,7 +895,7 @@ Sovellus tuo selaimeen verrattuna:
 - **Postihuilu** lähettää tekstit (30 päivää) ja valittaessa merkinnät (vuosi) lukimen postilaatikkoon (luku 9.5).
 - **Sanaselitys** lähettää valitun sanan Wikisanakirjaan ja **lausekäännös** valitun tekstin DeepL:ään, vain napautuksesta. Sanaselityssivu lähettää kirjoitetun sanan sanakirjavalikossa valituille sanakirjoille (oletuksena Wikisanakirja ja Tieteen termipankki).
 - **Luin-linkki** hakee tekstin sen osoitteesta.
-- **Lukimeen ilman lisäosaa** (hakemiston osuman *lukimeen*) lähettää sivun osoitteen Tusinasoftin välityspalvelimelle, joka hakee sivun latomolle. Osoitetta ei tallenneta eikä kirjata lokiin (luku 2.4).
+- **Lukimeen ilman lisäosaa** (hakemiston osuman *LUKIMEEN*) lähettää sivun osoitteen Tusinasoftin välityspalvelimelle, joka hakee sivun latomolle. Osoitetta ei tallenneta eikä kirjata lokiin (luku 2.4).
 - **Lukimeen-lisäosa** lukee vain sen välilehden, jolla painat sen kuvaketta (ja tarvittaessa saman sivuston sivuja, joilla artikkelin alaviitteet tai kirjan muut luvut ovat), ja vie tekstin latomoon. Se ei kerää eikä lähetä tietoja kenellekään. Lisäosan tietosuojaseloste on sivulla `luin/tietosuoja.html`.
 - **Latomoon** viedyt tekstit eivät näy edes Ollille, ellei suoraa jakolinkkiä anneta.
 - **Palaute** kulkee lomakkeelta Ollin postilaatikkoon.
@@ -909,14 +909,14 @@ Sovellus tuo selaimeen verrattuna:
 - Ruudun reunanapautus ja nuolinapit ovat varmoja tapoja. Aikajanan veto pysähtyy portaille, joten ruutu ei välky turhaan.
 - Jos maalaus ei jatku vetämällä, alleviivaa ensin yksi sana ja jatka kahvasta.
 - Pitkä kaksikielinen teksti voi olla hitaalle laitteelle raskas: poimi pienempi paketti tai yksi kieli.
-- Hakemiston tekstit tulevat lukimeen ilman lisäosaa osuman *lukimeen*-linkistä (luku 2.4).
+- Hakemiston tekstit tulevat lukimeen ilman lisäosaa osuman *LUKIMEEN*-linkistä (luku 2.4).
 
 ### 15.2 Puhelin
 
 - Palkit avautuvat alareunan kaistasta. Yläreunan napautus avaa ne myös.
 - Kokoruutu tai yksi pyyhkäisy ylöspäin antaa tekstille koko ruudun.
 - Etsi, Sisälmys ja Merkinnät ovat palkkien ollessa auki alapalkissa, jos ne mahtuvat.
-- Lukimeen-lisäosa toimii Androidilla vain Firefoxissa. Hakemiston tekstit saa muussakin selaimessa lukimeen osuman *lukimeen*-linkistä (luku 2.4). Muussa selaimessa löydetyn tekstin voi lähettää puhelimeen postihuilulla.
+- Lukimeen-lisäosa toimii Androidilla vain Firefoxissa. Hakemiston tekstit saa muussakin selaimessa lukimeen osuman *LUKIMEEN*-linkistä (luku 2.4). Muussa selaimessa löydetyn tekstin voi lähettää puhelimeen postihuilulla.
 
 ### 15.3 Tietokone
 

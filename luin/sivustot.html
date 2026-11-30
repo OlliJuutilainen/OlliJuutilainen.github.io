@@ -172,9 +172,12 @@
   ol.osumat { list-style: none; padding: 0; margin: 2px 0 12px 1.15em; font-size: .95rem; line-height: 1.4; }
   ol.osumat li { margin: 0 0 9px; }
   ol.osumat .mika { display: block; font-size: .8rem; color: var(--harmaa); }
-  /* Nouto: osuma lukimeen ilman lisäosaa (latomo.html#nouda=, luin/nouto.js). */
-  ol.osumat a.lukimeen { font-size: .8rem; white-space: nowrap; text-decoration-color: var(--viiva); }
-  .lk-esim { color: var(--ruoste); }
+  /* Nouto: osuma lukimeen ilman lisäosaa (../luin.html#nouda=, luin/nouto.js). Erottuu otsikosta (käyttäjän päätös): pienet
+     harvennetut versaalit ilman alleviivausta, ei nappia. Hajurako on välilyönnin sanaväli (.lk-vali), ei marginaali: rivin
+     lopussa välilyönti katoaa, joten rivittynyt linkki alkaa otsikon kanssa samasta kohdasta. */
+  ol.osumat a.lukimeen, .lk-esim { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    color: var(--ruoste); text-decoration: none; }
+  ol.osumat .lk-vali { word-spacing: .8em; }
   .otsikot button { border: 0; padding: 3px 0; min-height: 26px; font-size: .8rem; color: var(--ruoste); text-decoration: underline;
     text-decoration-color: var(--viiva); text-underline-offset: 3px; }
   .otsikot ol.osumat + button { margin: -6px 0 12px 1.15em; }
@@ -211,7 +214,7 @@
   <p class="johdanto">Näille sivustoille lukimeen-lisäosalla on oma sovitteensa: työpöytäselaimessa artikkeli
     tulee <a href="latomo.html">latomoon</a> siistimpänä kuin yleisin keinoin, esimerkiksi alaviitteineen. Muiltakin
     sivuilta leikkaaminen yleensä onnistuu. Haun osumat sivustojen kirjoituksista saa myös suoraan lukimeen ilman lisäosaa
-    (<span class="lk-esim">lukimeen</span>; sivu haetaan Tusinasoftin välityspalvelimen kautta). Puuttuuko suosikkisi? <a href="palaute.html?mista=sivustot">Kerro</a>.</p>
+    (<span class="lk-esim">lukimeen</span>; sivu haetaan Tusinasoftin välityspalvelimen kautta, ja muutama sivusto torjuu sen). Puuttuuko suosikkisi? <a href="palaute.html?mista=sivustot">Kerro</a>.</p>
   <p class="johdanto selite"><span class="super" role="img" title="Supersalmiakki: Luinin sertifioima" aria-label="supersalmiakki"><svg viewBox="-1.6 -.1 11.2 11.2" aria-hidden="true"><path class="r" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span>RUOS&shy;TEI&shy;NEN SAL&shy;MI&shy;AK&shy;KI uho&shy;aa ser&shy;ti&shy;fi&shy;oi&shy;van pe&shy;rä&shy;ti en&shy;sim&shy;mäi&shy;sen va&shy;li&shy;o&shy;luo&shy;kan
     la&shy;to&shy;mus&shy;tu&shy;los&shy;ta. Pai&shy;na sa&shy;man&shy;nä&shy;köis&shy;tä <strong>Lu&shy;ki&shy;meen</strong>-sal&shy;mi&shy;ak&shy;kia se&shy;lai&shy;mes&shy;sa jon&shy;kun tä&shy;män si&shy;vus&shy;ton si&shy;säl&shy;tä&shy;män
     kir&shy;joi&shy;tuk&shy;sen ol&shy;les&shy;sa avat&shy;tu&shy;na, ja suk&shy;ka&shy;si saat&shy;ta&shy;vat pian pyö&shy;riä el&shy;lei jopa ir&shy;ro&shy;ta ja&shy;las&shy;ta.</p>
@@ -857,8 +860,13 @@
   // Finlexin ennakkopäätökset (27.11.2026; 1,66 → 1,89 Mt).
   // Haku toimii jo niitä odottaessa.
   var hae = function (t) { return fetch('hakemisto/' + t).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
-  // Sivustot, joilta nouto ei saa tekstiä (teksti syntyy vasta sivun omasta skriptistä): osumassa ei ole lukimeen-linkkiä.
-  var EI_NOUTOA = { 'Finlex: oikeuskäytäntö': 1 };
+  // Sivustot, joilta nouto ei saa tekstiä: osumassa ei ole lukimeen-linkkiä. Finlexin teksti syntyy vasta sivun omasta
+  // skriptistä; muut torjuvat välityspalvelimen pyynnöt (mitattu workerin kautta: Logos ja Girardian Lectionary katkaisevat
+  // yhteyden, EJP 502, Standard Ebooks 403, Gutenberg 503, Patreon 403). Tunnistetta ei naamioida selaimeksi; jos sivusto
+  // alkaa päästää noudon läpi, poista se tästä.
+  var EI_NOUTOA = { 'Finlex: oikeuskäytäntö': 1, 'Ensyklopedia Logos': 1, 'Girardian Lectionary': 1, 'European Journal of Psychoanalysis': 1,
+    'Standard Ebooks': 1, 'Project Gutenberg': 1 };
+  var EI_NOUTOA_OSOITE = /^https?:\/\/(www\.)?patreon\.com\//;
   var LISAT = [['otsikot-gutenberg.txt', 'Gutenberg latautuu'], ['otsikot-pohjola.txt', 'Runeberg ja Litteraturbanken latautuvat'],
     ['otsikot-oikeus.txt', 'Finlexin ennakkopäätökset latautuvat']];
   function lataa() {
@@ -1019,13 +1027,13 @@
         .filter(function (s) { var t = norm(s); return OTS.sanat.some(function (w) { return t.indexOf(w) >= 0; }); })[0] : '';
       m.className = 'mika'; m.textContent = [e.t, aihe ? 'asiasana ' + aihe : ''].filter(Boolean).join(' · ');
       li2.appendChild(a);
-      // Nouto: Latomo hakee sivun välityspalvelimen kautta ja vie leikkeen lukimeen (luin/nouto.js). Ei sivustoille, joiden
-      // teksti syntyy vasta sivun omasta skriptistä (EI_NOUTOA).
-      if (!EI_NOUTOA[e.s.nimi]) {
-        var n = document.createElement('a');
-        n.className = 'lukimeen'; n.href = 'latomo.html#nouda=' + encodeURIComponent(u); n.target = '_blank'; n.rel = 'noopener';
-        n.textContent = 'lukimeen';
-        li2.appendChild(document.createTextNode(' ')); li2.appendChild(n);
+      // Nouto: lukin hakee sivun välityspalvelimen kautta ja tuo leikkeen (luin/nouto.js). Ei sivustoille, joilta nouto ei
+      // saa tekstiä (EI_NOUTOA).
+      if (!EI_NOUTOA[e.s.nimi] && !EI_NOUTOA_OSOITE.test(u)) {
+        var n = document.createElement('a'), vali = document.createElement('span');
+        n.className = 'lukimeen'; n.href = '../luin.html#nouda=' + encodeURIComponent(u); n.target = '_blank'; n.rel = 'noopener';
+        n.textContent = 'lukimeen'; vali.className = 'lk-vali'; vali.textContent = ' ';
+        li2.appendChild(vali); li2.appendChild(n);
       }
       if (m.textContent) li2.appendChild(m); ol.appendChild(li2);
     });
