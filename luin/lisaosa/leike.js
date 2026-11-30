@@ -2118,7 +2118,8 @@
       lapset.slice(oa, oi + 1).forEach(e => { const k = e.cloneNode(true); k.querySelectorAll('br').forEach(b => b.replaceWith(' ')); oik.append(k, ' '); });
       const cc = oik.querySelector('a[href*="creativecommons.org"]');
       const t = rivi(oik.textContent), c = t.search(/copyright/i);
-      if (c >= 0) oikeus = { teksti: t.slice(c), lahde: cc ? cc.getAttribute('href') : osoite };
+      // Oikeuskappaleen perässä oleva alaviivarivi (Problemos 42215, Literatūra: ________) ei kuulu merkintään.
+      if (c >= 0) oikeus = { teksti: rivi(t.slice(c).replace(/_{2,}/g, ' ')), lahde: cc ? cc.getAttribute('href') : osoite };
       etu.forEach(e => e.remove());
     }
     // Otsikkoa heti seuraava toinen h1 (Journal für Psychologie: h1.Hauptuebersub) on alaotsikko: kursiivikappaleeksi, jonka md.js
@@ -11962,7 +11963,8 @@
     if (!G) return null;
     const el = document.createElement('div');
     const etu = G.querySelector('#article-front');
-    G.querySelectorAll('#abstracts .abstract').forEach(a => {
+    // Vain lohkot: otsikollakin on luokka abstract (h2.abstract), ja sen teksti jäi irralliseksi riviksi (Abstract, Highlights).
+    G.querySelectorAll('#abstracts div.abstract').forEach(a => {
       const k = a.cloneNode(true);
       const h = k.querySelector('h2'); if (h) { const u = document.createElement('h2'); u.textContent = rivi(h.textContent); h.replaceWith(u); }
       el.append(...[...k.childNodes]);
@@ -11974,6 +11976,14 @@
     k.append(G.querySelector('#article-body').cloneNode(true));
     const taka = G.querySelector('#article-back');
     if (taka) k.append(taka.cloneNode(true));
+    // Kuvan otsake, otsikko ja huomautus välilyönnein (textContent liimasi: Higher Order FactorNote.).
+    const poTeksti = x => { if (!x) return ''; const c = x.cloneNode(true); c.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div, br').forEach(y => y.after(' ')); return rivi(c.textContent); };
+    // Kuvan sisältökuva (a.fancybox > img.graphic) talteen ennen kuvien poistoa: yhteinen kuvasääntö tekee siitä md-kuvan.
+    const kuvat = new Map();
+    k.querySelectorAll('.fig').forEach(f => {
+      const i = f.querySelector('img.graphic, img');
+      try { if (i && i.getAttribute('src') && !kuvat.has(f)) kuvat.set(f, new URL(i.getAttribute('src'), osoite).href); } catch (e) {}
+    });
     k.querySelectorAll('script, style, svg, img, .fancybox').forEach(x => x.remove());
     k.querySelectorAll('a.reftooltip').forEach(a => a.replaceWith(rivi(a.textContent).replace(/(\p{L}[^,()]*?),\s+((?:1[5-9]|20)\d\d[a-z]?)\b/gu, '$1 $2')));
     k.querySelectorAll('a[href^="#"]:not(.notetooltip)').forEach(a => { if (!/^fn/.test(a.getAttribute('href').slice(1))) a.replaceWith(...a.childNodes); });
@@ -11981,13 +11991,16 @@
     k.querySelectorAll('.back-section#notes').forEach(n => { if (!n.querySelector('.footnote')) n.remove(); });
     // Kuvat: kuvateksti kursiiviksi.
     k.querySelectorAll('.fig').forEach(f => {
-      const t = [rivi((f.querySelector('.label') || {}).textContent), rivi((f.querySelector('.caption') || {}).textContent)].filter(Boolean).join(' ');
-      if (!t) return f.remove();
-      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); f.replaceWith(p);
+      const t = [poTeksti(f.querySelector('.label')), poTeksti(f.querySelector('.caption'))].filter(Boolean).join(' ');
+      const kuva = kuvat.get(f) && document.createElement('p');
+      if (kuva) { const i = document.createElement('img'); i.setAttribute('data-luin-kuva', kuvat.get(f)); i.setAttribute('alt', ''); kuva.appendChild(i); }
+      if (!t) return kuva ? f.replaceWith(kuva) : f.remove();
+      const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em);
+      f.replaceWith(...(kuva ? [kuva, p] : [p]));
     });
     k.querySelectorAll('.table-wrap.panel, .table-wrap.body').forEach(w => {
       if (!k.contains(w) || w.parentElement.closest('.table-wrap')) return;
-      const t = [rivi((w.querySelector('.label') || {}).textContent), rivi((w.querySelector('.caption') || {}).textContent)].filter(Boolean).join(' ');
+      const t = [poTeksti(w.querySelector('.label')), poTeksti(w.querySelector('.caption'))].filter(Boolean).join(' ');
       const pala = document.createDocumentFragment();
       if (t) { const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); pala.appendChild(p); }
       w.querySelectorAll('table').forEach(tb => { const d = document.createElement('div'); d.appendChild(tb); pala.appendChild(d); ojsTaulukko(tb); });
