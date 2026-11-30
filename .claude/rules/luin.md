@@ -150,6 +150,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `***X* Y**`:n (`md-testi.js`). `valmista()` poistaa viiteotsikon, jonka alle ei jäänyt mitään. Manifold lukee osion sivun
   tilasta (`window.__INITIAL_STATE__`:n bodyJSON, `mfTilasta()`), koska palvelimen HTML:ssä ei ole `.manifold-text-section`ia;
   Manifoldin robots.txt kieltää Clauden, joten koko kirjan kokoamista ei voi mitata pesukoneella.
+  **Editioiden muutoskerros näkyy** (käyttäjän päätös; HKB, PROPYLÄEN, Hume, Schelling, schleiermacher, WvH): tekijän poisto
+  `~~…~~` (`kirjeYliviivaus()`: ei `<del>`ia Turndownille, joka tekisi alaindeksin; reunavälit merkkien ulkopuolelle), tekijän
+  lisäys ⸂…⸃ (`kirjeLisays()`), toimittajan lisäys [hakasulkein]; myös kun sivuston oletusnäkymä piilottaa kerroksen.
+  TextGridin lähdepainos menee etukentän `lähdepainos`-avaimeen, jonka md.js näyttää Lähde-osiossa.
   Taulukon lyhyt solu (`td.lyhyt`) katkeaa vain välilyönnistä, ellei `ahtaatTaulukot()` merkitse taulukkoa ahtaaksi (opas 3.2).
   Rivinvaihto lisäosan leikkeessä on kenoviiva (Turndown `br: '\\'`), ei kaksi välilyöntiä; md.js:n `p.rivit` (kenoviivarivit tai
   lyhyt yksirivinen) on sisentämätön kummallakin kappalejaolla (käyttäjän päätös: sisennys vain leipätekstiin, opas 3.2).
