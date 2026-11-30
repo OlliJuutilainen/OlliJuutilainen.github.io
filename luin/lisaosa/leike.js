@@ -1837,7 +1837,8 @@
     // Kirjallisuus: <b>R:</b> teokset. <b>L: A. Gulyga</b> <i>Kantas</i> Vilnius 1989; <b>J. Baranova</b> …
     const lit = litLahde && litLahde.innerHTML.replace(/&nbsp;/g, '\u00a0');
     if (lit && rivi(litLahde.textContent)) {
-      // Muu kirjainmerkki (Greimas: P: kirjeet) aloittaa oman kohtansa merkkeineen ilman otsikkoa: merkitystä ei arvata.
+      // Muu kirjainmerkki (Greimas: P: kirjeet) aloittaa oman kohtansa merkkeineen ilman otsikkoa: merkitystä ei arvata, eikä
+      // muu kuin kirjallisuuden nimi kelpaa alaotsikoksi (md.js päättäisi kirjallisuusluettelon siihen).
       const palat = lit.replace(/<(b|strong)>\s*(\p{Lu}):[\s\u00a0]*/gu, '\u0001$2\u0001<$1>').split(/\u0001(\p{Lu})\u0001/u);
       const ryhmat = [];
       if (rivi(palat[0].replace(/<[^>]*>/g, ''))) ryhmat.push(['', palat[0]]);
@@ -1847,8 +1848,9 @@
       for (const [r, html] of ryhmat) {
         const tuttu = r === 'R' || r === 'L';
         if (nimetty && tuttu) { const h3 = document.createElement('h3'); h3.textContent = r === 'R' ? 'Raštai' : 'Literatūra'; el.append(h3); }
-        // Puolipiste erottaa kohdat; entiteetin (&amp;) puolipiste ei.
-        html.split(/(?<!&#?\w+);/).forEach((k, i) => {
+        // Puolipiste erottaa kohdat; entiteetin (&amp;) puolipiste ei. Teosluettelossa (R:) myös pilkku, joka seuraa vuotta ja jota
+        // seuraa kursivoitu nimi (Greimas: … Vilnius 1989, <i>Iš arti ir iš toli</i> …); toimittajan pilkku (</i>, sudarė) ei.
+        html.split(/(?<!&#?\w+);/).flatMap(k => r === 'R' ? k.split(/(?<=(?:1[5-9]|20)\d\d),\s*(?=<i>)/) : [k]).forEach((k, i) => {
           const p = document.createElement('p'); p.append(...document.importNode(jasenna((i === 0 && r && !tuttu ? r + ': ' : '') + k.trim()).body, true).childNodes);
           p.querySelectorAll('div').forEach(d => d.replaceWith(...d.childNodes));
           p.querySelectorAll('b, strong').forEach(b => b.replaceWith(...b.childNodes));
