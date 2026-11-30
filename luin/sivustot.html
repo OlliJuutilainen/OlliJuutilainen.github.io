@@ -1027,7 +1027,7 @@
         .filter(function (s) { var t = norm(s); return OTS.sanat.some(function (w) { return t.indexOf(w) >= 0; }); })[0] : '';
       m.className = 'mika'; m.textContent = [e.t, aihe ? 'asiasana ' + aihe : ''].filter(Boolean).join(' · ');
       li2.appendChild(a);
-      // Nouto: lukin hakee sivun välityspalvelimen kautta ja tuo leikkeen (luin/nouto.js). Ei sivustoille, joilta nouto ei
+      // Nouto: luin hakee sivun välityspalvelimen kautta ja tuo leikkeen (luin/nouto.js). Ei sivustoille, joilta nouto ei
       // saa tekstiä (EI_NOUTOA).
       if (!EI_NOUTOA[e.s.nimi] && !EI_NOUTOA_OSOITE.test(u)) {
         var n = document.createElement('a'), vali = document.createElement('span');

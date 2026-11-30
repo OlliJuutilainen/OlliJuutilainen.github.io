@@ -78,7 +78,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - Kehittäjän opas ei ole julkisessa repossa eikä Luinissa (käyttäjän päätös). Kun toiminta muuttuu, päivitä opas tusina-radassa.
 - `luin/lisaosa/` (*Lukimeen*, opas 7.5): selainlisäosa (MV3, Firefox, Firefox Android ja Chromium samalla
   koodilla, ei taustaskriptiä). Rajapinta Latomoon on vain `latomo.html#lisaosa`, `#md`, `#avaa` ja `#lataa` (`latomoon.js`; taustavälilehti sulkeutuu vain, jos `#lataa` lisää `body`yn `a[download]`-linkin, ja kirjoittaa odotuksen ajaksi Latomon kuittauksen `#lataa-tila` perään sulkeutumisesta):
-  jos nimeät ne uudelleen, lisäosa lakkaa toimimasta. Postihuilu käyttää lisäksi `#laatikko-koodi` (attribuutti `data-ei-muistia`), `#laheta`, `#kk-tila`
+  jos nimeät ne uudelleen, lisäosa lakkaa toimimasta. **Poimintatila** (käyttäjän päätös: *Poimi lukimeen* ei näytä Latomoa):
+  `latomo.html#lisaosa` saa `html.poiminta`n jo `<head>`issä, ja näkyvissä on vain *Poimitaan lukimeen…*; Latomo tulee näkyviin, jos
+  ensimmäisen `#md`-syötteen jälkeen samassa tehtävässä ei kutsuttu `vieLukimeen()`ia (latomoon.js painaa `#avaa`n heti syötteen perään),
+  jos syötettä ei tule 4 s:ssa tai vienti epäonnistuu. Lisäosan ohittaminen kokonaan vaatisi uuden lisäosaversion; testi `lisaosa-testi.js`. Postihuilu käyttää lisäksi `#laatikko-koodi` (attribuutti `data-ei-muistia`), `#laheta`, `#kk-tila`
   (alkaa *Ladottu postitettavaksi*; 0.4.0 odottaa *Lähetetty*) ja `#kk-virhe` sekä `#laatikko-virhe`; vanhat asennetut lisäosat käyttävät niitä yhä.
   Sarja (Perseuksen kirjat erikseen) käyttää lisäksi `#sarja`a; saman tunnuksen saavat kirjat (*Republic Αʹ*, *Βʹ*) erotetaan
   `LuinMD.sarjanTunnukset()`illa sekä lukimen tuonnissa että Latomon postihuilussa. Leikkeen etukentän korvamerkki `leikattu:` kytkee Latomon
@@ -393,7 +396,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `OR` sitoo tiukemmin kuin `AND` (`"paul" st OR saint` = paul AND (st OR saint)). Haku ilman operaattoreita ja lainausmerkkejä antaa
   tavulleen samat osumat kuin ennen hakukieltä; kun muutat jäsennintä, vertaa vanhaan.
 - **Nouto** (`luin/nouto.js`, `LuinNouto`): otsikkohaun osuman *lukimeen* (`../luin.html#nouda=<osoite>`, uusi välilehti) tuo tekstin
-  lukimeen ilman lisäosaa ja ilman Latomon näkymää (käyttäjän päätös): lukin näyttää pinon ilmoituksin ja lataa Latomon näkymättömään
+  lukimeen ilman lisäosaa ja ilman Latomon näkymää (käyttäjän päätös): luin näyttää pinon ilmoituksin ja lataa Latomon näkymättömään
   kehykseen (`latomo.html#nouda=`), joka kertoo tuloksen `postMessage`lla `{ luinNouto: { ok, syy, u } }`; onnistunut tuodaan kuten
   `#tuo`, virheestä ilmoitus ja linkki sivulle. Suoraan avattu `latomo.html#nouda=` toimii näkyvänä. Latomo lataa nouto.js:n (`?v=` kuten
   md.js:n, vain Latomo), joka hakee sivun workerin reitiltä
