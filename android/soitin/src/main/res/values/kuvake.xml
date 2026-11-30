@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuottaa android/scripts/keickwalk-kuvake.js; älä muokkaa käsin. -->
+<resources>
+    <!-- soitin/index.html:n tumma teema: taustan, tekstin ja korostuksen värit -->
+    <color name="kuvake_pohja">#151514</color>
+    <color name="kuvake_muste">#ebe9e4</color>
+    <color name="kuvake_turkoosi">#1fb5a8</color>
+</resources>
