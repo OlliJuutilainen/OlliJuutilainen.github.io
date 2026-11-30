@@ -4931,9 +4931,10 @@
     tap.forEach(function (x) {
       var t = x.t, b = x.b, o = x.o;
       if (t.laji === 'pois') return;
-      if (t.laji === 'auki' || t.laji === 'auki3') { auki = { b: b, o: o }; viim = null; return; }
+      // Pariton avaus tai sulku (muokattu tiedosto) lasketaan, jotta kuittaus kertoo siitä.
+      if (t.laji === 'auki' || t.laji === 'auki3') { if (auki) r.ohi++; auki = { b: b, o: o }; viim = null; return; }
       if (t.laji === 'kiinni' || t.laji === 'kiinni3') {
-        if (!auki || auki.b !== b || o <= auki.o) { auki = null; return; }
+        if (!auki || auki.b !== b || o <= auki.o) { auki = null; r.ohi++; return; }
         var p = { b: b, s: auki.o, e: o, n: null };
         auki = null;
         if (eri(b)) { r.orvot.push({ x: (T[b] || '').slice(p.s, p.e) }); viim = { orpo: r.orvot[r.orvot.length - 1] }; return; }
@@ -4958,6 +4959,7 @@
       if (viim && viim.orpo && viim.orpo.n == null && c) { viim.orpo.n = c; viim = null; return; }
       r.ohi++;
     });
+    if (auki) r.ohi++;
     return r;
   }
   // Lainauksen kohta lohkossa ennen merkkiä (välilyönnit yhtenäistettyinä): viimeinen esiintymä, joka päättyy viimeistään o:hon.

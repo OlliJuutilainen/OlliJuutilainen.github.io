@@ -154,7 +154,10 @@ palvelin.listen(0, async () => {
   tulos('blogin viite Teologian tyylin mukaan', t.koottu === 'Uro, Risto (2017). Auttaako evoluutio ymmärtämään uskontoa? *Risto Uron blogi* huhtikuu/2017. http://blogs.helsinki.fi/uro/2017/04/ (luettu 23.10.2017).', t.koottu);
   tulos('yläindeksit ja tyhjä linkki', /^Kappale\.\^1\^ Toinen\^\[2\]\(https:\/\/example\.org\/x\)\^ ja H~2~O\.\n\n\n\n\[4\]:/m.test(t.md) &&
     /1 tyhjä linkki\. 3 HTML-indeksiä Markdowniksi\./.test(await p.textContent('#leike-tila')), await p.textContent('#leike-tila'));
-  tulos('kuukausi etukenttään', /^julkaistu: 2017-04$/m.test(t.md), etu(t).replace(/\n/g, ' | '));
+  // Leikkeen tekijä ja julkaisuaika tekstiin otsikkolohkon riveiksi (käyttäjän linjaus): kuukauden tarkkuus näkyy rivillä, ja
+  // etukenttään ei jää samaa tietoa.
+  tulos('leikkeen tekijä ja kuukausi tekstiin', /\n# Auttaako evoluutio ymmärtämään uskontoa\?\n\nRisto Uro\\\nhuhtikuu 2017\n\n/.test(t.md) &&
+    !/^julkaistu:/m.test(t.md) && !/^tekijä:/m.test(t.md), t.md.slice(0, 400).replace(/\n/g, ' | '));
 
   // 5b. Korvamerkki uudella sivulla: leikattu: kytkee siivouksen; tulokseen avain haettu, joten valmis teksti ei ole
   // enää merkitty.
