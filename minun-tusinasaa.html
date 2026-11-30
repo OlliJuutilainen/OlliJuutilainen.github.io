@@ -273,7 +273,7 @@
   /* Ilmoitukset vain virheistä ja ensipaalutuksesta: onnistunut tallennus ei muuta asettelua (väli kuten mallissa). */
   .tila{ text-align:center; font-size:13px; color:var(--muted); margin:6px 0 0 }
   .tila:empty{ display:none }
-  .melt{ border-top:1px solid var(--border); margin-top:16px; padding-top:12px }
+  .melt{ border-top:1px solid var(--border); margin-top:16px; padding-top:12px; position:relative; z-index:1 }   /* reunan salon sulaessa lomake nousee kiteen alaosan päälle; ilman tätä kiteen kuva peittää sen napit */
   .melt h3{ font-size:12px; font-weight:400; text-transform:uppercase; letter-spacing:.3px; color:var(--muted); margin:0 0 18px; display:flex; align-items:center; gap:6px }
   .melt h3 svg{ width:13px; height:13px }
   .melt .field{ margin:0 0 12px }
@@ -579,7 +579,7 @@ $('sprite').innerHTML =
   `<symbol id="g-kide" viewBox="0 0 24 24" overflow="visible"><path fill="currentColor" d="${kide}"/></symbol>` +
   `<symbol id="g-sula" viewBox="0 0 24 24" overflow="visible"><path fill="none" stroke="currentColor" style="stroke-width:var(--sula-viiva, 1.9)" d="${sula}"/></symbol>` +
   `<symbol id="g-rengas" viewBox="0 0 24 24" overflow="visible"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.8"/></symbol>` +
-  `<symbol id="g-vapaa" viewBox="0 0 24 24" overflow="visible"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 2.4" d="${hex(12, 12, 9)}"/></symbol>`;
+  `<symbol id="g-vapaa" viewBox="0 0 24 24" overflow="visible"><path fill="none" stroke="currentColor" stroke-width="1.4" pathLength="36" stroke-dasharray="1.5 1.5" stroke-dashoffset=".75" d="${hex(12, 12, 9)}"/></symbol>`;
 const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-${id}"/></svg>`;
 /* Salkoni-kuva (käyttäjän päätös): kuin avainmerkki, jonka kahvana on logon aurinko ilman babylonialaista lukua. Kehä ja
    säteet otetaan logon poluista (android/scripts/tusinasaa-kuvake.js: kehä kaksi osapolkua, sitten 12 sädettä alkaen
@@ -972,7 +972,7 @@ function renderPanel(){
   if (creds) $('omaanSalkoon').href = katseluLinkki();
   /* Pura kaataa salot palvelusta kaikilta linkin haltijoilta; poistuminen vain unohtaa paneelin tältä laitteelta. */
   $('clear').innerHTML = state.confirmClear
-    ? `Puretaanko koko salosto? Kaikki salot kaadetaan, maa möyhitään paalutusperustuksia myöten. Ihan OK? <button class="link danger" type="button" id="clearYes">PURETAAN</button> · <button class="link" type="button" id="clearNo">peru</button>`
+    ? `Puretaanko koko salosto?<br>Kaikki salot kaadetaan.<br>Maa möyhitään perustuksia myöten.<br>Ai maa vai? <button class="link danger" type="button" id="clearYes">kyllä</button> · <button class="link" type="button" id="clearNo">ei</button>`
     : state.confirmLeave
     ? `Poistutaanko paalupaikalta? Salot jäävät pystyyn, vain tämä laite unohtaa paneelin. <button class="link danger" type="button" id="leaveYes">POISTU</button> · <button class="link" type="button" id="clearNo">peru</button>` +
       `<span class="clearNote">${state.lause ? 'Takaisin pääset salkosutkautuksella tai hallintalinkillä.'
