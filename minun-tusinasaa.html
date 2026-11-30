@@ -1612,8 +1612,10 @@ async function lataa(){
       if (s.get('t') && s.get('k') && s.get('w')) creds = { t: s.get('t'), k: s.get('k'), w: s.get('w') };
     } catch {}
   }
-  /* Uudelleenlatauksessa historiaan tallennettu näkymä; muuten paneeli, jos osoitteessa on linkki tai laitteella paneeli. */
-  const alku = ['etusivu', 'paneeli'].includes(history.state?.sivu) ? history.state.sivu : (t || k || w || creds) ? 'paneeli' : 'etusivu';
+  /* Uudelleenlatauksessa historiaan tallennettu näkymä; muuten paneeli, jos osoitteessa on linkki tai laitteella paneeli.
+     ?etusivu avaa etusivun palaavallekin (Tusinasoftin esittelysivun linkki; käyttäjän päätös), ellei osoitteessa ole linkkiä. */
+  const etusivulle = new URLSearchParams(location.search).has('etusivu') && !(t || k || w);
+  const alku = ['etusivu', 'paneeli'].includes(history.state?.sivu) ? history.state.sivu : etusivulle ? 'etusivu' : (t || k || w || creds) ? 'paneeli' : 'etusivu';
   history.replaceState({ sivu: alku }, '', location.href);
   naytaSivu(alku);
   if (t || k || w){
