@@ -296,6 +296,17 @@ Yksikkönä perusviiva 20:
   pikseleistä (ankkuri x 29,88), CSS:n `calc(36.11px - 0.075em)` on oletus ilman skriptiä.
 - viewBoxeissa on 0,5 yksikön vara reunoilla, koska Safari leikkaa oikean tyynyn reunan viewBoxin rajalla.
 
+### Kuvakkeet
+
+Välilehden kuvake, kotivalikon kuvake (`apple-touch-icon`), linkin esikatselu (`og:image`) ja Android-sovelluksen käynnistyskuvake
+syntyvät `android/scripts/keickwalk-kuvake.js`:stä (kuvat `soitin/kuvakkeet/`, resurssit `android/soitin/src/main/res/`); älä muokkaa
+niitä käsin. Merkki on logon kuulokkeet tumman teeman väreillä, ja skripti lukee ne `lista/keikat.html`:n logosta; esikatselussa on
+koko logo. Linkit ja `theme-color` (sivun `--bg`) ovat soitinsivulla, Keikkaloihtimessa ja kolmella ohjesivulla, eivät listassa.
+- **Ei manifestia eikä `apple-mobile-web-app-title`a**: kotinäyttöön lisätty keikka avaa saman keikan (`#tunnus`) ja saa nimekseen
+  keikan otsikon (`document.title`). Manifesti antaisi kaikille pikakuvakkeille saman nimen (`start_url`:lla myös osoitteen), ja
+  `display: standalone` muuttaisi iPhonen kotinäyttöavauksen, jonka taustasoittoa ei ole kokeiltu.
+- Kun esikatselukuva muuttuu, nosta skriptin `JAKO`-numeroa: viestimet pitävät vanhan osoitteen kuvan välimuistissa.
+
 ### Soitinsivu (`soitin/index.html`)
 
 - Logosta on vain kuulokkeet (`.brand`, viewBox `0.99 2.8 19.89 17.2`) vasemmassa yläkulmassa (käyttäjän päätös): sangan yläreuna
