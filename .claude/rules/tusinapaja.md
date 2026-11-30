@@ -171,7 +171,8 @@ interpunktilla: napissa välilyöntien kanssa, paneelin otsikossa ilman (käytt�
 (aforismi) on *TUSINA·MÄÄ* ja sen alla *eli oma tusinasää*, ilman ≈-merkkiä ja lyhenteitä (käyttäjän päätös); kapealla ruudulla
 `fitQuote()` pienentää sen palstaan (koko em-mitoin, ei rivitystä). Logo on paneelissa samankokoinen kuin etusivulla, jossa
 sen koko tulee rivivälistä (käyttäjän päätös); avainnäkymän avain ja nimi mitoitetaan logosta. Paneelissa logo on keskellä
-ja aforismi keskitettynä sen yläpuolella, etusivulla logo on vasemmalla anfangina (käyttäjän päätökset). Logon napautus
+ja aforismi keskitettynä sen yläpuolella, etusivulla logo on vasemmalla anfangina (käyttäjän päätökset). Aforismi on paneelissa aina keskellä
+ylhäällä: mikään väistö tai siirtymä ei liikuta sitä (käyttäjän päätös). Logon napautus
 liu'uttaa logon paikasta toiseen 1,2 s:ssa lähes tasaisella nopeudella (`cubic-bezier(.2, .1, .8, .9)`), ja muu sisältö
 häivyttyy esiin 0,3 s:n tauon jälkeen 0,7 s:ssa (`siirraLogo`; käyttäjän päätös).
 
@@ -235,6 +236,7 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
   hiutaleita, Salkoni-kuvaa eikä nappia. Kehykset ja nappi tulevat esiin ja häipyvät
   pehmeästi. Katkoviiva 0,45 px, levossa hyvin himmeä (peittävyys ,5); hiiren
   alla se kirkastuu maltillisesti (peittävyys 1, sama sävy), eikä mikään muu muutu. Nimi piiloutuu.
+  Sulatuslomakkeen napit ovat *OK*, *kaada salko* ja *peru* (käyttäjän päätös).
   Toinen napautus sulattaa salon muokattavaksi, ja kehykset ja nappi katoavat; kolmas peruu sulatuksen. Kiteen tyhjän
   kohdan napautus tai Esc peruu kehykset; Esc peruu myös sulatuksen kuten Peru (ei ensipaalutuksessa). Reunan salon
   sulaessa keskussalko (Salkoni-kuva, valitun hiutale ja sakara, otsakerivi) häipyy hetkeksi ja muokkaus nousee alimpien
