@@ -18563,6 +18563,30 @@
       return l.replace(/(^\(?|[-/])(\p{L})/gu, (x, a, b) => a + b.toUpperCase());
     }).join(' ');
   }
+  /* Alaluvun otsikko kappaleen alussa ilman erotinta (II. A. Styles With respect to …; VI. A. Specific North American Contributions
+     and Developments A strand of …). Otsikko on Title Casea (sanat isolla, pikkusanat pienellä), ja teksti alkaa ensimmäisestä
+     isolla kirjoitetusta pikkusanasta tai virkkeen aloittajasta (With, A, In, This, Two), jota seuraa kolmen sanan sisällä pieni
+     muu kuin pikkusana (virke). Vain varma tapaus: pieni muu kuin pikkusana ennen rajaa, välimerkki otsikossa, yli 12 sanaa tai
+     lyhyt jatko → null (erisnimi rajan paikalla, Styles David Maldavsky described, ei kelpaa). */
+  const IRED_PIKKU = /^(a|an|the|and|or|nor|but|of|in|on|at|to|for|with|from|by|as|into|upon|vs)$/;
+  const IRED_ALOITUS = /^(a|an|the|in|on|at|to|for|with|from|by|as|this|these|that|those|it|its|his|her|their|there|here|we|he|she|they|one|two|three|four|several|some|many|most|such|when|while|although|since|after|before|following|according|despite|both|each|another|unlike|however|thus)$/;
+  function iredAlaotsikko(x) {
+    const m = /^([IVX]+\.\s[A-Z][a-z]?\.)\s+(.*)$/s.exec(x);
+    if (!m) return null;
+    const sanat = m[2].split(' '), kirj = w => w.replace(/^[“"‘'(]+/, '');
+    const iso = w => /^\p{Lu}/u.test(kirj(w)), pieni = w => /^\p{Ll}/u.test(kirj(w));
+    let raja = -1;
+    for (let i = 0; i < sanat.length && i <= 12; i++) {
+      const w = sanat[i];
+      if (pieni(w)) { if (IRED_PIKKU.test(w)) continue; return null; }
+      if (!iso(w)) return null;
+      if (i && IRED_ALOITUS.test(w.toLowerCase()) && sanat.slice(i + 1, i + 4).some(s => pieni(s) && !IRED_PIKKU.test(s))) { raja = i; break; }
+    }
+    if (raja < 1) return null;
+    const ots = sanat.slice(0, raja).join(' '), loput = sanat.slice(raja).join(' ');
+    if (/[.!?;:]/.test(ots.replace(/[”"’']$/, '')) || loput.split(' ').length < 8) return null;
+    return { ots: m[1] + ' ' + ots, loput };
+  }
   async function iredLeike() {
     if (location.hostname !== 'online.flippingbook.com' || !/IPA Inter-Regional Encyclopedic Dictionary/i.test(document.title)) return null;
     const m = /^\/view\/(\d+)\/?(\d+)?/.exec(location.pathname);
@@ -18675,9 +18699,14 @@
           .forEach(x => { if (rivi(x)) lisaa('p', rivi(x)); });
         return;
       }
-      // Alaluku kappaleen keskellä (III. Be. Thomas Ogden and Judith Mitrani Two other …): otsikkoa ei erota tekstistä
-      // luotettavasti, joten alaluku aloittaa vain uuden kappaleen.
-      t.split(/\s+(?=[IVX]+\.\s[A-Z][a-z]?\.\s+\p{Lu})/u).forEach(x => lisaa('p', x));
+      // Alaluku kappaleen keskellä (III. Be. Thomas Ogden and Judith Mitrani Two other …) aloittaa uuden kappaleen, ja otsikoksi
+      // vain, kun se erottuu tekstistä varmasti (iredAlaotsikko()); muuten tunnus jää kappaleen alkuun.
+      t.split(/\s+(?=[IVX]+\.\s[A-Z][a-z]?\.\s+\p{Lu})/u).forEach(x => {
+        const a = iredAlaotsikko(x);
+        if (!a) return lisaa('p', x);
+        lisaa('h3', a.ots);
+        lisaa('p', a.loput);
+      });
     });
     // Ensimmäinen kappale (painokset ja toimituskunta) tietoriviksi kursiivilla.
     const tieto = el.querySelector('p[data-tieto]');
