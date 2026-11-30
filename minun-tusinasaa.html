@@ -1625,7 +1625,7 @@ function siirraAvain(kohde, muutos, esiin, myohemmin = []){
    (käyttäjän päätös). Häivytyksen ja tauon aikana uusi napautus ei tee mitään. */
 const AVAUS_HAIVYTYS = 200, AVAUS_TAUKO = 110;
 let avausHaivytys = null;
-function avaaNakyma(){
+function avaaNakyma(kohdista){
   if (avausHaivytys) return;
   const pois = [...document.querySelectorAll('main > :not(#avainNakyma):not(.foot)')].filter(el => el.getClientRects().length);
   const jatka = () => {
@@ -1640,7 +1640,7 @@ function avaaNakyma(){
     $('arvo').hidden = !creds;          // lauseen voi kiinnittää vain olemassa olevaan paneeliin
     avainTila(''); vahvistus = null;
     paivitaSutkauta();
-    kentta.focus({ preventScroll: true });
+    if (kohdista) kentta.focus({ preventScroll: true });
   };
   if (!pois.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return jatka();
   avausHaivytys = pois.map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: AVAUS_HAIVYTYS, easing: 'ease-in', fill: 'forwards' }));
@@ -1655,7 +1655,16 @@ function suljeNakyma(){
   $('avainOhje').hidden = true;
   $('avainInfo').setAttribute('aria-expanded', 'false');
 }
-avainNappi.addEventListener('click', () => { if (nakyma.hidden) avaaNakyma(); else suljeNakyma(); });
+/* Kenttä kohdistetaan avautuessa vain hiirellä tai näppäimistöllä avattaessa: kosketuksella ja kynällä kohdistus nostaisi
+   virtuaalinäppäimistön väkisin esiin (käyttäjän päätös). Osoitintyyppi otetaan pointerdownista, koska kaikki selaimet
+   eivät anna sitä clickille; näppäimistöllä painettuna (Enter, välilyönti) pointerdownia ei tule. */
+let avainOsoitin = '';
+avainNappi.addEventListener('pointerdown', e => { avainOsoitin = e.pointerType; });
+avainNappi.addEventListener('click', e => {
+  const kohdista = !e.detail || avainOsoitin === 'mouse';
+  avainOsoitin = '';
+  if (nakyma.hidden) avaaNakyma(kohdista); else suljeNakyma();
+});
 /* Logo: avainnäkymässä sulkee sen (käyttäjän päätös), paneelissa vie etusivulle ja etusivulla paneeliin, jos salko on
    pystyssä (paivitaLogo). */
 $('logo').addEventListener('click', e => {
