@@ -388,6 +388,24 @@
       if (!taso) return;
       const h = document.createElement('h' + taso); h.textContent = t.replace(/:$/, taso === 3 ? ':' : ''); p.replaceWith(h);
     });
+    // Sisältökuva (bioetiikka: kuvio Bioetiikan ala ja metodit, johon teksti viittaa) kuvalinkiksi, kun kuva on sivuston omalla
+    // palvelimella; vanhan sivuston kuvat (vanha.filosofia.fi: Habermasin kaaviot) eivät lataudu, joten ne jäävät pois kuten
+    // ennen. Kuva omaksi kappaleekseen: kappaleen rivinvaihtojen välissä siitä jäisi irtonaisia kenoviivoja.
+    el.querySelectorAll('img').forEach(img => {
+      let u; try { u = new URL(img.getAttribute('src') || '', osoite); } catch (e) { return; }
+      const p = img.closest('p');
+      if (u.hostname !== location.hostname || !/^\/sites\/default\/files\//.test(u.pathname) || !p || p.parentElement !== el) return;
+      img.setAttribute('data-luin-kuva', u.href);
+      const solmu = [...p.childNodes].find(c => c === img || c.contains(img));
+      const ennen = document.createElement('p'), kuva = document.createElement('p'), jalkeen = document.createElement('p');
+      let kohde = ennen;
+      [...p.childNodes].forEach(c => { if (c === solmu) { kuva.appendChild(c); kohde = jalkeen; } else kohde.appendChild(c); });
+      [ennen, jalkeen].forEach(x => {
+        while (x.firstChild && (x.firstChild.nodeName === 'BR' || x.firstChild.nodeType === 3 && !x.firstChild.data.trim())) x.firstChild.remove();
+        while (x.lastChild && (x.lastChild.nodeName === 'BR' || x.lastChild.nodeType === 3 && !x.lastChild.data.trim())) x.lastChild.remove();
+      });
+      p.replaceWith(...[ennen, kuva, jalkeen].filter(x => x === kuva || rivi(x.textContent)));
+    });
     // Viittaukset Logoksen artikkeleihin: haetaan kerran, tekijä, vuosi, otsikko ja pysyvä osoite.
     const kohteet = new Map();
     el.querySelectorAll('a[href]').forEach(a => {
