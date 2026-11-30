@@ -230,9 +230,7 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
   (käyttäjän päätös: kaikkien samanaikainen ilmestyminen oli hassu); kierron aikana nimi häipyy vain alakärjen lähellä,
   jossa se kulkisi Salkoni-kuvan yli. Valitun salon napautus sulattaa kuten ennen.
 - **Omaan salkoon** (käyttäjän päätös): paneelin kohokohta, iso nappi POISTUn jälkeen (väli 30 px) ennen jakoviivaa ja
-  lämpötilavalintaa; avaa katselulinkin uuteen välilehteen. Vain hallintalinkillä (kuten sovellusosio). Tekstin alla tekstin levyinen
-  reipas nuoli, 3 px tekstiä lyhyempi kummastakin päästä (ohut varsi ilman perää, kärkenä kapea suora kolmio: auringon
-  säteen sukua, ei lovettu navigaattorinuoli; käyttäjän päätös).
+  lämpötilavalintaa; avaa katselulinkin uuteen välilehteen. Vain hallintalinkillä (kuten sovellusosio). Ei nuolta (käyttäjän päätös).
 - **Valintarivi** (`valinnat`, käyttäjän päätös): (a) … (b) … kursiivilla, vaihtoehto ei katkea. Mahtuessaan yksi keskitetty rivi,
   muuten (`pinoaValinnat`) allekkain vasemmalle tasattuna listana, joka on keskitetty kokonaisuutena.
   Nimet ovat kiteen ulkopuolella (käyttäjän päätös): yläpuoliskon kärjissä hiutaleen yllä, alapuoliskon alla, joten sakarat
@@ -248,7 +246,8 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
   (esim. Haakis) hallintalinkin avannut laite pääsee siitä eroon kaatamatta kaverin salkoja. Älä yhdistä näitä.
 - Lämpötilavalinnassa AVULIAAN merkki on sulamerkki eli hävinnyt hiutale (`g-sula`, viivat sakaroiden väleissä), ei hiutale
   (käyttäjän päätös). Yläindeksissä se on 1,3-kertainen ja viiva paksumpi (`--sula-viiva`), jotta se erottuu RAAKAn renkaan
-  veroisesti; suurennus transformilla, koska leveämpi merkki muuttaa nappien rivitystä. Tuotenimet ovat `--tuote`-sävyä.
+  veroisesti; suurennus transformilla, koska leveämpi merkki muuttaa nappien rivitystä. Tuotenimet ovat `--tuote`-sävyä,
+  10,5 px ja väljästi harvennettuja (.34em; käyttäjän päätös).
   Jos tuotenimi ei mahdu jommassakummassa napissa yhdelle riville, tuotenimet jäävät pois molemmista ja napit tiivistyvät
   (`mahtuukoTuote`; käyttäjän päätös). Ei ensipaalutuksessa, jossa tuotenimi on napin nimi.
 - **Paalutuslomake** (käyttäjän päätös): otsakkeet *Sijainti* ja *Lempinimi* ilman sulkuselitteitä, koska hakukentän vihje ja
