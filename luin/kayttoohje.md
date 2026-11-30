@@ -175,12 +175,13 @@ Imurointiasetuksissa on jakoviivan erottamina kaksi osaa, TEKSTITIEDOSTO ja PDF.
 
 **TEKSTITIEDOSTO** koskee kohtaa *.md* (tai *.txt*):
 
-- **Markdown (.md)** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti (.txt)** antaa tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä luin näyttää, joten siinä ovat myös lukimen lisäämät Lähde- ja Tekijänoikeudet-osiot.
+- **Markdown (.md)** (oletus) antaa tekstin sellaisenaan, kuten se on pinossa. **Pelkkä teksti (.txt)** antaa tiedoston ilman muotoilua: otsikot ja kappaleet erottuvat tyhjin rivein, lainaus ja koodi ovat sisennettyinä, luettelon kohdilla on viiva tai numero, taulukon solut erottaa pystyviiva, ja alaviitteet ovat tekstissä hakasulkein ([1]) ja koottuina ennen Lähde-osiota. Linkeistä jää teksti. Pelkkä teksti tehdään siitä, mitä luin näyttää, joten siinä ovat myös Luinin lisäämät Lähde- ja Tekijänoikeudet-osiot.
 - **Sisällytä merkinnät tiedostoon** (oletuksena pois) kirjoittaa alleviivaukset, kirjaukset ja kirjanmerkit tiedoston tekstiin. Merkintätapa on CriticMarkup, joka on tehty juuri tällaisiin pelkän tekstin merkintöihin: alleviivaus on `{==näin==}`, kirjaus tulee sen perään muodossa `{>>kirjaus<<}`, ja kirjanmerkki on `{>>kirjanmerkki<<}` kappaleen alussa (otsikossa lopussa). Kirjauksen rivinvaihto on ` / ` ja kappaleraja ` ¶ `. Sama tapa toimii kummassakin muodossa; Markdownissa sisempi `==…==` on lisäksi korostus, joten iA Writer ja luin näyttävät alleviivauksen korostettuna.
   - Vierekkäisten alleviivausten väliin tulee tyhjä kirjaus `{>><<}`, jotta ne pysyvät erillisinä. Toisen alleviivauksen päälle osuva alleviivaus on kirjauksena sen perässä: `{>>Limittäinen alleviivaus: ”…”<<}`.
   - Markdownissa tekijän oman korostuksen (`==…==`) alleviivaus on `{===näin===}`, ja paljas verkko-osoite, jonka loppuun merkintä osuu, saa ympärilleen kulmasulkeet `<…>`, jottei merkki liity osoitteeseen. Koodin sisällä merkit ovat sellaisinaan, joten merkityn tiedoston koodia ei voi ajaa poistamatta niitä.
-  - Tiedoston lopussa vaakaviivan jälkeen ovat merkinnät, joita ei voi kirjoittaa tekstiin, kukin paikkansa nimen perässä: *Merkinnät lukimen lisäämissä kohdissa* (Markdownissa etukentästä syntyvät otsikkolohkon tiedot sekä Lähde ja Tekijänoikeudet, joita tiedoston tekstissä ei ole), *Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa* ja *Merkinnät, joiden kohtaa ei löydy*. Latauksen ilmoitus kertoo, montako merkintää lopussa on.
-  - Merkinnöin imuroidun tiedoston voi tuoda latomon kautta lukimeen uutena tekstinä merkintöineen (luku 10.10). **Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu, ja .txt palaa ilman muotoilua.** Jos tekstissä on jo omia CriticMarkupin merkkejä, tiedoston loppuun tulee siitä huomautus, eikä tiedostoa voi tuoda merkintöineen.
+  - Tiedoston lopussa vaakaviivan jälkeen ovat merkinnät, joita ei voi kirjoittaa tekstiin, kukin paikkansa nimen perässä: *Merkinnät Luinin lisäämissä kohdissa* (Markdownissa etukentästä syntyvät otsikkolohkon tiedot sekä Lähde ja Tekijänoikeudet, joita tiedoston tekstissä ei ole), *Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa* ja *Merkinnät, joiden kohtaa ei löydy*. Latauksen ilmoitus kertoo, montako merkintää lopussa on.
+  - Jos tekstissä on jo omia CriticMarkupin merkkejä (esimerkiksi ohje, joka kuvaa merkintätapaa), loppuosan alussa luetellaan niiden järjestysnumerot, jotta tuonti erottaa ne merkinnöistä. Jos niitä ei voi erottaa (merkintä tekstin oman merkin sisällä), luettelon sijaan on huomautus.
+  - Merkinnöin imuroidun tiedoston voi tuoda latomon kautta lukimeen uutena tekstinä merkintöineen (luku 10.10). **Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu, ja .txt palaa ilman muotoilua.**
 
 **PDF** koskee kohtaa *.pdf*:
 
@@ -440,6 +441,8 @@ Maalaus tarttuu aina kokonaisiin sanoihin. Pelkkä pitkä painallus sanaan ilman
 Oletuksena maalaus näkyy katkoviivaisena luonnoksena, ja sen viereen avautuu valikko (luku 6.5), jonka ensimmäinen nappi, *asdf* paksun viivan päällä, alleviivaa. Jos kytket asetuksista *Sukkela alleviivaus* päälle, maalaus alleviivautuu heti, ja valikon saa alleviivausta napauttamalla.
 
 Uusi alleviivaus pysähtyy vanhan alleviivauksen rajaan: alleviivaukset eivät mene päällekkäin. Vierekkäiset alleviivaukset erottuvat väreistä, sillä ruoste ja okra vuorottelevat.
+
+Verkko-osoite alleviivataan kokonaan tai ei ollenkaan: osoitteeseen osuva maalaus ulottuu koko osoitteeseen, ja jos vanha alleviivaus on tiellä, osoite jää uudesta pois.
 
 **Välimerkit.** Alleviivaus loppuu sanaan, ei välimerkkiin. Virkkeen lopetusmerkki (piste, huutomerkki, kysymysmerkki) tulee mukaan vain, kun alleviivaus kattaa koko virkkeen; pilkku, kaksoispiste ja puolipiste eivät tule koskaan. Lainausmerkit ja sulut pysyvät pareina: jos alleviivaukseen jää avaava merkki ja sen vastinpari tulee heti viimeisen sanan perässä, vastinpari tulee mukaan.
 
@@ -795,7 +798,9 @@ Kun tiedostossa on lukimen merkintöjä (*Imuroi*, luku 3.4.1), latomon ehdotuks
 
 Teksti tulee aina uutena tekstinä. Olemassa olevaan tekstiin sitä ei yhdistetä, vaikka otsikko olisi sama. Tuonnin ajaksi tekstikenttä lukitaan ja tietojen kentät piilotetaan, koska muutos siirtäisi merkintöjä; *Peru* palauttaa tavallisen latomon. Tiedot voi säätää tuonnin jälkeen pinon valikosta (*Muuta metatietoja*, luku 10.9). *Avaa lukimessa* vie pinoon, ja ilmoitus kertoo, mitä tuli ja montako merkintää jäi ilman kohtaa.
 
-**Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu imuroinnin jälkeen, ja .txt-tiedostosta tulee teksti ilman muotoilua.** Jos merkit eivät vastaa tekstiä, ilmoitus kertoo, että tiedostoa on ehkä muokattu. Tiedostoa, jonka tekstissä on omia CriticMarkupin merkkejä, ei voi tuoda merkintöineen.
+**Merkinnät palaavat varmasti oikeisiin kohtiin vain, jos tiedostoa ei ole muokattu imuroinnin jälkeen, ja .txt-tiedostosta tulee teksti ilman muotoilua.** Jos merkit eivät vastaa tekstiä, ilmoitus kertoo, että tiedostoa on ehkä muokattu. Tekstin omat CriticMarkupin merkit erotetaan merkinnöistä tiedoston lopun luettelon avulla (luku 3.4.1).
+
+Jos tiedoston lopussa on luettelon sijaan huomautus, ettei merkkejä voi erottaa, tuonti vaatii valinnan, joka muuttaa tekstiä: **Kaikki merkit merkintöinä** tekee tekstin omistakin merkeistä merkintöjä, ja **Poista kaikki merkit** poistaa ne kaikki. Kummassakin tekstin omat merkit katoavat tekstistä.
 
 ### 10.11 Latomon ohje
 

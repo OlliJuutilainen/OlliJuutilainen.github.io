@@ -2416,7 +2416,7 @@
   // Olemassa olevaan tekstiin sitä ei yhdistetä: saman otsikon teksti saa uuden tunnuksen (merkintäpostin avain on 60 merkkiä
   // p-:n jälkeen).
   function tuoMerkitty(t) {
-    var r = merkitystaTekstiksi(t.md, t.merkitty);
+    var r = merkitystaTekstiksi(t.md, t.merkitty, !!t.kaikki);
     if (r.virhe) { viesti('Merkintöjä ei voitu tuoda: ' + r.virhe); return naytaLista(); }
     var doc = LuinMD.parse(r.md), tun = LuinMD.tekstiTunnus(doc.title || t.nimi || 'teksti') || 'teksti', id = 'p-' + tun.slice(0, 60), k = 2;
     while (lista.some(function (x) { return x.id === id; }) || TX.on(id)) { var pa = '-' + k++; id = 'p-' + tun.slice(0, 60 - pa.length) + pa; }
@@ -3927,15 +3927,34 @@
      Tiedoston voi tuoda latomon kautta takaisin uudeksi tekstiksi merkintöineen (merkitystaTekstiksi()), joten muoto on
      yksiselitteinen: kirjauksettoman alleviivauksen perään tyhjä kirjaus {>><<}, kun seuraava alkaa heti (muuten palat
      yhdistyisivät), limittäinen alleviivaus kirjauksena omaan loppukohtaansa, ja tekstin oma korostus alleviivattuna
-     {===…===}. Loppuosa: lukimen lisäämät kohdat (otsikkolohko, Lähde, Tekijänoikeudet), kohdat, joihin merkintää ei voinut
+     {===…===}. Loppuosa: Luinin lisäämät kohdat (otsikkolohko, Lähde, Tekijänoikeudet), kohdat, joihin merkintää ei voinut
      kirjoittaa, ja merkinnät, joiden kohtaa ei löydy. Jos lähteessä on jo CriticMarkupin merkkejä, loppuosa sanoo, ettei
      merkintöjä voi lukea takaisin. */
   var CM_KM = '{>>kirjanmerkki<<}', CM_LOPPU = 'Merkinnät, joita ei voitu sijoittaa tekstiin', CM_TYHJA = '{>><<}';
-  var CM_LISATYT = 'Merkinnät lukimen lisäämissä kohdissa', CM_MUUT = 'Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa',
+  var CM_LISATYT = 'Merkinnät Luinin lisäämissä kohdissa', CM_LISATYT0 = 'Merkinnät lukimen lisäämissä kohdissa', CM_MUUT = 'Merkinnät kohdissa, joihin niitä ei voinut kirjoittaa',
     CM_ORVOT = 'Merkinnät, joiden kohtaa ei löydy', CM_LIMIT = 'Limittäinen alleviivaus: ',
-    CM_EI = 'Tekstissä on jo omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda tästä tiedostosta takaisin.';
-  // Lähteen omat merkit, joita ei voi erottaa merkinnöistä.
+    CM_EI = 'Tekstissä on jo omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda tästä tiedostosta takaisin.',
+    CM_OMAT = 'Tekstin omat CriticMarkupin merkit, eivät merkintöjä: ';
+  // Lähteen omat merkit. Viennissä ne luetellaan loppuosassa järjestysnumeroin (cmMerkit()in luettelossa), jotta takaisinluku
+  // erottaa ne merkinnöistä (omatMerkit()).
   var RE_CM = /\{==|==\}|\{>>|<<\}/;
+  // Omat merkit peitetään saman pituisina (ensimmäinen merkki U+E000), jolloin peitetty vienti antaa vain viennin merkit.
+  function peitaCm(x) { return x.replace(/\{==|==\}|\{>>|<<\}/g, function (m) { return '\uE000' + m.slice(1); }); }
+  // Viennin T ja sen peitetyn version Tm merkit: ne, jotka puuttuvat peitetystä, ovat tekstin omia. null, jos merkit eivät
+  // erotu (peitetyssä on merkki, jota viennissä ei ole: esim. tekstin oma {>> ja viennin <<} samalla rivillä).
+  function omatMerkit(T, Tm, txt) {
+    var alku = 0;
+    if (!txt) { var ek = LuinMD.etukentta(T); if (ek.ln > 1) alku = Math.min(T.length, T.split('\n').slice(0, ek.ln - 1).join('\n').length + 1); }
+    var A = cmMerkit(T, alku, txt), B = cmMerkit(Tm, alku, txt), av = function (t) { return t.a + ':' + t.z + ':' + t.laji; }, bS = {}, n = 0, omat = [];
+    B.forEach(function (t) { bS[av(t)] = 1; });
+    A.forEach(function (t, i) { if (bS[av(t)]) n++; else omat.push(i); });
+    return n === B.length ? omat : null;
+  }
+  // Takaisinluvun koe viennin hetkellä: luettelon kanssa vienti palaa samaksi tekstiksi ja yhtä moneksi merkinnäksi.
+  function omatToimivat(t, muoto, odotus, m) {
+    var r = merkitystaTekstiksi(t, muoto);
+    return !r.virhe && !r.ohi && !r.eiTaattu && r.md.replace(/\s*$/, '') === odotus.replace(/\s*$/, '') && r.lkm.al === m.lkm.al && r.lkm.km === m.lkm.km && r.lkm.ki === m.lkm.ki;
+  }
   // Kaksi palaa vierekkäin: samassa lohkossa vain välilyöntejä välissä, tai lohkon loppu ja seuraavan lohkon alku.
   // Takaisinluku yhdistää vierekkäiset palat, jos ensimmäisen perässä ei ole kirjausta.
   function vierekkain(txt, a, z) {
@@ -3975,11 +3994,11 @@
       if (m.lkm.al) osat.push(lkm(m.lkm.al, 'alleviivaus', 'alleviivausta'));
       if (m.lkm.ki) osat.push(lkm(m.lkm.ki, 'kirjaus', 'kirjausta'));
       if (m.lkm.km) osat.push(lkm(m.lkm.km, 'kirjanmerkki', 'kirjanmerkkiä'));
-      if (r.lisatyt) loppu.push(r.lisatyt + ' lukimen lisäämissä kohdissa');
+      if (r.lisatyt) loppu.push(r.lisatyt + ' Luinin lisäämissä kohdissa');
       if (r.muut) loppu.push(r.muut + ' kohdissa, joihin niitä ei voinut kirjoittaa');
       if (r.orvot) loppu.push(r.orvot + ' ilman kohtaa');
       kuittaus = osat.length ? 'merkinnät: ' + osat.join(', ') + (loppu.length ? '; tiedoston lopussa ' + loppu.join(', ') : '') +
-        (r.ei ? '; tekstissä on omia CriticMarkupin merkkejä, joten tiedostoa ei voi tuoda merkintöineen takaisin' : '') : 'ei merkintöjä';
+        (r.ei ? '; tekstissä on omia CriticMarkupin merkkejä, joita ei voi erottaa merkinnöistä' : r.omat ? '; tekstin omat CriticMarkupin merkit lueteltu tiedoston lopussa' : '') : 'ei merkintöjä';
     }
     return { t: r.t, kuittaus: kuittaus, loppuun: r.loppuun };
   }
@@ -4056,8 +4075,15 @@
     return -1;
   }
   // olio: { t, orvot, ei } (imurointi), muuten pelkkä teksti.
-  function tekstiksi(v, m, olio) {
+  function tekstiksi(v, m, olio, peite) {
     var juuri = v.juuri, L = m ? txtLisaykset(m, v) : {}, out = '', vali = 0, viitteet = [], tulostettu = false, loppu = generoituLoppu(v, juuri);
+    // peite: tekstin omat CriticMarkupin merkit peitettyinä (peitaCm(); omatMerkit()). Lohkoittain peitettävät siirtymät.
+    var PE = {};
+    if (peite) v.txt.forEach(function (t, b) {
+      if (t == null) return;
+      var re = /\{==|==\}|\{>>|<<\}/g, x;
+      while ((x = re.exec(t))) (PE[b] || (PE[b] = {}))[x.index] = 1;
+    });
     // kirjoita(teksti, tyhjiä rivinvaihtoja ennen, ensimmäisen rivin ja muiden rivien alku)
     function kirjoita(t, n, eka, muut) {
       if (out) out += '\n'.repeat(Math.max(n, vali));
@@ -4066,7 +4092,7 @@
     }
     // Lohkon teksti: lohkoteksti()n merkit (alaviitteet ja käyttöliittymä pois) siirtyminä, joihin merkinnät lisätään.
     function rivi(el, lis, viite) {
-      var t = '', o = 0, k = 0, ins = lis || [], loppu = lis ? lis.loppu : -1;
+      var t = '', o = 0, k = 0, ins = lis || [], loppu = lis ? lis.loppu : -1, pe = !viite && el.dataset && el.dataset.b != null ? PE[el.dataset.b] : null;
       var avaa = function () { while (k < ins.length && ins[k].o === o && ins[k].r > 0) t += ins[k++].t; };
       var sulje = function () { while (k < ins.length && ins[k].o === o && ins[k].r === 0 && o !== loppu) t += ins[k++].t; };
       var kay = function (n, muunnos) {
@@ -4076,7 +4102,7 @@
             var c = s[i];
             if (c === '­') continue;
             while (k < ins.length && ins[k].o < o) t += ins[k++].t;
-            avaa(); t += muunnos ? muunnos[c] || c : c; o++; sulje();
+            avaa(); t += pe && pe[o] ? '\uE000' : muunnos ? muunnos[c] || c : c; o++; sulje();
           }
           return;
         }
@@ -4085,7 +4111,7 @@
         if (tag === 'BR') { t += '\n'; return; }
         if (tag === 'INPUT' || cl.contains('luin-ui') || viite && cl.contains('fnnum')) return;
         if (cl.contains('fnref')) { t += '[' + n.textContent.trim() + ']'; return; }
-        if (cl.contains('sidenote')) { if (!viite) viitteet.push('[' + (n.dataset.n || '') + '] ' + rivi(n, null, true).trim()); return; }
+        if (cl.contains('sidenote')) { if (!viite) viitteet.push('[' + (n.dataset.n || '') + '] ' + (peite ? peitaCm : String)(rivi(n, null, true).trim())); return; }
         if ((tag === 'TD' || tag === 'TH') && n.previousElementSibling) t += ' | ';
         // Vakiosivu ({4:429}) on lukimessa harmaa reunanumero; tekstissä hakasulkein, ettei se sulaudu sanoihin.
         if (cl.contains('vsivu')) { t += '['; [].forEach.call(n.childNodes, function (c) { kay(c, muunnos); }); t += ']'; return; }
@@ -4145,17 +4171,30 @@
     }
     lapset(juuri, '');
     viitteetNyt();
-    // Tekstin omat CriticMarkupin merkit (näkyvässä tekstissä): pelkästä tekstistä niitä ei voi erottaa merkinnöistä.
-    var ei = !!m && (m.al.length || m.km.length || m.orvot.length) && v.txt.some(function (t) { return t != null && RE_CM.test(t); });
-    if (m && (m.orvot.length || ei)) {
-      if (ei) kirjoita('{>>' + CM_EI + '<<}', 3, '', '');
-      if (m.orvot.length) {
-        kirjoita('{>>' + CM_ORVOT + '<<}', ei ? 2 : 3, '', '');
+    if (peite) return out;
+    var runko = out, vali0 = vali;
+    var loppuun = function (alkuun) {
+      out = runko; vali = vali0;
+      if (alkuun) kirjoita(alkuun, 3, '', '');
+      if (m && m.orvot.length) {
+        kirjoita('{>>' + CM_ORVOT + '<<}', alkuun ? 2 : 3, '', '');
         m.orvot.forEach(function (x) { kirjoita(x.km ? CM_KM + ' ' + cmOte(x.x) + '…' : '{==' + cmOte(x.x) + '==}' + (x.n ? '{>>' + cmKirjaus(x.n) + '<<}' : ''), 2, '', ''); });
       }
+      return out.replace(/[ \t]+$/gm, '') + '\n';
+    };
+    // Tekstin omat CriticMarkupin merkit (myös alaviitteissä): luettelo, jos ne erottuvat merkinnöistä ja takaisinluku antaa saman
+    // tekstin; muuten huomautus (CM_EI).
+    var ei = false, omat = null, merkitty = !!m && !!(m.al.length || m.km.length || m.orvot.length);
+    if (merkitty && RE_CM.test(runko)) {
+      omat = omatMerkit(runko, tekstiksi(v, m, false, true), true);
+      if (omat && omat.length) {
+        var puhdas = tekstiksi(v, null);
+        if (!omatToimivat(loppuun('{>>' + CM_OMAT + omat.join(', ') + '<<}'), 'txt', tekstiMarkdowniksi(puhdas), m)) omat = null;
+      }
+      if (!omat) ei = true;
     }
-    var t = out.replace(/[ \t]+$/gm, '') + '\n';
-    return olio ? { t: t, orvot: m ? m.orvot.length : 0, ei: ei } : t;
+    var t = loppuun(ei ? '{>>' + CM_EI + '<<}' : omat && omat.length ? '{>>' + CM_OMAT + omat.join(', ') + '<<}' : '');
+    return olio ? { t: t, orvot: m ? m.orvot.length : 0, ei: ei, omat: omat ? omat.length : 0 } : t;
   }
 
   /* Markdown merkinnöin. Lukimen lohkon kohta (b, o) haetaan lähteestä näin:
@@ -4311,9 +4350,6 @@
   }
   function merkinnatLahteeseen(md, v, m) {
     var S = String(md).replace(/^﻿/, '').replace(/\r\n?/g, '\n'), P = lahteenPiilo(S), LS0 = lahdeLuu(S, P);
-    // Lähteen omat CriticMarkupin merkit näkyvissä osissa (piilotetuissa ne eivät sekoitu merkintöihin takaisin tuotaessa).
-    var omia = false, reO = new RegExp(RE_CM.source, 'g'), mo;
-    while ((mo = reO.exec(S))) if (!P[mo.index]) { omia = true; break; }
     // Lukimen luuranko: merkit ja kunkin lohkon ensimmäisen merkin indeksi.
     var rs = [], alku = [];
     v.txt.forEach(function (t, b) {
@@ -4553,8 +4589,8 @@
       });
       return { u: u + t.slice(ed), kor: kor };
     }
-    function rakenna(osat, a, z) {
-      var lis = [], s = '', ed = a, kaaret = {};
+    function rakenna(osat, a, z, L0) {
+      var lis = [], s = '', ed = a, kaaret = {}, S = L0 || S0;
       osat.forEach(function (o) { lis = lis.concat(o.lah); });
       lis.sort(function (x, y) { return x.p - y.p || x.r - y.r; }).forEach(function (x) {
         if (x.p < a || x.p > z) return;
@@ -4563,7 +4599,7 @@
       });
       return s + S.slice(ed, z);
     }
-    var hylatyt = [];
+    var S0 = S, hylatyt = [];
     Object.keys(lohkot).forEach(function (b) {
       lohkot[b].osat = lohkot[b].osat.filter(function (o) {
         var ok = !o.ristiin && o.lah.length && o.lah.every(function (x) { return x.p >= 0; });
@@ -4664,14 +4700,27 @@
     var orvot = m.orvot.map(function (x) {
       return x.km ? CM_KM + ' ' + suojaaMd(cmOte(x.x)) + '…' : '{==' + suojaaMd(cmOte(x.x)) + '==}' + (x.n ? '{>>' + suojaaMd(cmKirjaus(x.n)) + '<<}' : '');
     });
-    var ei = omia && !!(m.al.length || m.km.length || m.orvot.length), osiot = [];
-    if (ei) osiot.push('{>>' + CM_EI + '<<}');
+    var merkitty = !!(m.al.length || m.km.length || m.orvot.length), ei = false, omat = null, osiot = [];
+    var kokoa = function (alkuun) {
+      var o = (alkuun ? [alkuun] : []).concat(osiot);
+      return o.length ? tulos.replace(/\s*$/, '') + '\n\n---\n\n' + o.join('\n\n') + '\n' : tulos;
+    };
     if (lisatyt.length) osiot.push('{>>' + CM_LISATYT + '<<}\n\n' + lisatyt.join('\n\n'));
     if (muut.length) osiot.push('{>>' + CM_MUUT + '<<}\n\n' + muut.join('\n\n'));
     if (orvot.length) osiot.push('{>>' + CM_ORVOT + '<<}\n\n' + orvot.join('\n\n'));
-    if (osiot.length) tulos = tulos.replace(/\s*$/, '') + '\n\n---\n\n' + osiot.join('\n\n') + '\n';
+    // Tekstin omat merkit: luettelo, jos merkit erottuvat ja takaisinluku antaa saman tekstin; muuten huomautus (CM_EI).
+    if (merkitty && RE_CM.test(S)) {
+      var Sm = peitaCm(S), Tm = tulos === S ? Sm : rakenna(kaikki(), 0, S.length, Sm);
+      omat = omatMerkit(tulos, Tm, false);
+      if (omat && omat.length) {
+        var t1 = kokoa('{>>' + CM_OMAT + omat.join(', ') + '<<}');
+        if (!omatToimivat(t1, 'md', S.replace(/\s*$/, '') + '\n', m)) omat = null;
+      }
+      if (!omat) ei = true;
+    }
+    tulos = kokoa(ei ? '{>>' + CM_EI + '<<}' : omat && omat.length ? '{>>' + CM_OMAT + omat.join(', ') + '<<}' : '');
     var nL = Object.keys(nLis).length, nM = Object.keys(nMuut).length;
-    return { t: tulos, loppuun: nL + nM + orvot.length, lisatyt: nL, muut: nM, orvot: orvot.length, ei: ei };
+    return { t: tulos, loppuun: nL + nM + orvot.length, lisatyt: nL, muut: nM, orvot: orvot.length, ei: ei, omat: omat ? omat.length : 0 };
   }
   // Lohkon teksti merkintöineen loppuosaan: lohkoteksti()n merkit Markdown-suojattuina, <br> kenoviivana ja rivin alun
   // lohkomerkit suojattuina; merkinnät lisäyksinä { o, r, t } lohkotekstin siirtymissä.
@@ -4726,7 +4775,7 @@
      näkymättömissä (alaviite, linkin kohde: tekijän tekstiä). Todennus: merkit poistettuna lohkon tekstin pitää olla sama
      kuin merkinnättömän tekstin jäsennyksessä; muuten lohkon merkinnät jäävät ilman kohtaa. Pelkkä teksti tulee kappaleina
      ilman muotoilua (tekstiMarkdowniksi()). Taattu vain muokkaamattomalle tiedostolle. */
-  var CM_OTSIKOT = [CM_EI, CM_LISATYT, CM_MUUT, CM_ORVOT, CM_LOPPU], MK0 = 0xF0000;
+  var CM_OTSIKOT = [CM_EI, CM_LISATYT, CM_LISATYT0, CM_MUUT, CM_ORVOT, CM_LOPPU], MK0 = 0xF0000;
   function mkMerkki(n) { return String.fromCodePoint(MK0 + n); }
   // Kirjaus tiedostosta: Markdownissa kenoviivan suojaus pois, rivinvaihdot ja muutetut CriticMarkupin merkit takaisin.
   function cmPurku(c, raaka) {
@@ -4734,14 +4783,16 @@
     return c.replace(/ ¶ /g, '\n\n').replace(/ \/ /g, '\n').replace(/<< \}/g, '<<}').replace(/\{ >>/g, '{>>');
   }
   function oteTakaisin(x) { return x.replace(/\{ ==/g, '{==').replace(/== \}/g, '==}').replace(/<< \}/g, '<<}').replace(/\{ >>/g, '{>>'); }
-  // Merkit lähteestä: { a, z, laji, c, km }. Markdownin suojattu merkki ohitetaan; palan reunan \= (merkinnatLahteeseen())
-  // kuuluu merkkiin.
+  // Merkit lähteestä: { a, z, laji, c, km, esc }. Markdownin suojattu merkki ohitetaan; palan reunan \= (merkinnatLahteeseen())
+  // kuuluu merkkiin. Kenoviivan jälkeinen merkki on esc: koodissa kenoviiva on tekstiä ja merkki merkintää, muualla merkki on
+  // suojattu tekstin merkki (merkitystaTekstiksi() ratkaisee jäsennyksen jälkeen).
   function cmMerkit(S, alku, txt) {
-    var tok = [];
+    var tok = [], esc = {};
     for (var i = alku; i < S.length; i++) {
       var ch = S[i];
       if (ch === '\\' && !txt) {
         if (S.substr(i, 5) === '\\===}') { tok.push({ a: i, z: i + 1, laji: 'pois' }, { a: i + 2, z: i + 5, laji: 'kiinni' }); i += 4; continue; }
+        if (/^(\{==|==\}|\{>>)/.test(S.substr(i + 1, 3))) { esc[i + 1] = 1; continue; }
         i++; continue;
       }
       if (ch !== '{' && ch !== '=') continue;
@@ -4758,6 +4809,7 @@
       if (S.substr(i, 4) === '===}') { tok.push({ a: i, z: i + 4, laji: 'kiinni3' }); i += 3; continue; }
       if (S.substr(i, 3) === '==}') { tok.push({ a: i, z: i + 3, laji: 'kiinni' }); i += 2; continue; }
     }
+    tok.forEach(function (t) { if (esc[t.a]) t.esc = true; });
     // Viennin <…>-kääre paljaan osoitteen ympäriltä pois, kun > on heti merkin edellä (näkyvä teksti on sama kummin päin).
     if (!txt) {
       var kaaret = {};
@@ -4808,16 +4860,21 @@
     });
     return out;
   }
-  function merkitystaTekstiksi(raaka, muoto) {
+  // kaikki: tiedosto, jossa tekstin omia merkkejä ei voi erottaa merkinnöistä (CM_EI), tuodaan niin, että kaikki merkit ovat
+  // merkintöjä (Latomon valinta; tekstin omat merkit katoavat tekstistä).
+  function merkitystaTekstiksi(raaka, muoto, kaikki) {
     var X = String(raaka).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), txt = muoto === 'txt';
     // Loppuosa: Markdownissa viivan jälkeen, pelkässä tekstissä kahden tyhjän rivin jälkeen.
     var re = txt ? /\n\n\n(?=\{>>([^\n]*?)<<\}(?:\n|$))/g : /\n\n---\n\n(?=\{>>([^\n]*?)<<\}(?:\n|$))/g, mm, la = -1;
-    while ((mm = re.exec(X))) if (CM_OTSIKOT.indexOf(mm[1]) >= 0) la = mm.index;
+    while ((mm = re.exec(X))) if (CM_OTSIKOT.indexOf(mm[1]) >= 0 || mm[1].indexOf(CM_OMAT) === 0) la = mm.index;
     var runko = la >= 0 ? X.slice(0, la) + '\n' : X, loppuosa = la >= 0 ? X.slice(la) : '';
-    if (loppuosa.indexOf('{>>' + CM_EI + '<<}') >= 0) return { virhe: CM_EI };
+    if (loppuosa.indexOf('{>>' + CM_EI + '<<}') >= 0 && !kaikki) return { virhe: CM_EI };
+    // Tekstin omat merkit (viennin luettelo): niiden järjestysnumerot cmMerkit()in luettelossa jäävät tekstiksi.
+    var omat = {}, omatN = 0, oi = loppuosa.indexOf('{>>' + CM_OMAT);
+    if (oi >= 0) loppuosa.slice(oi + 3 + CM_OMAT.length, loppuosa.indexOf('<<}', oi)).split(/,\s*/).forEach(function (x) { if (/^\d+$/.test(x)) { omat[+x] = 1; omatN++; } });
     var alku = 0;
     if (!txt) { var ek = LuinMD.etukentta(runko); if (ek.ln > 1) alku = Math.min(runko.length, runko.split('\n').slice(0, ek.ln - 1).join('\n').length + 1); }
-    var tok = cmMerkit(runko, alku, txt);
+    var tok = cmMerkit(runko, alku, txt), omatOhi = Object.keys(omat).some(function (i) { return +i >= tok.length; });
     if (tok.length > 0xFFF0) return { virhe: 'Tiedostossa on liikaa merkintöjä tuotavaksi.' };
     var rakenna = function (ratkaisu) {
       // ratkaisu(t) → { pois: [a, z] (merkki), jaa: 'teksti' } tai null (tekijän tekstiä): B merkein, C ilman.
@@ -4837,12 +4894,12 @@
     // 1. jäsennys: missä kukin merkki on (kaikki merkkeinä).
     var nakyy = {};
     if (!txt) {
-      var r1 = rakenna(function () { return { merkki: true }; }), l1 = mkLohkot(r1.B);
+      var r1 = rakenna(function (t, i) { return omat[i] ? null : { merkki: true }; }), l1 = mkLohkot(r1.B);
       l1.forEach(function (L, b) { if (L) L.m.forEach(function (x) { nakyy[r1.kenen[x.n]] = { b: b, koodi: x.koodi }; }); });
     }
     var koodissa = function (i) { return !txt && nakyy[i] && nakyy[i].koodi; };
     var r2 = rakenna(function (t, i) {
-      if (!txt && !nakyy[i]) return null;
+      if (omat[i] || !txt && !nakyy[i] || t.esc && !koodissa(i)) return null;
       if (t.laji === 'pois') return { merkki: false };
       if (t.laji === 'auki3') return txt || koodissa(i) ? { merkki: true, jaa: '=' } : { merkki: true, jaa: '==' };
       if (t.laji === 'kiinni3') return txt || koodissa(i) ? { merkki: true, jaa: '=' } : { merkki: true, jaa: '==' };
@@ -4871,7 +4928,7 @@
       var ots = /^\{>>([^\n]*?)<<\}$/.exec(kpl);
       if (!kpl || kpl === '---' || ots && CM_OTSIKOT.indexOf(ots[1]) >= 0) { if (ots) tulos.osio = ots[1]; return; }
       if (tulos.osio === CM_ORVOT || tulos.osio === CM_LOPPU) { orpo(kpl, tulos, tulos.osio === CM_LOPPU ? T : null, txt); return; }
-      if (tulos.osio !== CM_LISATYT && tulos.osio !== CM_MUUT) return;
+      if (tulos.osio !== CM_LISATYT && tulos.osio !== CM_LISATYT0 && tulos.osio !== CM_MUUT) return;
       var nimi = /^\{>>([^\n]*?)<<\} /.exec(kpl);
       if (!nimi) return;
       var e = lohkoMerkeista(kpl.slice(nimi[0].length));
@@ -4926,7 +4983,7 @@
     });
     M.al.sort(function (a, b) { return a.segs[0].b - b.segs[0].b || a.segs[0].s - b.segs[0].s; });
     M.km.sort(function (a, b) { return a.b - b.b || a.o - b.o; });
-    return { md: r2.C, merk: M, lkm: lk, orvot: orpoja, ohi: tulos.ohi, eiTaattu: kaikkiEri || Object.keys(eriB).length > 0 };
+    return { md: r2.C, merk: M, lkm: lk, orvot: orpoja, ohi: tulos.ohi, eiTaattu: kaikkiEri || omatOhi || Object.keys(eriB).length > 0 };
   }
   // Tapahtumat (merkit järjestyksessä) paloiksi, kirjanmerkeiksi ja limittäisiksi. Lohkon, jonka teksti ei täsmää (eri(b)),
   // merkinnät jäävät ilman kohtaa.
@@ -6406,7 +6463,7 @@
     $$('details.saate > summary', art).forEach(function (s) {
       if (!s.querySelector('svg')) s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 9 11" aria-hidden="true"><path class="sal" d="M4.5 .8L8.2 5.5L4.5 10.2L.8 5.5Z"/></svg>');
     });
-    nyt.blocks = []; nyt.txt = []; nyt.cum = []; nyt.total = 0; nyt.sanat = []; nyt.viit = []; nyt.erik = null;
+    nyt.blocks = []; nyt.txt = []; nyt.cum = []; nyt.total = 0; nyt.sanat = []; nyt.viit = []; nyt.erik = null; nyt.urlValit = null;
     $$('[data-b]', art).forEach(function (el) {
       var b = +el.dataset.b, t = lohkoteksti(el);
       nyt.blocks[b] = el; nyt.txt[b] = t; nyt.cum[b] = nyt.total; nyt.total += t.length + 1;
@@ -7493,7 +7550,7 @@
       if (!n) { segs.splice(k, 1); continue; }
       g.s = n[0]; g.e = n[1]; g.x = tg.slice(g.s, g.e);
     }
-    return segs;
+    return osoitteetKokonaan(segs);
   }
   function piirraAlleviivaus(h, luokka) {
     h.segs.forEach(function (sg) {
@@ -7722,7 +7779,36 @@
     var t = nyt.txt[k.b] || '', s = k.o, e = k.o;
     while (s > 0 && sanassa(t, s - 1)) s--;
     while (e < t.length && sanassa(t, e)) e++;
-    return e > s ? [{ b: k.b, s: s, e: e, x: t.slice(s, e) }] : [];
+    return osoitteetKokonaan(e > s ? [{ b: k.b, s: s, e: e, x: t.slice(s, e) }] : []);
+  }
+  /* Verkko-osoite (a.url) alleviivataan kokonaan tai ei ollenkaan (käyttäjän päätös): osittainen ei tarkoita mitään, eikä sitä
+     voisi kirjoittaa tiedostoon (osoitteen sisään ei voi lisätä merkkejä). Osoitteiden välit lohkoittain (lohkoteksti). */
+  function osoiteValit(b) {
+    var el = nyt.blocks[b];
+    if (!el) return [];
+    var V = (nyt.urlValit || (nyt.urlValit = {}))[b];
+    if (!V) V = nyt.urlValit[b] = lohkonOsat(el).filter(function (o) { return o.el.matches('a.url') && o.z > o.a; }).map(function (o) { return [o.a, o.z]; });
+    return V;
+  }
+  // Osittain osoitteeseen osuva pala laajenee koko osoitteeksi.
+  function osoitteetKokonaan(segs) {
+    return segs.map(function (q) {
+      var s = q.s, e = q.e;
+      osoiteValit(q.b).forEach(function (v) { if (v[0] < e && v[1] > s) { s = Math.min(s, v[0]); e = Math.max(e, v[1]); } });
+      return s === q.s && e === q.e ? q : { b: q.b, s: s, e: e, x: nyt.txt[q.b].slice(s, e) };
+    });
+  }
+  // Törmäyksen leikkaama reuna osoitteen sisällä: osoite jää kokonaan pois (laajentaa ei voi, toinen alleviivaus on tiellä).
+  function osoitteetPois(q) {
+    var t = nyt.txt[q.b], s = q.s, e = q.e;
+    osoiteValit(q.b).forEach(function (v) {
+      if (v[0] < s && s < v[1]) s = v[1];
+      if (v[0] < e && e < v[1]) e = v[0];
+    });
+    if (s === q.s && e === q.e) return q;
+    if (s !== q.s) s = siivoaAlku(t, s, e);
+    if (e !== q.e) e = siivoaLoppu(t, s, e);
+    return e > s ? { b: q.b, s: s, e: e, x: t.slice(s, e) } : null;
   }
   // Kahden kohdan välinen alue kokonaisina sanoina (järjestys vapaa); sama kohta antaa sen sanan. Lomitetussa käännöksessä
   // p on ankkuri (maalauksen alku, kahvan kiinteä pää), ellei kieltä anneta (valinnanKieli()).
@@ -7785,7 +7871,7 @@
       if (s === q.s && e === q.e) return q;
       if (s !== q.s) s = siivoaAlku(t, s, e);
       if (e !== q.e) { e = siivoaLoppu(t, s, e); e = loppuLaajennus(t, s, e, eRaja); }
-      return e > s ? { b: q.b, s: s, e: e, x: t.slice(s, e) } : null;
+      return e > s ? osoitteetPois({ b: q.b, s: s, e: e, x: t.slice(s, e) }) : null;
     }).filter(Boolean);
   }
   function rajattuValilta(alku, loppu, ohita) { return rajaaSegs(segsValilta(alku, loppu), gPaikka(alku) <= gPaikka(loppu), ohita); }
@@ -10370,7 +10456,7 @@
 
   // Testejä ja kehitystä varten (ks. kehittäjän opas, tusina-rata: oppaat/luin-kehittajan-opas.md, "Testaus").
   window.__luin = { raskasRaja: function (ms) { RASKAS_MS = ms; }, pdfAineisto: function (e, md) { return pdfAineisto(e, md); },
-    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, merkitty: function (raaka, muoto) { return merkitystaTekstiksi(raaka, muoto); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
+    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
     // Sanaselitys tekstin kohdasta (b, s, e) ja selitettävän ympäristö (sanaselitys-testi.js).
     selitys: function (b, s, e) { sanaselitys([{ b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }], nyt.blocks[b].getBoundingClientRect()); },
     selitysYmparisto: function (b, s, e) { var sg = { b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }, y = skYmparisto(sg); y.kieli = skKieli(sg, y); return y; },

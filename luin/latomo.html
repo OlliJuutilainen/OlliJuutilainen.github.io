@@ -485,8 +485,10 @@
   /* Merkitty tiedosto (käyttäjän pyyntö): lukimen merkinnöin imuroima .md tai .txt. Napista tekstikenttä lukitaan ja Avaa
      lukimessa vie tiedoston sellaisenaan (siirron merkitty: 'md' tai 'txt'; ilman: merkinnät pois), ja luin tekee siitä
      uuden tekstin merkintöineen tai ilman (luin.html tuoMerkitty()). Latomo ei muuta tekstiä, koska muutos siirtäisi
-     merkintöjä, ja merkit poistetaan samalla jäsennyksellä kuin merkinnät luetaan. */
-  var tuontiMuoto = null, tuontiIlman = false, paate = '';
+     merkintöjä, ja merkit poistetaan samalla jäsennyksellä kuin merkinnät luetaan. Tekstin omat CriticMarkupin merkit vienti
+     luettelee tiedoston loppuun; jos se ei pystynyt erottamaan niitä (huomautus EI_TUOTAVISSA), tuonti vaatii kirurgisen
+     valinnan (siirron kaikki): kaikki merkit merkintöinä tai kaikki pois, ja tekstin omat merkit katoavat tekstistä. */
+  var tuontiMuoto = null, tuontiIlman = false, tuontiKaikki = false, paate = '';
   var RE_MERKINTA = /\{==[^\n]*?==\}|\{>>kirjanmerkki<<\}/, EI_TUOTAVISSA = '{>>Tekstissä on jo omia CriticMarkupin merkkejä';
   function merkittyMuoto(src) {
     if (paate === 'txt') return 'txt';
@@ -494,8 +496,8 @@
     var r = src.replace(/^\uFEFF/, '').replace(/^\s+/, '');
     return /^---\s*\n/.test(r) || /^#\s/.test(r) ? 'md' : 'txt';
   }
-  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; tuontiIlman = false; md.readOnly = !!pino && pino.tila === 'tiedot'; }
-  function merkittyTuonti(ilman) { return function () { tuontiMuoto = merkittyMuoto(md.value); tuontiIlman = ilman; md.readOnly = true; }; }
+  function merkittyPois() { if (!tuontiMuoto) return; tuontiMuoto = null; tuontiIlman = tuontiKaikki = false; md.readOnly = !!pino && pino.tila === 'tiedot'; }
+  function merkittyTuonti(ilman, kaikki) { return function () { tuontiMuoto = merkittyMuoto(md.value); tuontiIlman = ilman; tuontiKaikki = !!kaikki; md.readOnly = true; }; }
 
   function koodi() { return KOODI[tila.tyyppi] || 'e'; }
   function tyypin(f) { return (f.tyypille && f.tyypille[koodi()]) || f; }
@@ -1270,11 +1272,16 @@
     if (tiedotLukittu()) ehdotukset = [];
     // Merkitty tiedosto: vain tuonti (muut ehdotukset muuttaisivat tekstiä).
     if (tuontiMuoto) ehdotukset = [{ t: 'Teksti tuodaan lukimeen uutena tekstinä ' + (tuontiIlman ? 'ilman merkintöjä' : 'merkintöineen') + ' (' +
-      (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') + '). Tekstikenttä on lukittu ja tietojen kentät piilossa, koska ' +
+      (tuontiMuoto === 'txt' ? 'pelkkänä tekstinä, ilman muotoilua' : 'Markdownina') + '). ' +
+      (tuontiKaikki ? (tuontiIlman ? 'Kaikki CriticMarkupin merkit poistetaan, myös tekstin omat' : 'Kaikki CriticMarkupin merkit tuodaan merkintöinä, myös tekstin omat') +
+        ', joten ne katoavat tekstistä. ' : '') + 'Tekstikenttä on lukittu ja tietojen kentät piilossa, koska ' +
       (tuontiIlman ? 'merkit poistetaan vasta lukimessa' : 'muutos siirtäisi merkintöjä') + '. Tietoja voi säätää tuonnin jälkeen pinon valikosta (Muuta metatietoja).',
       napit: [['Peru', merkittyPois]] }];
     else if (!pino && RE_MERKINTA.test(raw)) ehdotukset.unshift(raw.indexOf(EI_TUOTAVISSA) >= 0 ?
-      { t: 'Tekstissä on lukimen merkintöjä, mutta myös tekstin omia CriticMarkupin merkkejä, joten merkintöjä ei voi tuoda.', napit: [] } :
+      { t: 'Tekstissä on lukimen merkintöjä ja tekstin omia CriticMarkupin merkkejä, joita ei voi erottaa toisistaan. Tuonti vaatii ' +
+        'valinnan, joka muuttaa tekstiä: joko kaikki merkit tuodaan merkintöinä tai kaikki poistetaan, ja kummassakin tekstin omat merkit ' +
+        'katoavat tekstistä. Tuoreempi imurointi lukimesta erottaa merkit itse.',
+        napit: [['Kaikki merkit merkintöinä', merkittyTuonti(false, true)], ['Poista kaikki merkit', merkittyTuonti(true, true)]] } :
       { t: 'Tekstissä on lukimen merkintöjä (alleviivauksia, kirjauksia tai kirjanmerkkejä). Sen voi tuoda lukimeen uutena tekstinä merkintöineen ' +
         'tai ilman niitä; olemassa olevaan tekstiin sitä ei yhdistetä. Merkinnät osuvat kohdalleen varmasti vain, jos tiedostoa ei ole muokattu viennin jälkeen.',
         napit: [['Tuo merkintöineen', merkittyTuonti(false)], ['Tuo ilman merkintöjä', merkittyTuonti(true)]] });
@@ -1466,7 +1473,7 @@
     var t = tuontiMuoto ? { md: md.value } : nykyinen();
     if (!t) return;
     var siirto = { md: t.md, nimi: nimi };
-    if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; }
+    if (tuontiMuoto) { siirto.merkitty = tuontiMuoto; if (tuontiIlman) siirto.ilman = true; if (tuontiKaikki) siirto.kaikki = true; }
     else if (pino) siirto.pinosta = { id: pino.id, tila: pino.tila, valinta: pino.valinta };
     else if (sarja.length) siirto.sarja = sarjaLadottu().map(function (x) { return x.md; });
     // Siirto kulkee tekstikannassa (luin/tekstit.js, 19.11.2026); localStorage vain, jos kanta ei avaudu.
