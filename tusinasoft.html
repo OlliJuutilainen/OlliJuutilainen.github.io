@@ -86,7 +86,13 @@
   .ohjelmat p { margin: .35rem 0 0; text-wrap: pretty; }
 
   /* 3. Yhteys */
-  .yhteys p { margin: 0; }
+  /* Yhteystieto: osoite yksinään, ohjelmalinkkien tapaan alleviivattuna ja tavoitetta vastaavassa koossa. Lähdekoodissa
+     osoite on muodossa "ät … piste" keräimiä vastaan; sivun lopun skripti tekee siitä mailto-linkin ja rivinvaihtokohdan
+     @-merkin jälkeen. Ilman skriptiä näkyy lähdekoodin muoto. */
+  .yhteys p { margin: 0; font-size: 1.2rem; line-height: 1.4; }
+  .yhteys a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+    text-decoration-color: var(--line); }
+  .yhteys a:hover, .yhteys a:focus-visible { text-decoration-color: currentColor; }
 
   .foot { margin: 4.5rem 0 0; padding: 0 16px 24px; text-align: center; color: var(--muted); opacity: .6;
     font: 300 11px/1.4 var(--sans); letter-spacing: .14em; }
@@ -125,9 +131,20 @@
 
   <section class="yhteys" aria-labelledby="yhteys">
     <h2 id="yhteys">Yhteistyöpyynnöt</h2>
-    <p>Sähköposti: ollijuutilainen ät mailbox piste org</p>
+    <p class="posti">ollijuutilainen ät mailbox piste org</p>
   </section>
 </main>
 <p class="foot">© TUSINASOFT 2026</p>
+<script>
+(function () {
+  var p = document.querySelector('.posti'); if (!p) return;
+  var osat = p.textContent.trim().split(' ät ');
+  if (osat.length !== 2) return;
+  var verkkotunnus = osat[1].split(' piste ').join('.'), a = document.createElement('a');
+  a.href = 'mailto:' + osat[0] + '@' + verkkotunnus;
+  a.append(osat[0] + '@', document.createElement('wbr'), verkkotunnus);
+  p.textContent = ''; p.append(a);
+})();
+</script>
 </body>
 </html>
