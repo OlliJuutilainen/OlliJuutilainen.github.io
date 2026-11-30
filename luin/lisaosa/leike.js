@@ -505,6 +505,21 @@
       sup.textContent = '[' + n + ']';
       x.replaceWith(sup);
       if (sup.nextSibling && sup.nextSibling.nodeType === 3) sup.nextSibling.nodeValue = sup.nextSibling.nodeValue.replace(/^\s*/, ' ');
+      // Sivunumero on usein kääreessä (span#mwIA), jolloin seuraava teksti ei ole sen sisarus: välilyönti silloinkin, ettei
+      // numero liimaudu seuraavaan sanaan viitemerkin näköiseksi (which [2]has). Sanan keskeltä (excep[3]tion) sanan perään.
+      const lohko = sup.closest('p, li, dd, dt, td, th, blockquote, div');
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      w.currentNode = sup.firstChild;
+      const seur = w.nextNode();
+      w.currentNode = sup;
+      const ed = w.previousNode();
+      if (!seur || !/^[\p{L}\p{N}]/u.test(seur.nodeValue) || seur.parentElement.closest('p, li, dd, dt, td, th, blockquote, div') !== lohko) return;
+      if (ed && ed.parentElement.closest('p, li, dd, dt, td, th, blockquote, div') === lohko && /\p{L}$/u.test(ed.nodeValue) && /^\p{Ll}/u.test(seur.nodeValue)) {
+        const loppu = (/^[\p{L}\p{M}]+/u.exec(seur.nodeValue) || [''])[0].length;
+        const loput = seur.splitText(loppu);
+        loput.before(' ', sup);
+        if (/^[\p{L}\p{N}]/u.test(loput.nodeValue)) loput.nodeValue = ' ' + loput.nodeValue;
+      } else seur.nodeValue = ' ' + seur.nodeValue;
     });
   }
   /* Wikisourcen teos sisällysluettelosivulta (käyttäjän pyyntö 26.11.2026: Runebergin Fänrik Ståls sägner ja Julqvällen
@@ -664,6 +679,16 @@
     function wikiPuhdista(el, d) {
     if (ws) {
       wsSivunumerot(el);
+      // Keskitetty osion otsikko (Critique of Pure Reason: div.wst-center > p: I. <span.smallcaps>Of the difference …</span>) otsikoksi.
+      // Kääre auki, jotta otsikko on tekstin tasolla (kääreen viimeisenä se näyttäisi tyhjältä otsikolta ja putoaisi pois).
+      el.querySelectorAll('div.wst-center > p').forEach(p => {
+        const sc = p.querySelector('span.smallcaps'), t = rivi(p.textContent);
+        if (!sc || t.length > 250 || !/^[IVXLC]+\.\s+\S/.test(t) || rivi(t.replace(/^[IVXLC]+\.\s+/, '')) !== rivi(sc.textContent)) return;
+        const h = document.createElement('h2'), kaare = p.parentElement;
+        h.append(...p.childNodes);
+        p.replaceWith(h);
+        if (el.contains(kaare)) kaare.replaceWith(...kaare.childNodes);
+      });
       el.querySelectorAll(WS_LAATIKOT).forEach(x => x.remove());
       // Mallineeton otsake ja selausrivi (la: ◄ Synopsis … | Meditatio II ►): lyhyet laatikot ennen ensimmäistä pitkää kappaletta
       // ja nuolilla merkityt selausrivit.
@@ -718,6 +743,36 @@
         viiteTunnus.set(id, lisaa(t));
       }
       sup.replaceWith(merkki(viiteTunnus.get(id)));
+    });
+    // Kirjoittajan oma viite tekstinä (de: Was ist Aufklärung? … zu behandeln. *) ja allekirjoituksen jälkeen kappale *) In den …):
+    // alaviitteeksi, kun sama merkki aloittaa kappaleen ja esiintyy sitä ennen tekstissä tasan kerran.
+    if (ws) [...el.querySelectorAll('p')].forEach(p => {
+      const m = /^\s*(\*{1,3}\)|†\))\s/.exec(p.textContent);
+      if (!m || !el.contains(p)) return;
+      const osumat = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let t = w.nextNode(); t && (t.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && !p.contains(t); t = w.nextNode()) {
+        for (let i = t.nodeValue.indexOf(m[1]); i >= 0; i = t.nodeValue.indexOf(m[1], i + 1)) osumat.push({ t, i });
+      }
+      if (osumat.length !== 1) return;
+      const k = p.cloneNode(true);
+      while (k.firstChild && (k.firstChild.nodeName === 'BR' || k.firstChild.nodeType === 3 && !k.firstChild.nodeValue.trim())) k.firstChild.remove();
+      if (!k.firstChild || k.firstChild.nodeType !== 3) return;
+      k.firstChild.nodeValue = k.firstChild.nodeValue.replace(/^\s*\S+\s*/, '');
+      // Alaviite ei voi sisältää alaviitettä: viitteen omat Wikisourcen viitteet (Mendelssohnin kirjoituksen tiedot) hakasulkeisiin
+      // sen tekstiin, kun niihin ei viitata muualta.
+      const kaikki = el.textContent;
+      const teksti = muunna(k.innerHTML, 'inlined').trim().replace(/XLUINVIITE(w\d+)X/g, (x, id) => {
+        const j = maar.findIndex(([t]) => t === id);
+        if (j < 0 || kaikki.split(x).length !== p.textContent.split(x).length) return x;
+        return ' \\[' + maar.splice(j, 1)[0][1] + '\\]';
+      }).replace(/ {2,}/g, ' ');
+      if (!teksti) return;
+      const { t, i } = osumat[0];
+      const loput = t.splitText(i);
+      loput.nodeValue = loput.nodeValue.slice(m[1].length);
+      t.nodeValue = t.nodeValue.replace(/\s+$/, '');
+      loput.before(merkki(lisaa(teksti)));
+      p.remove();
     });
     // Rivinsisäiset merkinnät (lähde?, selvennä, citation needed): alaviitteeksi selityksineen.
     const LAATIKKO = '.ambox, .tmbox, .ombox, .cmbox, .mbox-small, .asbox, .stub, table.metadata, div.metadata, .noprint.noviewer';
