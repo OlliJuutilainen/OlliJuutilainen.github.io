@@ -15,12 +15,12 @@
     font-weight: 380 700; font-style: italic; font-display: swap; }
   :root {
     color-scheme: light dark;
-    --bg: #fbf7f0; --fg: #1e1913; --muted: #6e6253; --line: #dfd5c5;
+    --bg: #fff; --fg: #000; --muted: #595959; --line: #d0d0d0;
     --serif: Literata, Georgia, "Noto Serif", "Droid Serif", serif;
     --sans: Arial, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #15110d; --fg: #eee5d7; --muted: #a89a87; --line: #3b3329; }
+    :root { --bg: #000; --fg: #fff; --muted: #a6a6a6; --line: #3a3a3a; }
   }
   html { -webkit-text-size-adjust: 100%; }
   body {
@@ -30,15 +30,14 @@
   main { max-width: 38rem; margin: 0 auto; padding: 4.5rem 16px 0; }
 
   /* 1. Mainoslause isolla, tavoite sen alla. Rivinvaihdot ja tyhjä rivi nimen jälkeen ovat kiinteät (käyttäjän päätös),
-     joten koko lasketaan pisimmän rivin mukaan: "digitaalinen kotileipomo" on Literatalla 11,76 em, sisennys 1 em,
-     ja jakaja 13 jättää varaa. Leveys on palstan sisäleveys (38rem tai ikkuna miinus reunat). */
+     joten koko lasketaan pisimmän rivin mukaan: "digitaalinen kotileipomo" on Literatalla 11,76 em,
+     ja jakaja 13 jättää varaa. Kaikki rivit alkavat samasta vasemmasta reunasta (käyttäjän päätös). Leveys on palstan sisäleveys (38rem tai ikkuna miinus reunat). */
   .lause {
     margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -.01em;
     font-size: min(3.3rem, calc(min(100vw - 32px, 38rem) / 13));
   }
   .lause span { display: block; }
   .lause .nimi { margin-bottom: 1.12em; }
-  .lause .r { margin-left: 1em; }
   .tavoite { margin: 1.4rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
@@ -69,7 +68,7 @@
 <body>
 <main>
   <header>
-    <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span class="r">pullantuoksuisin</span> <span class="r">digitaalinen kotileipomo</span></h1>
+    <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span>pullantuoksuisin</span> <span>digitaalinen kotileipomo</span></h1>
     <p class="tavoite">Tusinasoft tavoittelee digitaalista maailmaa, jossa vietetyllä ajalla olisi painoarvoa, ja vietetty aika
       olisi ylimalkaan vähäisempi.</p>
   </header>
