@@ -27,7 +27,9 @@
     margin: 0; background: var(--bg); color: var(--fg);
     font: 400 1.0625rem/1.55 var(--serif); -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 38rem; margin: 0 auto; padding: 4.5rem 16px 0; }
+  main { max-width: 38rem; margin: 0 auto; padding: 4.5rem 16px 0;
+    --lause: min(3.3rem, calc(min(100vw - 32px, 38rem) / 13)); /* mainoslauseen peruskoko */
+    --sisennys: calc(var(--lause) * .78); /* jatkorivien sisennys: 1 em .78-kokoisena */ }
 
   /* 1. Mainoslause isolla, tavoite sen alla. Rivinvaihdot ja tyhjä rivi nimen jälkeen ovat kiinteät (käyttäjän päätös).
      Nimi on muita rivejä isompi ja jatkorivit sisennettyjä (käyttäjän päätös). Peruskoko lasketaan palstan
@@ -35,15 +37,20 @@
      sisennyksen kanssa .78 × 12,76 ≈ 10 peruskoon em:ää, ja jakaja 13 jättää varaa. */
   .lause {
     margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -.01em;
-    font-size: min(3.3rem, calc(min(100vw - 32px, 38rem) / 13));
+    font-size: var(--lause);
   }
   .lause span { display: block; }
   .lause .nimi { font-size: 1.4em; margin-bottom: .62em; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
   .lause .r { font-size: .78em; margin-left: 1em; }
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
-  .tavoite p, .tavoite ol { margin: 0; }
-  .tavoite ol { padding-left: 1.4em; list-style-type: lower-greek; }
-  .tavoite li { margin-top: .25em; }
+  .tavoite p { margin: 0; }
+  /* Luettelon merkit alkavat samasta vasemmasta reunasta kuin mainoslauseen jatkorivit, ja ne ovat kreikkalaisia
+     numeroita keraialla (αʹ βʹ), ei pisteellä (käyttäjän päätös). Literatassa ei ole kreikkaa; merkit tulevat varafontista. */
+  .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); list-style: none; counter-reset: kohta; }
+  /* grid ottaa li:ltä list-item-näytön, joten list-item-laskuri ei kasva: oma laskuri */
+  .tavoite li { display: grid; grid-template-columns: 1.4em 1fr; counter-increment: kohta; }
+  .tavoite li::before { content: counter(kohta, lower-greek) "\0374"; }
+  .tavoite li + li { margin-top: .6em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
   h2 {
