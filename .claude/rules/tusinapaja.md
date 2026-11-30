@@ -249,6 +249,10 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
 - Lämpötilavalinnassa AVULIAAN merkki on sulamerkki eli hävinnyt hiutale (`g-sula`, viivat sakaroiden väleissä), ei hiutale
   (käyttäjän päätös). Yläindeksissä se on 1,3-kertainen ja viiva paksumpi (`--sula-viiva`), jotta se erottuu RAAKAn renkaan
   veroisesti; suurennus transformilla, koska leveämpi merkki muuttaa nappien rivitystä. Tuotenimet ovat `--tuote`-sävyä.
+  Jos tuotenimi ei mahdu jommassakummassa napissa yhdelle riville, tuotenimet jäävät pois molemmista ja napit tiivistyvät
+  (`mahtuukoTuote`; käyttäjän päätös). Ei ensipaalutuksessa, jossa tuotenimi on napin nimi.
+- **Paalutuslomake** (käyttäjän päätös): otsakkeet *Sijainti* ja *Lempinimi* ilman sulkuselitteitä, koska hakukentän vihje ja
+  `TUSINASÄÄ 12 ·` -alku kertovat saman. OSM-maininta näkyy himmeänä (`--tuote`).
 - Leipäteksti IBM Plex Sans ja etusivun esimerkkinäkymä Source Sans 3 isännöitynä itse (`vendor/`, Fontsource, OFL,
   latin-osajoukko), tummassa teemassa pohja `#0c0d0e` ja teksti `#b9bec3` kuten mallissa.
 
