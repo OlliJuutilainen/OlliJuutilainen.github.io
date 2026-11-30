@@ -13682,8 +13682,28 @@
         // Runo alkaa säelaskun alusta (Kantelettaressa joka runo).
         if (runo || n.getAttribute('type') === 'poem') { kohdista(); lonnrot.length = 0; rivit.length = 0; saeN = 0; }
         const oma = [...n.children].some(c => ln(c) === 'head') ? syv + 1 : syv;
-        let eka = true;
+        // Kantelettaren runo: kun jokaisen lg-parin välissä on sivunvaihto (pb), lg on painetun sivun osa eikä säkeistö, ja
+        // sivun yli jatkuva säkeistö yhdeksi kappaleeksi. Runossa, jossa on säkeistöjä saman sivun sisällä, lg:t jäävät.
+        const tyyppi = n.getAttribute('type') || '';
+        let jatkuu = false;
+        if (tyyppi === 'poem' && !o.skvr) {
+          const parit = [];
+          let lg = false, pb = false;
+          for (const c of n.children) { if (ln(c) === 'lg') { if (lg) parit.push(pb); lg = true; pb = false; } else if (ln(c) === 'pb') pb = true; }
+          jatkuu = parit.length > 0 && parit.every(Boolean);
+        }
+        let eka = true, edLg = null;
+        const sivuAlku = el.lastElementChild;
         for (const c of n.children) {
+          if (jatkuu && ln(c) === 'lg') {
+            const ennen = el.lastElementChild;
+            lohko(c, oma);
+            const uusi = el.lastElementChild;
+            if (edLg && ennen === edLg && uusi !== ennen && uusi.tagName === 'P') { edLg.append(document.createElement('br'), ...uusi.childNodes); uusi.remove(); }
+            else if (uusi !== ennen) edLg = uusi;
+            eka = false;
+            continue;
+          }
           // Runon otsikkokappale (Ensimäinen Runo.): koko Kalevalassa ##, yhdessä runossa otsikon merkit.
           if (runo && eka && ln(c) === 'p' && c.getElementsByTagNameNS('*', 'emph').length) {
             eka = false;
@@ -13699,6 +13719,14 @@
           }
           if (!/^(pb|fw|milestone)$/.test(ln(c))) eka = false;
           lohko(c, oma);
+        }
+        // Kantelettaren sivu (div type=page, Alkulause): sivun ensimmäinen ja viimeinen lohko merkitään sivun yli jatkuvan
+        // kappaleen yhdistämistä varten (sivujatko()).
+        if (tyyppi === 'page' && !o.skvr) {
+          const alku = sivuAlku ? sivuAlku.nextElementSibling : el.firstElementChild, loppu = el.lastElementChild;
+          const tei = [...n.children].filter(c => !/^(pb|fw|milestone|figure|graphic)$/.test(ln(c)));
+          if (alku && tei.length && ln(tei[0]) === 'p') alku.dataset.sivuAlku = '1';
+          if (loppu && loppu !== sivuAlku && tei.length && ln(tei[tei.length - 1]) === 'p') loppu.dataset.sivuLoppu = '1';
         }
         return;
       }
@@ -13772,6 +13800,29 @@
     }
     [...body.children].forEach(c => lohko(c, 0));
     kohdista();
+    // Sivun viimeinen kappale jatkuu seuraavan sivun ensimmäiseen, kun se ei pääty virkkeen loppuun tai seuraava alkaa pienellä
+    // (Kau- | niimmat): yhteen, ja rivin lopun tavuviiva pois, kun seuraava alkaa pienellä.
+    // Sama kappale voi jatkua usean sivun yli: yhdistetty kappale tarkistetaan uudelleen.
+    for (let p = el.firstElementChild; p;) {
+      const s = p.nextElementSibling;
+      if (!p.dataset.sivuLoppu || p.tagName !== 'P' || !s || s.tagName !== 'P' || !s.dataset.sivuAlku) { p = s; continue; }
+      const a = rivi(p.textContent), b = rivi(s.textContent);
+      if (!a || !b || (/[.!?:;”"»…)\]]$/.test(a) && !/^\p{Ll}/u.test(b))) { p = s; continue; }
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let viim = null;
+      for (let x = w.nextNode(); x; x = w.nextNode()) if (rivi(x.nodeValue)) viim = x;
+      const tavu = viim && /\p{L}[-\u00ad]\s*$/u.test(viim.nodeValue) && /^\p{Ll}/u.test(b);
+      if (viim) viim.nodeValue = tavu ? viim.nodeValue.replace(/[-\u00ad]\s*$/, '') : viim.nodeValue.replace(/\s+$/, '') + ' ';
+      const e = s.firstChild;
+      if (e && e.nodeType === 3) e.nodeValue = e.nodeValue.replace(/^\s+/, '');
+      // Sivun yli jatkuva korostus (*Kantelehetta-* | *reksi*) yhdeksi.
+      const pl = p.lastChild, sf = s.firstChild;
+      if (tavu && pl && sf && pl.nodeType === 1 && sf.nodeType === 1 && pl.tagName === sf.tagName && /^(EM|STRONG)$/.test(pl.tagName)) { pl.append(...sf.childNodes); sf.remove(); }
+      p.append(...s.childNodes);
+      if (s.dataset.sivuLoppu) p.dataset.sivuLoppu = '1'; else delete p.dataset.sivuLoppu;
+      s.remove();
+    }
+    el.querySelectorAll('[data-sivu-alku], [data-sivu-loppu]').forEach(x => { delete x.dataset.sivuAlku; delete x.dataset.sivuLoppu; });
     if (o.skvr) el.querySelectorAll('span[data-tikari]').forEach(s => {
       let x = s;
       while (x && !x.nextSibling && x.parentNode && x.parentNode !== el && x.parentNode.nodeName !== 'P') x = x.parentNode;
