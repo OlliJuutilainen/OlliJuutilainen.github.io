@@ -8970,6 +8970,19 @@
       if (loppu && loppu.nodeType === 3) { const m = /[\s,;:]+$/.exec(loppu.data); if (m) { loppu.data = loppu.data.slice(0, -m[0].length); e.after(m[0]); } }
       if (!rivi(e.textContent) && !e.querySelector('br')) e.replaceWith(...e.childNodes);
     });
+    // Sanan sisällä alkava tai päättyvä korostus (J<em>udges</em>: Wordin muotoiluvirhe) koko sanaan. Alaviitteen merkki
+    // (XLUINVIITEhd1X) ei ole sana.
+    el.querySelectorAll('strong, em').forEach(e => {
+      const ed = e.previousSibling, a = e.firstChild, j = e.nextSibling, b = e.lastChild;
+      if (ed && ed.nodeType === 3 && a && a.nodeType === 3 && /^\p{L}/u.test(a.data) && !/XLUINVIITE\w+X$/.test(ed.data) && !/^XLUINVIITE/.test(a.data)) {
+        const m = /\p{L}+$/u.exec(ed.data);
+        if (m) { ed.data = ed.data.slice(0, -m[0].length); a.data = m[0] + a.data; }
+      }
+      if (j && j.nodeType === 3 && b && b.nodeType === 3 && /\p{L}$/u.test(b.data) && !/^XLUINVIITE/.test(j.data) && !/XLUINVIITE\w+X$/.test(b.data)) {
+        const m = /^\p{L}+/u.exec(j.data);
+        if (m) { j.data = j.data.slice(m[0].length); b.data += m[0]; }
+      }
+    });
     // Vierekkäiset samat korostukset yhdeksi (André and Another v.</em> <em>France).
     [...el.querySelectorAll('strong, em')].reverse().forEach(e => {
       const v = e.nextSibling, n = v && v.nodeType === 3 && !v.data.trim() ? v.nextSibling : v;
@@ -9095,6 +9108,11 @@
       tulos.appendChild(p);
     }
     tulos.querySelectorAll(OTSIKOT).forEach(h => h.querySelectorAll('strong, em').forEach(b => b.replaceWith(...b.childNodes)));
+    // Otsikkotaso ilman hyppyä: luvussa (##), jossa ei ole I.-osioita (###), A.-kohdat (####) nousevat osioiksi (Banković).
+    let luku = [];
+    const tasaa = () => { if (luku.some(h => h.tagName === 'H4') && !luku.some(h => h.tagName === 'H3')) luku.forEach(h => { const u = document.createElement('h3'); u.append(...h.childNodes); h.replaceWith(u); }); luku = []; };
+    [...tulos.querySelectorAll('h2, h3, h4')].forEach(h => { if (h.tagName === 'H2') tasaa(); else luku.push(h); });
+    tasaa();
     tulos.querySelectorAll('p, li').forEach(p => { if (!rivi(p.textContent) && !p.querySelector('br')) p.remove(); });
     kkLinkit(tulos, /^https?:\/\/([a-z0-9-]+\.)*hudoc\.echr\.coe\.int\//i);
     if (kkSanoja(tulos) < 100) return null;
