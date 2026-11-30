@@ -234,7 +234,7 @@
      (käyttäjän päätös): yläkärjen hiutale on 12 % kiteen leveydestä yläreunan alla, kiertonapin kuusikulmion yläreuna 47 px
      sen yläpuolella. Marginaali sulautuu otsikkorivin 22 px:n alamarginaaliin, joten se on kokonaisväli. Kide on
      palstan levyinen 380 px:iin asti, joten 12 % palstasta on enintään 45,6 px. */
-  .stage{ position:relative; width:100%; max-width:380px; aspect-ratio:1; margin:calc(75px - min(12%, 45.6px)) auto 0 }
+  .stage{ position:relative; width:100%; max-width:380px; aspect-ratio:1; margin:calc(-20px - min(12%, 45.6px)) auto 0 }   /* kide uhmaa aurinkoa: kierron yläkautta kulkeva nimi käy logon kohdalla, ja logo häipyy kierron ajaksi (käyttäjän päätös) */
   .stage[hidden]{ display:none }
   .stage svg.arms{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
   .arm{ stroke:var(--dim); stroke-width:.5 }
@@ -337,7 +337,7 @@
   @media (hover:hover){
     .kierto:hover .reuna, #stage:has(.slot.kysytty:hover) .kehys .reuna{ stroke-opacity:1 }
   }
-  .kierto .suunta{ fill:none; stroke:var(--muted); pointer-events:none }   /* viivan paksuus SUUNTA.viiva */
+  .kierto .suunta{ fill:none; stroke:var(--muted); stroke-linecap:round; stroke-linejoin:round; pointer-events:none }   /* viivan paksuus SUUNTA.viiva */
   .kierto .suunta .karki{ fill:var(--muted); stroke:none }
   .kierto .suunta .osuma{ stroke:transparent; stroke-width:6 }
   .kierto.esilla .suunta .osuma{ pointer-events:visibleStroke }   /* nuoli on osa nappia: osoitus näyttää vihjeen, napautus kiertää */
@@ -448,6 +448,16 @@
   .foot{ margin:30px 0 0; text-align:center; color:var(--muted); opacity:.6; font-size:11px; font-weight:300; letter-spacing:.14em }
   [hidden]{ display:none !important }
   @media (prefers-reduced-motion: reduce){ .slot, .slot svg{ transition:none } }
+  /* Paneelissa logo keskellä ja otsikot sen yläpuolella; etusivulla logo anfangina vasemmalla (käyttäjän päätös). */
+  .top:not(.eka){ flex-direction:column; align-items:center; gap:12px; margin-bottom:0 }   /* väli kiteeseen tulee kiteen ylämarginaalista */
+  .top:not(.eka) .quote{ position:static; order:-1; height:auto; padding:0; justify-content:center; text-align:center }
+  .top:not(.eka) .quote .q1, .top:not(.eka) .quote .q2{ padding-left:0 !important }
+  .top:not(.eka) .logoBox{ margin-top:0 }
+  .top{ z-index:2; pointer-events:none }   /* logo ja avain kiteen päällä, muu otsikkoalue päästää napautukset kiteelle */
+  .top a, .top button{ pointer-events:auto }
+  .logoBox{ transition:opacity 1.1s ease-in-out, translate 1.2s cubic-bezier(.2, .1, .8, .9) }
+  body.pyorii .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .4s ease-out }
+  body.avainLiikkuu .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .35s ease-out }   /* aurinko pois avaimen tieltä */
 </style>
 </head>
 <body>
@@ -575,7 +585,8 @@ const API_BASE = (window.TUSINASAA_API_BASE || 'https://tusinasaa-worker.ollijuu
 /* Peitto kuten oma-tusinasaa.html:ssä: FMI:n ennuste ja met.no:n nowcast kattavat nämä. */
 const COUNTRIES = 'fi,se,no,dk,ax';
 const PREFIX = 'TUSINASÄÄ 12 · ';
-const MAX_PYLVAAT = 6;
+const MAX_PYLVAAT = 3;
+const MUISTI_MAX = 12 - MAX_PYLVAAT;   // piilomuisti: 12 viimeksi käytettyä paikkaa kiteen salot mukaan lukien (käyttäjän päätös)
 /* Hallintalinkki (t, k, w) talteen tälle laitteelle; kopio viimeksi tallennetusta salatusta paketista, koska KV:n
    muutos voi näkyä muualle viiveellä ja sivu ei saa näyttää vanhaa tilaa heti tallennuksen jälkeen. */
 const PANEELI_KEY = 'tusinasaa.paneeli';
@@ -624,7 +635,8 @@ const salkoKuva = (() => {
   const VAS = 53.1 * 32 / LEVEYS, OIK = 49.9 * 32 / LEVEYS, RO = 6.2, RI = RO - 1.3 * 2 / s3;
   const puoli = r => [[16 + r, yh], [16 + r / 2, yh - r * s3 / 2], [16 - r / 2, yh - r * s3 / 2], [16 - r, yh]];
   const jalka = 'M' + [...puoli(RO), ...puoli(RI).reverse()].map(([x, y]) => f2(x) + ' ' + f2(y)).join('L') + 'Z' +
-    [12, 40, 64].flatMap(a => [a, 180 - a]).map(a => wedge(16, yh, a, RO + .55, RO + 2.9, .8)).join('') +
+    [24, 54].flatMap(a => [a, 180 - a]).map(a => { const [x0, y0] = pt(16, yh, a, RO + .55), [x1, y1] = pt(16, yh, a, RO + 2.9), [dx, dy] = pt(0, 0, a + 90, .25);
+      return `M${f2(x0 + dx)} ${f2(y0 + dy)}L${f2(x1 + dx)} ${f2(y1 + dy)}L${f2(x1 - dx)} ${f2(y1 - dy)}L${f2(x0 - dx)} ${f2(y0 - dy)}Z`; }).join('') +   // säteet 2 + 2 ohutta suoraa viivaa (käyttäjän päätös)
     `M${f2(16 - VAS)} ${f2(yh)}H${f2(16 + OIK)}V${f2(yh + .8)}H${f2(16 - VAS)}Z`;
   const varsi = `M${f2(16 - P / 2)} ${lovi}H${f2(16 + P / 2)}V${f2(yh - RO * s3 / 2 + .5)}H${f2(16 - P / 2)}Z`;
   const polku = luokka => `<path class="${luokka}" fill="currentColor" d="${osat(luokka).slice(0, 14).join('') + varsi}"/>`;
@@ -769,7 +781,7 @@ async function pura(iv, ct, kb = keyBytes){
 let creds = null;   // { t, k, w }
 let uid = 0;
 /* avainLz: profiilin avain-kenttä (salkosutkautus salattuna kirjoitusavaimesta johdetulla avaimella), lause: sama purettuna. */
-const state = { slots: [], active: null, lampo: 'raaka', melting: null, kysy: null, poistuAuki: false, confirmClear: false, confirmLeave: false, avainLz: null, lause: null, muutettu: 0 };
+const state = { muisti: [], slots: [], active: null, lampo: 'raaka', melting: null, kysy: null, poistuAuki: false, confirmClear: false, confirmLeave: false, avainLz: null, lause: null, muutettu: 0 };
 const nameOf = p => {
   const t = typeof p.title === 'string' ? p.title.trim() : '';
   return t.startsWith(PREFIX) ? t.slice(PREFIX.length) : (t || 'SÄÄSALKO');
@@ -793,6 +805,16 @@ function fromProfile(obj){
     if (i === obj.valittu) state.active = s.id;
   });
   if (!state.active && state.slots.length) state.active = state.slots[0].id;
+  state.muisti = (Array.isArray(obj?.muisti) ? obj.muisti : []).filter(p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon));
+  /* Kuuden salon ajan profiili (käyttäjän päätös): valittu ja kaksi seuraavaa paalutusjärjestyksessä jäävät kiteeseen, muut
+     muistin kärkeen; mitään ei poisteta. Tallentuu seuraavan muutoksen mukana; siihen asti siirto toistuu samana. */
+  if (state.slots.length > MAX_PYLVAAT){
+    const i0 = state.slots.findIndex(x => x.id === state.active), kiertyy = [...state.slots.slice(i0), ...state.slots.slice(0, i0)];
+    const pois = new Set(kiertyy.slice(MAX_PYLVAAT).map(x => x.id));
+    state.muisti = [...state.slots.filter(x => pois.has(x.id)).map(x => x.p), ...state.muisti];
+    state.slots = state.slots.filter(x => !pois.has(x.id));
+  }
+  state.muisti = state.muisti.slice(0, MUISTI_MAX);
   state.lampo = obj?.lampo === 'tuntuu' ? 'avulias' : 'raaka';
   const lz = obj?.avain;
   state.avainLz = lz && typeof lz.iv === 'string' && typeof lz.ct === 'string' ? { iv: lz.iv, ct: lz.ct } : null;
@@ -806,6 +828,7 @@ function toProfile(){
     muutettu: Date.now()
   };
   if (state.lampo === 'avulias') obj.lampo = 'tuntuu';
+  if (state.muisti.length) obj.muisti = state.muisti;
   if (state.avainLz) obj.avain = state.avainLz;
   return obj;
 }
@@ -918,7 +941,7 @@ async function luoProfiili(){
    ensimmäisen välissä. Valinta kiertää kidettä kuin pyörää: kärjet liikkuvat kehää pitkin samaan suuntaan. Kärkien
    kuviot ovat pystyakselin suhteen symmetrisiä (KUVIOT, kärkien määrän mukaan: KEHA-indeksit alakärjestä myötäpäivään). */
 const KEHA = [270, 210, 150, 90, 30, -30];   // ala, vasen ala, vasen ylä, ylä, oikea ylä, oikea ala (asteina)
-const KUVIOT = [[], [3], [0, 3], [0, 2, 4], [0, 2, 3, 4], [0, 1, 2, 4, 5], [0, 1, 2, 3, 4, 5]];
+const KUVIOT = [[], [0], [0, 4], [0, 4, 2]];   // yhdellä salolla vapaa paikka oikealla ylhäällä (käyttäjän päätös), joten järjestys kulkee vastapäivään: muuten toisen salon paalutus kiertäisi kärjet ristiin   // kokeilu: keskus alhaalla, vapaat paikat yläkulmissa, ylhäällä keskellä ei koskaan paikkaa
 const SADE = 38, KARKI = .72;   // kärkien etäisyys keskeltä (% kiteestä) ja sakaran pituus siitä
 const stage = $('stage');
 const kidePaikka = (a, r = SADE) => [50 + r * Math.cos(rad(a)), 50 - r * Math.sin(rad(a))];
@@ -952,12 +975,13 @@ function kierra(liikkeet, valmis = () => {}){
     liikkeet.forEach(([el, , b]) => asetaKulma(el, b)); stage.style.removeProperty('--siirto'); valmis(); return;
   }
   const kulma = Math.max(...liikkeet.map(([, a, b]) => Math.abs(b - a))), kesto = 2400 * Math.sqrt(kulma / 180);
+  clearTimeout(kierra.aurinko); document.body.classList.add('pyorii');   // aurinko häipyy kierron ajaksi (käyttäjän päätös)
   stage.style.setProperty('--siirto', Math.round(kesto) + 'ms');   // väri ja koko kierron tahdissa (.slot)
   const alku = performance.now();
   const askel = nyt => {
     const p = Math.min(1, (nyt - alku) / kesto), e = KIERTO(p);
     liikkeet.forEach(([el, a, b]) => asetaKulma(el, a + (b - a) * e));
-    if (p < 1) kiertoRaf = requestAnimationFrame(askel); else { stage.style.removeProperty('--siirto'); valmis(); }
+    if (p < 1) kiertoRaf = requestAnimationFrame(askel); else { stage.style.removeProperty('--siirto'); valmis(); kierra.aurinko = setTimeout(() => document.body.classList.remove('pyorii'), 750); /* aurinko hetki sen jälkeen, kun keskuksen nimi on tullut (0,25 s + 0,4 s) */ }
   };
   kiertoRaf = requestAnimationFrame(askel);
 }
@@ -1053,7 +1077,23 @@ function renderPanel(){
   paivitaLogo();
   pinoaValinnat();
   mahtuukoTuote();
+  asetaVaisto();
 }
+/* Väistö (käyttäjän päätös): kun kiteessä on vain yksi salko (vapaa paikka oikealla ylhäällä), aurinko liukuu kiteen tyhjään
+   vasempaan yläkärkeen paaluta-paikan peilikuvaksi; otsikko pysyy keskellä. Salkosutkautuksen ajaksi aurinko on vasemmassa
+   yläkulmassa etusivun kohdalla, koska yläkärjessä se jäisi avaimen ja kentän tielle; siirto tehdään, kun aurinko on piilossa
+   (avainLiikkuu). CSS translate eikä transform, jotta logon sivunvaihtoanimaatio ei sotkeudu; paikka lasketaan asettelusta
+   (offset-mitat eivät sisällä translatea). */
+function asetaVaisto(heti){
+  const logo = $('logo'), top = document.querySelector('.top');
+  if (heti){ logo.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { logo.style.transition = ''; })); }
+  if (sivu !== 'paneeli' || $('ui').hidden || state.slots.length !== 1 || top.classList.contains('eka')){ logo.style.translate = ''; return; }
+  if (!nakyma.hidden){ logo.style.translate = `${(-logo.offsetLeft).toFixed(1)}px ${(4.69 - logo.offsetTop).toFixed(1)}px`; return; }
+  const T = top.getBoundingClientRect(), S = stage.getBoundingClientRect(), W = S.width;
+  const kx = S.left - T.left + (50 - SADE * Math.cos(Math.PI / 6)) / 100 * W, ky = S.top - T.top + (50 - SADE * .5) / 100 * W;   // vasen yläkärki .top-koordinaateissa
+  logo.style.translate = `${(kx - logo.offsetLeft - logo.offsetWidth / 2).toFixed(1)}px ${(ky - logo.offsetTop - logo.offsetHeight / 2).toFixed(1)}px`;
+}
+addEventListener('resize', () => asetaVaisto());
 
 /* Kiteen alamarginaali on Salkoni-kuvan alaosan ja 6 px:n verran. Reunan salon sulaessa (ei ensipaalutuksessa eikä valitun
    sulaessa) keskussalko häipyy (Salkoni-kuva, valitun hiutale ja sakara, otsakerivi), ja marginaali pienenee niin, että
@@ -1158,13 +1198,13 @@ $('kierto').addEventListener('pointerenter', sijoitaVihje);
    Pituus (käyttäjän päätös): kuusikulmion säteen suuntaiset sivut jatkettuina ovat kuvitteelliset suorat (yläkärjessä pystysuorat,
    kuusikulmion sisäsäteen 13 cos 30° päässä napin keskeltä). Kärjen huippu on täsmälleen omalla suorallaan eikä yli, ja häntä
    jää omastaan kärkipuolen lisäpituuden verran vajaaksi (uloin kohta on tylpän pään ulkonurkka). */
-const SUUNTA = { kulma: 137.5, R: 23, lisa: 1.4, karki: 3.1, leveys: 1.8, viiva: 1.1 };   // sisäkulma (°); kulman etäisyys napin keskeltä, kärkipuolen lisäpituus, kärjen pituus ja puolileveys, viivan paksuus (px)
+const SUUNTA = { kulma: 137.5, R: 26, lisa: 2.2, karki: 5.6, leveys: 3.2, viiva: 2.2, koko: 1.55 };   // isompi ja tukevampi (käyttäjän päätös); koko: hännän pituuden kerroin; sisäkulma (°); kulman etäisyys napin keskeltä, kärkipuolen lisäpituus, kärjen pituus ja puolileveys, viivan paksuus (px)
 const SUUNTA_R = SUUNTA.R;
 $('kierto').querySelector('.suunta').style.strokeWidth = SUUNTA.viiva;
 function suuntaNuoli(a, s){
   const { karki, leveys } = SUUNTA, P = (x, y) => f2(x) + ' ' + f2(y), k = 180 - SUUNTA.kulma / 2;   // sivun suunta kulmasta
   const kallistus = rad(90 - SUUNTA.kulma / 2), linja = 13 * Math.cos(rad(30));
-  const sivu = linja / Math.cos(kallistus) - SUUNTA.lisa;   // hännän pituus kulmasta
+  const sivu = SUUNTA.koko * linja / Math.cos(kallistus) - SUUNTA.lisa;   // hännän pituus kulmasta
   const kulma = [SUUNTA_R * Math.cos(rad(a)), -SUUNTA_R * Math.sin(rad(a))];
   const suunta = d => [Math.cos(rad(a + d * k)), -Math.sin(rad(a + d * k))];   // sivu kulmasta poispäin
   const [hx, hy] = suunta(s), [tx, ty] = suunta(-s);
@@ -1213,7 +1253,8 @@ $('clear').addEventListener('click', e => {
   if (id === 'poistuAuki'){ state.poistuAuki = !state.poistuAuki; renderPanel(); $('poistuAuki').focus(); }
   if (id === 'clearAsk'){ state.confirmClear = true; renderPanel(); }
   if (id === 'leaveAsk'){ state.confirmLeave = true; renderPanel(); }
-  if (id === 'clearNo'){ state.confirmClear = false; state.confirmLeave = false; renderPanel(); }
+  /* Kumpi tahansa vastaus supistaa koko POISTU-osion (käyttäjän päätös); kyllä tekee sen omassa haarassaan. */
+  if (id === 'clearNo'){ state.confirmClear = false; state.confirmLeave = false; state.poistuAuki = false; renderPanel(); }
   if (id === 'leaveYes') jataPaalupaikka();
   if (id === 'clearYes'){
     state.slots = []; state.active = null; state.melting = null; state.confirmClear = false; state.poistuAuki = false;
@@ -1274,9 +1315,10 @@ function renderMelt(){
       <h3>${icon('sula')}Sulana: ${esc(nameOf(s.p))}</h3>
       <div class="field"><span class="flabel">Lempinimi</span><div class="titleRow"><span class="titlePrefix">TUSINASÄÄ 12 ·</span><input id="t2" type="text" maxlength="145" value="${esc(nameOf(s.p))}" aria-label="Lempinimi"></div></div>
       <div class="field"><span class="note">Paikka: ${esc(placeOf(s.p))}</span> <button class="link note" type="button" id="move">vaihda paikka</button><div id="moveBox" hidden>${hakuKentta()}</div></div>
-      <div class="actions"><button class="btn" type="button" id="freeze">Jäädytä</button><button class="link" type="button" id="remove">Kaada salko</button><button class="link" type="button" id="cancel">Peru</button><span class="meltMsg" id="meltMsg" role="status"></span></div>`;
+      <div class="actions"><button class="btn" type="button" id="freeze">OK</button><button class="link" type="button" id="remove">kaada salko</button><button class="link" type="button" id="cancel">peru</button><span class="meltMsg" id="meltMsg" role="status"></span></div>`;
   }
   $('t2').addEventListener('input', () => { $('t2').dataset.auto = '0'; });
+  if (state.melting === 'uusi') naytaMuisti();
 }
 
 function meltMsg(text, kind){ const el = $('meltMsg'); if (el){ el.textContent = text || ''; el.className = 'meltMsg' + (kind ? ' ' + kind : ''); } }
@@ -1294,10 +1336,10 @@ function parseCoordinates(text){
   return { lat, lon };
 }
 
-function showResults(places){
+function showResults(places, vihje = 'Valitse oikea paikka:'){
   const ul = $('r2');
   ul.replaceChildren();
-  if (places.length > 1){ const h = document.createElement('li'); h.className = 'hint'; h.textContent = 'Valitse oikea paikka:'; ul.append(h); }
+  if (places.length > 1 || places.muisti){ const h = document.createElement('li'); h.className = 'hint'; h.textContent = vihje; ul.append(h); }
   for (const place of places){
     const li = document.createElement('li');
     const label = document.createElement('label');
@@ -1365,6 +1407,14 @@ async function hae(q){
   }
 }
 
+/* Piilomuisti (käyttäjän päätös): muistin paikat valintanappeina hakutulosten paikalla, viimeksi käytetty ensin. */
+function naytaMuisti(){
+  if (!state.muisti.length || !$('r2')) return;
+  const lista = state.muisti.map((p, i) => ({ lat: p.lat, lon: p.lon, name: nameOf(p), rest: placeOf(p), muisti: i }));
+  lista.muisti = true;
+  showResults(lista, 'Muistista:');
+}
+const muistiin = p => { state.muisti = [p, ...state.muisti].slice(0, MUISTI_MAX); };
 async function choose(place){
   const ul = $('r2');
   ul.querySelectorAll('label').forEach(l => l.classList.toggle('valittu', l === place.label));
@@ -1375,6 +1425,9 @@ async function choose(place){
   const seq = ++haku.seq;
   haku.valinta = null; haku.tarkistus = true;
   const t2 = $('t2');
+  if (place.muisti !== undefined){   // muistin paikka on jo tarkistettu, ja sillä on oma nimensä
+    haku.tarkistus = false; haku.valinta = place; t2.value = place.name; t2.dataset.auto = '1'; hakuTila(''); meltMsg(''); return;
+  }
   if (state.melting === 'uusi' && place.name && (!t2.value.trim() || t2.dataset.auto === '1')){
     t2.value = place.name.toLocaleUpperCase('fi-FI'); t2.dataset.auto = '1';
   }
@@ -1437,7 +1490,7 @@ $('melt').addEventListener('click', async e => {
     $('vaihdaValinta').hidden = true;
   }
   if (id === 'cancel'){ state.melting = null; renderPanel(); }
-  if (id === 'move'){ $('moveBox').hidden = false; $('move').hidden = true; $('q2').focus(); }
+  if (id === 'move'){ $('moveBox').hidden = false; $('move').hidden = true; naytaMuisti(); if (!state.muisti.length) $('q2').focus(); }
   if (id === 'freeze'){
     const s = state.slots.find(x => x.id === state.melting);
     const nm = lempinimi();
@@ -1449,11 +1502,16 @@ $('melt').addEventListener('click', async e => {
       uusi = v.paikka;
     }
     const p = { ...s.p, title: (PREFIX + nm).slice(0, 160) };
-    if (uusi){ p.lat = uusi.lat; p.lon = uusi.lon; p.paikka = paikanSelite(uusi); delete p.z; }
+    if (uusi){
+      muistiin(s.p);
+      if (uusi.muisti !== undefined){ const m = state.muisti.splice(uusi.muisti + 1, 1)[0]; p.lat = m.lat; p.lon = m.lon; p.paikka = m.paikka; if (m.z !== undefined) p.z = m.z; else delete p.z; }
+      else { p.lat = uusi.lat; p.lon = uusi.lon; p.paikka = paikanSelite(uusi); delete p.z; }
+    }
     s.p = p;
     state.melting = null; tallenna(); renderPanel();
   }
   if (id === 'remove'){
+    muistiin(state.slots.find(x => x.id === state.melting).p);
     state.slots = state.slots.filter(x => x.id !== state.melting);
     if (state.active === state.melting) state.active = state.slots[0]?.id || null;
     state.melting = null; tallenna(); renderPanel();
@@ -1465,7 +1523,8 @@ $('melt').addEventListener('click', async e => {
     if (!nm){ meltMsg('Anna lempinimi.', 'err'); $('t2').focus(); return; }
     if (state.slots.length >= MAX_PYLVAAT) return;
     const pl = v.paikka;
-    const s = { id: 'p' + (++uid), p: { lat: pl.lat, lon: pl.lon, title: (PREFIX + nm).slice(0, 160), paikka: paikanSelite(pl) } };
+    const s = { id: 'p' + (++uid), p: { lat: pl.lat, lon: pl.lon, title: (PREFIX + nm).slice(0, 160), paikka: pl.muisti !== undefined ? state.muisti[pl.muisti].paikka : paikanSelite(pl) } };
+    if (pl.muisti !== undefined) state.muisti.splice(pl.muisti, 1);
     const ennen = { slots: state.slots, active: state.active };
     state.slots = [...state.slots, s]; state.active = s.id;
     if (creds){ state.melting = null; tallenna(); renderPanel(); return; }
@@ -1491,7 +1550,19 @@ $('melt').addEventListener('click', async e => {
    palaava (paneeli laitteella) aloittaa paneelista ja pääsee etusivulle logosta. Palaavan etusivulla paalutuskehotuksen
    tilalla on nappi takaisin paneeliin, ja logo vie sinne, jos salko on pystyssä. Näkymä on historiassa, jotta Takaisin palaa edelliseen näkymään. --- */
 let sivu = 'paneeli';
+/* Logo liukuu paikasta toiseen (paneelissa keskellä, etusivulla vasemmalla), ja muu sisältö ilmestyy vasta sen jälkeen. */
+const LOGO_SIIRTO = 1200;   // lähes tasainen nopeus, päät vain hiukan pehmeät (käyttäjän toive)
+function siirraLogo(ennen){
+  const logo = $('logo'), nyt = logo.getBoundingClientRect();
+  const dx = ennen.x - nyt.left, dy = ennen.y - (nyt.top + scrollY);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+  logo.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: LOGO_SIIRTO, easing: 'cubic-bezier(.2, .1, .8, .9)' });
+  [$('quote'), $('toptext'), $('etusivu'), $('paneeli')].filter(e => !e.hidden)
+    .forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: LOGO_SIIRTO + 300, fill: 'backwards', easing: 'ease-out' } /* pieni malttihetki pysähtymisen jälkeen */));
+}
 function naytaSivu(s, uusi){
+  const vanha = naytaSivu.alussa ? sivu : null; naytaSivu.alussa = true;
+  const lr = $('logo').getBoundingClientRect(), ennen = { x: lr.left, y: lr.top + scrollY };
   sivu = s === 'etusivu' ? 'etusivu' : 'paneeli';
   const etu = sivu === 'etusivu', palaava = !!creds;
   $('etusivu').hidden = !etu;
@@ -1506,6 +1577,8 @@ function naytaSivu(s, uusi){
   if (etu) alignCredit(); else { pinoaValinnat(); piirraKierto(); asetaSulaPaikka(); mahtuukoTuote(); }   // piilossa piirretty valintarivi mitataan vasta näkyvänä
   if (uusi){ history.pushState({ sivu }, '', location.href); window.scrollTo(0, 0); }
   paivitaLogo();
+  asetaVaisto(true);   // sivua vaihdettaessa väistö heti, liukuminen tulee logon siirtymästä
+  if (vanha && vanha !== sivu) siirraLogo(ennen);
 }
 /* Logo vie paneelista etusivulle ja etusivulta paneeliin, mutta etusivulla vain, kun laitteen paneelissa on salko
    pystyssä: ensipaalutukseen ei pääse logosta, joten silloin logo ei ole linkki (käyttäjän päätös). Kutsutaan, kun
@@ -1659,7 +1732,17 @@ function avainTila(text, kind){ const el = $('avainTila'); el.textContent = text
    kaskadissa transitio voittaa animaation, ja väri lakkaisi seuraamasta liikettä. aria-expanded vaihdetaan muutos-kutsussa
    ennen loppumittausta, koska se vaikuttaa väriin: muuten sulku päättyisi avoimen tilan väriin ja hyppäisi lopuksi
    lepoväriin. Vähennetyllä liikkeellä vain paikka vaihtuu. */
-const SIIRTYMA = { kesto: 420 }, siirtymaKayra = KIERTO;
+/* Rauhallinen kuten logon siirtymä (käyttäjän päätös): 1,2 s lähes tasaisella nopeudella, ja muu näkymä tulee esiin vasta
+   0,3 s:n tauon jälkeen. */
+const bezier = (x1, y1, x2, y2) => t => {
+  let u = t;
+  for (let i = 0; i < 8; i++){
+    const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u ** 2 * x2 + u ** 3 - t, dx = 3 * (1 - u) ** 2 * x1 + 6 * u * (1 - u) * (x2 - x1) + 3 * u ** 2 * (1 - x2);
+    if (Math.abs(dx) < 1e-6) break; u = Math.min(1, Math.max(0, u - x / dx));
+  }
+  return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3;
+};
+const SIIRTYMA = { kesto: 1200, tauko: 300, nimiTauko: 550 }, siirtymaKayra = bezier(.2, .1, .8, .9);
 const avainKoti = document.querySelector('.top');
 let avainAnimaatiot = [];
 const rgbOsat = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
@@ -1685,19 +1768,28 @@ function siirraAvain(kohde, muutos, esiin, myohemmin = []){
   const ajoitus = { duration: SIIRTYMA.kesto, easing: 'linear' };
   svg.style.transformOrigin = '0 0';
   avainAnimaatiot.push(svg.animate(liike, ajoitus), avainNappi.animate(vari, ajoitus),
-    ...esiin.filter(el => el && !el.hidden).map(el => el.animate(nakyvyys, ajoitus)),
+    ...esiin.filter(el => el && !el.hidden).map(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: SIIRTYMA.kesto + SIIRTYMA.tauko, easing: 'ease-out', fill: 'backwards' })),
     /* Avoimen näkymän nimi (SALKOSUTKAUTUS) syttyy vasta, kun avain on asettunut (käyttäjän päätös): alkaa 15 % liikkeen
        päättymisen jälkeen, koska liukuva jarrutus jatkuu silmälle loppuun asti, ja syttyy pehmeästi molemmista päistä
        (cubic-bezier(.6, 0, .4, 1): alussa näkyvyys nousee hyvin hitaasti, joten nimi ei pomppaa esiin; ease-out pomppasi). */
     ...myohemmin.filter(el => el && !el.hidden).map(el => el.animate([{ opacity: 0 }, { opacity: 1 }],
-      { duration: 400, delay: SIIRTYMA.kesto * 1.15, easing: 'cubic-bezier(.6, 0, .4, 1)', fill: 'backwards' })));
+      { duration: 450, delay: SIIRTYMA.kesto + SIIRTYMA.nimiTauko, easing: 'ease-out', fill: 'backwards' })));   // kepeä syttyminen (käyttäjän päätös)
 }
 /* Avatessa ensin paalupaikka häipyy (AVAUS_HAIVYTYS ms), ja avain lähtee liikkeelle vasta AVAUS_TAUKO ms myöhemmin
    (käyttäjän päätös). Häivytyksen ja tauon aikana uusi napautus ei tee mitään. */
-const AVAUS_HAIVYTYS = 200, AVAUS_TAUKO = 110;
+const AVAUS_HAIVYTYS = 350, AVAUS_TAUKO = 250;
 let avausHaivytys = null;
+/* Aurinko häipyy avaimen tieltä ja palaa, kun avain ja näkymä ovat asettuneet. */
+const ASETTUNUT = () => SIIRTYMA.kesto + SIIRTYMA.nimiTauko;   // aurinko syttyy samaan aikaan ja samalla käyrällä kuin SALKOSUTKAUTUS-nimi (avatessa) tai paalupaikka (sulkiessa)
+let aurinkoAjastin = 0, sulkuKesken = false;
+function aurinkoPois(){ clearTimeout(aurinkoAjastin); document.body.classList.add('avainLiikkuu'); }
+/* Avatessa aurinko syttyy kepeästi nimen kanssa (0,45 s), sulkiessa rauhallisemmin (0,7 s; käyttäjän päätös). */
+function aurinkoTakaisin(viive, kepea){ clearTimeout(aurinkoAjastin); aurinkoAjastin = setTimeout(() => {
+  const l = $('logo'); l.style.transition = kepea ? 'opacity .45s ease-out' : 'opacity .7s cubic-bezier(.6, 0, .4, 1)'; document.body.classList.remove('avainLiikkuu');
+  aurinkoAjastin = setTimeout(() => { l.style.transition = ''; }, 750); }, viive); }
 function avaaNakyma(kohdista){
-  if (avausHaivytys) return;
+  if (avausHaivytys || sulkuKesken) return;
+  aurinkoPois();
   const pois = [...document.querySelectorAll('main > :not(#avainNakyma):not(.foot)')].filter(el => el.getClientRects().length);
   const jatka = () => {
     siirraAvain($('avainPaikka'), () => {
@@ -1706,7 +1798,9 @@ function avaaNakyma(kohdista){
       avainNappi.setAttribute('aria-expanded', 'true');
       (avausHaivytys || []).forEach(a => a.cancel());   // piilossa nyt; sulkiessa näkymä palaa täysin näkyvänä
       avausHaivytys = null;
+      asetaVaisto(true);
     }, [$('avainLomake')], [$('avainNimi')]);
+    aurinkoTakaisin(ASETTUNUT(), true);
     kentta.value = lauseValein(state.lause);
     $('arvo').hidden = !creds;          // lauseen voi kiinnittää vain olemassa olevaan paneeliin
     avainTila(''); vahvistus = null;
@@ -1718,11 +1812,20 @@ function avaaNakyma(kohdista){
   avausHaivytys[0].finished.then(() => setTimeout(jatka, AVAUS_TAUKO), () => {});
 }
 function suljeNakyma(){
-  siirraAvain(avainKoti, () => {
-    document.querySelector('main').classList.remove('avainAuki');
-    nakyma.hidden = true;
-    avainNappi.setAttribute('aria-expanded', 'false');
-  }, [$('etusivu'), $('paneeli')]);
+  if (sulkuKesken) return;
+  const siirra = () => {
+    sulkuKesken = false;
+    siirraAvain(avainKoti, () => {
+      document.querySelector('main').classList.remove('avainAuki');
+      nakyma.hidden = true;
+      avainNappi.setAttribute('aria-expanded', 'false');
+      asetaVaisto(true);
+    }, [$('etusivu'), $('paneeli')]);
+    aurinkoTakaisin(ASETTUNUT());
+  };
+  if (sivu === 'etusivu' || matchMedia('(prefers-reduced-motion: reduce)').matches) return siirra();
+  aurinkoPois(); sulkuKesken = true;
+  setTimeout(siirra, AVAUS_HAIVYTYS + AVAUS_TAUKO);   // ensin aurinko pois, sitten avain liikkeelle
   $('avainOhje').hidden = true;
   $('avainInfo').setAttribute('aria-expanded', 'false');
 }

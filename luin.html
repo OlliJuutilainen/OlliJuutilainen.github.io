@@ -351,12 +351,11 @@
   .lisaa.uusi { margin-top: 12px; }
   .lisaa svg.sanasto { width: 1.2em; height: 1.067em; margin-left: .2em; vertical-align: -.128em; }
   /* Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella, merkki kuten
-     IK_SANASTO (lambda musteella, linssi ruosteella). Alleviivaus kulkee sanan alta lambdan alle, ei linssin alle:
-     alleviivatun osan sitova sanaväli (&nbsp;) on levennetty lambdan oikeaan jalkaan asti (.2em rako + .64em), ja merkki
-     vedetään sen päälle (-.64em = lambdan oikea jalka x 15.6 viewBoxin 3.6–26.1 leveydestä 1.2em). */
+     IK_SANASTO (lambda musteella, linssi ruosteella). Alleviivaus kulkee sanan alta lambdaan asti, ei sen alle: väli on
+     alleviivatun osan sitova sanaväli (&nbsp;, levennetty), ei merkin marginaali. */
   .lisaa a.sk-rivi { text-decoration: none; }
-  .lisaa a.sk-rivi .sk-sana { text-decoration: underline; word-spacing: .84em; }
-  .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: -.64em; }
+  .lisaa a.sk-rivi .sk-sana { text-decoration: underline; word-spacing: .2em; }
+  .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: 0; }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */

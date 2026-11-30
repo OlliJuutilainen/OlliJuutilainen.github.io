@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuottaa android/scripts/keickwalk-kuvake.js; älä muokkaa käsin. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.1719"
+        android:scaleY="2.1719"
+        android:translateX="30.2498"
+        android:translateY="29.2398">
+        <path
+            android:pathData="M3.61 17.38V10.725A7.325 7.325 0 0 1 18.26 10.725V17.38"
+            android:strokeColor="@color/kuvake_muste"
+            android:strokeWidth="1.2" />
+        <path
+            android:fillColor="@color/kuvake_turkoosi"
+            android:pathData="M0.99,17.38A2.62,2.62 0 1,1 6.23,17.38A2.62,2.62 0 1,1 0.99,17.38ZM15.64,17.38A2.62,2.62 0 1,1 20.88,17.38A2.62,2.62 0 1,1 15.64,17.38Z" />
+    </group>
+</vector>
