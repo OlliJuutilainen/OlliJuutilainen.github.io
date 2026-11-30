@@ -10748,6 +10748,16 @@
     const runko = document.querySelector('td.entry-content-right'), h1 = document.querySelector('h1.entry-title');
     if (!runko || !h1) return null;
     const el = runko.cloneNode(true);
+    // Kuvan alla oleva h6 on kuvateksti (Spontaneity: levyn kansi, valokuvat): kursiivikappaleeksi, ei otsikoksi. Sisäkkäinen
+    // korostus pois (kursiivin sisällä Markdownin *…* sulkeutuisi kesken); viitemerkki jää.
+    el.querySelectorAll('h6').forEach(h => {
+      const ed = h.previousElementSibling;
+      if (!ed || !(ed.matches('figure, img') || ed.querySelector('img'))) return;
+      h.querySelectorAll('i, em, b, strong').forEach(x => x.replaceWith(...x.childNodes));
+      const p = document.createElement('p'), em = document.createElement('em');
+      while (h.firstChild) em.appendChild(h.firstChild);
+      p.appendChild(em); h.replaceWith(p);
+    });
     el.querySelectorAll('script, style, img, h5, a[name^="_ftn"]:not([href]), a[href^="#_ftnref"]:empty').forEach(x => x.remove());
     // Viitteet: viimeisen viivan jälkeiset numerolla alkavat kappaleet (jatkokappaleineen).
     const viivat = [...el.querySelectorAll('hr')];
