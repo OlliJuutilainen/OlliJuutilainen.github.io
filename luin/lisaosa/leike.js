@@ -7919,7 +7919,7 @@
      li#footnote-N, merkit a[role=doc-noteref], hakemistoankkurit a#IndexMarkerN). Sisällys contents.xhtml (p.TOC-* a), nimiö
      ja lisenssi copyright.xhtml (Attribution should include: Tekijä, *Nimi*. Paikka: Kustantaja, vuosi, DOI). www.openbookpublishers.com
      (kirjan sivu ja vanha htmlreader) on Vercelin tarkistuksen takana eikä pilvikontista mitattavissa. Koko kirja sisällyksen
-     järjestyksessä (KK_RAJA), pois sisällys, hakemisto ja kuvaluettelo; osat (partI.xhtml, PART I …) lukuina ja niiden luvut
+     järjestyksessä (KK_RAJA), pois sisällys, hakemisto ja kuvaluettelo; osat (partI.xhtml, PART I …, section role=doc-part) lukuina ja niiden luvut
      osioina, muut sivut (johdanto, coda, kirjallisuus, filmografia) lukuina. Luvun ©-rivi pois; toimitetussa kirjassa luvun
      tekijä kappaleeksi otsikon alle. Lukijan navigaatio (Buy, Translate, Donate), nuolet ja evästeilmoitus ovat #mainwinin
      ulkopuolella. Lahjoituslinkki, ei mainoksia (RAHOITUS). Mitattu 17.11.2026. */
@@ -7984,14 +7984,20 @@
         maar.push(maaritelma(tunnus, t));
       });
       k.querySelectorAll('[role="doc-endnotes"], section[epub\\:type="endnotes"], hr[class*="HorizontalRule"]').forEach(y => y.remove());
-      // Luvun ©-rivi: toimitetussa kirjassa luvun tekijä kappaleeksi.
+      // Luvun ©-rivi: toimitetussa kirjassa luvun tekijä kappaleeksi, ellei luvulla ole omaa tekijäriviä (p.author-name), jolloin
+      // nimet olisivat kahdesti (©-rivillä usein lyhennettyinä: H-Y. Liu, K. C. Lauta & …).
       let lukutekija = '';
+      const omaTekija = [...k.querySelectorAll('p.author-name')].some(p => rivi(p.textContent));
       k.querySelectorAll('p.doi').forEach(p => {
         const t = /©\s*\d{4}\s+(.+?),\s*CC\b/.exec(rivi(p.textContent));
         const n = t ? rivi(t[1]).replace(/ and /g, ' & ') : '';
-        if (n && n !== tekija && n !== toimittaja) lukutekija = rivi(t[1]);
+        if (n && n !== tekija && n !== toimittaja && !omaTekija) lukutekija = rivi(t[1]);
         p.remove();
       });
+      // Osan sivu (Sec1.xhtml: section role=doc-part, nimi kappaleena p.heading0 I. History, Concepts, and Norms): nimi otsikoksi.
+      const osanSivu = k.querySelector('section[role="doc-part"], section[epub\\:type~="part"]');
+      const osanNimi = osanSivu && !osanSivu.querySelector(OTSIKOT) && osanSivu.querySelector('p.heading0');
+      if (osanNimi) { const h = document.createElement('h1'); h.append(...osanNimi.childNodes); osanNimi.replaceWith(h); }
       // Otsikon rivinvaihto on taitto (Classifying Global<br/>Catastrophic Risks); kaksoispiste on lähteessä, kun se kuuluu otsikkoon.
       k.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => { h.querySelectorAll('br').forEach(b => b.replaceWith(' ')); h.textContent = rivi(h.textContent); });
       // InDesignin näkymättömät asettelutaulukot (kuvaruudukot) soluiksi, muut taulukot ruudukoksi; yläindeksien luokat pois
@@ -8002,9 +8008,10 @@
       kkLinkit(k, /^https?:\/\/books\.openbookpublishers\.com\//i);
       if (!kkSanoja(k)) return;
       luettu++;
-      const onOsa = /^part/i.test(x.t) || /^part\s+[ivxlc\d]+\b/i.test(x.nimi);
+      const onOsa = /^part/i.test(x.t) || /^part\s+[ivxlc\d]+\b/i.test(x.nimi) || !!osanSivu;
       if (onOsa) osa = true;
-      else if (!/^ch/i.test(x.t)) osa = false;
+      // Numeroitu luku kuuluu osaan tiedoston nimestä riippumatta (antologian 23. luku on tiedostossa bibliography.xhtml).
+      else if (!/^ch/i.test(x.t) && !/^\d+\.\s/.test(x.nimi)) osa = false;
       const syv = valitut.length === 1 ? 1 : onOsa || !osa ? 1 : 2;
       kkSiirra(k, syv);
       const h = k.querySelector(OTSIKOT);
