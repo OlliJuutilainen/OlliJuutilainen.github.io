@@ -17716,11 +17716,12 @@
      kirjeet) TEI:stä tehtynä HTML:nä /text/<tunnus>/ (article.sheet: section.session = luentokerta, h2 luennon nimi). Merkinnät ovat
      omia elementtejä: toimittajan huomautus e-a (sivulla tähti ja ponnahdus; tekstikriittinen e-a.crit), tekijän alaviite note-f,
      käsikirjoituksen reunamerkinnät note-l, note-r, note-x (oikealla kuten note-r), note-t, note-b, note-sup, note-sub ja note-title,
-     Bogen-numero .sheet-num, poisto del ja toimittajan korjaama s, lisäys ins, peruttu poisto re-ins, latinalainen kirjaimisto font,
-     alleviivaus u. Yleinen leikkaus valutti huomautukset kappaleiden keskelle tekstinä (note-x, e-a) ja otti poistetut sanat
-     lisättyjen viereen. Lukuteksti kuten sivun oletusnäkymässä (Änderungen pois): del ja s pois (re-insin suorat lapset jäävät),
-     ins tekstiksi, lyhenteen täydennys Phil[osophie] ilman hakasulkeita ja välimerkki ˖ pois (sivun skripti tekee saman), q ilman
-     lainausmerkkejä (sivulla quotes: none), u ja em kursiiviksi, font tekstiksi, €TeX€ (ka-tex) tekstikaavaksi. Huomautukset
+     Bogen-numero .sheet-num, poisto del, korvattu teksti s (perässä korvaava ins), lisäys ins (toimittajan data-by="hg"), peruttu
+     poisto re-ins, latinalainen kirjaimisto font, alleviivaus u. Yleinen leikkaus valutti huomautukset kappaleiden keskelle tekstinä
+     (note-x, e-a) ja otti poistetut sanat lisättyjen viereen ilman merkintää. Teksti kuten sivun Änderungen-näkymässä (oletuksena
+     pois; käyttäjän päätös näyttää muutoskerros kuten HKB:ssä): del ja s ~~yliviivauksiksi~~, ins ⸂…⸃:ksi, toimittajan lisäys
+     [hakasulkeisiin], re-ins tekstiksi (schMuutokset); poistetun kohdan huomautukset mukana. Lyhenteen täydennys Phil[osophie]
+     ilman hakasulkeita ja välimerkki ˖ pois (sivun skripti tekee saman), q ilman lainausmerkkejä (sivulla quotes: none), u ja em kursiiviksi, font tekstiksi, €TeX€ (ka-tex) tekstikaavaksi. Huomautukset
      alaviitteiksi: tekijän alaviite sellaisenaan, käsikirjoituksen reunamerkintä paikkansa nimellä (*Am rechten Rand:*), painetun
      laitoksen toimittajan alaviite tämän nimellä (note-f data-by KFA: *K. F. A. Schelling:*), toimittajan
      huomautus *Hg.:* ja lemma, kun sitä edeltää meta-merkki (lemma on meta-merkin ja huomautuksen välinen teksti kuten sivun
@@ -17744,6 +17745,29 @@
   const SCH_HUOM = 'e-a, note-f, note-l, note-r, note-x, note-t, note-b, note-sub, note-sup, note-title';
   // Lemma lyhyeksi: pitkästä alku ja loppu.
   const schLemma = s => { const w = rivi(s).split(' '); return w.length > 14 ? w.slice(0, 5).join(' ') + ' … ' + w.slice(-5).join(' ') : rivi(s); };
+  /* Muutoskerros kuten sivun Änderungen-näkymässä ja HKB:ssä: poisto (del) ja korvattu teksti (s, jota seuraa korvaava ins)
+     ~~yliviivaukseksi~~ (kirjeYliviivaus), lisäys ⸂…⸃:ksi, toimittajan lisäys (ins data-by="hg") ja Sämmtliche Werkeistä täydennetty
+     (ins data-from) [hakasulkeisiin]. Yliviivauksen sisäinen yliviivaus puretaan, ja vierekkäiset yhdistetään, koska ~~a~~~~b~~
+     ei ole md.js:lle kaksi yliviivausta. Lisäysmerkkien reunojen välilyönnit merkkien ulkopuolelle. */
+  function schMuutokset(el) {
+    el.querySelectorAll(':is(del, s) :is(del, s)').forEach(x => x.replaceWith(...x.childNodes));
+    el.querySelectorAll('s').forEach(x => { const d = document.createElement('del'); d.append(...x.childNodes); x.replaceWith(d); });
+    el.querySelectorAll('del').forEach(d => {
+      if (!d.parentNode) return;
+      for (let se = d.nextSibling; se && se.nodeName === 'DEL'; se = d.nextSibling) { d.append(...se.childNodes); se.remove(); }
+    });
+    kirjeYliviivaus(el);
+    [...el.querySelectorAll('ins')].reverse().forEach(x => {
+      const t = x.textContent;
+      if (!t.trim()) { x.replaceWith(...x.childNodes); return; }
+      const [a, l] = x.getAttribute('data-by') === 'hg' || x.hasAttribute('data-from') ? ['[', ']'] : ['⸂', '⸃'];
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), tekstit = [];
+      for (let n = w.nextNode(); n; n = w.nextNode()) tekstit.push(n);
+      tekstit[0].nodeValue = tekstit[0].nodeValue.replace(/^\s+/, '');
+      tekstit[tekstit.length - 1].nodeValue = tekstit[tekstit.length - 1].nodeValue.replace(/\s+$/, '');
+      x.replaceWith(/^\s/.test(t) ? ' ' : '', a, ...x.childNodes, l, /\s$/.test(t) ? ' ' : '');
+    });
+  }
   function schTeksti(artikkeli, swRyhma) {
     const el = artikkeli.cloneNode(true), D = el.ownerDocument;
     el.querySelectorAll('aside.citebox, script, style, img, span.annotation, #__tip__, .__tip__').forEach(x => x.remove());
@@ -17767,10 +17791,10 @@
       });
       t.replaceWith(f);
     });
-    // Lukuteksti.
+    // Muutoskerros näkyviin (käyttäjän päätös): poisto ja korvattu sana yliviivattuina, lisäys ⸂…⸃ (alla schMuutokset). Peruttu
+    // poisto (re-ins) jää tekstiksi kuten sivun lukutekstissä.
     el.querySelectorAll('re-ins > del, re-ins > s').forEach(x => x.replaceWith(...x.childNodes));
-    el.querySelectorAll('del, s').forEach(x => x.remove());
-    el.querySelectorAll('ins, re-ins, paste-in, c-low, c-mid, drop-cap, small-caps, time, font, q, col-black, col-blue, col-brown, col-red').forEach(x => x.replaceWith(...x.childNodes));
+    el.querySelectorAll('re-ins, paste-in, c-low, c-mid, drop-cap, small-caps, time, font, q, col-black, col-blue, col-brown, col-red').forEach(x => x.replaceWith(...x.childNodes));
     el.querySelectorAll('space').forEach(x => x.replaceWith(' '));
     el.querySelectorAll('u, i').forEach(x => { const e = document.createElement('em'); e.append(...x.childNodes); x.replaceWith(e); });
     el.querySelectorAll('b').forEach(x => { const e = document.createElement('strong'); e.append(...x.childNodes); x.replaceWith(e); });
@@ -17802,11 +17826,12 @@
     let kerays = null;
     const w2 = D.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeType === 1 && n.matches(SCH_HUOM) && !n.matches('e-a') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     for (let n = w2.nextNode(); n; n = w2.nextNode()) {
-      if (n.nodeType === 3) { if (kerays !== null && !(n.parentElement && n.parentElement.closest('e-a, span.sch-sivu'))) kerays += n.nodeValue; continue; }
+      if (n.nodeType === 3) { if (kerays !== null && !(n.parentElement && n.parentElement.closest('e-a, span.sch-sivu, del, s'))) kerays += n.nodeValue; continue; }
       if (n.tagName === 'META') { kerays = ''; continue; }
       if (n.tagName === 'E-A' && !n.parentElement.closest('e-a')) { if (kerays !== null && rivi(kerays)) lemmat.set(n, schLemma(kerays)); kerays = null; }
     }
     el.querySelectorAll('meta').forEach(x => x.remove());
+    schMuutokset(el);
     // Huomautukset alaviitteiksi, sisimmät ensin.
     const maar = [], huomautukset = [...el.querySelectorAll(SCH_HUOM)];
     const nrot = new Map(huomautukset.map((n, i) => [n, i + 1]));
