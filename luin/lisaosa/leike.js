@@ -10839,7 +10839,7 @@
      on Wordin span- ja b-kääreissä; aikajanat Wordin taulukoita (DATE, EVENT); kuvat figure.wp-caption kuvateksteineen tekstin
      lomassa; alussa viittaus- ja tekijätietolaatikko (taulukko, linkki Citation & Credits -sivulle). Readability jätti aikajanat
      raa'aksi HTML:ksi (Tullia d'Aragona 436 jäännettä, Shepherd 462), kuvatekstit tekstin väliin ja sisällysluettelon otsikot
-     numerovaroituksin. Sisällysluettelo, kuvat kuvateksteineen ja tietolaatikko pois, taulukot ruudukoiksi (ojsTaulukko),
+     numerovaroituksin. Sisällysluettelo ja tietolaatikko pois, kuvat linkeiksi ja kuvatekstit kursiiviksi (yhteinen kuvasääntö), taulukot ruudukoiksi (ojsTaulukko),
      otsikot pelkäksi tekstiksi ja tasoiksi numeroinnin mukaan (1. → luku, 1.1 → osio, numeroton → kohta). Tekijä DC.creatorista
      (Project Vox Team; tekijät ovat Credits-sivulla). Cavendishin, Conwayn ja Shepherdin sivuilta puuttuu osio 1.1 (myös sivun
      omasta sisällysluettelosta), joten md.js varoittaa numeroinnista; otsikoita ei numeroida uudelleen. Ei mainoksia eikä lahjoituspyyntöä (Duke). Mitattu 18.11.2026. */
@@ -10848,7 +10848,11 @@
     const valikko = document.querySelector('#page_menu'), runko = document.querySelector('.entry-content');
     if (!valikko || !runko || !valikko.querySelector('a[data-vox-section]')) return null;
     const el = runko.cloneNode(true);
-    el.querySelectorAll('#page_menu, figure, .wp-caption, .gallery, img, script, style, iframe, .so-widget-sow-image').forEach(x => x.remove());
+    el.querySelectorAll('#page_menu, .gallery, script, style, iframe, .so-widget-sow-image').forEach(x => x.remove());
+    // Kuva kuvateksteineen (figure.wp-caption: muotokuvat, nimiösivut; Biography- ja Images-luvut käsittelevät niitä) jää
+    // yhteiselle kuvasäännölle: kuva linkiksi, kuvateksti kursiiviksi. Kuvaton figure, muu kuvatekstilaatikko ja muut kuvat pois.
+    el.querySelectorAll('figure').forEach(f => { if (!f.querySelector('img')) f.remove(); });
+    el.querySelectorAll('.wp-caption, img').forEach(x => { if (el.contains(x) && !x.closest('figure')) x.remove(); });
     el.querySelectorAll('table').forEach(t => { if (t.querySelector('a[href*="/credits"]') && kkSanoja(t) < 40) t.remove(); });
     el.querySelectorAll('table').forEach(t => { const d = document.createElement('div'); t.replaceWith(d); d.appendChild(t); ojsTaulukko(t); });
     el.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
