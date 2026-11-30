@@ -1783,9 +1783,10 @@ let avausHaivytys = null;
 const ASETTUNUT = () => SIIRTYMA.kesto + SIIRTYMA.nimiTauko;   // aurinko syttyy samaan aikaan ja samalla käyrällä kuin SALKOSUTKAUTUS-nimi (avatessa) tai paalupaikka (sulkiessa)
 let aurinkoAjastin = 0, sulkuKesken = false;
 function aurinkoPois(){ clearTimeout(aurinkoAjastin); document.body.classList.add('avainLiikkuu'); }
-function aurinkoTakaisin(viive){ clearTimeout(aurinkoAjastin); aurinkoAjastin = setTimeout(() => {
-  const l = $('logo'); l.style.transition = 'opacity .45s ease-out'; document.body.classList.remove('avainLiikkuu');
-  aurinkoAjastin = setTimeout(() => { l.style.transition = ''; }, 500); }, viive); }
+/* Avatessa aurinko syttyy kepeästi nimen kanssa (0,45 s), sulkiessa rauhallisemmin (0,7 s; käyttäjän päätös). */
+function aurinkoTakaisin(viive, kepea){ clearTimeout(aurinkoAjastin); aurinkoAjastin = setTimeout(() => {
+  const l = $('logo'); l.style.transition = kepea ? 'opacity .45s ease-out' : 'opacity .7s cubic-bezier(.6, 0, .4, 1)'; document.body.classList.remove('avainLiikkuu');
+  aurinkoAjastin = setTimeout(() => { l.style.transition = ''; }, 750); }, viive); }
 function avaaNakyma(kohdista){
   if (avausHaivytys || sulkuKesken) return;
   aurinkoPois();
@@ -1799,7 +1800,7 @@ function avaaNakyma(kohdista){
       avausHaivytys = null;
       asetaVaisto(true);
     }, [$('avainLomake')], [$('avainNimi')]);
-    aurinkoTakaisin(ASETTUNUT());
+    aurinkoTakaisin(ASETTUNUT(), true);
     kentta.value = lauseValein(state.lause);
     $('arvo').hidden = !creds;          // lauseen voi kiinnittää vain olemassa olevaan paneeliin
     avainTila(''); vahvistus = null;
