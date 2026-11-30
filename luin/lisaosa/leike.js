@@ -122,6 +122,14 @@
   // Sovitteet: sivut, joiden rakenne tunnetaan ja joilta Readability karsii sisältöä. Stanford Encyclopedia of
   // Philosophy (myös peilit): Readability valitsee pelkän #main-textin, jolloin johdanto, bibliografia ja
   // muut lähteet putoavat pois, ja otsikon, jonka tunnisteessa on sana meta (#ExpeMeta), se poistaa.
+  // SEP:n viitteen vuosi on ensijulkaisu (käyttäjän päätös): etukentän julkaistu = #pubinfo:n First published, vaikka md.js
+  // lukee otsikkolohkon julkaisuriviltä luetuksi versioksi myöhäisimmän päiväyksen (substantive revision). → '2010-05-20' tai ''
+  function sepJulkaistu() {
+    const t = rivi(document.getElementById('pubinfo') && document.getElementById('pubinfo').textContent);
+    const m = /First published\s+(?:[A-Za-z]{3},?\s+)?([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/.exec(t);
+    const kk = m && ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[1].toLowerCase()) + 1;
+    return kk ? m[3] + '-' + String(kk).padStart(2, '0') + '-' + m[2].padStart(2, '0') : '';
+  }
   // Academic Tools ja Related Entries ovat sivuston navigointia.
   function sovite() {
     if (document.getElementById('aueditable') && document.getElementById('main-text') && document.getElementById('preamble')) {
@@ -17691,7 +17699,11 @@
     const epKustantaja = rivi((/\(([^()]+)\)$/.exec(epTeksti) || [])[1] || '');
     const epPaikka = rivi(epTeksti.replace(/\([^()]+\)$/, ''));
     const pid = document.querySelector('aside a[href^="https://hdl.handle.net/"]');
-    return { html: irrota([R.el]).innerHTML, otsikko, alaotsikko: R.alaotsikko, tekija, tyyppi: 'kaunokirjallinen',
+    // Lähdepainos: digitoinnin pohjana ollut painos (source/bibliographicCitation: editionTitle ja alkusivu spage), Luinin Lähde-osioon.
+    const lahto = mt('source')[0];
+    const lpMt = n => lahto ? rivi((lahto.getElementsByTagNameNS('*', n)[0] || {}).textContent) : '';
+    const lahdepainos = lpMt('editionTitle') ? lpMt('editionTitle').replace(/\.$/, '') + (/^\d+$/.test(lpMt('spage')) ? ', s. ' + lpMt('spage') : '') + '.' : '';
+    return { html: irrota([R.el]).innerHTML, otsikko, alaotsikko: R.alaotsikko, tekija, tyyppi: 'kaunokirjallinen', lahdepainos,
       teos: lahdeTeos && tgRunko(lahdeTeos) !== tgRunko(otsikko) ? lahdeTeos : '', julkaistu: vuosi, sivusto: TG_NIMI,
       paikka: /^[^\d]{2,60}$/.test(epPaikka) ? epPaikka : '', kustantaja: epKustantaja,
       vakiosivut: R.vakiosivut, kohdat: R.kohtia ? 'yläindeksit' : '', lahde: pid ? pid.getAttribute('href') : osoite,
@@ -20860,7 +20872,7 @@
     kentta('laji', blogi && blogi.laji);
     kentta('suomentaja', blogi && blogi.suomentaja);
     kentta('sivusto', blogi ? blogi.sivusto : artikkeli && artikkeli.siteName);
-    kentta('julkaistu', blogi ? blogi.julkaistu : artikkeli && artikkeli.publishedTime);
+    kentta('julkaistu', blogi ? blogi.julkaistu : sovitin === 'sep' ? sepJulkaistu() || artikkeli && artikkeli.publishedTime : artikkeli && artikkeli.publishedTime);
     kentta('paikka', blogi && blogi.paikka);
     kentta('kustantaja', blogi && blogi.kustantaja);
     kentta('doi', blogi && blogi.doi);
@@ -20877,6 +20889,7 @@
     if (!polku && !sep && !(blogi && blogi.eiPolkua)) try { polku = murupolku(otsikko); } catch (e) { polku = ''; }
     kentta('polku', polku);
     kentta('alkuteksti', blogi && blogi.alkuteksti);
+    kentta('lähdepainos', blogi && blogi.lahdepainos);
     let oikeus = null;
     try { oikeus = blogi && blogi.oikeus || oikeudet(); } catch (e) { oikeus = null; }
     if (oikeus) { kentta('oikeudet', oikeus.teksti); kentta('oikeudet-lähde', oikeus.lahde); }

@@ -190,7 +190,8 @@ const ilmanPaivaa = s => String(s || '').replace(/^leikattu: .*$/m, '');
   tulos('englanninkielinen sivu: kirjat ilman kielivalintaa', t.nakyy && !t.kieletNakyy && t.kirjat.startsWith('1* 2 '), t.kirjat);
   tulos('englanninkielinen sivu: muistettu kielivalinta ei muuta leikettä', ilmanPaivaa(t.md) === ilmanPaivaa(ve));
 
-  // 8. Poimi lukimeen kirjoilla 2 ja 3 kahdella kielellä: Luinissa otsikko ja väliotsikot.
+  // 8. Poimi lukimeen kirjoilla 2 ja 3 kahdella kielellä: Luinissa otsikko ja väliotsikot. Kirjat ovat lomitetussa tekstissä
+  // osioita (h3), jotta jokainen alkaa uudelta sivulta (lomitetunLuvut()), joten ne haetaan kummaltakin tasolta.
   await avaa(GR1);
   await kieli('molemmat'); await valmis();
   await kirja('2'); await kirja('3'); await kirja('1'); await valmis();
@@ -199,9 +200,9 @@ const ilmanPaivaa = s => String(s || '').replace(/^leikattu: .*$/m, '');
   const luin = await uusi;
   await luin.waitForURL(/luin\.html#id=/, { timeout: 30000 });
   await luin.waitForSelector('#lukija:not([hidden]) h1', { timeout: 30000 });
-  const L = await luin.evaluate(() => ({ h1: document.querySelector('#lukija h1').textContent, h2: [...document.querySelectorAll('#lukija h2')].map(h => h.textContent).join(' | '),
+  const L = await luin.evaluate(() => ({ h1: document.querySelector('#lukija h1').textContent, kirjat: [...document.querySelectorAll('#lukija h2, #lukija h3')].map(h => h.textContent).join(' | '),
     kaannoksia: document.querySelectorAll('#lukija blockquote.kaannos').length }));
-  tulos('Luinissa Πολιτεία Βʹ, Γʹ, kaksi kirjaa, lomitettu', /Πολιτεία Βʹ, Γʹ/.test(L.h1) && /Βʹ.*Γʹ/.test(L.h2) && L.kaannoksia > 100, JSON.stringify(L));
+  tulos('Luinissa Πολιτεία Βʹ, Γʹ, kaksi kirjaa, lomitettu', /Πολιτεία Βʹ, Γʹ/.test(L.h1) && /Βʹ.*Γʹ/.test(L.kirjat) && L.kaannoksia > 100, JSON.stringify(L));
 
   // 9. Toinen kreikkalainen poiminta ei korvaa ensimmäistä (ennen 19.11.2026 molemmat saivat tunnuksen p-osio).
   await avaa(GR1);
