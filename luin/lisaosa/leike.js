@@ -1683,6 +1683,25 @@
     el.querySelectorAll('script, style, noscript, button, svg, img, figure, iframe').forEach(x => x.remove());
     // Wordin tyhjät viiteankkurit (<a href="#_ftnref1" name="_ftn1"></a>).
     el.querySelectorAll('a').forEach(a => { if (tyhja(a)) a.remove(); });
+    // Lihavoitu väliotsikko kappaleen alussa rivinvaihtojen edellä (Consciousness: <strong>The recent consciousness boom</strong>
+    // <b><br> </b><br> In the …) omaksi kappaleekseen, josta tulee alla väliotsikko; tyhjä lihavointi auki. Ennen otsikko jäi
+    // kappaleen alkuun jäänteineen (**…****\ **\).
+    el.querySelectorAll('b, strong').forEach(x => { if (!rivi(x.textContent) && !x.querySelector('img')) x.replaceWith(...x.childNodes); });
+    el.querySelectorAll('p').forEach(p => {
+      const alku = [];
+      let n = p.firstChild;
+      for (; n && !(n.nodeType === 1 && n.tagName === 'BR'); n = n.nextSibling) {
+        if (n.nodeType === 3 && !rivi(n.nodeValue)) { alku.push(n); continue; }
+        if (n.nodeType !== 1 || !/^(B|STRONG)$/.test(n.tagName)) return;
+        alku.push(n);
+      }
+      if (!n || !alku.some(x => rivi(x.textContent))) return;
+      for (; n && ((n.nodeType === 1 && n.tagName === 'BR') || (n.nodeType === 3 && !rivi(n.nodeValue))); n = n.nextSibling) alku.push(n);
+      if (!n) return;
+      const ots = document.createElement('p');
+      alku.forEach(x => (x.nodeType === 1 && x.tagName === 'BR') ? x.remove() : ots.appendChild(x));
+      p.before(ots);
+    });
     // Väliotsikot: kappale, jonka koko teksti on lihavoitu.
     el.querySelectorAll('p').forEach(p => {
       const t = rivi(p.textContent);
