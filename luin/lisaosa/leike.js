@@ -11896,8 +11896,8 @@
      Anmerkungen:-kappaleen (p.Anmerkungen) jälkeen, kuvat media-lohkoina kuvateksteineen, tekijä .all-author, päivä .datetime
      (16. Juni 2026), lisenssi .lizenz (CC BY-SA 4.0), sitaatti .zitation (… 22 (2026), H. 1, … DOI: …, Druckausgabe: S. 201-212).
      Readability antoi tekstin, mutta otsikon ilman avaavaa lainausmerkkiä ja sivuston nimen kanssa, viitteet linkkeinä (alaviitteitä
-     0), kuvatekstit ja kuvien oikeusrivit tekstin väliin eikä alaotsikkoa, lehteä eikä numeroa. Sovite: kuvat ja videot
-     kuvateksteineen pois, Anmerkungen-otsake, tyhjä ankkurikappale ja viiva pois, viitteet samanSivunViitteet():llä; etukenttään
+     0), kuvatekstit ja kuvien oikeusrivit tekstin väliin eikä alaotsikkoa, lehteä eikä numeroa. Sovite: kuvat kuvalinkeiksi ja videot
+     huomautuksiksi kuvateksteineen, Anmerkungen-otsake, tyhjä ankkurikappale ja viiva pois, viitteet samanSivunViitteet():llä; etukenttään
      tyyppi tieteellinen, alaotsikko, tekijät, teos, numero (vuosikerta:vihko sitaatista), julkaistu, sivut (Druckausgabe), DOI ja
      lisenssi. Ei mainoksia eikä lahjoituspyyntöä. Mitattu 18.11.2026. */
   const ZF_KUUKAUDET = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
@@ -11906,7 +11906,36 @@
     const runko = document.querySelector('.node--type-beitrag .field--name-body'), h1 = document.querySelector('h1.page-title');
     if (!runko || !h1) return null;
     const el = runko.cloneNode(true);
-    el.querySelectorAll('script, style, img, iframe, .media, figure, drupal-media, .caption').forEach(x => x.remove());
+    // Kuva (figure > .media > a.colorbox > img, figcaption) puhtaaksi figure-elementiksi, jonka yhteinen kuvasääntö tekee md-kuvaksi
+    // (osoitteena täysikokoinen kuva) ja kuvatekstiksi; video (oembed-iframe) Luinin huomautukseksi kuvatekstinsä kanssa.
+    el.querySelectorAll('figure').forEach(f => {
+      const i = f.querySelector('img'), kt = f.querySelector('figcaption'), a = i && i.closest('a[href]');
+      const teksti = kt && rivi(kt.textContent) ? kt.cloneNode(true) : null;
+      // Kuvatekstin korostukset auki: korostettu kuvateksti ei olisi kursiivina kuvateksti (Art brut).
+      if (teksti) teksti.querySelectorAll('br, em, i, strong, b').forEach(b => b.tagName === 'BR' ? b.replaceWith(' ') : b.replaceWith(...b.childNodes));
+      if (i) {
+        const u = document.createElement('figure'), k = document.createElement('img');
+        u.setAttribute('data-zf', '');
+        try { k.setAttribute('data-luin-kuva', new URL(a ? a.getAttribute('href') : i.getAttribute('src'), osoite).href); } catch (e) { return f.remove(); }
+        k.setAttribute('alt', rivi(i.getAttribute('alt')));
+        u.appendChild(k);
+        if (teksti) { const c = document.createElement('figcaption'); c.append(...teksti.childNodes); u.appendChild(c); }
+        return f.replaceWith(u);
+      }
+      if (!f.querySelector('iframe, video')) return f.remove();
+      const pala = [huomKappale('Video on lähteessä.')];
+      if (teksti) { const p = document.createElement('p'), em = document.createElement('em'); em.append(...teksti.childNodes); p.appendChild(em); pala.push(p); }
+      f.replaceWith(...pala);
+    });
+    el.querySelectorAll('script, style, img:not([data-luin-kuva]), iframe, .media, figure:not([data-zf]), drupal-media, .caption').forEach(x => x.remove());
+    el.querySelectorAll('figure[data-zf]').forEach(f => f.removeAttribute('data-zf'));
+    // Lukuotsikot ovat lähteessä kappaleita (p.KapitelUeberschrift, toimituksen lisäyksessä p.h2): otsikoiksi.
+    el.querySelectorAll('p.KapitelUeberschrift, p.h2').forEach(p => {
+      const h = document.createElement('h2'); h.append(...p.childNodes); h.querySelectorAll('br').forEach(b => b.replaceWith(' ')); h.normalize();
+      const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) t.nodeValue = t.nodeValue.replace(/\s{2,}/g, ' ');
+      p.replaceWith(h);
+    });
     el.querySelectorAll('p.Anmerkungen').forEach(x => x.remove());
     el.querySelectorAll('a#anm, a[name="anm"]').forEach(a => { const p = a.closest('p'); (p && !rivi(p.textContent) ? p : a).remove(); });
     const maar = samanSivunViitteet(el, 'zf');
@@ -11921,7 +11950,9 @@
     const pm = /(\d{1,2})\.\s*(\p{L}+)\s+(\d{4})/u.exec(rivi((document.querySelector('.datetime') || {}).textContent));
     const kk = pm ? ZF_KUUKAUDET.indexOf(pm[2].toLowerCase()) : -1;
     const liz = rivi((document.querySelector('.lizenz') || {}).textContent), cc = /CC\s+[A-Z-]+\s+\d\.\d/.exec(liz);
-    const tekijat = [...new Set([...document.querySelectorAll('.all-author')].map(x => rivi(x.textContent)).filter(Boolean))];
+    // Tekijät kukin omasta linkistään (.all-author .author > a); koko lohkon teksti liimasi nimet yhteen (Heiner Fangerau Volker Hess …).
+    let tekijat = [...new Set([...document.querySelectorAll('.all-author .author')].map(x => rivi((x.querySelector('a') || x).textContent)).filter(Boolean))];
+    if (!tekijat.length) tekijat = [...new Set([...document.querySelectorAll('.all-author')].map(x => rivi(x.textContent)).filter(Boolean))];
     return { html: irrota([el]).innerHTML, otsikko: rivi(h1.textContent), alaotsikko: rivi((document.querySelector('.untertitel') || {}).textContent),
       tyyppi: 'tieteellinen', tekija: kkLuettelo(tekijat), teos: 'Zeithistorische Forschungen', numero: vk ? vk[1] + ':' + vk[3] : '',
       sivut: sv ? sv[1].replace(/-/g, '–') : '', julkaistu: kk >= 0 ? pm[3] + '-' + String(kk + 1).padStart(2, '0') + '-' + pm[1].padStart(2, '0') : vk ? vk[2] : '',
