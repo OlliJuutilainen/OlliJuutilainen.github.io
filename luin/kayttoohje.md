@@ -239,7 +239,7 @@ Nimikkeen valikon HYLLYTYKSESSÄ ovat kellarin veivihyllystössä:
 - **Poimi pinoon** nostaa tekstin takaisin pinon kärkeen (pölyttyneen pinon pohjalle).
 - **Laita ö-mappiin** siirtää tekstin vielä syvemmälle (vahvistus *Laitetaanko mappiin ö?*, *Joo* tai *Öö ei*).
 - **Nosta käsikirjastoon**.
-- **Anna pölyyntyä** tai **Puhalla pölyt** ja **Poista**.
+- **Anna pölyyntyä** tai **Puhalla pölyt** ja **Poista**. Ö-mapissa ei ole pölykohtaa: sen tekstit ovat aina pölyisiä.
 
 Teksti palaa pinoon myös, jos se lähetetään uudelleen postihuilulla tai latomosta. Takaisin pinoon pääsee logosta tai vasemman alakulman linkistä *pino*. Oikeassa alakulmassa on linkki *ö-mappi*, kun siellä on jotain.
 
@@ -297,7 +297,7 @@ Käsikirjan HYLLYTYKSESSÄ ovat *Poimi pinoon*, *Laita ö-mappiin* ja *Irrota k�
 
 ### 4.7 Pöly
 
-*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy kellarin veivihyllystöön, ö-mappiin tai takaisin pinoon; se lähtee vain puhaltamalla (*Puhalla pölyt*) ja käsikirjastoon siirtyessä. Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
+*Anna pölyyntyä* himmentää nimikkeen hyvin haaleaksi. Pinossa pölyinen teksti painuu pohjalle, myös kellarista poimittuna. Pöly säilyy, kun teksti siirtyy pinon ja kellarin veivihyllystön välillä; se lähtee puhaltamalla (*Puhalla pölyt*) ja käsikirjastoon siirtyessä. Ö-mappiin laitettu teksti pölyyntyy aina itsestään, ja ö-mapista poimitulta pölyt puhaltuvat pois itsestään (ö-mapissa ei siksi ole pölykohtaa). Pöly ei vaikuta tusinaan eikä kellarin järjestykseen, ja se on vain tällä laitteella.
 
 ### 4.8 Poistaminen
 
