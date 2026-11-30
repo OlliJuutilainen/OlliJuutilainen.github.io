@@ -3637,7 +3637,8 @@
     el.querySelectorAll('span.tooltip, .anchor_lemma, span.pb_orig, span.pb_edition, [role="doc-pagebreak"], a.anchor, img[alt="tomt"]').forEach(x => x.remove());
     const viite = (x, html) => {
       const k = jasenna('<div>' + html + '</div>').body.firstChild;
-      k.querySelectorAll('span.tooltip').forEach(t => t.remove());
+      // Alaviitteen sisäinen sivunvaihto (troll|238|karl) pois kuten tekstistä.
+      k.querySelectorAll('span.tooltip, span.pb_orig, span.pb_edition, [role="doc-pagebreak"]').forEach(t => t.remove());
       const t = muunna(k.innerHTML, 'inlined').trim();
       if (!t) { x.remove(); return; }
       const tunnus = 'sls' + (++laskuri.n);
@@ -3740,7 +3741,11 @@
     kkTasoita(el);
     el.normalize();
     const osat = rivi(document.title).split(/\s+-\s+/);
-    return { html: irrota([el]).innerHTML, otsikko: otsikko || osat[0], tekija: SLS_TEKIJAT[sivu],
+    // Johdannon ja esipuheen kirjoittaja sivun sisällyksestä (#toc-text h1: Inledning <span class="writer">av Sebastian Köhler</span>):
+    // toimittaja eikä teoksen tekijä. Ilman merkintää tekijä sivuston mukaan.
+    const kirjoittaja = /^(introduction|foreword)$/.test(polku[3]) &&
+      (/^(?:av|by|kirjoittanut)\s+(\S.*)$/i.exec(rivi((document.querySelector('#toc-text h1 .writer') || {}).textContent)) || [])[1] || '';
+    return { html: irrota([el]).innerHTML, otsikko: otsikko || osat[0], tekija: kirjoittaja || SLS_TEKIJAT[sivu],
       teos: !kirja && kokoelma && kokoelma !== otsikko ? kokoelma : '', sivusto: SLS_EDITIOT[sivu],
       kustantaja: 'Svenska litteratursällskapet i Finland', lahde: kirja ? oma.replace(/\/text\/.*$/, '/title') : oma,
       maar, naytto: SLS_EDITIOT[sivu] + (sivuja > 1 ? ' (' + sivuja + ' tekstiä)' : '') };
