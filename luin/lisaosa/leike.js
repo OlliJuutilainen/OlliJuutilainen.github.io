@@ -8763,6 +8763,64 @@
   const FCL_OSASTO = { KB: "King's Bench Division", QB: "Queen's Bench Division", Ch: 'Chancery Division', Fam: 'Family Division',
     Admin: 'Administrative Court', Comm: 'Commercial Court', Pat: 'Patents Court', TCC: 'Technology and Construction Court',
     IPEC: 'Intellectual Property Enterprise Court', Admlty: 'Admiralty Court', SCCO: 'Senior Courts Costs Office', Mercantile: 'Mercantile Court' };
+  // Kansilehden tiedot tiiviiksi otsakelohkoksi tekstin alkuun: kokoonpano (before …, Before:), asianosaiset (UKSC:n nimirivi tai
+  // Between-taulukko rooleineen), muutoksenhaun kohde (On appeal from …), asianumero ja käsittelypäivät. Muu kansilehti jää pois
+  // (laji, numero ja päivä ovat etukentässä). Rivit sellaisinaan, myös versaalit: kirjainkoon arvaus vääristäisi nimiä (KC, LJ).
+  function fclKansi(otsake) {
+    const lapset = [...otsake.children];
+    const teksti = x => {
+      const k = x.cloneNode(true);
+      k.querySelectorAll('i, em').forEach(e => { if (/^v\.?$/.test(rivi(e.textContent))) e.replaceWith(' v '); });
+      k.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+      k.querySelectorAll('p, div').forEach(q => q.append('\n'));
+      return k.textContent.split('\n').map(rivi).filter(Boolean);
+    };
+    const rivit = [];
+    const lisaa = (nimi, arvo) => { if (!rivi(arvo)) return; const b = document.createElement('strong'); b.textContent = nimi + ':'; rivit.push([b, ' ' + rivi(arvo)]); };
+    // Kokoonpano: UKSC:n kappale before + nimet riveittäin, muualla Before: ja sitä seuraavat keskitetyt kappaleet viivaan asti.
+    let tuomarit = [];
+    const ukBefore = lapset.find(x => x.tagName === 'P' && teksti(x).length > 1 && /^before$/i.test(teksti(x)[0]));
+    const iBefore = lapset.findIndex(x => x.tagName === 'P' && /^Before\s*:?$/i.test(rivi(x.textContent)));
+    if (ukBefore) tuomarit = teksti(ukBefore).slice(1);
+    else if (iBefore >= 0) for (let j = iBefore + 1; j < lapset.length && lapset[j].tagName === 'P' && !/^Between\b/i.test(rivi(lapset[j].textContent)); j++) tuomarit.push(...teksti(lapset[j]));
+    const erotin = tuomarit.some(t => t.includes(',')) ? '; ' : ', ';
+    lisaa('Before', tuomarit.reduce((a, t, j) => !j ? t : /^and$/i.test(t) ? a + ' and' : /\band$/i.test(a) ? a + ' ' + t : a + erotin + t, ''));
+    // Asianosaiset: UKSC:n JUDGMENT-rivin jälkeinen lihavoitu kappale, muualla Between-taulukko (nimi ja rooli riveittäin).
+    const osapuolet = [];
+    const iJudg = lapset.findIndex(x => x.tagName === 'P' && /^JUDGMENT$/i.test(rivi(x.textContent)));
+    const ukOsap = iJudg >= 0 && lapset[iJudg + 1] && lapset[iJudg + 1].tagName === 'P' && lapset[iJudg + 1] !== ukBefore && lapset[iJudg + 1].querySelector('b, strong') ? lapset[iJudg + 1] : null;
+    if (ukOsap) osapuolet.push(...teksti(ukOsap));
+    const taulu = otsake.querySelector('table.pr-two-column');
+    if (!ukOsap && taulu) [...taulu.rows].forEach(tr => {
+      const [a, b] = [...tr.cells].map(td => teksti(td).join(' ').replace(/(^|\s)[-–]\s*and\s*[-–](\s|$)/g, '$1and$2'));
+      if (!a) return;
+      osapuolet.push(a + (b ? ' (' + b + ')' : ''));
+    });
+    if (osapuolet.length) { const b = document.createElement('strong'); b.textContent = 'Between:'; rivit.push([b, ' ' + osapuolet[0]]); osapuolet.slice(1).forEach(o => rivit.push([o])); }
+    // Muutoksenhaun kohde: UKSC:n viiterivi tai ON APPEAL FROM … ja sitä seuraavat luokattomat kappaleet.
+    const ncn = otsake.querySelector('.judgment-header__neutral-citation');
+    const m = ncn && /On appeal from:?\s*(.+)$/i.exec(rivi(ncn.textContent));
+    const iApp = lapset.findIndex(x => x.tagName === 'P' && /^ON APPEAL FROM\b/i.test(rivi(x.textContent)));
+    if (m) lisaa('On appeal from', m[1]);
+    else if (iApp >= 0) {
+      const osat = [rivi(lapset[iApp].textContent).replace(/^ON APPEAL FROM\s*/i, '')];
+      for (let j = iApp + 1; j < lapset.length && lapset[j].tagName === 'P' && !lapset[j].getAttribute('class'); j++) osat.push(rivi(lapset[j].textContent));
+      lisaa('On appeal from', osat.filter(Boolean).join(', '));
+    }
+    // Asianumero: oma lohko, Case No -kappale tai oikealle tasattu tunnus (AC-2025-LON-004237).
+    const nroEl = otsake.querySelector('.judgment-header__case-number') || lapset.find(x => x.tagName === 'P' && /^Case No[.:]?\s/i.test(rivi(x.textContent)))
+      || lapset.find(x => x.tagName === 'P' && /^[A-Z]{2}-\d{4}-[A-Z]{3}-\d{4,}$/.test(rivi(x.textContent)));
+    if (nroEl) lisaa('Case No', rivi(nroEl.textContent).replace(/^Case No[.:]?\s*/i, ''));
+    // Käsittelypäivät: UKSC:n päivälohkon Heard on …, muualla Hearing date(s): ….
+    const pv = otsake.querySelector('.judgment-header__date');
+    const heard = pv ? teksti(pv).find(t => /^Heard on\s/i.test(t)) : '';
+    if (heard) lisaa('Heard on', heard.replace(/^Heard on\s+/i, ''));
+    lapset.filter(x => x.tagName === 'P' && /^Hearing dates?\s*:/i.test(rivi(x.textContent))).forEach(x => { const t = rivi(x.textContent); lisaa(t.slice(0, t.indexOf(':')).trim(), t.slice(t.indexOf(':') + 1)); });
+    if (!rivit.length) return null;
+    const p = document.createElement('p');
+    rivit.forEach((r, j) => { if (j) p.appendChild(document.createElement('br')); p.append(...r); });
+    return p;
+  }
   async function findcaselaw() {
     const art = document.querySelector('article.judgment'), runko = art && art.querySelector('section.judgment-body');
     const otsake = art && art.querySelector('header.judgment-header');
@@ -8856,6 +8914,8 @@
       e.append(...p.childNodes);
       p.remove();
     });
+    const kansi = fclKansi(otsake);
+    if (kansi) el.prepend(kansi);
     const maar = samanSivunViitteet(el, 'fc');
     kkLinkit(el, /^https?:\/\/([a-z0-9-]+\.)*(nationalarchives\.gov\.uk|legislation\.gov\.uk)\//i);
     if (kkSanoja(el) < 100) return null;
