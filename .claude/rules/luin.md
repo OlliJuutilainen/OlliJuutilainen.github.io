@@ -18,7 +18,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
 
 - `luin.html` (juuressa, koska ohjelman nimi on luin.html): pino ja lukija samalla sivulla. Tekstien sisältö on
   IndexedDB:ssä (`luin/tekstit.js`, `LuinTekstit`, lupauksia), kaikki muu localStoragessa (opas 2.3); palvelinta ei ole,
-  paitsi postilaatikko. Älä palauta tekstejä localStorageen (5,2 milj. merkkiä koko sivustolle). Testit lukevat tekstin
+  paitsi postilaatikko ja noudon välityspalvelin. Älä palauta tekstejä localStorageen (5,2 milj. merkkiä koko sivustolle). Testit lukevat tekstin
   `LuinTekstit.lue()`:lla; testin localStorageen kylvämät `luin-teksti:`-avaimet siirtyvät kantaan latauksessa. `tekstit.js?v=` kuten md.js:n.
   `lue()` lukee localStoragen ensin (siellä teksti on vain varavirtana tai siirtämättömänä, siis uudempana).
 - **Toinen välilehti** (`storage`-kuuntelija, `OMA_KOHTA`): toisen välilehden `luin-lista` korvaa muistissa olevan (avoimen tekstin
@@ -392,6 +392,17 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `OR`, `NOT` ja sulut, operaattorit vain isoin kirjaimin; lainausmerkeissä kokonainen sana tai fraasi kuten lukimen haussa.
   `OR` sitoo tiukemmin kuin `AND` (`"paul" st OR saint` = paul AND (st OR saint)). Haku ilman operaattoreita ja lainausmerkkejä antaa
   tavulleen samat osumat kuin ennen hakukieltä; kun muutat jäsennintä, vertaa vanhaan.
+- **Nouto** (`luin/nouto.js`, `LuinNouto`): otsikkohaun osuman *lukimeen* (`latomo.html#nouda=<osoite>`, uusi välilehti) tuo tekstin
+  lukimeen ilman lisäosaa. Latomo lataa nouto.js:n (`?v=` kuten md.js:n, vain Latomo), joka hakee sivun workerin reitiltä
+  `POST /api/nouto` (osoite rungossa, ei URL:ssa: ei pyyntölokeihin; reittiä ei lokiteta), jäsentää sen DOMParserilla (sivun skriptit eivät
+  aja Luinin alkuperässä) ja ajaa **saman `lisaosa/leike.js`:n** funktiona, jonka parametrit varjostavat `document`, `location`, `window`
+  (`getSelection` null), `fetch` (välityksellä), `DOMParser` (HTML saa sivun osoitteen pohjaksi) ja `Readability` (`baseURI`/`documentURI`
+  sivun osoitteeksi). Jos leike.js alkaa käyttää muuta sivuun sidottua (asettelu, `document.URL`, uusi globaali), lisää se varjoihin ja aja
+  `nouto-vertailu.js` (lisäosan tapa vs. nouto samasta välimuistista; rivit eroavat 0). leike.js ladataan `no-cache`lla, ei `?v=`:llä.
+  Tulos tekstikenttään ja `#sarja`an kuten latomoon.js:ssä, ja `#avaa` painetaan; virhe jää `#nouto-tila`an linkin kera.
+  Worker välittää vain `luin/hakemisto/palvelimet.txt`:n palvelimille (julkaise.js:n tuote kuten otsikot; uudelleenohjauksen kohdekin),
+  vain tekstiä ja enintään 30 Mt. User-Agent on rehellinen (`LuinNouto`); **älä naamioi sitä selaimeksi**: torjuva sivusto jää noudon
+  ulkopuolelle. `EI_NOUTOA` (sivustot.html): sivustot, joiden teksti syntyy sivun skriptistä (Finlex), ilman linkkiä. Testi `nouto-testi.js`.
 - **Laji *kaunokirjallinen*** on pääkorina vain sivustoilla, joiden tekstit ovat enimmäkseen kaunokirjallisuutta (Standard Ebooks,
   Folger, Faded Page, Folktexts, Gutenberg-DE, TextGrid, Litteraturbanken, Avoin Kalevala, SKVR, Henrik Ibsens skrifter, Kalliope, Журнальный зал); kaikkiruokaisilla ja sekakirjastoilla
   (Gutenberg, Wikisource, Projekt Runeberg, Perseus …) se on toisena, jotta pois-valinta ei karsi niitä.
@@ -531,7 +542,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   hiiren todellista liikettä (`porrasLukko`). Kaikki on `#pop`issa, joten ulkoklikkaus ja mahtuminen ovat yhteiset. Testi `porras-testi.js`;
   muut testit avaavat pääkohdan `porras-apu.js`:n `avaaOsa()`lla.
 - **Pöly** (*Anna pölyyntyä*, käänteinen *Puhalla pölyt*; käyttäjän nimet): nimike hyvin himmeänä (`e.merkLuettu`, `li.luettu-merk`,
-  `--viiva`; vanhat nimet) kaikissa näkymissä, mutta pölyvalinnat vain pinossa (käyttäjän päätös: kellarin veivihyllystöstä ja ö-mapista ei pääse pölystä, ulos vain pinoon, jossa pölyttää tai puhaltaa vapaasti; ö-mapista kellariin siirto ei pyyhi pölyä). Pöly säilyy siirroissa kellariin, ö-mappiin ja pinoon (`pinoonTuli()` ei poista sitä;
+  `--viiva`; vanhat nimet) kaikissa näkymissä, mutta pölyvalinnat vain pinossa (käyttäjän päätös: kellarin veivihyllystöstä ja ö-mapista ei pääse pölystä, ulos vain pinoon, jossa pölyttää tai puhaltaa vapaasti; ö-mappiin laitettu pölyyntyy aina, ja ö-mapista kellariin siirto ei pyyhi pölyä). Pöly säilyy siirroissa kellariin, ö-mappiin ja pinoon (`pinoonTuli()` ei poista sitä;
   käyttäjän päätös) ja lähtee vain puhaltamalla ja käsikirjastoon siirtyessä (myös merkintäpostin luokittelusta, `posti.js`
   `yhdistaLk()`, ja latauksessa jääneenä): käsikirjalla ei ole pölyä eikä pölykohtaa (käyttäjän päätös). Tusinan ja kellarin
   järjestykseen se ei vaikuta.
