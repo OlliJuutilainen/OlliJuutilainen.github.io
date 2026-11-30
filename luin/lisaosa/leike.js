@@ -14442,7 +14442,8 @@
             if (xc.contains('spOpener')) return;
             if (/(^|\s)line/.test(x.className)) { if (!p) uusi(); if (rivia++) p.appendChild(document.createElement('br')); p.append(...sisus(x)); return; }
             if (xc.contains('dramaStrofe')) { sulje(); kaySp(x); sulje(); return; }
-            if (xc.contains('spStage')) { if (!p) uusi(); p.append(' ', kursiivi(x.cloneNode(true))); return; }
+            // Puhujaton repliikki alkaa ohjeella: säe omalle rivilleen.
+            if (xc.contains('spStage')) { const alku = !p && eka && !n.querySelector('.speaker'); if (!p) uusi(); p.append(' ', kursiivi(x.cloneNode(true))); if (alku) rivia++; return; }
             if (xc.contains('ib-sivu')) { if (p) p.append(x.cloneNode(true)); else odottavat.push(x.cloneNode(true)); return; }
             sulje(); uusi(); p.append(...sisus(x)); sulje();
           });
