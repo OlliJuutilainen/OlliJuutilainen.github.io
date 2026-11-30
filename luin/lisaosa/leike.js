@@ -7855,8 +7855,10 @@
         el.append(...(k.tagName === 'P' && k.querySelector('p') ? [...k.querySelectorAll('p')] : [k]));
       }
     }
+    // Avainsanat metatiedoista vain, jos tiivistelmän kortissa ei jo ole niitä (Michigan Publishing: Keywords kahdesti).
     const avain = meta('citation_keywords')[0];
-    if (avain) { const p = document.createElement('p'), b = document.createElement('strong'); b.textContent = 'Keywords:'; p.append(b, ' ', avain); el.appendChild(p); }
+    const avainOn = [...el.querySelectorAll('p')].some(p => /^(key ?words?|schlüsselwörter|mots[- ]clés|palabras clave|parole chiave)\s*:/i.test(rivi(p.textContent)));
+    if (avain && !avainOn) { const p = document.createElement('p'), b = document.createElement('strong'); b.textContent = 'Keywords:'; p.append(b, ' ', avain); el.appendChild(p); }
     if (el.children.length) el.appendChild(document.createElement('hr'));
     const k = (runko.querySelector('.card-content') || runko).cloneNode(true);
     k.querySelectorAll('#metatags, meta, script, style, #article_footer_block, .fig-inline-img, .fig-expansion > a, button').forEach(x => x.remove());
@@ -7867,7 +7869,14 @@
     const viiteTeksti = li => {
       const c = li.cloneNode(true);
       c.querySelectorAll('sup em, sup i, sub em, sub i').forEach(x => x.replaceWith(...x.childNodes));
-      c.querySelectorAll('a.footnotemarker').forEach(x => x.remove());
+      // Paluulinkki hakasulkeineen ([<a class="footnotemarker">^</a>]); ennen sulut jäivät viitteen loppuun (Glossa: \[\]).
+      c.querySelectorAll('a.footnotemarker').forEach(x => {
+        const e = x.previousSibling, j = x.nextSibling;
+        if (e && e.nodeType === 3 && j && j.nodeType === 3 && /\[\s*$/.test(e.nodeValue) && /^\s*\]/.test(j.nodeValue)) {
+          e.nodeValue = e.nodeValue.replace(/\[\s*$/, ''); j.nodeValue = j.nodeValue.replace(/^\s*\]/, '');
+        }
+        x.remove();
+      });
       c.querySelectorAll('a.xref-bibr, a[href^="#"]').forEach(x => x.replaceWith(...x.childNodes));
       return muunna(c.innerHTML, 'inlined').trim();
     };
