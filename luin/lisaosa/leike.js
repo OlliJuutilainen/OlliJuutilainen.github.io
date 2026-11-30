@@ -10666,6 +10666,12 @@
       el.appendChild(document.createElement('hr'));
     }
     const k = xml.cloneNode(true);
+    // Kuvan sisältökuva (div#F1 > button > img) talteen ennen nappien ja kuvien poistoa.
+    const kuvat = new Map();
+    k.querySelectorAll('[id^="F"]').forEach(f => {
+      const i = /^F\d+$/.test(f.id) && f.querySelector('img[src]');
+      try { if (i) kuvat.set(f.id, { src: new URL(i.getAttribute('src'), osoite).href, alt: rivi(i.getAttribute('alt')) }); } catch (e) {}
+    });
     k.querySelectorAll('script, style, button, img, svg, a[style*="display:none"], a[aria-label^="Jump to citation"]').forEach(x => x.remove());
     // Lähdeviittaukset tekstiksi ilman APA-pilkkua (Neequaye, 2023 → Neequaye 2023).
     k.querySelectorAll('a[href^="#B"]').forEach(a => {
@@ -10676,14 +10682,18 @@
     k.querySelectorAll('span.xref').forEach(x => x.replaceWith(...x.childNodes));
     // Kuva- ja taulukkoviittaukset tekstiksi.
     k.querySelectorAll('a[href^="#F"], a[href^="#T"]').forEach(a => a.replaceWith(...a.childNodes));
-    // Kuvat: kuvan kehys pois, kuvateksti (Figure 1 ja otsikko) kursiivikappaleeksi.
+    // Kuvat: kuvan kehys pois, sisältökuva yhteiselle kuvasäännölle (kuvalinkki, alt kuvauksena) ja kuvateksti (Figure 1 ja
+    // otsikko) kursiivikappaleeksi.
     k.querySelectorAll('[id^="F"]').forEach(f => {
       if (!/^F\d+$/.test(f.id)) return;
-      const c = f.nextElementSibling;
+      const c = f.nextElementSibling, kuva = kuvat.get(f.id);
       if (c && /^(figure|fig\.?)\s*\d/i.test(rivi(c.textContent))) {
         const p = document.createElement('p'), em = document.createElement('em'); em.textContent = rivi(c.textContent); p.appendChild(em); c.replaceWith(p);
       }
-      f.remove();
+      if (!kuva) return f.remove();
+      const p = document.createElement('p'), i = document.createElement('img');
+      i.setAttribute('data-luin-kuva', kuva.src); i.setAttribute('alt', kuva.alt); p.appendChild(i);
+      f.replaceWith(p);
     });
     // Taulukot: otsikko kursiiviksi, viivarivit pois, ruudukoksi. Myös liitteiden tunnuksettomat taulukot (.table-wrapper:
     // IRSP:n Table X1, 22.11.2026): niiden viivarivit (<tr><th colspan=4><hr>) ja solujen rivinvaihdot rikkoivat Markdown-taulukon.
@@ -10714,7 +10724,7 @@
       k.querySelectorAll('h2').forEach(h => { if (/^\(\d+\)\s/.test(rivi(h.textContent))) h.textContent = rivi(h.textContent).replace(/^\((\d+)\)\s+/, '$1. '); });
     el.append(...[...k.childNodes]);
     el.querySelectorAll('[class]').forEach(x => x.removeAttribute('class'));
-    el.querySelectorAll('p, div').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('table, hr')) x.remove(); });
+    el.querySelectorAll('p, div').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('table, hr, img[data-luin-kuva]')) x.remove(); });
     kkLinkit(el, /^https?:\/\/([a-z0-9-]+\.)*(ubiquitypress\.com)\//i);
     el.querySelectorAll('a[href^="/"]').forEach(a => a.replaceWith(...a.childNodes));
     if (kkSanoja(el) < 100) return null;
@@ -12003,7 +12013,7 @@
      citation_fulltext_html_url → iframe (kaksi hakua; muilla OJS-lehdillä ensimmäinen haku on sama, jonka ojs() tekee, ja välimuisti
      jakaa sen). Tiivistelmät (.abstracts: Abstract, Highlights) ja avainsanat, osanvaihto, teksti (h3/h4.section-title otsikoiksi),
      lähdeviittaukset a.reftooltip tekstiksi ilman APA-pilkkua, viitteet a.notetooltip → .footnote#fnN (samanSivunViitteet), kuvat
-     pois ja kuvateksti kursiiviksi, taulukot otsikkoineen ruudukoiksi, kirjallisuus ul.ref-list p.citation kappaleiksi. Etukenttään
+     kuvalinkeiksi ja kuvateksti kursiiviksi, taulukot otsikkoineen ruudukoiksi, kirjallisuus ul.ref-list p.citation kappaleiksi. Etukenttään
      gallerian tiedoista: tekijät (.contrib-group .authors), teos ja numero (Article information: Social Psychological Bulletin,
      2026, Vol. 21, Article e12465), julkaistu (Published (VoR)), DOI, CC-lisenssi. Ei mainoksia eikä lahjoituspyyntöä.
      Mitattu 18.11.2026. */
