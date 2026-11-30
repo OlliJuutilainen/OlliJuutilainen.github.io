@@ -146,10 +146,6 @@
   /* Reipas nuoli tekstin alla, 3 px tekstiä lyhyempi kummastakin päästä, melkein kiinni päihin (käyttäjän päätös): ohut
      varsi ilman perää ja kärkenä kapea suora kolmio, auringon säteen sukua eikä lovettu navigaattorinuoli (käyttäjän
      päätös). Varsi venyy, joten kärki pysyy mittasuhteissaan. */
-  #omaanSalkoon{ display:inline-flex; flex-direction:column; align-items:center; gap:5px; padding-bottom:9px }
-  #omaanSalkoon .nuoli{ display:flex; align-items:center; align-self:stretch; height:10px; margin:0 3px }
-  #omaanSalkoon .varsi{ flex:1; height:1px; background:currentColor; margin-right:-1px }
-  #omaanSalkoon .karki{ flex:none; width:12px; height:3.8px }
   /* Tusina·mää-napin koko teksti kursiivilla (käyttäjän päätös). */
   #omaan{ font-style:italic }
   .btn.ghost{ background:none; color:var(--text); border-color:var(--border) }
@@ -180,9 +176,9 @@
   .opt .sym i{ font-style:italic }
   .opt .sym .tk{ display:block; font-size:9px; font-style:italic; line-height:1.3; margin-top:3px; text-transform:uppercase; letter-spacing:.09em }
   .opt[data-lampo="raaka"] .sym .tk{ font-style:normal }
-  .opt .ref{ font-size:11.5px; font-style:normal; letter-spacing:.26em; padding-left:.26em; line-height:1.45; margin-top:4px; text-wrap:balance; color:var(--tuote) }
+  .opt .ref{ font-size:10.5px; font-style:normal; letter-spacing:.34em; padding-left:.34em; line-height:1.45; margin-top:4px; text-wrap:balance; color:var(--tuote) }
   .opt .ref i{ font-style:italic }
-  .opt .ref .tm{ margin-right:.26em }
+  .opt .ref .tm{ margin-right:.34em }
   .opt[aria-checked="true"] .ref{ color:var(--bg); opacity:.55 }
   .opt .alt{ display:none }
   /* Kun tuotenimi ei mahdu jommassakummassa napissa yhdelle riville, tuotenimet pois molemmista ja nappi tiiviiksi
@@ -496,7 +492,7 @@
       <p class="tila" id="tila" role="status"></p>
       <section class="melt" id="melt" hidden aria-live="polite"></section>
       <p class="clear" id="clear"></p>
-      <p class="omaan" id="omaanP" hidden><a class="btn big" id="omaanSalkoon" href="tusinapaja.html" target="_blank" rel="noopener"><span>Omaan salkoon</span><span class="nuoli" aria-hidden="true"><span class="varsi"></span><svg class="karki" viewBox="0 0 12 3.8"><path d="M0 0L12 1.9L0 3.8Z" fill="currentColor"/></svg></span></a></p>
+      <p class="omaan" id="omaanP" hidden><a class="btn big" id="omaanSalkoon" href="tusinapaja.html" target="_blank" rel="noopener">Omaan salkoon</a></p>
       <h2>Näytä lämpötilasarakkeessa…</h2>
       <div class="pick" id="lampoPick" role="radiogroup" aria-label="Näytä lämpötilasarakkeessa">
         <button class="opt" type="button" role="radio" data-lampo="raaka">
