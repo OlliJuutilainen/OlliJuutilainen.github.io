@@ -45,15 +45,21 @@
      sisennyksen kanssa .78 × 12,76 ≈ 10 peruskoon em:ää, ja jakaja 13 jättää varaa. */
   .lause {
     margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -.01em;
-    font-size: var(--lause);
+    font-size: var(--lause); width: -webkit-fit-content; width: fit-content; /* pisimmän rivin levyinen: ks. .merkki */
   }
   .lause span { display: block; }
-  .lause .nimi { font-size: 1.4em; margin-bottom: .62em; white-space: nowrap; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
-  /* Nimen perässä Tusinasoftin merkki (savitaulu) versaalin korkuisena, ilman kaksoispistettä (käyttäjän päätökset).
-     Muste perusviivalta versaalin korkeuteen: Literatan versaali on .718 em, svg:n korkeus .718 / (20,4 / 21,4) ja tasaus
-     puolet erotuksesta alas. Polku tulee android/scripts/tusinasoft-kuvake.js:stä. Nimi ja merkki ovat noin 9 peruskoon
-     em:ää, pisintä riviä kapeampia, joten nowrap ei levennä sivua. */
-  .merkki { display: inline-block; height: .753em; width: auto; vertical-align: -.018em; margin-left: .3em; fill: currentColor; }
+  .lause .nimi { font-size: 1.4em; margin-bottom: .62em; white-space: nowrap; /* tyhjä rivi = yksi jatkorivin rivikorkeus */
+    display: flex; align-items: baseline; justify-content: space-between; }
+  /* Nimen perässä Tusinasoftin merkki (savitaulu) ilman kaksoispistettä; oikea reuna jatkorivin "kotileipomo" oikeassa
+     reunassa ja keskikohta .267 em perusviivasta, nimen musteen painopisteen (.296) ja x-korkeuden keskikohdan (.258)
+     välissä (käyttäjän päätökset: koko voi muuttua, nämä pysyvät). Otsikko on
+     pisimmän rivinsä levyinen, ja nimirivi levittää merkin oikeaan laitaan. Muste .754 em (1,05 × Literatan versaali .718),
+     svg .754 / (20,4 / 21,4) = .791 em. Flex-rivissä svg:n alareuna on perusviivalla, ja suhteellinen siirto .791 / 2 − .267
+     laskee sen paikalleen muuttamatta rivin korkeutta. Svg:n oikea reunus (.5 / 27,6) vastaa kursiivi-o:n oikeaa sivuväliä,
+     joten musteet ovat samassa linjassa ilman korjausta. Vähimmäisväli .35 em. Polku tulee
+     android/scripts/tusinasoft-kuvake.js:stä. */
+  .merkki { display: block; flex: none; height: .791em; width: auto; position: relative; top: .129em; margin-left: .35em;
+    fill: currentColor; }
   .lause .r { font-size: .78em; margin-left: 1em; font-style: italic; } /* jatkorivit kursiivilla (käyttäjän päätös) */
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   .tavoite p { margin: 0; }
@@ -124,7 +130,7 @@
       </li>
       <li>
         <a href="soitin/ohje.html">KEICK•WALK</a>
-        <!-- Lauseen kapea kohderyhmä on tarkoituksellinen pilke, ei korjattava virhe (käyttäjän päätös). -->
+        <!-- Lause puhuttelee keikan tekijää eli äänittäjää, ei kuulijaa; kapea kohderyhmä on tarkoituksellinen (käyttäjän päätös). -->
         <p>Kävelytä tekemäsi konserttitallenne katkeamattomana soittona biisiopasteiden kanssa.</p>
       </li>
     </ul>
