@@ -17283,6 +17283,14 @@
     el.querySelectorAll('ul, ol').forEach(l => { const a = [...l.querySelectorAll('a[href]')]; if (a.length > 2 && a.every(x => /#/.test(x.getAttribute('href'))) && rivi(l.textContent) === rivi(a.map(x => x.textContent).join(' '))) l.remove(); });
     el.querySelectorAll('a[id]:not([href]), a[name]:not([href])').forEach(a => a.replaceWith(...a.childNodes));
     el.querySelectorAll('h1 br, h2 br, h3 br, h4 br, h5 br, h6 br').forEach(x => x.replaceWith(' '));
+    // Otsikon alla otsikoksi merkitty kirjoittajarivi (Message › by Bhikkhu Bodhi) on kappale, ei väliotsikko.
+    el.querySelectorAll('h2, h3, h4, h5, h6').forEach(h => {
+      const t = rivi(h.textContent), ed = h.previousElementSibling;
+      if (!/^by\s+\S/i.test(t) || t.length > 80 || !ed || !/^H[1-6]$/.test(ed.tagName)) return;
+      const p = document.createElement('p');
+      while (h.firstChild) p.appendChild(h.firstChild);
+      h.replaceWith(p);
+    });
     kkLinkit(el, ATI_ISANTA);
     kkTasoita(el);
     el.normalize();
