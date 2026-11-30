@@ -29,15 +29,17 @@
   }
   main { max-width: 38rem; margin: 0 auto; padding: 4.5rem 16px 0; }
 
-  /* 1. Mainoslause isolla, tavoite sen alla. Rivinvaihdot ja tyhjä rivi nimen jälkeen ovat kiinteät (käyttäjän päätös),
-     joten koko lasketaan pisimmän rivin mukaan: "digitaalinen kotileipomo" on Literatalla 11,76 em,
-     ja jakaja 13 jättää varaa. Kaikki rivit alkavat samasta vasemmasta reunasta (käyttäjän päätös). Leveys on palstan sisäleveys (38rem tai ikkuna miinus reunat). */
+  /* 1. Mainoslause isolla, tavoite sen alla. Rivinvaihdot ja tyhjä rivi nimen jälkeen ovat kiinteät (käyttäjän päätös).
+     Nimi on muita rivejä isompi ja jatkorivit sisennettyjä (käyttäjän päätös). Peruskoko lasketaan palstan
+     sisäleveydestä (38rem tai ikkuna miinus reunat); pisin rivi "digitaalinen kotileipomo" on Literatalla 11,76 em,
+     sisennyksen kanssa .78 × 12,76 ≈ 10 peruskoon em:ää, ja jakaja 13 jättää varaa. */
   .lause {
     margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -.01em;
     font-size: min(3.3rem, calc(min(100vw - 32px, 38rem) / 13));
   }
   .lause span { display: block; }
-  .lause .nimi { margin-bottom: 1.12em; }
+  .lause .nimi { font-size: 1.4em; margin-bottom: .62em; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
+  .lause .r { font-size: .78em; margin-left: 1em; }
   .tavoite { margin: 1.4rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
@@ -68,7 +70,7 @@
 <body>
 <main>
   <header>
-    <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span>pullantuoksuisin</span> <span>digitaalinen kotileipomo</span></h1>
+    <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span class="r">pullantuoksuisin</span> <span class="r">digitaalinen kotileipomo</span></h1>
     <p class="tavoite">Tusinasoft tavoittelee digitaalista maailmaa, jossa vietetyllä ajalla olisi painoarvoa, ja vietetty aika
       olisi ylimalkaan vähäisempi.</p>
   </header>
