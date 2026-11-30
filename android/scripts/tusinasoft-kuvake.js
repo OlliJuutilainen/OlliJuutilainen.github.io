@@ -3,7 +3,7 @@
 // Limppu on superellipsi (puoliakselit 13,3 ja 10,2, eksponentti 2,7). Kiilat: kulmakiilan lovi syvä (kärki on kulma eikä
 // kolmio), pystykiilan pää kolmio ja häntä kapenee, jotta luku ei lue mediasoittimen napeiksi.
 // tusinasoft.html:n otsikossa on savitaulun sijaan pelkät kiilat nimen perässä ilman kaksoispistettä, ja savitaulu on pienenä
-// harmaana leimana alatunnisteen yllä (käyttäjän päätökset).
+// harmaana leimana alatunnisteen yllä, TUSINASOFT-sanan vasemmassa reunassa (käyttäjän päätökset).
 //
 // Tuottaa:
 //   icons/tusinasoft.svg              välilehden kuvake: musta, tummassa teemassa valkoinen (prefers-color-scheme)
