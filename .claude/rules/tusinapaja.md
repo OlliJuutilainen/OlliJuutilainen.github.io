@@ -266,6 +266,8 @@ siitä, ja paneelissa logo vie sinne. Sisältö ja mitat ovat mallin ensikäynni
   dataan ja yr.no:hon (käyttäjän päätös); kursiivilla *Ilmatieteen laitoksen* ja *yr.no* (käyttäjän päätös).
 - Alaviitteet sivun lopussa (käyttäjän päätös): ylätekstin `*` *Verrattuna TAVALLISEEN sääsovellukseen* on tarkoituksellinen
   pilke, ei turha varaus; 12 tunnin kappaleen `**` on oikea lähde (Ilmatieteen laitoksen meteorologi, MTV Uutiset).
+  Leipätekstin merkit eivät ole linkkejä (käyttäjän päätös): hiirellä osoitettaessa merkin alle tulee viiveellä alaviitteen
+  teksti (`avVihje`, luetaan alaviitteestä), kosketuksella ei mitään. Linkki vaihtaisi osoitteen `#`-osan ja kaataisi hallintalinkin.
 - Leipäteksti on tiivis (käyttäjän päätös): riviväli 1.3 17 px:n ja 1.35 15,5 px:n teksteissä. Logo on ylätekstin anfangi,
   joten sen koko ja yläväli seuraavat ylätekstin riviväliä (laskutapa CSS-kommentissa).
 - Logo sulkee avainnäkymän, jos se on auki; muuten paneelissa se vie etusivulle ja etusivulla paneeliin, mutta etusivulla
