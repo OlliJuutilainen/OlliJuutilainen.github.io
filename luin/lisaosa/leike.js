@@ -5251,11 +5251,14 @@
         if (!m || !m.teksti || kaytetty.has(avain)) { a.remove(); continue; }
         kaytetty.add(avain);
         const tunnus = 'pm' + (++laskuri.n);
+        // Merkki kiinni edeltävään sanaan (lähteessä neliö on välilyönnin takana: regna <img>).
+        for (let e = a.previousSibling; e && e.nodeType === 3; e = e.previousSibling) { e.nodeValue = e.nodeValue.replace(/\s+$/, ''); if (e.nodeValue) break; }
         a.replaceWith(merkki(tunnus));
         maar.push(maaritelma(tunnus, m.teksti));
       }
     };
     const LOHKO = 'p, h1, h2, h3, h4, h5, h6, li, center, blockquote, div';
+    let rivinumeroita = 0;
     // Sivu jaksoiksi: [{ nimi, lohkot }].
     // Sivu jaksoiksi: [{ nimi, lohkot }]. Jakson aloittavat vain ankkurit, jotka ovat myös vastinsivulla (sallitut): Miltonin
     // säekappaleessa on lisäksi kommenttien ankkureita (20, 35), ja käännös on kohdistettu vain kohtiin 1, 31, 48 …
@@ -5305,9 +5308,32 @@
       for (const j of tulos) for (const b of j.lohkot) {
         b.querySelectorAll('a').forEach(a => { if (nelio(a) || (!a.getAttribute('href') && !a.textContent.trim())) a.remove(); });
         await viitteet(b, d);
+        // Säerivinumero (punainen pieni numero, Milton: sedebat<img spacer> <font color=#990000>5</font><br>; Forsett myös
+        // tekstikritiikin linkkinä <a href=appcrit.html#10>) merkitään ennen kääreiden purkua, jotka ovat sotkuisia (rivit ja <br>
+        // eri font-kääreissä). Rivin lopussa se on yläindeksi rivin alussa kuten Perseuksen säkeissä (numero kuuluu riviin, jonka
+        // lopussa se on), muualla teksti kuten ennen.
+        b.querySelectorAll('font[color]').forEach(fo => {
+          const nro = rivi(fo.textContent);
+          if (!/^\d{1,4}$/.test(nro) || !/^#?990000$/i.test(fo.getAttribute('color'))) return;
+          const f = fo.parentNode.nodeName === 'A' && rivi(fo.parentNode.textContent) === nro ? fo.parentNode : fo;
+          const m = b.ownerDocument.createElement('sup'); m.dataset.pmr = nro; m.textContent = nro;
+          f.replaceWith(m);
+        });
         b.querySelectorAll('img').forEach(x => x.remove());
         b.querySelectorAll('font, span').forEach(x => x.replaceWith(...x.childNodes));
         b.querySelectorAll('a[href]').forEach(a => { if (!/^https?:/i.test(a.getAttribute('href')) || /bham\.ac\.uk/.test(a.getAttribute('href'))) a.replaceWith(...a.childNodes); });
+        b.querySelectorAll('sup[data-pmr]').forEach(f => {
+          const nro = f.dataset.pmr;
+          let s = f.nextSibling;
+          while (s && s.nodeType === 3 && !rivi(s.nodeValue)) s = s.nextSibling;
+          if (f.parentNode !== b || (s && s.nodeName !== 'BR')) { f.replaceWith(nro); return; }
+          for (let e = f.previousSibling; e && e.nodeType === 3; e = e.previousSibling) { e.nodeValue = e.nodeValue.replace(/\s+$/, ''); if (e.nodeValue) break; }
+          let alku = f;
+          while (alku.previousSibling && alku.previousSibling.nodeName !== 'BR') alku = alku.previousSibling;
+          f.removeAttribute('data-pmr');
+          if (alku !== f) alku.before(f, ' ');
+          rivinumeroita++;
+        });
         [...b.attributes].forEach(x => b.removeAttribute(x.name));
       }
       return { jaksot: tulos.filter(j => j.lohkot.length), otsake };
@@ -5333,9 +5359,22 @@
     const rivit = o => o ? aqRivit(o) : [];
     const er = rivit(E.otsake), lr = rivit(L.otsake);
     const tt = (er[1] || '').split(/:\s*/);
-    return { html: irrota([el]).innerHTML, otsikko: er[0] || lr[0] || rivi(document.title), tekija: tt.length > 1 ? tt[0] : '',
+    let tekija = tt.length > 1 ? tt[0] : '', otsikko = er[0] || lr[0] || rivi(document.title), alaotsikko = '';
+    // Ilman tekijää (käännössivun otsakkeessa vain englantilainen nimi: ON THE FIFTH OF NOVEMBER) tekijä ja latinankielinen nimi
+    // teoksen etusivun otsakkeesta: John Milton’s | In Quintum Novembris (1626); William Camden, | Actio in Henricum Garnetum (1607).
+    // Tekstisivun otsakkeen lyhyt rivi, joka ei ole nimi (Anno Aetatis 17), on silloin alaotsikko.
+    if (!tekija) {
+      const ed = await hae(kansio), c = ed && [...ed.querySelectorAll('center')].find(x => rivi(x.textContent));
+      const m = c && /^([^|]{3,60}?)(?:,|[’']s)\s*\|\s*([^|()]{2,120}?)\s*\((?:[^()|]{0,60},\s*)?((?:1[4-9]|20)\d\d)\)/.exec(aqRivit(c).join(' | '));
+      if (m) {
+        tekija = rivi(m[1]); otsikko = rivi(m[2]);
+        const n = t => rivi(t).toLowerCase();
+        if (lr.length === 1 && lr[0].length <= 40 && !n(lr[0]).includes(n(otsikko)) && !n(otsikko).includes(n(lr[0]))) alaotsikko = lr[0];
+      }
+    }
+    return { html: irrota([el]).innerHTML, otsikko, alaotsikko, tekija,
       teos: tt.length > 1 ? tt.slice(1).join(': ') : '', sivusto: 'The Philological Museum', ladonta: 'lomitettu käännös', lahde: kansio + tiedosto(lat === document ? osoite : kansio + v[0]),
-      maar, naytto: 'The Philological Museum' };
+      kohdat: rivinumeroita > 2 ? 'yläindeksit' : '', maar, naytto: 'The Philological Museum' };
   }
 
   /* Kolme WordPress-sivustoa (käyttäjän pyyntö 20.11.2026, sivustoehdokkaat-3 kohta 8: yleinen leikkaus ensin, sovite vain jos se ei
