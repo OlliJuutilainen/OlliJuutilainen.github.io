@@ -85,7 +85,7 @@
   @media (min-width:480px){ #etusivu > *{ margin-left:77.5px } }
   /* Nimi kuin ohjelman otsikkorivillä: lihava, pienempi ja harvennettu; täysvalkoinen vain ensimmäinen. */
   .nimi{ font-weight:700; font-size:.8em; letter-spacing:.07em; color:var(--brand) }
-  .second .nimi{ color:inherit }
+  .second .nimi, .lede2 .nimi{ color:inherit }
   .second{ font-size:17px; line-height:1.3; margin:36px 0 30px }
   .lede2{ font-size:17px; line-height:1.3; margin:0 0 18px }
   .lede2 b{ font-weight:600 }
@@ -106,7 +106,7 @@
   .toOwn{ margin:36px 0 0 }
   /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit pienempinä, etteivät pomppaa (käyttäjän päätös). */
   .avm{ font-size:.75em }
-  .alaviitteet{ margin-top:36px; font-size:13px; line-height:1.4; color:var(--muted) }
+  .alaviitteet{ margin-top:72px; font-size:11.5px; line-height:1.45; color:var(--muted) }
   .alaviitteet p{ margin:0 0 8px }
   .alaviitteet a{ text-underline-offset:2px }
   /* Esimerkkinäkymä: mallin tallennetut rivit ohjelman ilmeellä. */
@@ -470,13 +470,13 @@
     </section>
     <!-- Etusivu: kävijälle, jonka laitteella ei ole paneelia; palaava pääsee tänne logosta. -->
     <section class="etusivu" id="etusivu" aria-label="Etusivu" hidden>
-      <p class="lede2"><span class="seg">Sovellus kertoo oman salon sijainnissa</span> <span class="seg"><b>seuraavan tusinan tunnin</b> (12&nbsp;h) sään.</span></p>
+      <p class="lede2"><span class="seg"><span class="nimi">TUSINASÄÄ 12</span> kertoo omassa&nbsp;valitussa maailman keskipisteessä</span> <span class="seg"><b>seuraavan tusinan tunnin</b> (12&nbsp;h) sään.</span></p>
       <p class="lede2 leadin">Kaksitoista tuntia riittää katsastamaan&nbsp;sään</p>
       <dl class="enough">
         <dt>illalla</dt><dd>seuraavaan aamuun</dd>
         <dt>aamulla</dt><dd>tulevaan iltaan</dd>
       </dl>
-      <p class="lede2 perustelu">12&nbsp;h ennuste lyö laadussaan laudalta pidemmän aikajänteen ennusteet.<span class="avm">**</span></p>
+      <p class="lede2 perustelu">Kahdentoista tunnin ennuste lyö laadussaan laudalta pidemmän aikajänteen sääennusteet.<span class="avm">**</span></p>
       <div class="screen" role="img" aria-label="Esimerkki: TUSINASÄÄ 12 · LEMMINKÄISEN TEMPPELI">
         <div class="pt">TUSINASÄÄ 12 · LEMMINKÄISEN TEMPPELI</div>
         <div class="dh"><span></span><span></span><span></span><span>SADE</span><span>TUULEE</span></div>
