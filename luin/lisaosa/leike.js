@@ -6728,7 +6728,7 @@
      Wordista liitetyt (#_ftn1 ↔ kappale, jossa paluulinkki #_ftnref1; samoin _edn). Osat (Book 2: Moral Virtue.) ovat
      lukuja ja niiden luvut osioita, kun osia on yksi nimetty tai useampi; Pressbooksin oletusosa Main Body ei näy.
      Pois: saavutettavuusseloste, Pressbooksin oletuspaikkatekstit (tyhjä Appendix), kuvien tekijätiedot, H5P- ja
-     muut upotukset, sanaston ponnahdukset (termi jää tekstiksi), lukunavigaatio ja jakonapit. Ei mainoksia eikä
+     muut upotukset, lukunavigaatio ja jakonapit; sanaston ponnahdus on termin alaviite. Ei mainoksia eikä
      lahjoituspyyntöä (palvelut ovat kustantajien ja kirjastojen). pressbooks.pub ja useimmat yliopistojen verkot estävät
      pilvikontin (CloudFrontin 403); mitattu palvelimilla pressbooks.library.torontomu.ca ja pressbooks.palni.org 17.11.2026. */
   const PB_NIMI = 'Pressbooks';
@@ -6758,7 +6758,26 @@
     el.querySelectorAll('header, script, style, template, noscript, iframe, nav, .nav-reading, hr.before-footnotes, ' +
       '.media-atttributions-prefix, .media-attributions, .h5p-iframe-wrapper, .h5p-content, .interactive-content, .glossary__definition, ' +
       '[class*="glossary-definition"], .wp-video, .wp-audio-shortcode, .mejs-container').forEach(x => x.remove());
+    // Sanaston ponnahdus (button.glossary-term aria-describedby → div.glossary__tooltip) termin alaviitteeksi: selitykset jäivät
+    // luvun loppuun orvoiksi kappaleiksi. Sama termi samalla sivulla viittaa samaan alaviitteeseen.
+    const termit = new Map();
+    el.querySelectorAll('.glossary-term[aria-describedby]').forEach(b => {
+      const id = b.getAttribute('aria-describedby');
+      let s = null;
+      try { s = el.querySelector('[id="' + CSS.escape(id) + '"]') || d.getElementById(id); } catch (e) {}
+      const t = s && s.matches('.glossary__tooltip') ? muunna(s.innerHTML, 'inlined').trim() : '';
+      if (!t) return;
+      if (!termit.has(id)) {
+        const tunnus = 'pb' + (++laskuri.n);
+        termit.set(id, tunnus);
+        maar.push(maaritelma(tunnus, '*' + rivi(b.textContent) + ':* ' + t));
+      }
+      b.replaceWith(...b.childNodes, merkki(termit.get(id)));
+    });
+    el.querySelectorAll('.glossary__tooltip, div.glossary').forEach(x => x.remove());
     el.querySelectorAll('a.glossary-term, button.glossary-term, .glossary-term').forEach(x => x.replaceWith(...x.childNodes));
+    // Kirjan oma sisällysluettelo (Outline: otsikot rivinvaihtoineen ja luettelon kohtien sisällä) ei tuo otsikoita Sisälmykseen.
+    if (/^(outline|contents|table of contents)$/i.test(nimi)) el.querySelectorAll(OTSIKOT).forEach(h => { const p = document.createElement('p'); p.append(...h.childNodes); h.replaceWith(p); });
     // Pressbooksin alaviitteet.
     const viit = new Map();
     el.querySelectorAll('.footnotes li[id]').forEach(li => viit.set(li.id, li));
@@ -6828,7 +6847,11 @@
     const [toc, tiedot] = await Promise.all([pbJson(juuri + 'wp-json/pressbooks/v2/toc'), pbJson(juuri + 'wp-json/pressbooks/v2/metadata')]);
     const md = tiedot || {};
     const meta = n => [...document.querySelectorAll('meta[name="' + n + '"]')].map(m => rivi(m.content)).filter(Boolean);
-    const tekijat = pbNimet(md.author).length ? pbNimet(md.author) : meta('citation_author');
+    // Kokoomateoksen toimittaja on kirjan tietueessa tekijänä (Very Rev. Denis Robinson, OSB, editor): toimittajaksi.
+    const PB_TOIM = /\s*,\s*(editors?|eds?\.?)$|\s*\((editors?|eds?\.?)\)$/i;
+    const nimet = pbNimet(md.author).length ? pbNimet(md.author) : meta('citation_author');
+    const tekijat = nimet.filter(x => !PB_TOIM.test(x));
+    const toimittajat = [...new Set(pbNimet(md.editor).concat(nimet.filter(x => PB_TOIM.test(x)).map(x => rivi(x.replace(PB_TOIM, '')))))];
     const kohdat = [];
     const lisaa = (x, syvyys) => { if (x && x.link && (x.status || 'publish') === 'publish') kohdat.push({ href: x.link, nimi: rivi(x.title), syvyys, sisalto: x.has_post_content !== false && x.word_count !== 0 }); };
     if (toc) {
@@ -6881,7 +6904,7 @@
     const julk = md.publisher || {};
     const lis = md.license || {};
     const tr = pbNimet(md.translator);
-    return { html: irrota([el]).innerHTML, otsikko, tekija: kkLuettelo(tekijat), toimittaja: kkLuettelo(pbNimet(md.editor)),
+    return { html: irrota([el]).innerHTML, otsikko, tekija: kkLuettelo(tekijat), toimittaja: kkLuettelo(toimittajat),
       suomentaja: kkKaantaja(tr), teos: yksi && kirja !== otsikko ? kirja : '', sivusto: PB_NIMI,
       kustantaja: rivi(julk.name).replace(/^hosted by\s+/i, ''), paikka: rivi(julk.address && julk.address.addressLocality),
       julkaistu: rivi(md.datePublished) || meta('citation_publication_date')[0] || meta('citation_year')[0] || '',
