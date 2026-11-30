@@ -185,6 +185,10 @@
   .opt .ref .tm{ margin-right:.26em }
   .opt[aria-checked="true"] .ref{ color:var(--bg); opacity:.55 }
   .opt .alt{ display:none }
+  /* Kun tuotenimi ei mahdu jommassakummassa napissa yhdelle riville, tuotenimet pois molemmista ja nappi tiiviiksi
+     (käyttäjän päätös; mahtuukoTuote). Ei ensipaalutuksessa, jossa tuotenimi on napin nimi. */
+  .pick.ilmanTuotetta .opt{ padding:8px 12px 7px }
+  .pick.ilmanTuotetta .opt .ref{ display:none }
   /* Ensimmäinen paalutus: tuotenimi isona, °C / TK pienenä. */
   .pick.tuotteet .opt{ padding:8px 12px 7px }
   .pick.tuotteet .opt .ref{ order:-1; font-size:15px; line-height:1.3; letter-spacing:.1em; padding-left:0; margin-top:0; color:inherit; opacity:1 }
@@ -195,7 +199,6 @@
   .pick.tuotteet .merkki.sula{ transform:translateX(.22em) scale(1.3) }   /* ilman harvennusta S:n kursiivikärki on lähellä */
 
   .flabel{ display:block; font-size:12px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted); margin:0 0 6px }
-  .flabel .lc{ text-transform:none; font-style:italic; letter-spacing:0 }
 
   /* Hakutulokset valintanappeina; luokka .valittu asetetaan JS:llä (ei :has()-riippuvuutta). */
   .results{ list-style:none; margin:10px 0 0; padding:0 }
@@ -208,7 +211,9 @@
   .hakuTila{ font-size:14px; color:var(--muted); margin:8px 0 0 }
   .hakuTila:empty{ display:none }
   .hakuTila.err, .tila.err, .meltMsg.err{ color:var(--err) }
-  .osm{ font-size:12px; margin:8px 0 0 }
+  /* OSM-maininta näkyvissä mutta himmeänä, ettei se sotke lomaketta (käyttäjän päätös). */
+  .osm{ font-size:12px; margin:8px 0 0; color:var(--tuote) }
+  .osm a{ text-decoration-color:var(--dim) }
 
   /* Kide: salot kuusikulmion kärjillä, valittu alakärjessä (renderPanel). Alamarginaali on Salkoni-kuvan alaosan
      verran (renderPanel), koska kuva ulottuu kiteen alareunan yli. */
@@ -706,10 +711,15 @@ const nameOf = p => {
 const titleOf = p => (typeof p.title === 'string' && p.title.trim()) || PREFIX + nameOf(p);
 const placeOf = p => p.paikka || `koordinaatit ${p.lat}, ${p.lon}`;
 
+/* Ladattu profiili aloittaa levosta: salot saavat uudet tunnisteet, joten vanha sulatus tai kehys ei osoittaisi mihinkään,
+   ja ilman paneelia auennut ensipaalutuksen sula paaluta-paikka (renderPanel) jäisi muuten päälle salkosutkautuksen jälkeen,
+   jolloin valittu salko piiloutuisi kuin reunan salkoa muokattaessa. */
 function fromProfile(obj){
   const list = Array.isArray(obj?.pylvaat) ? obj.pylvaat : [];
   state.slots = [];
   state.active = null;
+  state.melting = null;
+  state.kysy = null;
   list.forEach((p, i) => {
     if (!p || typeof p !== 'object' || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return;
     const s = { id: 'p' + (++uid), p };
@@ -976,6 +986,7 @@ function renderPanel(){
   asetaSulaPaikka();
   paivitaLogo();
   pinoaValinnat();
+  mahtuukoTuote();
 }
 
 /* Kiteen alamarginaali on Salkoni-kuvan alaosan ja 6 px:n verran. Reunan salon sulaessa (ei ensipaalutuksessa eikä valitun
@@ -1008,6 +1019,18 @@ function pinoaValinnat(){
   });
 }
 addEventListener('resize', pinoaValinnat);
+/* Lämpötilanapit: tuotenimet näkyvissä mitattuina; rivittyykö jompikumpi (korkeus yli 1,5 riviä: myös merkin putoaminen
+   omalle rivilleen). Ei ensipaalutuksessa (.tuotteet) eikä piilossa. */
+function mahtuukoTuote(){
+  const pick = $('lampoPick');
+  pick.classList.remove('ilmanTuotetta');
+  if (pick.classList.contains('tuotteet') || !pick.offsetWidth) return;
+  pick.classList.toggle('ilmanTuotetta', [...pick.querySelectorAll('.opt .ref')]
+    .some(r => r.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(r).lineHeight)));
+}
+addEventListener('resize', mahtuukoTuote);
+document.fonts.ready.then(mahtuukoTuote);
+if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', mahtuukoTuote);
 
 /* Kiertonappi kysytyn salon ulkopuolella (käyttäjän päätös): keskipiste KIERTO_ULOS px hiutaleen keskeltä suoraan
    ulospäin kaikissa kärjissä (kide on siksi alempana, .stage); kuusikulmioiden vastakkaisten kulmien väli 8 px. Aurinko
@@ -1176,14 +1199,14 @@ function renderMelt(){
   if (state.melting === 'uusi'){
     box.innerHTML = `
       <h3>${icon('sula')}${first ? 'Paaluta oma sääsalkosi' : 'Uusi salko'}</h3>
-      <div class="field f1"><span class="flabel">Sääsalon sijainti <span class="lc">(hae paikkoja osoitteen, nimen tai koordinaattien perusteella)</span></span>${hakuKentta()}</div>
-      <div class="field f2"><span class="flabel">Paikan kutsumanimi <span class="lc">(näkyy oman säätiedotussalon otsikkorivillä)</span></span><div class="titleRow"><span class="titlePrefix">TUSINASÄÄ 12 ·</span><input id="t2" type="text" maxlength="145" placeholder="PAIKAN NIMI" aria-label="Paikan kutsumanimi"></div></div>
+      <div class="field f1"><span class="flabel">Sijainti</span>${hakuKentta()}</div>
+      <div class="field f2"><span class="flabel">Lempinimi</span><div class="titleRow"><span class="titlePrefix">TUSINASÄÄ 12 ·</span><input id="t2" type="text" maxlength="145" placeholder="PAIKAN NIMI" aria-label="Lempinimi"></div></div>
       <div class="actions"><button class="btn${first ? ' big' : ''}" type="button" id="stake">Paaluta</button><span class="meltMsg" id="meltMsg" role="status"></span></div>`;
   } else {
     const s = state.slots.find(x => x.id === state.melting);
     box.innerHTML = `
       <h3>${icon('sula')}Sulana: ${esc(nameOf(s.p))}</h3>
-      <div class="field"><span class="flabel">Paikan kutsumanimi <span class="lc">(näkyy oman säätiedotussalon otsikkorivillä)</span></span><div class="titleRow"><span class="titlePrefix">TUSINASÄÄ 12 ·</span><input id="t2" type="text" maxlength="145" value="${esc(nameOf(s.p))}" aria-label="Paikan kutsumanimi"></div></div>
+      <div class="field"><span class="flabel">Lempinimi</span><div class="titleRow"><span class="titlePrefix">TUSINASÄÄ 12 ·</span><input id="t2" type="text" maxlength="145" value="${esc(nameOf(s.p))}" aria-label="Lempinimi"></div></div>
       <div class="field"><span class="note">Paikka: ${esc(placeOf(s.p))}</span> <button class="link note" type="button" id="move">vaihda paikka</button><div id="moveBox" hidden>${hakuKentta()}</div></div>
       <div class="actions"><button class="btn" type="button" id="freeze">Jäädytä</button><button class="link" type="button" id="remove">Kaada salko</button><button class="link" type="button" id="cancel">Peru</button><span class="meltMsg" id="meltMsg" role="status"></span></div>`;
   }
@@ -1333,7 +1356,7 @@ function valittuPaikka(){
 }
 /* Nimetty paikka: nimi ja lähin tarkenne (kunta tms.). Koordinaattihaussa koko "koordinaatit lat, lon". */
 const paikanSelite = pl => (pl.name ? [pl.name, (pl.rest || '').split(', ')[0]].filter(Boolean).join(', ') : pl.rest || '').slice(0, 60);
-const kutsumanimi = () => ($('t2').value || '').trim().replace(/^·\s*/, '').toLocaleUpperCase('fi-FI');
+const lempinimi = () => ($('t2').value || '').trim().replace(/^·\s*/, '').toLocaleUpperCase('fi-FI');
 
 $('melt').addEventListener('submit', e => {
   if (e.target.id !== 'hakuForm') return;
@@ -1351,8 +1374,8 @@ $('melt').addEventListener('click', async e => {
   if (id === 'move'){ $('moveBox').hidden = false; $('move').hidden = true; $('q2').focus(); }
   if (id === 'freeze'){
     const s = state.slots.find(x => x.id === state.melting);
-    const nm = kutsumanimi();
-    if (!nm){ meltMsg('Anna kutsumanimi.', 'err'); $('t2').focus(); return; }
+    const nm = lempinimi();
+    if (!nm){ meltMsg('Anna lempinimi.', 'err'); $('t2').focus(); return; }
     let uusi = null;
     if (!$('moveBox').hidden && $('r2').querySelector('input')){
       const v = valittuPaikka();
@@ -1372,8 +1395,8 @@ $('melt').addEventListener('click', async e => {
   if (id === 'stake'){
     const v = valittuPaikka();
     if (v.syy){ meltMsg(v.syy, 'err'); return; }
-    const nm = kutsumanimi();
-    if (!nm){ meltMsg('Anna kutsumanimi.', 'err'); $('t2').focus(); return; }
+    const nm = lempinimi();
+    if (!nm){ meltMsg('Anna lempinimi.', 'err'); $('t2').focus(); return; }
     if (state.slots.length >= MAX_PYLVAAT) return;
     const pl = v.paikka;
     const s = { id: 'p' + (++uid), p: { lat: pl.lat, lon: pl.lon, title: (PREFIX + nm).slice(0, 160), paikka: paikanSelite(pl) } };
@@ -1414,7 +1437,7 @@ function naytaSivu(s, uusi){
   $('etuPaalutus').hidden = palaava;
   $('aloita').hidden = palaava;
   $('toOwn').hidden = !palaava;
-  if (etu) alignCredit(); else { pinoaValinnat(); piirraKierto(); asetaSulaPaikka(); }   // piilossa piirretty valintarivi mitataan vasta näkyvänä
+  if (etu) alignCredit(); else { pinoaValinnat(); piirraKierto(); asetaSulaPaikka(); mahtuukoTuote(); }   // piilossa piirretty valintarivi mitataan vasta näkyvänä
   if (uusi){ history.pushState({ sivu }, '', location.href); window.scrollTo(0, 0); }
   paivitaLogo();
 }
