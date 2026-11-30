@@ -5730,8 +5730,9 @@
   const AUG_KIRJAT = 30;
   // Versaali virkkeen kirjainkokoon (ORTUS, INFANTIA ET PUERITIA → Ortus, infantia et pueritia; LIBER I → Liber I).
   // Erisnimet (nimet: kirjan tekstissä vain isolla alkavat sanat) pysyvät isolla (Per novem annos doctor Tagaste et Carthagine).
-  const augIso = (t, nimet) => t !== t.toUpperCase() || !/\p{Lu}{3}/u.test(t) ? t
-    : t.toLowerCase().replace(/(^|[^\p{L}])([ivxlc]+)(?=$|[^\p{L}])/gu, (x, a, r) => a + r.toUpperCase())
+  // Käännöksen otsikossa ei roomalaisia numeroita (italian il, i, ci, vi).
+  const augIso = (t, nimet, roomalaiset = true) => t !== t.toUpperCase() || !/\p{Lu}{3}/u.test(t) ? t
+    : t.toLowerCase().replace(/(^|[^\p{L}])([ivxlc]+)(?=$|[^\p{L}])/gu, (x, a, r) => roomalaiset ? a + r.toUpperCase() : x)
       .replace(/\p{L}+/gu, w => nimet && nimet.has(w) ? w[0].toUpperCase() + w.slice(1) : w).replace(/\p{L}/u, c => c.toUpperCase());
   // Kirjan kappaleiden (ei otsikoiden) sanat, jotka esiintyvät ainakin kahdesti ja aina isolla alkukirjaimella (pienellä kirjoitettuina).
   function augNimet(d) {
@@ -5837,9 +5838,10 @@
         b.normalize();
         const w = b.ownerDocument.createTreeWalker(b, NodeFilter.SHOW_TEXT);
         let ed = null;
+        // Samoin väli ennen viitemerkkiä (numerus</I> <A>1</A>).
         for (let t = w.nextNode(); t; t = w.nextNode()) {
-          t.nodeValue = t.nodeValue.replace(/[ \t\u00a0]+([.,;:!?])/g, '$1');
-          if (ed && /^[.,;:!?]/.test(t.nodeValue)) ed.nodeValue = ed.nodeValue.replace(/[\s\u00a0]+$/, '');
+          t.nodeValue = t.nodeValue.replace(/[ \t\u00a0]+([.,;:!?]|XLUINVIITEau\d)/g, '$1');
+          if (ed && /^([.,;:!?]|XLUINVIITEau\d)/.test(t.nodeValue)) ed.nodeValue = ed.nodeValue.replace(/[\s\u00a0]+$/, '');
           if (t.nodeValue) ed = t;
         }
       };
@@ -5863,18 +5865,62 @@
             }
           }
           const pieni = !a && x.tagName === 'P' && t.length < 400 && [...k.querySelectorAll('font[size="1"], font[size="2"]')].reduce((n, f) => n + rivi(f.textContent).length, 0) >= t.length * 0.9;
-          tulos.push({ tyyppi: /^H/.test(x.tagName) ? 'h' : pieni ? 'tiivis' : 'p', taso: +x.tagName.slice(1) || 0, el: k, ankkuri: a ? a.getAttribute('name') : '' });
+          // Korostettu kokonaan myös, kun korostus on kappaleen ympärillä (<B><P>Libro quarto</P></B>).
+          tulos.push({ tyyppi: /^H/.test(x.tagName) ? 'h' : pieni ? 'tiivis' : 'p', taso: +x.tagName.slice(1) || 0, el: k, ankkuri: a ? a.getAttribute('name') : '',
+            korostettu: !!x.parentElement.closest('b, strong, i, em') });
         });
         return tulos;
       };
-      const A = lohkot(alku);
+      const A = lohkot(alku), B = toinen ? lohkot(toinen) : [];
+      // Käännöksen otsikot alkutekstin otsikoiden perään (Invocatio Dei / Invocazione a Dio). Parit saman ankkurin edeltä lopusta
+      // alkaen: alkutekstissä otsikot ja ankkurin edellä oleva tiivistelmä, käännöksessä lisäksi otsikon kaltainen kappale
+      // (kokonaan lihavoitu tai kursiivi tai versaali: Libro primo, De Trinitaten tiivistelmät), joka ei silloin ole käännöstekstiä.
+      const kaannosOts = new Map(), otsikkona = new Set();
+      if (toinen) {
+        const nimetK = augNimet(toinen);
+        const ehdokas = (L, j, kaan) => {
+          const x = L[j];
+          if (x.ankkuri) return false;
+          if (x.tyyppi === 'h') return true;
+          if (x.tyyppi === 'tiivis') return kaan || !!(L[j + 1] && L[j + 1].ankkuri);
+          if (!kaan || x.tyyppi !== 'p') return false;
+          const t = rivi(x.el.textContent.replace(/\u00a0/g, ' '));
+          if (!t || t.length > 200) return false;
+          const kor = [...x.el.querySelectorAll('b, strong, i, em')].filter(y => !y.parentElement.closest('b, strong, i, em')).reduce((n, y) => n + rivi(y.textContent).length, 0);
+          return x.korostettu || kor >= t.length * 0.9 || t === t.toUpperCase() && /\p{Lu}{4}/u.test(t);
+        };
+        const ajot = (L, kaan) => {
+          const m = new Map();
+          L.forEach((x, j) => {
+            if (!x.ankkuri || m.has(x.ankkuri)) return;
+            const r = [];
+            for (let k = j - 1; k >= 0 && ehdokas(L, k, kaan); k--) r.unshift(k);
+            m.set(x.ankkuri, r);
+          });
+          return m;
+        };
+        const teksti = x => {
+          const k = x.el.cloneNode(true);
+          k.querySelectorAll('a[href]').forEach(a => { if (viitemerkki(a)) a.remove(); });
+          return augIso(rivi(k.textContent.replace(/\u00a0/g, ' ')), nimetK, false).replace(/(?<!\.)\.$/, '');
+        };
+        const la = ajot(A, false), it = ajot(B, true);
+        la.forEach((r, a) => {
+          const r2 = it.get(a) || [];
+          for (let m = 1; m <= Math.min(r.length, r2.length); m++) {
+            const t = teksti(B[r2[r2.length - m]]);
+            if (t) { kaannosOts.set(r[r.length - m], t); otsikkona.add(r2[r2.length - m]); }
+          }
+        });
+      }
+      const kaannoksin = (t, i) => kaannosOts.has(i) ? t + ' / ' + kaannosOts.get(i) : t;
       // Käännöksen jaksot ankkureittain (otsikot ohitetaan; ennen ensimmäistä ankkuria oleva on kirjan nimiötä).
       const jaksot = new Map();
       if (toinen) {
         const alkuNimet = new Set(A.map(x => x.ankkuri).filter(Boolean));
         let nyt = null;
-        for (const x of lohkot(toinen)) {
-          if (x.tyyppi !== 'p') continue;
+        for (const [j, x] of B.entries()) {
+          if (x.tyyppi !== 'p' || otsikkona.has(j)) continue;
           if (x.ankkuri && alkuNimet.has(x.ankkuri)) { nyt = []; jaksot.set(x.ankkuri, nyt); }
           if (!nyt) continue;
           // Käännöksen kappalenumerot pois: kohta on jo alkutekstissä.
@@ -5884,7 +5930,7 @@
         }
       }
       const el = document.createElement('div');
-      let odottaa = null, nimio = '', alaots = '', kappaleita = 0;
+      let odottaa = null, nimio = '', alaots = '', nimioK = '', alaotsK = '', kappaleita = 0;
       const pura = () => {
         if (!odottaa || !odottaa.length) { odottaa = null; return; }
         const q = document.createElement('blockquote');
@@ -5897,17 +5943,17 @@
         // Tiivistelmä ankkurikappaleen edellä on luvun otsikko.
         if (x.tyyppi === 'tiivis' && A[i + 1] && A[i + 1].ankkuri) {
           pura();
-          const h = document.createElement('h3'); h.textContent = augIso(t, nimet).replace(/\.$/, '');
+          const h = document.createElement('h3'); h.textContent = kaannoksin(augIso(t, nimet).replace(/\.$/, ''), i);
           el.appendChild(h);
           continue;
         }
         if (x.tyyppi === 'h') {
-          if (x.taso <= 3 && !nimio) { nimio = t; continue; }
+          if (x.taso <= 3 && !nimio) { nimio = t; nimioK = kaannosOts.get(i) || ''; continue; }
           // Kirjan aihe heti nimiön jälkeen (ORTUS, INFANTIA ET PUERITIA) on alaotsikko.
-          if (!kappaleita && !alaots && t === t.toUpperCase() && /\p{Lu}{4}/u.test(t) && !el.children.length) { alaots = augIso(t, nimet); continue; }
+          if (!kappaleita && !alaots && t === t.toUpperCase() && /\p{Lu}{4}/u.test(t) && !el.children.length) { alaots = augIso(t, nimet); alaotsK = kaannosOts.get(i) || ''; continue; }
           pura();
           const h = document.createElement(x.taso <= 4 ? 'h2' : 'h3');
-          h.textContent = augIso(t, nimet).replace(/\.$/, '');
+          h.textContent = kaannoksin(augIso(t, nimet).replace(/\.$/, ''), i);
           el.appendChild(h);
           continue;
         }
@@ -5926,7 +5972,7 @@
       pura();
       // Otsikkotasot: jos h2:ta ei ole (Sermones: vain H5), h3 → h2.
       if (!el.querySelector('h2')) el.querySelectorAll('h3').forEach(h => { const u = document.createElement('h2'); u.append(...h.childNodes); h.replaceWith(u); });
-      return { el, nimio, alaots, alkuU, latU, lomitettu: !!(toinen && jaksot.size), nimi: rivi(oma.title) };
+      return { el, nimio, alaots, nimioK, alaotsK, alkuU, latU, lomitettu: !!(toinen && jaksot.size), nimi: rivi(oma.title) };
     };
     let el, k1, lomitus = false;
     if (koko) {
@@ -5942,7 +5988,8 @@
         if (!k1) k1 = k;
         // Kirjan nimi ja aihe luvun otsikoksi (Liber primus. Ortus, infantia et pueritia).
         const h = document.createElement('h1');
-        h.textContent = (augIso(k.nimio) || k.nimi).replace(/\.$/, '') + (k.alaots ? '. ' + k.alaots : '');
+        h.textContent = (augIso(k.nimio) || k.nimi).replace(/\.$/, '') + (k.alaots ? '. ' + k.alaots : '') +
+          (k.nimioK ? ' / ' + k.nimioK + (k.alaots && k.alaotsK ? '. ' + k.alaotsK : '') : '');
         el.appendChild(h); el.append(...k.el.childNodes);
         lomitus = lomitus || k.lomitettu;
       }
