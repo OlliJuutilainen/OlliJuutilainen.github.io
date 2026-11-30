@@ -8,6 +8,14 @@
 <meta name="description" content="Tusinasoft: pullantuoksuisin digitaalinen kotileipomo">
 <meta property="og:title" content="TUSINASOFT">
 <meta property="og:description" content="Tusinasoft: pullantuoksuisin digitaalinen kotileipomo">
+<link rel="icon" href="icons/tusinasoft-16.png?v=44993c8e" sizes="16x16">
+<link rel="icon" href="icons/tusinasoft-32.png?v=1847b826" sizes="32x32">
+<link rel="icon" href="icons/tusinasoft.svg?v=9862b494" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/tusinasoft-180.png?v=eb936664">
+<meta property="og:image" content="https://ollijuutilainen.github.io/icons/tusinasoft-jako-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Savitaulu, johon on painettu babylonialainen luku 12, ja nimi TUSINASOFT">
 <style>
   @font-face { font-family: Literata; src: url(luin/fontit/literata.woff2) format("woff2");
     font-weight: 380 700; font-style: normal; font-display: swap; }
@@ -40,7 +48,12 @@
     font-size: var(--lause);
   }
   .lause span { display: block; }
-  .lause .nimi { font-size: 1.4em; margin-bottom: .62em; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
+  .lause .nimi { font-size: 1.4em; margin-bottom: .62em; white-space: nowrap; } /* tyhjä rivi = yksi jatkorivin rivikorkeus */
+  /* Nimen perässä Tusinasoftin merkin kiilat eli babylonialainen 12 ilman kaksoispistettä; savitaulu ei ole otsikossa
+     (käyttäjän päätökset). Muste on versaalin korkuinen ja perusviivalla: Literatan versaali on .718 em, svg:n korkeus
+     .718 / (10 / 11,2) ja tasaus puolet erotuksesta alas. Polut tuottaa android/scripts/tusinasoft-kuvake.js. Nimi ja
+     kiilat ovat noin 9 peruskoon em:ää, pisintä riviä kapeampia, joten nowrap ei levennä sivua. */
+  .kiilat { display: inline-block; height: .804em; width: auto; vertical-align: -.043em; margin-left: .22em; fill: currentColor; }
   .lause .r { font-size: .78em; margin-left: 1em; font-style: italic; } /* jatkorivit kursiivilla (käyttäjän päätös) */
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   .tavoite p { margin: 0; }
@@ -75,6 +88,9 @@
   /* 3. Yhteys */
   .yhteys p { margin: 0; }
 
+  /* Savitaulu pienenä leimana alatunnisteen yllä, alatunnisteen sävyssä (käyttäjän päätös). */
+  .leima { display: block; height: 16px; width: auto; margin: 4.5rem auto 0; fill: var(--muted); opacity: .45; }
+  .leima + .foot { margin-top: 10px; }
   .foot { margin: 4.5rem 0 0; padding: 0 16px 24px; text-align: center; color: var(--muted); opacity: .6;
     font: 300 11px/1.4 var(--sans); letter-spacing: .14em; }
 </style>
@@ -82,7 +98,7 @@
 <body>
 <main>
   <header>
-    <h1 class="lause"><span class="nimi">Tusinasoft:</span> <span class="r">pullantuoksuisin</span> <span class="r">digitaalinen kotileipomo</span></h1>
+    <h1 class="lause"><span class="nimi">Tusinasoft<svg class="kiilat" viewBox="-7.05 -5.6 14.1 11.2" aria-hidden="true"><path d="M-6.45,0L-1.25,-5L-4.15,0L-1.25,5ZM-0.1,-5L3,-5L2.175,-2.3L1.8,4.65A0.35,0.35 0 0 1 1.1,4.65L0.725,-2.3ZM3.35,-5L6.45,-5L5.625,-2.3L5.25,4.65A0.35,0.35 0 0 1 4.55,4.65L4.175,-2.3Z"/></svg></span> <span class="r">pullantuoksuisin</span> <span class="r">digitaalinen kotileipomo</span></h1>
     <div class="tavoite">
       <p>Tusinasoft tavoittelee digitaalista maailmaa, jossa</p>
       <ol>
@@ -97,11 +113,11 @@
     <ul class="ohjelmat">
       <li>
         <a href="oma-tusinasaa.html">TUSINASÄÄ 12</a>
-        <p>Pystytä oma sääseiväs ja näe säästä vain oleellinen.</p>
+        <p>Pystytä oma sääsalko ja näe säästä vain oleellinen.</p>
       </li>
       <li>
         <a href="luin.html">LUiN.HTML</a>
-        <p>Nosta internetin tekstiaarteiden lukumukavuus e-kirjatasolle.</p>
+        <p>Nosta internetin tekstiaarteiden lukemisen mukavuus e-kirjatasolle.</p>
       </li>
       <li>
         <a href="soitin/ohje.html">KEICK•WALK</a>
@@ -115,6 +131,7 @@
     <p>Sähköposti: ollijuutilainen ät mailbox piste org</p>
   </section>
 </main>
+<svg class="leima" viewBox="-13.8 -10.7 27.6 21.4" aria-hidden="true"><path fill-rule="evenodd" d="M13.3,0L13.297,0.687L13.286,1.147L13.27,1.548L13.246,1.915L13.216,2.257L13.179,2.581L13.135,2.89L13.084,3.187L13.027,3.472L12.963,3.748L12.892,4.015L12.815,4.274L12.731,4.525L12.64,4.77L12.542,5.007L12.438,5.238L12.328,5.464L12.21,5.683L12.086,5.896L11.956,6.104L11.819,6.306L11.675,6.503L11.525,6.695L11.368,6.881L11.204,7.062L11.034,7.238L10.858,7.409L10.675,7.574L10.485,7.735L10.289,7.891L10.086,8.041L9.876,8.187L9.66,8.327L9.438,8.462L9.208,8.593L8.972,8.718L8.729,8.838L8.48,8.954L8.223,9.064L7.959,9.169L7.688,9.269L7.41,9.364L7.124,9.454L6.831,9.539L6.529,9.619L6.219,9.694L5.9,9.763L5.573,9.828L5.235,9.887L4.887,9.941L4.527,9.99L4.155,10.034L3.769,10.073L3.366,10.107L2.943,10.135L2.497,10.159L2.019,10.177L1.496,10.19L0.895,10.197L0,10.2L-0.895,10.197L-1.496,10.19L-2.019,10.177L-2.497,10.159L-2.943,10.135L-3.366,10.107L-3.769,10.073L-4.155,10.034L-4.527,9.99L-4.887,9.941L-5.235,9.887L-5.573,9.828L-5.9,9.763L-6.219,9.694L-6.529,9.619L-6.831,9.539L-7.124,9.454L-7.41,9.364L-7.688,9.269L-7.959,9.169L-8.223,9.064L-8.48,8.954L-8.729,8.838L-8.972,8.718L-9.208,8.593L-9.438,8.462L-9.66,8.327L-9.876,8.187L-10.086,8.041L-10.289,7.891L-10.485,7.735L-10.675,7.574L-10.858,7.409L-11.034,7.238L-11.204,7.062L-11.368,6.881L-11.525,6.695L-11.675,6.503L-11.819,6.306L-11.956,6.104L-12.086,5.896L-12.21,5.683L-12.328,5.464L-12.438,5.238L-12.542,5.007L-12.64,4.77L-12.731,4.525L-12.815,4.274L-12.892,4.015L-12.963,3.748L-13.027,3.472L-13.084,3.187L-13.135,2.89L-13.179,2.581L-13.216,2.257L-13.246,1.915L-13.27,1.548L-13.286,1.147L-13.297,0.687L-13.3,0L-13.297,-0.687L-13.286,-1.147L-13.27,-1.548L-13.246,-1.915L-13.216,-2.257L-13.179,-2.581L-13.135,-2.89L-13.084,-3.187L-13.027,-3.472L-12.963,-3.748L-12.892,-4.015L-12.815,-4.274L-12.731,-4.525L-12.64,-4.77L-12.542,-5.007L-12.438,-5.238L-12.328,-5.464L-12.21,-5.683L-12.086,-5.896L-11.956,-6.104L-11.819,-6.306L-11.675,-6.503L-11.525,-6.695L-11.368,-6.881L-11.204,-7.062L-11.034,-7.238L-10.858,-7.409L-10.675,-7.574L-10.485,-7.735L-10.289,-7.891L-10.086,-8.041L-9.876,-8.187L-9.66,-8.327L-9.438,-8.462L-9.208,-8.593L-8.972,-8.718L-8.729,-8.838L-8.48,-8.954L-8.223,-9.064L-7.959,-9.169L-7.688,-9.269L-7.41,-9.364L-7.124,-9.454L-6.831,-9.539L-6.529,-9.619L-6.219,-9.694L-5.9,-9.763L-5.573,-9.828L-5.235,-9.887L-4.887,-9.941L-4.527,-9.99L-4.155,-10.034L-3.769,-10.073L-3.366,-10.107L-2.943,-10.135L-2.497,-10.159L-2.019,-10.177L-1.496,-10.19L-0.895,-10.197L0,-10.2L0.895,-10.197L1.496,-10.19L2.019,-10.177L2.497,-10.159L2.943,-10.135L3.366,-10.107L3.769,-10.073L4.155,-10.034L4.527,-9.99L4.887,-9.941L5.235,-9.887L5.573,-9.828L5.9,-9.763L6.219,-9.694L6.529,-9.619L6.831,-9.539L7.124,-9.454L7.41,-9.364L7.688,-9.269L7.959,-9.169L8.223,-9.064L8.48,-8.954L8.729,-8.838L8.972,-8.718L9.208,-8.593L9.438,-8.462L9.66,-8.327L9.876,-8.187L10.086,-8.041L10.289,-7.891L10.485,-7.735L10.675,-7.574L10.858,-7.409L11.034,-7.238L11.204,-7.062L11.368,-6.881L11.525,-6.695L11.675,-6.503L11.819,-6.306L11.956,-6.104L12.086,-5.896L12.21,-5.683L12.328,-5.464L12.438,-5.238L12.542,-5.007L12.64,-4.77L12.731,-4.525L12.815,-4.274L12.892,-4.015L12.963,-3.748L13.027,-3.472L13.084,-3.187L13.135,-2.89L13.179,-2.581L13.216,-2.257L13.246,-1.915L13.27,-1.548L13.286,-1.147L13.297,-0.687ZM-7.232,0L-1.2,-5.8L-4.564,0L-1.2,5.8ZM0.134,-5.8L3.73,-5.8L2.773,-2.668L2.338,5.394A0.406,0.406 0 0 1 1.526,5.394L1.091,-2.668ZM4.136,-5.8L7.732,-5.8L6.775,-2.668L6.34,5.394A0.406,0.406 0 0 1 5.528,5.394L5.093,-2.668Z"/></svg>
 <p class="foot">© TUSINASOFT 2026</p>
 </body>
 </html>
