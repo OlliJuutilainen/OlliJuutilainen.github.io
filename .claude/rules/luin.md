@@ -37,8 +37,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - `luin/sanaselitys.js` (`LuinSana`): sanaselityksen moottori (ketju, määritelmät, perusmuoto, alkuperä, istunto), yhteinen
   luin.html:lle ja sanaselityssivulle; luin.html:ssä vain tekstin ympäristö (`skYmparisto()`, `skKieli()`). `?v=` kuten md.js:n
   (sivut luin.html ja `luin/sanaselitys.html`). Muutos koskee molempia: aja `sanaselitys-testi.js`, joka testaa myös sivun.
-- `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan, käyttäjän oikotie; pinon linkeissä omana kappaleenaan
-  *LUKIMESSA LUETTAVAA* -linkin ja Latomon välissä, tekstinä *Sanaselitys* (kursiivi, ainoa alleviivattu linkki), sanaselityksen merkki (linkki ilman alleviivausta, värit kuten IK_SANASTO) ja *lukimen ulkopuolisena* (haalea teksti, ei linkki; käyttäjän päätös). Ei logoa eikä pinomerkkiä. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
+- `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan, käyttäjän oikotie; pinon linkeissä heti
+  *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (kursiivi, ainoa alleviivattu linkki), sanaselityksen merkki (linkki ilman alleviivausta, värit kuten IK_SANASTO) ja *lukimen ulkopuolisena* (haalea teksti, ei linkki; käyttäjän päätös). Ei logoa eikä pinomerkkiä. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
   alussa on kielikoodi ja kaksoispiste (`fi:`, `en:`, käyttäjän päätös): silloin haku on kuin sen kielen leipätekstissä.
   Osoitteen #-osa on haku (`#fi:käsitteen`; selaimen hakusanaksi `#%s`). Raksin paikka on mitattu erikseen (ei ikkunan yläreunusta).
   **Kielivalikko** (käyttäjän päätös: oletus *kaikki kielet*, ei muistia) rajaa ketjun ja selityksen kieleen (`LuinSana.rajaa()`,
