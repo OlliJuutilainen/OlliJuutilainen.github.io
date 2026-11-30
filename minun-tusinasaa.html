@@ -1253,7 +1253,8 @@ $('clear').addEventListener('click', e => {
   if (id === 'poistuAuki'){ state.poistuAuki = !state.poistuAuki; renderPanel(); $('poistuAuki').focus(); }
   if (id === 'clearAsk'){ state.confirmClear = true; renderPanel(); }
   if (id === 'leaveAsk'){ state.confirmLeave = true; renderPanel(); }
-  if (id === 'clearNo'){ state.confirmClear = false; state.confirmLeave = false; renderPanel(); }
+  /* Kumpi tahansa vastaus supistaa koko POISTU-osion (käyttäjän päätös); kyllä tekee sen omassa haarassaan. */
+  if (id === 'clearNo'){ state.confirmClear = false; state.confirmLeave = false; state.poistuAuki = false; renderPanel(); }
   if (id === 'leaveYes') jataPaalupaikka();
   if (id === 'clearYes'){
     state.slots = []; state.active = null; state.melting = null; state.confirmClear = false; state.poistuAuki = false;
