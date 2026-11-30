@@ -17023,7 +17023,7 @@
     const rivit = [...taulu.rows];
     const ei = rivit.findIndex(r => [...r.querySelectorAll('p')].some(p => /^_{5,}$/.test(rivi(p.textContent))));
     const runo = baRunoko(rivit.slice(ei + 1).flatMap(r => [...r.querySelectorAll('h3')]));
-    let edOts = null;
+    let edOts = null, erotin = false;
     for (const r of rivit.slice(ei < 0 ? 1 : ei + 1)) {
       const solut = [...r.cells];
       if (!solut.length) continue;
@@ -17032,7 +17032,7 @@
       const lisaa = p => {
         if (ens && /^\d{1,4}\.$/.test(vasen)) p.prepend(vasen + ' ');
         else if (ens && /^\[\d+[a-z]?\]$/i.test(vasen)) { const s = document.createElement('sup'); s.textContent = vasen.slice(1, -1); p.prepend(s, ' '); }
-        ens = false; ulos.appendChild(p); edOts = null;
+        ens = false; ulos.appendChild(p); edOts = null; erotin = false;
       };
       const pura = () => {
         if (!ajo.length) return;
@@ -17048,10 +17048,12 @@
         if (c.tagName === 'H3' || c.tagName === 'H5') { if (t) ajo.push(c); else pura(); continue; }
         pura();
         if (/^H[1246]$/.test(c.tagName)) {
-          if (c.tagName === 'H6' || !/[\p{L}\p{N}]/u.test(t)) { edOts = null; continue; }
+          // Viivaotsikko (――――) erottaa otsikot toisistaan (baOtsikot() ei yhdistä sen yli).
+          if (c.tagName === 'H6' || !/[\p{L}\p{N}]/u.test(t)) { edOts = null; erotin = true; continue; }
           const hk = baHarvennus(c.textContent) !== t ? document.createTextNode(baHarvennus(c.textContent)) : null;
           if (edOts) edOts.append(' ', ...(hk ? [hk] : c.childNodes));
-          else { edOts = document.createElement('h4'); edOts.append(...(hk ? [hk] : c.childNodes)); ulos.appendChild(edOts); }
+          else { edOts = document.createElement('h4'); edOts.append(...(hk ? [hk] : c.childNodes)); if (erotin) edOts.dataset.baEro = '1'; ulos.appendChild(edOts); }
+          erotin = false;
           continue;
         }
         if (c.tagName === 'IMG' || !t || /^_{3,}$/.test(t)) { if (!t) edOts = null; continue; }
@@ -17123,12 +17125,39 @@
     }
     return ulos;
   }
+  /* Peräkkäiset otsikkorivit yhdeksi otsikoksi, kun ne ovat saman luvun otsikko: vanhan pohjan f_ruber + f_viridis ja sen
+     <br>-jatkot (Caput I | Quod fratres debent vivere sine proprio | et in castitate …) ja uuden pohjan nimi + numero tyhjän
+     kappaleen takana (DE IMITATIONE CHRISTI … | CAPITVLVM I.). Jono yhdistetään vain, jos siinä on luvun numerorivi tai rivi
+     jatkaa edellistä pienellä alkukirjaimella; numerorivi ensin. Viivaotsikon (data-ba-ero) yli ei yhdistetä. */
+  const BA_LUKU = /^(?:capitulum|capitvlvm|caput|capvt|kapitel)\s*[IVXLCDM\d]+\.?$/i;
+  function baOtsikot(el) {
+    const jonot = [];
+    [...el.children].forEach(h => {
+      const ed = jonot.length && jonot[jonot.length - 1];
+      if (h.tagName === 'H4' && ed && ed[ed.length - 1] === h.previousElementSibling && !h.dataset.baEro) ed.push(h);
+      else if (h.tagName === 'H4') jonot.push([h]);
+    });
+    jonot.forEach(jono => {
+      // Puhujan nimiö (Kempis IV: VOX DISCIPVLI.) ei ole osa luvun nimeä: se jää omaksi rivikseen yhdistetyn otsikon perään.
+      const vox = jono.filter(h => /^VOX\s+\p{L}+\.?$/iu.test(rivi(h.textContent))), j = jono.filter(h => !vox.includes(h));
+      if (j.length < 2) return;
+      const tekstit = j.map(h => rivi(h.textContent.replace(/\u00a0/g, ' ')));
+      const luku = tekstit.filter(t => BA_LUKU.test(t));
+      if (luku.length > 1 || (!luku.length && !tekstit.slice(1).some(t => /^\p{Ll}/u.test(t)))) return;
+      const jarj = luku.length ? [luku[0], ...tekstit.filter(t => t !== luku[0])] : tekstit;
+      j[0].textContent = jarj.reduce((a, x) => !a ? x : a + (/^\p{Ll}/u.test(x) || /[.:;!?]$/.test(a) ? ' ' : '. ') + x, '');
+      j.slice(1).forEach(h => h.remove());
+      j[0].after(...vox);
+    });
+    el.querySelectorAll('[data-ba-ero]').forEach(h => h.removeAttribute('data-ba-ero'));
+  }
   async function baRunko(d, u, maar, laskuri) {
     const t = baUusi(d), v = !t && baVanha(d);
     if (!t && !v) return null;
     const k = (t || v).cloneNode(true);
     await baViitteet(k, u, maar, laskuri);
     const el = t ? baUusiRunko(k) : baVanhaRunko(k);
+    baOtsikot(el);
     el.querySelectorAll('span.f_canus').forEach(s => {
       const m = /^\[([^\]]{1,12})\]$/.exec(rivi(s.textContent));
       if (m) { const sup = document.createElement('sup'); sup.textContent = m[1]; s.replaceWith(sup); } else s.replaceWith(...s.childNodes);
