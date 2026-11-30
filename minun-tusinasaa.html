@@ -1038,7 +1038,7 @@ function renderPanel(){
   if (creds) $('omaanSalkoon').href = katseluLinkki();
   /* Pura kaataa salot palvelusta kaikilta linkin haltijoilta; poistuminen vain unohtaa paneelin tältä laitteelta. */
   $('clear').innerHTML = state.confirmClear
-    ? `Puretaanko paalupaikka?<br>Kaikki salot kaadetaan, ja<br>maa möyhitään perustuksia myöten.<span class="vastine"><i>–&nbsp;Ai maa vai?</i><span class="vastaus"><button class="link danger" type="button" id="clearYes">kyllä</button> · <button class="link" type="button" id="clearNo">ei</button></span></span>`
+    ? `Puretaanko paalupaikka?<br>Kaikki salot kaadetaan, ja<br><b>maa möyhitään</b> perustuksia myöten.<span class="vastine"><i>–&nbsp;Ai maa vai?</i><span class="vastaus"><button class="link danger" type="button" id="clearYes">kyllä</button> · <button class="link" type="button" id="clearNo">ei</button></span></span>`
     : state.confirmLeave
     ? `Poistutaanko paalupaikalta? Salot jäävät pystyyn, vain tämä laite unohtaa paneelin. <button class="link danger" type="button" id="leaveYes">POISTU</button> · <button class="link" type="button" id="clearNo">peru</button>` +
       `<span class="clearNote">${state.lause ? 'Takaisin pääset salkosutkautuksella tai hallintalinkillä.'
