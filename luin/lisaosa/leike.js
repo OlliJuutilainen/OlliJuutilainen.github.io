@@ -17347,6 +17347,23 @@
       if (!kaytetyt.has(tunnus)) { kaytetyt.add(tunnus); maar.push(maaritelma(tunnus, t)); }
     });
     el.querySelectorAll('section.footnotes, #footnotes, div.f').forEach(x => x.remove());
+    // Kappaleiden väliin omaksi kappaleekseen jäänyt viitemerkki ([Midriff] › <p><sup>[16]</sup></p>) edellisen kappaleen loppuun.
+    el.querySelectorAll('p').forEach(p => {
+      const t = rivi(p.textContent), ed = p.previousElementSibling;
+      if (!/^(?:XLUINVIITEwl\w+?X\s*)+$/.test(t) || !ed || /^H[1-6]$/.test(ed.tagName) || !rivi(ed.textContent)) return;
+      const vika = ed.lastChild;
+      if (vika && vika.nodeType === 3) vika.nodeValue = vika.nodeValue.replace(/\s+$/, '');
+      ed.append(t.replace(/\s+/g, ''));
+      p.remove();
+    });
+    // Painetun laitoksen (PTS) sivut tekstissä hakasulkeissa ([12]; viitemerkit ovat jo poissa) yläindekseiksi kuten muilla
+    // sivustoilla.
+    const sivut = [], w = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let x = w.nextNode(); x; x = w.nextNode()) if (/\[\d{1,4}\]/.test(x.nodeValue) && !x.parentElement.closest('a, sup, table, h1, h2, h3, h4, h5, h6')) sivut.push(x);
+    sivut.forEach(x => {
+      const osat = x.nodeValue.split(/(\[\d{1,4}\])/);
+      x.replaceWith(...osat.map((o, i) => { if (!(i % 2)) return o; const s = document.createElement('sup'); s.textContent = o; return s; }).filter(o => o !== ''));
+    });
     // Otsikottomat taulukot (johdannon aikataulu, lyhenteet) ruudukoiksi: muuten raaka HTML jää tekstiin.
     el.querySelectorAll('table').forEach(t => { if (!t.parentElement.closest('table')) ojsTaulukko(t); });
     kkLinkit(el, WL_ISANTA);
