@@ -273,7 +273,8 @@ Käyttäjälle näkyvä sana on kaikilla Tusinasään sivuilla *salko* (*sääsa
 ## Etusivu (MOTSin näkymä)
 
 `minun-tusinasaa.html` on myös Tusinasään julkinen etusivu: laite, jolla ei ole paneelia eikä osoitteessa linkkiä, aloittaa
-siitä, ja paneelissa logo vie sinne. Sisältö ja mitat ovat mallin ensikäynnistä salkosanastolla.
+siitä, ja paneelissa logo vie sinne. `?etusivu` avaa etusivun palaavallekin; Tusinasoftin esittelysivun linkki käyttää sitä
+(käyttäjän päätös). Sisältö ja mitat ovat mallin ensikäynnistä salkosanastolla.
 
 - Palaavalla (laitteella paneeli) paalutuskappaleen ja *Aloita paalutus* -napin tilalla on *Tusina · mää* -nappi, eikä
   sovellusosiota ole etusivulla (käyttäjän päätökset).
