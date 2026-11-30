@@ -12591,11 +12591,13 @@
     const toc = kd && kd.querySelector('.book-toc');
     if (!toc) return null;
     // Sisällysluettelo: tiedostot järjestyksessä, syvyys ensimmäisestä (tiedostotason) linkistä.
-    const tiedostot = [], syvyys = new Map();
+    const tiedostot = [], syvyys = new Map(), tocNimet = new Map();
     toc.querySelectorAll('a[href]').forEach(a => {
       let u;
       try { u = new URL(a.getAttribute('href'), kirjaU); } catch (e) { return; }
       const f = u.href.split('#')[0];
+      if (!tocNimet.has(f)) tocNimet.set(f, []);
+      tocNimet.get(f).push({ nimi: rivi(a.textContent), hash: u.hash });
       if (!f.startsWith(kirjaU) || /\/(cover|index-[^/]*)\.html$/i.test(f) || syvyys.has(f)) return;
       let s = 0;
       for (let x = a.closest('ul'); x && toc.contains(x); x = x.parentElement.closest('ul')) s++;
@@ -12650,6 +12652,22 @@
         k.querySelectorAll('li[id]').forEach(li => { if (kaytetyt.has(o.u + '#' + li.id)) li.remove(); });
         k.querySelectorAll('ol').forEach(ol => { if (!ol.querySelector('li')) ol.remove(); });
         if (!rivi([...k.children].filter(x => !/^H[1-6]$/.test(x.tagName)).map(x => x.textContent).join(' '))) continue;
+      }
+      // Lainausotsikko (Mind Like Fire: h1 “Released… with unrestricted awareness.”, nimiönä Part One, Abstract): otsikoksi
+      // sisällysluettelon nimi (Part One: The Abstract) ja nimiön ankkuriin osoittava nimi (Introduction) sen alle, lainaus
+      // otsikon alle lainaukseksi ja nimiö pois.
+      const h1 = k.querySelector('h1'), hg = h1 && h1.closest('hgroup'), tn = tocNimet.get(o.u) || [];
+      if (h1 && tn[0] && tn[0].nimi && /^[“"‘]/.test(rivi(h1.textContent))) {
+        const nimio = hg && [...hg.querySelectorAll('p[id]')].find(p => tn.some(x => x.hash === '#' + p.id));
+        const ala = nimio && tn.find(x => x.hash === '#' + nimio.id && x !== tn[0]);
+        const q = document.createElement('blockquote'), p = document.createElement('p');
+        const kl = h1.cloneNode(true);
+        kl.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+        p.textContent = rivi(kl.textContent);
+        q.appendChild(p);
+        const uudet = [Object.assign(document.createElement('h1'), { textContent: tn[0].nimi })];
+        if (ala && ala.nimi) uudet.push(Object.assign(document.createElement('h2'), { textContent: ala.nimi }));
+        (hg && k.contains(hg) ? hg : h1).replaceWith(...uudet, q);
       }
       dtSiivoa(k, document);
       kkSiirra(k, 1 + (syvyys.get(o.u) || 0));
