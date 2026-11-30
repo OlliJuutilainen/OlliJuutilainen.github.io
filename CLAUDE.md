@@ -91,6 +91,14 @@ joka käyttää eri syntaksia: `kv:key` kaksoispisteellä eikä `--remote`-lippu
 millään versiolla, koska `workerd` ei käänny Bionicille; sieltä KV-kirjoitus tehdään
 Cloudflaren REST-rajapinnalla `curl`-komennolla.
 
+## Ponnahdukset
+
+Napautuksella avautuva vihje, huomautus tai muu ponnahdus (käyttäjän päätös): auki olevan sulkee napautus mihin tahansa,
+siihen itseensä, sen avanneeseen merkkiin tai muualle, eikä **sulkeva napautus avaa mitään muuta** (linkkiä, nappia): se
+niellään. Sulkeminen ei saa nojata Esciin, koska puhelimessa sitä ei ole; tietokoneella Esc saa sulkea lisäksi. iOS ei
+lähetä clickiä tavallisesta tekstistä, joten sulje `pointerdown`illa ja niele saman napautuksen click kaappausvaiheessa
+(malli: etusivun alaviitevihje `minun-tusinasaa.html`).
+
 ## Alatunniste
 
 Kaikissa repon ohjelmissa, joihin se mielekkäästi sopii, on alalaidassa (käyttäjän päätös)
