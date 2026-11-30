@@ -4510,8 +4510,12 @@
     const toimittaja = kaannos ? '' : tekstRivi ? tekstRivi.replace(/^\S+\s+ved\s+/i, '') : mod ? '' : kommRivi.replace(/^ved\s+/i, '');
     const nimet = s => rivi(s.replace(/\s*\([^)]*\)/g, '')).split(/\s*,\s*|\s+og\s+/).map(rivi).filter(Boolean);
     const johdantoDoc = /_innl\.page$/.test(docId);
+    // Johdannon tekijä sen omasta alusta (Indledning ved Gunnar Sivertsen), ei Holberg.
+    const innlRivi = johdantoDoc ? [...pd.querySelectorAll('.standardAvsnitt')].slice(0, 20).map(x => { const k = x.cloneNode(true); k.querySelectorAll('br').forEach(b => b.replaceWith(' ')); return rivi(k.textContent); })
+      .find(t => /^(Indledning|Innledning) ved\s/i.test(t)) : '';
+    const innlTekija = innlRivi ? kkLuettelo(nimet(innlRivi.replace(/^\S+\s+ved\s+/i, ''))) : '';
     const viitteet = maar.filter(x => !sisalla.has((/^\[\^viite-([^\]]+)\]/.exec(x) || [])[1]));
-    return { html: irrota([ulos]).innerHTML, otsikko: nimi || rivi(document.title), tekija: 'Ludvig Holberg',
+    return { html: irrota([ulos]).innerHTML, otsikko: nimi || rivi(document.title), tekija: innlTekija || 'Ludvig Holberg',
       tyyppi: johdantoDoc ? 'tieteellinen' : 'kaunokirjallinen', teos: '', julkaistu: johdantoDoc ? '' : vuosi,
       toimittaja: johdantoDoc ? '' : kkLuettelo(nimet(toimittaja)), suomentaja: kaannos ? kkKaantaja(nimet(kaannos[2])) : '',
       sivusto: HB_NIMI, kustantaja: 'Det Danske Sprog- og Litteraturselskab & Universitetet i Bergen',
