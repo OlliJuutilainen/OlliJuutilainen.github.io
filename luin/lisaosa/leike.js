@@ -11326,7 +11326,9 @@
     el.append(...[...k.childNodes]);
     const bib = runko.querySelector('#bibliographie');
     if (bib && bib.querySelector('p')) {
-      const h = document.createElement('h2'); h.textContent = 'Bibliographie'; el.appendChild(h);
+      // Lukujen tasolle (tekstin ylin otsikkotaso; BAP:n luvut ovat h1:iä), ei viimeisen luvun alaosioksi.
+      const tasot = [...el.querySelectorAll(OTSIKOT)].map(x => +x.tagName[1]), ylin = tasot.length ? Math.min(...tasot) : 2;
+      const h = document.createElement('h' + ylin); h.textContent = 'Bibliographie'; el.appendChild(h);
       const b = bib.cloneNode(true); oeSiivoa(b);
       el.append(...b.querySelectorAll('p'));
     }
