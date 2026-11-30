@@ -15940,7 +15940,7 @@
      Kappaleiden alun numerot [1], [2] … (Athenaeum-fragmentit) ovat kohtia (yläindeksit), kun niitä on ainakin kolme nousevina.
      Etukenttä: tekijä murupolusta (Digitale Bibliothek: tekijän kokoelma; Hölderlin, Friedrich → Friedrich Hölderlin) tai laitoksen
      metatiedoista, vuosi laitoksen huomautuksesta (Erstdruck …, muuten Entstanden …) ja teos sen in:-lähteestä (Erstdruck in:
-     Athenäum → Athenäum), lisenssi muunnoksen alatunnisteesta (CC BY 3.0 DE), lähteeksi pysyvä tunniste (hdl). Huomautus haetaan
+     Athenäum → Athenäum) tai itsenäisen ensipainoksen paikka ja kustantaja (Erstdruck: Berlin (Reimer) 1811), lisenssi muunnoksen alatunnisteesta (CC BY 3.0 DE), lähteeksi pysyvä tunniste (hdl). Huomautus haetaan
      laitoksen metatiedoista (tgcrud …/metadata). Ei mainoksia eikä lahjoituspyyntöä. Mitattu 27.11.2026. */
   const TG_NIMI = 'TextGrid Repository';
   const TG_AIKA = 45000;
@@ -16038,7 +16038,7 @@
     };
     const LOHKO = /^(P|DIV|H[1-6]|UL|OL|TABLE|BLOCKQUOTE|HR|DL)$/;
     const lohkoton = n => ![...n.children].some(c => LOHKO.test(c.tagName));
-    const otsikkoTaso = (n, teksti) => { const h = document.createElement('h6'); h.dataset.taso = n.tagName[1]; h.textContent = teksti; return h; };
+    const otsikkoTaso = (n, teksti, syvemmalle = 0) => { const h = document.createElement('h6'); h.dataset.taso = Math.min(6, +n.tagName[1] + syvemmalle); h.textContent = teksti; return h; };
     const otsikko_ = n => {
       auki = null; purePuhuja();
       odottavat.push(...sivutPois(n));
@@ -16059,6 +16059,12 @@
         while (i < palat.length && kertyma !== otsRunko && otsRunko.startsWith(kertyma + tgRunko(palat[i]))) kertyma += tgRunko(palat[i++]);
         if (i && kertyma === otsRunko) { alaotsikko = palat.slice(i).join(' '); return; }
         if (i && i === palat.length) { nimenAlku = kertyma; return; }
+      }
+      // Osan nimi ja sen ensimmäisen luvun (ja runon) nimi samassa otsikossa (Ofterdingen: Zweiter Theil: Die Erfüllung ⏎ Das Kloster,
+      // oder der Vorhof ⏎ Astralis): kukin omaksi otsikokseen tasoa alemmas, kuten ensimmäisessä osassa, jossa ne ovat erillään.
+      if (palat.length > 1 && /^(\S+\s+)?(teil|theil|buch|band|abteilung|abtheilung)\b/i.test(palat[0]) && !palat.some(x => /^\p{Ll}/u.test(x))) {
+        palat.forEach((x, j) => ulos.appendChild(otsikkoTaso(n, x, j)));
+        return;
       }
       ulos.appendChild(otsikkoTaso(n, palat.reduce((s, x) => !s ? x : s + (/^\p{Ll}/u.test(x) ? ' ' : /[.:;!?]$/.test(s) ? ' ' : ': ') + x, '')));
     };
@@ -16229,9 +16235,16 @@
     const vuosi = (/\b(1[4-9]\d\d|20\d\d)\b(?!.*\b(1[4-9]\d\d|20\d\d)\b)/.exec(ensi) || [])[1]
       || (/Entstanden[^.]*?\b(1[4-9]\d\d)\b/.exec(huom) || [])[1] || '';
     const lahdeTeos = rivi((/\bin:\s*([^,(;]+)/.exec(ensi) || [])[1] || '');
+    // Itsenäisen ensipainoksen paikka ja kustantaja (Erstdruck: Berlin (Reimer) 1811; Erstdruck des 1. Teils: …), samasta painoksesta
+    // kuin vuosi; lehdessä ilmestyneellä (Erstdruck in: Athenäum) paikka on lehden, joten ei.
+    const ep = /^Erstdruck(?: des [^:]{1,30})?:\s*(\S.*)$/i.exec(ensi);
+    const epTeksti = ep ? rivi(ep[1].replace(/\s*\b(1[4-9]\d\d|20\d\d)$/, '')).replace(/,$/, '') : '';
+    const epKustantaja = rivi((/\(([^()]+)\)$/.exec(epTeksti) || [])[1] || '');
+    const epPaikka = rivi(epTeksti.replace(/\([^()]+\)$/, ''));
     const pid = document.querySelector('aside a[href^="https://hdl.handle.net/"]');
     return { html: irrota([R.el]).innerHTML, otsikko, alaotsikko: R.alaotsikko, tekija, tyyppi: 'kaunokirjallinen',
       teos: lahdeTeos && tgRunko(lahdeTeos) !== tgRunko(otsikko) ? lahdeTeos : '', julkaistu: vuosi, sivusto: TG_NIMI,
+      paikka: /^[^\d]{2,60}$/.test(epPaikka) ? epPaikka : '', kustantaja: epKustantaja,
       vakiosivut: R.vakiosivut, kohdat: R.kohtia ? 'yläindeksit' : '', lahde: pid ? pid.getAttribute('href') : osoite,
       oikeus: cc ? { teksti: 'CC ' + cc[1].toUpperCase() + ' ' + cc[2] + (cc[3] ? ' ' + cc[3].toUpperCase() : ''), lahde: 'https://creativecommons.org/licenses/' + cc[1].toLowerCase() + '/' + cc[2] + '/' + (cc[3] ? cc[3].toLowerCase() + '/' : '') } : null,
       maar: R.maar, naytto: TG_NIMI + (kooste && osia > 1 ? ' (' + osia + ' osaa)' : '') };
