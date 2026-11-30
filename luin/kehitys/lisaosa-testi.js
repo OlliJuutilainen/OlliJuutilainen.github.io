@@ -649,6 +649,24 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('lisäosa latautuu', !!id, id || 'tunnusta ei löytynyt profiilista');
   if (!id) { await ctx.close(); process.exit(1); }
   const IKKUNA = `chrome-extension://${id}/ponnahdus.html`;
+  // Poiminta: Latomon näkyvyys jokaisella ruudunpäivityksellä talteen (sivu vaihtuu lukimeen kesken): oliko poimintatila päällä,
+  // ja näkyikö Latomo (main näkyvissä) tekstin ollessa kentässä.
+  await ctx.addInitScript(() => {
+    if (!/\/luin\/latomo\.html$/.test(location.pathname)) return;
+    // Init-skripti ajetaan ennen asiakirjan juurta: luokka luetaan ensimmäisessä ruudunpäivityksessä (ennen ensimmäistä piirtoa).
+    const kirjaa = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    kirjaa('testi-poiminta', ''); kirjaa('testi-latomo-nakyi', '');
+    let ensimmainen = true;
+    const katso = () => {
+      if (!document.documentElement) { requestAnimationFrame(katso); return; }
+      if (ensimmainen) { ensimmainen = false; kirjaa('testi-poiminta', document.documentElement.classList.contains('poiminta') ? '1' : '0'); }
+      const m = document.querySelector('main'), md = document.getElementById('md');
+      if (m && md && md.value && getComputedStyle(m).visibility === 'visible') { kirjaa('testi-latomo-nakyi', '1'); return; }
+      requestAnimationFrame(katso);
+    };
+    requestAnimationFrame(katso);
+  });
+  const poimintaJalki = p => p.evaluate(() => ({ tila: localStorage.getItem('testi-poiminta'), nakyi: localStorage.getItem('testi-latomo-nakyi') }));
 
   const artikkeli = ctx.pages()[0] || await ctx.newPage();
   artikkeli.on('pageerror', e => virheet.push('artikkeli: ' + e.message));
@@ -702,6 +720,9 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
 
   // 2. Avaa Latomossa: leike tekstikentässä, siivous päällä korvamerkistä.
   const latomo = await paina('#latomoon', /latomo\.html$/);
+  const pj2 = await poimintaJalki(latomo), nakyvissa2 = await latomo.evaluate(() => !document.documentElement.classList.contains('poiminta') &&
+    getComputedStyle(document.querySelector('main')).visibility === 'visible');
+  tulos('Säädä latomossa: poimintatila väistyy, Latomo näkyy', pj2.tila === '1' && pj2.nakyi === '1' && nakyvissa2, JSON.stringify(pj2) + ' ' + nakyvissa2);
   const L = await latomo.evaluate(() => ({ md: document.querySelector('#md').value, t: window.__latomo.tulos(),
     leike: !document.querySelector('#leike-tila').hidden, tila: document.querySelector('#leike-tila').textContent.trim(), hash: location.hash }));
   const raaka = L.md, md = L.t.md;
@@ -767,6 +788,8 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
     return { lista: l, avain: l.filter(e => LuinTekstit.on(e.id)).map(e => e.id), ls: Object.keys(localStorage).filter(k => k.startsWith('luin-teksti:')),
       tuonti: localStorage.getItem('luin-tuonti') }; });
   const e = lista.lista[0] || {};
+  const pj3 = await poimintaJalki(luin);
+  tulos('Poimi lukimeen: Latomo ei näy välissä (vain poimintailmoitus)', pj3.tila === '1' && pj3.nakyi === '', JSON.stringify(pj3));
   tulos('Poimi lukimeen: pinossa', lista.lista.length === 1 && e.title === 'Kokeilukirjoitus' && e.author && lista.avain.length === 1 && !lista.ls.length && lista.tuonti === null,
     JSON.stringify({ n: lista.lista.length, title: e.title, author: e.author, sivusto: e.sivusto, avain: lista.avain }));
   const luinTeksti = await luin.evaluate(() => document.body.innerText);
@@ -791,6 +814,9 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   await tyhja.goto(PAIKALLINEN + 'luin/latomo.html#lisaosa');
   await tyhja.waitForTimeout(600);
   tulos('ei odottavaa leikettä: Latomo tyhjä', (await tyhja.inputValue('#md')) === '');
+  await tyhja.waitForFunction(() => !document.documentElement.classList.contains('poiminta'), null, { timeout: 6000 }).catch(() => {});
+  tulos('ei odottavaa leikettä: Latomo tulee näkyviin', await tyhja.evaluate(() => !document.documentElement.classList.contains('poiminta') &&
+    getComputedStyle(document.querySelector('main')).visibility === 'visible'));
   await tyhja.close();
 
   // 6. Lyhyt sivu: Readability palauttaa senkin, ja sanamäärä taipuu. Tyhjä sivu: napit pois ja neuvo.
