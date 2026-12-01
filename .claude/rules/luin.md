@@ -242,6 +242,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sivujen rivit), artikkelin ja skannatun sivun sivulta vain se, enintään `RB_RAJA` (600) sivua (tietosuojasivu). Koneluettu teksti
   riveistä kappaleiksi ja runoiksi `rbLohkot()`issa: tasattu proosa ulottuu palstan reunaan, runo liehuu (mitattu; älä löysää
   rajoja mittaamatta), ja alkuun Luinin huomautus *[Teksti on lähteessä koneluettu …]* (md.js:n `RE_HUOM` tuntee alkusanan *Teksti*).
+  Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
+  numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
@@ -453,7 +455,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   otsikon, sivun nimen ja nappinimen alussa (*Luin.*, *Pinoon*, *Latomon ohje*), napin tai kentän nimen lainauksessa
   (`span.ui`: *Postihuilu*, *Arvo*, *Merkinnät*) ja englanninkielisessä tekstissä. Ei koske koodin kommentteja eikä kehittäjän opasta.
 - **Perusmuoto on aina *luin*; sanaa *lukin* ei ole** (käyttäjän päätös): se ei ole taivutusten muunnelma vaan yksiselitteisesti
-  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*).
+  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*). *Luin–lukimen* on
+  säännönmukainen kuten *soitin–soittimen*: perusmuoto heikossa asteessa. Koukku `.claude/hooks/ei-vaaraa-perusmuotoa.py` hylkää
+  sanan Bash-, Edit- ja Write-kutsuista (tämä tiedosto on poikkeus); älä ohita sitä.
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
   *lukimessa*, *lukimeen*, *lukinta*), ei *luinin*, *luinissa*, *luiniin*. *Luinin* vain vahvasti koko organisaation laajuisesta
   entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä. Raja (käyttäjän linjaus):

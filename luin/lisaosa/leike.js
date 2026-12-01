@@ -3385,11 +3385,63 @@
       el.appendChild(document.importNode(n, true));
     }
     el.querySelectorAll('a[href*="sponsors.html"]').forEach(a => (a.closest('p') || a).remove());
+    el.querySelectorAll('pre').forEach(rbPre);
     rbKuvitus(el);
     el.querySelectorAll('script, style, img, form').forEach(x => x.remove());
     // Lopun br clear=all (viivan edellä) pois.
     while (el.lastChild && (el.lastChild.nodeType === 3 ? !rivi(el.lastChild.nodeValue) : el.lastChild.tagName === 'BR')) el.lastChild.remove();
     return el;
+  }
+  // Vanha käsin ladottu e-teksti on <pre>-lohkossa (Raamattu: jakeet *  1.  Alussa …* ja jatkorivit jakeen tekstin kohdalle
+  // sisennettyinä), josta tulisi koodilohko tasalevyisellä kirjasimella. Numeroidut kohdat numeroiduksi luetteloksi (numerot
+  // lähteen mukaan: aukon jälkeen uusi luettelo, jonka alku on numero), muu teksti kappaleiksi ja runoriveiksi kuten koneluku
+  // (rbLohkot: tyhjä rivi erottaa, tasattu proosa yhteen, liehuva tai sisennetty runo riveiksi).
+  function rbPre(pre) {
+    const rivit = pre.innerHTML.replace(/\r/g, '').split('\n');
+    const KOHTA = /^(\s*)(\d+)\.(\s+)(?=\S)/;
+    const tpl = document.createElement('template');
+    const teksti = h => { tpl.innerHTML = h; return tpl.content.textContent.replace(/ /g, ' '); };
+    const kohdat = [];
+    let luettelo = true;
+    for (const h of rivit) {
+      const t = teksti(h);
+      if (!t.trim()) continue;
+      const m = KOHTA.exec(t);
+      if (m) { kohdat.push({ nro: +m[2], sarake: m[0].length, rivit: [h.replace(/^\s*\d+\.\s+/, '')] }); continue; }
+      const k = kohdat[kohdat.length - 1];
+      if (!k || /^\s*/.exec(t)[0].length < k.sarake - 1) { luettelo = false; break; }
+      k.rivit.push(h.trim());
+    }
+    const osat = [];
+    if (luettelo && kohdat.length >= 3) {
+      let ol = null, ed = 0;
+      for (const k of kohdat) {
+        if (!ol || k.nro !== ed + 1) {
+          ol = document.createElement('ol');
+          if (k.nro !== 1) ol.setAttribute('start', k.nro);
+          osat.push(ol);
+        }
+        ed = k.nro;
+        const li = document.createElement('li');
+        li.innerHTML = k.rivit.reduce((a, h) => RB_TAVU.test(teksti(a)) && /^\p{Ll}/u.test(teksti(h)) ? a.replace(/[-­¬]\s*$/, '') + h : a + ' ' + h);
+        ol.appendChild(li);
+      }
+    } else {
+      // Kappaleen ensimmäisen rivin sisennys on kappaleen alku, ei runon merkki (rbLohkot pitää sisennettyä riviä runona). Kun
+      // pisinkin rivi on lyhyt, teksti ei ole palstaan tasattua proosaa vaan runoa (rbLohkot vertaa rivejä toisiinsa).
+      const t = rivit.map(teksti), sis = i => /^\s{2,}/.test(t[i]);
+      const lyhyt = Math.max(0, ...t.map(x => x.trim().length)) < 50;
+      const ohjattu = rivit.map((h, i) => t[i].trim() && sis(i) && !(t[i - 1] || '').trim() && t[i + 1] && t[i + 1].trim() && !sis(i + 1) ? h.replace(/^\s+/, '') : h);
+      const lohkot = lyhyt
+        ? ohjattu.map(h => h.trim()).join('\n').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => x.split('\n').join('<br>'))
+        : rbLohkot(ohjattu).map(l => l.html);
+      for (const h of lohkot) {
+        const p = document.createElement('p');
+        p.innerHTML = h;
+        osat.push(p);
+      }
+    }
+    pre.replaceWith(...osat);
   }
   // Kuvitus (table.ic, table.il: kuva ja kuvateksti; Fältskärns berättelserin artikkeleissa ja skannattujen sivujen tekstissä):
   // kuva ja kuvittajan merkintä (Ill. C.L.[=Carl Larsson]) pois, muu kuvateksti kursiivikappaleeksi.
