@@ -85,9 +85,11 @@ Maa jäässä plussalla (käyttäjän päätös):
   lukema, hiutale ja kolmio eivät muuten mahdu sarakkeeseen. Merkki toistuu jokaisella hiutalerivillä; tapa
   keventää sitä on avoinna (tusina-rata).
 - **Sulamerkki** (käyttäjän päätös): TK-tilassa, kun näkyvä TK on −1 tai alle ja maa yli +0,5 (`groundThawedUnderMinus`;
-  jäisen maan rajan peilikuva), lukeman perässä samalla paikalla AVULIAAN tuotemerkki eli hävinnyt hiutale (`g-sula`,
-  `GROUND_THAW_SVG`, viiva 3,2). Se on koko AVULIAAN merkistön lähtökohta. RAAKA-tilassa sitä ei ole. Sama maaruutu ja
-  kaukaisen maaruudun kolmio kuin jäisen maan merkillä; käyttäjälle näkyvässä tekstissä **sulan maan merkki**.
+  jäisen maan rajan peilikuva), lukeman perässä **yläindeksinä** AVULIAAN tuotemerkki eli hävinnyt hiutale. Se on koko
+  AVULIAAN merkistön lähtökohta, ja siksi jäisen maan hiutale on alaindeksi: sula ylhäällä, jää alhaalla. Älä piirrä uutta
+  merkkiä: kuvio ja mittasuhteet ovat samat kuin mään lämpötilavalinnassa (`g-sula`, viiva 3,2, .6em, nosto .24em,
+  `scale(1.3)`). RAAKA-tilassa sitä ei ole. Sama maaruutu ja kaukaisen maaruudun kolmio kuin jäisen maan merkillä, mutta
+  kolmio on merkin alakulmassa; käyttäjälle näkyvässä tekstissä **sulan maan merkki**.
 
 Debug-näkymän saa osoitteen perään lisättävällä `?dbg=1`. Se näyttää mm. `[TW <vaihe>]`
 -merkinnät, joista näkee mitä hämärävaihetta koodi kullekin tunnille päättelee, ja `[MAA <°C> · <km>]`
