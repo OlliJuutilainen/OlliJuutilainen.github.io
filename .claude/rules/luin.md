@@ -242,6 +242,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sivujen rivit), artikkelin ja skannatun sivun sivulta vain se, enintään `RB_RAJA` (600) sivua (tietosuojasivu). Koneluettu teksti
   riveistä kappaleiksi ja runoiksi `rbLohkot()`issa: tasattu proosa ulottuu palstan reunaan, runo liehuu (mitattu; älä löysää
   rajoja mittaamatta), ja alkuun Luinin huomautus *[Teksti on lähteessä koneluettu …]* (md.js:n `RE_HUOM` tuntee alkusanan *Teksti*).
+  Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
+  numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
@@ -252,7 +254,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (lähteen tyyppinimissä on kirjoitusvirheitä). Lönnrotin alaviitteet (`table type=footnotes`, *3: 1.*) kohdistetaan juoksevasta
   säelaskusta, koska painetussa numeroinnissa on poikkeamia. Runoluettelosta koko Kalevala (4,2 Mt, noin 18 000 alaviitettä:
   raskain sovitteen leike). Sama muunnin (`akRunko()`) lukee SKS:n Kantelettaren (`/exist/apps/kanteletar`), jonka TEI on erilainen
-  (runo `div type=poem`, säenumero `l rend=number`, viite tekstissä): muutos koskee molempia. md.js pudottaa otsikon lopun
+  (runo `div type=poem`, säenumero `l rend=number`, viite tekstissä): muutos koskee molempia. Proosan lomassa olevat säkeet (Kantelettaren Alkulause) ovat
+  lainauksia (`lainausAlue`, käyttäjän päätös: proosa on esipuheen leipätekstiä, säkeet sen esimerkkejä), ja Alkulauseen `fw type=sub` on lainatun
+  laulun otsikko, ei juokseva otsikko. md.js pudottaa otsikon lopun
   `[^x]`:n välilyönnin jälkeen, joten otsikon merkki liitetään ilman välilyöntiä. Testi `--sarja kal`.
   Runojen kommentaarit (`div type=commentary`: folkloristiikka, kulttuurihistoria, kirjallisuus; satojen sanojen esseitä) ovat
   tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
@@ -366,8 +370,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   jossa on linkki tuettujen sivustojen listaan `luin/sivustot.html` (omana sivunaan uudessa välilehdessä, ei ponnahdusta,
   koska lista kasvaa). Kun leike.js saa uuden sovitteen, lisää sivusto sen listaan `#sivustot` koreineen (`data-aihe`, pääkori ensin,
   `yleiset` = kaikkiruokainen sivusto tai yleinen tietosanakirja; `data-laji`; `data-kieli`; sanasto sama kuin `LK_EHDOTUS`), jotta haku ja korisuodattimet
-  (näkyvät linkkirivit, mukaan/pois, pois karsii pääkorin tai pääkielen; yhden sivuston kielet *muut kielet*; rivit aihe, laji ja kieli
-  ladattaessa supistettuina, nimi avaa, supistettuna näkyvät vain valitut korit, käyttäjän päätös, ei muistia); korit ovat aakkosjärjestyksessä, *muut kielet* ja viimeisenä *monikielinen* (käyttäjän päätös, ei määrän mukaan) löytävät sen,
+  (näkyvät linkkirivit, mukaan/pois, pois karsii pääkorin tai pääkielen; yhden sivuston kielet ja kieleltään monikieliset sivustot (ei `data-kieli`-arvoja; ei *monikielinen*-koria, käyttäjän päätös) *muut kielet*; rivit aihe, laji ja kieli
+  ladattaessa supistettuina, nimi avaa, supistettuna näkyvät vain valitut korit, käyttäjän päätös, ei muistia); korit ovat aakkosjärjestyksessä, *muut kielet* viimeisenä (käyttäjän päätös, ei määrän mukaan) löytävät sen,
   paitsi jos sivusto näyttää mainoksia eikä siellä ole lahjoitusnappia (alla *Rahoitushuomautus*). **Supersalmiakki** (Luinin logo eli
   `luin/kuvakkeet/kuvake.svg` ruosteella, omassa vasemmassa sarakkeessaan; nimet ja kirjainotsikot alkavat samasta x:stä; selite erottuu listasta pienempänä, johdantoa himmeämpänä ja lohkona sisennettynä nimien kohdalle, käyttäjän päätös) vain Luinin sertifioimille eli käyttäjän itse siedettävästi läpikäymille: SEP, Wikipedia, marxists.org,
   Ensyklopedia Logos, Snellmanin kootut teokset (koko korpus pesty, `snellman-pesukone.js`) ja Perseus Digital Library. Älä lisää sitä kysymättä.
@@ -426,7 +430,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tekijästä tai asiasanasta tusina-radan `hakemisto/korit.js`:ssä). Sivustolistassa fennomania on myös sivustoilla, joilla on piirin
   tekstejä (Gutenberg, Wikisource, Projekt Runeberg, Litteraturbanken; korin viimeisenä, joten se ei ole pääkori), koska Runebergilla
   ei ole omaa verkkoeditiota. Sivuston kori periytyy vain merkinnälle, jolla ei ole omia koreja; näiden sivustojen merkinnöillä on
-  aina. Sama sanasto `LK_EHDOTUS`ssa.
+  aina. *Kansanperinne* (kansanrunous, sadut, tarinat, mytologia ja folkloristiikka, aineisto ja tutkimus) leikkaa alojen poikki
+  kuten fennomania, eikä kumpikaan estä kaikkiruokaisen sivuston pääkoria (`korit.js`:n `POIKKI`); merkinnälle lähteen aiheista myös
+  LoC-luokan rinnalla, joten Gutenbergin mytologiahylly tulee mukaan (käyttäjän päätös: sekoittuminen ei haittaa). Sama sanasto `LK_EHDOTUS`ssa.
 - Asetuskiekon SVG on luin.html:ssä kahdesti (`.ratas`-nappi pinossa, `#ratas-polku` lukijassa): pidä yhtenevinä.
 - `android/luin/` (opas 7.6): Android-kääre *Luin.* (`fi.tusinasaa.luin`). WebView lataa
   `luin.html`:n verkosta; `luin.html` tietää sovelluksesta vain `window.LuinApp`in olemassaolon (`NAPIT_AINA`: sivunkäännön tavat saa
@@ -453,7 +459,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   otsikon, sivun nimen ja nappinimen alussa (*Luin.*, *Pinoon*, *Latomon ohje*), napin tai kentän nimen lainauksessa
   (`span.ui`: *Postihuilu*, *Arvo*, *Merkinnät*) ja englanninkielisessä tekstissä. Ei koske koodin kommentteja eikä kehittäjän opasta.
 - **Perusmuoto on aina *luin*; sanaa *lukin* ei ole** (käyttäjän päätös): se ei ole taivutusten muunnelma vaan yksiselitteisesti
-  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*).
+  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*). *Luin–lukimen* on
+  säännönmukainen kuten *soitin–soittimen*: perusmuoto heikossa asteessa. Koukku `.claude/hooks/ei-vaaraa-perusmuotoa.py` hylkää
+  sanan Bash-, Edit- ja Write-kutsuista (tämä tiedosto on poikkeus); älä ohita sitä.
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
   *lukimessa*, *lukimeen*, *lukinta*), ei *luinin*, *luinissa*, *luiniin*. *Luinin* vain vahvasti koko organisaation laajuisesta
   entiteetistä (*Luinin sertifioima*, Latomon *Luinin ystäviä ovat…*), ja silloin aina isolla, erisnimenä. Raja (käyttäjän linjaus):

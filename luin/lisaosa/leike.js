@@ -3385,11 +3385,63 @@
       el.appendChild(document.importNode(n, true));
     }
     el.querySelectorAll('a[href*="sponsors.html"]').forEach(a => (a.closest('p') || a).remove());
+    el.querySelectorAll('pre').forEach(rbPre);
     rbKuvitus(el);
     el.querySelectorAll('script, style, img, form').forEach(x => x.remove());
     // Lopun br clear=all (viivan edellä) pois.
     while (el.lastChild && (el.lastChild.nodeType === 3 ? !rivi(el.lastChild.nodeValue) : el.lastChild.tagName === 'BR')) el.lastChild.remove();
     return el;
+  }
+  // Vanha käsin ladottu e-teksti on <pre>-lohkossa (Raamattu: jakeet *  1.  Alussa …* ja jatkorivit jakeen tekstin kohdalle
+  // sisennettyinä), josta tulisi koodilohko tasalevyisellä kirjasimella. Numeroidut kohdat numeroiduksi luetteloksi (numerot
+  // lähteen mukaan: aukon jälkeen uusi luettelo, jonka alku on numero), muu teksti kappaleiksi ja runoriveiksi kuten koneluku
+  // (rbLohkot: tyhjä rivi erottaa, tasattu proosa yhteen, liehuva tai sisennetty runo riveiksi).
+  function rbPre(pre) {
+    const rivit = pre.innerHTML.replace(/\r/g, '').split('\n');
+    const KOHTA = /^(\s*)(\d+)\.(\s+)(?=\S)/;
+    const tpl = document.createElement('template');
+    const teksti = h => { tpl.innerHTML = h; return tpl.content.textContent.replace(/ /g, ' '); };
+    const kohdat = [];
+    let luettelo = true;
+    for (const h of rivit) {
+      const t = teksti(h);
+      if (!t.trim()) continue;
+      const m = KOHTA.exec(t);
+      if (m) { kohdat.push({ nro: +m[2], sarake: m[0].length, rivit: [h.replace(/^\s*\d+\.\s+/, '')] }); continue; }
+      const k = kohdat[kohdat.length - 1];
+      if (!k || /^\s*/.exec(t)[0].length < k.sarake - 1) { luettelo = false; break; }
+      k.rivit.push(h.trim());
+    }
+    const osat = [];
+    if (luettelo && kohdat.length >= 3) {
+      let ol = null, ed = 0;
+      for (const k of kohdat) {
+        if (!ol || k.nro !== ed + 1) {
+          ol = document.createElement('ol');
+          if (k.nro !== 1) ol.setAttribute('start', k.nro);
+          osat.push(ol);
+        }
+        ed = k.nro;
+        const li = document.createElement('li');
+        li.innerHTML = k.rivit.reduce((a, h) => RB_TAVU.test(teksti(a)) && /^\p{Ll}/u.test(teksti(h)) ? a.replace(/[-­¬]\s*$/, '') + h : a + ' ' + h);
+        ol.appendChild(li);
+      }
+    } else {
+      // Kappaleen ensimmäisen rivin sisennys on kappaleen alku, ei runon merkki (rbLohkot pitää sisennettyä riviä runona). Kun
+      // pisinkin rivi on lyhyt, teksti ei ole palstaan tasattua proosaa vaan runoa (rbLohkot vertaa rivejä toisiinsa).
+      const t = rivit.map(teksti), sis = i => /^\s{2,}/.test(t[i]);
+      const lyhyt = Math.max(0, ...t.map(x => x.trim().length)) < 50;
+      const ohjattu = rivit.map((h, i) => t[i].trim() && sis(i) && !(t[i - 1] || '').trim() && t[i + 1] && t[i + 1].trim() && !sis(i + 1) ? h.replace(/^\s+/, '') : h);
+      const lohkot = lyhyt
+        ? ohjattu.map(h => h.trim()).join('\n').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => x.split('\n').join('<br>'))
+        : rbLohkot(ohjattu).map(l => l.html);
+      for (const h of lohkot) {
+        const p = document.createElement('p');
+        p.innerHTML = h;
+        osat.push(p);
+      }
+    }
+    pre.replaceWith(...osat);
   }
   // Kuvitus (table.ic, table.il: kuva ja kuvateksti; Fältskärns berättelserin artikkeleissa ja skannattujen sivujen tekstissä):
   // kuva ja kuvittajan merkintä (Ill. C.L.[=Carl Larsson]) pois, muu kuvateksti kursiivikappaleeksi.
@@ -14810,7 +14862,8 @@
      (sen viite edellisen lohkon perään), sisällys- ja painatussivut (contents, print1, print2, blank) pois ja nimiöstä (front_page)
      vain motto, koska Latomo lukisi nimiön painorivin (Helsingissä. 1840) julkaisutiedoksi ja pudottaisi painovuoden. Otsikkotaso
      otsikollisten div-esivanhempien määrästä (h2–h4). Otsikko TEI:n pää- ja alanimestä (… Vanhoja Lauluja ja Virsiä. 1 Kirja),
-     painovuosi monogr-osasta, lisenssi availability-osasta (Teksti: CC BY 4.0). */
+     painovuosi monogr-osasta, lisenssi availability-osasta (Teksti: CC BY 4.0). Proosaosan (Alkulause) säkeet ovat lainauksia:
+     blockquoteen, ja niiden fw type=sub on lainatun laulun otsikko (1. Kreivin sylissä istunut.), muuten osan otsikko (Pränttivirheitä.). */
   const AK_NIMI = 'Avoin Kalevala';
   const AK_RUNOT = 50;
   // Lähdeosion osasto kansiosta (sivun oma murupolku on ohjesivun polku).
@@ -15139,6 +15192,15 @@
       });
     };
     const kpl = () => document.createElement('p');
+    // Proosan lomassa olevat säkeet (Kantelettaren Alkulause) ovat lainauksia: peräkkäiset säkeistöt ja niiden otsikot
+    // (fw type=sub: 1. Kreivin sylissä istunut.) samaan blockquoteen, kunnes väliin tulee muuta. Runon säkeet eivät ole.
+    let lainausAlue = false;
+    const lainaukseen = p => {
+      const ed = el.lastElementChild;
+      const bq = ed && ed.tagName === 'BLOCKQUOTE' && ed.dataset.ak ? ed : document.createElement('blockquote');
+      if (bq !== ed) { bq.dataset.ak = '1'; el.appendChild(bq); }
+      bq.appendChild(p);
+    };
     // Otsikon viite ilman välilyöntiä (md.js pudottaa otsikon lopun [^x]:n välilyönnin jälkeen).
     const otsikkoMerkki = h => h.querySelectorAll('span[data-v]').forEach(v => {
       let e = v.previousSibling;
@@ -15178,6 +15240,12 @@
         // Runo alkaa säelaskun alusta (Kantelettaressa joka runo).
         if (runo || n.getAttribute('type') === 'poem') { kohdista(); lonnrot.length = 0; rivit.length = 0; saeN = 0; }
         const oma = [...n.children].some(c => ln(c) === 'head') ? syv + 1 : syv;
+        // Lainausalue: div (ei runo eikä sivu), jossa on proosaa suoraan tai sivuillaan.
+        const lainausEnnen = lainausAlue;
+        const proosaa = c => ln(c) === 'p' && !!rivi(c.textContent);
+        if (!o.skvr && !runo && !/^(poem|page)$/.test(n.getAttribute('type') || '')) lainausAlue = [...n.children].some(c => proosaa(c)
+          || ln(c) === 'div' && c.getAttribute('type') === 'page' && [...c.children].some(proosaa));
+        else if (runo || n.getAttribute('type') === 'poem') lainausAlue = false;
         // Kantelettaren runo: kun jokaisen lg-parin välissä on sivunvaihto (pb), lg on painetun sivun osa eikä säkeistö, ja
         // sivun yli jatkuva säkeistö yhdeksi kappaleeksi. Runossa, jossa on säkeistöjä saman sivun sisällä, lg:t jäävät.
         const tyyppi = n.getAttribute('type') || '';
@@ -15224,11 +15292,21 @@
           if (alku && tei.length && ln(tei[0]) === 'p') alku.dataset.sivuAlku = '1';
           if (loppu && loppu !== sivuAlku && tei.length && ln(tei[tei.length - 1]) === 'p') loppu.dataset.sivuLoppu = '1';
         }
+        lainausAlue = lainausEnnen;
         return;
       }
       if (t === 'head') { const h = document.createElement('h' + Math.min(4, 1 + Math.max(1, syv))); h.append(...lapset(n).flatMap(inline)); otsikkoMerkki(h); if (rivi(h.textContent)) el.appendChild(h); return; }
       // Juokseva otsikko (fw) pois, mutta sen viite edellisen lohkon perään.
       if (t === 'fw') {
+        // Lainausalueella fw type=sub on lainatun laulun otsikko (seuraava on lg) tai osan otsikko (Pränttivirheitä.).
+        if (lainausAlue && n.getAttribute('type') === 'sub') {
+          let s = n.nextElementSibling;
+          while (s && /^(pb|milestone)$/.test(ln(s))) s = s.nextElementSibling;
+          const sis = lapset(n).flatMap(inline);
+          if (s && ln(s) === 'lg') { const p = kpl(), e = document.createElement('em'); e.append(...sis); p.appendChild(e); otsikkoMerkki(p); lainaukseen(p); return; }
+          const h = document.createElement('h' + Math.min(4, 2 + Math.max(1, syv))); h.append(...sis); otsikkoMerkki(h);
+          if (rivi(h.textContent)) { el.appendChild(h); return; }
+        }
         const v = [...n.getElementsByTagNameNS('*', 'note')].map(x => viite(x)).filter(Boolean).map(paikka);
         if (v.length && el.lastElementChild) el.lastElementChild.append(...v);
         return;
@@ -15236,7 +15314,7 @@
       if (t === 'lg') {
         const p = kpl();
         [...n.children].filter(c => ln(c) === 'l').forEach((l, i) => { if (i) p.appendChild(document.createElement('br')); p.appendChild(sae(l)); });
-        if (rivi(p.textContent)) el.appendChild(p);
+        if (rivi(p.textContent)) { if (lainausAlue) lainaukseen(p); else el.appendChild(p); }
         return;
       }
       if (t === 'l') { const p = kpl(); p.appendChild(sae(n)); el.appendChild(p); return; }
@@ -15319,6 +15397,7 @@
       s.remove();
     }
     el.querySelectorAll('[data-sivu-alku], [data-sivu-loppu]').forEach(x => { delete x.dataset.sivuAlku; delete x.dataset.sivuLoppu; });
+    el.querySelectorAll('blockquote[data-ak]').forEach(x => { delete x.dataset.ak; });
     if (o.skvr) el.querySelectorAll('span[data-tikari]').forEach(s => {
       let x = s;
       while (x && !x.nextSibling && x.parentNode && x.parentNode !== el && x.parentNode.nodeName !== 'P') x = x.parentNode;
