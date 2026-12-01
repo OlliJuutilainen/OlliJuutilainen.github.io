@@ -974,6 +974,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   haun osuma avaa sen viiteponnahdukseen kuten sivutettuna. Sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja
   vierityksestä. Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee.
   Kynnyksen nosto ei vähennä tiheän tekstin ponnahduksia, vaan vie näkyvät huomiot kauemmas (mitattu, opas 4).
+  Reunuksessa viitenumero ja huomion numero ovat `--harmaa` (vain osoittavat), ponnahduksen avaava numero ruoste (käyttäjän päätös:
+  ruoste = napautettava); kapeassa ja sivutettuna kaikki numerot ruostetta, koska ne avaavat huomion.
 - `#teksti { overflow-wrap: break-word }` estää vaakavierityksen (Light Phone, pitkät osoitteet); `testi.js` tarkistaa.
 
 Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
