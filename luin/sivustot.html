@@ -653,8 +653,9 @@
   FASETIT.forEach(function (f) {
     var n = {};
     tiedot.forEach(function (t) { t[f].forEach(function (a) { n[a] = (n[a] || 0) + 1; }); });
-    // Aakkosjärjestys (käyttäjän päätös, ei määrän mukaan); muut kielet aina rivin lopussa.
-    korit[f] = Object.keys(n).sort(function (a, b) { return (a === 'muut kielet') - (b === 'muut kielet') || vrt.compare(a, b); });
+    // Aakkosjärjestys (käyttäjän päätös, ei määrän mukaan); rivin lopussa muut kielet ja viimeisenä monikielinen.
+    var loppu = function (x) { return x === 'monikielinen' ? 2 : x === 'muut kielet' ? 1 : 0; };
+    korit[f] = Object.keys(n).sort(function (a, b) { return loppu(a) - loppu(b) || vrt.compare(a, b); });
   });
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var el = document.getElementById('suodatus');
