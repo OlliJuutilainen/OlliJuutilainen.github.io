@@ -1097,12 +1097,11 @@
     display: block; float: right; clear: right; width: var(--hl);
     margin: .25em calc((var(--hl) + var(--hv)) * -1) 1.1em 0;
     padding: 0 0 0 .85em; border: 0; text-indent: -.85em; }
-  /* Ruoste = napautettava (käyttäjän päätös 1.12.2026): reunuksessa viitenumero vain osoittaa huomioon, joten se ja huomion oma
-     numero ovat harmaita; ruosteena vain kaukaisen huomion numero, joka avaa ponnahduksen (sovitaHuomiot()). */
-  body.reunat .fnref { cursor: default; color: var(--harmaa); }
-  body.reunat .sidenote .fnnum { color: var(--harmaa); }
+  /* Reunuksen viitenumero pysyy ruosteena (käyttäjän päätös): teksti on kokonaan reunuksessa tai kokonaan ponnahduksina
+     (sovitaHuomiot()), joten tila näkyy reunuksesta, ja ruoste yhdistää numeron huomioon. Harmaa sekoittuisi kohtanumeroihin. */
+  body.reunat .fnref { cursor: default; }
   body.reunat .sidenote.kaukana, body.reunat .fntoggle:checked + .sidenote.kaukana { display: none; }
-  body.reunat .fnref.kaukana { cursor: pointer; color: var(--ruoste); }
+  body.reunat .fnref.kaukana { cursor: pointer; }
   /* Pitkä reunushuomio, joka työntäisi seuraavan huomion kauas viitenumerostaan, katkaistaan rivin rajalta, ja sen alle
      tulee lisää…-nappi (sovitaHuomiot(), käyttäjän pyyntö 12.11.2026). Nappi on oma kellukkeensa heti huomion perässä:
      huomion sisältö ei muutu (ponnahdus, haku ja kohdat lukevat sitä), eikä napissa ole tekstisolmua (lohkon kohdat). */

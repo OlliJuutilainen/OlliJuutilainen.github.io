@@ -974,9 +974,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   yksikään huomio ei ole reunuksessa (`.kaukana` kaikilla), ja numeron napautus tai haun osuma avaa sen viiteponnahdukseen kuten
   sivutettuna. Älä palauta sekatilaa (osa reunuksessa, osa ponnahduksessa): se jäi sattuman varaan. Päätös lasketaan katkaistuin
   korkeuksin, jottei *lisää…* vaihda tilaa. Ponnahdus sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja vierityksestä.
-  Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee. Reunuksessa viitenumero ja
-  huomion numero ovat `--harmaa` (vain osoittavat), ponnahduksen avaava ruoste (käyttäjän päätös: ruoste = napautettava); kapeassa
-  ja sivutettuna kaikki numerot ruostetta. Rajat on mitattu (opas 4): muuta niitä mittaamatta vain käyttäjän pyynnöstä.
+  Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee. Viitenumerot ovat ruostetta
+  kaikissa tiloissa, myös reunuksessa (käyttäjän päätös: tila näkyy reunuksesta; harmaa sekoittuisi kohtanumeroihin). Rajat on mitattu (opas 4): muuta niitä mittaamatta vain käyttäjän pyynnöstä.
 - `#teksti { overflow-wrap: break-word }` estää vaakavierityksen (Light Phone, pitkät osoitteet); `testi.js` tarkistaa.
 
 Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
