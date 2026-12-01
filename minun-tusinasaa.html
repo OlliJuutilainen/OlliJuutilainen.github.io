@@ -116,8 +116,10 @@
   /* Datalähteet kursiivilla: Ilmatieteen laitos ja yr.no (käyttäjän päätös). */
   .credit a{ text-underline-offset:2px }
   .toOwn{ margin:36px 0 0 }
-  /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit pienempinä, etteivät pomppaa (käyttäjän päätös). */
-  .avm{ font-size:.75em }
+  /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit pienempinä, etteivät pomppaa (käyttäjän päätös).
+     Pienennys laskee asteriskin x-korkeudelle, joten se nostetaan täysikokoisen asteriskin korkeudelle (käyttäjän päätös);
+     relative-siirto ei muuta rivilaatikkoa eikä riviväliä, toisin kuin vertical-align:super. */
+  .avm{ font-size:.75em; top:-.25em }
   /* Hiirellä osoitettaessa merkin alle viiveellä alaviitteen teksti, napautuksella heti (käyttäjän päätös; ei linkkiä).
      Laajempi osuma-alue, koska merkki on pieni; teksti luetaan alaviitteestä (avVihje). */
   .avm{ position:relative }
@@ -466,7 +468,7 @@
   .top:not(.eka) .quote .q1, .top:not(.eka) .quote .q2{ padding-left:0 !important }
   .top:not(.eka) .logoBox{ margin-top:0 }
   .top{ z-index:2; pointer-events:none }   /* logo ja avain kiteen päällä, muu otsikkoalue päästää napautukset kiteelle */
-  .top a, .top button{ pointer-events:auto }
+  .top a, .top button, .top .avm{ pointer-events:auto }   /* .avm: ylätekstin alaviitemerkin vihje */
   .logoBox{ transition:opacity 1.1s ease-in-out, translate 1.2s cubic-bezier(.2, .1, .8, .9) }
   body.pyorii .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .4s ease-out }
   body.avainLiikkuu .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .35s ease-out }   /* aurinko pois avaimen tieltä */
