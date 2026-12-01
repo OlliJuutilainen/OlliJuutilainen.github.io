@@ -70,9 +70,13 @@
   .tavoite li > :first-child { justify-self: end; }
   /* Pääsiäismuna (käyttäjän päätös): "roomalaiset" numerot ovat babylonialaisia, merkin pystykiiloja (1 ja 2). Ei vihjettä
      eikä selitystä sivulla; älä vaihda takaisin kirjaimiin. Kiilat ovat merkin polusta (android/scripts/tusinasoft-kuvake.js)
-     muuttamattomina; viewBoxin alareuna on kiilan pyöristetty kärki. Literatan i-kirjaimen korkuinen (.76 em) kiila on
-     siirretty .12 em perusviivan alle, jotta se ei yllä sulkeiden yläpäähän asti (käyttäjän päätös); sulkeisiin ei kosketa. */
-  .tavoite .kiila { height: .76em; width: auto; vertical-align: -.12em; margin: 0 .05em; fill: currentColor; }
+     muuttamattomina; viewBoxin alareuna on .4 yksikköä kiilan pyöristetyn kärjen alla. Sulkeisiin ei kosketa. Kiila on
+     sulkeiden musteen keskellä (käyttäjän päätös): Literatan sulkeiden muste ulottuu perusviivan yläpuolelle .813 em ja
+     alapuolelle .199 em (keskikohta .307 em), kiilan musteen keskikohta on .393 em svg:n alareunasta, joten svg lasketaan
+     .085 em perusviivan alle. Vaakasuunnassa oikea marginaali on vasenta pienempi, koska oikea sulje on mitattuna .008 em
+     kauempana kiilasta. Chromium pyöristää tekstin pystysuunnassa kokonaisiin CSS-pikseleihin mutta svg:n laitepikseleihin,
+     joten kiila heittää sulkeisiin nähden leveydestä riippuen enintään puoli CSS-pikseliä; keskitys on keskimäärin. */
+  .tavoite .kiila { height: .76em; width: auto; vertical-align: -.085em; margin: 0 .048em 0 .052em; fill: currentColor; }
   .tavoite li + li { margin-top: .6em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
