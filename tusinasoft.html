@@ -63,14 +63,16 @@
   .lause .r { font-size: .78em; margin-left: 1em; font-style: italic; } /* jatkorivit kursiivilla (käyttäjän päätös) */
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
   .tavoite p { margin: 0; }
-  /* Luettelon merkit alkavat samasta vasemmasta reunasta kuin mainoslauseen jatkorivit, ja ne ovat roomalaisia
-     numeroita suluissa: (i), (ii) (käyttäjän päätös). Merkkisarake on pisimmän merkin levyinen (subgrid), jotta
+  /* Luettelon merkit alkavat samasta vasemmasta reunasta kuin mainoslauseen jatkorivit, ja ne näyttävät
+     roomalaisilta numeroilta suluissa: (i), (ii) (käyttäjän päätös; ks. pääsiäismuna alla). Merkkisarake on pisimmän merkin levyinen (subgrid), jotta
      kohtien tekstit alkavat samasta kohdasta. */
-  .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); font-size: .9em; list-style: none; counter-reset: kohta;
+  .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); font-size: .9em; list-style: none;
     display: grid; grid-template-columns: max-content 1fr; column-gap: .5em; }
-  /* grid ottaa li:ltä list-item-näytön, joten list-item-laskuri ei kasva: oma laskuri */
-  .tavoite li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; counter-increment: kohta; }
-  .tavoite li::before { content: "(" counter(kohta, lower-roman) ")"; }
+  .tavoite li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  /* Pääsiäismuna (käyttäjän päätös): "roomalaiset" numerot ovat babylonialaisia, merkin pystykiiloja (1 ja 2), Literatan
+     i-kirjaimen korkuisina (.76 em) perusviivalla. Ei vihjettä eikä selitystä sivulla; älä vaihda takaisin kirjaimiin.
+     Kiilat ovat merkin polusta (android/scripts/tusinasoft-kuvake.js); viewBoxin alareuna on kiilan pyöristetty kärki. */
+  .tavoite .kiila { height: .76em; width: auto; margin: 0 .05em; fill: currentColor; } /* sivuväli kuin i:n sivuasu */
   .tavoite li + li { margin-top: .6em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
@@ -112,8 +114,8 @@
     <div class="tavoite">
       <p>Tusinasoft tavoittelee digitaalista maailmaa, jossa</p>
       <ol>
-        <li>vietetyllä ajalla olisi painoarvoa</li>
-        <li>vietetty aika olisi vähäisempi</li>
+        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.134 -5.8 3.596 12"><path d="M0.134,-5.8L3.73,-5.8L2.773,-2.668L2.338,5.394A0.406,0.406 0 0 1 1.526,5.394L1.091,-2.668Z"/></svg>)</span><span>vietetyllä ajalla olisi painoarvoa</span></li>
+        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.134 -5.8 7.598 12"><path d="M0.134,-5.8L3.73,-5.8L2.773,-2.668L2.338,5.394A0.406,0.406 0 0 1 1.526,5.394L1.091,-2.668ZM4.136,-5.8L7.732,-5.8L6.775,-2.668L6.34,5.394A0.406,0.406 0 0 1 5.528,5.394L5.093,-2.668Z"/></svg>)</span><span>vietetty aika olisi vähäisempi</span></li>
       </ol>
     </div>
   </header>
