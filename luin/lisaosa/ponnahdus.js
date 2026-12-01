@@ -121,7 +121,7 @@ function psPiirra() {
   if (leike.ps.valitut.length !== 1 && ps.kirjat.length > 1 && !leike.sarja) keinot.push('kirja kerrallaan tai kukin omaksi tekstikseen');
   const valmisLeike = !psKesken && !psTyhja();
   $('ps-huomio').textContent = valmisLeike && leike.sarja && leike.sarja.length > 12
-    ? 'Pinoon mahtuu tusina tekstiä: pinoon jäävät 12 ensimmäistä kirjaa, ja muut sekä pinon aiemmat tekstit laskeutuvat kellarin kampihyllystöön.'
+    ? 'Pinoon mahtuu tusina tekstiä: pinoon jäävät 12 ensimmäistä kirjaa, ja muut sekä pinon aiemmat tekstit laskeutuvat kellarin veivihyllystöön.'
     : valmisLeike && leike.kokoSanoja > PS_ISO && keinot.length
     ? 'Iso paketti. Jos lukeminen tökkii, kokeile pienempää: ' + keinot.join(' tai ') + '.' : '';
 }

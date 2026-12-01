@@ -7519,7 +7519,7 @@
      article.post--single, header (h1.post__title, ul.post__meta: time[datetime], li.author *by Sascha* tai vieraan *by Nimi
      (@tunnus)*, sarjan details.series, kielivalinta), kramdownin alaviitteet (sup#fnref:x a.footnote → div.footnotes li#fn:x ↩),
      kuvat figure.post-figure (selittävä kuvateksti tai kuvaajan kiitos), footer (tagit), artikkelin jälkeen uutiskirjekehotus ja
-     foorumin kommentit. Alaviitteet alaviitteiksi, kuvat pois, selittävät kuvatekstit kursiivikappaleiksi, kuvaajan kiitos pois,
+     foorumin kommentit. Alaviitteet alaviitteiksi, kuvat sisältökuviksi, selittävät kuvatekstit kursiivikappaleiksi, kuvaajan kiitos pois,
      tekijäksi koko nimi. Ei mainoksia eikä lahjoituspyyntöä (sivusto myy omaa ohjelmaansa, kurssejaan ja kirjaansa). */
   const ZK_TEKIJAT = { Sascha: 'Sascha Fast', Christian: 'Christian Tietze' };
   async function zettelkasten() {
@@ -7530,13 +7530,26 @@
     const el = runko.cloneNode(true);
     el.querySelectorAll('header, footer, script, style, noscript, nav, details.series, img.vgwort').forEach(x => x.remove());
     const kuvateksti = t => { const p = document.createElement('p'), em = document.createElement('em'); em.textContent = t; p.appendChild(em); return p; };
+    // Kuva jää sisältökuvaksi (introductionin kaaviot, joihin teksti viittaa), kuvateksti figcaptionina kursiiviksi. Kuvan linkki
+    // puretaan (tyhjä linkki nielaisisi kuvan), ja Zettelin koko tekstin toistava pitkä alt jää pois. Kuvaajan kiitoksen kuva pois.
     el.querySelectorAll('figure').forEach(f => {
-      const t = rivi((f.querySelector('figcaption') || {}).textContent);
-      if (t && !/^(photo|image|illustration|picture|foto|bild)\s+(by|von|courtesy)\b/i.test(t)) f.replaceWith(kuvateksti(t)); else f.remove();
+      const t = rivi((f.querySelector('figcaption') || {}).textContent), kuvat = [...f.querySelectorAll('img')];
+      if (t && /^(photo|image|illustration|picture|foto|bild)\s+(by|von|courtesy)\b/i.test(t)) return f.remove();
+      if (!kuvat.length) return t ? f.replaceWith(kuvateksti(t)) : f.remove();
+      // Tyhjä kuvateksti pois: muunnin pudottaisi altin, jonka kuvateksti muka jo sanoo (Anatomy of a Zettel).
+      if (!t) f.querySelectorAll('figcaption').forEach(x => x.remove());
+      kuvat.forEach(img => {
+        const a = img.closest('a[href]');
+        img.setAttribute('data-luin-kuva', a && /\.(png|jpe?g|gif|webp)$/i.test(a.pathname) ? a.href : '');
+        if (rivi(img.getAttribute('alt')).length > 150) img.setAttribute('alt', '');
+        if (a && !rivi(a.textContent) && a.querySelectorAll('img').length === 1) a.replaceWith(img);
+      });
+      // Ruudukon (post-figure--grid) kuvien välinen tyhjä teksti jäisi välilyöntiriviksi.
+      f.querySelectorAll('div').forEach(d => [...d.childNodes].forEach(n => { if (n.nodeType === 3 && !n.textContent.trim()) n.remove(); }));
     });
-    el.querySelectorAll('img, video, iframe').forEach(x => x.remove());
+    el.querySelectorAll('img:not([data-luin-kuva]), video, iframe').forEach(x => x.remove());
     const maar = samanSivunViitteet(el, 'zk');
-    el.querySelectorAll('p, div, ol').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('br, hr, table, pre')) x.remove(); });
+    el.querySelectorAll('p, div, ol').forEach(x => { if (el.contains(x) && !rivi(x.textContent) && !x.querySelector('br, hr, table, pre, img')) x.remove(); });
     if (kkSanoja(el) < 100) return null;
     const meta = runko.querySelector('.post__meta'), aika = meta && meta.querySelector('time[datetime]');
     const tek = rivi(((meta && meta.querySelector('.author')) || {}).textContent).replace(/^(by|von)\s+/i, '').replace(/\s*\(@[^)]*\)$/, '');
@@ -13398,7 +13411,7 @@
      alaosiot h3–h5, References and Further Reading luetteloina (merkintöjen kuvaukset sisäkkäisinä ul:ina) ja h3 Author
      Information (nimi, sähköposti, yliopisto, maa). Readability antoi otsikon sivuston nimen kera, sisällysluettelon
      linkkeineen, kirjallisuuden luettelona (Luinin p.bib syntyy kappaleista) ja sähköpostiosoitteen; tekijää ei tullut.
-     Sisällysluettelo, kuvat ja tekijälohko pois (tekijä etukenttään, yliopisto ei), kirjallisuus kappaleiksi (kuvaus samaan
+     Sisällysluettelo, koristekuvat ja tekijälohko pois (tekijä etukenttään, yliopisto ei), kirjallisuus kappaleiksi (kuvaus samaan
      kappaleeseen). Ei mainoksia eikä lahjoituspyyntöä. Mitattu 16.11.2026. */
   const IEP_NIMI = 'Internet Encyclopedia of Philosophy';
   async function iep() {
@@ -13408,7 +13421,19 @@
     if (!h1) return null;
     const el = runko.cloneNode(true);
     el.querySelector('h1').remove();
-    el.querySelectorAll('img, figure, script, style, noscript, .wp-caption').forEach(x => x.remove());
+    // Omassa kappaleessaan oleva kuva (wp-image-N; stoicism: *Here is a summary diagram:*) sisältökuvaksi; artikkelin alun
+    // muotokuva (headimage) on koriste. Alt pois, kun seuraava kokonaan kursiivinen kappale on kuvateksti tai alt on tiedostonimi.
+    el.querySelectorAll('p > img, p > a > img').forEach(img => {
+      const p = img.closest('p');
+      if (img.classList.contains('headimage') || !/\bwp-image-\d+\b/.test(img.className) || rivi(p.textContent) || p.querySelectorAll('img').length > 1) return;
+      const seur = p.nextElementSibling, st = seur && seur.tagName === 'P' ? rivi(seur.textContent) : '';
+      const kt = st && rivi([...seur.querySelectorAll('em, i')].map(x => x.textContent).join(' ')) === st;
+      if (kt || !/\s/.test(rivi(img.getAttribute('alt')))) img.setAttribute('alt', '');
+      try { img.setAttribute('data-luin-kuva', new URL(img.getAttribute('src'), osoite).href); } catch (e) { return; }
+      const a = img.closest('a');
+      if (a) a.replaceWith(img);
+    });
+    el.querySelectorAll('img:not([data-luin-kuva]), figure, script, style, noscript, .wp-caption').forEach(x => x.remove());
     const OTS = /^H[1-6]$/;
     // Sisällysluettelo: otsikko ja sitä seuraava luettelo.
     el.querySelectorAll('h1, h2, h3, h4').forEach(h => {
@@ -13452,7 +13477,7 @@
       }));
     });
     // Tyhjät kappaleet (&nbsp;) pois.
-    el.querySelectorAll('p').forEach(p => { if (!rivi(p.textContent.replace(/ /g, ' '))) p.remove(); });
+    el.querySelectorAll('p').forEach(p => { if (!rivi(p.textContent.replace(/ /g, ' ')) && !p.querySelector('img[data-luin-kuva]')) p.remove(); });
     kkTasoita(el);
     if (kkSanoja(el) < 50) return null;
     return { html: irrota([el]).innerHTML, otsikko: rivi(h1.textContent), tekija, sivusto: IEP_NIMI, lahde: osoite.replace(/[?#].*$/, '') };

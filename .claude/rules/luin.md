@@ -94,8 +94,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (pääotsikko *Luin.*, alaotsikko *HTML*, virallinen *LUiN.HTML*, osoite, lyhyt muoto, lisäosa): opas 1.3.
   Lisäosan nimi on *Lukimeen* (juoksevassa tekstissä *lukimeen-lisäosa*) ja sen ensimmäinen nappi *Poimi lukimeen*
   (käyttäjän päätös), pienin alkukirjaimin, i-napissa hakasulkeet. Versiota ei nosteta eikä zippejä anneta pyytämättä; sivuston
-  uudet nimi- ja ulkoasulinjaukset viedään lisäosaan vasta silloin (kirjaa odottavat tähän). Odottaa: *kellarin veivihyllystö*
-  Perseuksen sarjan ilmoitukseen (`ponnahdus.js`, nyt *veivihyllystö*). Lisäosan versionumero ei yksin kerro koodia:
+  uudet nimi- ja ulkoasulinjaukset viedään lisäosaan vasta silloin (kirjaa odottavat tähän; nyt ei odottavia). Lisäosan versionumero ei yksin kerro koodia:
   sovitteita lisätään versiota nostamatta, joten paketoimaton asennus on sen hetken tilannekuva. Kauppaosoitteen
   `lis%C3%A4%C3%A4-lukimeen`, Firefoxin tunnisteen `lisaa-lukimeen@tusinasoft` ja `lisaa-lukimeen.xpi`:n saa jättää.
   Logos- ja Wikipedia-sovitteet (opas 7.5) tekevät vain md.js:n jo ymmärtämää Markdownia,
