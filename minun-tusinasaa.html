@@ -116,10 +116,11 @@
   /* Datalähteet kursiivilla: Ilmatieteen laitos ja yr.no (käyttäjän päätös). */
   .credit a{ text-underline-offset:2px }
   .toOwn{ margin:36px 0 0 }
-  /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit pienempinä, etteivät pomppaa (käyttäjän päätös).
-     Pienennys laskee asteriskin x-korkeudelle, joten se nostetaan täysikokoisen asteriskin korkeudelle (käyttäjän päätös);
-     relative-siirto ei muuta rivilaatikkoa eikä riviväliä, toisin kuin vertical-align:super. */
-  .avm{ font-size:.75em; top:-.25em }
+  /* Ylätekstin * ja 12 tunnin kappaleen ** sivun lopussa. Leipätekstin merkit hieman pienempinä, etteivät pomppaa, ja kiinni
+     edeltävässä sanassa (käyttäjän päätökset). Pienennys laskee asteriskin, joten se nostetaan täysikokoisen asteriskin
+     korkeudelle (käyttäjän päätös): top = .75 × (1 − koko) / koko, kun Plexin asteriskin yläreuna on .75 em. Relative-siirto
+     ei muuta rivilaatikkoa eikä riviväliä, toisin kuin vertical-align:super. */
+  .avm{ font-size:.85em; top:-.13em; margin-left:-.08em }
   /* Hiirellä osoitettaessa merkin alle viiveellä alaviitteen teksti, napautuksella heti (käyttäjän päätös; ei linkkiä).
      Laajempi osuma-alue, koska merkki on pieni; teksti luetaan alaviitteestä (avVihje). */
   .avm{ position:relative }
