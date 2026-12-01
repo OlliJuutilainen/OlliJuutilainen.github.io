@@ -6834,13 +6834,15 @@
      työnnettävää). Kellukkeet simuloidaan yhdellä mittauksella: huomion yläreuna on max(viitenumero + d, edellisen loppu
      + marginaalit), missä d on pienin mitattu huomion ja viitenumeron väli (työntämätön huomio). lisää… avaa huomion
      kokonaan (nyt.snAuki, tekstikohtainen) ja vähemmän katkaisee sen uudelleen. Vain body.reunat; muualla mitään ei katkaista.
-     Kaukainen huomio (käyttäjän linjaus 1.12.2026, Kalevala: huomio lähes joka säkeessä, pino kaksi kertaa runoa pidempi): huomio,
-     joka katkaistunakin jäisi yli SN_KAUKANA leipätekstin riviä viitenumeronsa alle, ei tule reunukseen eikä vie siellä tilaa
-     (.kaukana), ja numeron napautus avaa sen ponnahdukseen kuten sivutettuna. Ponnahdus sulkeutuu napautuksesta mihin tahansa,
-     Escistä ja vierityksestä. Mitattu 1.12.2026: kynnys ei juuri muuta ponnahdukseen menevien määrää tiheässä tekstissä
-     (Kalevalan runo 47: 138/131/128 huomiota 272:sta kynnyksillä 3/6/12), mutta näkyvien etäisyys numerostaan seuraa sitä
-     (mediaani 2,4/5/10,6 riviä); Wikipedian lähdeviitteistä 6 riviä vie ponnahdukseen 22/332, kirja ilman tiheitä viitteitä 0. */
-  var SN_MIN = 6, SN_VARA = 2, SN_KAUKANA = 6;
+     Ponnahdusteksti (käyttäjän linjaus 1.12.2026, Kalevala: huomio lähes joka säkeessä, pino kaksi kertaa runoa pidempi): kun
+     tekstissä on huomio, joka on yli SN_PITKA leipätekstin rivin korkuinen, tai vähintään SN_OSUUS huomioista jäisi katkaistunakin
+     yli SN_KAUKANA riviä viitenumeronsa alle, mikään huomio ei tule reunukseen (.kaukana), vaan jokaisen numeron napautus avaa sen
+     ponnahdukseen kuten sivutettuna. Selkeyden vuoksi kaikki tai ei mitään: osa reunuksessa ja osa ponnahduksessa jäi sattuman
+     varaan (myöhässä pinossa oleva joutui ponnahdukseen). Päätös lasketaan katkaistuin korkeuksin, jottei lisää… vaihda tilaa.
+     Ponnahdus sulkeutuu napautuksesta mihin tahansa, Escistä ja vierityksestä. Mitattu (1610 × 1100, ilman ponnahduksia, yli
+     12 riviä ajautuvat): Kalevala 98 %, Jeppe 99 %, Flat Earth 93 %, Ibsenin kirje 61 %, Et dukkehjem 33 %, Litteä Maa 30 %;
+     Age of Enlightenment 12 %, Collettin kirje 3 %, Kanteletar ja tutkielma 0 % (pisin viite 55 huomion riviä, alle SN_PITKA). */
+  var SN_MIN = 6, SN_VARA = 2, SN_KAUKANA = 12, SN_OSUUS = .2, SN_PITKA = 50;
   function snNumero(s) { var f = s.previousElementSibling && s.previousElementSibling.previousElementSibling; return f && f.classList.contains('fnref') ? f : null; }
   function sovitaHuomiot() {
     var sns = $$('.sidenote', art);
@@ -6862,21 +6864,32 @@
     }).filter(Boolean);
     if (m.length < 2) return;
     var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity, edMb = 0;
-    var raja = SN_KAUKANA * (parseFloat(getComputedStyle(art).lineHeight) || 26);
+    var leipaRivi = parseFloat(getComputedStyle(art).lineHeight) || 26, kaukaa = 0, pitka = false;
+    // Päätöksen simulaatio katkaistuin korkeuksin (auki-tilasta riippumatta); näkyvä asettelu samalla.
+    var loppuP = -Infinity, edMbP = 0;
     m.forEach(function (x, i) {
-      var yla = Math.max(x.a + d, loppu + edMb + x.mt), h = x.h, seur = m[i + 1];
-      if (yla - (x.a + d) > raja) { x.kaukana = true; return; }
+      var yla = Math.max(x.a + d, loppu + edMb + x.mt), ylaP = Math.max(x.a + d, loppuP + edMbP + x.mt), h = x.h, hP = x.h, seur = m[i + 1];
+      if (x.h > SN_PITKA * leipaRivi) pitka = true;
+      if (ylaP - (x.a + d) > SN_KAUKANA * leipaRivi) kaukaa++;
       if (seur) {
         var tilaa = seur.a + d - seur.mt - x.mb - yla, rivit = Math.round(x.h / x.lh);
         if (h > tilaa + SN_VARA * x.lh) {
           var k = Math.max(SN_MIN, Math.floor((tilaa - x.napinK) / x.lh));
           if (k <= rivit - 2) { x.k = k; h = (auki[x.s.dataset.n] ? x.h : k * x.lh) + x.napinK; }
         }
+        var tilaaP = seur.a + d - seur.mt - x.mb - ylaP;
+        if (hP > tilaaP + SN_VARA * x.lh) {
+          var kP = Math.max(SN_MIN, Math.floor((tilaaP - x.napinK) / x.lh));
+          if (kP <= rivit - 2) hP = kP * x.lh + x.napinK;
+        }
       }
-      loppu = yla + h; edMb = x.mb;
+      loppu = yla + h; edMb = x.mb; loppuP = ylaP + hP; edMbP = x.mb;
     });
+    if (pitka || kaukaa >= SN_OSUUS * m.length) {
+      m.forEach(function (x) { x.s.classList.add('kaukana'); x.f.classList.add('kaukana'); });
+      return;
+    }
     m.forEach(function (x) {
-      if (x.kaukana) { x.s.classList.add('kaukana'); x.f.classList.add('kaukana'); return; }
       if (!x.k) return;
       var n = x.s.dataset.n, b = document.createElement('button');
       b.type = 'button'; b.className = 'sn-lisaa luin-ui' + (auki[n] ? ' auki' : ''); b.dataset.n = n;

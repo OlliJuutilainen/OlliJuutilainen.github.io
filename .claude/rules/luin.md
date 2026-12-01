@@ -969,13 +969,14 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Pitkä reunushuomio katkaistaan** (`sovitaHuomiot()`, opas 3): vain kun se työntäisi seuraavaa
   huomiota; *lisää…*/*vähemmän* on oma kelluke huomion perässä eikä siinä ole tekstisolmua (teksti `::before`). Älä siirrä nappia
   huomion sisään: ponnahdus, haku ja lohkon kohdat lukevat huomion sisältöä.
-- **Kaukainen reunushuomio ponnahdukseen** (käyttäjän linjaus, `sovitaHuomiot()`, `SN_KAUKANA` 6 leipätekstin riviä): huomio, joka
-  katkaistunakin jäisi kynnystä kauemmas viitenumerostaan, on `.kaukana` (ei reunuksessa, ei vie tilaa), ja numeron napautus tai
-  haun osuma avaa sen viiteponnahdukseen kuten sivutettuna. Sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja
-  vierityksestä. Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee.
-  Kynnyksen nosto ei vähennä tiheän tekstin ponnahduksia, vaan vie näkyvät huomiot kauemmas (mitattu, opas 4).
-  Reunuksessa viitenumero ja huomion numero ovat `--harmaa` (vain osoittavat), ponnahduksen avaava numero ruoste (käyttäjän päätös:
-  ruoste = napautettava); kapeassa ja sivutettuna kaikki numerot ruostetta, koska ne avaavat huomion.
+- **Ponnahdusteksti** (käyttäjän linjaus: kaikki tai ei mitään, `sovitaHuomiot()`): kun tekstissä on yli `SN_PITKA` (50) leipätekstin
+  rivin korkuinen huomio tai vähintään `SN_OSUUS` (20 %) huomioista jäisi katkaistunakin yli `SN_KAUKANA` (12) riviä numeronsa alle,
+  yksikään huomio ei ole reunuksessa (`.kaukana` kaikilla), ja numeron napautus tai haun osuma avaa sen viiteponnahdukseen kuten
+  sivutettuna. Älä palauta sekatilaa (osa reunuksessa, osa ponnahduksessa): se jäi sattuman varaan. Päätös lasketaan katkaistuin
+  korkeuksin, jottei *lisää…* vaihda tilaa. Ponnahdus sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja vierityksestä.
+  Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee. Reunuksessa viitenumero ja
+  huomion numero ovat `--harmaa` (vain osoittavat), ponnahduksen avaava ruoste (käyttäjän päätös: ruoste = napautettava); kapeassa
+  ja sivutettuna kaikki numerot ruostetta. Rajat on mitattu (opas 4): muuta niitä mittaamatta vain käyttäjän pyynnöstä.
 - `#teksti { overflow-wrap: break-word }` estää vaakavierityksen (Light Phone, pitkät osoitteet); `testi.js` tarkistaa.
 
 Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
