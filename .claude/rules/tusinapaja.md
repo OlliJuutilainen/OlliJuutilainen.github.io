@@ -305,7 +305,7 @@ Salkosutkautus (nimi: käyttäjän päätös) avaa paneelin laitteella, jolla ha
   kulkee suoraan 1,2 s lähes tasaisella nopeudella (`SIIRTYMA`, sama käyrä kuin logon siirtymä); koko kasvaa suhteellisesti ja
   väri samassa tahdissa. Kenttä tulee esiin 0,3 s:n tauon jälkeen 0,7 s:ssa ja nimi SALKOSUTKAUTUS 0,55 s:n tauon jälkeen kepeästi 0,45 s:ssa (ease-out); sulkiessa logo syttyy 0,7 s:ssa. Paneelissa logo
   häipyy avaimen tieltä ennen liikettä ja syttyy samaan aikaan ja samalla käyrällä kuin nimi (`aurinkoPois`, `aurinkoTakaisin`);
-  sulkiessa ensin logo pois, sitten avain. Yhden salon kiteessä logo on avainnäkymän ajan vasemmassa yläkulmassa etusivun
+  sulkiessa ensin logo pois, sitten avain. Etusivulla samoin ylätekstille, jonka poikki avain kulkee (logo jää; käyttäjän päätös). Yhden salon kiteessä logo on avainnäkymän ajan vasemmassa yläkulmassa etusivun
   kohdalla, koska väistön yläkärjessä se jäisi avaimen ja kentän tielle. Avaimen värille ei CSS-transitiota: se voittaisi
   animaation kaskadissa.
   Nimet (käyttäjän päätös): nurkan avainta hiirellä osoitettaessa 1,2 s:n viiveellä (käyttäjän päätös) vihje *SALKOSUTKAUTUKSEEN* avaimen
