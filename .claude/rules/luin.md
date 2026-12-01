@@ -418,8 +418,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Korien nimet** (käyttäjän päätökset): *uskonto* (ei *perimmäisyys*), *lääkäri & juristi* (yksikkö, kieli poskessa; oikeus ja lääketiede;
   kielet ja kielitiede ovat *kirjallisuutta*), *yleiset* (kaikkiruokaiset sivustot ja yleiset tietosanakirjat, myös Wikipedia; ei
   *kaikkiruokainen*), *luonnontieteet* (ei *tiede*: luonnontieteet, matematiikka ja tekniikka; suomen laaja *tiede* kattaisi myös
-  filosofian ja historian), *fennomaanit* (1800-luvun suomalaisen kansallisen herätyksen piiri, myös Runeberg ja Topelius; merkinnän
-  tekijästä tai asiasanasta tusina-radan `hakemisto/korit.js`:ssä). Sivustolistassa fennomaanit on myös sivustoilla, joilla on piirin
+  filosofian ja historian), *fennomania* (1800-luvun suomalaisen kansallisen herätyksen piiri, myös Runeberg ja Topelius; merkinnän
+  tekijästä tai asiasanasta tusina-radan `hakemisto/korit.js`:ssä). Sivustolistassa fennomania on myös sivustoilla, joilla on piirin
   tekstejä (Gutenberg, Wikisource, Projekt Runeberg, Litteraturbanken; korin viimeisenä, joten se ei ole pääkori), koska Runebergilla
   ei ole omaa verkkoeditiota. Sivuston kori periytyy vain merkinnälle, jolla ei ole omia koreja; näiden sivustojen merkinnöillä on
   aina. Sama sanasto `LK_EHDOTUS`ssa.
