@@ -6208,6 +6208,81 @@
       lahde: osoite, maar: [], naytto: 'Girardian Lectionary' };
   }
 
+  /* The Jung Page (jungpage.org, Houstonin C. G. Jung -keskus; Joomla): jungilaisia esseitä, kirja- ja elokuva-arvioita ja
+     luentoja. Yleinen leike sai tekstin, mutta Joomlan esittely (intro text) toistui tekstin alussa: span.articleabstract tai
+     kappale ennen <hr>:ää, vanhoilla siirretyillä sivuilla tekstin oman otsikon edellä (usein ote tekstistä). Siirretyissä
+     sivuissa on myös vanhan sivun <title> (Untitled Document) ja tähtirivit osanvaihtoina. Tekijä sivun tiedoista (itemprop
+     author); sivun päiväys on siirron päivä (Last Updated), joten julkaistu vain tekijän ©-rivin vuodesta. Alaviitteet samalla
+     sivulla (#n1 ↔ a[name=n1]). Lahjoituspyyntö valikossa (Donate), ei mainoksia. */
+  function jungPage() {
+    if (!/(^|\.)(cg)?jungpage\.org$/i.test(location.hostname)) return null;
+    const sis = document.querySelector('[itemprop="articleBody"]');
+    if (!sis) return null;
+    const el = sis.cloneNode(true);
+    // Joomlan sähköpostisuoja: ilman sivun skriptejä (nouto) span.cloak… kertoo vain suojasta, ja osoite on viereisessä skriptissä
+    // lainausmerkkijonoina ja entiteetteinä (var addy… = 'S.A.R&#111;wl&#97;nd' + '&#64;'; addy… = addy… + …).
+    el.querySelectorAll('span[id^="cloak"]').forEach(sp => {
+      if (!/protected from spambots/i.test(sp.textContent)) return;
+      const id = sp.id.slice(5).replace(/[^\w]/g, ''), sk = [...el.querySelectorAll('script')].find(x => x.textContent.includes(sp.id));
+      const osat = sk ? [...sk.textContent.matchAll(new RegExp('addy' + id + "\\s*=\\s*((?:'[^']*'|[^';])*);", 'g'))] : [];
+      const t = document.createElement('textarea');
+      t.innerHTML = osat.map(m => [...m[1].matchAll(/'([^']*)'/g)].map(x => x[1]).join('')).join('');
+      const osoite = t.value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(osoite)) { sp.remove(); return; }
+      const a = document.createElement('a'); a.href = 'mailto:' + osoite; a.textContent = osoite; sp.replaceWith(a);
+    });
+    el.querySelectorAll('script, style, title, meta, link, iframe, #IDCommentsPostTitle').forEach(x => x.remove());
+    const otsikko = rivi((document.querySelector('h2[itemprop="name"], [itemprop="headline"]') || {}).textContent) || rivi(document.title);
+    const vrt = t => rivi(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const alku = n => { const r = document.createRange(); r.setStart(el, 0); r.setEndBefore(n); return r; };
+    // Esittely pois: kaikki ensimmäiseen <hr>:ään asti, jos sitä edeltää vain lyhyt teksti, muuten tekstin oman otsikon toistoon
+    // asti (toisto mukaan). Toisto ei ole linkki: luentosivun ohjelmalinkki toistaa otsikon kuvauksen jälkeen.
+    const ots = vrt(otsikko);
+    const toisto = () => ots && [...el.querySelectorAll('p, div, b, strong, font, h1, h2, h3, h4')]
+      .find(x => vrt(x.textContent) === ots && !x.querySelector('a') && !x.closest('a') && rivi(alku(x).toString()).length < 1500);
+    const pois = n => { const r = alku(n); r.setEndAfter(n); r.deleteContents(); };
+    const hr = el.querySelector('hr');
+    if (hr && rivi(alku(hr).toString()).length < 800) {
+      pois(hr);
+      const t = toisto();
+      if (t && !rivi(alku(t).toString())) pois(t);
+    } else { const t = toisto(); if (t) pois(t); }
+    // Navigointi (Table of Contents, Go to Chapter 2 …) pois.
+    el.querySelectorAll('p').forEach(p => {
+      if (/^(table of contents|(go|return|back) to (chapter|the table of contents|contents)\b.*)$/i.test(rivi(p.textContent)) && rivi(p.textContent).length < 120) p.remove();
+    });
+    // Tähtirivi (****) on osanvaihto.
+    el.querySelectorAll('p, div').forEach(t => {
+      if (el.contains(t) && /^[*⁂∗\s]+$/.test(t.textContent.replace(/ /g, ' ')) && /\*.*\*/.test(t.textContent)) t.replaceWith(document.createElement('hr'));
+    });
+    const maar = samanSivunViitteet(el, 'jung');
+    // Tyhjäksi jäänyt viiteotsake (Notes) pois.
+    if (maar.length) el.querySelectorAll('p, h2, h3, h4').forEach(p => {
+      if (!/^(notes|endnotes|footnotes)$/i.test(rivi(p.textContent))) return;
+      let n = p.nextElementSibling;
+      while (n && !rivi(n.textContent)) n = n.nextElementSibling;
+      if (!n) p.remove();
+    });
+    // Lohkon alun ja lopun rivinvaihdot (<br><br> kappaleiden välissä, otsikon edellä) pois; lihavan otsikon rivinvaihto välilyönniksi.
+    el.querySelectorAll('br').forEach(b => {
+      const lohko = b.parentElement.closest('p, div, li, td, blockquote') || el;
+      const ennen = document.createRange(), jalkeen = document.createRange();
+      ennen.setStart(lohko, 0); ennen.setEndBefore(b); jalkeen.setStartAfter(b); jalkeen.setEnd(lohko, lohko.childNodes.length);
+      // Lohkojen välissä (sisarukset rivinvaihtojen yli lohkoja tai ei mitään) tai lohkon alussa tai lopussa.
+      const naapuri = suunta => { let n = b[suunta]; while (n && (n.nodeName === 'BR' || n.nodeType === 3 && !n.nodeValue.trim())) n = n[suunta]; return n; };
+      const lohkoko = n => !n || /^(P|DIV|UL|OL|BLOCKQUOTE|TABLE|H[1-6]|HR|CENTER)$/.test(n.nodeName);
+      if (!rivi(ennen.toString()) || !rivi(jalkeen.toString()) || lohkoko(naapuri('previousSibling')) || lohkoko(naapuri('nextSibling'))) b.remove();
+      else if (b.closest('b, strong')) b.replaceWith(' ');
+    });
+    wpLihavatOtsikoiksi(el);
+    if (kkSanoja(el) < 50) return null;
+    const tekija = rivi((document.querySelector('[itemprop="author"] [itemprop="name"]') || {}).textContent);
+    // Tekijän ©-rivi tekstin lopussa (© Ray Poggi 2005.) kertoo vuoden.
+    const kopio = [...el.querySelectorAll('p, div')].reverse().map(p => /^©\s*.*?\b((?:19|20)\d\d)\.?$/.exec(rivi(p.textContent))).find(Boolean);
+    return { html: irrota([el]).innerHTML, otsikko, tekija, julkaistu: kopio ? kopio[1] : '', sivusto: 'The Jung Page', lahde: osoite,
+      maar, naytto: 'The Jung Page' };
+  }
+
   /* GRETIL (Göttingen Register of Electronic Texts in Indian Languages; käyttäjän pyyntö 20.11.2026, mietintämyssyn kärki 2:
      Nāgārjuna). Sanskritkorpuksen TEI-tiedostojen HTML-muunnokset (/gretil/corpustei/transformations/html/sa_….htm), kaikki samalla
      pohjalla: h1 Tekijä: Teos, otsakeosa (Data entry, Source, Licence, Notes) ja h2 Text, jonka jälkeen teksti div[xml:lang]:ssa.
@@ -20706,6 +20781,7 @@
     projektRuneberg: { laji: 'lahjoitukset', osoite: 'https://runeberg.org/admin/sponsors.html' },
     newton: { laji: 'lahjoitukset', osoite: 'https://www.newtonproject.ox.ac.uk/support-us' },
     girardianLectionary: { laji: 'lahjoitukset', osoite: 'https://girardianlectionary.net/donate-connect/' },
+    jungPage: { laji: 'lahjoitukset', osoite: 'https://junghouston.org/support-the-center/' },
     theConversation: { laji: 'lahjoitukset', osoite: 'https://donate.theconversation.com/' },
     wisdomlib: { laji: 'lahjoitukset', osoite: 'https://www.patreon.com/wisdomlib' },
     standardEbooks: { laji: 'lahjoitukset', osoite: 'https://standardebooks.org/donate' },
@@ -20938,7 +21014,7 @@
       naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
   }
 
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }
