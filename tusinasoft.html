@@ -66,10 +66,13 @@
   .tavoite ol { margin: .8em 0 0; padding-left: var(--sisennys); font-size: .9em; list-style: none;
     display: grid; grid-template-columns: max-content 1fr; column-gap: .5em; }
   .tavoite li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-  /* Pääsiäismuna (käyttäjän päätös): "roomalaiset" numerot ovat babylonialaisia, merkin pystykiiloja (1 ja 2), Literatan
-     i-kirjaimen korkuisina (.76 em) perusviivalla. Ei vihjettä eikä selitystä sivulla; älä vaihda takaisin kirjaimiin.
-     Kiilat ovat merkin polusta (android/scripts/tusinasoft-kuvake.js); viewBoxin alareuna on kiilan pyöristetty kärki. */
-  .tavoite .kiila { height: .76em; width: auto; margin: 0 .05em; fill: currentColor; } /* sivuväli kuin i:n sivuasu */
+  /* Pääsiäismuna (käyttäjän päätös): "roomalaiset" numerot ovat babylonialaisia, merkin pystykiiloja (1 ja 2). Ei vihjettä
+     eikä selitystä sivulla; älä vaihda takaisin kirjaimiin. Kiilat ovat merkin polusta (android/scripts/tusinasoft-kuvake.js)
+     vaakasuunnassa .7-kertaisiksi kavennettuina, jotta ne ovat sulkeiden vedon painoisia; viewBoxin alareuna on kiilan
+     pyöristetty kärki. Kiila istuu sulkeiden sisään kuin niitä varten piirretty merkki: .88 em korkea eli noin .85
+     Literatan sulkeen musteesta (+.828…−.203 em) ja keskitetty sen keskikohtaan .3125 em perusviivasta, joten alareuna
+     on .128 em perusviivan alla. */
+  .tavoite .kiila { height: .88em; width: auto; vertical-align: -.128em; margin: 0 .07em; fill: currentColor; }
   .tavoite li + li { margin-top: .6em; }
 
   /* Väliotsikot hiljaisina kuten muissa ohjelmissa */
@@ -111,8 +114,8 @@
     <div class="tavoite">
       <p>Tusinasoft tavoittelee digitaalista maailmaa, jossa</p>
       <ol>
-        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.134 -5.8 3.596 12"><path d="M0.134,-5.8L3.73,-5.8L2.773,-2.668L2.338,5.394A0.406,0.406 0 0 1 1.526,5.394L1.091,-2.668Z"/></svg>)</span><span>vietetyllä ajalla olisi painoarvoa</span></li>
-        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.134 -5.8 7.598 12"><path d="M0.134,-5.8L3.73,-5.8L2.773,-2.668L2.338,5.394A0.406,0.406 0 0 1 1.526,5.394L1.091,-2.668ZM4.136,-5.8L7.732,-5.8L6.775,-2.668L6.34,5.394A0.406,0.406 0 0 1 5.528,5.394L5.093,-2.668Z"/></svg>)</span><span>vietetty aika olisi vähäisempi</span></li>
+        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.094 -5.8 2.517 12"><path d="M0.094,-5.8L2.611,-5.8L1.941,-2.668L1.637,5.394A0.284,0.406 0 0 1 1.068,5.394L0.764,-2.668Z"/></svg>)</span><span>vietetyllä ajalla olisi painoarvoa</span></li>
+        <li><span aria-hidden="true">(<svg class="kiila" viewBox="0.094 -5.8 5.318 12"><path d="M0.094,-5.8L2.611,-5.8L1.941,-2.668L1.637,5.394A0.284,0.406 0 0 1 1.068,5.394L0.764,-2.668ZM2.895,-5.8L5.412,-5.8L4.742,-2.668L4.438,5.394A0.284,0.406 0 0 1 3.87,5.394L3.565,-2.668Z"/></svg>)</span><span>vietetty aika olisi vähäisempi</span></li>
       </ol>
     </div>
   </header>
