@@ -242,6 +242,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sivujen rivit), artikkelin ja skannatun sivun sivulta vain se, enintään `RB_RAJA` (600) sivua (tietosuojasivu). Koneluettu teksti
   riveistä kappaleiksi ja runoiksi `rbLohkot()`issa: tasattu proosa ulottuu palstan reunaan, runo liehuu (mitattu; älä löysää
   rajoja mittaamatta), ja alkuun Luinin huomautus *[Teksti on lähteessä koneluettu …]* (md.js:n `RE_HUOM` tuntee alkusanan *Teksti*).
+  Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
+  numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
