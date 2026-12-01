@@ -71,7 +71,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Verkko-osoitteet ovat paljaina sulkeissa, koska verkkolinkit ovat lukimessa oletuksena pois ja linkkiteksti näkyisi ilman osoitetta.
   Ei `luin/tekstit/`-kansioon (robots.txt estää sen).
 - `luin/pikaohje.md` ja `luin/kayttoohje.md`: ohjeet kirjoina lukimessa (`#u=`). Pinon linkeistä ylimpänä on versaalina
-  *LUiN-OPISTO* (`luin/opisto.html`, sivun nimi *LUiN-opisto*: pikaohje, pitkä ohje ja *Mikä on Markdown*) ja sen alla sisennettynä *Pikaohje*; pitkään ohjeeseen ei ole pinosta suoraa
+  *LUiN-OPISTO* (`luin/opisto.html`, sivun nimi *LUiN-opisto*: pikaohje, *Toimintokortisto* eli kayttoohje.md ja *Mikä on Markdown*) ja sen alla sisennettynä *Pikaohje*; toimintokortistoon ei ole pinosta suoraa
   linkkiä (käyttäjän päätös). Uusi lukimen oma teksti lisätään LUiN-opiston listaan. Kielimallin kirjoittamia koko toiminnasta; alussa kehittäjän saate (Markdown-konventiot, *Saate*), jonka
   sanat ovat käyttäjän: älä siloittele. Kun käyttäjälle näkyvä toiminta muuttuu, tarkista ne. Vanha HTML-ohje on tusina-tavarassa.
   Ei `luin/tekstit/`-kansioon (robots.txt).
@@ -444,7 +444,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   äläkä rakenna `luin/luin.apk`:ta, ellei käyttäjä pyydä. Korjaa sovelluksen ongelmat `luin.html`:ssä, jonka sovellus lataa verkosta. Allekirjoitusavain `android/luin/julkinen.jks` on repossa tarkoituksella kuten
   soittimessa; älä vaihda sitä, tai päivitys vaatii poiston ja pino katoaa.
   APK:n linkit (käyttäjän päätös: ei tyrkytetä): asetusten alimpana *palaute*-linkin vieressä vain Android-selaimessa (`#aset-apk`,
-  ei sovelluksessa) ja pitkän ohjeen luku 13. Linkissä ei ole `download`-attribuuttia (Pages antaa APK-tyypin): silta sieppaa
+  ei sovelluksessa) ja toimintokortiston luku 13. Linkissä ei ole `download`-attribuuttia (Pages antaa APK-tyypin): silta sieppaa
   `a[download]`-linkit, ja `silta-testi.js` vaatii, ettei sivulle jää niitä.
 - `docs/viitteet/`: viitetyylin varanto (Teologian tyyli 2021, APA 7 -turvaverkko, sinetöity lisälehti, joka avataan
   vain todelliseen tarpeeseen). Etusija ja ratkaistut kysymykset ovat sen `README.md`:ssä. Kun muutat viitteen
