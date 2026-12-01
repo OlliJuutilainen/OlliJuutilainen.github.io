@@ -8,7 +8,7 @@
 // Osumat sivustoittain: yksi rivi sivustoa kohden (nimi ja määrä), napautus avaa ja sulkee, näytä lisää, ainoa ryhmä auki.
 // Haku-rivi: tekijä mukaan tai pois, asiasana. Supersalmiakki kieli-rivin alla kuten kori (mukaan, pois, ennalleen; myös
 // otsikko-osumat; rivinimien tekstit ja salmiakki oikealle tasattuina; himmeä ilman sertifioituja; selite pelkkää tekstiä; rajaus
-// korien sarakkeessa vain valittuna, pois-tilassa yliviivattuna). Hakukieli: lainausmerkit, OR, NOT ja sulut. Korien nimet (uskonto, lääkäri & juristi, yleiset, fennomania) ja Problemoksen
+// korien sarakkeessa vain valittuna, pois-tilassa yliviivattuna). Hakukieli: lainausmerkit, OR, NOT ja sulut. Korien nimet (uskonto, Lääkäri & Juristi, yleiset, fennomania) ja Problemoksen
 // alkukieliset otsikot.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -167,7 +167,7 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   let o = await osumat('hegel logic');
   t('hegel logic: NDPR:n arvio, slug purkautuu', o.some(x => x.o === 'Hegel’s Logic and Metaphysics' && x.h === 'https://ndpr.nd.edu/reviews/hegels-logic-and-metaphysics/'), o.slice(0, 3).map(x => x.h).join(' '));
   t('ydin, Gutenberg, pohjoismaiset ja oikeuskäytäntö ladattiin kerran', luettelo === 1 && gutenberg === 1 && pohjola === 1 && oikeus === 1, luettelo + ' ' + gutenberg + ' ' + pohjola + ' ' + oikeus);
-  // Oikeuskäytäntö (27.11.2026): Finlexin ennakkopäätökset löytyvät asiasanasta, osoite purkautuu ja kori on lääkäri & juristi.
+  // Oikeuskäytäntö (27.11.2026): Finlexin ennakkopäätökset löytyvät asiasanasta, osoite purkautuu ja kori on Lääkäri & Juristi.
   o = await osumat('takaisinsaanti määräpäivä');
   t('takaisinsaanti määräpäivä: KKO:2024:1 Finlexistä asiasanalla', o.some(x => x.o === 'KKO:2024:1' && x.s === 'Finlex: oikeuskäytäntö' &&
     x.h === 'https://www.finlex.fi/fi/oikeuskaytanto/korkein-oikeus/ennakkopaatokset/2024/1' && /asiasana/.test(x.t)), o.slice(0, 4).map(x => x.o + ' ' + x.h + ' ' + x.t).join(' | '));
@@ -226,8 +226,8 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   await page.click('#s-tyhjenna');
   t('tyhjennä nollaa kentät', await page.$$eval('button.kori[data-f="kentta"][data-tila]', l => l.length) === 0);
   // Korien nimet ja fennomania.
-  t('korit: uskonto, lääkäri & juristi, yleiset, fennomania, luonnontieteet; ei vanhoja', await page.evaluate(() => { const v = [...document.querySelectorAll('button.kori[data-f="aihe"]')].map(b => b.getAttribute('data-v'));
-    return ['uskonto', 'lääkäri & juristi', 'yleiset', 'fennomania', 'luonnontieteet'].every(x => v.includes(x)) && !v.some(x => /perimmäisyys|jämäkori|kaikkiruokainen|tietosanakirjat|^tiede$|^luonnontiede$|^laki ja lääketiede$|^Lääkärit & Juristit$/.test(x)); }));
+  t('korit: uskonto, Lääkäri & Juristi, yleiset, fennomania, luonnontieteet; ei vanhoja', await page.evaluate(() => { const v = [...document.querySelectorAll('button.kori[data-f="aihe"]')].map(b => b.getAttribute('data-v'));
+    return ['uskonto', 'Lääkäri & Juristi', 'yleiset', 'fennomania', 'luonnontieteet'].every(x => v.includes(x)) && !v.some(x => /perimmäisyys|jämäkori|kaikkiruokainen|tietosanakirjat|^tiede$|^luonnontiede$|^laki ja lääketiede$|^Lääkärit & Juristit$/.test(x)); }));
   await nappi('aihe', 'yleiset');
   t('yleiset: Wikipedia ja kaikkiruokaiset', (await page.$$eval('ul.sivustot li:not([hidden])', l => l.map(x => x.textContent))).filter(x => /Wikipedia|Project Gutenberg|Substack|Visuotinė/.test(x)).length >= 5);
   await page.click('#s-tyhjenna');
