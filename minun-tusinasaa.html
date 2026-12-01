@@ -458,6 +458,8 @@
   .logoBox{ transition:opacity 1.1s ease-in-out, translate 1.2s cubic-bezier(.2, .1, .8, .9) }
   body.pyorii .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .4s ease-out }
   body.avainLiikkuu .top:not(.eka) .logoBox{ opacity:0; pointer-events:none; transition:opacity .35s ease-out }   /* aurinko pois avaimen tieltä */
+  /* Etusivulla avain kulkee ylätekstin poikki, joten se häipyy kuten paneelin aurinko; logo jää, koska avain ei osu siihen. */
+  body.avainLiikkuu .top.eka .toptext{ opacity:0; transition:opacity .35s ease-out }
 </style>
 </head>
 <body>
@@ -1781,14 +1783,15 @@ function siirraAvain(kohde, muutos, esiin, myohemmin = []){
    (käyttäjän päätös). Häivytyksen ja tauon aikana uusi napautus ei tee mitään. */
 const AVAUS_HAIVYTYS = 350, AVAUS_TAUKO = 250;
 let avausHaivytys = null;
-/* Aurinko häipyy avaimen tieltä ja palaa, kun avain ja näkymä ovat asettuneet. */
+/* Aurinko (paneelissa) tai yläteksti (etusivulla) häipyy avaimen tieltä ja palaa, kun avain ja näkymä ovat asettuneet. */
 const ASETTUNUT = () => SIIRTYMA.kesto + SIIRTYMA.nimiTauko;   // aurinko syttyy samaan aikaan ja samalla käyrällä kuin SALKOSUTKAUTUS-nimi (avatessa) tai paalupaikka (sulkiessa)
 let aurinkoAjastin = 0, sulkuKesken = false;
 function aurinkoPois(){ clearTimeout(aurinkoAjastin); document.body.classList.add('avainLiikkuu'); }
 /* Avatessa aurinko syttyy kepeästi nimen kanssa (0,45 s), sulkiessa rauhallisemmin (0,7 s; käyttäjän päätös). */
 function aurinkoTakaisin(viive, kepea){ clearTimeout(aurinkoAjastin); aurinkoAjastin = setTimeout(() => {
-  const l = $('logo'); l.style.transition = kepea ? 'opacity .45s ease-out' : 'opacity .7s cubic-bezier(.6, 0, .4, 1)'; document.body.classList.remove('avainLiikkuu');
-  aurinkoAjastin = setTimeout(() => { l.style.transition = ''; }, 750); }, viive); }
+  const l = [$('logo'), $('toptext')], tr = kepea ? 'opacity .45s ease-out' : 'opacity .7s cubic-bezier(.6, 0, .4, 1)';
+  l.forEach(e => { e.style.transition = tr; }); document.body.classList.remove('avainLiikkuu');
+  aurinkoAjastin = setTimeout(() => l.forEach(e => { e.style.transition = ''; }), 750); }, viive); }
 function avaaNakyma(kohdista){
   if (avausHaivytys || sulkuKesken) return;
   aurinkoPois();
@@ -1825,9 +1828,9 @@ function suljeNakyma(){
     }, [$('etusivu'), $('paneeli')]);
     aurinkoTakaisin(ASETTUNUT());
   };
-  if (sivu === 'etusivu' || matchMedia('(prefers-reduced-motion: reduce)').matches) return siirra();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return siirra();
   aurinkoPois(); sulkuKesken = true;
-  setTimeout(siirra, AVAUS_HAIVYTYS + AVAUS_TAUKO);   // ensin aurinko pois, sitten avain liikkeelle
+  setTimeout(siirra, AVAUS_HAIVYTYS + AVAUS_TAUKO);   // ensin aurinko tai yläteksti pois, sitten avain liikkeelle
   $('avainOhje').hidden = true;
   $('avainInfo').setAttribute('aria-expanded', 'false');
 }
