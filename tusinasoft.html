@@ -89,14 +89,14 @@
     text-decoration-color: var(--line);
   }
   .ohjelmat a:hover, .ohjelmat a:focus-visible { text-decoration-color: currentColor; }
-  .ohjelmat p { margin: .35rem 0 0; text-wrap: pretty; }
+  .ohjelmat p { margin: .35rem 0 0; font-size: 1rem; text-wrap: pretty; } /* nimen kokoinen, ei isompi (käyttäjän päätös) */
 
   /* 3. Yhteys */
   /* Yhteystieto: osoite yksinään, ohjelmalinkkien tapaan alleviivattuna ja ohjelmien kuvausten kokoisena
-     (leipätekstin koko; käyttäjän päätös). Lähdekoodissa
+     (käyttäjän päätös). Lähdekoodissa
      osoite on muodossa "ät … piste" keräimiä vastaan; sivun lopun skripti tekee siitä mailto-linkin ja rivinvaihtokohdan
      @-merkin jälkeen. Ilman skriptiä näkyy lähdekoodin muoto. */
-  .yhteys p { margin: 0; }
+  .yhteys p { margin: 0; font-size: 1rem; }
   .yhteys a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
     text-decoration-color: var(--line); }
   .yhteys a:hover, .yhteys a:focus-visible { text-decoration-color: currentColor; }
