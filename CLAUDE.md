@@ -29,7 +29,7 @@ Ohjelmien säännöt ovat omissa tiedostoissaan (käyttäjän päätös):
 
 - `.claude/rules/soitin.md`: KEICK•WALK eli `soitin/` (soitin, Keikkaloihdin, Omat keikkani, ohjeet,
   keikka-analyysin taitopaketti) ja Android-kääre `android/soitin/`.
-- `.claude/rules/tusinapaja.md`: Tusinasää eli `tusinapaja.html` (ainoa aktiivinen versio; vanhat versiot ovat
+- `.claude/rules/tusinapaja.md`: Tusinasää (lyhenne **ts**; käyttäjän päätös) eli `tusinapaja.html` (ainoa aktiivinen versio; vanhat versiot ovat
   `tusina-tavaraa`-repossa, eikä niihin kosketa pyytämättä), `generaattori.html`, julkinen `oma-tusinasaa.html`,
   hallintapaneeli `minun-tusinasaa.html` (Tusina·mää eli mää, kehitystyön lyhenne **MOTS**), Android-sovellus `android/app/` (julkinen `tusinasaa.apk`) ja sen koodisivu `tusinasaa-koodi.html`.
 - `.claude/rules/luin.md`: Luin eli `luin.html`, `luin/` (Latomo, `md.js`, ohjeet, tekstit), Android-kääre
