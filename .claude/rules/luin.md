@@ -415,7 +415,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Laji *kaunokirjallinen*** on pääkorina vain sivustoilla, joiden tekstit ovat enimmäkseen kaunokirjallisuutta (Standard Ebooks,
   Folger, Faded Page, Folktexts, Gutenberg-DE, TextGrid, Litteraturbanken, Avoin Kalevala, SKVR, Henrik Ibsens skrifter, Kalliope, Журнальный зал); kaikkiruokaisilla ja sekakirjastoilla
   (Gutenberg, Wikisource, Projekt Runeberg, Perseus …) se on toisena, jotta pois-valinta ei karsi niitä.
-- **Korien nimet** (käyttäjän päätökset): *uskonto* (ei *perimmäisyys*), *lääkäri & juristi* (yksikkö, kieli poskessa; oikeus ja lääketiede;
+- **Korien nimet** (käyttäjän päätökset): *uskonto* (ei *perimmäisyys*), *Lääkäri & Juristi* (yksikkö ja isot alkukirjaimet, kieli poskessa; oikeus ja lääketiede;
   kielet ja kielitiede ovat *kirjallisuutta*), *yleiset* (kaikkiruokaiset sivustot ja yleiset tietosanakirjat, myös Wikipedia; ei
   *kaikkiruokainen*), *luonnontieteet* (ei *tiede*: luonnontieteet, matematiikka ja tekniikka; suomen laaja *tiede* kattaisi myös
   filosofian ja historian), *fennomaanit* (1800-luvun suomalaisen kansallisen herätyksen piiri, myös Runeberg ja Topelius; merkinnän
