@@ -969,6 +969,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Pitkä reunushuomio katkaistaan** (`sovitaHuomiot()`, opas 3): vain kun se työntäisi seuraavaa
   huomiota; *lisää…*/*vähemmän* on oma kelluke huomion perässä eikä siinä ole tekstisolmua (teksti `::before`). Älä siirrä nappia
   huomion sisään: ponnahdus, haku ja lohkon kohdat lukevat huomion sisältöä.
+- **Kaukainen reunushuomio ponnahdukseen** (käyttäjän linjaus, `sovitaHuomiot()`, `SN_KAUKANA` 6 leipätekstin riviä): huomio, joka
+  katkaistunakin jäisi kynnystä kauemmas viitenumerostaan, on `.kaukana` (ei reunuksessa, ei vie tilaa), ja numeron napautus tai
+  haun osuma avaa sen viiteponnahdukseen kuten sivutettuna. Sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja
+  vierityksestä. Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee.
+  Kynnyksen nosto ei vähennä tiheän tekstin ponnahduksia, vaan vie näkyvät huomiot kauemmas (mitattu, opas 4).
 - `#teksti { overflow-wrap: break-word }` estää vaakavierityksen (Light Phone, pitkät osoitteet); `testi.js` tarkistaa.
 
 Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:

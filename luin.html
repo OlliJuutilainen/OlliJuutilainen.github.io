@@ -1098,6 +1098,8 @@
     margin: .25em calc((var(--hl) + var(--hv)) * -1) 1.1em 0;
     padding: 0 0 0 .85em; border: 0; text-indent: -.85em; }
   body.reunat .fnref { cursor: default; }
+  body.reunat .sidenote.kaukana, body.reunat .fntoggle:checked + .sidenote.kaukana { display: none; }
+  body.reunat .fnref.kaukana { cursor: pointer; }
   /* Pitkä reunushuomio, joka työntäisi seuraavan huomion kauas viitenumerostaan, katkaistaan rivin rajalta, ja sen alle
      tulee lisää…-nappi (sovitaHuomiot(), käyttäjän pyyntö 12.11.2026). Nappi on oma kellukkeensa heti huomion perässä:
      huomion sisältö ei muutu (ponnahdus, haku ja kohdat lukevat sitä), eikä napissa ole tekstisolmua (lohkon kohdat). */
@@ -5680,6 +5682,7 @@
     if (nro) nro.remove();
     naytaPop(fn.getBoundingClientRect(), '<span class="nro">' + esc(fn.textContent) + '</span>' + sis.innerHTML, 'viite', null);
     pop.dataset.n = fn.textContent;
+    pop._viiteAuki = Date.now();
     return true;
   }
   pop.addEventListener('mousedown', function (e) { if (!e.target.closest('textarea, input')) e.preventDefault(); });
@@ -5712,7 +5715,10 @@
     }
     // Pelkät kahvat (sukkela alleviivaus) lähtevät muualle napautuksesta, ja napautus toimii muuten tavalliseen tapaan.
     if (pop.hidden && kahvaH && !e.target.closest('#kahvat, mark.ali')) piilotaKahvat();
-    if (pop.hidden || pop.contains(e.target) || e.target.closest('button.jako, svg.merkitty, mark.ali, .km, .kirm, .fnref, #kahvat')) return;
+    // Viitenumero on avaaja vain, kun se avaa ponnahduksen (sivutettuna tai kaukainen reunushuomio); muuten se vain sulkee.
+    var fnA = e.target.closest('.fnref');
+    if (pop.hidden || pop.contains(e.target) || e.target.closest('button.jako, svg.merkitty, mark.ali, .km, .kirm, #kahvat')
+      || fnA && (aset.sivutus === 'sivut' || fnA.classList.contains('kaukana'))) return;
     suljePop();
     nielaise(e);
   }, true);
@@ -6824,24 +6830,36 @@
      vähintään SN_MIN, ja katkaisun pitää piilottaa ainakin kaksi riviä. Viimeistä huomiota ei katkaista (ei ketään
      työnnettävää). Kellukkeet simuloidaan yhdellä mittauksella: huomion yläreuna on max(viitenumero + d, edellisen loppu
      + marginaalit), missä d on pienin mitattu huomion ja viitenumeron väli (työntämätön huomio). lisää… avaa huomion
-     kokonaan (nyt.snAuki, tekstikohtainen) ja vähemmän katkaisee sen uudelleen. Vain body.reunat; muualla mitään ei katkaista. */
-  var SN_MIN = 6, SN_VARA = 2;
+     kokonaan (nyt.snAuki, tekstikohtainen) ja vähemmän katkaisee sen uudelleen. Vain body.reunat; muualla mitään ei katkaista.
+     Kaukainen huomio (käyttäjän linjaus 1.12.2026, Kalevala: huomio lähes joka säkeessä, pino kaksi kertaa runoa pidempi): huomio,
+     joka katkaistunakin jäisi yli SN_KAUKANA leipätekstin riviä viitenumeronsa alle, ei tule reunukseen eikä vie siellä tilaa
+     (.kaukana), ja numeron napautus avaa sen ponnahdukseen kuten sivutettuna. Ponnahdus sulkeutuu napautuksesta mihin tahansa,
+     Escistä ja vierityksestä. Mitattu 1.12.2026: kynnys ei juuri muuta ponnahdukseen menevien määrää tiheässä tekstissä
+     (Kalevalan runo 47: 138/131/128 huomiota 272:sta kynnyksillä 3/6/12), mutta näkyvien etäisyys numerostaan seuraa sitä
+     (mediaani 2,4/5/10,6 riviä); Wikipedian lähdeviitteistä 6 riviä vie ponnahdukseen 22/332, kirja ilman tiheitä viitteitä 0. */
+  var SN_MIN = 6, SN_VARA = 2, SN_KAUKANA = 6;
+  function snNumero(s) { var f = s.previousElementSibling && s.previousElementSibling.previousElementSibling; return f && f.classList.contains('fnref') ? f : null; }
   function sovitaHuomiot() {
     var sns = $$('.sidenote', art);
-    sns.forEach(function (s) { if (s.classList.contains('pitka')) { s.classList.remove('pitka', 'katkaistu'); s.style.maxHeight = ''; } });
+    sns.forEach(function (s) {
+      if (s.classList.contains('pitka')) { s.classList.remove('pitka', 'katkaistu'); s.style.maxHeight = ''; }
+      if (s.classList.contains('kaukana')) { s.classList.remove('kaukana'); var f = snNumero(s); if (f) f.classList.remove('kaukana'); }
+    });
     $$('.sn-lisaa', art).forEach(function (b) { b.parentNode.removeChild(b); });
     if (!document.body.classList.contains('reunat') || sns.length < 2) return;
     var auki = nyt.snAuki || (nyt.snAuki = {});
     var m = sns.map(function (s) {
-      var f = s.previousElementSibling && s.previousElementSibling.previousElementSibling, r = s.getBoundingClientRect();
-      return f && f.classList.contains('fnref') && r.height ? { s: s, a: f.getBoundingClientRect().top, t: r.top, h: r.height } : null;
+      var f = snNumero(s), r = s.getBoundingClientRect();
+      return f && r.height ? { s: s, f: f, a: f.getBoundingClientRect().top, t: r.top, h: r.height } : null;
     }).filter(Boolean);
     if (m.length < 2) return;
     var cs = getComputedStyle(m[0].s), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || 1.46 * fs;
     var G = parseFloat(cs.marginTop) + parseFloat(cs.marginBottom), napinK = lh + .1 * fs;
     var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity;
+    var raja = SN_KAUKANA * (parseFloat(getComputedStyle(art).lineHeight) || 1.62 * fs / .8);
     m.forEach(function (x, i) {
       var yla = Math.max(x.a + d, loppu + G), h = x.h, seur = m[i + 1];
+      if (yla - (x.a + d) > raja) { x.kaukana = true; return; }
       if (seur) {
         var tilaa = seur.a + d - G - yla, rivit = Math.round(x.h / lh);
         if (h > tilaa + SN_VARA * lh) {
@@ -6852,6 +6870,7 @@
       loppu = yla + h;
     });
     m.forEach(function (x) {
+      if (x.kaukana) { x.s.classList.add('kaukana'); x.f.classList.add('kaukana'); return; }
       if (!x.k) return;
       var n = x.s.dataset.n, b = document.createElement('button');
       b.type = 'button'; b.className = 'sn-lisaa luin-ui' + (auki[n] ? ' auki' : ''); b.dataset.n = n;
@@ -7083,6 +7102,9 @@
   // Vieritys ei avaa eikä sulje mobiilin palkkeja (käyttäjän päätös 22.10.2026; hetken yli 48 px:n vieritys sulki ne).
   var vierAjastin = 0;
   window.addEventListener('scroll', function () {
+    // Viiteponnahdus (kaukainen reunushuomio) sulkeutuu vierittäessä: se on viitenumeron kohdalla, joka vierii pois.
+    // Hyppy ennen avausta (haun osuma) vierittää vielä hetken: avauksen jälkeinen 400 ms ei sulje.
+    if (!pop.hidden && pop.classList.contains('viite') && aset.sivutus !== 'sivut' && Date.now() - (pop._viiteAuki || 0) > 400) suljePop();
     if (!nyt || aset.sivutus === 'sivut' || vierAjastin) return;
     vierAjastin = requestAnimationFrame(function () {
       vierAjastin = 0;
@@ -7404,7 +7426,7 @@
       return;
     }
     var fn = t.closest('.fnref');
-    if (fn && aset.sivutus === 'sivut') {
+    if (fn && (aset.sivutus === 'sivut' || fn.classList.contains('kaukana'))) {
       e.preventDefault();
       naytaViite(fn);
       return;
@@ -9841,12 +9863,14 @@
     if (o.n && $('.sidenote.katkaistu[data-n="' + o.n + '"]', nyt.blocks[o.b])) { (nyt.snAuki || (nyt.snAuki = {}))[o.n] = 1; sovitaHuomiot(); }
     hyppaa({ b: o.b, o: o.a }, true);
     // Sivutettuna alaviite näytetään ponnahduslaatikossa kuten viitenumeroa napautettaessa.
-    if (o.n && aset.sivutus === 'sivut') { var fn = $('label.fnref[for="fn' + o.n + '"]', nyt.blocks[o.b]); if (fn) naytaViite(fn); }
+    // Kaukainen reunushuomio (sovitaHuomiot()) samoin.
+    var fn = o.n && $('label.fnref[for="fn' + o.n + '"]', nyt.blocks[o.b]);
+    if (fn && (aset.sivutus === 'sivut' || fn.classList.contains('kaukana'))) naytaViite(fn);
     h.sammui = false;
     var r = korosta(o);
     // Vierityksessä pitkän alaviitteen osuma voi jäädä alapalkin tai Palaa takaisin -laatikon alle;
     // vieritetään sen verran, ettei osuma nouse yläpalkin alle.
-    if (r && o.n && aset.sivutus !== 'sivut') {
+    if (r && o.n && aset.sivutus !== 'sivut' && !(fn && fn.classList.contains('kaukana'))) {
       var mj = $('#majakka'), hr = r.getBoundingClientRect(), raja = (mj.hidden ? $('#ala') : mj).getBoundingClientRect().top - 12;
       if (hr.bottom > raja) { tila.hiljaa = Date.now() + 250; window.scrollBy(0, Math.max(0, Math.min(hr.bottom - raja, hr.top - YLA - ylaPeitto()))); }
     }
