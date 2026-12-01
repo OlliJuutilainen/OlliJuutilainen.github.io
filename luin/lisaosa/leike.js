@@ -9829,7 +9829,7 @@
       sivusto: FCL_NIMI, lahde: osoite, maar };
   }
 
-  /* HUDOC (Euroopan ihmisoikeustuomioistuin, hudoc.echr.coe.int; Lääkärit & Juristit -korin haku 27.11.2026): tuomiot ja päätökset sellaisina kuin
+  /* HUDOC (Euroopan ihmisoikeustuomioistuin, hudoc.echr.coe.int; lääkäri & juristi -korin haku 27.11.2026): tuomiot ja päätökset sellaisina kuin
      HUDOCin katselin ne näyttää (.navigator-modal .viewarea .content). Asiakirja on Wordista muunnettua HTML:ää: tyylit ovat
      asiakirjan omassa <style>-lohkossa luokkina (s800EAC49 { font-size:12pt }), eikä merkinnöissä ole otsikkoja, lainauksia
      eikä lihavointeja, joten ne luetaan tyyleistä. Readability antoi tekstin, mutta väliotsikot (PROCEDURE, THE LAW, I. ALLEGED
@@ -10085,7 +10085,7 @@
     return { html: irrota([tulos]).innerHTML, otsikko: otsikko || rivi(document.title), laji, numero, julkaistu, sivusto: HD_NIMI, lahde, maar };
   }
 
-  /* Finlex, oikeuskäytäntö (finlex.fi/fi/oikeuskaytanto, /sv/rattspraxis, /en/case-law; Lääkärit & Juristit -korin haku 27.11.2026): korkeimman
+  /* Finlex, oikeuskäytäntö (finlex.fi/fi/oikeuskaytanto, /sv/rattspraxis, /en/case-law; lääkäri & juristi -korin haku 27.11.2026): korkeimman
      oikeuden ja korkeimman hallinto-oikeuden ennakkopäätökset sekä muiden tuomioistuinten ratkaisut. Sivu on Next.js-sovellus, joka
      piirtää ratkaisun Akoma Ntoso -aineistosta: article > section[class*=_documentHeader] (h2 tunnus KKO:2024:1, kieliversiot,
      dl: Asiasanat, Antopäivä, Diaarinumero, ECLI, hovioikeudessa Hovioikeus ja Asianumero) ja section[class*=_akomaNtoso]
