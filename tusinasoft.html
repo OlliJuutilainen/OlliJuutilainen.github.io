@@ -50,15 +50,12 @@
   .lause span { display: block; }
   .lause .nimi { font-size: 1.4em; margin-bottom: .62em; white-space: nowrap; /* tyhjä rivi = yksi jatkorivin rivikorkeus */
     display: flex; align-items: baseline; justify-content: space-between; }
-  /* Nimen perässä Tusinasoftin merkki (savitaulu) ilman kaksoispistettä; oikea reuna .06 em jatkorivin "kotileipomo"
-     oikean reunan sisäpuolella (margin-right) ja keskikohta .267 em perusviivasta, nimen musteen painopisteen (.296) ja x-korkeuden keskikohdan (.258)
-     välissä (käyttäjän päätökset: koko voi muuttua, nämä pysyvät). Otsikko on
-     pisimmän rivinsä levyinen, ja nimirivi levittää merkin oikeaan laitaan. Muste .754 em (1,05 × Literatan versaali .718),
-     svg .754 / (20,4 / 21,4) = .791 em. Flex-rivissä svg:n alareuna on perusviivalla, ja suhteellinen siirto .791 / 2 − .267
-     laskee sen paikalleen muuttamatta rivin korkeutta. Svg:n oikea reunus (.5 / 27,6) vastaa kursiivi-o:n oikeaa sivuväliä,
-     joten musteet ovat samassa linjassa ilman korjausta. Vähimmäisväli .35 em. Polku tulee
-     android/scripts/tusinasoft-kuvake.js:stä. */
-  .merkki { display: block; flex: none; height: .791em; width: auto; position: relative; top: .129em; margin-left: .35em; margin-right: .06em;
+  /* Nimen perässä Tusinasoftin merkki (savitaulu) ilman kaksoispistettä (käyttäjän päätökset). Otsikko on pisimmän rivinsä
+     levyinen, ja nimirivi levittää merkin oikeaan laitaan: oikea reuna .06 em jatkorivin "kotileipomo" oikean reunan
+     sisäpuolella (margin-right). Svg .771 em (muste .735 em eli 1,02 × Literatan versaali .718), yläreuna .662 em
+     perusviivasta. Flex-rivissä svg:n alareuna on perusviivalla, ja suhteellinen siirto .771 − .662 = .109 em laskee sen
+     paikalleen muuttamatta rivin korkeutta. Vähimmäisväli .35 em. Polku tulee android/scripts/tusinasoft-kuvake.js:stä. */
+  .merkki { display: block; flex: none; height: .771em; width: auto; position: relative; top: .109em; margin-left: .35em; margin-right: .06em;
     fill: currentColor; }
   .lause .r { font-size: .78em; margin-left: 1em; font-style: italic; } /* jatkorivit kursiivilla (käyttäjän päätös) */
   .tavoite { margin: 3rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
