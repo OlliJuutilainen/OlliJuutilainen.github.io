@@ -422,7 +422,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tekijästä tai asiasanasta tusina-radan `hakemisto/korit.js`:ssä). Sivustolistassa fennomania on myös sivustoilla, joilla on piirin
   tekstejä (Gutenberg, Wikisource, Projekt Runeberg, Litteraturbanken; korin viimeisenä, joten se ei ole pääkori), koska Runebergilla
   ei ole omaa verkkoeditiota. Sivuston kori periytyy vain merkinnälle, jolla ei ole omia koreja; näiden sivustojen merkinnöillä on
-  aina. Sama sanasto `LK_EHDOTUS`ssa.
+  aina. *Kansanperinne* (kansanrunous, sadut, tarinat, mytologia ja folkloristiikka, aineisto ja tutkimus) leikkaa alojen poikki
+  kuten fennomania, eikä kumpikaan estä kaikkiruokaisen sivuston pääkoria (`korit.js`:n `POIKKI`); merkinnälle lähteen aiheista myös
+  LoC-luokan rinnalla, joten Gutenbergin mytologiahylly tulee mukaan (käyttäjän päätös: sekoittuminen ei haittaa). Sama sanasto `LK_EHDOTUS`ssa.
 - Asetuskiekon SVG on luin.html:ssä kahdesti (`.ratas`-nappi pinossa, `#ratas-polku` lukijassa): pidä yhtenevinä.
 - `android/luin/` (opas 7.6): Android-kääre *Luin.* (`fi.tusinasaa.luin`). WebView lataa
   `luin.html`:n verkosta; `luin.html` tietää sovelluksesta vain `window.LuinApp`in olemassaolon (`NAPIT_AINA`: sivunkäännön tavat saa
