@@ -8,7 +8,7 @@
 // Osumat sivustoittain: yksi rivi sivustoa kohden (nimi ja määrä), napautus avaa ja sulkee, näytä lisää, ainoa ryhmä auki.
 // Haku-rivi: tekijä mukaan tai pois, asiasana. Supersalmiakki kieli-rivin alla kuten kori (mukaan, pois, ennalleen; myös
 // otsikko-osumat; rivinimien tekstit ja salmiakki oikealle tasattuina; himmeä ilman sertifioituja; selite pelkkää tekstiä; rajaus
-// korien sarakkeessa vain valittuna, pois-tilassa yliviivattuna). Hakukieli: lainausmerkit, OR, NOT ja sulut. Korien nimet (uskonto, Lääkäri & Juristi, yleiset, fennomaanit) ja Problemoksen
+// korien sarakkeessa vain valittuna, pois-tilassa yliviivattuna). Hakukieli: lainausmerkit, OR, NOT ja sulut. Korien nimet (uskonto, Lääkäri & Juristi, yleiset, fennomania) ja Problemoksen
 // alkukieliset otsikot.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -225,23 +225,23 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   t('asiasana mukaan: asiasana näkyy osumassa', o.length > 0 && o.every(x => /asiasana .*Kierkegaard/i.test(x.t)), o.map(x => x.o + ' / ' + x.t).slice(0, 3).join(' | '));
   await page.click('#s-tyhjenna');
   t('tyhjennä nollaa kentät', await page.$$eval('button.kori[data-f="kentta"][data-tila]', l => l.length) === 0);
-  // Korien nimet ja fennomaanit.
-  t('korit: uskonto, Lääkäri & Juristi, yleiset, fennomaanit, luonnontieteet; ei vanhoja', await page.evaluate(() => { const v = [...document.querySelectorAll('button.kori[data-f="aihe"]')].map(b => b.getAttribute('data-v'));
-    return ['uskonto', 'Lääkäri & Juristi', 'yleiset', 'fennomaanit', 'luonnontieteet'].every(x => v.includes(x)) && !v.some(x => /perimmäisyys|jämäkori|kaikkiruokainen|tietosanakirjat|^tiede$|^luonnontiede$|^laki ja lääketiede$|^Lääkärit & Juristit$/.test(x)); }));
+  // Korien nimet ja fennomania.
+  t('korit: uskonto, Lääkäri & Juristi, yleiset, fennomania, luonnontieteet; ei vanhoja', await page.evaluate(() => { const v = [...document.querySelectorAll('button.kori[data-f="aihe"]')].map(b => b.getAttribute('data-v'));
+    return ['uskonto', 'Lääkäri & Juristi', 'yleiset', 'fennomania', 'luonnontieteet'].every(x => v.includes(x)) && !v.some(x => /perimmäisyys|jämäkori|kaikkiruokainen|tietosanakirjat|^tiede$|^luonnontiede$|^laki ja lääketiede$|^Lääkärit & Juristit$/.test(x)); }));
   await nappi('aihe', 'yleiset');
   t('yleiset: Wikipedia ja kaikkiruokaiset', (await page.$$eval('ul.sivustot li:not([hidden])', l => l.map(x => x.textContent))).filter(x => /Wikipedia|Project Gutenberg|Substack|Visuotinė/.test(x)).length >= 5);
   await page.click('#s-tyhjenna');
-  await nappi('aihe', 'fennomaanit');
-  // Fennomaanit (26.11.2026): piirin sivustot ja sivustot, joilla on piirin tekstejä (Runebergin teokset Gutenbergissa,
+  await nappi('aihe', 'fennomania');
+  // Fennomania (26.11.2026): piirin sivustot ja sivustot, joilla on piirin tekstejä (Runebergin teokset Gutenbergissa,
   // Wikisourcessa, Projekt Runebergissa ja Litteraturbankenissa).
   const fenno = await nimet();
-  t('fennomaanit: Snellman, SLS, Avoin Kalevala, SKVR ja neljä sivustoa, joilla on piirin tekstejä', ['J. V. Snellmanin kootut teokset', 'SLS:n digitaaliset editiot',
+  t('fennomania: Snellman, SLS, Avoin Kalevala, SKVR ja neljä sivustoa, joilla on piirin tekstejä', ['J. V. Snellmanin kootut teokset', 'SLS:n digitaaliset editiot',
     'Avoin Kalevala', 'Suomen Kansan Vanhat Runot (SKVR)', 'Project Gutenberg', 'Wikisource', 'Projekt Runeberg', 'Litteraturbanken'].every(n => fenno.includes(n)) && fenno.length === 8, fenno.join(' | '));
   o = await osumat('runeberg');
-  t('runeberg + fennomaanit: Gutenberg, SLS, Wikisource, Projekt Runeberg ja Litteraturbanken', ['Project Gutenberg', 'SLS:n digitaaliset editiot', 'Wikisource',
+  t('runeberg + fennomania: Gutenberg, SLS, Wikisource, Projekt Runeberg ja Litteraturbanken', ['Project Gutenberg', 'SLS:n digitaaliset editiot', 'Wikisource',
     'Projekt Runeberg', 'Litteraturbanken'].every(n => o.some(x => x.s === n)) && o.every(x => x.s !== 'Det Kgl. Biblioteks tekstportal'), [...new Set(o.map(x => x.s))].join(' | '));
   o = await osumat('fänrik ståls');
-  t('fänrik ståls + fennomaanit: alkukielinen Wikisourcessa, Projekt Runebergissa ja Litteraturbankenissa', ['Wikisource', 'Projekt Runeberg', 'Litteraturbanken']
+  t('fänrik ståls + fennomania: alkukielinen Wikisourcessa, Projekt Runebergissa ja Litteraturbankenissa', ['Wikisource', 'Projekt Runeberg', 'Litteraturbanken']
     .every(n => o.some(x => x.s === n && /Fänrik Ståls sägner/i.test(x.o))), o.map(x => x.s + ': ' + x.o).slice(0, 8).join(' | '));
   await page.click('#s-tyhjenna');
   // Hakukieli (käyttäjän päätös: perus-boolean): lainausmerkeissä kokonainen sana tai fraasi, OR sitoo tiukemmin kuin AND,
