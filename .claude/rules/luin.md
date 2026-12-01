@@ -254,6 +254,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   raskain sovitteen leike). Sama muunnin (`akRunko()`) lukee SKS:n Kantelettaren (`/exist/apps/kanteletar`), jonka TEI on erilainen
   (runo `div type=poem`, säenumero `l rend=number`, viite tekstissä): muutos koskee molempia. md.js pudottaa otsikon lopun
   `[^x]`:n välilyönnin jälkeen, joten otsikon merkki liitetään ilman välilyöntiä. Testi `--sarja kal`.
+  Runojen kommentaarit (`div type=commentary`: folkloristiikka, kulttuurihistoria, kirjallisuus; satojen sanojen esseitä) ovat
+  tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
+  laji ja md.js:n ristiviittaus `[otsikko][]`, joka osuu ensimmäiseen samannimiseen otsikkoon: pidä otsikot yksilöllisinä (tarkenteet).
+  Esipuheen numeroidut kommentaarit jäävät alaviitteiksi.
   SKVR (`skvr()`) kulkee samassa muuntimessa ehdolla `o.skvr` (l-rivit kappaleiksi, references-huomautukset, keruutiedot):
   aja sekä `--sarja kal` (leikkeiden pitää pysyä tavulleen ennallaan) että `--sarja skvr --elava` (runoluettelo ja haku piirtyvät
   vasta sivun skriptistä). Yksittäisen runon `ladonta: asiakirja` pitää keruutiedot ja lyhyen runon tekstinä (muuten md.js tekee

@@ -1087,6 +1087,11 @@
   .sidenote { display: none; font-size: .8em; line-height: 1.46; color: var(--huomio); text-indent: 0; text-align: left; }
   .fnnum { font-family: var(--groteski); font-size: .62em; vertical-align: super; line-height: 0; color: var(--ruoste);
     margin-right: .3em; font-variant-numeric: lining-nums; }
+  /* Otsikon alaviite ei peri otsikon kokoa, harvennusta eikä kursiivia (Kalevalan runon nimen viite oli otsikon kokoinen). */
+  #teksti h1 .sidenote, #teksti h2 .sidenote, #teksti h3 .sidenote, #teksti h4 .sidenote, #teksti .sub .sidenote,
+  #teksti h1 .sn-lisaa, #teksti h2 .sn-lisaa, #teksti h3 .sn-lisaa, #teksti h4 .sn-lisaa, #teksti .sub .sn-lisaa {
+    font-size: calc(var(--koko) * .8); letter-spacing: normal; text-transform: none; font-weight: 400; }
+  #teksti h1 .sidenote, #teksti h2 .sidenote, #teksti h3 .sidenote, #teksti h4 .sidenote, #teksti .sub .sidenote { font-style: normal; }
   .fntoggle:checked + .sidenote { display: block; margin: .75em 0; padding: .1em 0 .1em .9em; border-left: 2px solid var(--ruoste); }
   body.reunat .sidenote, body.reunat .fntoggle:checked + .sidenote {
     display: block; float: right; clear: right; width: var(--hl);
@@ -1987,7 +1992,7 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=22b9cea2"></script>
+<script src="luin/md.js?v=ca5df75f"></script>
 <script src="luin/posti.js?v=5dcd9dcd"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>

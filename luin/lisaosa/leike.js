@@ -14816,6 +14816,20 @@
   // Lähdeosion osasto kansiosta (sivun oma murupolku on ohjesivun polku).
   const AK_OSASTO = { runot: 'Runot', esipuheet: 'Esipuheet', artikkelit: 'Artikkelit', liitteet: 'Liitteet', nimiolehdet: 'Nimiölehdet' };
   const AK_MERKKI = /^\s*(?:[*←→↑↓+]|\d{1,3}[a-z]?)\s*$/;
+  // Kommentaarien kirjanpito akRunko():lle (o.komm); koko Kalevalassa yhteinen kaikille runoille.
+  const akKomm = () => ({ lista: [], nimet: new Set(), runoNimet: new Set(), tunnus: new Map(), runoNimi: '' });
+  // Kommentaarit tekstin loppuun: luku Kommentaarit ja kommentaari otsikkonaan (koko Kalevalassa runoittain osioina).
+  function akKommentaarit(K, koko) {
+    if (!K.lista.length) return [];
+    const h = (n, t) => { const e = document.createElement('h' + n); e.textContent = t; return e; };
+    const ulos = [h(2, 'Kommentaarit')];
+    let runo = null;
+    for (const k of K.lista) {
+      if (koko && k.runoNimi !== runo) { runo = k.runoNimi; ulos.push(h(3, runo)); }
+      ulos.push(h(koko ? 4 : 3, k.nimi), ...k.ps);
+    }
+    return ulos;
+  }
   // SKVR:n korostukset (hi rend ja samannimiset TEI:n ulkopuoliset elementit) kuten käyttöliittymä näyttää ne: I kursiivi,
   // H harvennus ja FR kursiivi (Markdownissa kursiivi), KA (kaarella yhdistetyt kirjaimet: tš, oa) lihavointi, SUP ja SUB
   // ylä- ja alaindeksi; VNSUP on säenumero, SMALLCAPS tekstiä.
@@ -14847,6 +14861,20 @@
     if (o.skvr) [...body.getElementsByTagNameNS('*', 'div')].filter(d => d.getAttribute('type') === 'references').forEach(d => [...d.children].forEach(n => {
       if (ln(n) === 'note' && xid(n) && !huom.has('id:' + xid(n))) huom.set('id:' + xid(n), n);
     }));
+    // Kalevalan kommentaarit (div type=commentary): säevälin esseitä, eivät alaviitteitä (kommentaari()).
+    const kommOsa = new Set();
+    if (o.komm) [...body.getElementsByTagNameNS('*', 'div')].filter(d => d.getAttribute('type') === 'commentary')
+      .forEach(d => [...d.children].forEach(n => { if (ln(n) === 'note') kommOsa.add(n); }));
+    const avain = t => t.toLowerCase().replace(/\s+/g, ' ');
+    if (o.komm) {
+      // Runon nimi (Ensimäinen Runo) koko Kalevalan kommentaarien väliotsikoksi ja varatuksi nimeksi.
+      const r = [...body.getElementsByTagNameNS('*', 'div')].find(d => d.getAttribute('type') === 'runo');
+      const p = r && [...r.children].find(c => ln(c) === 'p' && c.getElementsByTagNameNS('*', 'emph').length);
+      const q = p && p.cloneNode(true);
+      if (q) [...q.getElementsByTagNameNS('*', 'label')].forEach(l => { if (AK_MERKKI.test(l.textContent)) l.remove(); });
+      o.komm.runoNimi = q ? rivi(q.textContent).replace(/\.$/, '') : '';
+      if (o.komm.runoNimi) { o.komm.runoNimet.add(avain(o.komm.runoNimi)); o.komm.nimet.add(avain(o.komm.runoNimi)); }
+    }
     const etsi = lab => {
       const i = xid(lab), n = lab.getAttribute('n');
       if (i) for (const k of [i, i.replace(/^[a-z]+-/i, ''), i.replace(/^c(?=litt)/, '')]) if (huom.has('id:' + k)) return huom.get('id:' + k);
@@ -14878,7 +14906,7 @@
       }
       return sis();
     };
-    const huomTeksti = note => {
+    const huomDiv = note => {
       const v = document.createElement('div');
       let p = null;
       const uusi = () => { p = document.createElement('p'); v.appendChild(p); return p; };
@@ -14904,11 +14932,59 @@
         while (x.lastChild && (x.lastChild.nodeName === 'BR' || x.lastChild.nodeType === 3 && !rivi(x.lastChild.nodeValue))) x.lastChild.remove();
         if (!rivi(x.textContent)) x.remove();
       });
-      return muunna(v.innerHTML, 'inlined').trim();
+      return v;
+    };
+    const huomTeksti = note => muunna(huomDiv(note).innerHTML, 'inlined').trim();
+    // Kommentaari (folkloristiikka, kulttuurihistoria, kirjallisuus) on satojen sanojen essee säevälistä: reunushuomiona se
+    // työnsi kaiken syrjään ja avautui palstaa pidemmäksi. Se menee tekstin loppuun Kommentaarit-lukuun (akKommentaarit())
+    // omaksi otsikokseen, ja säkeen viereen jää lyhyt alaviite: laji ja ristiviittaus otsikkoon ([otsikko][]).
+    // Otsikkorivi on lähteessä kappaleen alussa ennen tyhjää riviä (Säkeet 1−10 / Mieleni minun tekevi); ilman sitä säeväli
+    // (Säkeet 543−548 Emäntä …) tai, jos sitäkään ei ole (Painovirhe, oikea muoto: …), huomautus jää alaviitteeksi.
+    const kommentaari = note => {
+      if (!kommOsa.has(note)) return null;
+      const K = o.komm;
+      if (K.tunnus.has(note)) return K.tunnus.get(note);
+      const k = note.cloneNode(true);
+      const lajiEl = [...k.getElementsByTagNameNS('*', 'span')].find(s => /^(folk|ch|litt)$/.test(s.getAttribute('rend') || ''));
+      const laji = lajiEl ? rivi(lajiEl.textContent) : '';
+      if (lajiEl) lajiEl.remove();
+      const ps = [...huomDiv(k).children];
+      if (!ps.length) return null;
+      let ots = '';
+      if (ps.length > 1 && rivi(ps[0].textContent).length <= 200) ots = rivi(ps.shift().textContent);
+      else {
+        const w = document.createTreeWalker(ps[0], NodeFilter.SHOW_TEXT), x = w.nextNode();
+        const m = x && /^\s*((?:Säkeet|Säe|Runo)\s+\d+(?:\s*[–−-]\s*\d+)?)\s+/.exec(x.nodeValue);
+        if (!m) return null;
+        ots = m[1];
+        x.nodeValue = x.nodeValue.slice(m[0].length).replace(/^\p{Ll}/u, c => c.toUpperCase());
+      }
+      if (/^\d+\.?$/.test(ots)) return null;
+      // Säeväli ilman sanaa (463–498 / …), viiva ajatusviivaksi, erotin kaksoispisteeksi, otsikon loppupiste pois.
+      ots = ots.replace(/^(\d+\s*[–−-]\s*\d+)(?=\s*\/)/, 'Säkeet $1').replace(/(\d)\s*[–−-]\s*(\d)/g, '$1–$2')
+        .replace(/\s*\/\s*/, ': ').replace(/([^.])\.$/, '$1');
+      // Ristiviittaus osuu ensimmäiseen samannimiseen otsikkoon: runon nimen kanssa samanniminen (Kolmas Runo) on johdanto,
+      // ja toistuva nimi (Johdantokommentaari, sama säeväli kahdessa lajissa) saa tarkenteen.
+      if (K.runoNimet.has(avain(ots))) ots = 'Johdanto';
+      let nimi = ots;
+      if (K.nimet.has(avain(nimi))) nimi = ots + ' (' + (o.koko && o.runo ? o.runo + '. runo' : laji || '2') + ')';
+      for (let i = 2; K.nimet.has(avain(nimi)); i++) nimi = ots + ' (' + (o.koko && o.runo ? o.runo + '. runo, ' : '') + i + ')';
+      K.nimet.add(avain(nimi));
+      if (laji && ps[0]) {
+        const e = document.createElement('em'); e.textContent = laji.charAt(0).toUpperCase() + laji.slice(1) + '.';
+        ps[0].prepend(e, ' ');
+      }
+      K.lista.push({ nimi, ps, runoNimi: K.runoNimi });
+      const tunnus = o.etu + (++o.laskuri.n);
+      const md = muunna('<p>' + nimi.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) + '</p>', 'inlined').trim();
+      o.maar.push(maaritelma(tunnus, (laji ? '*' + laji + '* · ' : '') + '[' + md + '][]'));
+      K.tunnus.set(note, tunnus);
+      return tunnus;
     };
     // Alaviitteet: sama huomautus samalla tunnuksella (sananselitys voi toistua).
     const tunnukset = new Map();
     const viite = (note, etuteksti = '') => {
+      if (!etuteksti) { const kt = kommentaari(note); if (kt) return kt; }
       if (!etuteksti && tunnukset.has(note)) return tunnukset.get(note);
       const t = huomTeksti(o.skvr ? skViite(note) : note);
       if (!t) return '';
@@ -15296,14 +15372,15 @@
       const polut = [...new Set([...document.querySelectorAll('a[href*="/runot/runo_"]')].map(a => (/\/(runot\/runo_\d+\.xml)$/.exec(a.pathname) || [])[1]).filter(Boolean))]
         .slice(0, AK_RUNOT);
       if (polut.length < 2) return null;
-      const el = document.createElement('div');
+      const el = document.createElement('div'), komm = akKomm();
       let vastuu = [], kohtia = 0;
       for (const p of polut) {
         const X = await psXml(api(p));
-        const R = X && akRunko(X, { etu: 'k' + (/(\d+)\.xml$/.exec(p)[1] | 0) + 'v', laskuri, maar, koko: true, runo: String(/(\d+)\.xml$/.exec(p)[1] | 0) });
+        const R = X && akRunko(X, { etu: 'k' + (/(\d+)\.xml$/.exec(p)[1] | 0) + 'v', laskuri, maar, koko: true, runo: String(/(\d+)\.xml$/.exec(p)[1] | 0), komm });
         if (!R || !R.runoja) return null;
         el.append(...R.el.childNodes); kohtia += R.kohtia; vastuu = vastuu.concat(R.vastuu);
       }
+      el.append(...akKommentaarit(komm, true));
       if (kkSanoja(el) < 100) return null;
       return { html: irrota([el]).innerHTML, otsikko: 'Kalevala', tekija: 'Elias Lönnrot', tyyppi: 'kaunokirjallinen', julkaistu: '1849',
         toimittaja: kkLuettelo([...new Set(vastuu)]), sivusto: AK_NIMI, kustantaja: 'Suomalaisen Kirjallisuuden Seura', paikka: 'Helsinki',
@@ -15311,9 +15388,11 @@
     }
     const polku = pd ? pd.getAttribute('path') : (new RegExp('^' + juuri.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '/(.+\\.xml)$').exec(decodeURIComponent(location.pathname)) || [])[1];
     if (!polku) return null;
-    const X = await psXml(api(polku));
-    const R = X && akRunko(X, { etu: 'ak', laskuri, maar, koko: false, runo: '' });
+    // Kommentaarit lukuun vain runoissa: esipuheen numeroidut kommentaarit (1., 2.) ovat proosan loppuviitteitä.
+    const X = await psXml(api(polku)), komm = /^runot\//.test(polku) ? akKomm() : null;
+    const R = X && akRunko(X, { etu: 'ak', laskuri, maar, koko: false, runo: '', komm });
     if (!R || kkSanoja(R.el) < 30) return null;
+    if (komm) R.el.append(...akKommentaarit(komm, false));
     const runo = R.runoja > 0, nimi = R.editio || AK_NIMI;
     // Teoksen nimi otsikossa (Kanteletar taikka …) ei toistu teoksena.
     const teos = R.artikkeli || new RegExp('^' + TEOS + '([\\s.,:]|$)').test(R.otsikko) ? '' : TEOS;
