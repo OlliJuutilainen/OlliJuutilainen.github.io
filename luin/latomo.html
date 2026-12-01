@@ -112,6 +112,9 @@
   /* Ehdollinen lisä (annotaatiot): sisennetty ja himmeä, ehtolause edessä, ja kytkin kehystettynä ja isommalla
      salmiakilla, jotta sen tunnistaa napiksi eikä luettelomerkiksi. */
   /* Pinosta (käyttäjän pyyntö 15.11.2026): tietojen säätö tai uusi laitos pinon tekstistä. Ei ruostetta: ei napautettava. */
+  .hae { margin: 0 0 4px; }
+  .hae .otsake { margin-top: 0; }
+  .hae button { flex: 0 0 auto; }
   .pinosta { margin: 30px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--viiva); }
   .pinosta .otsake { margin: 0 0 4px; }
   .pinosta-nimi { margin: 0; font-style: italic; font-size: 1.06rem; line-height: 1.35; overflow-wrap: anywhere; }
@@ -264,7 +267,7 @@
   <h1>Latomo</h1>
   <p class="johdanto">Latoo Markdown-tekstin lukimeen helposti luettavaksi, seurattavaksi ja merkittäväksi. Kaikki
     tapahtuu tässä selaimessa; mitään ei lähetetä verkkoon, ellet käytä postihuilua toiseen laitteeseen lähettämiseen
-    (ks. alempana) tai avaa tekstiä lukemistosta (silloin sivun osoite kulkee Tusinasoftin välityspalvelimen kautta). <a href="latomo-ohje.html">Pitkä ohje</a>.</p>
+    (ks. alempana) tai hae sivua verkosta tai lukemistosta (silloin sivun osoite kulkee Tusinasoftin välityspalvelimen kautta). <a href="latomo-ohje.html">Pitkä ohje</a>.</p>
   <!-- Mikä on Markdown (käyttäjän pyyntö 12.11.2026): oma teksti lukimessa, ei ponnahdus; uusi välilehti, jotta Latomo jää auki. -->
   <p class="mika-md"><a href="../luin.html#u=luin/mika-on-markdown.md" target="_blank" rel="noopener"><span class="mika-md-nimi">Mikä on Markdown</span>
     <span class="mika-md-avaa">(avaa lukimeen uudessa välilehdessä)</span></a></p>
@@ -282,6 +285,13 @@
       näy edes Ollille, jos suoraa jakolinkkiä ei anneta].</p>
   </div>
 
+  <!-- Verkkosivulta: sama nouto kuin lukemiston osumalla (nouto.js, välityspalvelin vain luettelon palvelimille). Leike tulee
+       tekstikenttään kuten tiedosto; epäonnistuessa kehotus avata sivu itse ja poimia se lisäosalla. -->
+  <div class="hae" id="hae-rivi">
+    <label class="otsake" for="hae-osoite">Verkkosivulta</label>
+    <div class="syote"><input id="hae-osoite" type="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://… (artikkelin osoite)"><button type="button" id="hae">Hae</button></div>
+    <p class="pieni" id="hae-tila" aria-live="polite">Hakee ja leikkaa sivun kuten lisäosa. Toimii lukemiston otsikkohaun sivustoilla; muut sivut poimitaan lukimeen-lisäosalla.</p>
+  </div>
   <!-- Pinosta (käyttäjän pyyntö 15.11.2026): Luinin pinovalikon Muuta metatietoja (#tiedot=<id>) ja Uusi laitos
        Latomossa (#laitos=<id>). Tekstit kirjoittaa pinoon(). -->
   <section class="pinosta" id="pinosta" hidden>
@@ -1777,6 +1787,38 @@
      nouto.js hakee sivun välityspalvelimen kautta ja leikkaa sen lisäosan leikkurilla; leike tulee tekstikenttään ja sarja
      #sarjaan kuten lisäosan Poimi lukimeen, ja teksti viedään lukimeen (vieLukimeen). Kehyksessä tulos kerrotaan lukimelle
      viestinä { luinNouto: { ok, syy, u } }; näkyvänä epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
+  var noutoLadattu = null;
+  function lataaNouto() {
+    if (window.LuinNouto) return Promise.resolve();
+    if (noutoLadattu) return noutoLadattu;
+    noutoLadattu = new Promise(function (ok, ei) {
+      var sk = document.createElement('script');
+      sk.src = 'nouto.js?v=5a413743'; sk.onload = ok; sk.onerror = function () { noutoLadattu = null; sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
+      document.head.appendChild(sk);
+    });
+    return noutoLadattu;
+  }
+  // Hakee ja leikkaa sivun; palauttaa leikkurin tuloksen tai heittää syyn.
+  function leikkaaSivu(u) {
+    return lataaNouto().then(function () { return LuinNouto.leikkaa(u); }).then(function (r) {
+      if (!r || !r.koko) throw new Error('sivulta ei löytynyt leikattavaa tekstiä');
+      return r;
+    });
+  }
+  function sarjaan(r) {
+    if (r.sarja && r.sarja.length > 1) {
+      $('#sarja').value = JSON.stringify(r.sarja.slice(1).map(function (x) { return x.md; }));
+      $('#sarja').dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+  // Epäonnistuneen haun ohje: syy, linkki sivulle ja kehotus poimia se itse.
+  function eiOnnistunut(t, e, u) {
+    t.textContent = 'Ei onnistunut: ' + (e && e.message || 'tuntematon virhe') + '. ';
+    var a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Avaa sivu';
+    t.appendChild(a);
+    t.appendChild(document.createTextNode(' itse (uudessa välilehdessä) ja poimi se lukimeen-lisäosalla, tai kopioi teksti alla olevaan kenttään.'));
+  }
   function nouda() {
     var m = /^#nouda=(.+)$/.exec(location.hash);
     if (!m) return;
@@ -1790,32 +1832,45 @@
     $('#nouto').hidden = false;
     $('#nouto-nimi').textContent = nayta;
     $('#nouto-tila').textContent = 'Haetaan ja leikataan…';
-    var ladattu = window.LuinNouto ? Promise.resolve() : new Promise(function (ok, ei) {
-      var sk = document.createElement('script');
-      sk.src = 'nouto.js?v=5a413743'; sk.onload = ok; sk.onerror = function () { ei(new Error('noutoa ei saatu ladattua')); };
-      document.head.appendChild(sk);
-    });
-    ladattu.then(function () { return LuinNouto.leikkaa(u); }).then(function (r) {
-      if (!r || !r.koko) throw new Error('sivulta ei löytynyt leikattavaa tekstiä');
+    leikkaaSivu(u).then(function (r) {
       $('#nouto-tila').textContent = 'Leikattu. Viedään lukimeen…';
       md.value = r.koko;
       md.dispatchEvent(new Event('input', { bubbles: true }));
-      if (r.sarja && r.sarja.length > 1) {
-        $('#sarja').value = JSON.stringify(r.sarja.slice(1).map(function (x) { return x.md; }));
-        $('#sarja').dispatchEvent(new Event('input', { bubbles: true }));
-      }
+      sarjaan(r);
       if (kehys) vieLukimeen(function () { kerro({ ok: true, u: u }); }, function (syy) { kerro({ ok: false, syy: syy, u: u }); });
       else vieLukimeen();
     }).catch(function (e) {
       if (kehys) { kerro({ ok: false, syy: e && e.message || 'tuntematon virhe', u: u }); return; }
-      var t = $('#nouto-tila');
-      t.textContent = 'Ei onnistunut: ' + (e && e.message || 'tuntematon virhe') + '. ';
-      var a = document.createElement('a');
-      a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Avaa sivu';
-      t.appendChild(a);
-      t.appendChild(document.createTextNode(' (uudessa välilehdessä); lukimeen-lisäosalla tai kopioimalla tekstin tänne se tulee lukimeen.'));
+      eiOnnistunut($('#nouto-tila'), e, u);
     });
   }
+
+  // Verkkosivulta (Hae): leike tekstikenttään kuten tiedosto (korvaa kentän), ei suoraan lukimeen: latomossa ollaan tarkistamassa.
+  var HAE_OHJE = $('#hae-tila').textContent;
+  function hae() {
+    var t = $('#hae-tila'), nappi = $('#hae'), raaka = $('#hae-osoite').value.trim(), u = '';
+    if (!raaka) { t.textContent = HAE_OHJE; $('#hae-osoite').focus(); return; }
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(raaka)) raaka = 'https://' + raaka;
+    try { u = new URL(raaka).href; } catch (e) { u = ''; }
+    if (!/^https?:/.test(u)) { t.textContent = 'Osoite ei kelpaa: anna verkkosivun osoite (https://…).'; return; }
+    nappi.disabled = true;
+    t.textContent = 'Haetaan ja leikataan…';
+    leikkaaSivu(u).then(function (r) {
+      pinostaPois();
+      alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
+      md.value = r.koko; osoite.value = '';
+      $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+      md.dispatchEvent(new Event('input', { bubbles: true }));
+      if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
+      sarjaan(r);
+      var n = r.sarja && r.sarja.length > 1 ? r.sarja.length : 0;
+      t.textContent = 'Leikattu tekstikenttään' + (n ? ' (' + n + ' tekstiä)' : '') + '. Tarkista ja avaa lukimessa.';
+    }).catch(function (e) {
+      eiOnnistunut(t, e, u);
+    }).then(function () { nappi.disabled = false; });
+  }
+  $('#hae').addEventListener('click', hae);
+  $('#hae-osoite').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); hae(); } });
   nouda();
 
   // Testien koukku: tila ja tulos.
