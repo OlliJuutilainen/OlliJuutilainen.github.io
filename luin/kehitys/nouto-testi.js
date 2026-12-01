@@ -8,6 +8,7 @@
 //    workerin kautta (sovitteeton, windows-1252, alaviite toisella sivulla) Latomolla näkymättömässä kehyksessä ja avaa sen
 //    lukimessa: pääikkuna ei käy Latomossa, eikä yksikään pyyntö mene sivustolle suoraan. Luettelon ulkopuolinen osoite jättää
 //    pinoon syyn ja linkin sivulle; samoin suoraan avattu latomo.html#nouda= Latomoon.
+// 4. Latomon Hae: osoitteesta leike tekstikenttään samalla noudolla; epäonnistuessa syy, linkki ja kehotus lisäosaan.
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
 const JUURI = path.resolve(__dirname, '../..');
@@ -226,6 +227,40 @@ globalThis.fetch = async (u, o) => {
   await s.waitForFunction(() => /Ei onnistunut/.test(document.querySelector('#nouto-tila').textContent), null, { timeout: 15000 }).catch(() => {});
   const lv = await s.evaluate(() => ({ t: document.querySelector('#nouto-tila').textContent, nakyy: !document.querySelector('#nouto').hidden }));
   tulos('nouto: suoraan avattu Latomo näyttää syyn', lv.nakyy && /lukemiston luettelossa/.test(lv.t), JSON.stringify(lv));
+
+  // Latomon Hae: leike tekstikenttään (Latomosta ei lähdetä), virheestä syy, linkki sivulle ja kehotus lisäosaan.
+  kaynnit.length = 0;
+  await s.goto(OSOITE + 'luin/latomo.html');
+  const vanhaMd = 'Vanha teksti, joka jää, jos haku ei onnistu.';
+  await s.fill('#md', vanhaMd);
+  await s.fill('#hae-osoite', 'https://example.com/artikkeli');
+  await s.click('#hae');
+  await s.waitForFunction(() => /Ei onnistunut/.test(document.querySelector('#hae-tila').textContent), null, { timeout: 15000 }).catch(() => {});
+  const hv = await s.evaluate(() => ({ t: document.querySelector('#hae-tila').textContent, a: (document.querySelector('#hae-tila a') || {}).href,
+    md: document.querySelector('#md').value, nappi: !document.querySelector('#hae').disabled }));
+  tulos('latomo: Hae luettelon ulkopuolelta: syy, linkki ja kehotus lisäosaan, teksti ennallaan', /^Ei onnistunut: sivusto ei ole lukemiston luettelossa\. Avaa sivu itse .*lukimeen-lisäosalla/.test(hv.t) &&
+    hv.a === 'https://example.com/artikkeli' && hv.md === vanhaMd && hv.nappi, JSON.stringify(hv));
+  await s.fill('#hae-osoite', 'ftp://kirjasto.example.org/x');
+  await s.press('#hae-osoite', 'Enter');
+  const kelvoton = await s.evaluate(() => document.querySelector('#hae-tila').textContent);
+  tulos('latomo: Hae torjuu muun kuin verkko-osoitteen', /^Osoite ei kelpaa/.test(kelvoton), kelvoton);
+  await s.fill('#hae-osoite', 'kirjasto.example.org/testi/teesit.htm');
+  await s.press('#hae-osoite', 'Enter');
+  await s.waitForFunction(() => /Leikattu/.test(document.querySelector('#hae-tila').textContent), null, { timeout: 30000 }).catch(() => {});
+  const ht = await s.evaluate(() => ({ t: document.querySelector('#hae-tila').textContent, md: document.querySelector('#md').value,
+    sarja: document.querySelector('#sarja').value, url: location.pathname, nouto: !document.querySelector('#nouto').hidden }));
+  tulos('latomo: Hae leikkaa sivun tekstikenttään (https:// lisätään, Latomosta ei lähdetä)', /^Leikattu tekstikenttään\./.test(ht.t) &&
+    /^---\n[\s\S]*leikattu:/.test(ht.md) && /Ensimmäinen teesi/.test(ht.md) && /\[\^viite-1\]:/.test(ht.md) && !ht.sarja &&
+    /latomo\.html$/.test(ht.url) && !ht.nouto && !kaynnit.some(u => /luin\.html/.test(u)), JSON.stringify(Object.assign({}, ht, { md: ht.md.slice(0, 160) })));
+  await s.click('#avaa');
+  await s.waitForFunction(() => /#id=/.test(location.hash), null, { timeout: 20000 }).catch(() => {});
+  const avattu = await s.evaluate(async () => {
+    const l = JSON.parse(localStorage.getItem('luin-lista') || '[]');
+    return { url: location.pathname + location.hash, nimet: l.map(e => e.title) };
+  });
+  tulos('latomo: haettu teksti aukeaa lukimessa', /luin\.html#id=/.test(avattu.url) && avattu.nimet.filter(n => n === 'Teesit Feuerbachista').length >= 1,
+    JSON.stringify(avattu));
+  tulos('latomo: Hae ei pyydä sivustoa suoraan', !suorat.some(u => /kirjasto\.example|example\.com/.test(u)), suorat.join(' '));
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await b.close(); palvelin.close();

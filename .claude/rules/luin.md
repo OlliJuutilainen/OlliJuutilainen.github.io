@@ -411,7 +411,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (`LuinNouto`); **älä naamioi sitä selaimeksi**: torjuva sivusto jää noudon ulkopuolelle. `EI_NOUTOA` ja `EI_NOUTOA_OSOITE`
   (sivustot.html): skriptistä syntyvä teksti (Finlex) ja torjuvat sivustot ilman linkkiä. Linkki (käyttäjän päätös): pienet
   harvennetut versaalit ilman alleviivausta, ei nappia; hajurako on välilyönnin `word-spacing` (`.lk-vali`), ei marginaali, jotta
-  rivittynyt linkki ei sisenny. Testi `nouto-testi.js`.
+  rivittynyt linkki ei sisenny. Latomon *Verkkosivulta*-kenttä (`hae()`, käyttäjän pyyntö) käyttää samaa noutoa (`leikkaaSivu()`), mutta
+  leike jää tekstikenttään eikä mene suoraan lukimeen; virheestä syy, linkki sivulle ja kehotus poimia lisäosalla. Testi `nouto-testi.js`.
 - **Laji *kaunokirjallinen*** on pääkorina vain sivustoilla, joiden tekstit ovat enimmäkseen kaunokirjallisuutta (Standard Ebooks,
   Folger, Faded Page, Folktexts, Gutenberg-DE, TextGrid, Litteraturbanken, Avoin Kalevala, SKVR, Henrik Ibsens skrifter, Kalliope, Журнальный зал); kaikkiruokaisilla ja sekakirjastoilla
   (Gutenberg, Wikisource, Projekt Runeberg, Perseus …) se on toisena, jotta pois-valinta ei karsi niitä.
