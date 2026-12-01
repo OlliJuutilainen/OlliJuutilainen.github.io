@@ -275,8 +275,9 @@
               } else if (!ctx.linkissa) {
                 var avain = norm(lab2 || teksti), ld = refs.link && refs.link[avain];
                 if (ld) { ld.kaytetty = true; linkki(ld.href, teksti); i = le + 1; continue; }
-                // Ristiviittaus otsikkoon: [Otsikko][] tai [teksti][Otsikko tai nimiö]; ratkaistaan lopuksi.
-                if (refs.xref) { flush(); out += '<a href="#' + XREF + esc(avain) + XREF + refs.xref() + '">' + linkinTeksti(teksti) + '</a>'; i = le + 1; continue; }
+                // Ristiviittaus otsikkoon: [Otsikko][] tai [teksti][Otsikko tai nimiö]; ratkaistaan lopuksi. Otsikon nimi on
+                // plain()-tekstiä, joten avaimesta pois Markdownin kenoviivat ([Säe 1: Vaka vanha Väinämöinen\*][]).
+                if (refs.xref) { flush(); out += '<a href="#' + XREF + esc(avain.replace(/\\([!-\/:-@\[-`{-~])/g, '$1')) + XREF + refs.xref() + '">' + linkinTeksti(teksti) + '</a>'; i = le + 1; continue; }
               }
             }
           }

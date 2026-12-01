@@ -1087,12 +1087,21 @@
   .sidenote { display: none; font-size: .8em; line-height: 1.46; color: var(--huomio); text-indent: 0; text-align: left; }
   .fnnum { font-family: var(--groteski); font-size: .62em; vertical-align: super; line-height: 0; color: var(--ruoste);
     margin-right: .3em; font-variant-numeric: lining-nums; }
+  /* Otsikon alaviite ei peri otsikon kokoa, harvennusta eikä kursiivia (Kalevalan runon nimen viite oli otsikon kokoinen). */
+  #teksti h1 .sidenote, #teksti h2 .sidenote, #teksti h3 .sidenote, #teksti h4 .sidenote, #teksti .sub .sidenote,
+  #teksti h1 .sn-lisaa, #teksti h2 .sn-lisaa, #teksti h3 .sn-lisaa, #teksti h4 .sn-lisaa, #teksti .sub .sn-lisaa {
+    font-size: calc(var(--koko) * .8); letter-spacing: normal; text-transform: none; font-weight: 400; }
+  #teksti h1 .sidenote, #teksti h2 .sidenote, #teksti h3 .sidenote, #teksti h4 .sidenote, #teksti .sub .sidenote { font-style: normal; }
   .fntoggle:checked + .sidenote { display: block; margin: .75em 0; padding: .1em 0 .1em .9em; border-left: 2px solid var(--ruoste); }
   body.reunat .sidenote, body.reunat .fntoggle:checked + .sidenote {
     display: block; float: right; clear: right; width: var(--hl);
     margin: .25em calc((var(--hl) + var(--hv)) * -1) 1.1em 0;
     padding: 0 0 0 .85em; border: 0; text-indent: -.85em; }
+  /* Reunuksen viitenumero pysyy ruosteena (käyttäjän päätös): teksti on kokonaan reunuksessa tai kokonaan ponnahduksina
+     (sovitaHuomiot()), joten tila näkyy reunuksesta, ja ruoste yhdistää numeron huomioon. Harmaa sekoittuisi kohtanumeroihin. */
   body.reunat .fnref { cursor: default; }
+  body.reunat .sidenote.kaukana, body.reunat .fntoggle:checked + .sidenote.kaukana { display: none; }
+  body.reunat .fnref.kaukana { cursor: pointer; }
   /* Pitkä reunushuomio, joka työntäisi seuraavan huomion kauas viitenumerostaan, katkaistaan rivin rajalta, ja sen alle
      tulee lisää…-nappi (sovitaHuomiot(), käyttäjän pyyntö 12.11.2026). Nappi on oma kellukkeensa heti huomion perässä:
      huomion sisältö ei muutu (ponnahdus, haku ja kohdat lukevat sitä), eikä napissa ole tekstisolmua (lohkon kohdat). */
@@ -1987,7 +1996,7 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=22b9cea2"></script>
+<script src="luin/md.js?v=ca5df75f"></script>
 <script src="luin/posti.js?v=5dcd9dcd"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
@@ -5676,6 +5685,7 @@
     if (nro) nro.remove();
     naytaPop(fn.getBoundingClientRect(), '<span class="nro">' + esc(fn.textContent) + '</span>' + sis.innerHTML, 'viite', null);
     pop.dataset.n = fn.textContent;
+    pop._viiteAuki = Date.now();
     return true;
   }
   pop.addEventListener('mousedown', function (e) { if (!e.target.closest('textarea, input')) e.preventDefault(); });
@@ -5708,7 +5718,10 @@
     }
     // Pelkät kahvat (sukkela alleviivaus) lähtevät muualle napautuksesta, ja napautus toimii muuten tavalliseen tapaan.
     if (pop.hidden && kahvaH && !e.target.closest('#kahvat, mark.ali')) piilotaKahvat();
-    if (pop.hidden || pop.contains(e.target) || e.target.closest('button.jako, svg.merkitty, mark.ali, .km, .kirm, .fnref, #kahvat')) return;
+    // Viitenumero on avaaja vain, kun se avaa ponnahduksen (sivutettuna tai kaukainen reunushuomio); muuten se vain sulkee.
+    var fnA = e.target.closest('.fnref');
+    if (pop.hidden || pop.contains(e.target) || e.target.closest('button.jako, svg.merkitty, mark.ali, .km, .kirm, #kahvat')
+      || fnA && (aset.sivutus === 'sivut' || fnA.classList.contains('kaukana'))) return;
     suljePop();
     nielaise(e);
   }, true);
@@ -6820,40 +6833,69 @@
      vähintään SN_MIN, ja katkaisun pitää piilottaa ainakin kaksi riviä. Viimeistä huomiota ei katkaista (ei ketään
      työnnettävää). Kellukkeet simuloidaan yhdellä mittauksella: huomion yläreuna on max(viitenumero + d, edellisen loppu
      + marginaalit), missä d on pienin mitattu huomion ja viitenumeron väli (työntämätön huomio). lisää… avaa huomion
-     kokonaan (nyt.snAuki, tekstikohtainen) ja vähemmän katkaisee sen uudelleen. Vain body.reunat; muualla mitään ei katkaista. */
-  var SN_MIN = 6, SN_VARA = 2;
+     kokonaan (nyt.snAuki, tekstikohtainen) ja vähemmän katkaisee sen uudelleen. Vain body.reunat; muualla mitään ei katkaista.
+     Ponnahdusteksti (käyttäjän linjaus 1.12.2026, Kalevala: huomio lähes joka säkeessä, pino kaksi kertaa runoa pidempi): kun
+     tekstissä on huomio, joka on yli SN_PITKA leipätekstin rivin korkuinen, tai vähintään SN_OSUUS huomioista jäisi katkaistunakin
+     yli SN_KAUKANA riviä viitenumeronsa alle, mikään huomio ei tule reunukseen (.kaukana), vaan jokaisen numeron napautus avaa sen
+     ponnahdukseen kuten sivutettuna. Selkeyden vuoksi kaikki tai ei mitään: osa reunuksessa ja osa ponnahduksessa jäi sattuman
+     varaan (myöhässä pinossa oleva joutui ponnahdukseen). Päätös lasketaan katkaistuin korkeuksin, jottei lisää… vaihda tilaa.
+     Ponnahdus sulkeutuu napautuksesta mihin tahansa, Escistä ja vierityksestä. Mitattu (1610 × 1100, ilman ponnahduksia, yli
+     12 riviä ajautuvat): Kalevala 98 %, Jeppe 99 %, Flat Earth 93 %, Ibsenin kirje 61 %, Et dukkehjem 33 %, Litteä Maa 30 %;
+     Age of Enlightenment 12 %, Collettin kirje 3 %, Kanteletar ja tutkielma 0 % (pisin viite 55 huomion riviä, alle SN_PITKA). */
+  var SN_MIN = 6, SN_VARA = 2, SN_KAUKANA = 12, SN_OSUUS = .2, SN_PITKA = 50;
+  function snNumero(s) { var f = s.previousElementSibling && s.previousElementSibling.previousElementSibling; return f && f.classList.contains('fnref') ? f : null; }
   function sovitaHuomiot() {
     var sns = $$('.sidenote', art);
-    sns.forEach(function (s) { if (s.classList.contains('pitka')) { s.classList.remove('pitka', 'katkaistu'); s.style.maxHeight = ''; } });
+    sns.forEach(function (s) {
+      if (s.classList.contains('pitka')) { s.classList.remove('pitka', 'katkaistu'); s.style.maxHeight = ''; }
+      if (s.classList.contains('kaukana')) { s.classList.remove('kaukana'); var f = snNumero(s); if (f) f.classList.remove('kaukana'); }
+    });
     $$('.sn-lisaa', art).forEach(function (b) { b.parentNode.removeChild(b); });
     if (!document.body.classList.contains('reunat') || sns.length < 2) return;
     var auki = nyt.snAuki || (nyt.snAuki = {});
+    // Mitat huomiokohtaisesti: otsikkolohkon tai lainauksen huomio on eri kokoinen kuin leipätekstin (Holbergin Jeppe: ensimmäisen
+    // huomion mitoilla virhe kertyi koko tekstin matkalta, ja kaukaisen kynnyksen alle jääneet ajautuivat 34 riviä).
     var m = sns.map(function (s) {
-      var f = s.previousElementSibling && s.previousElementSibling.previousElementSibling, r = s.getBoundingClientRect();
-      return f && f.classList.contains('fnref') && r.height ? { s: s, a: f.getBoundingClientRect().top, t: r.top, h: r.height } : null;
+      var f = snNumero(s), r = s.getBoundingClientRect();
+      if (!f || !r.height) return null;
+      var cs = getComputedStyle(s), fs = parseFloat(cs.fontSize);
+      return { s: s, f: f, a: f.getBoundingClientRect().top, t: r.top, h: r.height, lh: parseFloat(cs.lineHeight) || 1.46 * fs,
+        mt: parseFloat(cs.marginTop), mb: parseFloat(cs.marginBottom), napinK: (parseFloat(cs.lineHeight) || 1.46 * fs) + .1 * fs };
     }).filter(Boolean);
     if (m.length < 2) return;
-    var cs = getComputedStyle(m[0].s), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || 1.46 * fs;
-    var G = parseFloat(cs.marginTop) + parseFloat(cs.marginBottom), napinK = lh + .1 * fs;
-    var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity;
+    var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity, edMb = 0;
+    var leipaRivi = parseFloat(getComputedStyle(art).lineHeight) || 26, kaukaa = 0, pitka = false;
+    // Päätöksen simulaatio katkaistuin korkeuksin (auki-tilasta riippumatta); näkyvä asettelu samalla.
+    var loppuP = -Infinity, edMbP = 0;
     m.forEach(function (x, i) {
-      var yla = Math.max(x.a + d, loppu + G), h = x.h, seur = m[i + 1];
+      var yla = Math.max(x.a + d, loppu + edMb + x.mt), ylaP = Math.max(x.a + d, loppuP + edMbP + x.mt), h = x.h, hP = x.h, seur = m[i + 1];
+      if (x.h > SN_PITKA * leipaRivi) pitka = true;
+      if (ylaP - (x.a + d) > SN_KAUKANA * leipaRivi) kaukaa++;
       if (seur) {
-        var tilaa = seur.a + d - G - yla, rivit = Math.round(x.h / lh);
-        if (h > tilaa + SN_VARA * lh) {
-          var k = Math.max(SN_MIN, Math.floor((tilaa - napinK) / lh));
-          if (k <= rivit - 2) { x.k = k; h = (auki[x.s.dataset.n] ? x.h : k * lh) + napinK; }
+        var tilaa = seur.a + d - seur.mt - x.mb - yla, rivit = Math.round(x.h / x.lh);
+        if (h > tilaa + SN_VARA * x.lh) {
+          var k = Math.max(SN_MIN, Math.floor((tilaa - x.napinK) / x.lh));
+          if (k <= rivit - 2) { x.k = k; h = (auki[x.s.dataset.n] ? x.h : k * x.lh) + x.napinK; }
+        }
+        var tilaaP = seur.a + d - seur.mt - x.mb - ylaP;
+        if (hP > tilaaP + SN_VARA * x.lh) {
+          var kP = Math.max(SN_MIN, Math.floor((tilaaP - x.napinK) / x.lh));
+          if (kP <= rivit - 2) hP = kP * x.lh + x.napinK;
         }
       }
-      loppu = yla + h;
+      loppu = yla + h; edMb = x.mb; loppuP = ylaP + hP; edMbP = x.mb;
     });
+    if (pitka || kaukaa >= SN_OSUUS * m.length) {
+      m.forEach(function (x) { x.s.classList.add('kaukana'); x.f.classList.add('kaukana'); });
+      return;
+    }
     m.forEach(function (x) {
       if (!x.k) return;
       var n = x.s.dataset.n, b = document.createElement('button');
       b.type = 'button'; b.className = 'sn-lisaa luin-ui' + (auki[n] ? ' auki' : ''); b.dataset.n = n;
       b.setAttribute('aria-label', auki[n] ? 'vähemmän' : 'lisää');
       x.s.classList.add('pitka');
-      if (!auki[n]) { x.s.classList.add('katkaistu'); x.s.style.maxHeight = Math.round(x.k * lh) + 'px'; }
+      if (!auki[n]) { x.s.classList.add('katkaistu'); x.s.style.maxHeight = Math.round(x.k * x.lh) + 'px'; }
       x.s.parentNode.insertBefore(b, x.s.nextSibling);
     });
   }
@@ -7079,6 +7121,9 @@
   // Vieritys ei avaa eikä sulje mobiilin palkkeja (käyttäjän päätös 22.10.2026; hetken yli 48 px:n vieritys sulki ne).
   var vierAjastin = 0;
   window.addEventListener('scroll', function () {
+    // Viiteponnahdus (kaukainen reunushuomio) sulkeutuu vierittäessä: se on viitenumeron kohdalla, joka vierii pois.
+    // Hyppy ennen avausta (haun osuma) vierittää vielä hetken: avauksen jälkeinen 400 ms ei sulje.
+    if (!pop.hidden && pop.classList.contains('viite') && aset.sivutus !== 'sivut' && Date.now() - (pop._viiteAuki || 0) > 400) suljePop();
     if (!nyt || aset.sivutus === 'sivut' || vierAjastin) return;
     vierAjastin = requestAnimationFrame(function () {
       vierAjastin = 0;
@@ -7400,7 +7445,7 @@
       return;
     }
     var fn = t.closest('.fnref');
-    if (fn && aset.sivutus === 'sivut') {
+    if (fn && (aset.sivutus === 'sivut' || fn.classList.contains('kaukana'))) {
       e.preventDefault();
       naytaViite(fn);
       return;
@@ -9837,12 +9882,14 @@
     if (o.n && $('.sidenote.katkaistu[data-n="' + o.n + '"]', nyt.blocks[o.b])) { (nyt.snAuki || (nyt.snAuki = {}))[o.n] = 1; sovitaHuomiot(); }
     hyppaa({ b: o.b, o: o.a }, true);
     // Sivutettuna alaviite näytetään ponnahduslaatikossa kuten viitenumeroa napautettaessa.
-    if (o.n && aset.sivutus === 'sivut') { var fn = $('label.fnref[for="fn' + o.n + '"]', nyt.blocks[o.b]); if (fn) naytaViite(fn); }
+    // Kaukainen reunushuomio (sovitaHuomiot()) samoin.
+    var fn = o.n && $('label.fnref[for="fn' + o.n + '"]', nyt.blocks[o.b]);
+    if (fn && (aset.sivutus === 'sivut' || fn.classList.contains('kaukana'))) naytaViite(fn);
     h.sammui = false;
     var r = korosta(o);
     // Vierityksessä pitkän alaviitteen osuma voi jäädä alapalkin tai Palaa takaisin -laatikon alle;
     // vieritetään sen verran, ettei osuma nouse yläpalkin alle.
-    if (r && o.n && aset.sivutus !== 'sivut') {
+    if (r && o.n && aset.sivutus !== 'sivut' && !(fn && fn.classList.contains('kaukana'))) {
       var mj = $('#majakka'), hr = r.getBoundingClientRect(), raja = (mj.hidden ? $('#ala') : mj).getBoundingClientRect().top - 12;
       if (hr.bottom > raja) { tila.hiljaa = Date.now() + 250; window.scrollBy(0, Math.max(0, Math.min(hr.bottom - raja, hr.top - YLA - ylaPeitto()))); }
     }

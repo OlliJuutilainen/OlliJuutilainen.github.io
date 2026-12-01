@@ -258,6 +258,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   lainauksia (`lainausAlue`, käyttäjän päätös: proosa on esipuheen leipätekstiä, säkeet sen esimerkkejä), ja Alkulauseen `fw type=sub` on lainatun
   laulun otsikko, ei juokseva otsikko. md.js pudottaa otsikon lopun
   `[^x]`:n välilyönnin jälkeen, joten otsikon merkki liitetään ilman välilyöntiä. Testi `--sarja kal`.
+  Runojen kommentaarit (`div type=commentary`: folkloristiikka, kulttuurihistoria, kirjallisuus; satojen sanojen esseitä) ovat
+  tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
+  laji ja md.js:n ristiviittaus `[otsikko][]`, joka osuu ensimmäiseen samannimiseen otsikkoon: pidä otsikot yksilöllisinä (tarkenteet).
+  Esipuheen numeroidut kommentaarit jäävät alaviitteiksi.
   SKVR (`skvr()`) kulkee samassa muuntimessa ehdolla `o.skvr` (l-rivit kappaleiksi, references-huomautukset, keruutiedot):
   aja sekä `--sarja kal` (leikkeiden pitää pysyä tavulleen ennallaan) että `--sarja skvr --elava` (runoluettelo ja haku piirtyvät
   vasta sivun skriptistä). Yksittäisen runon `ladonta: asiakirja` pitää keruutiedot ja lyhyen runon tekstinä (muuten md.js tekee
@@ -973,6 +977,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Pitkä reunushuomio katkaistaan** (`sovitaHuomiot()`, opas 3): vain kun se työntäisi seuraavaa
   huomiota; *lisää…*/*vähemmän* on oma kelluke huomion perässä eikä siinä ole tekstisolmua (teksti `::before`). Älä siirrä nappia
   huomion sisään: ponnahdus, haku ja lohkon kohdat lukevat huomion sisältöä.
+- **Ponnahdusteksti** (käyttäjän linjaus: kaikki tai ei mitään, `sovitaHuomiot()`): kun tekstissä on yli `SN_PITKA` (50) leipätekstin
+  rivin korkuinen huomio tai vähintään `SN_OSUUS` (20 %) huomioista jäisi katkaistunakin yli `SN_KAUKANA` (12) riviä numeronsa alle,
+  yksikään huomio ei ole reunuksessa (`.kaukana` kaikilla), ja numeron napautus tai haun osuma avaa sen viiteponnahdukseen kuten
+  sivutettuna. Älä palauta sekatilaa (osa reunuksessa, osa ponnahduksessa): se jäi sattuman varaan. Päätös lasketaan katkaistuin
+  korkeuksin, jottei *lisää…* vaihda tilaa. Ponnahdus sulkeutuu napautuksesta mihin tahansa (nielaistaan), Escistä ja vierityksestä.
+  Ulkoklikkauksen poikkeus on vain ponnahduksen avaava numero (sivutettu tai `.kaukana`); muu numero sulkee. Viitenumerot ovat ruostetta
+  kaikissa tiloissa, myös reunuksessa (käyttäjän päätös: tila näkyy reunuksesta; harmaa sekoittuisi kohtanumeroihin). Rajat on mitattu (opas 4): muuta niitä mittaamatta vain käyttäjän pyynnöstä.
 - `#teksti { overflow-wrap: break-word }` estää vaakavierityksen (Light Phone, pitkät osoitteet); `testi.js` tarkistaa.
 
 Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
