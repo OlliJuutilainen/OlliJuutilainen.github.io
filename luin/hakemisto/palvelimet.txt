@@ -43,6 +43,7 @@ journals.plos.org
 journals.publishing.umich.edu
 jpl.letras.ulisboa.pt
 jspp.psychopen.eu
+jungpage.org
 korpora.org
 kpu.pressbooks.pub
 laviedesidees.fr

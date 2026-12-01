@@ -404,6 +404,9 @@
       <span class="mika">phenomenologyonline.com; fenomenologisen tutkimuksen Textorium-tekstit tekijöineen ja väliotsikoineen</span></li>
     <li data-aihe="uskonto" data-laji="blogi" data-kieli="en"><a href="https://girardianlectionary.net/" target="_blank" rel="noopener">Girardian Lectionary</a>
       <span class="mika">girardianlectionary.net; Paul Nuechterleinin girardilaiset pohdinnat kirkkovuoden teksteistä päiväyksineen</span></li>
+    <li data-aihe="psykologia,kulttuuri" data-laji="essee" data-kieli="en"><a href="https://jungpage.org/" target="_blank" rel="noopener">The Jung Page</a>
+      <span class="mika">jungpage.org; Houstonin C. G. Jung -keskuksen jungilaiset esseet sekä kirja- ja elokuva-arviot tekijöineen,
+        väliotsikkoineen ja alaviitteineen</span></li>
     <li data-aihe="uskonto" data-laji="alkuteksti" data-kieli="sa"><a href="https://gretil.sub.uni-goettingen.de/gretil.html" target="_blank" rel="noopener">GRETIL</a>
       <span class="mika">gretil.sub.uni-goettingen.de; intialaiset tekstit sanskritiksi (esimerkiksi Nāgārjuna), säkeet riveittäin,
         säenumerot yläindekseinä, luvut otsikkoina, painoksen sivut, toisinnot alaviitteinä ja analyysisarake säkeen rinnalla</span></li>
@@ -650,8 +653,8 @@
   FASETIT.forEach(function (f) {
     var n = {};
     tiedot.forEach(function (t) { t[f].forEach(function (a) { n[a] = (n[a] || 0) + 1; }); });
-    // Muut kielet aina rivin lopussa.
-    korit[f] = Object.keys(n).sort(function (a, b) { return (a === 'muut kielet') - (b === 'muut kielet') || n[b] - n[a] || vrt.compare(a, b); });
+    // Aakkosjärjestys (käyttäjän päätös, ei määrän mukaan); muut kielet aina rivin lopussa.
+    korit[f] = Object.keys(n).sort(function (a, b) { return (a === 'muut kielet') - (b === 'muut kielet') || vrt.compare(a, b); });
   });
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var el = document.getElementById('suodatus');
