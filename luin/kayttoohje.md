@@ -1,9 +1,9 @@
 ---
 tekijä: Tusinasoft
-viite: Tusinasoft (2026). *Lukimen käyttöohje*.
+viite: Tusinasoft (2026). *Lukimen toimintokortisto*.
 ---
 
-# Lukimen käyttöohje
+# Lukimen toimintokortisto
 
 *Pino, lukeminen, latomo ja lukimeen-lisäosa*
 
@@ -56,13 +56,15 @@ Luin on tehty lukemisen rauhaan. Tekstissä ei ole mainoksia, ponnahduksia eikä
 
 Ulkoasu on klassinen ja hillitty: antiikvakirjasin (Literata), kuusi väriä teemaa kohti, ei varjoja, ei läpikuultavuutta eikä animaatioita, jotta sähköpaperikin näyttää kaiken siististi. **Ruosteenvärinen on napautettavaa.** Valinnat, luettelomerkit ja kunniamerkit ovat salmiakkeja, ja tietoa antavien i-nappien kehyksenä ovat hakasulkeet.
 
-### 1.4 Tästä ohjeesta
+### 1.4 Tästä kortistosta
 
-Tämä ohje on itsekin lukimessa luettava teksti, joten sillä voi kokeilla kaikkea, mitä se kuvaa: aikajanaa, Sisälmystä, hakua, alleviivausta ja alaviitteitä.[^Tämä on alaviite. Leveällä näytöllä rullatessa se näkyy valmiiksi tekstin oikealla puolella, muuten se avautuu numerostaan.]
+Kortistoa ei ole tehty luettavaksi alusta loppuun: etsi tarvitsemasi kohta Sisälmyksestä tai haulla.
+
+Kortisto on itsekin lukimessa luettava teksti, joten sillä voi kokeilla kaikkea, mitä se kuvaa: aikajanaa, Sisälmystä, hakua, alleviivausta ja alaviitteitä.[^Tämä on alaviite. Leveällä näytöllä rullatessa se näkyy valmiiksi tekstin oikealla puolella, muuten se avautuu numerostaan.]
 
 Napit, valinnat ja kentät on kirjoitettu kursiivilla niin kuin ne näkyvät ruudulla, esimerkiksi *Poimi pinoon*. *Napauta* tarkoittaa hiirellä klikkausta. Kosketusnäytön ja hiiren erot kerrotaan siellä, missä niitä on. Sähköpaperilaite on lukimelle kosketusnäyttö.
 
-Kiireiselle on erillinen pikaohje (pinon alla linkki *Pikaohje*). Sanasto lukimen omista sanoista on liitteenä tämän ohjeen lopussa.
+Kiireiselle on erillinen pikaohje (pinon alla linkki *Pikaohje*). Sanasto lukimen omista sanoista on liitteenä kortiston lopussa.
 
 ## 2. Tekstit pinoon
 
@@ -225,7 +227,7 @@ Pinon alla ovat
 
 - **Soita postihuilua** vasemmalla, kun laatikkolause on annettu. Se hakee laatikon heti ja lähettää odottavat merkinnät (luku 9.2).
 - **kellarin veivihyllystö** oikealla, kahtena rivinä kammen kanssa, kun kellarin veivihyllystössä on jotain.
-- linkit *LUiN-OPISTO* (tämä ohje, pikaohje ja *Mikä on Markdown*), *Pikaohje*, *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
+- linkit *LUiN-OPISTO* (tämä kortisto, pikaohje ja *Mikä on Markdown*), *Pikaohje*, *Kokeiluteksti: Kant ja eläinetiikka* (väliaikainen esimerkkiteksti), *LUETTAVAA* (tuettujen sivustojen lista, luku 2.4) ja *Sanaselitys* (luku 7.7),
 - pienen välin jälkeen *Uusi teksti latomossa*.
 
 ## 4. Kellarin veivihyllystö, ö-mappi ja käsikirjasto
