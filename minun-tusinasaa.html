@@ -1779,7 +1779,7 @@ function siirraAvain(kohde, muutos, esiin, myohemmin = []){
   svg.style.transformOrigin = '0 0';
   avainAnimaatiot.push(svg.animate(liike, ajoitus), avainNappi.animate(vari, ajoitus),
     ...esiin.filter(el => el && !el.hidden).map(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: SIIRTYMA.kesto + SIIRTYMA.tauko, easing: 'ease-out', fill: 'backwards' })),
-    /* Avoimen näkymän nimi (SALKOSUTKAUTUS) syttyy vasta, kun avain on asettunut (käyttäjän päätös): alkaa 15 % liikkeen
+    /* Avoimen näkymän nimi (SALKOSUTKAUTUS) ja kenttä syttyvät vasta, kun avain on asettunut (käyttäjän päätös): alkaa 15 % liikkeen
        päättymisen jälkeen, koska liukuva jarrutus jatkuu silmälle loppuun asti, ja syttyy pehmeästi molemmista päistä
        (cubic-bezier(.6, 0, .4, 1): alussa näkyvyys nousee hyvin hitaasti, joten nimi ei pomppaa esiin; ease-out pomppasi). */
     ...myohemmin.filter(el => el && !el.hidden).map(el => el.animate([{ opacity: 0 }, { opacity: 1 }],
@@ -1811,7 +1811,7 @@ function avaaNakyma(kohdista){
       (avausHaivytys || []).forEach(a => a.cancel());   // piilossa nyt; sulkiessa näkymä palaa täysin näkyvänä
       avausHaivytys = null;
       asetaVaisto(true);
-    }, [$('avainLomake')], [$('avainNimi')]);
+    }, [], [$('avainLomake'), $('avainNimi')]);   // kenttä, nimi ja paneelin aurinko syttyvät yhtä aikaa samaan tahtiin (käyttäjän päätös)
     aurinkoTakaisin(ASETTUNUT(), true);
     kentta.value = lauseValein(state.lause);
     $('arvo').hidden = !creds;          // lauseen voi kiinnittää vain olemassa olevaan paneeliin
