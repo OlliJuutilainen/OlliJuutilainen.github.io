@@ -6848,26 +6848,29 @@
     $$('.sn-lisaa', art).forEach(function (b) { b.parentNode.removeChild(b); });
     if (!document.body.classList.contains('reunat') || sns.length < 2) return;
     var auki = nyt.snAuki || (nyt.snAuki = {});
+    // Mitat huomiokohtaisesti: otsikkolohkon tai lainauksen huomio on eri kokoinen kuin leipätekstin (Holbergin Jeppe: ensimmäisen
+    // huomion mitoilla virhe kertyi koko tekstin matkalta, ja kaukaisen kynnyksen alle jääneet ajautuivat 34 riviä).
     var m = sns.map(function (s) {
       var f = snNumero(s), r = s.getBoundingClientRect();
-      return f && r.height ? { s: s, f: f, a: f.getBoundingClientRect().top, t: r.top, h: r.height } : null;
+      if (!f || !r.height) return null;
+      var cs = getComputedStyle(s), fs = parseFloat(cs.fontSize);
+      return { s: s, f: f, a: f.getBoundingClientRect().top, t: r.top, h: r.height, lh: parseFloat(cs.lineHeight) || 1.46 * fs,
+        mt: parseFloat(cs.marginTop), mb: parseFloat(cs.marginBottom), napinK: (parseFloat(cs.lineHeight) || 1.46 * fs) + .1 * fs };
     }).filter(Boolean);
     if (m.length < 2) return;
-    var cs = getComputedStyle(m[0].s), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || 1.46 * fs;
-    var G = parseFloat(cs.marginTop) + parseFloat(cs.marginBottom), napinK = lh + .1 * fs;
-    var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity;
-    var raja = SN_KAUKANA * (parseFloat(getComputedStyle(art).lineHeight) || 1.62 * fs / .8);
+    var d = Math.min.apply(null, m.map(function (x) { return x.t - x.a; })), loppu = -Infinity, edMb = 0;
+    var raja = SN_KAUKANA * (parseFloat(getComputedStyle(art).lineHeight) || 26);
     m.forEach(function (x, i) {
-      var yla = Math.max(x.a + d, loppu + G), h = x.h, seur = m[i + 1];
+      var yla = Math.max(x.a + d, loppu + edMb + x.mt), h = x.h, seur = m[i + 1];
       if (yla - (x.a + d) > raja) { x.kaukana = true; return; }
       if (seur) {
-        var tilaa = seur.a + d - G - yla, rivit = Math.round(x.h / lh);
-        if (h > tilaa + SN_VARA * lh) {
-          var k = Math.max(SN_MIN, Math.floor((tilaa - napinK) / lh));
-          if (k <= rivit - 2) { x.k = k; h = (auki[x.s.dataset.n] ? x.h : k * lh) + napinK; }
+        var tilaa = seur.a + d - seur.mt - x.mb - yla, rivit = Math.round(x.h / x.lh);
+        if (h > tilaa + SN_VARA * x.lh) {
+          var k = Math.max(SN_MIN, Math.floor((tilaa - x.napinK) / x.lh));
+          if (k <= rivit - 2) { x.k = k; h = (auki[x.s.dataset.n] ? x.h : k * x.lh) + x.napinK; }
         }
       }
-      loppu = yla + h;
+      loppu = yla + h; edMb = x.mb;
     });
     m.forEach(function (x) {
       if (x.kaukana) { x.s.classList.add('kaukana'); x.f.classList.add('kaukana'); return; }
@@ -6876,7 +6879,7 @@
       b.type = 'button'; b.className = 'sn-lisaa luin-ui' + (auki[n] ? ' auki' : ''); b.dataset.n = n;
       b.setAttribute('aria-label', auki[n] ? 'vähemmän' : 'lisää');
       x.s.classList.add('pitka');
-      if (!auki[n]) { x.s.classList.add('katkaistu'); x.s.style.maxHeight = Math.round(x.k * lh) + 'px'; }
+      if (!auki[n]) { x.s.classList.add('katkaistu'); x.s.style.maxHeight = Math.round(x.k * x.lh) + 'px'; }
       x.s.parentNode.insertBefore(b, x.s.nextSibling);
     });
   }
