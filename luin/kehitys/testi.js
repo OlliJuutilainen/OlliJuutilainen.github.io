@@ -540,7 +540,7 @@ palvelin.listen(0, async () => {
   tulos('kirjanmerkin nauha aikajanalla', kmjT[0].piirretty && kmjT[0].k === kmj.b + ':0' && kmjT[1].k === kmj.b + ':0' && kmjT[2].k !== kmj.b + ':0',
     'kirjanmerkki ' + kmj.b + ':0; nauha −2,5 px → ' + kmjT[0].k + ', +2,5 px → ' + kmjT[1].k + ', viiva +2,5 px → ' + kmjT[2].k);
 
-  // Paluumajakka: hyppy jättää majakan (laatikon lähdeviittaus, haku ja aikajana ≥ 50 %, 6.11.2026), paluu vie samaan kohtaan ja poistaa sen,
+  // Paluumajakka: hyppy jättää majakan (laatikon tekstin sisäinen linkki, haku ja aikajana ≥ 50 %), paluu vie samaan kohtaan ja poistaa sen,
   // pieni hyppy ei jätä.
   const mj = await p.evaluate(async () => {
     const L = window.__luin, n = L.nyt().blocks.length, nakyy = () => !document.getElementById('majakka').hidden;
@@ -548,7 +548,7 @@ palvelin.listen(0, async () => {
     // Edellisen hypyn hiljainen jakso (250 ms) ohittaisi vierityksen, jolloin ankkuri jäisi vanhaksi.
     await odota(); window.scrollTo(0, 1000); await odota();
     const a = Object.assign({}, L.tila.ankkuri), y = scrollY;
-    L.hyppaa({ b: n - 1, o: 0 }, false, false, 'lahde'); await odota();
+    L.hyppaa({ b: n - 1, o: 0 }, false, false, 'linkki'); await odota();
     const iso = nakyy();
     // Lähtökohta jäi taakse: nuoli ylös.
     const ylos = document.getElementById('majakka').classList.contains('ylos');
@@ -571,7 +571,7 @@ palvelin.listen(0, async () => {
     const muu = kummi() && !nakyy();
     // Lähdeviittaus jättää laatikon pienelläkin siirtymällä.
     window.scrollTo(0, 0); await odota(); await odota();
-    L.hyppaa({ b: kohdassa(0.05), o: 0 }, false, false, 'lahde'); await odota();
+    L.hyppaa({ b: kohdassa(0.05), o: 0 }, false, false, 'linkki'); await odota();
     const lahde = kummi() && nakyy();
     // Haku jättää laatikon (toistaiseksi, 6.11.2026).
     window.scrollTo(0, 0); await odota(); await odota();
@@ -804,7 +804,7 @@ palvelin.listen(0, async () => {
   await mob360.click('#sis-avaa'); await mob360.click('#sisalmys .s-kohta:last-child'); await mob360.waitForTimeout(300);
   const ss4 = await sisT();
   // Lähdeviittauksen laatikko seuraavaa testiä varten (laatikon alareunus 10 px sen yläpuolella).
-  await mob360.evaluate(async () => { window.__luin.hyppaa({ b: 0, o: 0 }, false, false, 'lahde'); await new Promise(r => setTimeout(r, 300)); });
+  await mob360.evaluate(async () => { window.__luin.hyppaa({ b: 0, o: 0 }, false, false, 'linkki'); await new Promise(r => setTimeout(r, 300)); });
   // Navin laatikot mobiilissa (käyttäjän pyyntö 5.11.2026): yksi kerrallaan ruudun reunasta reunaan, yläpalkin ja navin
   // välissä ilman rakoa ja reunusta (6.11.2026; Palaa takaisin -laatikon ollessa näkyvissä reunus 10 px sen yläpuolella);
   // toisen napin painallus vaihtaa laatikon samaan tilaan, saman napin painallus sulkee.

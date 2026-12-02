@@ -838,8 +838,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   ei veto). Muuta magneettia ei lisätä. Poikkeus kumpaankin lukutapaan: osuma piirrettyyn kirjanmerkin nauhaan vie tasan
   kirjanmerkkiin (`janaNauhat`). Liikkeessä päivitetään vain transform, viivojen päät ja etappien `tuleva`-luokka, kerran
   ruudunpäivitystä kohden, eikä mitään, kun kohde ei vaihdu (sähköpaperi). Testi `jana-porras-testi.js`.
-- ***Palaa takaisin* -laatikko vain lähdeviittauksesta, haulla ja aikajanalta ≥ 50 %** (käyttäjän
-  päätös): Sisälmys, Merkinnät ja tuonnin kyltti jättävät vain kummitusmerkin. Älä laajenna kysymättä.
+- ***Palaa takaisin* -laatikko vain tekstin sisäisestä linkistä, haulla ja aikajanalta ≥ 50 %** (käyttäjän
+  päätös): tekstin linkki (`tapa` `'linkki'`: lähdeviittaus, alaviitteen ristiviittaus otsikkoon, muu ankkuri; myös ponnahduksesta)
+  antaa laatikon. Sisälmys, Merkinnät, tuonnin kyltti ja ohjelman tekemä sisällysluettelo (`data-go`) jättävät vain kummitusmerkin
+  tai ei mitään. Älä laajenna kysymättä.
 - **Siirtymien kumousta ei ole** (käyttäjän päätös: ei tyydyttävää visuaalista ratkaisua; lukijaa auttavat
   majakka ja kirjanmerkit). Älä palauta sitä kysymättä.
 - **Kokoruutu** (opas 4.9): **vain yläpalkin nappi, ei asetusta** (käyttäjän päätös). Nappi muistaa valinnan
