@@ -385,7 +385,7 @@ Mitkä tasot aikajanalla näkyvät, valitaan asetuksista (luku 8.5). Jos merkkej
 Kun hyppäät tekstissä kauas, paluureitti katoaa helposti. Siksi hypyn lähtökohtaan jää majakka:
 
 - Aikajanalle lähtökohtaan jää kummitusmerkki, ontto kolmio katkoviivalla. Sen jättävät tekstin sisäiset linkit (ei kuitenkaan tekstin alun sisällysluettelo), aikajana (vähintään kymmenesosan matkalla), *Merkinnät*-lista, Sisälmys ja haku.
-- Lähdeviittauksesta kirjallisuusluetteloon tai lyhenteen selitykseen, haulla ja aikajanalta vähintään puolen tekstin matkalla alhaalle ilmestyy lisäksi laatikko *Palaa takaisin*. Sen kolmio osoittaa paluun suuntaan.
+- Tekstin sisäisestä linkistä (esimerkiksi lähdeviittauksesta kirjallisuusluetteloon tai lyhenteen selitykseen tai alaviitteen viittauksesta toiseen lukuun), haulla ja aikajanalta vähintään puolen tekstin matkalla alhaalle ilmestyy lisäksi laatikko *Palaa takaisin*. Sen kolmio osoittaa paluun suuntaan.
 
 *Palaa takaisin* vie lähtökohtaan ja poistaa majakan; sivutettuna samoin kummitusmerkin luo vetäminen aikajanalla. Majakka katoaa raksista, tekstin napautuksesta tai uudesta kaukaisesta hypystä. Peräkkäiset hakuosumat säilyttävät haun ensimmäisen lähtökohdan. Majakkaa ei tallenneta.
 

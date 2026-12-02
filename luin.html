@@ -5698,7 +5698,7 @@
       e.preventDefault();
       var kohde = document.getElementById(href.slice(1));
       suljePop();
-      if (kohde && kohde.dataset.b) hyppaa({ b: +kohde.dataset.b, o: 0 }, false, false, a.classList.contains('lahde') ? 'lahde' : '');
+      if (kohde && kohde.dataset.b) hyppaa({ b: +kohde.dataset.b, o: 0 }, false, false, 'linkki');
       return;
     }
     var b = e.target.closest('button[data-k]');
@@ -7440,7 +7440,7 @@
     var a = t.closest('#teksti a[href]');
     if (a) {
       var href = a.getAttribute('href');
-      if (href.charAt(0) === '#') { e.preventDefault(); var kohde = document.getElementById(href.slice(1)); if (kohde && kohde.dataset.b) hyppaa({ b: +kohde.dataset.b, o: 0 }, false, false, a.classList.contains('lahde') ? 'lahde' : ''); }
+      if (href.charAt(0) === '#') { e.preventDefault(); var kohde = document.getElementById(href.slice(1)); if (kohde && kohde.dataset.b) hyppaa({ b: +kohde.dataset.b, o: 0 }, false, false, 'linkki'); }
       else { a.target = '_blank'; a.rel = 'noopener'; }
       return;
     }
@@ -9096,8 +9096,8 @@
   });
 
   /* ---------- paluumajakka ----------
-     Käyttäjän pyyntö 21.10.2026: kun linkki (lähdeviittaus, Sisälmys), aikajana, merkintälista tai
-     haku vie kauas, lähtökohtaan jää majakka: aikajanalle kummitusmerkki ja lähdeviittauksesta, hausta ja
+     Käyttäjän pyyntö 21.10.2026: kun linkki (tekstin linkki, Sisälmys), aikajana, merkintälista tai
+     haku vie kauas, lähtökohtaan jää majakka: aikajanalle kummitusmerkki ja tekstin linkistä, hausta ja
      kaukaa aikajanalta myös alapalkin yläpuolelle laatikko Palaa takaisin. Kauas = sivutettuna vähintään kaksi sivua, vierityksessä vähintään kaksi ruudullista;
      lähemmäs pääsee yhdellä sivunkäännöllä. Majakka katoaa vain raksista, paluusta, tekstin napautuksesta
      (myös sivunkääntönapautuksesta) tai uudesta isosta hypystä, jonka lähtökohdasta tulee uusi majakka.
@@ -9107,12 +9107,12 @@
     var ed = tila.ankkuri && Object.assign({}, tila.ankkuri), sivut = aset.sivutus === 'sivut', p0 = tila.sivu, y0 = scrollY;
     mene(k, ylaPeitto() && YLA + ylaPeitto());
     if (!ed || eiMajakkaa) return;
-    // Palaa takaisin -laatikko vain lähdeviittauksesta eli bibliohypystä, haulla (toistaiseksi) ja aikajanalta
-    // vähintään 50 %:n matkalla (käyttäjän päätökset 6.11.2026; ennen myös Sisälmys, Merkinnät ja kyltti).
-    // Muut hypyt jättävät vain kummitusmerkin: aikajanalta vähintään 10 %:n matkalla (osuus kirjan pituudesta,
-    // 22.10.2026), muut aina, kun näkymä siirtyy.
+    // Palaa takaisin -laatikko vain tekstin sisäisestä linkistä (lähdeviittaus, alaviitteen ristiviittaus otsikkoon,
+    // tekstin oma ankkuri; myös ponnahduksesta), haulla ja aikajanalta vähintään 50 %:n matkalla (käyttäjän päätös).
+    // Sisälmys, Merkinnät ja kyltti jättävät vain kummitusmerkin: aikajanalta vähintään 10 %:n matkalla (osuus kirjan
+    // pituudesta), muut aina, kun näkymä siirtyy.
     var siirtyi = sivut ? tila.sivu !== p0 : Math.abs(scrollY - y0) >= 1, matka = Math.abs(osuus(ed) - osuus(k));
-    var maj = tapa === 'jana' ? matka >= 0.1 : siirtyi, laatikko = maj && (tapa === 'jana' ? matka >= 0.5 : tapa === 'lahde' || !!haku);
+    var maj = tapa === 'jana' ? matka >= 0.1 : siirtyi, laatikko = maj && (tapa === 'jana' ? matka >= 0.5 : tapa === 'linkki' || !!haku);
     if (!maj || haku && nyt.majakka && nyt.majakka.haku) return;
     // Vierityksessä myös tarkka kohta: ankkuri on rivi y = YLA:ssa, ja ylimmän rivin ollessa
     // lohkojen välissä (esim. sisällysluettelo) mene() vierittäisi seuraavan lohkon ylös.
