@@ -1152,11 +1152,11 @@
   /* Törmäävät alleviivaukset (käyttäjän päätös 5.11.2026): toisiinsa rajautuvat vuorottelevat ruostetta ja okraa
      (varitaAl()); ketjun vanhin on ruoste. */
   mark.ali.okra { --ac: var(--okra); }
-  /* Kirjauksen merkki: pieni ruosteinen kynä alleviivauksen alun yläpuolella riviväliin (piirraKirjausmerkit()). */
+  /* Kirjauksen merkki: ontto ruosteinen kynä alleviivauksen oikean pään yläpuolella (piirraKirjausmerkit()). */
   .kirm { position: absolute; width: 22px; height: 22px; color: var(--ruoste); cursor: pointer; z-index: 2;
     -webkit-tap-highlight-color: transparent; }
   .kirm.okra { color: var(--okra); }
-  .kirm svg { position: absolute; left: 2.5px; top: 2.5px; width: 17px; height: 17px; }
+  .kirm svg { position: absolute; left: 1px; top: 1px; width: 20px; height: 20px; }
   #kahvat { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 15; }
   /* Kummitus (käyttäjän pyyntö 7.11.2026; ennen haalea neliö tekstialueen nurkassa, aloitaReuna()): kun maalauksen tai kahvan
      liikkuva pää on viipynyt sivun viimeisellä rivillä, alapalkin elementit katoavat näkyvistä ja käytöstä, ja palkkiin ilmestyy
@@ -2041,6 +2041,8 @@
   // Poistoikonin viiva on okraa, kun alleviivaus on okra (varitaAl()).
   function ikPoista(h) { return h && h.okra ? IK_POISTA.replace('class="ik-ali"', 'class="ik-ali okra"') : IK_POISTA; }
   var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
+  // Kirjauksen merkki tekstissä (käyttäjän päätös): sama kynä onttona (piirraKirjausmerkit()).
+  var IK_KIRJAUS = '<svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen poisto: sama kynä, jonka yli kulkee vastakkainen viiva; paperin värinen reunus erottaa sen kynästä.
   var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
     '<path d="M3.5 3.5L16.5 16.5" stroke="var(--paperi)" stroke-width="4.2" fill="none"/><path d="M3.5 3.5L16.5 16.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
@@ -8944,29 +8946,46 @@
     if (sivut && raja === yla) ala = Math.max(Math.min(ala, tilaa - NAUHA_KATTO), Math.min(2, tilaa / 2));
     return { left: r.left, top: nousu - NAUHA_K - ala };
   }
-  // Kirjauksen merkki (käyttäjän pyyntö 5.11.2026): kynä alleviivauksen ensimmäisen merkin vasemmassa yläkulmassa, rivivälissä
-  // (edellisen rivin alaosien alapuolella, oman rivin kirjainten yläpuolella; vain tarkkeet voivat osua). Kappaleen alun
-  // kirjanmerkin kohdalla kynä väistää vasemmalle. Napautus näyttää kirjauksen, toinen napautus avaa muokkaimen.
+  // Kirjauksen merkki (käyttäjän päätös): ontto kynä alleviivauksen oikeassa päässä, musteen oikea reuna tasan alleviivauksen
+  // lopussa eikä yli, joten kynä ja kärki ovat alleviivatun tekstin päällä eivätkä naapurisanan (alussa kärki osui edelliseen
+  // sanaan). Korkeus on mitattu (musteen alareuna 8,5 px merkin laatikon yläreunasta): kynä ei mahdu riviväliin, ja tällä korkeudella se
+  // osuu harvimmin oman rivin kirjaimiin ja edellisen rivin alaosiin. Napautus näyttää kirjauksen, toinen napautus avaa muokkaimen.
   function piirraKirjausmerkit() {
     $$('.kirm', sivuEl).forEach(function (n) { n.remove(); });
     if (!nyt || !aset.alTekstissa) return;
     var sr = sivuEl.getBoundingClientRect(), al = art.getBoundingClientRect().left, sivut = aset.sivutus === 'sivut';
     nyt.merk.al.forEach(function (h) {
-      var a = h.segs[0];
-      if (!h.n || !a || h.segs.some(function (q) { return q.orpo; }) || !nyt.blocks[a.b]) return;
-      var r = kohdanLaatikko({ b: a.b, o: a.s });
-      if (!r || !r.height) return;
+      var z = h.segs[h.segs.length - 1];
+      if (!h.n || !z || z.e <= z.s || h.segs.some(function (q) { return q.orpo; }) || !nyt.blocks[z.b]) return;
+      var r = viimeinenMerkki(z);
+      if (!r) return;
       if (sivut && Math.floor((r.left - al + 2) / tila.stride) !== tila.sivu) return;
-      var km = a.s === 0 && aset.kmTekstissa && nyt.merk.km.some(function (k) { return k.b === a.b && k.o === 0 && !k.orpo; });
-      var x = r.left - 1 - (km ? 10 : 0) - 11, y = r.top + 1.5 - 11;
+      var x = r.right - KYNA_OIKEA, y = r.top - 10;
+      // Kappaleen alun kirjanmerkin nauha on ensimmäisen merkin yläpuolella: lyhyen alkusanan kynä väistää sen oikealle.
+      var km = aset.kmTekstissa && nyt.merk.km.filter(function (k) { return k.b === z.b && k.o === 0 && !k.orpo; })[0];
+      if (km) {
+        var kr = kohdanLaatikko(km), q = kr && nauhanPaikka(km, kr, sr, sivut ? parseFloat(art.style.marginLeft) || 0 : al - sr.left, sivut);
+        if (q && x + KYNA_VASEN < q.left + NAUHA_L + 1 && x + KYNA_OIKEA > q.left && y + KYNA_VASEN < q.top + NAUHA_K && y + KYNA_OIKEA > q.top)
+          x = q.left + NAUHA_L + 1 - KYNA_VASEN;
+      }
       var n = document.createElement('span');
-      n.className = 'kirm luin-ui' + (h.okra ? ' okra' : ''); n.dataset.h = h.id; n.innerHTML = IK_KIRJAA;
+      n.className = 'kirm luin-ui' + (h.okra ? ' okra' : ''); n.dataset.h = h.id; n.innerHTML = IK_KIRJAUS;
       n.setAttribute('role', 'button'); n.setAttribute('aria-label', 'Kirjaus');
       if (sivut) n.style.position = 'fixed';
       n.style.left = (sivut ? x : x - sr.left) + 'px';
       n.style.top = (sivut ? y : y - sr.top) + 'px';
       sivuEl.appendChild(n);
     });
+  }
+  // Ontan kynän musteen oikea ja alareuna (18,5) sekä vasen ja yläreuna (3,5) .kirm-laatikon kulmasta (polku, puolet viivasta
+  // ja svg:n 1 px; mitattu laitepikseleistä).
+  var KYNA_OIKEA = 18.5, KYNA_VASEN = 3.5;
+  // Alleviivauksen viimeisen näkyvän merkin laatikko (välilyönti lopussa ohitetaan).
+  function viimeinenMerkki(z) {
+    var t = nyt.txt[z.b] || '', o = z.e - 1;
+    while (o > z.s && /\s/.test(t.charAt(o))) o--;
+    var r = kohdanLaatikko({ b: z.b, o: o });
+    return r && r.height ? r : null;
   }
   function kirjausMerkista(id, rect) {
     var h = nyt.merk.al.filter(function (x) { return x.id === id; })[0];
