@@ -251,28 +251,32 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  .names2 { --lh: 38px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 48px; }
+  .names2 { --lh: 38px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 72px; }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #c9c9c9; }
-  /* VideoKotin yläreuna punaisen napin yläreunassa ja alareuna lieriön pinnan alareunassa: korkeus 48 − 10 = 38 px.
+  /* Leveällä VideoKotin yläreuna punaisen napin yläreunassa ja alareuna lieriön pinnan alareunassa (38 px).
      Kapealla (alle 720 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
-     matalammaksi), TUSINASOFT pienenä. Jotta logo pysyy napin mittaisena ja TUSINASOFT mahtuu viereen, koko REC-nappi
-     on 75 % (logo 28,5 px, kulman pyöristys samankeskinen: 18 + 10), ja TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
+     matalammaksi), maltillinen logo ja TUSINASOFT pienenä; puhelimessa TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
   @media (max-width: 719px) {
-    .hw { padding: 10px 14px 12px 10px; border-radius: 28px 28px 0 0; }
-    .rec { zoom: 0.75; }
-    .brand { gap: 10px; }
-    .names2 { --lh: 28.5px; column-gap: 12px; }
-    .names2 .foot { font-size: clamp(8px, calc(7.8vw - 19.8px), 16px); letter-spacing: 0.16em; }
+    .brand { gap: 16px; }
+    .names2 { --lh: 28px; column-gap: 18px; }
+    .names2 .foot { font-size: 13px; letter-spacing: 0.22em; }
+  }
+  @media (max-width: 479px) {
+    .hw { padding: 10px 14px 12px 10px; border-radius: 34px 34px 0 0; }
+    .brand { gap: 12px; }
+    .names2 { --lh: 25px; column-gap: 12px; }
+    .names2 .foot { font-size: clamp(8px, calc(7.8vw - 19.7px), 14px); letter-spacing: 0.16em; }
   }
   .foot { margin: 0; font: 100 30px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
      Ohjeen alareuna (napit ja nuolet) samalla viivalla kuin painatusten alareuna: laatikko alkaa REC-renkaan
      yläreunasta ja on yhtä korkea kuin .rec, sisältö laatikon pohjassa. Vaakasuunnassa keskellä painatusten ja
-     oikean reunan välistä tilaa. Kapeammalla kuin 1200 px, missä ohje ei enää
+     oikean reunan välistä tilaa: oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä
+     (sisältö enintään 1140 px keskellä, joten puoliväli on 0,75 × leveys + 265 px). Kapeammalla kuin 1240 px, missä ohje ei enää
      mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
-  .keys { display: none; align-self: flex-start; min-height: 48px; margin: 0 auto; flex-wrap: wrap; align-items: flex-end;
+  .keys { display: none; align-self: flex-start; min-height: 48px; margin: 0 max(0px, calc(25vw - 289px)) 0 auto; flex-wrap: wrap; align-items: flex-end;
     align-content: flex-end; gap: 12px 20px; min-width: 0; }
-  @media (hover: hover) and (pointer: fine) and (min-width: 1200px) { .keys:not([hidden]) { display: flex; } }
+  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
   .kg { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .kl { font: 600 9.5px/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
   .kc { display: flex; align-items: flex-end; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
