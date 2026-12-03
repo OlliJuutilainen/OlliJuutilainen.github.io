@@ -267,7 +267,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tyypistä. Pois jätetyt kulkevat sovitteen tunnuksen alla muuttujassa `__lukimeenLajit` (yleinen `lajit()`, ikkuna muistaa: `lajit`);
   uusi sovite saa valitsimet palauttamalla `lajit`-tuloksen. Lönnrotin alaviitteen käsikirjoitusero tulee vain, kun molemmat lajit ovat
   mukana. Määrät lasketaan valinnasta riippumatta. Kantelettaressa ja SKVR:ssä ei lajeja. Ilman valintoja leike on tavulleen sama;
-  testi `lajit-testi.js` (vertaa `--sarja kal`:n leikkeisiin).
+  testi `lajit-testi.js` (vertaa `--sarja kal`:n leikkeisiin). Ibsen, Bokselskap ja Holberg: alla.
   SKVR (`skvr()`) kulkee samassa muuntimessa ehdolla `o.skvr` (l-rivit kappaleiksi, references-huomautukset, keruutiedot):
   aja sekä `--sarja kal` (leikkeiden pitää pysyä tavulleen ennallaan) että `--sarja skvr --elava` (runoluettelo ja haku piirtyvät
   vasta sivun skriptistä). Yksittäisen runon `ladonta: asiakirja` pitää keruutiedot ja lyhyen runon tekstinä (muuten md.js tekee
@@ -278,7 +278,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tunnistaa kolofonista. Kommentaari ja tekstikritiikki ovat erillisiä paloja (`img.sakkommentar[hx-get]`, `*_xref`), jotka haetaan
   `IB_RINNAKKAIN` kerrallaan; palvelin kuristaa tiheät haut (403), joten `ibHae()` yrittää uudelleen. Selain koodaa palan osoitteen
   `|`:n muotoon `%7C`: pesukoneen välimuistin täyttö rinnakkain on tehtävä samoilla nimillä (*Peer Gynt* 1 824 palaa). md.js ei tee
-  toistuvasta samasta numerosta juoksevaa otsikkoa (puhuja *V. EBERKOPF*). Testi `--sarja ib`.
+  toistuvasta samasta numerosta juoksevaa otsikkoa (puhuja *V. EBERKOPF*). Testi `--sarja ib`. Lajit (`IB_LAJIT`: kommentti, tekstikritiikki)
+  valittavissa kuten Kalevalassa; pois jätetyn lajin paloja ei haeta.
   Henry Parlands Skrifter (`parland()`): vanha SLS-alusta, teksti `interface.php`:n JS-oliolitteraalista (`plJasenna()`, ei evalia),
   leikataan `slsRunko()`lla: sen muutos koskee myös Parlandia (aja `--sarja sls` ja `--sarja pl`). Kirjaksi kootaan vain teosryhmä
   (*Sönder …*, *Idealrealisation (1929)*), ei toimittajan ryhmiä. Testi `--sarja pl`.
@@ -287,6 +288,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Bokselskapin sivun skripti korvaa koneiston kuvakkeilla ja poistaa tekstit, joten luvut haetaan aina palvelimen HTML:nä, myös
   avattu; Holberg hakee koko teoksen ja kommentaarin tulostusnäkymästä (`doc.view=print`) lukunäkymästäkin. Kumpikin vain palvelimen
   renderöimiä sivuja, ei rajapintoja. Testit `--sarja bs` ja `--sarja hb` (Peder Paars: 5,8 Mt:n tulostusnäkymä).
+  Lajit valittavissa kuten Kalevalassa (`BS_LAJIT`, `HB_LAJIT`), laji koneiston luokasta. Bokselskapin tekijän alaviite on `span.footnote`, joka
+  alkaa *Note i orig.utg.* tai *Forfatternote* (muut ovat tekstikritiikkiä). Holbergin alaviitteen sisäinen koneisto tulee vain, kun sekä
+  Holbergin alaviitteet että sen oma laji ovat mukana, ja `kombiTekst` vain tekstikritiikin ja toisintojen kanssa; kumpaakaan ei lasketa.
+  Ibsenin palat, Bokselskapin luvut ja Holbergin tulostusnäkymät ovat sivun muistissa (`muistissa()`, `__lukimeenMuisti`; tyhjää tai
+  epäonnistunutta ei pidetä), joten valinnan muutos ei hae uudelleen. Testi `lajit-editiot-testi.js` (vertaa pesukoneen leikkeisiin).
   PubMed antaa skriptittömälle haulle evästetarkistuksen (203), jota ei kierretä; Duodecim (`duodecim()`) on Angular-sovellus,
   joten pesukone ei aja sitä, ja se mitataan sivun skriptit ajavalla selaimella. Duodecimin `RAHOITUS` on *mainokset* (mainospaikka
   `app-adds`), joten se ei ole tuettujen listassa.

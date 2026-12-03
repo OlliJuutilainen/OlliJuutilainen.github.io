@@ -27,10 +27,10 @@ let leike = null, arvottu = null, tab = null;
 const PS_ISO = 60000;
 let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin = null;
 
-/* Alaviitteiden lajit (Avoin Kalevala): leikkuri kertoo lähteen huomautuslajit määrineen (leike.lajit), ja ikkuna piirtää niistä
+/* Alaviitteiden lajit (Avoin Kalevala, Ibsen, Bokselskap, Holberg): leikkuri kertoo lähteen huomautuslajit määrineen (leike.lajit), ja ikkuna piirtää niistä
    salmiakkivalinnat. Valinnan muutos ajaa leikkurin uudelleen kuten Perseuksen valinnat (sama ajastin ja jono; leike.js lukee
    pois jätettävät lajit muuttujasta __lukimeenLajit). ljPois: sovitteen tunnus → pois jätetyt lajit; muistetaan (lajit), joten
-   uusi laji on oletuksena mukana. Ryhmä (kommentaarit) ja kaikki kytkevät jäsenensä kuten Perseuksen kaikki-nappi: kun kaikki
+   uusi laji on oletuksena mukana. Ryhmä (Kalevalan kommentaarit) ja kaikki kytkevät jäsenensä kuten Perseuksen kaikki-nappi: kun kaikki
    ovat mukana, pois; muuten kaikki mukaan. Tyhjä valinta on sallittu (teksti ilman alaviitteitä). */
 let ljPois = {};
 
