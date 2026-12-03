@@ -100,8 +100,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  samalla rivillä *VideoKoti* (22 px korkea, kapealla 17) ja `© TUSINASOFT 2026` (20,5 px, kapealla 12) hiukan
-  pienempänä; tekstien alareuna on samalla korkeudella kuin mustan pyöreän
+  samalla rivillä *VideoKoti* (36 px korkea, kapealla 24) ja `© TUSINASOFT 2026` (20,5 px, kapealla 12) selvästi
+  pienempänä (kapealla TUSINASOFT asettuu VideoKotin alle); tekstien alareuna on samalla korkeudella kuin mustan pyöreän
   osan alin kohta kylkineen, vivun nipukkaa ei lasketa (käyttäjän päätös); VideoKotin ja TUSINASOFTin
   välissä reilu väli (48 px, kapealla 24).
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
@@ -111,6 +111,9 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
   nuolet kolmioina); ohjeen alareuna samalla viivalla kuin painatusten ja renkaan alareuna, selitteet samalla rivillä.
+  Ohje on vaakasuunnassa keskellä painatusten ja oikean reunan välistä tilaa (keskikohta noin 67–75 % leveydestä,
+  käyttäjä: keskempänä mutta oikealla). Alle 1100 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
+  puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
