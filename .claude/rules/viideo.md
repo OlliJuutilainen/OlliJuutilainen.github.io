@@ -103,13 +103,15 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä).
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko, selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ja säätimet ovat suoraan tällä pinnalla.
-- **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina. Ei
-  kehyksiä, otsikkopalkkeja, varjoja eikä jakoviivoja.
+- **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
+  reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
+  varjoja eikä jakoviivoja.
 - **3 tietolaatikko**: musta, ilman kehystä.
 - **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös säätimet, ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
   (isot kirjaimet, ÄÖÅ; muut tarkkeet perusmuotoonsa), joka on piirretty CSS:llä: merkki on yksi `u × u` -elementti ja
-  muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö 4 px). Kuvaruutunäytön teksti on
-  valkoinen mustin reunoin kuten kameran näytössä. Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
+  muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö ja säätimet 4 px, kapealla
+  3 px). **Tekstiin ei koskaan reunusta eikä varjoa** (käyttäjän sääntö); kuvaruutunäytön teksti on pelkkä valkoinen.
+  Säätimet ovat karkeita, eivät siroja: napit vähintään 56 × 48 px. Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
   pikselikirjasimella ja lopussa umpinainen kohdistin. Varsinainen teksti on näkymättömänä ruudunlukijoille.
 - **Värit**: mustavalkoharmaa. Sähkönsininen `#1f3cff` valkoisella tekstillä vain virheisiin ja muihin poikkeuskohtiin
   (asetukset, varmistukset), ei perusnäkymään; siellä valinnan korostus on keltainen `#f2e205`. Ei oranssia.
