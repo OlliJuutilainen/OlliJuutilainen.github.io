@@ -251,14 +251,18 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  .names2 { --lh: 36px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 48px; }
+  .names2 { --lh: 38px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 48px; }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #c9c9c9; }
-  /* Kapealla painatukset pysyvät yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
-     matalammaksi); TUSINASOFT pienenä. Alle 480 px koot seuraavat näytön leveyttä, ja rivi mahtuu noin 350 px:iin asti. */
+  /* VideoKotin yläreuna punaisen napin yläreunassa ja alareuna lieriön pinnan alareunassa: korkeus 48 − 10 = 38 px.
+     Kapealla (alle 720 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
+     matalammaksi), TUSINASOFT pienenä. Jotta logo pysyy napin mittaisena ja TUSINASOFT mahtuu viereen, koko REC-nappi
+     on 75 % (logo 28,5 px, kulman pyöristys samankeskinen: 18 + 10), ja TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
   @media (max-width: 719px) {
-    .brand { gap: 16px; }
-    .names2 { --lh: 28px; column-gap: 18px; }
-    .names2 .foot { font-size: 13px; letter-spacing: 0.22em; }
+    .hw { padding: 10px 14px 12px 10px; border-radius: 28px 28px 0 0; }
+    .rec { zoom: 0.75; }
+    .brand { gap: 10px; }
+    .names2 { --lh: 28.5px; column-gap: 12px; }
+    .names2 .foot { font-size: clamp(8px, calc(7.8vw - 19.8px), 16px); letter-spacing: 0.16em; }
   }
   .foot { margin: 0; font: 100 30px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
@@ -279,12 +283,6 @@
   .ar.r { border-width: 5px 0 5px 9px; border-left-color: currentColor; }
   .ar.u { border-width: 0 5px 9px; border-bottom-color: currentColor; }
   .ar.d { border-width: 9px 5px 0; border-top-color: currentColor; }
-  @media (max-width: 479px) {
-    .hw { padding: 10px 14px 14px 10px; border-radius: 34px 34px 0 0; }
-    .brand { gap: 12px; }
-    .names2 { --lh: 5.6vw; column-gap: 3.5vw; }
-    .names2 .foot { font-size: 2.85vw; letter-spacing: 0.2em; }
-  }
 </style>
 </head>
 <body>

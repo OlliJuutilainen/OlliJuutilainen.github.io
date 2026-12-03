@@ -101,11 +101,13 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  30 px välin jälkeen samalla rivillä *VideoKoti* (36 px korkea) ja `© TUSINASOFT 2026` (30 px, logon kokoon
-  vertautuvana), välissä reilu 48 px. Tekstien alareuna on samalla korkeudella kuin mustan lieriön pinnan alareuna
-  (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätös). Kapealla (alle 720 px) ei kahden rivin mallia
-  (käyttäjän päätös, palkki matalampi): painatukset samalla perusviivalla rinnakkain, TUSINASOFT pienenä (logo 28 px
-  ja TUSINASOFT 13 px; alle 480 px koot seuraavat näytön leveyttä: logo 5,6vw, TUSINASOFT 2,85vw, väli 3,5vw).
+  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026` (30 px, logon kokoon vertautuvana), välissä
+  reilu 48 px. VideoKotin yläreuna on punaisen napin yläreunassa ja alareuna mustan lieriön pinnan alareunassa
+  (38 px); TUSINASOFTin ja näppäinohjeen alareuna samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän
+  päätökset). Kapealla (alle 720 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi): REC-nappi 75 %
+  (`zoom`), logo napin mittainen (28,5 px), marginaali 10 ja kulma 28 px, TUSINASOFT pienenä rinnakkain samalla
+  perusviivalla; sen koko seuraa jäljelle jäävää tilaa (`clamp(8px, 7.8vw − 19.8px, 16px)`, harvennus .16em), ja rivi
+  mahtuu noin 350 px:iin asti.
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
