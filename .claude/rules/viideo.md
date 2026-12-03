@@ -68,6 +68,14 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 - Lataus: rivin ↓ on Dropboxin tilapäislinkki sellaisenaan (Dropbox lähettää sen liitteenä) tai Drive-reitti `&dl=1`.
   *Lataa kaikki* avaa uuteen välilehteen Dropbox-kansion `dl=1`:llä (zip) tai Drive-kansion (lataus Driven omalla
   *Lataa kaikki* -toiminnolla), ettei toisto katkea. Kansion zip sisältää kaiken kansiossa olevan, myös muut kuin mp4:t.
+- Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä): ▲▼ edellinen ja seuraava pätkä
+  (soi, jos edellinen soi), ◀▶ kelaus 10 s, P (sekä välilyönti ja Enter, kun mikään nappi ei ole valittuna)
+  toisto ja tauko, K tai F koko ruutu. Ohje näkyy television alla vain laitteilla, joissa on hiiri
+  (`hover: hover` ja `pointer: fine`).
+- Aikajanan kasetti on pikkuruinen symboli ilman numeroa. Hiiren alla tai näppäimistöllä valittuna se avaa
+  ponnahdusikkunan (numero, otsikko, alikansio, kesto), ja napsautus tai Enter soittaa. Kosketuksella ensimmäinen
+  napautus avaa ikkunan *▶ Katso* -napilla, ja toinen napautus samaan kasettiin tai *Katso* soittaa; muualle
+  napautus tai Esc sulkee. Ikkuna on `body`n lapsi, koska paneelin `clip-path` leikkaisi sen.
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
@@ -75,18 +83,25 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 ### Ilme
 
-- Yksi tumma teema: tumma harmaa (`#2b2b2b`, paneelit `#3e3e3e`) ja värit testikuvasta: väripalkit (`#c6c6c8`,
-  `#bec137`, `#28b7b7`, `#1fb122`, `#a917aa`, `#a71110`, `#08069b`, musta), harmaaporras, oranssi `#c38900`, pinkki
-  `#bb3860`, violetti `#6047ff`. Oranssi on korostusväri: soiva pätkä listassa ja kasetin tarrassa (musta teksti),
-  pätkän numero television näytössä.
-- Kuvaputkitelevisio (4:3-ruutu, merkkivalo neliönä, pätkän numero, P− ja P+, alalaidassa `VITEO·KOTI` ja pieni
-  väripalkki). Kun video ei näy, ruudulla on CSS:llä tehty testikuva (ruudukko, väripalkit, harmaaporras, mustassa
-  nimikentässä `VITEO | KOTI`), ja koodikenttä, haku ja virheet ovat sen mustassa keskikentässä. Pätkät ovat aikajanalla
-  pieninä mustina kasetteina (harmaa tarra, kelat neliöinä).
-- **Ei pyöreitä muotoja eikä häivytyksiä** (käyttäjän päätös): kulmat ovat suoria tai karkeita pikseliportaita
-  (`clip-path`), "pallot" neliöitä tai hyvin karkeita pikselipalloja. Ei `border-radius`ta, liukuvärejä, sumeita varjoja
-  eikä hehkuja; kova varjo ilman sumennusta käy. `linear-gradient` vain kovareunaisiin viivoihin (testikuvan ruudukko).
-- **Vain CSS ja järjestelmäfontit; ei kuvia, webfontteja, animaatioita, kohinaa eikä juovia** (käyttäjän päätös: kokemusta
-  kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
-- Testikuvan sisällön pitää mahtua ruutuun 280 px:n leveydestä alkaen kaikissa tiloissa (virhe + koodikenttä).
+Kaksi pintaa harmaalla alustalla (käyttäjän linjaus: "videokamera ja telkkarin sisältö"):
+
+- **Alusta**: vaaleahko harmaa `#a6a6a6` ("vähemmän vaalea vaaleanharmaa"), tumma teksti järjestelmän groteskilla
+  (otsikko, lisätieto, soiva pätkä, alatunniste). Käyttäjän varavaihtoehto on täysin musta alusta.
+- **Videokamera** (fyysinen): runko ruudun ympärillä ja napit lähes mustia (`#151515`, napit `#262626`), oikeat
+  pyöristykset, pyöreä punainen merkkivalo (palaa, kun video soi), laskurin ikkunassa pätkän numero oranssina,
+  ◀◀ ▶▶ edellinen ja seuraava pätkä, ⏏ Vaihda. Mahdollisimman vähän valikkomaisuutta ja tekstiä; koriste vain
+  harkiten (merkkivalo, silkkipainatuksen kaltainen `VITEO·KOTI`).
+- **Television sisältö** (ruutu, aikajana, pätkälista, kaukosäätimen ohje): musta, tasalevyinen fontti, testikuvan
+  värit (väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`, harmaaporras, oranssi `#c38900`
+  korostuksena, syaani alikansioille, pinkki `#bb3860` ja violetti `#6047ff`). Paneeleissa pikseliportaiset kulmat
+  (`clip-path`). Ei pyöreitä muotoja eikä häivytyksiä; "pallot" ovat neliöitä tai hyvin karkeita pikselipalloja
+  (kaukosäätimen napit P ja K). Kun video ei näy, ruudulla on CSS-testikuva (ruudukko, väripalkit, harmaaporras,
+  `VITEO | KOTI`), ja koodikenttä, haku ja virheet ovat sen mustassa keskikentässä.
+- Kaukosäätimen ohje on kaukosäätimen tai kameran, ei tietokoneen näppäimistön, tyyliin, pikselimäisenä: nelisuuntainen
+  ohjainristi ja pikselipallonapit.
+- **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), webfontteja, animaatioita, liukuvärejä, sumeita varjoja,
+  kohinaa eikä juovia** (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan
+  kovareunaisiin ruudukkoviivoihin; kova varjo ilman sumennusta käy. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+- Testikuvan sisällön pitää mahtua ruutuun ja television alalaidan 280 px:n leveydestä alkaen.
+- Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste juuren CLAUDE.md:n *Alatunniste*-osion mukaan.
