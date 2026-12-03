@@ -231,13 +231,14 @@
      samankeskinen renkaan kanssa (säde = renkaan säde 24 + marginaali). */
   .hw { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 40px; padding: 12px 24px 16px 12px;
     background: var(--hw); color: var(--hw-ink); border-radius: 36px 36px 0 0; }
-  /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan pyöreän osan alin kohta (vivun nipukkaa ei lasketa):
-     .rec-laatikko päättyy renkaan kyljen alareunaan (48 + 3 px), ja sen perusviiva on laatikon alareuna. */
-  .brand { align-self: flex-start; display: flex; align-items: baseline; gap: 16px; }
+  /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan lieriön pinnan alareuna (ei varjossa olevaa kylkeä
+     eikä vivun nipukkaa): .rec-laatikko päättyy renkaan pinnan alareunaan (48 px), ja sen perusviiva on laatikon
+     alareuna. */
+  .brand { align-self: flex-start; display: flex; align-items: baseline; gap: 30px; }
   /* REC (koriste): punainen START/STOP-nappi matalana lieriönä mustan lukitusrenkaan keskellä; renkaasta lähtee oikealle
      alas vipu (LOCK/STANDBY), jossa on säteen suuntaiset tarttumaurat. Pinnat tasavärisiä; kolmiulotteisuus vain
      varjoista: lieriön kylki on kova varjo pinnan alla, pudotusvarjo pehmeä. Ei liukuvärejä eikä kiiltoa. */
-  .rec { flex: none; position: relative; width: 60px; height: 51px; }
+  .rec { flex: none; position: relative; width: 60px; height: 48px; }
   .rec .lever { position: absolute; left: 24px; top: 14px; width: 35px; height: 20px; transform-origin: 0 50%; transform: rotate(38deg);
     border-radius: 5px 10px 10px 5px; background: #161617;
     box-shadow: 1.8px 2.4px 0 #050505, 3px 5px 5px rgba(0, 0, 0, 0.55); }
@@ -255,18 +256,20 @@
   /* Kun painatukset eivät mahdu rinnakkain: TUSINASOFT VideoKotin alle reilulla välillä, ja ©-merkki keskelle V:n
      kärkeä (V:n keskikohta on 8/22 logon korkeudesta vasemmasta reunasta). */
   @media (max-width: 719px) {
+    .brand { gap: 16px; }
     .names2 { flex-direction: column; align-items: flex-start; row-gap: calc(var(--lh) * 0.6); }
+    .names2 .foot { font-size: 22px; }
     .foot .c { display: inline-block; width: calc(var(--lh) * 16 / 22); text-align: center; letter-spacing: 0; }
   }
-  .foot { margin: 0; font: 100 20.5px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
+  .foot { margin: 0; font: 100 30px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
      Ohjeen alareuna (napit ja nuolet) samalla viivalla kuin painatusten alareuna: laatikko alkaa REC-renkaan
      yläreunasta ja on yhtä korkea kuin .rec, sisältö laatikon pohjassa. Vaakasuunnassa keskellä painatusten ja
-     oikean reunan välistä tilaa (leveällä noin 2/3–3/4 leveydestä). Kapeammalla kuin 1100 px, missä ohje ei enää
+     oikean reunan välistä tilaa. Kapeammalla kuin 1200 px, missä ohje ei enää
      mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
-  .keys { display: none; align-self: flex-start; min-height: 51px; margin: 0 auto; flex-wrap: wrap; align-items: flex-end;
+  .keys { display: none; align-self: flex-start; min-height: 48px; margin: 0 auto; flex-wrap: wrap; align-items: flex-end;
     align-content: flex-end; gap: 12px 20px; min-width: 0; }
-  @media (hover: hover) and (pointer: fine) and (min-width: 1100px) { .keys:not([hidden]) { display: flex; } }
+  @media (hover: hover) and (pointer: fine) and (min-width: 1200px) { .keys:not([hidden]) { display: flex; } }
   .kg { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .kl { font: 600 9.5px/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
   .kc { display: flex; align-items: flex-end; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
@@ -281,7 +284,10 @@
     .hw { padding: 10px 14px 14px 10px; border-radius: 34px 34px 0 0; }
     .brand { gap: 12px; }
     .names2 { --lh: 24px; }
-    .foot { font-size: 12px; letter-spacing: 0.22em; }
+    .names2 .foot { font-size: 17px; letter-spacing: 0.22em; }
+  }
+  @media (max-width: 379px) {
+    .names2 .foot { font-size: 13px; }
   }
 </style>
 </head>

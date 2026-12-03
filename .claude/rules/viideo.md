@@ -83,7 +83,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   aikajanalla tilan mukaan (lähin kasetti siihen suuntaan; ilman aikajanaa listassa), Enter soittaa kohdistimen pätkän,
   P (ja välilyönti, kun mikään nappi ei ole valittuna) toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
   ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`),
-  ja vähintään 1100 px leveydellä.
+  ja vähintään 1200 px leveydellä.
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
@@ -101,10 +101,10 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  samalla rivillä *VideoKoti* (36 px korkea, kapealla 24) ja `© TUSINASOFT 2026` (20,5 px, kapealla 12) selvästi
-  pienempänä (alle 720 px leveydellä TUSINASOFT VideoKotin alla, väli 0,6 × logon korkeus, ja ©-merkin
-  keskikohta V:n kärjen keskellä); tekstien alareuna on samalla korkeudella kuin mustan pyöreän
-  osan alin kohta kylkineen, vivun nipukkaa ei lasketa (käyttäjän päätös); VideoKotin ja TUSINASOFTin
+  30 px välin jälkeen samalla rivillä *VideoKoti* (36 px korkea, kapealla 24) ja `© TUSINASOFT 2026` (30 px, logon
+  kokoon vertautuvana; allekkain 22 px, kapealla 17 ja alle 380 px 13) (alle 720 px leveydellä TUSINASOFT VideoKotin alla, väli 0,6 × logon korkeus, ja ©-merkin
+  keskikohta V:n kärjen keskellä); tekstien alareuna on samalla korkeudella kuin mustan lieriön
+  pinnan alareuna (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätös); VideoKotin ja TUSINASOFTin
   välissä reilu väli (48 px, kapealla 24).
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
@@ -113,8 +113,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
   nuolet kolmioina); ohjeen alareuna samalla viivalla kuin painatusten ja renkaan alareuna, selitteet samalla rivillä.
-  Ohje on vaakasuunnassa keskellä painatusten ja oikean reunan välistä tilaa (keskikohta noin 67–75 % leveydestä,
-  käyttäjä: keskempänä mutta oikealla). Alle 1100 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
+  Ohje on vaakasuunnassa keskellä painatusten ja oikean reunan välistä tilaa (keskikohta noin 71–81 % leveydestä,
+  käyttäjä: keskempänä mutta oikealla). Alle 1200 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
   puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
