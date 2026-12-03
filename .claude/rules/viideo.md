@@ -82,7 +82,8 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 - Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä): nuolet siirtävät kohdistinta
   aikajanalla tilan mukaan (lähin kasetti siihen suuntaan; ilman aikajanaa listassa), Enter soittaa kohdistimen pätkän,
   P (ja välilyönti, kun mikään nappi ei ole valittuna) toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
-  ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`).
+  ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`),
+  ja vähintään 1100 px leveydellä.
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
