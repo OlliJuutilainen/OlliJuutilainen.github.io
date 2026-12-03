@@ -101,8 +101,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
   samalla rivillä *VideoKoti* (22 px korkea, kapealla 17) ja `© TUSINASOFT 2026` (20,5 px, kapealla 12) hiukan
-  pienempänä; tekstien alareuna on samalla korkeudella kuin punaisen napin
-  alareuna kylkineen, ei lukitusrenkaan (käyttäjän päätös).
+  pienempänä; tekstien alareuna on samalla korkeudella kuin mustan pyöreän
+  osan alin kohta kylkineen, vivun nipukkaa ei lasketa (käyttäjän päätös).
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
