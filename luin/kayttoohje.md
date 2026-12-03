@@ -489,7 +489,7 @@ Valikon sulkee myös napautus sen ulkopuolelle. Kirjanmerkkiä valikossa ei ole;
 - *Tallenna*, Ctrl+Enter tai napautus ruudun ulkopuolelle tallentaa.
 - *Peruuta* tai Esc peruu muutoksen; juuri tehty alleviivaus poistuu silloin.
 
-Kirjauksellisen alleviivauksen alussa on pieni kynä. Sen napautus näyttää kirjauksen, ja toinen napautus avaa sen muokattavaksi. Jos selain jää taustalle kesken kirjoittamisen, luonnos tallentuu.
+Kirjauksellisen alleviivauksen lopussa on pieni ontto kynä. Sen napautus näyttää kirjauksen, ja toinen napautus avaa sen muokattavaksi. Jos selain jää taustalle kesken kirjoittamisen, luonnos tallentuu.
 
 ### 6.7 Kopiointi ja lähde
 
