@@ -4,59 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#a6a6a6">
-<title>VITEO·KOTI</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b3b3b3">
+<title>VideoKoti</title>
 <style>
-  /* VITEO·KOTI (viideo/): kotivideopätkien katselusivu. Kaksi pintaa harmaalla alustalla:
-     1) Videokamera (fyysinen): lähes musta runko, oikeat pyöreät muodot, pyöreä punainen merkkivalo, vähän tekstiä,
-        järjestelmän groteski kuin silkkipainatus. Ei valikkomaisuutta.
-     2) Television sisältö (ruutu, pätkälista, aikajana): musta, tasalevyinen fontti, testikuvan värit, kovat kulmat
-        ja pikseliportaat; ei pyöreitä muotoja eikä häivytyksiä.
-     Ei kuvia, webfontteja, animaatioita, liukuvärejä eikä sumeita varjoja (linear-gradient vain testikuvan
-     kovareunaisiin ruudukkoviivoihin). */
+  /* VideoKoti (viideo/): kotivideopätkien katselusivu. Mittapuu on Sonyn videokameran kuvaruutunäyttö televisiossa.
+     Kerrokset:
+     0 laitteisto: alalaidan kameran runko. Ainoa paikka, jossa on järjestelmäfontteja, pyöreyttä ja varjoja
+       (REC-nappi lieriönä lukitusrenkaineen; ei liukuvärejä eikä kiiltoa).
+     1 käyttöjärjestelmä: kohtalaisen vaalea harmaa tausta; otsikot, selitteet ja säätimet suoraan sen päällä.
+     2 lohkot: kuvaruutu mustana, aikajana ja lista tummanharmaina suorakulmioina. Ei kehyksiä, otsikkopalkkeja
+       eikä ikkunan tuntua.
+     3 tietolaatikko: musta. Virheet sähkönsinisellä; siellä valinta keltaisella.
+     Kerroksissa 1–3 kaikki teksti ja symbolit samalla 5 × 7 -pikselikirjasimella (isot kirjaimet). Karua tekniikkaa:
+     ei varjoja, kohokuvioita, pyöreitä muotoja, häivytyksiä, palkkeja, jakoviivoja eikä koristeita. Kohdistin
+     (kaukosäädin tai hiiri) on negatiivi. Ei kuvia, fonttitiedostoja eikä animaatioita. */
   :root {
-    color-scheme: dark;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    color-scheme: light;
+    --u: 2px;
     --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    /* alusta */
-    --page: #a6a6a6;
-    --page-ink: #0c0c0c;
-    --page-muted: #3c3c3c;
-    /* videokamera */
-    --body: #151515;
-    --body-hi: #262626;
-    --body-ink: #a9a9a9;
-    --rec: #e1261c;
-    --rec-off: #4a1713;
-    /* television sisältö */
-    --scr: #000;
-    --white: #f7f7f7;
-    --ink: #e6e6e6;
-    --muted: #9a9a9a;
-    --line: #262626;
-    --axis: #808080;
-    --orange: #c38900;
-    --cyan: #28b7b7;
+    --hn: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --os: #b3b3b3;
+    --os-ink: #0b0b0b;
+    --os-muted: #3b3b3b;
+    --win: #3e3e3e;
+    --ink: #f4f4f4;
+    --muted: #ababab;
+    --sep: #2b2b2b;
+    --hi: #f2e205;
+    --blue: #1f3cff;
+    --hw: #2b2b2d;
+    --hw-ink: #e2e2e2;
+    --gold: #d4b474;
     /* testikuvan väripalkit */
     --b1: #c6c6c8; --b2: #bec137; --b3: #28b7b7; --b4: #1fb122; --b5: #a917aa; --b6: #a71110; --b7: #08069b; --b8: #000;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { margin: 0; background: var(--page); color: var(--page-ink); font: 15px/1.45 var(--sans); }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--os); color: var(--os-ink);
+    font: 15px/1.45 var(--sans); }
   button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-  a { color: inherit; }
+  a { color: inherit; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
-  :focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* Portaittainen pikselikulma (television sisältö): kolme askelta, askeleen koko --p. */
-  .px { clip-path: polygon(0 calc(var(--p) * 3), var(--p) calc(var(--p) * 3), var(--p) var(--p), calc(var(--p) * 3) var(--p),
-    calc(var(--p) * 3) 0, calc(100% - var(--p) * 3) 0, calc(100% - var(--p) * 3) var(--p), calc(100% - var(--p)) var(--p),
-    calc(100% - var(--p)) calc(var(--p) * 3), 100% calc(var(--p) * 3), 100% calc(100% - var(--p) * 3),
-    calc(100% - var(--p)) calc(100% - var(--p) * 3), calc(100% - var(--p)) calc(100% - var(--p)),
-    calc(100% - var(--p) * 3) calc(100% - var(--p)), calc(100% - var(--p) * 3) 100%, calc(var(--p) * 3) 100%,
-    calc(var(--p) * 3) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 3),
-    0 calc(100% - var(--p) * 3)); }
+  /* Pikselikirjasin: jokainen merkki on yksi u × u -elementti, jonka muut pikselit ovat kovia varjoja
+     (calc(var(--u) * n)); merkin leveys 5 (symboleilla --w), väli 1, korkeus 7. Sanat rivittyvät; liian pitkä sana
+     katkeaa merkkien välistä. Varsinainen teksti on näkymättömänä ruudunlukijoille. */
+  .px { display: inline-flex; flex-wrap: wrap; align-items: flex-start; row-gap: calc(var(--u) * 3); max-width: 100%;
+    vertical-align: top; }
+  .px .w { display: flex; flex-wrap: wrap; row-gap: calc(var(--u) * 3); min-width: 0; }
+  .px i { flex: none; width: var(--u); height: var(--u); margin: 0 calc(var(--u) * var(--w, 5)) calc(var(--u) * 6) 0; }
 
   /* Testikuvan väripalkit. */
   .bars { display: flex; }
@@ -66,208 +65,208 @@
   .bars i:nth-child(5) { background: var(--b5); } .bars i:nth-child(6) { background: var(--b6); }
   .bars i:nth-child(7) { background: var(--b7); } .bars i:nth-child(8) { background: var(--b8); }
 
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 0; }
-
-  /* ---- Alusta: otsikko ---- */
-  .top { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px; }
+  /* ---- 1: käyttöjärjestelmä ---- */
+  /* Rivinkorkeus 0: pikselitekstin rivi on tasan merkin korkuinen, ettei fontin tukirivi siirrä sitä. */
+  .wrap { flex: 1 0 auto; width: 100%; max-width: 1140px; margin: 0 auto; padding: 22px 16px 0; line-height: 0; }
+  .top { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 22px; }
   .top .names { flex: 1; min-width: 0; }
-  .top h1 { margin: 0; font-size: 1.3rem; line-height: 1.25; font-weight: 700; letter-spacing: 0.01em; overflow-wrap: anywhere; }
-  .top .sub { margin: 2px 0 0; color: var(--page-muted); font-size: 0.9rem; }
+  .top h1 { margin: 0; --u: 3px; font-size: inherit; }
+  .top .sub { margin: 9px 0 0; color: var(--os-muted); }
+  @media (min-width: 600px) { .top h1 { --u: 4px; } }
+  /* Selite lohkon yläpuolella ja paljaat tekstinapit käyttöjärjestelmän pinnalla. */
+  .lbl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; min-height: 26px; margin: 0 0 6px; }
+  .lbl h2 { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; font-size: inherit; }
+  .lbl .mut { color: var(--os-muted); }
+  .tbb { flex: none; display: inline-flex; align-items: center; padding: 4px; border: 0; border-radius: 0; background: none;
+    color: inherit; text-decoration: none; cursor: pointer; }
+  .tbb:hover, .tbb:focus-visible { outline: none; background: var(--os-ink); color: var(--os); }
+  .tbb:disabled { background: none; color: #858585; cursor: default; }
 
-  /* Kameran näppäin: kumimainen, pyöristetty, kova varjo. */
-  .btn { display: inline-block; padding: 5px 11px; border: 0; border-radius: 5px; background: var(--body-hi); color: #cfcfcf;
-    font: 600 12px/1.3 var(--sans); letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 0 #000; }
-  .btn:active { transform: translateY(2px); box-shadow: none; }
-  .btn:disabled { color: #5c5c5c; cursor: default; transform: none; box-shadow: 0 2px 0 #000; }
-
-  /* Ruudun näppäin: musta, ohut reuna, tasalevyinen versaali. */
-  .key2 { display: inline-block; padding: 3px 8px; border: 1px solid var(--axis); border-radius: 0; background: var(--scr);
-    color: var(--ink); font: 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
-    cursor: pointer; white-space: nowrap; }
-  .key2:hover { border-color: var(--white); color: var(--white); }
-  .key2:active { background: var(--white); color: #000; }
-  .key2:disabled { border-color: #3e3e3e; color: #5c5c5c; cursor: default; background: var(--scr); }
-
-  .main { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "aika" "lista"; }
+  .main { display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "aika" "lista"; }
   @media (min-width: 880px) {
     .main.loaded { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); grid-template-areas: "tv lista" "aika lista";
       align-items: start; }
   }
 
-  /* ---- Videokamera: runko ruudun ympärillä ---- */
+  /* ---- 2: lohkot ---- */
+  .blk { min-width: 0; color-scheme: dark; background: var(--win); color: var(--ink); }
+  .blk .tbb:hover, .blk .tbb:focus-visible { background: var(--ink); color: #000; }
+
+  /* Kuvaruutu: musta suorakulmio. Soiva pätkä yläpuolella, säätimet ja laskuri alapuolella paljaina merkkeinä. */
   .tvsec { grid-area: tv; min-width: 0; }
   .main:not(.loaded) .tvsec { width: 100%; max-width: 620px; margin: 0 auto; }
-  .tv { background: var(--body); border-radius: 18px; padding: clamp(10px, 2.2vw, 20px) clamp(10px, 2.2vw, 20px) 0;
-    box-shadow: inset 0 1px 0 var(--body-hi); }
-  .mask { padding: 4px; border-radius: 13px; background: #000; box-shadow: 0 0 0 1px var(--body-hi); }
-  .screen { position: relative; aspect-ratio: 4 / 3; container-type: inline-size; border-radius: 9px; background: #000;
-    overflow: hidden; }
-  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
-  .chin { display: flex; align-items: center; gap: 12px; padding: 12px 2px 14px; color: var(--body-ink); }
-  .badge { font: 700 11px/1 var(--sans); letter-spacing: 0.28em; white-space: nowrap; }
-  .chin .gap { flex: 1; }
-  /* Pyöreä punainen merkkivalo: palaa, kun video soi. */
-  .led { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--rec-off); }
-  .led.on { background: var(--rec); }
-  /* Laskurin ikkuna: pätkän numero. */
-  .chan { flex: none; white-space: nowrap; min-width: 3.6ch; padding: 3px 6px; border-radius: 2px; background: #000;
-    color: var(--orange); font: 700 13px/1.2 var(--mono); letter-spacing: 0.08em; text-align: center; }
+  .now .chan, .now .nd { flex: none; color: var(--os-muted); }
+  .now .nt { flex: 1; min-width: 0; }
+  /* 4:3; testikuva saa venyttää ruutua alaspäin, jos sen teksti ei muuten mahdu. */
+  .screen { position: relative; display: flex; flex-direction: column; aspect-ratio: 4 / 3; container-type: inline-size;
+    background: #000; overflow: hidden; }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
+  /* Kuvaruutunäyttö videon päällä: ▶ PLAY, ‖ PAUSE, ⏩ FF, ⏪ REW. Valkoinen, musta reunus kuten kameran näytössä. */
+  .vcr { position: absolute; left: 5%; top: 6%; --u: 4px; color: #fff; pointer-events: none;
+    filter: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000); }
+  @container (max-width: 360px) { .vcr { --u: 3px; } }
+  .ctl { display: flex; align-items: center; gap: 2px; margin-top: 6px; }
+  .ib { flex: none; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 32px; padding: 0 8px;
+    border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
+  .ib:hover, .ib:focus-visible { outline: none; background: var(--os-ink); color: var(--os); }
+  .ib:disabled { background: none; color: #858585; cursor: default; }
+  .time { flex: none; margin-left: auto; padding: 0 8px; }
+  #tv:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px; background: #000; color: #fff; }
+  #tv:fullscreen .screen { flex: 1; aspect-ratio: auto; }
+  #tv:fullscreen .now .chan, #tv:fullscreen .now .nd { color: #ababab; }
+  #tv:fullscreen .ib:hover, #tv:fullscreen .ib:focus-visible { background: #fff; color: #000; }
+  #tv:-webkit-full-screen { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px; background: #000; color: #fff; }
+  #tv:-webkit-full-screen .screen { flex: 1; aspect-ratio: auto; }
 
-  /* ---- Television sisältö: testikuva (koodikenttä, haku, virheet) ---- */
-  .tk { position: absolute; inset: 0; --g: max(1px, 0.45cqw); background-color: #3e3e3e;
+  /* Testikuva: koodikenttä, haku ja virheet. Ruudukko ja portaat ovat kovareunaisia värialueita. */
+  .tk { position: relative; flex: 1; display: flex; padding: 5.8cqw 11.8cqw; --g: max(1px, 0.45cqw); --bw: max(2px, 0.5cqw);
+    background-color: #3e3e3e;
     background-image: linear-gradient(90deg, #d6d6d6 var(--g), transparent var(--g)), linear-gradient(#d6d6d6 var(--g), transparent var(--g));
     background-size: calc(100% / 17) calc(100% / 13); background-position: calc(100% / 17 / 2) calc(100% / 13 / 2);
-    color: var(--white); font: clamp(12px, 2.4vw, 18px)/1.35 var(--mono); font-size: clamp(12px, 3.4cqw, 19px);
-    letter-spacing: 0.06em; text-transform: uppercase; }
-  .tk-in { position: absolute; top: 7.7%; bottom: 7.7%; left: 11.8%; right: 11.8%; display: flex; flex-direction: column;
-    background: #000; }
-  .tk .bars { flex: 0 0 11%; }
-  .tk-steps { flex: 0 0 5%; display: flex; }
+    color: #f7f7f7; font-size: clamp(12px, 3.4cqw, 19px); }
+  .tk-in { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #000; }
+  .tk .bars { flex: none; height: 7cqw; }
+  .tk-steps { flex: none; height: 3.2cqw; display: flex; }
   .tk-steps i { flex: 1; }
-  .tk-name { flex: 0 0 auto; display: flex; justify-content: center; padding: 0.35em 0; background: var(--white); }
-  .tk-name b { display: flex; background: #000; font-weight: 700; letter-spacing: 0.22em; }
-  .tk-name b span { padding: 0.15em 0.55em 0.15em 0.77em; }
-  .tk-name b span + span { border-left: max(2px, 0.5cqw) solid var(--white); }
-  .tk-msg { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.5em; padding: 0.6em 0.9em; }
-  .tk-low { flex: 0 0 4%; display: flex; }
+  .tk-name { flex: 0 0 auto; display: flex; justify-content: center; padding: 0.35em 0; background: #f7f7f7; --u: 3px; }
+  .tk-name b { display: flex; background: #000; }
+  .tk-name b > span { padding: 0.4em 0.6em 0.4em 0.7em; }
+  .tk-name b > span + span { border-left: var(--bw) solid #f7f7f7; }
+  .tk-msg { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 0.6em 0.9em; }
+  .tk-msg.err { background: var(--blue); }
+  .tk-low { flex: none; height: 2.5cqw; display: flex; }
   .tk-low i { flex: 1; }
   .tk p { margin: 0; }
-  .tk .msg { font-weight: 700; letter-spacing: 0.12em; color: var(--orange); }
-  .tk .more { text-transform: none; letter-spacing: 0.02em; font-size: 0.92em; }
-  .tk form { display: flex; flex-direction: column; gap: 0.4em; }
+  .tk form { display: flex; flex-direction: column; gap: 0.6em; }
+  .tk label { display: block; }
   .tk .row { display: flex; gap: 0.6em; flex-wrap: wrap; }
-  .tk input { flex: 1 1 10ch; min-width: 0; width: 10ch; max-width: 22ch; padding: 0.3em 0.45em; border: 2px solid var(--white); border-radius: 0;
-    background: #000; color: var(--white); font: inherit; letter-spacing: 0.1em; text-transform: none; caret-color: var(--white); }
-  .tk input:focus { outline: none; background: #262626; }
-  .tk button { padding: 0.3em 0.8em; border: 2px solid var(--orange); border-radius: 0; background: var(--orange); color: #000;
-    font-weight: 700; letter-spacing: 0.1em; cursor: pointer; }
+  /* Koodikenttä: selaimen kirjoitus on näkymätön; sama teksti näkyy pikselikirjasimella, lopussa umpinainen kohdistin. */
+  .tk .field { position: relative; flex: 1 1 10em; min-width: 0; max-width: 17em; border: var(--bw) solid #fff; }
+  .tk .field:focus-within { border-color: var(--hi); }
+  .tk input { display: block; width: 100%; height: calc(var(--u) * 7 + 0.8em); padding: 0 0.45em; border: 0; border-radius: 0;
+    background: transparent; color: transparent; caret-color: transparent; font: inherit; }
+  .tk input:focus { outline: none; }
+  .tk input::selection { background: rgba(255, 255, 255, 0.35); color: transparent; }
+  .mirror { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 0.45em; overflow: hidden; pointer-events: none; }
+  .mirror .px, .mirror .w { flex-wrap: nowrap; }
+  .tk button { display: flex; align-items: center; padding: 0 0.7em; border: var(--bw) solid #fff; border-radius: 0;
+    background: transparent; color: #fff; cursor: pointer; }
+  .tk button:hover, .tk button:focus-visible { outline: none; background: #fff; color: #000; }
+  .tk-msg.err button:hover, .tk-msg.err button:focus-visible { border-color: var(--hi); background: var(--hi); color: #000; }
+  .tk-msg.err .field:focus-within { border-color: var(--hi); }
+  .tk-msg:not(.err) .field:focus-within { border-color: #fff; }
+  @container (min-width: 440px) { .tk { --u: 3px; } .tk-name { --u: 4px; } }
+  @container (min-width: 560px) { .tk-name { --u: 5px; } }
   @container (max-width: 360px) {
-    .tk-in { top: 3.8%; bottom: 3.8%; left: 5.9%; right: 5.9%; }
-    .tk .bars { flex-basis: 7%; }
-    .tk-name { padding: 0.2em 0; }
-    .tk-msg { gap: 0.4em; padding: 0.4em 0.7em; }
+    .tk { padding: 2.9cqw 5.9cqw; }
+    .tk .bars { height: 4.5cqw; }
+    .tk-name { padding: 0.25em 0; }
+    .tk-msg { gap: 0.5em; padding: 0.4em 0.7em; }
     .tk-steps, .tk-low { display: none; }
   }
   @container (max-width: 260px) {
-    .tk .bars { flex-basis: 5%; }
-    .tk-msg { gap: 0.3em; padding: 0.3em 0.6em; }
+    .tk .bars { height: 3.5cqw; }
+    .tk-msg { gap: 0.4em; padding: 0.3em 0.6em; }
   }
 
-  /* Kaukosäätimen ohje (television sisältö): pikselinen nelisuuntainen ohjain ja napit. Vain laitteilla, joissa
-     on hiiri ja siis todennäköisesti näppäimistö. */
-  .panel.keys { --p: 2px; display: none; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; padding: 6px 12px;
-    font-size: 11px; letter-spacing: 0.1em; color: var(--white); }
-  @media (hover: hover) and (pointer: fine) { .main.loaded .panel.keys:not([hidden]) { display: flex; } }
-  .keys .k { white-space: nowrap; }
-  .keys .k span { color: var(--muted); }
-  /* Ohjainristi: 30 × 30 px, varret 10 px, nuolet 2 px:n pikseleinä. */
-  .pad { position: relative; flex: none; width: 30px; height: 30px; }
-  .pad::before, .pad::after { content: ""; position: absolute; background: var(--axis); }
-  .pad::before { left: 10px; top: 0; width: 10px; height: 30px; }
-  .pad::after { left: 0; top: 10px; width: 30px; height: 10px; }
-  .pad i { position: absolute; z-index: 1; width: 2px; height: 2px; background: #000; }
-  .pad .u { left: 14px; top: 3px; box-shadow: -2px 2px 0 #000, 0 2px 0 #000, 2px 2px 0 #000; }
-  .pad .d { left: 14px; top: 25px; box-shadow: -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000; }
-  .pad .l { left: 3px; top: 14px; box-shadow: 2px -2px 0 #000, 2px 0 0 #000, 2px 2px 0 #000; }
-  .pad .r { left: 25px; top: 14px; box-shadow: -2px -2px 0 #000, -2px 0 0 #000, -2px 2px 0 #000; }
-  /* Kaukosäätimen nappi: karkea pikselipallo (18 px, portaat 2 px). */
-  .rb { --p: 2px; display: inline-block; width: 18px; height: 18px; background: var(--b1); color: #000;
-    font: 700 11px/18px var(--mono); text-align: center; letter-spacing: 0; vertical-align: middle; }
+  /* Aikajana: pätkät kasetteina vuosien tai kuukausien kohdalla. */
+  .aika { grid-area: aika; min-width: 0; }
+  .aika .blk { padding: 12px; }
+  .zoom { display: flex; align-items: center; gap: 4px; }
+  .zoom .y { min-width: 48px; display: flex; justify-content: center; }
+  /* Tietolaatikko (3): kohdistimen pätkä aina samassa paikassa. */
+  .info { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 12px; background: #000; color: #fff; }
+  .info .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .info .l1 { display: flex; align-items: flex-start; gap: 12px; }
+  .info .n, .info .m { color: var(--muted); }
+  .info b { min-width: 0; }
+  .info .tbb:hover, .info .tbb:focus-visible { background: #fff; color: #000; }
+  @media (min-width: 600px) { .info b { --u: 3px; } }
+  .strip { position: relative; display: flex; align-items: flex-end; overflow-x: auto; padding: 16px 0 2px; --rows: 1; }
+  .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: stretch; }
+  .pile { align-self: center; display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: flex-start; gap: 4px;
+    height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px); margin: 0 5px 8px; }
+  .axis { height: 2px; background: var(--muted); }
+  .col.q { margin-left: 14px; }
+  .tick { align-self: center; margin: 4px 0 0; padding: 4px; border: 0; border-radius: 0; background: none; color: var(--muted); }
+  button.tick { color: var(--ink); cursor: pointer; }
+  button.tick:hover, button.tick:focus-visible { outline: none; background: var(--ink); color: #000; }
+  .cap { margin: 12px 0 0; color: var(--muted); }
+  /* Kasetti 36 × 22 px: ontto kehys, sisällä kaksi kelalenkkiä nauhalla yhdistettyinä. Kohdistin: negatiivi. */
+  .tape { position: relative; flex: none; width: 36px; height: 22px; padding: 0; border: 2px solid currentColor; border-radius: 0;
+    background: transparent; color: var(--ink); --sq: currentColor; cursor: pointer; }
+  .tape.kk { background: currentColor; --sq: var(--win); }
+  .tape:focus-visible { outline: none; }
+  .tape i { position: absolute; left: -2px; top: -2px; width: 2px; height: 2px; box-shadow: 8px 4px 0 var(--sq), 10px 4px 0 var(--sq), 6px 6px 0 var(--sq), 12px 6px 0 var(--sq), 4px 8px 0 var(--sq), 14px 8px 0 var(--sq), 4px 10px 0 var(--sq), 14px 10px 0 var(--sq), 6px 12px 0 var(--sq), 12px 12px 0 var(--sq), 8px 14px 0 var(--sq), 10px 14px 0 var(--sq), 24px 4px 0 var(--sq), 26px 4px 0 var(--sq), 22px 6px 0 var(--sq), 28px 6px 0 var(--sq), 20px 8px 0 var(--sq), 30px 8px 0 var(--sq), 20px 10px 0 var(--sq), 30px 10px 0 var(--sq), 22px 12px 0 var(--sq), 28px 12px 0 var(--sq), 24px 14px 0 var(--sq), 26px 14px 0 var(--sq), 12px 14px 0 var(--sq), 14px 14px 0 var(--sq), 16px 14px 0 var(--sq), 18px 14px 0 var(--sq), 20px 14px 0 var(--sq), 22px 14px 0 var(--sq); }
 
-  /* Alustalla: soiva pätkä television alla. */
-  .now { margin: 10px 4px 0; display: flex; gap: 1.1ch; align-items: baseline; min-height: 1.45em; font-size: 0.95rem; }
-  .now .n { color: var(--page-muted); font-family: var(--mono); font-size: 0.9em; }
-  .now .t { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
-  .now .g, .now .d { color: var(--page-muted); white-space: nowrap; }
-
-  /* ---- Television sisältö: paneelit (aikajana ja pätkälista) ---- */
-  .panel { --p: 3px; background: var(--scr); color: var(--ink); font: 14px/1.45 var(--mono); padding: 12px 12px 10px; }
-  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
-  .bar h2 { margin: 0; flex: 1; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--white); }
-  .bar h2 .cnt { font-weight: 400; letter-spacing: 0.1em; color: var(--muted); }
-
-  /* Aikajana: pätkät pikkuruisina kasetteina vuosien tai kuukausien kohdalla. */
-  .aika { grid-area: aika; min-width: 0; position: relative; }
-  .zoom { display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.12em; }
-  .zoom .y { min-width: 4ch; text-align: center; font-weight: 700; color: var(--white); }
-  /* Sarakkeet ovat yhtä leveitä, kun tilaa on; muuten sisällön levyisiä ja jana vierii. Pinon korkeus
-     (--rows) on korkeimman pinon mukainen, enintään neljä kasettia. */
-  .strip { position: relative; display: flex; align-items: flex-end; overflow-x: auto; padding: 4px 0 2px;
-    scrollbar-width: thin; --rows: 1; }
-  .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: stretch; font-size: 11px; }
-  .pile { align-self: center; display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: flex-start;
-    height: calc(var(--rows) * 19px); margin: 0 3px 3px; }
-  .axis { height: 2px; background: var(--axis); }
-  .col.q { margin-left: 10px; }
-  .col.q .axis { height: 0; background: none; border-top: 2px dashed var(--axis); }
-  .tick { align-self: center; margin: 0; padding: 0 2px; border: 0; background: none; font: 11px/1.5 var(--mono);
-    letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
-  .tick::before { content: ""; display: block; width: 2px; height: 5px; margin: 0 auto 1px; background: var(--axis); }
-  button.tick { cursor: pointer; color: var(--white); text-decoration: underline; text-decoration-color: #5c5c5c;
-    text-underline-offset: 3px; }
-  button.tick:hover { text-decoration-color: currentColor; }
-  .col.gap .tick::before { background: none; }
-
-  /* Kasetti: 16 × 10 px:n pikselisymboli (runko, musta ikkuna, kaksi kelaa); napautusalue 22 × 19 px. */
-  .tape { position: relative; flex: 0 0 auto; width: 22px; height: 19px; padding: 0; border: 0; background: none;
-    color: var(--b1); cursor: pointer; }
-  .tape i { position: absolute; left: 3px; top: 5px; width: 16px; height: 10px; background: currentColor; }
-  .tape i::before { content: ""; position: absolute; left: 3px; top: 4px; width: 10px; height: 4px; background: #000; }
-  .tape i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 2px; height: 2px; background: currentColor;
-    box-shadow: 4px 0 0 currentColor; }
-  .tape:hover, .tape.on { color: var(--white); }
-  .tape.cur { color: var(--orange); }
-  .tape:focus-visible { outline-offset: 0; }
-
-  /* Ponnahdusikkuna: kova, suorakulmainen; pätkän otsikko. */
-  .pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 16px)); padding: 7px 10px 8px; border: 2px solid var(--white);
-    background: #000; color: var(--white); font: 13px/1.4 var(--mono); box-shadow: 4px 4px 0 #000; }
-  .pop .pn { color: var(--orange); margin-right: 1ch; }
-  .pop b { overflow-wrap: anywhere; }
-  .pop .pm { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-  .pop .key2 { margin-top: 7px; border-color: var(--orange); background: var(--orange); color: #000; font-weight: 700; }
-  .cap { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
-
-  /* Pätkälista. */
+  /* Pätkälista: soivan pätkän kohdalla ▶, kohdistin negatiivina. */
   .lista { grid-area: lista; min-width: 0; }
-  .allnote { margin: -2px 0 8px; font-size: 12px; color: var(--muted); }
-  .clips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .grp { padding: 14px 8px 4px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); overflow-wrap: anywhere; }
-  .clip { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
-  .pick { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.1ch; padding: 7px 8px; border: 0;
-    background: none; text-align: left; cursor: pointer; }
-  .pick .n { color: var(--axis); }
-  .pick .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .pick .d { color: var(--muted); white-space: nowrap; }
-  .dl { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 2.6em; color: var(--muted);
-    text-decoration: none; }
-  .clip:hover { background: #1a1a1a; }
-  .dl:hover { color: var(--white); }
-  .clip.cur { background: var(--orange); }
-  .clip.cur .pick, .clip.cur .pick .n, .clip.cur .pick .d, .clip.cur .dl { color: #000; }
-  .clip.cur .pick .t { font-weight: 700; }
+  .lista .box { display: flex; flex-direction: column; }
+  .allnote { margin: 0; padding: 12px 12px 4px; color: var(--muted); }
+  .clips { list-style: none; margin: 0; padding: 0 0 8px; }
+  .grp { padding: 18px 12px 6px 32px; color: var(--muted); }
+  .clip { display: flex; align-items: stretch; }
+  .pick { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; padding: 10px 8px; border: 0;
+    border-radius: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .pick:focus-visible { outline: none; }
+  .pick .st { flex: none; width: 12px; }
+  .pick .n, .pick .d { flex: none; color: var(--muted); }
+  .pick .t { flex: 1; min-width: 0; }
+  .dl { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; color: var(--muted); text-decoration: none; }
+  .dl:hover, .dl:focus-visible { outline: none; background: #000; color: #fff; }
+  .clip.kk { background: var(--ink); }
+  .clip.kk .pick, .clip.kk .pick .n, .clip.kk .pick .d, .clip.kk .dl { color: #000; }
 
   @media (min-width: 880px) {
-    /* Leveällä lista on television vieressä ja vierii itse; rivien korkeus tulee televisiosta ja aikajanasta. */
+    /* Leveällä lista on kuvaruudun vieressä ja vierii itse; korkeus tulee kuvaruudusta ja aikajanasta. */
     .main.loaded .lista { align-self: stretch; position: relative; min-height: 360px; }
-    .main.loaded .lista .box { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .main.loaded .lista .box { position: absolute; inset: 0; }
     .main.loaded .lista .scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   }
   @media (max-width: 479px) {
-    .wrap { padding: 14px 10px 0; }
-    .tv { border-radius: 14px; }
-    .chin { gap: 9px; }
-    .panel { padding: 10px 8px 8px; }
+    .wrap { padding: 16px 10px 0; }
+    .aika .blk { padding: 8px; }
+    .ib { min-width: 36px; padding: 0 6px; }
   }
-  @media (max-width: 359px) {
-    .chin { gap: 7px; }
-    .badge { font-size: 10px; letter-spacing: 0.12em; }
-    .chin .btn { padding: 5px 7px; }
+  @media (max-width: 379px) {
+    #prev, #next { display: none; }
   }
 
-  .foot { margin: 34px 0 0; padding: 0 16px 20px; text-align: center; color: var(--page-muted); opacity: 0.75;
-    font-size: 0.68rem; line-height: 1.45; letter-spacing: 0.14em; }
+  /* ---- 0: laitteisto (kameran runko) ---- */
+  .hw { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 40px; padding: 12px 24px 14px 16px;
+    background: var(--hw); color: var(--hw-ink); border-radius: 18px 18px 0 0; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  /* REC (koriste): punainen START/STOP-nappi matalana lieriönä mustan lukitusrenkaan keskellä; renkaasta lähtee oikealle
+     alas vipu (LOCK/STANDBY), jossa on säteen suuntaiset tarttumaurat. Pinnat tasavärisiä; kolmiulotteisuus vain
+     varjoista: lieriön kylki on kova varjo pinnan alla, pudotusvarjo pehmeä. Ei liukuvärejä eikä kiiltoa. */
+  .rec { flex: none; position: relative; width: 60px; height: 56px; }
+  .rec .lever { position: absolute; left: 24px; top: 14px; width: 35px; height: 20px; transform-origin: 0 50%; transform: rotate(38deg);
+    border-radius: 5px 10px 10px 5px; background: #161617;
+    box-shadow: 1.8px 2.4px 0 #050505, 3px 5px 5px rgba(0, 0, 0, 0.55); }
+  .rec .lever::before { content: ""; position: absolute; left: 25px; top: 4px; width: 6.5px; height: 1.5px; background: #030303;
+    box-shadow: 0 1.5px 0 #2e2e30, 0 4px 0 #030303, 0 5.5px 0 #2e2e30, 0 8px 0 #030303, 0 9.5px 0 #2e2e30, 0 12px 0 #030303, 0 13.5px 0 #2e2e30; }
+  .rec .ring { position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; background: #161617;
+    box-shadow: 0 3px 0 #050505, 0 6px 6px rgba(0, 0, 0, 0.5); }
+  .rec .btn { position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #d8261c;
+    box-shadow: 0 3px 0 #8a1009, 0 3px 0 2px #000, 0 5px 4px 2px rgba(0, 0, 0, 0.6); }
+  /* Painatukset samalla rivillä ja samalla versaalikorkeudella: VideoKoti Handycam-logon tapaan raskaana, pyöreäpäätteisenä
+     ja kaltevana; TUSINASOFT hyvin ohuena ja väljästi harvennettuna, Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
+  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; }
+  .logo { font: 700 24px/1 "Arial Rounded MT Bold", "Helvetica Rounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-style: oblique 13deg; letter-spacing: -0.01em; color: #c9c9c9; }
+  .foot { margin: 0; font: 100 23.5px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
+  /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla. */
+  .keys { display: none; margin-left: auto; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; min-width: 0; }
+  @media (hover: hover) and (pointer: fine) { .keys:not([hidden]) { display: flex; } }
+  .kg { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .kl { font: 600 9.5px/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
+  .kc { display: flex; align-items: center; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
+  .kc b { display: inline-block; min-width: 17px; padding: 2px 3px; border: 1.5px solid currentColor; text-align: center; }
+  @media (max-width: 479px) {
+    .hw { padding: 10px 14px 12px 10px; border-radius: 14px 14px 0 0; }
+    .logo { font-size: 20px; }
+    .foot { font-size: 13px; letter-spacing: 0.22em; }
+  }
 </style>
 </head>
 <body>
@@ -277,90 +276,100 @@
       <h1 id="title"></h1>
       <p class="sub" id="sub" hidden></p>
     </div>
-    <button class="btn" id="eject" type="button" title="Vaihda koodi">⏏ Vaihda</button>
+    <button class="tbb" id="eject" type="button" title="Vaihda koodi" data-px>⏏ Vaihda</button>
   </header>
 
   <main class="main" id="main">
-    <section class="tvsec" aria-label="Televisio">
-      <div class="tv" id="tv">
-        <div class="mask">
-          <div class="screen">
-            <video id="video" controls playsinline preload="metadata" hidden></video>
-            <div class="tk" id="osd">
-              <div class="tk-in">
-                <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="tk-steps" aria-hidden="true"><i style="background:#000"></i><i style="background:#3e3e3e"></i><i style="background:#808080"></i><i style="background:#c6c6c6"></i><i style="background:#f7f7f7"></i></div>
-                <div class="tk-name"><b aria-label="VITEO·KOTI"><span>VITEO</span><span>KOTI</span></b></div>
-                <div class="tk-msg">
-                  <p class="msg" id="msg" hidden></p>
-                  <p class="more" id="more" hidden></p>
-                  <p class="more" id="hint" hidden>Koodin saat videoiden jakajalta.</p>
-                  <form id="form" autocomplete="off" hidden>
-                    <label for="code">Syötä koodi</label>
-                    <div class="row">
-                      <input id="code" name="code" type="text" inputmode="text" autocapitalize="none" autocorrect="off"
-                        spellcheck="false" maxlength="200" aria-describedby="more">
-                      <button type="submit">OK</button>
-                    </div>
-                  </form>
-                  <div class="row" id="retryRow" hidden><button type="button" id="retry">Uudelleen</button></div>
+    <section class="tvsec" id="tv" aria-label="Kuvaruutu">
+      <div class="lbl now" id="now" hidden><span class="chan" id="chan" aria-label="Pätkän numero"></span><span class="nt" id="nowT"></span><span class="nd" id="nowD"></span></div>
+      <div class="screen" id="screen">
+        <video id="video" playsinline preload="metadata" hidden></video>
+        <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
+        <div class="tk" id="osd">
+          <div class="tk-in">
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tk-steps" aria-hidden="true"><i style="background:#000"></i><i style="background:#3e3e3e"></i><i style="background:#808080"></i><i style="background:#c6c6c6"></i><i style="background:#f7f7f7"></i></div>
+            <div class="tk-name"><b aria-label="VideoKoti"><span data-px>VIDEO</span><span data-px>KOTI</span></b></div>
+            <div class="tk-msg" id="tkm">
+              <p class="msg" id="msg" hidden></p>
+              <p class="more" id="more" hidden></p>
+              <p class="more" id="hint" hidden data-px>Koodin saat videoiden jakajalta.</p>
+              <form id="form" autocomplete="off" hidden>
+                <label for="code" data-px>Syötä koodi</label>
+                <div class="row">
+                  <div class="field">
+                    <input id="code" name="code" type="text" inputmode="text" autocapitalize="none" autocorrect="off"
+                      spellcheck="false" maxlength="200" aria-describedby="more">
+                    <span class="mirror" id="mirror" aria-hidden="true"></span>
+                  </div>
+                  <button type="submit" data-px>OK</button>
                 </div>
-                <div class="tk-low" aria-hidden="true"><i style="background:#bb3860"></i><i style="background:#6047ff"></i></div>
-              </div>
+              </form>
+              <div class="row" id="retryRow" hidden><button type="button" id="retry" data-px>Uudelleen</button></div>
             </div>
+            <div class="tk-low" aria-hidden="true"><i style="background:#bb3860"></i><i style="background:#6047ff"></i></div>
           </div>
         </div>
-        <div class="chin">
-          <span class="badge">VITEO·KOTI</span>
-          <span class="gap"></span>
-          <span class="led" id="led" aria-hidden="true"></span>
-          <span class="chan" id="chan" aria-label="Pätkän numero">--</span>
-          <button class="btn" id="prev" type="button" title="Edellinen pätkä" aria-label="Edellinen pätkä" disabled>◀◀</button>
-          <button class="btn" id="next" type="button" title="Seuraava pätkä" aria-label="Seuraava pätkä" disabled>▶▶</button>
-        </div>
       </div>
-      <div class="keys panel px" id="keys" hidden>
-        <span class="pad" aria-hidden="true"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i></span>
-        <span class="k">▲▼ <span>PÄTKÄ</span></span>
-        <span class="k">◀▶ <span>KELAA</span></span>
-        <span class="k"><b class="rb px">P</b> <span>PLAY</span></span>
-        <span class="k"><b class="rb px">K</b> <span>KOKO RUUTU</span></span>
+      <div class="ctl" id="ctl" hidden>
+        <button class="ib" id="play" type="button" aria-label="Toista" data-px>▶</button>
+        <button class="ib" id="rew" type="button" title="Kelaa taakse 10 s" aria-label="Kelaa taakse 10 s" data-px>⏪</button>
+        <button class="ib" id="ff" type="button" title="Kelaa eteen 10 s" aria-label="Kelaa eteen 10 s" data-px>⏩</button>
+        <button class="ib" id="prev" type="button" title="Edellinen pätkä" aria-label="Edellinen pätkä" disabled data-px>⏮</button>
+        <button class="ib" id="next" type="button" title="Seuraava pätkä" aria-label="Seuraava pätkä" disabled data-px>⏭</button>
+        <span class="time" id="time" aria-label="Kohta"></span>
+        <button class="ib" id="full" type="button" title="Koko ruutu" aria-label="Koko ruutu" data-px>⛶</button>
       </div>
-      <p class="now" id="now" hidden></p>
     </section>
 
-    <section class="aika panel px" id="aika" aria-label="Aikajana" hidden>
-      <div class="bar">
-        <h2>AIKAJANA</h2>
+    <section class="aika" id="aika" aria-label="Aikajana" hidden>
+      <div class="lbl">
+        <h2 data-px>Aikajana</h2>
         <div class="zoom" id="zoom" hidden>
-          <button class="key2" id="zoomOut" type="button">◀ Vuodet</button>
-          <button class="key2" id="yPrev" type="button" aria-label="Edellinen vuosi">‹</button>
+          <button class="tbb" id="zoomOut" type="button" data-px>◀ Vuodet</button>
+          <button class="tbb" id="yPrev" type="button" aria-label="Edellinen vuosi" data-px>‹</button>
           <span class="y" id="yNow"></span>
-          <button class="key2" id="yNext" type="button" aria-label="Seuraava vuosi">›</button>
+          <button class="tbb" id="yNext" type="button" aria-label="Seuraava vuosi" data-px>›</button>
         </div>
       </div>
-      <div class="strip" id="strip"></div>
-      <p class="cap" id="cap" hidden>Vuotta napauttamalla näet kuukaudet.</p>
+      <div class="blk">
+        <div class="info" id="info" aria-live="polite">
+          <div class="tx"><div class="l1"><span class="n" id="infoN"></span><b id="infoT"></b></div><span class="m" id="infoM"></span></div>
+          <button class="tbb" id="infoPlay" type="button" data-px>▶ Katso</button>
+        </div>
+        <div class="strip" id="strip"></div>
+        <p class="cap" id="cap" hidden data-px>Vuotta napauttamalla näet kuukaudet.</p>
+      </div>
     </section>
 
     <section class="lista" id="lista" aria-label="Pätkät" hidden>
-      <div class="box panel px">
-        <div class="bar">
-          <h2>PÄTKÄT <span class="cnt" id="count"></span></h2>
-          <a class="key2" id="all" href="#">Lataa kaikki ↓</a>
+      <div class="box">
+        <div class="lbl">
+          <h2><span data-px>Pätkät</span><span class="mut" id="count"></span></h2>
+          <a class="tbb" id="all" href="#" data-px>Lataa kaikki ↓</a>
         </div>
-        <p class="allnote" id="allnote"></p>
-        <div class="scroll"><ul class="clips" id="clips"></ul></div>
+        <div class="blk scroll"><p class="allnote" id="allnote"></p><ul class="clips" id="clips"></ul></div>
       </div>
     </section>
   </main>
 </div>
-<div class="pop" id="pop" hidden>
-  <span class="pn" id="popN"></span><b id="popT"></b>
-  <p class="pm" id="popM"></p>
-  <button class="key2" id="popPlay" type="button">▶ Katso</button>
-</div>
-<p class="foot">© TUSINASOFT 2026</p>
+
+<footer class="hw">
+  <div class="brand">
+    <span class="rec" aria-hidden="true"><span class="lever"></span><span class="ring"></span><span class="btn"></span></span>
+    <div class="names2">
+      <span class="logo">VideoKoti</span>
+      <p class="foot">© TUSINASOFT 2026</p>
+    </div>
+  </div>
+  <div class="keys" id="keys" aria-label="Näppäimet" hidden>
+    <div class="kg"><span class="kl">VALITSE</span><span class="kc">◀ ▲ ▼ ▶</span></div>
+    <div class="kg"><span class="kl">KATSO</span><span class="kc"><b>ENTER</b></span></div>
+    <div class="kg"><span class="kl">PLAY</span><span class="kc"><b>P</b></span></div>
+    <div class="kg"><span class="kl">KELAA</span><span class="kc"><b>R</b><b>F</b></span></div>
+    <div class="kg"><span class="kl">KOKO RUUTU</span><span class="kc"><b>K</b></span></div>
+  </div>
+</footer>
 
 <script>
 (function () {
@@ -374,30 +383,101 @@
   var RETRY_GAP = 60 * 1000;          // toistovirheen jälkeen lista haetaan enintään kerran minuutissa
   var LINK_AGE = 3.5 * 3600 * 1000;   // Dropboxin linkit vanhenevat neljässä tunnissa
   var PROBES = 4;                     // kestoja luetaan enintään neljästä tiedostosta kerrallaan
-  var ROWS = 4, TW = 22;              // aikajanan kasettipino: rivit, kasetin (napautusalueen) leveys
+  var ROWS = 4, TW = 36, TG = 4;      // aikajanan kasettipino: rivit, kasetin leveys, väli
 
   var $ = function (id) { return document.getElementById(id); };
   var video = $("video");
-  var S = { code: "", data: null, files: [], dur: [], cur: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0 };
-  var wantPlay = false, resume = null;
-  var pop = { i: -1, pinned: false }, viaPointer = false;   // aikajanan ponnahdusikkuna
+  // cur = soiva tai valittu pätkä, kk = kohdistin (kaukosäätimen nuolet tai hiiri).
+  var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0 };
+  var wantPlay = false, resume = null, lastPointer = "mouse", viaPointer = false;
+
+  // ---- Pikselikirjasin --------------------------------------------------------
+  // Merkki: 7 base32-numeroa (rivit ylhäältä, 5 bittiä) tai "leveys:rivit heksana". Tuntematon kirjain korvautuu
+  // perusmuodollaan (é → E), muu merkki tyhjällä.
+  var FONT = {
+    A: "ehhhvhh", B: "uhhuhhu", C: "ehggghe", D: "sihhhis", E: "vgguggv", F: "vgguggg", G: "ehgnhhf", H: "hhhvhhh",
+    I: "e44444e", J: "72222ic", K: "hikokih", L: "ggggggv", M: "hrllhhh", N: "hhpljhh", O: "ehhhhhe", P: "uhhuggg",
+    Q: "ehhhlid", R: "uhhukih", S: "fgge11u", T: "v444444", U: "hhhhhhe", V: "hhhhha4", W: "hhhllla", X: "hha4ahh",
+    Y: "hhha444", Z: "v1248gv", "Ä": "a0ehvhh", "Ö": "a0ehhhe", "Å": "40ehvhh", "0": "ehjlphe", "1": "4c4444e",
+    "2": "eh1248v", "3": "v2421he", "4": "26aiv22", "5": "vgu11he", "6": "68guhhe", "7": "v124888", "8": "ehhehhe",
+    "9": "ehhf12c", ":": "0cc0cc0", ".": "00000cc", ",": "0000c48", "-": "000v000", "/": "01248g0", "·": "000cc00",
+    "'": "c480000", "?": "eh12404", "!": "4444404", "(": "2488842", ")": "8422248", "+": "044v440", ";": "0cc0c48",
+    "=": "00v0v00", "&": "cik8lid", "_": "000000v", "\"": "aa00000", "*": "04lel40", "#": "aavavaa", "…": "00000l0",
+    "↓": "444le40", "‹": "0248420", "›": "0842480", "█": "vvvvvvv", "▶": "gosusog", "◀": "137f731", "‖": "rrrrrrr",
+    "⏏": "04ev0v0", "⏩": "8:88,cc,ee,ff,ee,cc,88", "⏪": "8:11,33,77,ff,77,33,11", "⏮": "6:21,23,27,2f,27,23,21",
+    "⏭": "6:21,31,39,3d,39,31,21", "⛶": "7:63,41,00,00,00,41,63"
+  };
+  var ALIAS = { "–": "-", "—": "-", "’": "'", "´": "'", "“": "\"", "”": "\"", "×": "X" };
+  var GLYPH = {};
+  function cu(n) { return n ? "calc(var(--u) * " + n + ")" : "0"; }
+  function glyph(ch) {
+    if (GLYPH[ch]) return GLYPH[ch];
+    var code = FONT[ch];
+    if (code == null && ALIAS[ch]) code = FONT[ALIAS[ch]];
+    if (code == null && ch.normalize) code = FONT[ch.normalize("NFD").charAt(0)];
+    code = code || "";
+    var w = 5, rows = [], sh = [], bg = false;
+    if (code.indexOf(":") > 0) {
+      w = +code.split(":")[0];
+      rows = code.split(":")[1].split(",").map(function (h) { return parseInt(h, 16); });
+    } else {
+      for (var r = 0; r < code.length; r++) rows.push(parseInt(code.charAt(r), 32));
+    }
+    rows.forEach(function (v, y) {
+      for (var x = 0; x < w; x++) {
+        if (!(v & (1 << (w - 1 - x)))) continue;
+        if (!x && !y) bg = true; else sh.push(cu(x) + " " + cu(y) + " 0 currentColor");
+      }
+    });
+    return (GLYPH[ch] = { w: w, sh: sh.join(", "), bg: bg });
+  }
+  function pixText(str) {
+    var box = document.createElement("span"), sr = document.createElement("span");
+    box.className = "px";
+    sr.className = "sr";
+    sr.textContent = str;
+    box.appendChild(sr);
+    var words = str.toUpperCase().split(" ");
+    words.forEach(function (word, k) {
+      var w = document.createElement("span");
+      w.className = "w";
+      (k < words.length - 1 ? word + " " : word).split("").forEach(function (ch) {
+        var g = glyph(ch), i = document.createElement("i");
+        if (g.sh) i.style.boxShadow = g.sh;
+        if (g.bg) i.style.background = "currentColor";
+        if (g.w !== 5) i.style.setProperty("--w", g.w);
+        w.appendChild(i);
+      });
+      box.appendChild(w);
+    });
+    return box;
+  }
+  function setText(e, str) {
+    str = str == null ? "" : String(str);
+    if (e._t === str && (e.firstChild || !str)) return;
+    e._t = str;
+    e.textContent = "";
+    if (str) e.appendChild(pixText(str));
+  }
 
   function store(v) { try { if (v) localStorage.setItem(STORE, v); else localStorage.removeItem(STORE); } catch (e) {} }
   function stored() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
+    if (text != null) setText(e, text);
     return e;
   }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
   function pad(i) { return (i + 1 < 10 ? "0" : "") + (i + 1); }
   function fmt(sec) {
     if (!(sec > 0)) return "";
     var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
     return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r;
   }
+  each("[data-px]", function (e) { setText(e, e.textContent.trim()); });
 
-  // ---- Kuvaruutunäyttö ------------------------------------------------------
+  // ---- Kuvaruutunäyttö (testikuva) ------------------------------------------
 
   var ERR = {
     not_found: ["Tuntematon koodi", "Tällä koodilla ei löytynyt videoita. Tarkista koodi."],
@@ -412,16 +492,20 @@
   }
 
   // tila: "form" (koodikenttä, valinnainen virhe), "load", "play" (toistovirhe) tai null (piiloon).
+  // Virheet näkyvät sähkönsinisellä.
   function osd(kind, code, value) {
     var on = !!kind;
     $("osd").hidden = !on;
     video.hidden = on;
+    $("ctl").hidden = on || !S.files.length;
     if (!on) return;
     if (!video.paused) video.pause();
+    vcr(null);
     var t = kind === "load" ? ["Haetaan…", ""] : code ? errText(code) : ["", ""];
-    $("msg").textContent = t[0];
+    $("tkm").classList.toggle("err", !!code);
+    setText($("msg"), t[0]);
     $("msg").hidden = !t[0];
-    $("more").textContent = t[1];
+    setText($("more"), t[1]);
     $("more").hidden = !t[1];
     $("form").hidden = kind !== "form";
     $("hint").hidden = kind !== "form" || !!code;
@@ -429,8 +513,17 @@
     if (kind === "form") {
       if (value != null) $("code").value = value;
       if (window.matchMedia && matchMedia("(pointer: fine)").matches) $("code").focus();
+      mirror();
     }
   }
+
+  // Koodikentän teksti pikselikirjasimella; kohdistin on umpinainen ruutu tekstin lopussa.
+  function mirror() {
+    var m = $("mirror"), c = $("code");
+    setText(m, c.value + (document.activeElement === c ? "█" : ""));
+    m.scrollLeft = m.scrollWidth;
+  }
+  ["input", "focus", "blur"].forEach(function (ev) { $("code").addEventListener(ev, mirror); });
 
   // ---- Haku -----------------------------------------------------------------
 
@@ -487,17 +580,17 @@
     osd("form", err, code);
   }
 
-  // Ilman koodia: vain televisio koodikenttineen.
+  // Ilman koodia: vain kuvaruutu koodikenttineen.
   function showEmpty() {
     S.data = null; S.files = []; S.cur = -1;
     video.removeAttribute("src");
     try { video.load(); } catch (e) {}
-    document.title = "VITEO·KOTI";
+    document.title = "VideoKoti";
     $("main").classList.remove("loaded");
-    ["top", "aika", "lista", "now"].forEach(function (id) { $(id).hidden = true; });
-    $("chan").textContent = "--";
-    $("prev").disabled = $("next").disabled = true;
-    led(false);
+    ["top", "aika", "lista", "keys", "ctl"].forEach(function (id) { $(id).hidden = true; });
+    S.kk = -1;
+    mark();
+    vcr(null);
   }
 
   // ---- Tiedot ---------------------------------------------------------------
@@ -515,13 +608,14 @@
       return o;
     });
     var title = String(d.title || "").trim();
-    document.title = title || "VITEO·KOTI";
-    $("title").textContent = title || "VITEO·KOTI";
+    document.title = title || "VideoKoti";
+    setText($("title"), title || "VideoKoti");
     var sub = typeof d.sub === "string" ? d.sub.trim() : "";
-    $("sub").textContent = sub;
+    setText($("sub"), sub);
     $("sub").hidden = !sub;
     $("top").hidden = false;
     $("main").classList.add("loaded");
+    S.kk = -1;
     renderAll();
     renderList();
     renderTimeline();
@@ -601,7 +695,9 @@
     if (S.cur !== i || video.getAttribute("src") !== f.url) {
       S.cur = i;
       video.src = f.url;
+      vcr(null);
     }
+    S.kk = i;
     osd(null);
     if (keepHash !== false) setHash(i); else setHash(-1);
     mark();
@@ -612,45 +708,133 @@
     }
   }
 
+  // Soiva pätkä otsikkopalkkiin ja listaan (▶); kohdistin samalla.
   function mark() {
     var i = S.cur, f = S.files[i];
-    $("chan").textContent = f ? pad(i) : "--";
+    setText($("chan"), f ? pad(i) : "");
+    $("now").hidden = !f;
+    setText($("nowT"), f ? f.title : "");
+    setText($("nowD"), f && S.dur[i] ? fmt(S.dur[i]) : "");
     $("prev").disabled = !f || i <= 0;
     $("next").disabled = !f || i >= S.files.length - 1;
-    var now = $("now");
-    now.textContent = "";
-    now.hidden = !f;
-    if (f) {
-      now.appendChild(el("span", "n", pad(i)));
-      now.appendChild(el("span", "t", f.title));
-      if (f.group && f.group !== f.title) now.appendChild(el("span", "g", f.group));
-      if (S.dur[i]) now.appendChild(el("span", "d", fmt(S.dur[i])));
-    }
-    Array.prototype.forEach.call($("clips").querySelectorAll(".clip"), function (li) {
-      li.classList.toggle("cur", +li.dataset.i === i);
+    each("#clips .clip", function (li) {
+      var on = +li.dataset.i === i;
+      li.classList.toggle("cur", on);
+      setText(li.querySelector(".st"), on ? "▶" : "");
     });
-    Array.prototype.forEach.call($("strip").querySelectorAll(".tape"), function (t) {
-      t.classList.toggle("cur", +t.dataset.i === i);
-    });
-    caption();
+    each("#strip .tape", function (t) { t.classList.toggle("cur", +t.dataset.i === i); });
+    cursor();
+    bar();
   }
 
-  function led(on) { $("led").classList.toggle("on", !!on); }
+  // Kohdistin: negatiivi aikajanalla ja listassa; tietolaatikko näyttää sen pätkän.
+  function cursor() {
+    var k = S.kk >= 0 ? S.kk : S.cur;
+    each("#strip .tape", function (t) {
+      var on = +t.dataset.i === k;
+      t.classList.toggle("kk", on);
+      t.tabIndex = on ? 0 : -1;
+    });
+    each("#clips .clip", function (li) { li.classList.toggle("kk", +li.dataset.i === S.kk); });
+    info();
+  }
+  function setCursor(i, focusIt) {
+    if (i < 0 || i >= S.files.length) return;
+    S.kk = i;
+    cursor();
+    if (!focusIt) return;
+    var t = $("aika").hidden ? null : $("strip").querySelector('.tape[data-i="' + i + '"]');
+    var target = t || $("clips").querySelector('.pick[data-i="' + i + '"]');
+    if (!target) return;
+    try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    if (t) {
+      var s = $("strip"), x = t.offsetLeft - s.offsetLeft;
+      if (x < s.scrollLeft + 8) s.scrollLeft = x - 8;
+      else if (x + t.offsetWidth > s.scrollLeft + s.clientWidth - 8) s.scrollLeft = x + t.offsetWidth - s.clientWidth + 8;
+    }
+    var r = (t || target).getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) (t || target).scrollIntoView({ block: "nearest" });
+  }
+  function info() {
+    var i = S.kk >= 0 ? S.kk : S.cur, f = S.files[i], meta = [];
+    setText($("infoN"), f ? pad(i) : "");
+    setText($("infoT"), f ? f.title : "");
+    if (f && f.group && f.group !== f.title) meta.push(f.group);
+    if (f && S.dur[i]) meta.push(fmt(S.dur[i]));
+    if (f && i === S.cur) meta.push(video.paused ? "valittu" : "soi");
+    setText($("infoM"), meta.join(" · "));
+    $("infoPlay").disabled = !f;
+  }
+  function playFrom(i) { select(i, true); showTv(); }
 
-  // Televisio näkyviin, kun pätkä valitaan sen alapuolelta (kapea näkymä).
+  // Kuvaruutu näkyviin, kun pätkä valitaan sen alapuolelta (kapea näkymä).
   function showTv() {
     var r = $("tv").getBoundingClientRect();
     if (r.bottom < 80 || r.top > window.innerHeight - 80) $("tv").scrollIntoView({ block: "start" });
   }
 
-  video.addEventListener("play", function () { wantPlay = true; led(true); });
-  video.addEventListener("pause", function () { wantPlay = false; led(false); });
+  // ---- Säätimet, laskuri ja kuvaruutunäyttö ---------------------------------
+
+  var VCR = { play: ["▶ PLAY", "PLAY"], pause: ["‖ PAUSE", "PAUSE"], ff: ["⏩ FF", "FF"], rw: ["⏪ REW", "REW"] }, vcrTimer = 0;
+  function vcr(kind, ms) {
+    var box = $("vcr");
+    clearTimeout(vcrTimer);
+    if (!kind) { box.hidden = true; return; }
+    setText(box, VCR[kind][0]);
+    box.dataset.t = VCR[kind][1];
+    box.hidden = false;
+    if (ms) vcrTimer = setTimeout(function () { box.hidden = true; }, ms);
+  }
+  // Laskuri kuten kamerassa: kulunut aika.
+  function bar() {
+    var ok = S.cur >= 0 && video.duration > 0 && isFinite(video.duration);
+    setText($("time"), ok ? fmt(video.currentTime) || "0:00" : "0:00");
+  }
+  function playIcon() {
+    var playing = !video.paused;
+    setText($("play"), playing ? "‖" : "▶");
+    $("play").setAttribute("aria-label", playing ? "Tauko" : "Toista");
+  }
+  function playPause() {
+    if (S.cur < 0) { select(0, true); return; }
+    if (!$("osd").hidden) return;
+    if (video.paused) { wantPlay = true; var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    else video.pause();
+  }
+  function seek(d) {
+    if (S.cur < 0 || !$("osd").hidden || !isFinite(video.duration)) return;
+    video.currentTime = Math.max(0, Math.min(video.duration - 0.1, video.currentTime + d));
+    vcr(d < 0 ? "rw" : "ff", 1000);
+    bar();
+  }
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function fullScreen() {
+    if (isFull()) {
+      var x = document.exitFullscreen || document.webkitExitFullscreen;
+      if (x) { var q = x.call(document); if (q && q.catch) q.catch(function () {}); }
+      return;
+    }
+    var tv = $("tv"), r = tv.requestFullscreen || tv.webkitRequestFullscreen;
+    if (r) { var p = r.call(tv); if (p && p.catch) p.catch(function () {}); }
+    else if (video.webkitEnterFullscreen && !video.hidden) video.webkitEnterFullscreen();
+  }
+
+  video.addEventListener("play", function () { wantPlay = true; playIcon(); vcr("play", 2000); info(); });
+  video.addEventListener("pause", function () {
+    wantPlay = false;
+    playIcon();
+    info();
+    if (video.paused && !video.ended && $("osd").hidden && video.getAttribute("src")) vcr("pause");
+  });
   video.addEventListener("ended", function () {
-    led(false);
+    vcr(null);
     if (S.cur + 1 < S.files.length) select(S.cur + 1, true);
   });
+  ["timeupdate", "durationchange", "seeked", "emptied"].forEach(function (ev) { video.addEventListener(ev, bar); });
+  video.addEventListener("click", playPause);
   video.addEventListener("loadedmetadata", function () {
     if (S.cur >= 0 && video.duration > 0 && isFinite(video.duration) && !S.dur[S.cur]) setDur(S.cur, video.duration);
+    bar();
     if (resume) {
       var r = resume;
       resume = null;
@@ -658,6 +842,11 @@
       if (r.play) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
     }
   });
+
+  $("play").addEventListener("click", playPause);
+  $("rew").addEventListener("click", function () { seek(-10); });
+  $("ff").addEventListener("click", function () { seek(10); });
+  $("full").addEventListener("click", fullScreen);
 
   // Toistovirhe: Dropboxin linkki on todennäköisesti vanhentunut. Lista haetaan uudelleen
   // (enintään kerran minuutissa) ja toisto jatkuu samasta kohdasta.
@@ -701,8 +890,9 @@
   function setDur(i, d) {
     S.dur[i] = d;
     var li = $("clips").querySelector('.clip[data-i="' + i + '"] .d');
-    if (li) li.textContent = fmt(d);
-    if (i === S.cur) mark(); else caption();
+    if (li) setText(li, fmt(d));
+    if (i === S.cur) mark();
+    if (i === S.kk || (S.kk < 0 && i === S.cur)) info();
   }
   var probes = [];
   function stopProbes() {
@@ -759,12 +949,12 @@
     a.rel = "noopener";
     if (/^https:\/\/drive\.google\.com\//.test(folder)) {
       a.href = folder;
-      note.textContent = "Kansio avautuu Google Driveen; valitse siellä Lataa kaikki.";
+      setText(note, "Kansio avautuu Google Driveen; valitse siellä Lataa kaikki.");
     } else {
       var u;
       try { u = new URL(folder); u.searchParams.set("dl", "1"); } catch (e) { a.hidden = note.hidden = true; return; }
       a.href = u.toString();
-      note.textContent = "Koko kansio yhtenä zip-tiedostona.";
+      setText(note, "Koko kansio yhtenä zip-tiedostona.");
     }
   }
 
@@ -780,7 +970,17 @@
       return;
     }
     var b = e.target.closest ? e.target.closest("button.pick") : null;
-    if (b) { select(+b.dataset.i, true); showTv(); }
+    if (b) playFrom(+b.dataset.i);
+  });
+  // Hiiren liike listassa siirtää kohdistinta kuten kaukosäätimen nuolet.
+  $("clips").addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var li = e.target.closest ? e.target.closest(".clip") : null;
+    if (li && +li.dataset.i !== S.kk) setCursor(+li.dataset.i);
+  });
+  $("clips").addEventListener("focusin", function (e) {
+    var b = e.target.closest ? e.target.closest(".pick") : null;
+    if (b && !viaPointer) setCursor(+b.dataset.i);
   });
 
   // ---- Pätkälista -----------------------------------------------------------
@@ -790,11 +990,12 @@
     ul.textContent = "";
     S.files.forEach(function (f) {
       if (f.head) ul.appendChild(el("li", "grp", f.head));
-      var li = el("li", "clip" + (f.i === S.cur ? " cur" : ""));
+      var li = el("li", "clip" + (f.i === S.cur ? " cur" : "") + (f.i === S.kk ? " kk" : ""));
       li.dataset.i = f.i;
       var b = el("button", "pick");
       b.type = "button";
       b.dataset.i = f.i;
+      b.appendChild(el("span", "st", f.i === S.cur ? "▶" : ""));
       b.appendChild(el("span", "n", pad(f.i)));
       b.appendChild(el("span", "t", f.title));
       b.appendChild(el("span", "d", fmt(S.dur[f.i])));
@@ -808,8 +1009,7 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
-    var n = S.files.length;
-    $("count").textContent = "(" + n + ")";
+    setText($("count"), "(" + S.files.length + ")");
     $("lista").hidden = false;
     $("keys").hidden = false;
   }
@@ -819,11 +1019,13 @@
   function byDate(a, b) { return (a.m || 13) - (b.m || 13) || (a.d || 32) - (b.d || 32) || a.i - b.i; }
 
   function tape(f) {
-    var t = el("button", "tape" + (f.i === S.cur ? " cur" : ""));
+    var k = S.kk >= 0 ? S.kk : S.cur;
+    var t = el("button", "tape" + (f.i === S.cur ? " cur" : "") + (f.i === k ? " kk" : ""));
     t.type = "button";
     t.dataset.i = f.i;
+    t.tabIndex = f.i === k ? 0 : -1;
     t.setAttribute("aria-label", pad(f.i) + " " + f.title);
-    t.appendChild(el("i"));
+    t.appendChild(document.createElement("i"));
     return t;
   }
 
@@ -832,9 +1034,9 @@
     opts = opts || {};
     var col = el("div", "col" + (opts.gap ? " gap" : "") + (opts.q ? " q" : ""));
     var pile = el("div", "pile");
-    var c = Math.ceil(items.length / ROWS), w = c * TW;
+    var c = Math.ceil(items.length / ROWS), w = c ? c * TW + (c - 1) * TG : 0;
     pile.style.width = w + "px";
-    col.style.minWidth = "max(" + (w + 8) + "px, " + (label.length + 0.8) + "ch)";
+    col.style.minWidth = Math.max(w + 10, label.length * 12 + 12) + "px";
     items.forEach(function (f) { pile.appendChild(tape(f)); });
     col.appendChild(pile);
     col.appendChild(el("div", "axis"));
@@ -858,7 +1060,6 @@
 
   function renderTimeline() {
     var ys = years(), strip = $("strip");
-    hidePop();
     $("aika").hidden = !ys.length;
     strip.textContent = "";
     if (!ys.length) return;
@@ -873,7 +1074,7 @@
       }
       var noMonth = inYear.filter(function (f) { return !f.m; });
       if (noMonth.length) strip.appendChild(column("?", count(noMonth), { q: true, title: "Vuosi " + y + ", kuukausi ei tiedossa" }));
-      $("yNow").textContent = y;
+      setText($("yNow"), y);
       var k = ys.indexOf(y);
       $("yPrev").disabled = k <= 0;
       $("yNext").disabled = k >= ys.length - 1;
@@ -896,54 +1097,23 @@
     }
     strip.style.setProperty("--rows", Math.max(1, Math.min(ROWS, most)));
     caption();
-    var cur = strip.querySelector(".tape.cur");
-    strip.scrollLeft = cur ? Math.max(0, cur.offsetLeft + TW / 2 - strip.clientWidth / 2) : 0;
+    info();
+    var at = strip.querySelector(".tape.kk") || strip.querySelector(".tape.cur");
+    strip.scrollLeft = at ? Math.max(0, at.offsetLeft - strip.offsetLeft + TW / 2 - strip.clientWidth / 2) : 0;
   }
 
-  function caption() {
-    $("cap").hidden = !!S.zoom || !zoomable();
-  }
+  function caption() { $("cap").hidden = !!S.zoom || !zoomable(); }
 
-  // Ponnahdusikkuna: hiiren alla tai näppäimistöllä valittuna kasetti näyttää otsikkonsa, ja napsautus soittaa.
-  // Kosketuksella ensimmäinen napautus avaa ikkunan (▶ Katso), toinen napautus samaan kasettiin soittaa.
+  // Hiiri: osoittaminen siirtää kohdistimen, napsautus soittaa. Kosketus: ensimmäinen napautus siirtää
+  // kohdistimen (tietolaatikko näyttää pätkän), toinen napautus samaan kasettiin tai Katso soittaa.
+  // Näppäimistö: nuolet siirtävät, Enter soittaa.
   function tapeOf(n) { return n && n.closest ? n.closest(".tape") : null; }
-  function showPop(t, pinned) {
-    var i = +t.dataset.i, f = S.files[i], box = $("pop"), meta = [];
-    if (!f) return;
-    pop.i = i;
-    pop.pinned = pinned;
-    $("popN").textContent = pad(i);
-    $("popT").textContent = f.title;
-    if (f.group && f.group !== f.title) meta.push(f.group);
-    if (S.dur[i]) meta.push(fmt(S.dur[i]));
-    $("popM").textContent = meta.join(" · ");
-    $("popM").hidden = !meta.length;
-    $("popPlay").hidden = !pinned;
-    box.hidden = false;
-    Array.prototype.forEach.call($("strip").querySelectorAll(".tape.on"), function (x) { x.classList.remove("on"); });
-    t.classList.add("on");
-    var r = t.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
-    var vw = document.documentElement.clientWidth;
-    var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8));
-    var y = r.top - h - 4;
-    if (y < 8) y = r.bottom + 4;
-    box.style.left = Math.round(x + window.pageXOffset) + "px";
-    box.style.top = Math.round(y + window.pageYOffset) + "px";
-  }
-  function hidePop() {
-    if (pop.i < 0) return;
-    pop.i = -1;
-    pop.pinned = false;
-    $("pop").hidden = true;
-    Array.prototype.forEach.call($("strip").querySelectorAll(".tape.on"), function (x) { x.classList.remove("on"); });
-  }
-  function playFromTape(i) { hidePop(); select(i, true); showTv(); }
-
   $("strip").addEventListener("click", function (e) {
     var t = tapeOf(e.target);
     if (t) {
-      if (pop.i === +t.dataset.i) playFromTape(+t.dataset.i);
-      else showPop(t, true);
+      var i = +t.dataset.i;
+      if (e.detail === 0 || lastPointer === "mouse" || S.kk === i) playFrom(i);
+      else setCursor(i);
       return;
     }
     var y = e.target.closest ? e.target.closest("button.tick") : null;
@@ -952,31 +1122,15 @@
   $("strip").addEventListener("pointerover", function (e) {
     if (e.pointerType !== "mouse") return;
     var t = tapeOf(e.target);
-    if (t) { if (pop.i !== +t.dataset.i) showPop(t, false); }
-    else if (!pop.pinned) hidePop();
+    if (t && +t.dataset.i !== S.kk) setCursor(+t.dataset.i);
   });
-  $("strip").addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !pop.pinned) hidePop(); });
   $("strip").addEventListener("focusin", function (e) {
     var t = tapeOf(e.target);
-    if (t && !viaPointer) showPop(t, false);
+    if (t && !viaPointer && +t.dataset.i !== S.kk) setCursor(+t.dataset.i);
   });
-  $("strip").addEventListener("focusout", function (e) {
-    if (!pop.pinned && !$("strip").contains(e.relatedTarget)) hidePop();
-  });
-  $("strip").addEventListener("scroll", hidePop);
-  window.addEventListener("resize", hidePop);
-  $("popPlay").addEventListener("click", function () { if (pop.i >= 0) playFromTape(pop.i); });
-  document.addEventListener("pointerdown", function () { viaPointer = true; }, true);
-  document.addEventListener("keydown", function (e) {
-    viaPointer = false;
-    if (e.key === "Escape" && pop.i >= 0) {
-      var t = $("strip").querySelector('.tape[data-i="' + pop.i + '"]');
-      hidePop();
-      if (t) t.focus();
-    }
-  }, true);
-  document.addEventListener("click", function (e) {
-    if (pop.pinned && !tapeOf(e.target) && !$("pop").contains(e.target)) hidePop();
+  $("infoPlay").addEventListener("click", function () {
+    var i = S.kk >= 0 ? S.kk : S.cur;
+    if (i >= 0) playFrom(i);
   });
   $("zoomOut").addEventListener("click", function () { S.zoom = 0; renderTimeline(); });
   function stepYear(d) {
@@ -987,38 +1141,53 @@
   $("yNext").addEventListener("click", function () { stepYear(1); });
 
   // ---- Kaukosäädin: näppäimistö -----------------------------------------------
-  // ▲▼ edellinen ja seuraava pätkä, ◀▶ kelaus 10 s, P (ja välilyönti tai Enter, kun mikään nappi ei ole
-  // valittuna) toisto ja tauko, K tai F koko ruutu. Kirjoituskentässä näppäimet toimivat tavallisesti.
+  // Nuolet siirtävät kohdistinta aikajanalla (tai listassa, jos aikajanaa ei ole), Enter soittaa kohdistimen
+  // pätkän, P ja välilyönti toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla ◀▶ kelaa ja
+  // ▲▼ vaihtaa pätkää. Kirjoituskentässä näppäimet toimivat tavallisesti.
 
-  function playPause() {
-    if (S.cur < 0) { select(0, true); return; }
-    if (!$("osd").hidden) return;
-    if (video.paused) { wantPlay = true; var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-    else video.pause();
+  function moveCursor(dir) {
+    var strip = $("strip"), tapes = $("aika").hidden ? [] : Array.prototype.slice.call(strip.querySelectorAll(".tape"));
+    if (tapes.length) {
+      var from = strip.querySelector(".tape.kk") || strip.querySelector(".tape.cur");
+      if (!from) { setCursor(+tapes[0].dataset.i, true); return; }
+      var a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = Infinity;
+      tapes.forEach(function (t) {
+        if (t === from) return;
+        var r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - ax, dy = r.top + r.height / 2 - ay, sc;
+        if (dir === "r" && dx > 4) sc = dx + 4 * Math.abs(dy);
+        else if (dir === "l" && dx < -4) sc = -dx + 4 * Math.abs(dy);
+        else if (dir === "d" && dy > 4) sc = dy + 4 * Math.abs(dx);
+        else if (dir === "u" && dy < -4) sc = -dy + 4 * Math.abs(dx);
+        else return;
+        if (sc < bs) { bs = sc; best = t; }
+      });
+      if (best) setCursor(+best.dataset.i, true);
+      return;
+    }
+    var k = S.kk >= 0 ? S.kk : S.cur;
+    var i = k < 0 ? 0 : k + (dir === "u" || dir === "l" ? -1 : 1);
+    setCursor(i, true);
   }
-  function seek(d) {
-    if (S.cur < 0 || !$("osd").hidden || !isFinite(video.duration)) return;
-    video.currentTime = Math.max(0, Math.min(video.duration - 0.1, video.currentTime + d));
-  }
-  function fullScreen() {
-    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); return; }
-    var v = !$("osd").hidden || S.cur < 0 ? $("tv") : video;
-    var r = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
-    if (r) { var p = r.call(v); if (p && p.catch) p.catch(function () {}); }
-  }
+
+  document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; viaPointer = true; }, true);
   document.addEventListener("keydown", function (e) {
+    viaPointer = false;
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !S.files.length) return;
     var t = e.target, tag = t && t.tagName ? t.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
-    var k = e.key, onCtl = tag === "BUTTON" || tag === "A";
-    if (k === "ArrowUp" || k === "ArrowDown") {
-      var i = S.cur < 0 ? 0 : S.cur + (k === "ArrowUp" ? -1 : 1);
-      if (i !== S.cur) select(i, wantPlay || !video.paused);
-    } else if (k === "ArrowLeft" || k === "ArrowRight") {
-      seek(k === "ArrowLeft" ? -10 : 10);
-    } else if (k === "p" || k === "P" || ((k === " " || k === "Enter") && !onCtl)) {
+    var k = e.key, onCtl = tag === "BUTTON" || tag === "A", full = isFull();
+    var dir = { ArrowLeft: "l", ArrowRight: "r", ArrowUp: "u", ArrowDown: "d" }[k];
+    if (dir) {
+      if (full && (dir === "l" || dir === "r")) seek(dir === "l" ? -10 : 10);
+      else if (full) select(S.cur + (dir === "u" ? -1 : 1), wantPlay || !video.paused);
+      else moveCursor(dir);
+    } else if (k === "Enter" && !onCtl) {
+      if (full) playPause(); else playFrom(S.kk >= 0 ? S.kk : Math.max(0, S.cur));
+    } else if (k === "p" || k === "P" || (k === " " && !onCtl)) {
       playPause();
-    } else if (k === "k" || k === "K" || k === "f" || k === "F") {
+    } else if (k === "r" || k === "R" || k === "f" || k === "F") {
+      seek(k === "r" || k === "R" ? -10 : 10);
+    } else if (k === "k" || k === "K") {
       fullScreen();
     } else return;
     e.preventDefault();
@@ -1056,6 +1225,7 @@
 
   // ---- Alku -----------------------------------------------------------------
 
+  bar();
   var start = parseHash();
   if (start.code) open(start.code, start.n);
   else if (stored()) { S.code = stored(); setHash(-1); open(S.code, 0); }

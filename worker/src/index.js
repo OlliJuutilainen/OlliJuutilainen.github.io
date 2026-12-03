@@ -492,7 +492,7 @@ async function handleGig(req, env) {
   );
 }
 
-// ---- VITEO·KOTI (viideo/) ------------------------------------------------
+// ---- VideoKoti (viideo/) --------------------------------------------------
 // Kotivideoiden katselusivu: KV-avain "viideo:<koodi>", arvo { title, sub?, folder }.
 // Koodi on ainoa lukko, joten se on pidempi kuin keikan tunnus. Kansio luetaan
 // kansiokeikan funktioilla lajilla VIIDEO_KANSIO (vain .mp4). Vastaus on
@@ -942,7 +942,7 @@ const byName = (a, b) => a.name.localeCompare(b.name, "fi", { numeric: true, sen
 const isAudioName = (name) => AUDIO_EXT_RE.test(name) && !name.startsWith(".");
 
 // Kansion laji: mitkä tiedostot kelpaavat ja miten tiedoston ja alikansion nimi
-// näytetään. Kansiokeikka (SOITIN_KANSIO) on oletus; VITEO·KOTI (viideo/) käyttää
+// näytetään. Kansiokeikka (SOITIN_KANSIO) on oletus; VideoKoti (viideo/) käyttää
 // samoja Dropbox- ja Drive-funktioita omalla lajillaan.
 const SOITIN_KANSIO = {
   isName: isAudioName,
@@ -951,7 +951,7 @@ const SOITIN_KANSIO = {
   setTitle,
 };
 
-// VITEO·KOTI: vain .mp4. Alusta poistetaan 1–3-numeroinen järjestysnumero
+// VideoKoti: vain .mp4. Alusta poistetaan 1–3-numeroinen järjestysnumero
 // erottimineen ("2 Kesä" → "Kesä", "01 - Joulu" → "Joulu"), mutta vuosiluku ja
 // päiväys jäävät ("1992", "1992 Joulu", "14.7.1992 Mökki"), koska sivun
 // aikajana lukee ne nimestä. Alikansion nimeä ei laiteta sulkuihin.
@@ -1214,7 +1214,7 @@ async function handleFolderCheck(check, env) {
 // ilman selaimen otsakkeita ja välittää kelauksen (Range) sellaisenaan.
 // Vain äänitiedostot kelpaavat, jottei reitti ole yleinen välityspalvelu.
 // Dropbox-linkit ja tavallinen keikka eivät käytä tätä.
-// VITEO·KOTIn latausnappi lisää &dl=1: vastaus tulee liitteenä (Driven oma
+// VideoKodin latausnappi lisää &dl=1: vastaus tulee liitteenä (Driven oma
 // Content-Disposition tiedostonimineen), jolloin selain tallentaa sen eikä toista.
 // Ilman dl:ää vastaus on ennallaan.
 const DRIVE_ID_RE = /^[A-Za-z0-9_-]{10,}$/;

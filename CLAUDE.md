@@ -34,11 +34,11 @@ Ohjelmien säännöt ovat omissa tiedostoissaan (käyttäjän päätös):
   hallintapaneeli `minun-tusinasaa.html` (Tusina·mää eli mää, kehitystyön lyhenne **MOTS**), Android-sovellus `android/app/` (julkinen `tusinasaa.apk`) ja sen koodisivu `tusinasaa-koodi.html`.
 - `.claude/rules/luin.md`: Luin eli `luin.html`, `luin/` (Latomo, `md.js`, ohjeet, tekstit), Android-kääre
   `android/luin/` ja `docs/viitteet/`. Hegel-repon `pdf_to_markdown.py`:n etukentän lukee Latomo (luin.md, *Tiedostot*).
-- `.claude/rules/viideo.md`: VITEO·KOTI eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion).
+- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion).
 
 Claude Code lataa tiedoston itse, kun luet tai muokkaat sen `paths`-kuvioihin osuvaa tiedostoa. Jos
 ohjelman työ alkaa muualta (esim. `worker/src/index.js`: reitit `/api/gig`, `/api/drive*` ja `/api/dropbox`
-ovat soittimen, `/api/viideo` VITEO·KOTIn (käyttää soittimen kansiofunktioita ja `/api/drive-file`a), `/api/luin`, `/api/palaute` ja
+ovat soittimen, `/api/viideo` VideoKodin (käyttää soittimen kansiofunktioita ja `/api/drive-file`a), `/api/luin`, `/api/palaute` ja
 `/api/nouto` Luinin, `/api/loc` ja `/api/avain` Tusinasään) tai tiedoston sisältö ei näy kontekstissa, lue se itse ennen muutoksia.
 
 Mihin kirjataan: yhden ohjelman päätös sen omaan tiedostoon, kaikkia ohjelmia koskeva tähän. Kun huomaat
@@ -108,7 +108,7 @@ hienovarainen `<p class="foot">© TUSINASOFT 2026</p>` (keskitetty, pieni, harve
 sivun omilla väreillä). Vuosiluku on vuosi, jolloin ohjelmaa viimeksi päivitettiin: kun muutat ohjelmaa
 myöhempänä vuonna, päivitä sen vuosiluku. Alatunniste on `tusinasoft.html`:ssä (Tusinasoftin esittelysivu), `tusinapaja.html`:ssä, `generaattori.html`:ssä, `oma-tusinasaa.html`:ssä, `minun-tusinasaa.html`:ssä, `tusinasaa-koodi.html`:ssä,
 `lyriikkamuunnin.html`:ssä, `jouluelokuvabingo.html`:ssä, `luin.html`:ssä, Latomossa, Latomon ohjeessa, tuettujen sivustojen sivulla, palautesivulla, sanaselityssivulla ja LUiN-opistossa, Keikkaloihtimessa, Omat keikkani -listassa ja
-soittimen ohjesivuilla sekä VITEO·KOTIssa. Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
+soittimen ohjesivuilla sekä VideoKodissa (siellä alapalkin painatuksena, ks. `.claude/rules/viideo.md`). Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
 uudelleenohjaussivulla `index.html` eikä kokoruudun kelloissa (Odotushuone, Ouroboros).
 Luinin sivuilla ©-merkki on SVG (ks. `.claude/rules/luin.md`). Muiden ohjelmien alatunnisteissa on tavallinen ©.
 

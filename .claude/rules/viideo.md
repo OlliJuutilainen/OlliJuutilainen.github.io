@@ -2,10 +2,10 @@
 paths:
   - "viideo/**"
 ---
-## VITEO·KOTI (`viideo/`)
+## VideoKoti (`viideo/`)
 
-*VITEO·KOTI* (nimi toistaiseksi; tunnisteet kuten kansio `viideo/`, KV-etuliite `viideo:`, reitti `/api/viideo` ja
-localStorage-avain `viideo-koodi` pysyvät) on kotivideopätkien katselusivu `viideo/index.html`: koodi avaa yhden Dropbox- tai Drive-kansion mp4-videot.
+*VideoKoti* (käyttäjän antama nimi; aiemmat työnimet Viideo ja VITEO·KOTI; tunnisteet kuten kansio `viideo/`,
+KV-etuliite `viideo:`, reitti `/api/viideo` ja localStorage-avain `viideo-koodi` pysyvät) on kotivideopätkien katselusivu `viideo/index.html`: koodi avaa yhden Dropbox- tai Drive-kansion mp4-videot.
 Se on erillinen ohjelma eikä KEICK•WALK-soittimen tila. Workerista se lainaa vain kansiokeikan kansiokoodin (laji
 `VIIDEO_KANSIO`, ks. alla).
 
@@ -44,7 +44,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   Virheet: `bad_key` 400, `not_found` 404, `invalid_fields` 500 ja kansiovirheet kuten kansiokeikassa (`folder_empty`,
   `too_many_files` ym. 502, puuttuvat avaimet 500).
 - Kansiofunktiot (`folderFiles`, `dropboxFolderFiles`, `driveFolderFiles`, `folderTracks`) ottavat lajin, jonka oletus on
-  `SOITIN_KANSIO`. **KEICK•WALK-reittien toiminta ei saa muuttua**; VITEO·KOTIn säännöt kuuluvat lajiin `VIIDEO_KANSIO`.
+  `SOITIN_KANSIO`. **KEICK•WALK-reittien toiminta ei saa muuttua**; VideoKodin säännöt kuuluvat lajiin `VIIDEO_KANSIO`.
 - `VIIDEO_KANSIO`: vain `.mp4`-pääte (Drivessakaan MIME-tyyppi ei riitä). Tiedoston ja alikansion nimen alusta poistetaan
   1–3-numeroinen järjestysnumero erottimineen (`2 Kesä` → `Kesä`), mutta vuosiluku ja päiväys jäävät (`1992`,
   `1992 Joulu`, `14.7.1992 Häät`), koska sivun aikajana lukee ne nimestä. Siksi kansiokeikan `fileTitle`a ei käytetä: se
@@ -55,12 +55,17 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 ### Sivu
 
-- Yksi tiedosto, ei kirjastoja, `noindex`. Ei Android-käärettä eikä omaa koodilistaa.
-- `#koodi` avaa kansion, `#koodi/3` pätkän 3 (numerointi 1:stä koko listan yli; sama numero listassa, kasetin tarrassa ja
-  television näytössä). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
+- Yksi tiedosto, ei kirjastoja, `noindex`. Ei Android-käärettä eikä omaa koodilistaa. Pääkäyttö on isoilla näytöillä
+  (käyttäjän linjaus); kapea näkymä toimii ylivuodotta 280 px:stä, mutta sitä ei hiota.
+- `#koodi` avaa kansion, `#koodi/3` pätkän 3 (numerointi 1:stä koko listan yli; sama numero listassa, tietolaatikossa ja
+  kuvaruudun yläpuolella). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
   (`viideo-koodi`), joten pelkkä `viideo/` avaa sen; tuntematon koodi poistaa sen, verkkovirhe ei. *⏏ Vaihda* unohtaa koodin.
-- Video soi `<video controls playsinline preload="metadata">`-elementissä selaimen omin säätimin. Seuraava pätkä alkaa
-  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on Android-kääreen takia, eikä VITEO·KOTIlla ole käärettä).
+- Video soi `<video playsinline preload="metadata">`-elementissä ilman selaimen säätimiä. Omat säätimet kuvaruudun alla
+  paljaina pikselimerkkeinä: ▶/‖ toisto ja tauko, ⏪ ⏩ kelaus 10 s, ⏮ ⏭ edellinen ja seuraava pätkä, laskuri (kulunut
+  aika kuten kamerassa), ⛶ koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa `webkitEnterFullscreen`).
+  Kelausjanaa ei ole. Videon napsautus on toisto/tauko. Seuraava pätkä alkaa `ended`-tapahtumassa (KEICK•WALKin
+  ennakkovaihto on Android-kääreen takia, eikä VideoKodilla ole käärettä).
+- Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *⏩ FF* ja *⏪ REW* (1 s).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
 - Toistovirheen jälkeen lista haetaan uudelleen enintään kerran minuutissa ja toisto jatkuu samasta kohdasta. Muuten kuvaruutu
   näyttää *Verkkovirhe* ja *Uudelleen*. Latauslinkit uusitaan ennen latausta, jos lista on yli 3,5 tuntia vanha, koska
@@ -68,14 +73,16 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 - Lataus: rivin ↓ on Dropboxin tilapäislinkki sellaisenaan (Dropbox lähettää sen liitteenä) tai Drive-reitti `&dl=1`.
   *Lataa kaikki* avaa uuteen välilehteen Dropbox-kansion `dl=1`:llä (zip) tai Drive-kansion (lataus Driven omalla
   *Lataa kaikki* -toiminnolla), ettei toisto katkea. Kansion zip sisältää kaiken kansiossa olevan, myös muut kuin mp4:t.
-- Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä): ▲▼ edellinen ja seuraava pätkä
-  (soi, jos edellinen soi), ◀▶ kelaus 10 s, P (sekä välilyönti ja Enter, kun mikään nappi ei ole valittuna)
-  toisto ja tauko, K tai F koko ruutu. Ohje näkyy television alla vain laitteilla, joissa on hiiri
-  (`hover: hover` ja `pointer: fine`).
-- Aikajanan kasetti on pikkuruinen symboli ilman numeroa. Hiiren alla tai näppäimistöllä valittuna se avaa
-  ponnahdusikkunan (numero, otsikko, alikansio, kesto), ja napsautus tai Enter soittaa. Kosketuksella ensimmäinen
-  napautus avaa ikkunan *▶ Katso* -napilla, ja toinen napautus samaan kasettiin tai *Katso* soittaa; muualle
-  napautus tai Esc sulkee. Ikkuna on `body`n lapsi, koska paneelin `clip-path` leikkaisi sen.
+- **Kohdistin** (käyttäjän malli): yksi pätkä kerrallaan on kohdistimena, negatiivina (kasetti umpivalkoinen, kelat
+  onttoina; listarivi valkoinen, teksti musta). Hiiren liike aikajanalla tai listassa tekee saman kuin kaukosäätimen
+  nuolet. Aikajanan yläpuolella oleva tietolaatikko näyttää aina samassa paikassa kohdistimen pätkän (numero, otsikko,
+  alikansio, kesto, *soi* tai *valittu*, jos se on soiva pätkä). Napsautus tai Enter soittaa; kosketuksella ensimmäinen
+  napautus siirtää kohdistimen ja toinen napautus samaan kasettiin tai *▶ Katso* soittaa. Kun pätkä valitaan,
+  kohdistin siirtyy siihen. Soiva pätkä on listassa merkitty ▶:llä; keltaista ei käytetä korostukseen.
+- Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä): nuolet siirtävät kohdistinta
+  aikajanalla tilan mukaan (lähin kasetti siihen suuntaan; ilman aikajanaa listassa), Enter soittaa kohdistimen pätkän,
+  P (ja välilyönti, kun mikään nappi ei ole valittuna) toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
+  ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`).
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
@@ -83,25 +90,37 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 ### Ilme
 
-Kaksi pintaa harmaalla alustalla (käyttäjän linjaus: "videokamera ja telkkarin sisältö"):
+Mittapuu on Sonyn videokameran (Hi8, 1990-luku) kuvaruutunäyttö televisiossa (käyttäjän linjaus): karua tekniikkaa,
+ei Windows-ikkunoita (ei edes Windows 95:n), ei Super Nintendon kaltaista hiottua pikselitaidetta, ei nestekidenäytön
+palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 
-- **Alusta**: vaaleahko harmaa `#a6a6a6` ("vähemmän vaalea vaaleanharmaa"), tumma teksti järjestelmän groteskilla
-  (otsikko, lisätieto, soiva pätkä, alatunniste). Käyttäjän varavaihtoehto on täysin musta alusta.
-- **Videokamera** (fyysinen): runko ruudun ympärillä ja napit lähes mustia (`#151515`, napit `#262626`), oikeat
-  pyöristykset, pyöreä punainen merkkivalo (palaa, kun video soi), laskurin ikkunassa pätkän numero oranssina,
-  ◀◀ ▶▶ edellinen ja seuraava pätkä, ⏏ Vaihda. Mahdollisimman vähän valikkomaisuutta ja tekstiä; koriste vain
-  harkiten (merkkivalo, silkkipainatuksen kaltainen `VITEO·KOTI`).
-- **Television sisältö** (ruutu, aikajana, pätkälista, kaukosäätimen ohje): musta, tasalevyinen fontti, testikuvan
-  värit (väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`, harmaaporras, oranssi `#c38900`
-  korostuksena, syaani alikansioille, pinkki `#bb3860` ja violetti `#6047ff`). Paneeleissa pikseliportaiset kulmat
-  (`clip-path`). Ei pyöreitä muotoja eikä häivytyksiä; "pallot" ovat neliöitä tai hyvin karkeita pikselipalloja
-  (kaukosäätimen napit P ja K). Kun video ei näy, ruudulla on CSS-testikuva (ruudukko, väripalkit, harmaaporras,
-  `VITEO | KOTI`), ja koodikenttä, haku ja virheet ovat sen mustassa keskikentässä.
-- Kaukosäätimen ohje on kaukosäätimen tai kameran, ei tietokoneen näppäimistön, tyyliin, pikselimäisenä: nelisuuntainen
-  ohjainristi ja pikselipallonapit.
-- **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), webfontteja, animaatioita, liukuvärejä, sumeita varjoja,
-  kohinaa eikä juovia** (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan
-  kovareunaisiin ruudukkoviivoihin; kova varjo ilman sumennusta käy. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
-- Testikuvan sisällön pitää mahtua ruutuun ja television alalaidan 280 px:n leveydestä alkaen.
+- **0 laitteisto** (alapalkki, kameran runko): tumma harmaa `#2b2b2d`, yläkulmat pyöristetyt. Ainoa paikka, jossa on
+  järjestelmäfontteja, pyöreyttä ja varjoja. Vasemmassa alakulmassa REC-koriste: punainen START/STOP-nappi **matalana
+  lieriönä** (tasavärinen kansi, kylki kovana varjona, pehmeä pudotusvarjo) mustan lukitusrenkaan keskellä; renkaasta
+  lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
+  (käyttäjän päätökset). Sen oikealla puolella *VideoKoti* (Helvetica Neue, lihavoitu kursiivi, vaalean harmaa) ja
+  `© TUSINASOFT 2026` (Helvetica Neue 200, ei kursiivia, harvennettu, Hi8-painatuksen kulta `#d4b474`). Oikealla
+  kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä).
+- **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko, selitteet (soiva pätkä
+  kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ja säätimet ovat suoraan tällä pinnalla.
+- **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina. Ei
+  kehyksiä, otsikkopalkkeja, varjoja eikä jakoviivoja.
+- **3 tietolaatikko**: musta, ilman kehystä.
+- **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös säätimet, ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
+  (isot kirjaimet, ÄÖÅ; muut tarkkeet perusmuotoonsa), joka on piirretty CSS:llä: merkki on yksi `u × u` -elementti ja
+  muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö 4 px). Kuvaruutunäytön teksti on
+  valkoinen mustin reunoin kuten kameran näytössä. Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
+  pikselikirjasimella ja lopussa umpinainen kohdistin. Varsinainen teksti on näkymättömänä ruudunlukijoille.
+- **Värit**: mustavalkoharmaa. Sähkönsininen `#1f3cff` valkoisella tekstillä vain virheisiin ja muihin poikkeuskohtiin
+  (asetukset, varmistukset), ei perusnäkymään; siellä valinnan korostus on keltainen `#f2e205`. Ei oranssia.
+- **Kasetti** 36 × 22 px: ontto kehys, sisällä kaksi kahdeksankulmaista kelalenkkiä, joiden alareunat yhdistää nauha
+  (2 px:n pikselit).
+- **Testikuva** (kun video ei näy): CSS-ruudukko, väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`,
+  harmaaporras, `VIDEO | KOTI` pikselikirjasimella, alalaidassa pinkki `#bb3860` ja violetti `#6047ff`. Koodikenttä,
+  haku ja virheet ovat sen mustassa keskikentässä. Testikuva saa venyttää ruutua alaspäin, jos teksti ei muuten mahdu.
+- **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
+  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan kovareunaisiin
+  ruudukkoviivoihin. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
-- Alatunniste juuren CLAUDE.md:n *Alatunniste*-osion mukaan.
+- Alatunniste `© TUSINASOFT 2026` on laitteistokerroksen painatus, ei juuren CLAUDE.md:n *Alatunniste*-osion
+  keskitetty rivi (käyttäjän päätös).
