@@ -17,7 +17,8 @@
   // nollataan heti, jotta seuraava ajo samalla sivulla alkaa oletuksista. Muut sovitteet eivät katso niitä.
   const PS_VALINNAT = globalThis.__lukimeenPs || null;
   globalThis.__lukimeenPs = null;
-  // Alaviitteiden lajit (Avoin Kalevala): ikkuna antaa pois jätettävät lajit sovitteen tunnuksen alla ({ kalevala: ['ero'] }).
+  // Alaviitteiden lajit (Avoin Kalevala, Ibsen, Bokselskap, Holberg): ikkuna antaa pois jätettävät lajit sovitteen tunnuksen alla
+  // ({ kalevala: ['ero'] }).
   // Sovite, joka tuntee lähteensä huomautuslajit, palauttaa tuloksessa lajit (lajitTulos()), ja ikkuna piirtää niistä valitsimet.
   // Ilman valintoja leike on tavulleen sama kuin ennen lajeja.
   const LAJIT_POIS = globalThis.__lukimeenLajit || {};
@@ -34,6 +35,23 @@
         return lista.length ? { tunnus, lista, pois: lista.map(x => x.avain).filter(k => pois.has(k)) } : null;
       }
     };
+  }
+  // Haettu teksti sivun muistiin (kuten psXml): lajivalinnan muutos ajaa leikkurin uudelleen, eikä samaa haeta toiseen kertaan
+  // (Peer Gyntin 1 804 kommenttipalaa, Peder Paarsin 5,8 Mt). hae: () => lupaus tekstistä; tyhjä tai epäonnistunut ei jää muistiin.
+  function muistissa(avain, hae) {
+    const m = globalThis.__lukimeenMuisti || (globalThis.__lukimeenMuisti = new Map());
+    if (!m.has(avain)) m.set(avain, Promise.resolve().then(hae).catch(() => '').then(t => { if (!t) m.delete(avain); return t || ''; }));
+    return m.get(avain);
+  }
+  // Sivu tekstinä muistiin (credentials kuten hae()); ms: aikaraja.
+  function muistiTeksti(u, ms) {
+    return muistissa(u, async () => {
+      const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), ms);
+      try {
+        const r = await fetch(u, { credentials: 'same-origin', signal: ohi.signal });
+        return r.ok ? await r.text() : '';
+      } finally { clearTimeout(ajastin); }
+    });
   }
   // Numero tekstinä (Snellman-sovite 21.11.2026): Turndown suojaa rivin alun 1. vain välilyönnin kanssa, ei 1):tä eikä
   // yksinäistä 2.:tä, jotka md.js lukee luettelon merkiksi. Sovite asettaa tämän, ja muunna() suojaa silloin nekin.
@@ -4487,9 +4505,14 @@
   const BS_KUVA_SLUG = /^(tittelside|kolofon(side)?|faksimile[r]?|illustrasjon.*|om-illustrasjonene|omslag)$/;
   const BS_TOIMITUS = /^(forord|føreord|fyreord|innledning|innleiing|etterord|tekstredegjørelse|tekstgrunnlag|retningslinjer|ordforklaringer|kommentarer|realkommentarer|sekundærlitteratur|litteratur(liste)?|bibliografi|brevmottakere|register|personregister|tillegg)\b/i;
   const BS_TOIMITUS_SLUG = /^(forord|innledning|innleiing|etterord|tekstredegjorelse|kommentarer_samlet|kommentarer|sekundaerlitteratur|litteratur|retningslinjer|brevmottakere|tillegg\d*|register)$/;
+  // Alaviitteiden lajit ikkunan valitsimiin (lajit()): koneiston luokista; tekijän alaviite on span.footnote, joka alkaa
+  // Note i orig.utg. tai Forfatternote (muut span.footnote ovat tekstikritiikkiä kuten span.corrections).
+  const BS_LAJIT = [['tekija', 'tekijän alaviitteet'], ['kommentti', 'kommentit'], ['tekstikritiikki', 'tekstikritiikki'], ['toisinto', 'toisinnot']];
+  const bsLajiOf = x => x.classList.contains('commentary') ? 'kommentti' : x.classList.contains('criticalApp') ? 'toisinto'
+    : x.classList.contains('footnote') && /^(note i orig\.?\s*utg|forfatt[ae]r(ens)?\s*note)/i.test(rivi(x.textContent)) ? 'tekija' : 'tekstikritiikki';
   const bsLaji = (slug, nimi) => BS_KUVA.test(nimi) || BS_KUVA_SLUG.test(slug) ? 'kuva' : BS_TOIMITUS.test(nimi) || BS_TOIMITUS_SLUG.test(slug) ? 'toimitus' : 'teksti';
   // Sivun sisältö Luinin lohkoiksi. maar: alaviitteet, laskuri: { n }. → { el, sivut: [numerot], otsikkoViite }
-  function bsRunko(html, laskuri, maar, nimi) {
+  function bsRunko(html, laskuri, maar, nimi, L) {
     const el = jasenna('<div>' + html + '</div>').body.firstElementChild;
     const d = document.createElement('div');
     d.append(...[...el.childNodes].map(x => document.importNode(x, true)));
@@ -4538,9 +4561,16 @@
       const teksti = lemmaViite(lemma, html);
       if (!teksti) { x.remove(); return; }
       // Lemmaton kommentti sivun ylätasolla (kirjeen tiedot) otsikon alaviitteeksi, edeltävä lyhyt h4 (hyllymerkki) mukaan.
-      if (!lemma && x.parentNode === d && x.classList.contains('commentary')) {
-        const h = x.previousElementSibling;
-        const hylly = h && /^H[4-6]$/.test(h.tagName) && rivi(h.textContent).length < 40 ? rivi(h.textContent) : '';
+      const kirjeTieto = !lemma && x.parentNode === d && x.classList.contains('commentary');
+      const h = kirjeTieto ? x.previousElementSibling : null;
+      const hylly = h && /^H[4-6]$/.test(h.tagName) && rivi(h.textContent).length < 40 ? rivi(h.textContent) : '';
+      // Pois jätetty laji: kirjeen tiedot hyllymerkkeineen pois.
+      if (L) {
+        const k = bsLajiOf(x);
+        L.laske(k);
+        if (L.pois(k)) { if (hylly) h.remove(); x.remove(); return; }
+      }
+      if (kirjeTieto) {
         if (hylly) h.remove();
         maar.push(maaritelma(tunnus, (hylly ? '*' + hylly.replace(/([*_\\[\]])/g, '\\$1') + '.* ' : '') + teksti));
         otsikkoViite += 'XLUINVIITE' + tunnus + 'X';
@@ -4655,7 +4685,7 @@
     const sisalto = new Map();
     const tarvitaan = [...new Set([...tekstit, ...sisallys.filter(s => /^(tittelside|kolofon(side)?)$/.test(s.slug))])];
     for (let i = 0; i < tarvitaan.length; i += 6) await Promise.all(tarvitaan.slice(i, i + 6).map(async s => {
-      const sd = await hae(s.href);
+      const st = await muistiTeksti(s.href, 8000), sd = st ? jasenna(st) : null;
       const t = sd && sd.getElementById('text_inner');
       if (!t) return;
       t.querySelectorAll('h1.page_title').forEach(x => x.remove());
@@ -4678,12 +4708,12 @@
     const teos = rivi((document.querySelector('#book_header h1') || {}).textContent);
     const tekija = rivi((document.querySelector('#book_header p') || {}).textContent).replace(/^av\s+/i, '');
     // Teos tai toimittajan sivu Luinin lohkoiksi.
-    const maar = [], laskuri = { n: 0 }, ulos = document.createElement('div');
+    const maar = [], laskuri = { n: 0 }, ulos = document.createElement('div'), L = lajit('bokselskap', BS_LAJIT);
     let sivut = [], otsikkoMerkit = '';
     const otsikoitu = !yksin && tekstit.filter(s => sisalto.has(s.slug)).length > 1;
     for (const s of tekstit) {
       if (!sisalto.has(s.slug)) continue;
-      const R = bsRunko(sisalto.get(s.slug), laskuri, maar, s.nimi);
+      const R = bsRunko(sisalto.get(s.slug), laskuri, maar, s.nimi, L);
       const el = bsLohkot(R.el);
       if (kkSanoja(el) < 3 && !el.querySelector('[data-v]')) continue;
       sivut = sivut.concat(R.sivut);
@@ -4727,7 +4757,7 @@
     return { html: irrota([ulos]).innerHTML, otsikko, otsikkoMerkit, tekija: tekijaNyt, tyyppi, teos: teosKentta,
       julkaistu: yksin ? '' : vuosi, toimittaja: yksin ? '' : kkLuettelo(toimittajat), sivusto: BS_NIMI, kustantaja: julkaisija,
       vakiosivut: kasvaa ? 's.' : '', lahde: yksin ? nyt.href : location.origin + '/boker/' + kirja, eiPolkua: true, oikeus, maar,
-      naytto: BS_NIMI + (yksin ? '' : ' (' + tekstit.length + (kirjeita ? ' kirjettä' : ' osaa') + (maar.length ? ', ' + maar.length + ' huomautusta' : '') + ')') };
+      lajit: L.tulos(), naytto: BS_NIMI + (yksin ? '' : ' (' + tekstit.length + (kirjeita ? ' kirjettä' : ' osaa') + (maar.length ? ', ' + maar.length + ' huomautusta' : '') + ')') };
   }
 
   /* Ludvig Holbergs Skrifter (holbergsskrifter.no ja .dk, Det Danske Sprog- og Litteraturselskab ja Universitetet i Bergen; XTF/
@@ -4749,14 +4779,13 @@
      Original version (1723) -rivistä tai faksimilen osoitteesta, toimittaja (Tekstudgivelse ved …, modernisoinnissa Modernisering
      ved …), käännöksen kääntäjä nimestä (oversat af …). Ei mainoksia eikä lahjoituspyyntöä (Matomo, stats.uib.no). */
   const HB_NIMI = 'Ludvig Holbergs Skrifter';
+  // Alaviitteiden lajit ikkunan valitsimiin (lajit()): Holbergin omat alaviitteet ja editorin koneisto lähteen luokista.
+  const HB_LAJIT = [['holberg', 'Holbergin alaviitteet'], ['kommentti', 'kommentit'], ['tekstikritiikki', 'tekstikritiikki'], ['toisinto', 'toisinnot']];
   async function hbHae(u) {
-    const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), 60000);
-    try {
-      const r = await fetch(u, { credentials: 'same-origin', signal: ohi.signal });
-      if (!r.ok) return null;
-      const d = jasenna(await r.text());
-      return d.querySelector('.content') && !/dynaXML Error|Invalid Document/i.test(rivi(d.title)) ? d : null;
-    } catch (e) { return null; } finally { clearTimeout(ajastin); }
+    const t = await muistiTeksti(u, 60000);
+    if (!t) return null;
+    const d = jasenna(t);
+    return d.querySelector('.content') && !/dynaXML Error|Invalid Document/i.test(rivi(d.title)) ? d : null;
   }
   // Sivunumeron muotoinen arvo (M3r, 218, 1r) vakiosivuksi; muu (0, )(1r, fig. II, i) pois.
   const HB_SIVU = /^(?:[A-Za-z]{1,3}\s?)?\d{1,4}(?:[:.]\d{1,4})?[a-z]?\d{0,2}$/;
@@ -4795,6 +4824,14 @@
     const paikka = (tunnus, k) => { const s = document.createElement('span'); s.dataset.v = tunnus; if (k) s.dataset.k = k; return s; };
     const tekstit = new Map(), sisalla = new Set();
     const viite = (teksti) => { const t = 'hb' + (++laskuri); maar.push(maaritelma(t, teksti)); tekstit.set(t, teksti); return t; };
+    // Lajit: Holbergin alaviitteen sisäinen koneisto on osa sitä (tulee vain sen ja oman lajinsa kanssa, ei lasketa), ja tekstikritiikin ja toisinnon
+    // yhdistelmä (kombiTekst) tulee vain molempien kanssa (ei lasketa). Ilman valintoja leike on tavulleen sama.
+    const L = lajit('holberg', HB_LAJIT);
+    const pois = (x, k, solmu) => {
+      const sisa = !!x.closest('.footerbox');
+      if (k && !sisa) L.laske(k, solmu);
+      return (k ? L.pois(k) : L.pois('tekstikritiikki') || L.pois('toisinto')) || sisa && L.pois('holberg');
+    };
     // Kommentaari: nimi → { lemma, html }.
     if (kd) kd.querySelectorAll('dl').forEach(dl => {
       const a = dl.querySelector('dt a[name]'), dd = dl.querySelector('dd');
@@ -4815,7 +4852,7 @@
       for (let i = 0; n && i < 3 && !n.classList.contains('completeNote'); i++) n = n.nextElementSibling;
       const lemma = n && n.querySelector('[class$="LemmaF"]'), luku = n && n.querySelector('[class$="ReadingF"]');
       const teksti = luku ? rivi(luku.textContent) : '';
-      if (teksti) {
+      if (teksti && !pois(x, x.classList.contains('tekstkritikkTekst') ? 'tekstikritiikki' : x.classList.contains('variantTekst') ? 'toisinto' : '')) {
         const v = document.createElement('div'); v.textContent = teksti;
         x.after(paikka(viite(lemmaViite(lemma ? rivi(lemma.textContent) : '', v.innerHTML))));
       }
@@ -4827,7 +4864,7 @@
       const a = s.querySelector('a[name]'), nimi = a && a.getAttribute('name');
       const ankkuri = s.previousSibling;
       if (ankkuri && ankkuri.nodeName === 'A' && !ankkuri.textContent.trim()) ankkuri.remove();
-      if (!nimi || !kommentit.has(nimi) || tunnukset.has(nimi)) { s.remove(); return; }
+      if (!nimi || !kommentit.has(nimi) || tunnukset.has(nimi) || pois(s, 'kommentti', nimi)) { s.remove(); return; }
       const k = kommentit.get(nimi), t = viite(lemmaViite(k.lemma, k.html));
       tunnukset.set(nimi, t);
       s.replaceWith(paikka(t, k.lemma));
@@ -4847,6 +4884,8 @@
     el.querySelectorAll('span.footnote').forEach(s => {
       const a = s.querySelector('a[href^="#footer"]'), o = a && omat.get(a.getAttribute('href').slice(1));
       if (!o) { s.remove(); return; }
+      L.laske('holberg');
+      if (L.pois('holberg')) { s.remove(); return; }
       let teksti = lemmaViite('', o.html);
       o.sisakkaiset.forEach(t => { if (tekstit.has(t)) { teksti += ' [' + tekstit.get(t) + ']'; sisalla.add(t); } });
       s.replaceWith(paikka(viite(teksti)));
@@ -4998,7 +5037,7 @@
       toimittaja: johdantoDoc ? '' : kkLuettelo(nimet(toimittaja)), suomentaja: kaannos ? kkKaantaja(nimet(kaannos[2])) : '',
       sivusto: HB_NIMI, kustantaja: 'Det Danske Sprog- og Litteraturselskab & Universitetet i Bergen',
       vakiosivut: sivuja ? 's.' : '', lahde: juuri + '?docId=' + encodeURIComponent(docId), eiPolkua: true,
-      maar: viitteet, naytto: HB_NIMI + (viitteet.length ? ' (' + viitteet.length + ' kommenttia ja huomautusta)' : '') };
+      maar: viitteet, lajit: L.tulos(), naytto: HB_NIMI + (viitteet.length ? ' (' + viitteet.length + ' kommenttia ja huomautusta)' : '') };
   }
 
   /* J. V. Snellmanin kootut teokset (snellman.kootutteokset.fi; käyttäjän pyyntö 20.11.2026, sivustoehdokkaat-3 kärki 7; Drupal 7).
@@ -15863,16 +15902,22 @@
      lahjoituspyyntöä. */
   const IB_NIMI = 'Henrik Ibsens skrifter';
   const IB_KOMM = 2500, IB_RINNAKKAIN = 6;
+  // Alaviitteiden lajit ikkunan valitsimiin (lajit()): kommentaarin palat ja huomautukset (Rettelse, tekstikritiikki). Pois jätettyä
+  // lajia ei haeta (Peer Gynt ilman kommentteja: 1 804 hakua vähemmän).
+  const IB_LAJIT = [['kommentti', 'kommentit'], ['tekstikritiikki', 'tekstikritiikki']];
   // Pala: palvelin kuristaa tiheät haut (403 noin joka 25. haku 12 rinnakkaisella), joten kieltävä vastaus yritetään uudelleen tauon jälkeen.
   async function ibHae(u) {
-    for (let yritys = 0; yritys < 3; yritys++) {
-      const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), 20000);
-      const r = await fetch(u, { credentials: 'same-origin', signal: ohi.signal }).catch(() => null).finally(() => clearTimeout(ajastin));
-      if (r && r.ok) return jasenna(await r.text());
-      if (r && !/^(403|429|503)$/.test(String(r.status))) return null;
-      await new Promise(v => setTimeout(v, 1500 * (yritys + 1)));
-    }
-    return null;
+    const t = await muistissa(u, async () => {
+      for (let yritys = 0; yritys < 3; yritys++) {
+        const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), 20000);
+        const r = await fetch(u, { credentials: 'same-origin', signal: ohi.signal }).catch(() => null).finally(() => clearTimeout(ajastin));
+        if (r && r.ok) return r.text();
+        if (r && !/^(403|429|503)$/.test(String(r.status))) return '';
+        await new Promise(v => setTimeout(v, 1500 * (yritys + 1)));
+      }
+      return '';
+    });
+    return t ? jasenna(t) : null;
   }
   // Kommentaari- tai huomautuspala: { lemma, html } tai null.
   function ibPala(d) {
@@ -15964,9 +16009,12 @@
     el.querySelectorAll('[class*="_rs"]').forEach(x => x.replaceWith(...x.childNodes));
     // Kommentaarit ja huomautukset: haetaan palat.
     const kuvakkeet = [...el.querySelectorAll('img.sakkommentar[hx-get]')], kaareet = [...el.querySelectorAll('[class*="_xref"][hx-get]')];
-    const kaikki = [...kuvakkeet, ...kaareet].slice(0, IB_KOMM), palat = new Map();
-    for (let i = 0; i < kaikki.length; i += IB_RINNAKKAIN) {
-      await Promise.all(kaikki.slice(i, i + IB_RINNAKKAIN).map(async x => {
+    const kaikki = [...kuvakkeet, ...kaareet].slice(0, IB_KOMM), palat = new Map(), L = lajit('ibsen', IB_LAJIT);
+    const lajiOf = x => x.tagName === 'IMG' ? 'kommentti' : 'tekstikritiikki';
+    kaikki.forEach(x => L.laske(lajiOf(x)));
+    const haettavat = kaikki.filter(x => !L.pois(lajiOf(x)));
+    for (let i = 0; i < haettavat.length; i += IB_RINNAKKAIN) {
+      await Promise.all(haettavat.slice(i, i + IB_RINNAKKAIN).map(async x => {
         let u; try { u = new URL(x.getAttribute('hx-get'), location.href).href; } catch (e) { return; }
         palat.set(x, ibPala(await ibHae(u)));
       }));
@@ -16085,7 +16133,7 @@
       julkaistu: vuosi, toimittaja: vastuu.edering || '', sivusto: IB_NIMI, numero: '', kustantaja: 'Universitetet i Oslo',
       vakiosivut: sivuja ? 'HIS' : '', lahde: osoite, polku: polku.slice(1, laji === 'brev' ? 3 : 2).join(' › '), eiPolkua: true,
       oikeus: lisenssi ? { teksti: 'CC ' + lisenssi[1].toUpperCase() + ' ' + lisenssi[2], lahde: 'https://creativecommons.org/licenses/' + lisenssi[1].toLowerCase() + '/' + lisenssi[2] + '/' } : null,
-      maar, naytto: IB_NIMI + (kaikki.length ? ' (' + kaikki.length + ' kommentaaria ja huomautusta)' : '') };
+      maar, lajit: L.tulos(), naytto: IB_NIMI + (kaikki.length ? ' (' + kaikki.length + ' kommentaaria ja huomautusta)' : '') };
   }
 
   /* CELT (Corpus of Electronic Texts, University College Cork; celt.ucc.ie/document/<tunnus>/, ohjautuu osoitteesta
