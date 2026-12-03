@@ -250,19 +250,29 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; }
+  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 48px; }
   .logo { flex: none; display: block; height: 22px; width: 122.0px; color: #c9c9c9; }
   .foot { margin: 0; font: 100 20.5px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
-  /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla. */
-  .keys { display: none; margin-left: auto; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; min-width: 0; }
+  /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
+     Ohjeen alareuna (napit ja nuolet) samalla viivalla kuin painatusten alareuna: laatikko alkaa REC-renkaan
+     yläreunasta ja on yhtä korkea kuin .rec, sisältö laatikon pohjassa. */
+  .keys { display: none; align-self: flex-start; min-height: 51px; margin-left: auto; flex-wrap: wrap; align-items: flex-end;
+    align-content: flex-end; gap: 12px 20px; min-width: 0; }
   @media (hover: hover) and (pointer: fine) { .keys:not([hidden]) { display: flex; } }
   .kg { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .kl { font: 600 9.5px/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
-  .kc { display: flex; align-items: center; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
-  .kc b { display: inline-block; min-width: 17px; padding: 2px 3px; border: 1.5px solid currentColor; text-align: center; }
+  .kc { display: flex; align-items: flex-end; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
+  .kc b { display: block; min-width: 17px; padding: 2px 3px; border: 1.5px solid currentColor; text-align: center; }
+  /* Nuolet kolmioina, jotta niiden alareuna osuu tarkasti viivalle. */
+  .ar { width: 0; height: 0; border: 0 solid transparent; }
+  .ar.l { border-width: 5px 9px 5px 0; border-right-color: currentColor; }
+  .ar.r { border-width: 5px 0 5px 9px; border-left-color: currentColor; }
+  .ar.u { border-width: 0 5px 9px; border-bottom-color: currentColor; }
+  .ar.d { border-width: 9px 5px 0; border-top-color: currentColor; }
   @media (max-width: 479px) {
     .hw { padding: 10px 14px 14px 10px; border-radius: 34px 34px 0 0; }
     .brand { gap: 12px; }
+    .names2 { column-gap: 24px; }
     .logo { height: 17px; width: 94.3px; }
     .foot { font-size: 12px; letter-spacing: 0.22em; }
   }
@@ -353,7 +363,7 @@
     </div>
   </div>
   <div class="keys" id="keys" aria-label="Näppäimet" hidden>
-    <div class="kg"><span class="kl">VALITSE</span><span class="kc">◀ ▲ ▼ ▶</span></div>
+    <div class="kg"><span class="kl">VALITSE</span><span class="kc"><span class="sr">◀ ▲ ▼ ▶</span><i class="ar l"></i><i class="ar u"></i><i class="ar d"></i><i class="ar r"></i></span></div>
     <div class="kg"><span class="kl">KATSO</span><span class="kc"><b>ENTER</b></span></div>
     <div class="kg"><span class="kl">PLAY</span><span class="kc"><b>P</b></span></div>
     <div class="kg"><span class="kl">KELAA</span><span class="kc"><b>R</b><b>F</b></span></div>

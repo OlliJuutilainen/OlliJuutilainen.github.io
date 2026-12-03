@@ -102,13 +102,15 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
   samalla rivillä *VideoKoti* (22 px korkea, kapealla 17) ja `© TUSINASOFT 2026` (20,5 px, kapealla 12) hiukan
   pienempänä; tekstien alareuna on samalla korkeudella kuin mustan pyöreän
-  osan alin kohta kylkineen, vivun nipukkaa ei lasketa (käyttäjän päätös).
+  osan alin kohta kylkineen, vivun nipukkaa ei lasketa (käyttäjän päätös); VideoKotin ja TUSINASOFTin
+  välissä reilu väli (48 px, kapealla 24).
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
-  viistyy kärkeen (käyttäjän valinta B; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
+  viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
-  kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä).
+  kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
+  nuolet kolmioina); ohjeen alareuna samalla viivalla kuin painatusten ja renkaan alareuna, selitteet samalla rivillä.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
