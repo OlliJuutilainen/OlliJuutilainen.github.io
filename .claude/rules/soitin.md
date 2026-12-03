@@ -81,16 +81,22 @@ useampisettisessä keikassa toisen setin kappale 3 on `soitin/#tunnus/2/3`).
   käskevät ensin kirjoittamaan `/keik` ja valitsemaan taidon ponnahdusvalikosta (liitetty `/keikka-analyysi`-alku ei muutu taidoksi).
   Claude.ai:n itse tuottama englanninkielinen aloitus ei ole repossa eikä sitä voi muuttaa; opas neuvoo korvaamaan sen aloituslauseella.
 - **Saate** näkyy sivulla vain nappina, ei tekstikenttänä (käyttäjän päätös); teksti on vain `llmPrompt()`-funktiossa, ei oppaassa, ettei siitä ole kahta versiota.
-  Saate on suomeksi ja Markdown-otsikoin: tekoälyavustaja kysyy ensin yhdessä viestissä keikan rakenteen (biisimäärät seteittäin, encorebiisit, väliaika, intro- ja outronauhat) ja
-  toiveen yli minuutin välispiikeistä, aloittaa asennukset ja pyytää sitten tiedoston ja käskyn *läpivalaise*. Mittaus
+  Saate on suomeksi ja Markdown-otsikoin: tekoälyavustaja kysyy ensin yhdessä viestissä keikan rakenteen (biisimäärät seteittäin, encorebiisit, väliaika, intro- ja outronauhat),
+  paperisen settilistan ja toiveen yli minuutin välispiikeistä, aloittaa asennukset ja pyytää sitten tiedoston ja käskyn *läpivalaise*. Mittaus
   tehdään koodilla; ilman koodin ajoa aikoja ei anneta. Ajat ovat navigointimerkkejä, eivät levyn raitarajoja.
   Saatteeseen lisätään vain yleispäteviä oppeja, ei yhden keikan erikoisuuksia (käyttäjän päätös).
-  Vastausmuoto on settilistan muoto: `3. 12:05` nimetön biisi, pelkkä aika ei-biisi, `---` setinvaihto, `aika [VÄLIAIKA]`
+  Vastausmuoto on settilistan muoto: `3. 12:05` biisi (`3. 12:05 Nimi` vain paperisen settilistan kanssa), pelkkä aika ei-biisi, `---` setinvaihto, `aika [VÄLIAIKA]`
   oma settinsä, encoret yhdessä setissä `(+)`, jonka jokainen encore alkaa rivillä `aika [Vielä!]`.
   Lohkon jälkeen epävarmimmat rajat, pelkkään kappalemäärään nojaavat rajat, poikkeavat määrät ja mittauskeinot.
   Kesto lisätään saatteeseen *Tärkeintä*-luettelon viimeiseksi, jos äänilinkistä saatiin. Vanhat `[Encore]`-rivit
   ovat tavallisia ei-biisejä. Jäsennin ohittaa koodilohkon ```- ja ~~~-rivit ja hyväksyy `--- (Nimi)` ilman aikaa.
   Saatteen muutoksen jälkeen aja `node soitin/keikka-analyysi/rakenna.mjs`.
+- **Paperinen settilista** on bändin oma lista biisien nimistä soittojärjestyksessä, kirjoitettuna, tekstitiedostona tai kuvana
+  (käsin kirjoitettukin). Termi on käyttäjän päätös: pelkkä *settilista* on Keikkaloihtimen aikalista. Se on suunnitelma, ei pöytäkirja:
+  sen määrät ovat tarkistus, ja nimet annetaan soittojärjestyksessä setti kerrallaan myös määrän poiketessa, jolloin vastaus varoittaa,
+  että setin nimet voivat olla väärillä riveillä (käyttäjän päätös). Nimet vain paperista (ei muistista, verkosta tai muilta keikoilta),
+  lyhenteitä ei avata eikä nimiä korjata. Kuva luetaan mallin omalla näöllä, ei tekstintunnistusohjelmalla (heikko käsialaan).
+  Saatteen esimerkkilohko pysyy nimettömänä, ettei malli keksi nimiä ilman listaa.
 - Oppaan osio `#kielimalli` on HUOM-huomion jälkeen harmaalla merkillä *OMALLA VASTUULLA:*, jonka perässä
   otsikon teksti on samalla kirjasimella ja harmaalla, mutta kursiivina ja pienaakkosin (käyttäjän päätös; otsikko pysyy h4-kokoisena,
   jotta kolmio on muiden alaosioiden linjassa). Järjestys: *Suositus: Claude ja taitopaketti* (numeroitu lista lataamisesta tarkistukseen),
@@ -104,7 +110,7 @@ useampisettisessä keikassa toisen setin kappale 3 on `soitin/#tunnus/2/3`).
   `node soitin/keikka-analyysi/rakenna.mjs`, joka lisää taidon omat kappaleet (`LISAYKSET`: asennus vaiheeseen 1 ja työjärjestys vaiheeseen 2)
   ankkuririvien perään ja kirjoittaa toistettavan zipin; `--tarkista` kertoo, ovatko ne ajan tasalla. Älä muokkaa `SKILL.md`:tä käsin.
   `rakenna.mjs` ei ole zipissä.
-  - Vaiheen 2 työjärjestys on ylhäältä alas (yleiskuva → rakenne → rajat → lähikuvat → taulukko → tarkistus ehdokkaita vasten). Skriptin
+  - Vaiheen 2 työjärjestys on ylhäältä alas (paperinen settilista tiedostoon → yleiskuva → rakenne → rajat → lähikuvat → taulukko → tarkistus ehdokkaita vasten). Skriptin
     ehdokkaat ovat lähtökohta ja omaa lisäkoodia saa ajaa; rajaa ei oteta mukaan tai jätetä pois määrän takia. Lisäohjeet eivät korjaa
     malliajon rakennevirheitä, jos kielto on jo olemassa: puuttuva mittaus kuuluu skriptiin.
   - **Ei omaa luokkaa DJ-nauhalle eikä aplodeille** (käyttäjän päätös): nauhan tunnusmerkit (taso vähintään 8 dB alle musiikin mediaanin ja
@@ -119,6 +125,9 @@ useampisettisessä keikassa toisen setin kappale 3 on `soitin/#tunnus/2/3`).
     0 virheellä. Kerrotusta poikkeava määrä ei estä OK:ta vaan tulostuu rivinä *MÄÄRÄ POIKKEAA*, koska suurin hallusinaatioriski on
     kappalemäärän pakottaminen täyteen. *Määrät täsmäävät* -rivi ei todista rajojen paikkoja. `--riippuvuudet`, `--ehdokkaat ehdokkaat.json`
     (TARKISTA-rivit), `--yleiskuva [S]` ja `--piirteet piirteet.npz`; omassa koodissa `from analyysi import lataa_piirteet, osio`.
+    `--paperinen paperinen.txt` (luenta ilman aikoja, muoto kuten vastauksessa) antaa määrät, ellei `--setit`/`--encoret` kerro muuta,
+    ja `--tarkista` vertaa nimiä siihen paikka paikalta setti kerrallaan (settien määrän poiketessa tavallisten settien yli). Väärä,
+    puuttuva tai paperista puuttuva nimi ja määrältään poikkeava setti tulostuvat NIMET-riveinä, jotka eivät estä OK:ta.
   - `scripts/analyysi.py` (ffmpeg tai imageio-ffmpeg, numpy, scipy; valinnainen inaSpeechSegmenter) purkaa tiedoston
     16 kHz:n s16-memmapiksi ja käsittelee sen 10 min:n paloissa. Liukuvan mediaanin reunat peilataan, koska `nearest` nielaisee alun hiljaisuuden.
     Ilman inaa puhe arvioidaan karkeasti ja tuloste kertoo sen. inan kevyt asennus:
@@ -126,7 +135,7 @@ useampisettisessä keikassa toisen setin kappale 3 on `soitin/#tunnus/2/3`).
     `scripts/zoom.py` piirtää mel-spektrogrammin ja tasokäyrän PNG:ksi ilman kuvakirjastoja (`--ruudukko t1,t2,…`, enintään 6).
   - `scripts/testi.py` tekee synteettisen tallenteen tunnetuin rajoin (myös modulaatio samassa tempossa ja hiljaisempi tasapulssinen nauha)
     ja vaatii jokaiselle rajalle ehdokkaan ±1,5 s:n päästä oikealla luokalla, ei ylimääräisiä RAJA/SAUMA-ehdokkaita, sekä valmiiden
-    settilistojen tarkistukset. Aja se analyysin tai tarkistimen muutoksen jälkeen, inalla ja ilman.
+    settilistojen tarkistukset ja vertailut paperiseen settilistaan. Aja se analyysin tai tarkistimen muutoksen jälkeen, inalla ja ilman.
 
 ### Kansiokeikka (lisäominaisuus)
 

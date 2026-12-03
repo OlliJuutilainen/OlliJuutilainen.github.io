@@ -4,9 +4,10 @@
 
 Käyttö:
   python3 analyysi.py --riippuvuudet
-  python3 analyysi.py keikka.mp3 [--setit 11,10] [--encoret 3] [--yleiskuva [S]] [--piirteet piirteet.npz]
-                      [--json ehdokkaat.json] [--kaikki]
-  python3 analyysi.py --tarkista lista.txt [--setit 11,10] [--encoret 3] [--ehdokkaat ehdokkaat.json]
+  python3 analyysi.py keikka.mp3 [--setit 11,10] [--encoret 3] [--paperinen paperinen.txt] [--yleiskuva [S]]
+                      [--piirteet piirteet.npz] [--json ehdokkaat.json] [--kaikki]
+  python3 analyysi.py --tarkista lista.txt [--setit 11,10] [--encoret 3] [--paperinen paperinen.txt]
+                      [--ehdokkaat ehdokkaat.json]
 
 Tulostaa tiiviin ehdokaslistan eikä raakadataa: yksi rivi jokaista mahdollista
 kappaleen tai jakson rajaa kohti todisteineen (tauko, sointivärin ja sävellajin
@@ -26,6 +27,10 @@ sen muodon (Keikkaloihtimen parseList-muoto, saatteen vastausmuoto), ajojärjest
 ja kappalemäärät. Muotovirheet pitää korjata; määräpoikkeama kerrotaan vastauksessa.
 --ehdokkaat (analyysin --json-tiedosto) lisää listan riveistä ne, joita ehdokkaat
 eivät tue (esim. kappale MODULAATIO?-kohdassa tai nauhan kohdalla, ei-biisi RAJA-kohdassa).
+
+--paperinen lukee paperisen settilistan luennan (biisien nimet soittojärjestyksessä ilman
+aikoja; --- setinvaihto, (+) encoret, [Nimi] ei-biisi) ja laskee määrät siitä, ellei
+--setit tai --encoret kerro muuta. --tarkista vertaa lisäksi vastauksen nimiä siihen.
 
 Pakolliset: ffmpeg (tai pip-paketti imageio-ffmpeg), numpy ja scipy.
 Valinnainen: inaSpeechSegmenter (puheen ja musiikin erottelu). Ilman sitä
@@ -817,10 +822,81 @@ def vertaa_ehdokkaisiin(setti_t, polku):
     return out
 
 
-def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
+def lue_paperinen(polku):
+    """Paperisen settilistan luenta: biisien nimet soittojärjestyksessä ilman aikoja, muoto kuten
+    vastauksessa (--- setinvaihto, (+) encoresetti, [Nimi] ei-biisi, väliaika omana settinään).
+    Rivin alun numerointi ohitetaan. Palauttaa (tavalliset setit nimilistoina, encoret tai None)."""
+    import re
+    re_set = re.compile(r"^[-–—](?:\s*[-–—])*(?:\s*(\(.+\)))?$")
+    setit = [dict(nimi=None, biisit=[], ei=[])]
+    for raaka in open(polku, encoding="utf-8").read().splitlines():
+        r = raaka.strip()
+        if not r or r.startswith("```") or r.startswith("~~~"):
+            continue
+        m = re_set.match(r)
+        if m:
+            if setit[-1]["biisit"] or setit[-1]["ei"] or setit[-1]["nimi"]:
+                setit.append(dict(nimi=None, biisit=[], ei=[]))
+            setit[-1]["nimi"] = m.group(1)
+            continue
+        if re.match(r"^\(.+\)$", r):
+            setit[-1]["nimi"] = r
+            continue
+        m = re.match(r"^\[([^\[\]]+)\]$", r)
+        if m:
+            setit[-1]["ei"].append(m.group(1).strip())
+            continue
+        setit[-1]["biisit"].append(re.sub(r"^\d+[.)]\s+", "", r))
+    tavalliset, encoret = [], None
+    for s in setit:
+        if s["nimi"] == "(+)":
+            encoret = (encoret or []) + s["biisit"]
+        elif s["biisit"] or (s["ei"] and [x.lower() for x in s["ei"]] != ["väliaika"]):
+            tavalliset.append(s["biisit"])
+    return tavalliset, encoret
+
+
+def vertaa_nimiin(nimet_t, nimet_e, paperi):
+    """Vastauksen kappaleiden nimet paperista settilistaa vasten. Nimet annetaan soittojärjestyksessä
+    setti kerrallaan myös silloin, kun määrä poikkeaa, joten setin n:nnellä kappaleella pitää olla
+    paperin setin n:s nimi. Settien määrän poiketessa verrataan kaikkia tavallisia settejä yhtenä."""
+    def norm(x):
+        return " ".join(x.split()).casefold()
+
+    tav, enc = paperi
+    if len(nimet_t) != len(tav):
+        out = ["Settejä on %d, paperisessa settilistassa %d: nimiä verrataan settien yli." % (len(nimet_t), len(tav))]
+        parit = [([x for s in nimet_t for x in s], [x for s in tav for x in s], "Tavallisissa seteissä")]
+    else:
+        out = []
+        parit = [(v, p, "Setissä %d" % (i + 1)) for i, (v, p) in enumerate(zip(nimet_t, tav))]
+    if enc is not None or nimet_e:
+        parit.append((nimet_e, enc or [], "Encoreissa"))
+    kaikki = set(norm(x) for x in [y for s in tav for y in s] + (enc or []))
+    for vast, pap, missa in parit:
+        # Pelkkä määräero näkyy jo MÄÄRÄ POIKKEAA -rivillä; tässä varoitetaan nimien liukumisesta.
+        if vast and pap and len(vast) != len(pap):
+            out.append("%s on %d kappaletta, paperissa %d: nimet voivat olla väärillä riveillä siitä kohdasta alkaen, "
+                       "josta kappale puuttuu tai tulee lisää. Kerro se vastauksessa." % (missa, len(vast), len(pap)))
+        for i, (n, nimi) in enumerate(vast):
+            odot = pap[i] if i < len(pap) else None
+            if odot is None:
+                if nimi:
+                    out.append("Rivi %d: nimi \"%s\", mutta paperissa ei ole tälle paikalle nimeä%s." % (
+                        n, nimi, "" if norm(nimi) in kaikki else " eikä nimeä ole paperissa lainkaan"))
+            elif not nimi:
+                out.append("Rivi %d: nimi puuttuu (paperissa tällä paikalla \"%s\")." % (n, odot))
+            elif norm(nimi) != norm(odot):
+                out.append("Rivi %d: nimi \"%s\", paperissa tällä paikalla \"%s\"%s." % (
+                    n, nimi, odot, "" if norm(nimi) in kaikki else "; nimeä ei ole paperissa lainkaan"))
+    return out
+
+
+def tarkista_lista(polku, setit, encoret, ehdokkaat=None, paperi=None, lahteet=("kerrottu", "kerrottu")):
     """Vastauksen settilista: muoto (Keikkaloihtimen parseList ja saatteen vastausmuoto),
     kasvavat ajat, juokseva numerointi, väliaika ja encoret sekä määrät. Muotovirhe on VIRHE;
-    kerrotusta poikkeava määrä ei ole, koska kappalemäärää ei saa pakottaa täyteen."""
+    kerrotusta poikkeava määrä ei ole, koska kappalemäärää ei saa pakottaa täyteen.
+    paperi (lue_paperinen) lisää nimien vertailun paperiseen settilistaan."""
     import re
     AIKA = r"(\d+:)?(\d{1,2}):(\d{2})"
     re_kpl = re.compile(r"^(\d+)\.\s+" + AIKA + r"(?:\s+(\S.*))?$")
@@ -865,7 +941,7 @@ def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
             nro += 1
             if int(m.group(1)) != nro:
                 virheet.append("Rivi %d: numero %s, odotettiin %d (juokseva numerointi)." % (n, m.group(1), nro))
-            setti_t[-1]["rivit"].append(("kpl", t, n, ""))
+            setti_t[-1]["rivit"].append(("kpl", t, n, (m.group(5) or "").strip()))
         else:
             m = re_ei.match(r)
             if not m:
@@ -884,6 +960,7 @@ def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
 
     valiaika = lambda nimi: nimi.lower() == "väliaika"  # noqa: E731
     tavalliset, encoreja, tiedot = [], None, []
+    nimet_t, nimet_e = [], []   # kappalerivit (rivi, nimi) seteittäin nimivertailua varten
     for i, s in enumerate(setti_t):
         nimet = [x[3] for x in s["rivit"] if x[0] == "ei"]
         if len(s["rivit"]) == 1 and s["rivit"][0][0] == "ei" and valiaika(s["rivit"][0][3]):
@@ -899,12 +976,14 @@ def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
             if encoreja is not None:
                 virheet.append("Encoreja on kahdessa setissä; kaikki encoret kuuluvat yhteen (+)-settiin.")
             encoreja = (encoreja or 0) + kpl
+            nimet_e += [(x[2], x[3]) for x in s["rivit"] if x[0] == "kpl"]
             eka = s["rivit"][0]
             if not (eka[0] == "ei" and eka[3] == "Vielä!"):
                 virheet.append("Rivi %d: encoresetin ensimmäinen rivi on aplodien alku: aika ja [Vielä!]." % eka[2])
             tiedot.append("encoret %d" % kpl)
         else:
             tavalliset.append(kpl)
+            nimet_t.append([(x[2], x[3]) for x in s["rivit"] if x[0] == "kpl"])
             tiedot.append("%d kpl" % kpl)
     if virheet:
         print("VIRHEET (korjaa ja tarkista uudelleen):")
@@ -913,17 +992,17 @@ def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
         return 1
     poikk = []
     if setit is not None and tavalliset != setit:
-        poikk.append("kappaleet seteittäin %s, kerrottu %s" % (" + ".join(map(str, tavalliset)) or "0",
-                                                              " + ".join(map(str, setit))))
+        poikk.append("kappaleet seteittäin %s, %s %s" % (" + ".join(map(str, tavalliset)) or "0", lahteet[0],
+                                                        " + ".join(map(str, setit))))
     if encoret is not None and (encoreja or 0) != encoret:
-        poikk.append("encorebiisejä %d, kerrottu %d" % (encoreja or 0, encoret))
+        poikk.append("encorebiisejä %d, %s %d" % (encoreja or 0, lahteet[1], encoret))
     print("OK: muoto kunnossa (%s)." % ", ".join(tiedot))
     if poikk:
         print("MÄÄRÄ POIKKEAA: " + "; ".join(poikk) + ". Älä lisää tai poista rajoja pelkän määrän takia; "
               "jos jokaisella rajalla on todiste, vastaa näin ja kerro poikkeama lohkon jälkeen.")
     elif setit is not None or encoret is not None:
-        print("Määrät täsmäävät kerrottuihin. Se ei todista rajojen paikkoja: ylimääräinen ja puuttuva raja "
-              "kumoavat toisensa.")
+        print("Määrät täsmäävät %s. Se ei todista rajojen paikkoja: ylimääräinen ja puuttuva raja "
+              "kumoavat toisensa." % ("paperiseen settilistaan" if "paperissa" in lahteet else "kerrottuihin"))
     if ehdokkaat:
         huom = vertaa_ehdokkaisiin(setti_t, ehdokkaat)
         if huom:
@@ -932,6 +1011,14 @@ def tarkista_lista(polku, setit, encoret, ehdokkaat=None):
                 print("- " + h)
         else:
             print("Jokaisen kappalerivin kohdalla on RAJA- tai SAUMA-ehdokas, eikä listasta puutu sellaisia.")
+    if paperi:
+        huom = vertaa_nimiin(nimet_t, nimet_e, paperi)
+        if huom:
+            print("NIMET (vertailu paperiseen settilistaan; korjaa tai kerro vastauksessa):")
+            for h in huom:
+                print("- " + h)
+        else:
+            print("Nimet vastaavat paperista settilistaa järjestyksessä.")
     return 0
 
 
@@ -950,14 +1037,28 @@ def main():
     ap.add_argument("--piirteet", metavar="NPZ", help="tallenna mittaukset tähän tiedostoon, tai lue ne siitä, "
                     "jos se on jo olemassa (from analyysi import lataa_piirteet)")
     ap.add_argument("--ehdokkaat", metavar="JSON", help="--tarkista: vertaa listan rivejä näihin ehdokkaisiin")
+    ap.add_argument("--paperinen", metavar="TXT", help="paperisen settilistan luenta: määrät siitä (ellei --setit tai "
+                    "--encoret), ja --tarkista vertaa nimiä siihen")
     ap.add_argument("--kaikki", action="store_true", help="älä karsi heikoimpia ehdokkaita")
     ap.add_argument("--ilman-ina", action="store_true", help="älä käytä inaSpeechSegmenteriä")
     args = ap.parse_args()
     setit = [int(v) for v in (args.setit or "").replace(" ", "").split(",") if v] if args.setit else None
+    encoret, lahteet, paperi = args.encoret, ["kerrottu", "kerrottu"], None
     if args.riippuvuudet:
         sys.exit(riippuvuudet())
+    if args.paperinen:
+        try:
+            paperi = lue_paperinen(args.paperinen)
+        except OSError as e:
+            sys.exit("VIRHE: paperista settilistaa ei voi lukea (%s)." % e)
+        if not any(paperi[0]) and not paperi[1]:
+            sys.exit("VIRHE: paperisessa settilistassa %s ei ole yhtään biisiä." % args.paperinen)
+        if setit is None:
+            setit, lahteet[0] = [len(s) for s in paperi[0]], "paperissa"
+        if encoret is None and paperi[1] is not None:
+            encoret, lahteet[1] = len(paperi[1]), "paperissa"
     if args.tarkista:
-        sys.exit(tarkista_lista(args.tarkista, setit, args.encoret, args.ehdokkaat))
+        sys.exit(tarkista_lista(args.tarkista, setit, encoret, args.ehdokkaat, paperi, tuple(lahteet)))
     if not args.tiedosto:
         ap.error("anna äänitiedosto, --riippuvuudet tai --tarkista")
     ff = ffmpeg_polku()
@@ -1065,13 +1166,16 @@ def main():
     if soit:
         print("Yli minuutin soittamattomat jaksot: " + ", ".join(
             "%s–%s %s" % (aika(s), aika(e), l) for s, e, l in soit) + ".")
-    if setit or args.encoret is not None:
+    if setit or encoret is not None:
         setit = setit or []
-        yht = sum(setit) + (args.encoret or 0)
-        print("Kerrottu: %s%s → %d kappaleen alkua. Kappalemäärä on tarkistus, ei rajan peruste: jokaiselle "
-              "rajalle pitää löytyä oma todiste." % (
+        yht = sum(setit) + (encoret or 0)
+        print("%s: %s%s → %d kappaleen alkua. Kappalemäärä on tarkistus, ei rajan peruste: jokaiselle "
+              "rajalle pitää löytyä oma todiste.%s" % (
+                  "Kerrottu" if "paperissa" not in lahteet else "Paperisesta settilistasta" if lahteet[0] == lahteet[1]
+                  or not setit or encoret is None else "Kerrottu ja paperisesta settilistasta",
                   " + ".join(str(v) for v in setit) + " kappaletta seteittäin" if setit else "",
-                  (", encorebiisejä %d" % args.encoret) if args.encoret is not None else "", yht))
+                  (", encorebiisejä %d" % encoret) if encoret is not None else "", yht,
+                  " Paperinen settilista on suunnitelma: biisejä jää pois tai tulee lisää." if paperi else ""))
 
     if args.yleiskuva:
         print()

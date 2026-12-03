@@ -13,7 +13,8 @@ tempossa 12 dB hiljaisempi tasapulssinen nauha (SAUMA, jonka rivillä on nauhan
 tunnusmerkit; nauhalle ei ole omaa luokkaa).
 Ajaa analyysi.py:n ja tarkistaa, että jokaiselle tunnetulle rajalle löytyy
 ehdokas ±1,5 s:n päästä ja että sen luokka on oikea. Tarkistaa lisäksi
---tarkista-valinnan muutamalla valmiilla settilistalla, myös --ehdokkaat-vertailun.
+--tarkista-valinnan muutamalla valmiilla settilistalla, myös --ehdokkaat-vertailun ja
+--paperinen-vertailun (nimet ja määrät paperisesta settilistasta).
 Tulostaa OK tai poikkeamat.
 
 Käyttö: python3 testi.py [--pida kansio]   (--pida jättää tallenteen ja tulosteen talteen)
@@ -70,6 +71,22 @@ LISTAT = [
     ("1. 0:41.5\n", [], "VIRHEET"),                                                 # ei kokonaisia sekunteja
     ("1. 0:41\n47:20 [VÄLIAIKA]\n---\n2. 50:00\n", [], "VIRHEET"),                # väliaika ei omana settinään
     ("1. 0:41\n---\n(+)\n2. 5:00\n", [], "VIRHEET"),                             # encore ilman [Vielä!]
+    ("0:00 [Intro]\n1. 0:41 Kesäyö\n2. 5:12 7 Seconds\n3. 9:03 Biisi [live]\n", ["--setit", "3"], "OK"),  # nimet
+]
+# Paperinen settilista: (paperinen, vastaus, tulosteessa oltava, tulosteessa ei saa olla).
+PAPERINEN = "[Intro]\n1. Kesäyö\nHidas\n7 Seconds\n---\n[VÄLIAIKA]\n---\nBiisi [live]\n---\n(+)\nLoppu\n"
+NIMETTY = ("0:00 [Intro]\n1. 0:41 Kesäyö\n2. 5:12 Hidas\n9:03\n3. 10:15 7 Seconds\n---\n47:20 [VÄLIAIKA]\n---\n"
+           "4. 1:02:30 Biisi [live]\n---\n(+)\n1:29:40 [Vielä!]\n5. 1:31:02 Loppu\n")
+PAPERIVERTAILUT = [
+    (PAPERINEN, NIMETTY, ["paperiseen settilistaan", "Nimet vastaavat"], ["MÄÄRÄ POIKKEAA", "NIMET"]),
+    # Järjestys vaihtunut, keksitty nimi, puuttuva nimi ja setti, jossa on paperia enemmän kappaleita.
+    (PAPERINEN, NIMETTY.replace("2. 5:12 Hidas", "2. 5:12 7 Seconds").replace("3. 10:15 7 Seconds", "3. 10:15 Hidas")
+     .replace("Biisi [live]\n", "Biisi [live]\n5. 1:05:00 Keksitty\n").replace("5. 1:31:02 Loppu", "6. 1:31:02"),
+     ["paperissa 3 + 1", "Rivi 3: nimi \"7 Seconds\"", "Setissä 2 on 2 kappaletta", "paperissa lainkaan",
+      "Rivi 14: nimi puuttuu"], ["Nimet vastaavat"]),
+    # Setinvaihto puuttuu vastauksesta: nimet verrataan settien yli, eikä kappaleriviä merkitä.
+    (PAPERINEN, "1. 0:41 Kesäyö\n2. 5:12 Hidas\n3. 10:15 7 Seconds\n4. 1:02:30 Biisi [live]\n",
+     ["Settejä on 1", "encorebiisejä 0, paperissa 1"], ["Rivi "]),
 ]
 # Vertailu synteettisen tallenteen ehdokkaisiin: (lista, tulosteessa oltava, tulosteessa ei saa olla).
 OIKEA = "1. 0:04\n2. 1:44\n3:10\n3. 4:19\n4. 5:29\n5. 6:51\n8:20 [nauha]\n"
@@ -207,8 +224,11 @@ def main():
     js = os.path.join(kansio, "ehdokkaat.json")
     tee_tallenne(wav)
     skripti = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analyysi.py")
-    tulos = subprocess.run([sys.executable, skripti, wav, "--setit", "5", "--json", js, "--yleiskuva"],
-                           capture_output=True, text=True)
+    npz = os.path.join(kansio, "piirteet.npz")
+    if os.path.exists(npz):
+        os.remove(npz)
+    tulos = subprocess.run([sys.executable, skripti, wav, "--setit", "5", "--json", js, "--yleiskuva",
+                            "--piirteet", npz], capture_output=True, text=True)
     if tulos.returncode != 0:
         print(tulos.stdout + tulos.stderr)
         print("VIRHE: analyysi.py epäonnistui.")
@@ -260,7 +280,25 @@ def main():
         if not t.stdout.startswith("OK") or puuttuu:
             poikk.append("--tarkista --ehdokkaat vertailu %d: %s; tuloste: %s" % (
                 i, ", ".join(puuttuu) or "ei OK", t.stdout.strip()[:400]))
-    print("Settilistan tarkistus: %d listaa ja %d vertailua ehdokkaisiin ajettu." % (len(LISTAT), len(VERTAILUT)))
+    for i, (paperi, lista, pitaa, eisaa) in enumerate(PAPERIVERTAILUT, 1):
+        pp, lp = os.path.join(kansio, "paperinen%d.txt" % i), os.path.join(kansio, "paperivertailu%d.txt" % i)
+        for polku, teksti in ((pp, paperi), (lp, lista)):
+            with open(polku, "w", encoding="utf-8") as fh:
+                fh.write(teksti)
+        t = subprocess.run([sys.executable, skripti, "--tarkista", lp, "--paperinen", pp], capture_output=True, text=True)
+        puuttuu = [m for m in pitaa if m not in t.stdout] + ["ei saa: " + m for m in eisaa if m in t.stdout]
+        if not t.stdout.startswith("OK") or puuttuu:
+            poikk.append("--tarkista --paperinen vertailu %d: %s; tuloste: %s" % (
+                i, ", ".join(puuttuu) or "ei OK", t.stdout.strip()[:400]))
+    # Analyysiajo laskee määrät paperisesta settilistasta (mittaukset luetaan piirteet.npz:stä).
+    pp = os.path.join(kansio, "paperinen-ajo.txt")
+    with open(pp, "w", encoding="utf-8") as fh:
+        fh.write("A\nB\nC\nD\nE\n")
+    t = subprocess.run([sys.executable, skripti, wav, "--paperinen", pp, "--piirteet", npz], capture_output=True, text=True)
+    if "Paperisesta settilistasta: 5 kappaletta seteittäin" not in t.stdout:
+        poikk.append("analyysi --paperinen: määrärivi puuttuu; tuloste: %s" % (t.stdout + t.stderr).strip()[-400:])
+    print("Settilistan tarkistus: %d listaa, %d vertailua ehdokkaisiin ja %d paperiseen settilistaan ajettu." % (
+        len(LISTAT), len(VERTAILUT), len(PAPERIVERTAILUT)))
     if pida:
         print("Tallenne ja tuloste: " + kansio)
     if poikk:

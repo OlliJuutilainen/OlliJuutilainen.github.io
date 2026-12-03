@@ -441,7 +441,8 @@
   <li><b>Lataa</b> <a href="keikka-analyysi.zip" download>keikka-analyysi.zip</a>. Älä pura sitä: Claude
     haluaa zipin, jonka juuressa on kansio <code>keikka-analyysi</code>.</li>
   <li><b>Lisää taito Claudeen</b> (vain ensimmäisellä kerralla): asetukset → <i>Customize → Skills → + →
-    Upload a skill</i>. Varmista, että koodin suoritus (<i>Code execution</i>) on päällä.</li>
+    Upload a skill</i>. Varmista, että koodin suoritus (<i>Code execution</i>) on päällä. Lisätty taito ei
+    päivity itsestään: uudemman version saa lataamalla paketin ja lisäämällä sen uudelleen.</li>
   <li><b>Aloita uusi keskustelu</b> Opuksella. Kirjoita viestikenttään <code class="nw">/keik</code> ja valitse
     avautuvasta valikosta taito <i style="white-space:nowrap">keikka-analyysi</i>. Liitä sen perään aloituslause: Keikkaloihtimessa
     settilistakentän alla on teksti <i>OMALLA VASTUULLA:</i> ja sen perässä linkki <i>aikakoodit
@@ -449,21 +450,24 @@
     taidon perään oman aloituksensa (esim. englanniksi <i>extract the song start times…</i>), korvaa se
     aloituslauseella.</li>
   <li><b>Vastaa kysymyksiin.</b> Tekoälyavustaja kysyy ensin keikan rakenteesta (biisimäärät
-    seteittäin, encoret, väliaika, intro- ja outronauhat) ja siitä, merkitäänkö pitkät välispiikit omille
-    riveilleen. Mihin tahansa saa jättää vastaamatta. Kappalemäärät setti kerrallaan auttavat eniten.</li>
+    seteittäin, encoret, väliaika, intro- ja outronauhat), paperisesta settilistasta ja siitä, merkitäänkö
+    pitkät välispiikit omille riveilleen. Mihin tahansa saa jättää vastaamatta. Kappalemäärät setti
+    kerrallaan auttavat eniten. Paperisen settilistan voi kirjoittaa viestiin, liittää tekstitiedostona tai
+    kuvata, käsin kirjoitettunakin: silloin kappalemääriä ei tarvitse laskea, ja kappaleet saavat heti nimet.</li>
   <li><b>Liitä äänitiedosto</b> keskusteluun ja kirjoita <i>läpivalaise</i>. Tiedosto pitää liittää
     itse, koska Drive- tai Dropbox-linkkiä tekoälyavustaja ei yleensä pysty avaamaan. Jos palvelu sanoo
     tiedostoa liian suureksi, pienempi laatu (esim. 96 kbps mono) riittää tähän.</li>
   <li><b>Liitä vastauksen aikalista</b> settilistakenttään. Numeroidut rivit ovat kappaleita, pelkät
     ajat <a href="#eibiisit">ei-biisejä</a> ja <code class="nw">---</code> setinvaihto. Väliaika on oma
     <a href="#setit">rivinsä</a> <code class="nw">[VÄLIAIKA]</code>, ja encoret ovat setissä <code>(+)</code>,
-    jossa jokainen encore alkaa rivillä <code class="nw">[Vielä!]</code>. Nimen voi lisätä rivin loppuun:
-    <code class="nw">3. 12:05 Nimi</code>. Jos kappalemäärä poikkeaa kertomastasi, avustaja sanoo sen
-    eikä pakota määrää täyteen.</li>
+    jossa jokainen encore alkaa rivillä <code class="nw">[Vielä!]</code>. Jos annoit paperisen settilistan,
+    nimet ovat rivien lopussa (<code class="nw">3. 12:05 Nimi</code>); muuten nimen voi lisätä itse. Jos
+    kappalemäärä poikkeaa kertomastasi tai paperista, avustaja sanoo sen eikä pakota määrää täyteen; silloin
+    nimet voivat olla väärillä riveillä.</li>
   <li><b>Tarkista ajat</b> tallennuksen jälkeen KEICK•WALK-sivulla: napauta jokaista kappaletta ja
     kuuntele, alkaako se oikeasta kohdasta. Korjaukset sujuvat helpoimmin, kun KEICK•WALK ja
     Keikkaloihdin ovat auki vierekkäisissä ikkunoissa: etsi oikea kohta KEICK•WALK-sivun aikajanalta ja
-    kirjoita aika Keikkaloihtimen settilistaan. Samalla voit lisätä kappaleiden nimet ja hienosäätää
+    kirjoita aika Keikkaloihtimen settilistaan. Samalla voit lisätä tai korjata kappaleiden nimet ja hienosäätää
     intron, outron ja muiden <a href="#eibiisit">ei-biisien</a> merkintöjä. Tallenna lopuksi uudelleen
     (ks. <a href="#korjaus">muokkaaminen</a>).</li>
 </ol>
