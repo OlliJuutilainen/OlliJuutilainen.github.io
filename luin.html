@@ -1126,22 +1126,27 @@
     background-repeat: no-repeat; background-size: 100% var(--ali-h); background-position: 0 100%;
     -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .ali-piilo mark.ali { background-image: none; cursor: inherit; }
-  /* Kahvan vaakaosa ja varsi (kahvaPaat() lisää luokan k-alku / k-loppu vain näkyvien kahvojen päiden merkkeihin). Ne ovat
-     saman merkin omaa taustaa eikä erillistä laatikkoa: merkki laajenee sanan reunan yli 0,185 em (padding, jonka negatiivinen
-     marginaali kumoaa, joten teksti ei liiku), viivan jatke ja varsi maalataan samassa laatikossa samalla pyöristyksellä, ja
-     ulompi kulma pyöristyy. Pseudo-elementti ei kelvannut: sen laatikko pyöristyi joillain riveillä 1 px eri tavoin kuin
-     merkin (mitattu 6.11.2026). Viivan paksuus ja varren korkeus ovat kokonaisia laitepikseleitä (kahvaMerkki() asettaa --ali-h ja
-     --ali-sh): selain pyöristää taustan koon ja paikan erikseen, ja murtoluvuilla varren pohja menee viivan pohjan ohi. slice, ettei jatke ja varsi toistu joka rivin päässä. Nuppi on SVG (#kahvat); varsi menee sen
-     alakärjen sisään. */
-  mark.ali.k-loppu, mark.ali.k-alku { -webkit-box-decoration-break: slice; box-decoration-break: slice; }
-  mark.ali.k-loppu { padding-right: .185em; margin-right: -.185em; border-bottom-right-radius: .2em;
-    background-image: var(--ali-bar), linear-gradient(var(--ac), var(--ac));
-    background-size: 100% var(--ali-h), var(--ali-h) var(--ali-sh); background-position: 0 100%, 100% 100%; }
-  mark.ali.k-alku { padding-left: .185em; margin-left: -.185em; border-bottom-left-radius: .2em;
-    background-image: var(--ali-bar), linear-gradient(var(--ac), var(--ac));
-    background-size: 100% var(--ali-h), var(--ali-h) var(--ali-sh); background-position: 0 100%, 0 100%; }
-  mark.ali.k-alku.k-loppu { background-image: var(--ali-bar), linear-gradient(var(--ac), var(--ac)), linear-gradient(var(--ac), var(--ac));
-    background-size: 100% var(--ali-h), var(--ali-h) var(--ali-sh), var(--ali-h) var(--ali-sh); background-position: 0 100%, 100% 100%, 0 100%; }
+  /* Kahvan pääty (käyttäjän päätös): alleviivaus jatkuu sanavälin keskelle ja päättyy hiusviivan ohueen pystyviivaan, joka
+     ulottuu vähän alleviivauksen alle ja reilusti ylös, muttei ylemmän rivin puolelle. kahvaPaat() lisää luokan k-alku / k-loppu
+     vain näkyvien kahvojen päiden merkkeihin. Jatke ja pystyviiva ovat saman merkin omaa taustaa eikä erillistä laatikkoa:
+     merkki laajenee sanan reunan yli (padding, jonka negatiivinen marginaali kumoaa, joten teksti ei liiku) ja alleviivauksen
+     alle (padding-bottom; pystyviivan alapää), ja viiva ja pääty maalataan samassa laatikossa samalla pyöristyksellä.
+     Pseudo-elementti ei kelvannut: sen laatikko pyöristyi joillain riveillä 1 px eri tavoin kuin merkin. Pystyviiva on
+     alleviivauksen levyisen kerroksen viimeinen (alussa ensimmäinen) --ali-vw: oikeaan reunaan sijoitettu oma kerros pyöristyi
+     usein laitepikselin viivan pään sisäpuolelle, jolloin viiva jatkui pystyviivan ohi. Paksuudet, ylitys ja pystyviivan
+     korkeus ovat kokonaisia laitepikseleitä (kahvaMerkki() asettaa --ali-h, --ali-vw, --ali-ya ja --ali-sh): selain pyöristää
+     taustan koon ja paikan erikseen, ja murtoluvuilla alleviivaus siirtyisi päätymerkissä naapuriaan alemmas. Ylitys vaihtelee
+     silti laitepikselin verran rivin paikan mukaan. slice, ettei pääty toistu joka rivin päässä. */
+  mark.ali.k-loppu, mark.ali.k-alku { -webkit-box-decoration-break: slice; box-decoration-break: slice;
+    --ali-ex: calc(.1em + var(--ali-vw) / 2); padding-bottom: calc(var(--ali-pb) + var(--ali-ya)); }
+  mark.ali.k-loppu { padding-right: var(--ali-ex); margin-right: calc(-1 * var(--ali-ex));
+    --ali-paaty: linear-gradient(to right, transparent calc(100% - var(--ali-vw)), var(--ac) 0); }
+  mark.ali.k-alku { padding-left: var(--ali-ex); margin-left: calc(-1 * var(--ali-ex));
+    --ali-paaty: linear-gradient(to right, var(--ac) var(--ali-vw), transparent 0); }
+  mark.ali.k-alku.k-loppu {
+    --ali-paaty: linear-gradient(to right, var(--ac) var(--ali-vw), transparent 0 calc(100% - var(--ali-vw)), var(--ac) 0); }
+  mark.ali.k-loppu, mark.ali.k-alku { background-image: var(--ali-bar), var(--ali-paaty);
+    background-size: 100% var(--ali-h), 100% var(--ali-sh); background-position: left 0 bottom var(--ali-ya), left 0 bottom 0; }
   /* Maalauskone (pilotti 5.11.2026): Luinin oma maalaus ottaa selaimen valinnan pois tekstistä, jotta selaimen
      maalausväri ei sekoitu alleviivaukseen. Luonnos (valikolla alleviivattaessa) on katkoviiva; kahvat ovat
      ruosteiset salmiakit varren alapäässä. Kahvojen kerros on palkkien alla, valikon alla ja tekstin päällä. */
@@ -1188,16 +1193,13 @@
   #kummitus .ik-ali.teksti { width: auto; height: auto; padding-bottom: 1px; font-size: .78rem; color: var(--harmaa);
     border-bottom: 2px solid color-mix(in srgb, var(--ruoste) 50%, var(--paperi)); }
   .kahva { position: absolute; width: 0; height: 0; pointer-events: none; }
-  /* Kaarikahva (käyttäjän päätös 5.11.2026; ennen varsi ja 20 × 25 px:n salmiakki rivin alla): alleviivaus kohoaa sanan
-     päästä paraabelina rivin keskikorkeudelle, ja päässä on pieni salmiakkinuppi. Ote on nupin ympärillä rivin keskellä,
-     samassa kohdassa kuin maalauksessa. Kahvat pysyvät näkyvissä myös vedon aikana (käyttäjän päätös 5.11.2026). Nuppi on
-     kapea, koska sanaväli on vain 0,2 em. */
-  .kahva .k-kaari { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-  .k-kaari .kn { fill: var(--ruoste); }
-  /* Okra alleviivaus (varitaAl()) saa okrat kahvat: kahva on samaa väriä kuin viiva, jota se jatkaa. */
-  .kahva.okra .kn { fill: var(--okra); }
+  /* Kahvan näkyvä osa on merkin taustaa (mark.ali.k-alku / k-loppu); #kahvat antaa vain otteen. Ote on pystyviivan kohdalla
+     rivin keskellä, samassa kohdassa kuin maalauksessa. Kahvat pysyvät näkyvissä myös vedon aikana (käyttäjän päätös). */
+  /* Otteen kursori on nuoli ulospäin, ei käsi (käyttäjän päätös): alleviivauksen osoittava käsi (pointer) ja kahvan avoin
+     käsi (grab) eivät erottuneet toisistaan. Nuoli kertoo, mihin kahva venyttää: alku vasemmalle, loppu oikealle. */
   .kahva .k-ote { position: absolute; width: 40px; height: 40px;
-    pointer-events: auto; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+    pointer-events: auto; touch-action: none; cursor: e-resize; -webkit-tap-highlight-color: transparent; }
+  .kahva[data-paa="alku"] .k-ote { cursor: w-resize; }
   #kahvat.lapi .k-ote { pointer-events: none; }
   /* Suurennuslasi kahvan kosketusvedossa (pilotti 5.11.2026, Booxin tapaan): vedettävän pään rivi 1,25-kertaisena rivin
      yläpuolella, ettei katse jää sormeen. Sisältö on lohkon klooni laskettuine tyyleineen (lupaKlooni()). */
@@ -1987,7 +1989,7 @@
 </div>
 
 <div class="valikko" id="pop" hidden></div>
-<div id="kahvat" hidden><div class="kahva" data-paa="alku"><svg class="k-kaari" aria-hidden="true"><path class="kn"/></svg><span class="k-ote"></span></div><div class="kahva" data-paa="loppu"><svg class="k-kaari" aria-hidden="true"><path class="kn"/></svg><span class="k-ote"></span></div></div>
+<div id="kahvat" hidden><div class="kahva" data-paa="alku"><span class="k-ote"></span></div><div class="kahva" data-paa="loppu"><span class="k-ote"></span></div></div>
 <div id="kummitus" hidden aria-hidden="true"><svg viewBox="0 0 14 14"><path/></svg><span class="km-opas"><svg class="km-nuoli" viewBox="0 0 16 10"><path d="M15.25 5H1M4.75 1.25L1 5L4.75 8.75"/></svg><span class="ik-ali teksti">asdf</span></span></div>
 <div id="lupa" hidden aria-hidden="true"><div class="l-sisus"></div></div>
 
@@ -8005,7 +8007,6 @@
       h.okra = okra;
       $$('mark.ali[data-h="' + h.id + '"]', art).forEach(function (m) { m.classList.toggle('okra', okra); });
       $$('.kirm[data-h="' + h.id + '"]', sivuEl).forEach(function (m) { m.classList.toggle('okra', okra); });
-      if (kahvaH === h) kahvaVari();
     };
     for (var i = 0; i < L.length;) {
       var j = i + 1;
@@ -8035,62 +8036,64 @@
     kahvaH = h; kahvatEl.hidden = false; sijoitaKahvat();
   }
   function piilotaKahvat() { kahvaH = null; if (kahvatEl) kahvatEl.hidden = true; kahvaPaat(); piilotaLupa(); }
-  // Viivan jatke ja varsi ovat alleviivauksen ensimmäisen ja viimeisen merkin pseudot (CSS .k-alku / .k-loppu): sama laatikko ja
-  // sama maalaus kuin viivassa, joten sauma on yhtenäinen. Luokka vain näkyvien kahvojen päihin.
+  // Kahvan pääty (jatke ja pystyviiva) on alleviivauksen ensimmäisen ja viimeisen merkin omaa taustaa (CSS .k-alku / .k-loppu):
+  // sama laatikko ja sama maalaus kuin viivassa, joten sauma on yhtenäinen ja väri sama. Luokka vain näkyvien kahvojen päihin.
+  var KAHVA_MUUT = ['--ali-h', '--ali-vw', '--ali-ya', '--ali-sh'];
   function kahvaPaat() {
     var mk = kahvaH ? $$('mark.ali[data-h="' + kahvaH.id + '"]', art) : [], a = mk[0], z = mk[mk.length - 1];
     $$('mark.k-alku, mark.k-loppu', art).forEach(function (m) {
       if (m !== a) m.classList.remove('k-alku');
       if (m !== z) m.classList.remove('k-loppu');
-      if (m !== a && m !== z) { m.style.removeProperty('--ali-h'); m.style.removeProperty('--ali-sh'); }
+      if (m !== a && m !== z) KAHVA_MUUT.forEach(function (v) { m.style.removeProperty(v); });
     });
     if (a && !kahvaEl.alku.hidden) kahvaMerkki(a, 'k-alku');
     if (z && !kahvaEl.loppu.hidden) kahvaMerkki(z, 'k-loppu');
   }
+  // Päädyn mitat em:inä (käyttäjän päätös): pystyviiva sanavälin keskellä (KAHVA_X, sanaväli on 0,2 em), paksuus hiusviiva
+  // (KAHVA_VW, vähintään laitepikseli), alapää KAHVA_ALI alleviivauksen alle ja yläpää KAHVA_YLA sisältöalueen yläreunan alle.
+  // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
+  // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella.
+  var KAHVA_X = .1, KAHVA_VW = .03, KAHVA_ALI = .08, KAHVA_YLA = .12;
   function kahvaMerkki(m, luokka) {
-    var fs = parseFloat(getComputedStyle(m).fontSize) || 19, d = window.devicePixelRatio || 1;
-    function px(v) { return Math.max(1, Math.round(v * d)) / d + 'px'; }
+    var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
+    function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
+    var ya = dp(KAHVA_ALI * fs), sis = r ? r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : 1.49 * fs;
     m.classList.add(luokka);
-    m.style.setProperty('--ali-h', px(.13 * fs)); m.style.setProperty('--ali-sh', px(.78 * fs));
+    m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW * fs) + 'px');
+    m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', dp(sis + .0142 * fs + ya - KAHVA_YLA * fs) + 'px');
   }
-  function kahvaVari() { for (var p in kahvaEl) kahvaEl[p].classList.toggle('okra', !!(kahvaH && kahvaH.okra)); }
   function sijoitaKahvat() {
     if (!kahvaH || !nyt) return;
-    kahvaVari();
     var sg = kahvaH.segs, a = sg[0], z = sg[sg.length - 1];
     asetaKahva(kahvaEl.alku, kohdanLaatikko({ b: a.b, o: a.s }), false, a.b);
     asetaKahva(kahvaEl.loppu, kohdanLaatikko({ b: z.b, o: Math.max(z.s, z.e - 1) }), true, z.b);
     kahvaPaat();
   }
-  // Kaarikahvan nuppi kahvan kohdasta (sanan reuna, merkin laatikon yläreuna), x ulospäin. Sanaväli on 0,2 em (mitattu), joten
-  // nuppi pysyy 0,23 em:n sisällä sanan reunasta: keskikohta 0,12 em, puolileveys 0,11 em (seuraavan kirjaimen sivuväli ottaa
-  // ylityksen). Viivan jatke ja varsi eivät ole tässä vaan merkin pseudoissa (CSS), ks. kahvaPaat().
-  function kahvaMuoto(h, fs) {
-    var w = .12 * fs;
-    return { yc: h / 2, nx: w, rx: .11 * fs, ry: .32 * fs };
-  }
+  // Kahvan kohta: sanan reuna ja merkin laatikon yläreuna. Näkyvä pääty on merkin taustaa (CSS), ks. kahvaPaat().
   function asetaKahva(el, r, oikea, b) {
     el.hidden = !r;
     if (!r) return;
-    var fs = parseFloat(getComputedStyle(nyt.blocks[b] || art).fontSize) || 19, g = kahvaMuoto(r.height, fs), s = oikea ? 1 : -1;
+    var fs = parseFloat(getComputedStyle(nyt.blocks[b] || art).fontSize) || 19, s = oikea ? 1 : -1;
     el.style.left = (oikea ? r.right : r.left) + 'px';
     el.style.top = r.top + 'px';
     el.style.setProperty('--kh', r.height + 'px');
-    var kn = $('.kn', el), o = $('.k-ote', el);
-    kn.setAttribute('d', sal(s * g.nx, g.yc, g.rx, g.ry));
-    // Ote 40 × 40 px nupin ympärillä, 4 px ulospäin (ettei se peitä omaa sanaa).
-    o.style.left = (s * (g.nx + 4) - 20) + 'px'; o.style.top = (g.yc - 20) + 'px';
+    // Ote 40 × 40 px pystyviivan kohdalla rivin keskellä, 4 px ulospäin (ettei se peitä omaa sanaa).
+    var o = $('.k-ote', el);
+    o.style.left = (s * (KAHVA_X * fs + 4) - 20) + 'px'; o.style.top = (r.height / 2 - 20) + 'px';
   }
   var kahvaRaf = 0;
   window.addEventListener('scroll', function () {
     if (!kahvaH || kahvaRaf) return;
     kahvaRaf = requestAnimationFrame(function () { kahvaRaf = 0; sijoitaKahvat(); });
   }, { passive: true });
-  // Alleviivauksen näkyvien rivien yhteinen laatikko kahvoineen (valikko sen ulkopuolelle).
+  // Alleviivauksen näkyvien rivien yhteinen laatikko kahvoineen (valikko sen ulkopuolelle). Päätymerkin laatikko ulottuu
+  // pystyviivan alapään verran alleviivauksen alle (--ali-ya); se jätetään pois, jottei valikko siirry kahvojen tullessa.
   function alRect(h) {
     var u = null;
     $$('mark.ali[data-h="' + h.id + '"]', art).forEach(function (m) {
-      [].forEach.call(m.getClientRects(), function (r) {
+      var ya = parseFloat(m.style.getPropertyValue('--ali-ya')) || 0;
+      [].forEach.call(m.getClientRects(), function (r0) {
+        var r = ya ? { left: r0.left, top: r0.top, right: r0.right, bottom: r0.bottom - ya, width: r0.width } : r0;
         if (!r.width || r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight) return;
         if (!u) u = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
         else { u.left = Math.min(u.left, r.left); u.top = Math.min(u.top, r.top); u.right = Math.max(u.right, r.right); u.bottom = Math.max(u.bottom, r.bottom); }

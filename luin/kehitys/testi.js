@@ -1031,41 +1031,64 @@ palvelin.listen(0, async () => {
   // Kahvat vasta alleviivauksen napautuksesta (käyttäjän päätös 5.11.2026).
   await mp.mouse.click(sw.s[3].x, sw.s[3].y); await mp.waitForTimeout(200);
   const m1 = await mtila();
-  // Kaarikahva (käyttäjän päätös 5.11.2026): nuppi ja ote rivin keskikorkeudella sanan ulkopuolella. Nuppi mahtuu sanaväliin
-  // (0,2 em): 19 px:llä 4,2 × 12,2 px, keskikohta 0,12 em sanan reunasta. Viivan jatke ja varsi ovat merkin omaa taustaa
-  // (luokat k-alku / k-loppu), ei SVG:tä.
+  // Kahvan pääty (käyttäjän päätös): hiusviiva sanavälissä, ote rivin keskellä ulospäin ja kursorina ulospäin osoittava nuoli.
+  // Viiva ja pääty ovat merkin omaa taustaa (luokat k-alku / k-loppu).
   const ks = await mp.evaluate(() => [...document.querySelectorAll('.kahva')].map(k => {
     const top = parseFloat(k.style.top), kh = parseFloat(k.style.getPropertyValue('--kh')), x = parseFloat(k.style.left), s = k.dataset.paa === 'loppu' ? 1 : -1;
-    const n = k.querySelector('.kn').getBoundingClientRect(), o = k.querySelector('.k-ote').getBoundingClientRect();
-    return { nuppi: [+n.width.toFixed(1), +n.height.toFixed(1)], nuppiY: +(n.top + n.height / 2 - top - kh / 2).toFixed(2), oteY: +(o.top + o.height / 2 - top - kh / 2).toFixed(2),
-      ulkona: s * (n.left + n.width / 2 - x) > 0, nuppiUlko: +(s > 0 ? n.right - x : x - n.left).toFixed(2), oteUlos: s * (o.left + o.width / 2 - x) > 0 };
+    const o = k.querySelector('.k-ote'), r = o.getBoundingClientRect();
+    return { oteY: +(r.top + r.height / 2 - top - kh / 2).toFixed(2), oteUlos: s * (r.left + r.width / 2 - x) > 0, kursori: getComputedStyle(o).cursor };
   }));
   const paat = await mp.evaluate(() => [document.querySelectorAll('mark.k-alku').length, document.querySelectorAll('mark.k-loppu').length]);
-  tulos('kaarikahva: nuppi ja ote rivin keskellä', ks.length === 2 && paat[0] === 1 && paat[1] === 1 && ks.every(k => k.nuppi[0] === 4.2 && k.nuppi[1] === 12.2 && k.nuppiUlko < 4.6 && Math.abs(k.nuppiY) < .3 && Math.abs(k.oteY) < .3 &&
-    k.ulkona && k.oteUlos), JSON.stringify({ ks, paat }));
-  // Sauma (käyttäjän pyyntö 6.11.2026): viivan alareuna ja kahvan jatkeen/varren alareuna ovat samalla pikselirivillä, ruosteella
-  // ja okralla (ulkokulman pyöristys pois mittauksen ajaksi). Mitataan kuvakaappauksesta (selaimessa dekoodattuna), koska natiivi alleviivaus pyöristyi rivi riviltä eri tavoin.
-  const saumaPohja = async okra => {
-    await mp.evaluate(o => { document.querySelectorAll('mark.k-alku, mark.k-loppu').forEach(m => { m.style.borderRadius = '0'; }); const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.toggle('okra', o)); document.querySelectorAll('.kahva').forEach(k => k.classList.toggle('okra', o)); }, okra);
-    const g = await mp.evaluate(() => [...document.querySelectorAll('.kahva')].map(k => ({ x: parseFloat(k.style.left), y: parseFloat(k.style.top), h: parseFloat(k.style.getPropertyValue('--kh')), s: k.dataset.paa === 'loppu' ? 1 : -1 })));
+  tulos('kahva: ote rivin keskellä ulospäin, nuolikursori', ks.length === 2 && paat[0] === 1 && paat[1] === 1 && ks.every(k => Math.abs(k.oteY) < .3 && k.oteUlos) &&
+    ks[0].kursori === 'w-resize' && ks[1].kursori === 'e-resize', JSON.stringify({ ks, paat }));
+  // Pääty mitataan kuvasta sarakkeittain (laitepikseleinä, tiheydellä 1 ja 2, ruosteella ja okralla): pystyviiva on yhden
+  // laitepikselin levyinen, alleviivaus päättyy siihen ilman tynkää tai rakoa, viiva ei siirry päätyluokasta, pystyviiva
+  // ulottuu viivan alle ja ylös muttei oman rivinsä sisältöalueen yläpuolelle.
+  const pcdp = await mk.newCDPSession(mp);
+  // Kuva CDP:llä: Playwrightin kuvakaappaus ei noudata CDP:n tiheyttä. Rajaus on dokumentin koordinaateissa.
+  const kuvaa = async c => { const v = await mp.evaluate(() => [visualViewport.pageLeft, visualViewport.pageTop]);
+    return (await pcdp.send('Page.captureScreenshot', { format: 'png', clip: { x: c.x + v[0], y: c.y + v[1], width: c.width, height: c.height, scale: 1 } })).data; };
+  const paatyKuva = async (tiheys, okra) => {
+    await pcdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: tiheys, mobile: false });
+    await mp.evaluate(o => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.toggle('okra', o)); window.dispatchEvent(new Event('scroll')); }, okra);
+    await mp.waitForTimeout(120);
+    const g = await mp.evaluate(() => [...document.querySelectorAll('.kahva')].map(k => ({ x: parseFloat(k.style.left), y: parseFloat(k.style.top), h: parseFloat(k.style.getPropertyValue('--kh')),
+      s: k.dataset.paa === 'loppu' ? 1 : -1, paa: k.dataset.paa, fs: parseFloat(getComputedStyle(document.querySelector('mark.k-' + k.dataset.paa)).fontSize) })));
     const out = [];
     for (const k of g) {
-      const buf = await mp.screenshot({ clip: { x: Math.floor(k.x - 20), y: Math.floor(k.y), width: 40, height: Math.ceil(k.h) + 6 } });
-      const r = await mp.evaluate(async ([b64, x0, kx, s, okra]) => {
+      const clip = { x: Math.floor(k.x - 20), y: Math.floor(k.y) - 6, width: 40, height: Math.ceil(k.h) + 12 };
+      const b1 = await kuvaa(clip);
+      await mp.evaluate(p => document.querySelector('mark.k-' + p).classList.remove('k-' + p), k.paa);
+      const b0 = await kuvaa(clip);
+      await mp.evaluate(() => window.dispatchEvent(new Event('scroll'))); await mp.waitForTimeout(80);
+      const sar = await mp.evaluate(async ([kuvat, okra]) => Promise.all(kuvat.map(async b64 => {
         const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
         const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const q = c.getContext('2d'); q.drawImage(bm, 0, 0);
-        const d = q.getImageData(0, 0, c.width, c.height).data, sc = bm.width / 40;
+        const d = q.getImageData(0, 0, c.width, c.height).data;
         const vari = (x, y) => { const i = (y * c.width + x) * 4, R = d[i], G = d[i + 1], B = d[i + 2]; return okra ? R > 150 && G > 100 && B < 110 && R - B > 70 : R - B > 45 && G < R - 25; };
-        const pohja = xc => { const x = Math.round((xc - x0) * sc); let p = -1; for (let y = Math.floor(c.height * .5); y < c.height; y++) if (vari(x, y)) p = y; return p; };
-        return [pohja(kx - s * 5), pohja(kx + s * 2.3)];
-      }, [buf.toString('base64'), Math.floor(k.x - 20), k.x, k.s, okra]);
+        const out = [];
+        for (let x = 0; x < c.width; x++) { let ala = -1, yla = -1, n = 0; for (let y = 0; y < c.height; y++) if (vari(x, y)) { ala = y; if (yla < 0) yla = y; n++; } out.push([ala, yla, n]); }
+        return out;
+      })), [[b1, b0], okra]);
+      const sc = tiheys, [s1, s0] = sar, pitka = k.fs * sc * .8;
+      const pysty = s1.map((v, x) => v[2] > pitka ? x : -1).filter(x => x >= 0), p = pysty[0];
+      const vaaka = s1.map((v, x) => v[2] > 0 && v[2] <= pitka ? x : -1).filter(x => x >= 0);
+      const ulko = k.s > 0 ? vaaka.filter(x => x > p) : vaaka.filter(x => x < p);
+      const vaakaAla = [...new Set(vaaka.map(x => s1[x][0]))], siirto = vaaka.filter(x => s0[x][2] > 0 && s0[x][0] !== s1[x][0]);
+      const r = p === undefined ? { paa: k.paa, ei: 'pystyviivaa ei löydy', vaakaAla } : {
+        paa: k.paa, leveys: pysty.length, tynka: ulko.length, rako: s1[p - k.s][2] === 0, vaakaAla, siirto: siirto.length,
+        ali: +((s1[p][0] - vaakaAla[0]) / sc / k.fs).toFixed(3), yla: +((clip.y + s1[p][1] / sc - k.y) / k.fs).toFixed(3) };
       out.push(r);
     }
     return out;
   };
-  const sRuoste = await saumaPohja(false), sOkra = await saumaPohja(true);
-  tulos('kahvan sauma: viiva ja varsi samalla pohjarivillä (ruoste ja okra)', [...sRuoste, ...sOkra].every(r => r[0] > 0 && r[0] === r[1]), JSON.stringify({ sRuoste, sOkra }));
-  await mp.evaluate(() => { document.querySelectorAll('mark.k-alku, mark.k-loppu').forEach(m => { m.style.borderRadius = ''; }); const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.remove('okra')); document.querySelectorAll('.kahva').forEach(k => k.classList.remove('okra')); });
+  const pt = [];
+  for (const tiheys of [1, 2]) for (const okra of [false, true]) pt.push({ tiheys, okra, r: await paatyKuva(tiheys, okra) });
+  await pcdp.send('Emulation.clearDeviceMetricsOverride');
+  await mp.evaluate(() => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.remove('okra')); window.dispatchEvent(new Event('scroll')); });
+  await mp.waitForTimeout(120);
+  tulos('kahvan pääty: hiusviiva ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === 1 && r.tynka === 0 && !r.rako &&
+    r.vaakaAla.length === 1 && r.siirto === 0 && r.ali > 0 && r.ali <= .15 && r.yla > 0 && r.yla < .3)), JSON.stringify(pt));
   const oma = await mp.evaluate(() => [document.documentElement.classList.contains('oma-maalaus'), getComputedStyle(document.querySelector('#teksti')).userSelect]);
   tulos('Luinin maalaus sanarajoihin ilman selaimen valintaa', oma[0] && oma[1] === 'none' && m0.n === 1 && m0.reunat && m0.sel === '' && !m0.kahvat && !m0.pop &&
     m1.kahvat && m1.kahvaEro.every(v => v < .5) && /rivi/.test(m1.pop), JSON.stringify({ oma, m0, m1 }));

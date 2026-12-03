@@ -458,7 +458,7 @@ Lukimen oma maalaus ottaa selaimen valinnan pois tekstistä, jotta selaimen vär
 
 ### 6.3 Kahvat
 
-Alleviivauksen tai luonnoksen napautus tuo sen päihin kahvat. Vetämällä kahvaa voit siirtää alkua tai loppua sana kerrallaan. Tartu kahvan nuppiin rivin keskeltä kuten maalatessa. Kahvat pysyvät näkyvissä vedon aikana ja sen jälkeen, ja ne lähtevät, kun napautat muualle, suljet valikon tai käännät sivua.
+Alleviivauksen tai luonnoksen napautus tuo sen päihin kahvat. Vetämällä kahvaa voit siirtää alkua tai loppua sana kerrallaan. Kahva on ohut pystyviiva alleviivauksen päässä: tartu siihen rivin keskeltä kuten maalatessa. Kahvat pysyvät näkyvissä vedon aikana ja sen jälkeen, ja ne lähtevät, kun napautat muualle, suljet valikon tai käännät sivua.
 
 Jos sormi ei jatka maalausta (joissakin selaimissa veto vierittää sivua), alleviivaa ensin yksi sana, napauta sitä ja vedä kahvasta.
 
@@ -940,7 +940,7 @@ Hyvä vikailmoitus kertoo laitteen ja selaimen, tekstin (tai sivuston, jolta se 
 - **asiasana**: luokittelun sana; tekstillä voi olla monta.
 - **haamu**: aikajanaa vedettäessä haalea merkki voimassa olevassa kohdassa.
 - **huiluttaa**: lähettää teksti postihuilun laatikkoon.
-- **kahva**: alleviivauksen pään nuppi, josta aluetta säädetään.
+- **kahva**: ohut pystyviiva alleviivauksen päässä, josta aluetta säädetään.
 - **kellarin veivihyllystö**: pinon alla oleva näkymä laskeutuneille ja hyllytetyille teksteille.
 - **kirjaus**: alleviivaukseen liitetty muistiinpano.
 - **kohta**: kolmas otsikkotaso; myös numeroitu kohta tai osanvaihdon jakso.
