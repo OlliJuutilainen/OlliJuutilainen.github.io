@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cfcec9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2b2a" media="(prefers-color-scheme: dark)">
+<title>Viideo</title>
+<style>
+  /* Viideo: kotivideopätkien katselusivu. Ilme: harmaa kodinelektroniikan muovi, kuvaputkitelevisio ja
+     videonauhurin kuvaruutunäyttö (sininen tausta, valkoinen tasalevyinen versaali). Vain CSS ja
+     järjestelmäfontit; ei kuvia, webfontteja eikä animaatioita. */
+  :root {
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    --bg: #cfcec9;
+    --panel: #c3c2bd;
+    --ink: #1f1f1e;
+    --muted: #54534f;
+    --line: #a9a8a3;
+    --axis: #6e6d69;
+    --bezel: #2c2c2b;
+    --bezel-hi: #454543;
+    --bezel-ink: #b3b2ac;
+    --key: #3b3b39;
+    --osd: #1c2f9f;
+    --tape: #1c1c1b;
+    --tape-edge: #000;
+    --label: #e4e2da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #2b2b2a;
+      --panel: #353534;
+      --ink: #e3e2dd;
+      --muted: #a09f99;
+      --line: #4a4a48;
+      --axis: #8a8984;
+      --bezel: #1d1d1c;
+      --bezel-hi: #3a3a38;
+      --key: #343432;
+      --osd: #2a3fb8;
+      --tape-edge: #5a5a57;
+      --label: #cfcdc5;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--mono); }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--osd); outline-offset: 2px; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px 0; }
+
+  /* Otsake: arkiston otsikko kuin kasetin tarra. */
+  .top { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px; }
+  .top .names { flex: 1; min-width: 0; }
+  .top h1 { margin: 0; font-size: 1.15rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; overflow-wrap: anywhere; }
+  .top .sub { margin: 3px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+  /* Laitteen näppäin (otsake, listat, aikajana). */
+  .key2 { display: inline-block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px;
+    background: var(--panel); color: var(--ink); font-size: 11px; line-height: 1.4; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22); }
+  .key2:hover { border-color: var(--axis); }
+  .key2:active { box-shadow: none; transform: translateY(1px); }
+
+  .main { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "aika" "lista"; }
+  @media (min-width: 880px) {
+    .main.loaded { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); grid-template-areas: "tv lista" "aika lista";
+      align-items: start; }
+  }
+
+  /* ---- Kuvaputkitelevisio ---- */
+  .tvsec { grid-area: tv; min-width: 0; }
+  .main:not(.loaded) .tvsec { width: 100%; max-width: 620px; margin: 0 auto; }
+  .tv { background: var(--bezel); border-radius: 22px; padding: clamp(10px, 2.4vw, 22px) clamp(10px, 2.4vw, 22px) 0;
+    box-shadow: inset 0 1px 0 var(--bezel-hi), inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.18); }
+  .screen { position: relative; aspect-ratio: 4 / 3; container-type: inline-size; background: #000; border-radius: 16px / 13px;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px #111110, 0 0 0 4px var(--bezel-hi); }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .chin { display: flex; align-items: center; gap: 10px; padding: 11px 2px 13px; color: var(--bezel-ink);
+    font-size: 11px; letter-spacing: 0.16em; }
+  .badge { font-weight: 700; letter-spacing: 0.32em; }
+  .chin .gap { flex: 1; }
+  .led { width: 7px; height: 7px; border-radius: 50%; background: #6b1e17; }
+  .led.on { background: #5bdc6e; box-shadow: 0 0 5px #5bdc6e; }
+  .chan { min-width: 3.4ch; padding: 2px 5px; border-radius: 2px; background: #0c0c0b; color: #ff5040;
+    font-weight: 700; letter-spacing: 0.08em; text-align: center; }
+  .key { padding: 4px 9px; border: 0; border-radius: 3px; background: var(--key); color: var(--bezel-ink);
+    font-size: 11px; letter-spacing: 0.06em; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 0 #000; }
+  .key:active { transform: translateY(1px); box-shadow: none; }
+  .key:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  /* Kuvaruutunäyttö: koodikenttä, haku ja virheet. */
+  .osd { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 6% 8%; background: var(--osd);
+    color: #fff; font-size: clamp(12px, 2.3vw, 18px); font-size: clamp(12px, 3.3cqw, 20px); line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45); }
+  .osd .corner { margin: 0; opacity: 0.75; }
+  .osd .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.55em; min-height: 0; }
+  .osd p { margin: 0; }
+  .osd .msg { font-weight: 700; letter-spacing: 0.12em; }
+  .osd .more { text-transform: none; letter-spacing: 0.02em; font-size: 0.85em; max-width: 34ch; }
+  .osd form { display: flex; flex-direction: column; gap: 0.45em; }
+  .osd .row { display: flex; gap: 0.6em; flex-wrap: wrap; }
+  .osd input { flex: 0 1 22ch; min-width: 0; width: 22ch; padding: 0.3em 0.45em; border: 2px solid #fff; border-radius: 0;
+    background: transparent; color: #fff; font: inherit; letter-spacing: 0.1em; text-transform: uppercase; caret-color: #fff; }
+  .osd input:focus { outline: none; background: rgba(255, 255, 255, 0.14); }
+  .osd button { padding: 0.3em 0.8em; border: 2px solid #fff; border-radius: 0; background: #fff; color: var(--osd);
+    font-weight: 700; letter-spacing: 0.1em; text-shadow: none; cursor: pointer; }
+  .osd button:focus-visible, .osd input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .now { margin: 10px 2px 0; display: flex; gap: 1.2ch; align-items: baseline; min-height: 1.45em; font-size: 0.9rem; }
+  .now .n { color: var(--muted); }
+  .now .t { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .now .g, .now .d { color: var(--muted); white-space: nowrap; }
+
+  /* ---- Otsikkopalkit ---- */
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+  .bar h2 { margin: 0; flex: 1; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--muted); }
+  .bar h2 .cnt { font-weight: 400; letter-spacing: 0.1em; }
+
+  /* ---- Aikajana: pätkät kasetteina vuosien tai kuukausien kohdalla ---- */
+  .aika { grid-area: aika; min-width: 0; }
+  .zoom { display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.12em; }
+  .zoom .y { min-width: 4ch; text-align: center; font-weight: 700; }
+  /* Sarakkeet ovat yhtä leveitä, kun tilaa on; muuten sisällön levyisiä ja jana vierii. Pinon korkeus
+     (--rows) on korkeimman pinon mukainen, enintään neljä kasettia. */
+  .strip { position: relative; display: flex; align-items: flex-end; overflow-x: auto; padding: 6px 0 2px;
+    scrollbar-width: thin; --rows: 1; }
+  .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: stretch; font-size: 11px; }
+  .pile { align-self: center; display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: flex-start;
+    gap: 3px; height: calc(var(--rows) * 26px + (var(--rows) - 1) * 3px); margin: 0 4px 5px; }
+  .axis { height: 2px; background: var(--axis); }
+  .col.q { margin-left: 10px; }
+  .col.q .axis { background: repeating-linear-gradient(90deg, var(--axis) 0 3px, transparent 3px 6px); }
+  .tick { align-self: center; margin: 0; padding: 0 2px; border: 0; background: none; font-size: 11px; line-height: 1.5;
+    letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+  .tick::before { content: ""; display: block; width: 2px; height: 5px; margin: 0 auto 1px; background: var(--axis); }
+  button.tick { cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line);
+    text-underline-offset: 3px; }
+  button.tick:hover { text-decoration-color: currentColor; }
+  .col.gap .tick::before { background: none; }
+
+  /* Kasetti: pieni videokasetti, tarrassa pätkän numero, ikkunassa kaksi kelaa. */
+  .tape { position: relative; flex: 0 0 auto; width: 40px; height: 26px; padding: 0; border: 1px solid var(--tape-edge);
+    border-radius: 3px; background: var(--tape); color: #222; cursor: pointer; font: 700 9px/1 var(--mono);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+  .tape span { position: absolute; left: 4px; right: 4px; top: 3px; height: 9px; display: flex; align-items: center;
+    justify-content: center; border-radius: 1px; background: var(--label); letter-spacing: 0.06em; }
+  .tape::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 3px; height: 8px; border-radius: 2px;
+    background:
+      radial-gradient(circle at 23% 50%, #a3a29c 0 1.6px, #555552 2px 2.7px, transparent 3.1px),
+      radial-gradient(circle at 77% 50%, #a3a29c 0 1.6px, #555552 2px 2.7px, transparent 3.1px),
+      #3a3a38; }
+  .tape:hover { outline: 2px solid var(--axis); outline-offset: 1px; }
+  .tape.cur span { background: var(--osd); color: #fff; }
+  .cap { margin: 6px 2px 0; min-height: 1.45em; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+  .cap b { color: var(--ink); }
+
+  /* ---- Pätkälista ---- */
+  .lista { grid-area: lista; min-width: 0; }
+  .allnote { margin: -2px 0 8px; font-size: 0.8rem; color: var(--muted); }
+  .clips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .grp { padding: 14px 8px 4px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+  .clip { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+  .pick { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.1ch; padding: 7px 8px; border: 0;
+    background: none; text-align: left; cursor: pointer; }
+  .pick .n { color: var(--muted); }
+  .pick .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pick .d { color: var(--muted); white-space: nowrap; }
+  .dl { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 2.6em; color: var(--muted);
+    text-decoration: none; }
+  .clip:hover { background: var(--panel); }
+  .dl:hover { color: var(--ink); }
+  .clip.cur { background: var(--osd); }
+  .clip.cur .pick, .clip.cur .pick .n, .clip.cur .pick .d, .clip.cur .dl { color: #fff; }
+  .clip.cur .pick .t { font-weight: 700; }
+
+  @media (min-width: 880px) {
+    /* Leveällä lista on television vieressä ja vierii itse; rivien korkeus tulee televisiosta ja aikajanasta. */
+    .main.loaded .lista { align-self: stretch; position: relative; min-height: 360px; }
+    .main.loaded .lista .box { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .main.loaded .lista .scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  }
+  @media (max-width: 479px) {
+    .wrap { padding: 12px 10px 0; }
+    .tv { border-radius: 16px; }
+    .chin { gap: 8px; }
+    .badge { letter-spacing: 0.22em; }
+  }
+
+  .foot { margin: 34px 0 0; padding: 0 16px 20px; text-align: center; color: var(--muted); opacity: 0.6;
+    font-size: 0.68rem; line-height: 1.45; font-weight: 300; letter-spacing: 0.14em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top" id="top" hidden>
+    <div class="names">
+      <h1 id="title"></h1>
+      <p class="sub" id="sub" hidden></p>
+    </div>
+    <button class="key2" id="eject" type="button" title="Vaihda koodi">⏏ Vaihda</button>
+  </header>
+
+  <main class="main" id="main">
+    <section class="tvsec" aria-label="Televisio">
+      <div class="tv" id="tv">
+        <div class="screen">
+          <video id="video" controls playsinline preload="metadata" hidden></video>
+          <div class="osd" id="osd">
+            <p class="corner">Viideo</p>
+            <div class="mid">
+              <p class="msg" id="msg" hidden></p>
+              <p class="more" id="more" hidden></p>
+              <p class="more" id="hint" hidden>Koodin saat videoiden jakajalta.</p>
+              <form id="form" autocomplete="off" hidden>
+                <label for="code">Syötä koodi</label>
+                <div class="row">
+                  <input id="code" name="code" type="text" inputmode="text" autocapitalize="none" autocorrect="off"
+                    spellcheck="false" maxlength="200" aria-describedby="more">
+                  <button type="submit">OK</button>
+                </div>
+              </form>
+              <div class="row" id="retryRow" hidden><button type="button" id="retry">Uudelleen</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="chin">
+          <span class="badge">VIIDEO</span>
+          <span class="gap"></span>
+          <span class="led" id="led" aria-hidden="true"></span>
+          <span class="chan" id="chan" aria-label="Pätkän numero">--</span>
+          <button class="key" id="prev" type="button" title="Edellinen pätkä" aria-label="Edellinen pätkä" disabled>P−</button>
+          <button class="key" id="next" type="button" title="Seuraava pätkä" aria-label="Seuraava pätkä" disabled>P+</button>
+        </div>
+      </div>
+      <p class="now" id="now" hidden></p>
+    </section>
+
+    <section class="aika" id="aika" aria-label="Aikajana" hidden>
+      <div class="bar">
+        <h2>AIKAJANA</h2>
+        <div class="zoom" id="zoom" hidden>
+          <button class="key2" id="zoomOut" type="button">◀ Vuodet</button>
+          <button class="key2" id="yPrev" type="button" aria-label="Edellinen vuosi">‹</button>
+          <span class="y" id="yNow"></span>
+          <button class="key2" id="yNext" type="button" aria-label="Seuraava vuosi">›</button>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <p class="cap" id="cap"></p>
+    </section>
+
+    <section class="lista" id="lista" aria-label="Pätkät" hidden>
+      <div class="box">
+        <div class="bar">
+          <h2>PÄTKÄT <span class="cnt" id="count"></span></h2>
+          <a class="key2" id="all" href="#">Lataa kaikki ↓</a>
+        </div>
+        <p class="allnote" id="allnote"></p>
+        <div class="scroll"><ul class="clips" id="clips"></ul></div>
+      </div>
+    </section>
+  </main>
+</div>
+<p class="foot">© TUSINASOFT 2026</p>
+
+<script>
+(function () {
+  "use strict";
+
+  // Koodi kulkee osoitteen #-osassa (viideo/#koodi, pätkään viideo/#koodi/3). Worker lukee KV:stä
+  // avaimen viideo:<koodi> ja kansion sisällön; repossa ei ole koodeja, kansioita eikä nimiä.
+  var API = "https://tusinasaa-worker.ollijuutilainen.workers.dev/api/viideo";
+  var CODE_RE = /^[a-z0-9]{12,32}$/;
+  var STORE = "viideo-koodi";
+  var RETRY_GAP = 60 * 1000;          // toistovirheen jälkeen lista haetaan enintään kerran minuutissa
+  var LINK_AGE = 3.5 * 3600 * 1000;   // Dropboxin linkit vanhenevat neljässä tunnissa
+  var PROBES = 4;                     // kestoja luetaan enintään neljästä tiedostosta kerrallaan
+  var ROWS = 4, TW = 40, TG = 3;      // aikajanan kasettipino: rivit, kasetin leveys, väli
+
+  var $ = function (id) { return document.getElementById(id); };
+  var video = $("video");
+  var S = { code: "", data: null, files: [], dur: [], cur: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0 };
+  var wantPlay = false, resume = null, hover = -1;
+
+  function store(v) { try { if (v) localStorage.setItem(STORE, v); else localStorage.removeItem(STORE); } catch (e) {} }
+  function stored() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function pad(i) { return (i + 1 < 10 ? "0" : "") + (i + 1); }
+  function fmt(sec) {
+    if (!(sec > 0)) return "";
+    var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  // ---- Kuvaruutunäyttö ------------------------------------------------------
+
+  var ERR = {
+    not_found: ["Tuntematon koodi", "Tällä koodilla ei löytynyt videoita. Tarkista koodi."],
+    bad_key: ["Tuntematon koodi", "Koodissa on 12–32 merkkiä: kirjaimia a–z ja numeroita."],
+    folder_empty: ["Kansio on tyhjä", "Videokansiossa ei ole yhtään mp4-videota."],
+    too_many_files: ["Liikaa tiedostoja", "Kansiossa on yli 44 videota, eikä Viideo näytä niin montaa."],
+    network: ["Verkkovirhe", "Yhteys ei toimi. Yritä hetken päästä uudelleen."],
+    play: ["Verkkovirhe", "Video ei latautunut."]
+  };
+  function errText(code) {
+    return ERR[code] || ["Kansio ei aukea", "Videokansiota ei saatu luettua (" + code + ")."];
+  }
+
+  // tila: "form" (koodikenttä, valinnainen virhe), "load", "play" (toistovirhe) tai null (piiloon).
+  function osd(kind, code, value) {
+    var on = !!kind;
+    $("osd").hidden = !on;
+    video.hidden = on;
+    if (!on) return;
+    if (!video.paused) video.pause();
+    var t = kind === "load" ? ["Haetaan…", ""] : code ? errText(code) : ["", ""];
+    $("msg").textContent = t[0];
+    $("msg").hidden = !t[0];
+    $("more").textContent = t[1];
+    $("more").hidden = !t[1];
+    $("form").hidden = kind !== "form";
+    $("hint").hidden = kind !== "form" || !!code;
+    $("retryRow").hidden = kind !== "play";
+    if (kind === "form") {
+      if (value != null) $("code").value = value;
+      if (window.matchMedia && matchMedia("(pointer: fine)").matches) $("code").focus();
+    }
+  }
+
+  // ---- Haku -----------------------------------------------------------------
+
+  function fetchList(code) {
+    return fetch(API + "?k=" + encodeURIComponent(code), { cache: "no-store" }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (b) {
+        var e;
+        if (!res.ok) {
+          e = new Error("http");
+          e.code = b && typeof b.error === "string" ? b.error : res.status >= 500 ? "network" : "http_" + res.status;
+          throw e;
+        }
+        if (!b || !Array.isArray(b.files)) { e = new Error("bad"); e.code = "bad_payload"; throw e; }
+        return b;
+      });
+    }, function () { var e = new Error("network"); e.code = "network"; throw e; });
+  }
+
+  function parseHash() {
+    var h = "";
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var m = /^\s*([A-Za-z0-9]+)(?:\/(\d+))?\/?\s*$/.exec(h);
+    return m ? { code: m[1].toLowerCase(), n: m[2] ? parseInt(m[2], 10) : 0 } : { code: "", n: 0 };
+  }
+  function setHash(i) {
+    var h = "#" + S.code + (i >= 0 ? "/" + (i + 1) : "");
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+
+  function open(code, n) {
+    stopProbes();
+    S.code = code;
+    S.data = null;
+    if (!CODE_RE.test(code)) { failOpen(code, "bad_key"); return; }
+    osd("load");
+    fetchList(code).then(function (d) {
+      if (S.code !== code) return;
+      store(code);
+      S.dur = [];
+      S.zoom = 0;
+      setData(d);
+      var i = n >= 1 && n <= S.files.length ? n - 1 : 0;
+      osd(null);
+      select(i, false, n >= 1);
+      probeAll();
+    }, function (e) {
+      if (S.code !== code) return;
+      failOpen(code, e.code);
+    });
+  }
+  function failOpen(code, err) {
+    if ((err === "not_found" || err === "bad_key") && stored() === code) store("");
+    showEmpty();
+    osd("form", err, code);
+  }
+
+  // Ilman koodia: vain televisio koodikenttineen.
+  function showEmpty() {
+    S.data = null; S.files = []; S.cur = -1;
+    video.removeAttribute("src");
+    try { video.load(); } catch (e) {}
+    document.title = "Viideo";
+    $("main").classList.remove("loaded");
+    ["top", "aika", "lista", "now"].forEach(function (id) { $(id).hidden = true; });
+    $("chan").textContent = "--";
+    $("prev").disabled = $("next").disabled = true;
+    led(false);
+  }
+
+  // ---- Tiedot ---------------------------------------------------------------
+
+  function setData(d) {
+    S.data = d;
+    S.fetchedAt = Date.now();
+    var group = "";
+    S.files = d.files.map(function (f, i) {
+      if (f.name) group = String(f.name);
+      else if (f.set) group = "";
+      var o = { i: i, url: String(f.url || ""), title: String(f.title || ""), head: f.name ? String(f.name) : "", group: group };
+      var w = when(o.title, group);
+      o.y = w.y; o.m = w.m; o.d = w.d;
+      return o;
+    });
+    var title = String(d.title || "").trim();
+    document.title = title || "Viideo";
+    $("title").textContent = title || "Viideo";
+    var sub = typeof d.sub === "string" ? d.sub.trim() : "";
+    $("sub").textContent = sub;
+    $("sub").hidden = !sub;
+    $("top").hidden = false;
+    $("main").classList.add("loaded");
+    renderAll();
+    renderList();
+    renderTimeline();
+  }
+
+  // Uudelleenhaku (vanhentuneet linkit): sama sisältö → vain osoitteet vaihtuvat.
+  function refresh() {
+    var code = S.code;
+    return fetchList(code).then(function (d) {
+      if (S.code !== code) throw new Error("vaihtui");
+      var same = d.files.length === S.files.length && d.files.every(function (f, i) { return String(f.title || "") === S.files[i].title; });
+      if (same) {
+        S.data = d;
+        S.fetchedAt = Date.now();
+        d.files.forEach(function (f, i) { S.files[i].url = String(f.url || ""); });
+        renderList();
+        return;
+      }
+      var title = S.cur >= 0 ? S.files[S.cur].title : "";
+      S.dur = [];
+      setData(d);
+      var i = 0;
+      S.files.some(function (f) { if (f.title === title) { i = f.i; return true; } return false; });
+      S.cur = i;
+      mark();
+      probeAll();
+    });
+  }
+
+  // Päiväys nimestä: vuosi, kuukausi ja päivä pätkän nimestä, puuttuvat alikansion nimestä.
+  var MONTHS = ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"];
+  var ABBR = ["TAM", "HEL", "MAA", "HUH", "TOU", "KES", "HEI", "ELO", "SYY", "LOK", "MAR", "JOU"];
+  var Y = "(19[3-9]\\d|20[0-4]\\d)";
+  var RE_ISO = new RegExp("(?:^|\\D)" + Y + "(?:[-.](0?[1-9]|1[0-2])(?:[-.](0?[1-9]|[12]\\d|3[01]))?|\\s(0[1-9]|1[0-2])(?:\\s(0[1-9]|[12]\\d|3[01]))?)(?!\\d)");
+  var RE_FI = new RegExp("(?:^|\\D)(?:(0?[1-9]|[12]\\d|3[01])[./])?(0?[1-9]|1[0-2])[./]" + Y + "(?!\\d)");
+  var RE_Y = new RegExp("(?:^|\\D)" + Y + "(?!\\d)");
+  var RE_DM = /(?:^|\D)(0?[1-9]|[12]\d|3[01])\.(0?[1-9]|1[0-2])\.(?!\d)/;
+  var RE_YY = /(?:^|[\s(])['’](\d\d)(?!\d)/;
+  function parseDate(s) {
+    s = String(s || "").toLowerCase();
+    var r, o = { y: 0, m: 0, d: 0 };
+    if ((r = RE_ISO.exec(s))) { o.y = +r[1]; o.m = +(r[2] || r[4] || 0); o.d = +(r[3] || r[5] || 0); }
+    else if ((r = RE_FI.exec(s))) { o.y = +r[3]; o.m = +r[2]; o.d = +(r[1] || 0); }
+    else {
+      if ((r = RE_Y.exec(s))) o.y = +r[1];
+      else if ((r = RE_YY.exec(s))) o.y = (+r[1] < 40 ? 2000 : 1900) + +r[1];
+      if ((r = RE_DM.exec(s))) { o.d = +r[1]; o.m = +r[2]; }
+    }
+    if (!o.m) {
+      for (var k = 0; k < 12; k++) {
+        if (new RegExp("(?:^|[^a-zåäö])" + MONTHS[k] + "kuu").test(s)) { o.m = k + 1; break; }
+      }
+      if (!o.m) {
+        if (/(?:^|[^a-zåäö])joulu/.test(s)) o.m = 12;
+        else if (/(?:^|[^a-zåäö])juhannu/.test(s)) o.m = 6;
+        else if (/(?:^|[^a-zåäö])vapu|(?:^|[^a-zåäö])vappu/.test(s)) o.m = 5;
+      }
+      o.d = 0;
+    }
+    return o;
+  }
+  function when(title, group) {
+    var t = parseDate(title), g = parseDate(group);
+    var o = { y: t.y || g.y, m: t.m, d: t.d };
+    if (!o.m && g.m && (!t.y || !g.y || t.y === g.y)) { o.m = g.m; o.d = g.d; }
+    if (!o.y) { o.m = 0; o.d = 0; }
+    return o;
+  }
+
+  // ---- Valinta ja toisto ----------------------------------------------------
+
+  function select(i, play, keepHash) {
+    if (i < 0 || i >= S.files.length) return;
+    var f = S.files[i];
+    S.sel++;
+    resume = null;
+    if (S.cur !== i || video.getAttribute("src") !== f.url) {
+      S.cur = i;
+      video.src = f.url;
+    }
+    osd(null);
+    if (keepHash !== false) setHash(i); else setHash(-1);
+    mark();
+    if (play) {
+      wantPlay = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  function mark() {
+    var i = S.cur, f = S.files[i];
+    $("chan").textContent = f ? pad(i) : "--";
+    $("prev").disabled = !f || i <= 0;
+    $("next").disabled = !f || i >= S.files.length - 1;
+    var now = $("now");
+    now.textContent = "";
+    now.hidden = !f;
+    if (f) {
+      now.appendChild(el("span", "n", pad(i)));
+      now.appendChild(el("span", "t", f.title));
+      if (f.group && f.group !== f.title) now.appendChild(el("span", "g", f.group));
+      if (S.dur[i]) now.appendChild(el("span", "d", fmt(S.dur[i])));
+    }
+    Array.prototype.forEach.call($("clips").querySelectorAll(".clip"), function (li) {
+      li.classList.toggle("cur", +li.dataset.i === i);
+    });
+    Array.prototype.forEach.call($("strip").querySelectorAll(".tape"), function (t) {
+      t.classList.toggle("cur", +t.dataset.i === i);
+    });
+    caption();
+  }
+
+  function led(on) { $("led").classList.toggle("on", !!on); }
+
+  // Televisio näkyviin, kun pätkä valitaan sen alapuolelta (kapea näkymä).
+  function showTv() {
+    var r = $("tv").getBoundingClientRect();
+    if (r.bottom < 80 || r.top > window.innerHeight - 80) $("tv").scrollIntoView({ block: "start" });
+  }
+
+  video.addEventListener("play", function () { wantPlay = true; led(true); });
+  video.addEventListener("pause", function () { wantPlay = false; led(false); });
+  video.addEventListener("ended", function () {
+    led(false);
+    if (S.cur + 1 < S.files.length) select(S.cur + 1, true);
+  });
+  video.addEventListener("loadedmetadata", function () {
+    if (S.cur >= 0 && video.duration > 0 && isFinite(video.duration) && !S.dur[S.cur]) setDur(S.cur, video.duration);
+    if (resume) {
+      var r = resume;
+      resume = null;
+      try { if (r.t > 0) video.currentTime = Math.min(r.t, Math.max(0, video.duration - 0.5)); } catch (e) {}
+      if (r.play) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+  });
+
+  // Toistovirhe: Dropboxin linkki on todennäköisesti vanhentunut. Lista haetaan uudelleen
+  // (enintään kerran minuutissa) ja toisto jatkuu samasta kohdasta.
+  video.addEventListener("error", function () {
+    if (S.cur < 0 || !video.getAttribute("src")) return;
+    var at = { sel: S.sel, t: video.currentTime || 0, play: wantPlay || !video.paused };
+    if (Date.now() - S.retryAt < RETRY_GAP) { S.failed = at; osd("play", "play"); return; }
+    S.retryAt = Date.now();
+    refresh().then(function () {
+      if (S.sel !== at.sel) return; // katsoja valitsi jo toisen pätkän
+      resume = { t: at.t, play: at.play };
+      video.src = S.files[S.cur].url;
+    }, function (e) {
+      if (e && e.message === "vaihtui") return;
+      S.failed = at;
+      osd("play", e && e.code === "network" ? "network" : "play");
+    });
+  });
+
+  $("retry").addEventListener("click", function () {
+    var at = S.failed || { t: 0, play: true };
+    S.failed = null;
+    osd(null);
+    if (Date.now() - S.retryAt >= RETRY_GAP) {
+      S.retryAt = Date.now();
+      refresh().then(function () {
+        resume = { t: at.t, play: true };
+        video.src = S.files[S.cur].url;
+      }, function (e) { S.failed = at; osd("play", e && e.code === "network" ? "network" : "play"); });
+      return;
+    }
+    resume = { t: at.t, play: true };
+    video.src = S.files[S.cur].url;
+  });
+
+  $("prev").addEventListener("click", function () { select(S.cur - 1, wantPlay || !video.paused); });
+  $("next").addEventListener("click", function () { select(S.cur + 1, wantPlay || !video.paused); });
+
+  // ---- Kestot ---------------------------------------------------------------
+
+  function setDur(i, d) {
+    S.dur[i] = d;
+    var li = $("clips").querySelector('.clip[data-i="' + i + '"] .d');
+    if (li) li.textContent = fmt(d);
+    if (i === S.cur) mark(); else caption();
+  }
+  var probes = [];
+  function stopProbes() {
+    S.probeGen++;
+    probes.forEach(function (v) { v.removeAttribute("src"); try { v.load(); } catch (e) {} });
+    probes = [];
+  }
+  function probeAll() {
+    var gen = ++S.probeGen, queue = [], running = 0;
+    S.files.forEach(function (f) { if (!S.dur[f.i]) queue.push(f.i); });
+    function next() {
+      while (gen === S.probeGen && running < PROBES && queue.length) {
+        var i = queue.shift();
+        if (S.dur[i]) continue;
+        running++;
+        probe(i, gen, function () { running--; next(); });
+      }
+    }
+    next();
+  }
+  function probe(i, gen, done) {
+    var v = document.createElement("video"), over = false, timer;
+    function end(d) {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      v.removeAttribute("src");
+      try { v.load(); } catch (e) {}
+      probes = probes.filter(function (x) { return x !== v; });
+      if (gen === S.probeGen && d > 0 && isFinite(d) && !S.dur[i]) setDur(i, d);
+      done();
+    }
+    v.preload = "metadata";
+    v.muted = true;
+    v.addEventListener("loadedmetadata", function () { end(v.duration); });
+    v.addEventListener("error", function () { end(0); });
+    timer = setTimeout(function () { end(0); }, 20000);
+    probes.push(v);
+    v.src = S.files[i].url;
+  }
+
+  // ---- Lataus ---------------------------------------------------------------
+
+  // Dropboxin tilapäislinkki tulee valmiiksi liitteenä; Drive-tiedostolle worker lisää liitteen &dl=1:llä.
+  function dlUrl(f) { return /\/api\/drive-file\?/.test(f.url) ? f.url + "&dl=1" : f.url; }
+
+  function renderAll() {
+    var folder = S.data && typeof S.data.folder === "string" ? S.data.folder : "";
+    var a = $("all"), note = $("allnote");
+    a.hidden = note.hidden = !folder;
+    if (!folder) return;
+    // Uuteen välilehteen, ettei toisto katkea, jos palvelu näyttää sivun eikä aloita latausta heti.
+    a.target = "_blank";
+    a.rel = "noopener";
+    if (/^https:\/\/drive\.google\.com\//.test(folder)) {
+      a.href = folder;
+      note.textContent = "Kansio avautuu Google Driveen; valitse siellä Lataa kaikki.";
+    } else {
+      var u;
+      try { u = new URL(folder); u.searchParams.set("dl", "1"); } catch (e) { a.hidden = note.hidden = true; return; }
+      a.href = u.toString();
+      note.textContent = "Koko kansio yhtenä zip-tiedostona.";
+    }
+  }
+
+  // Vanhat linkit uusitaan ennen latausta, koska selaimen lataus ei kerro sivulle virheestä.
+  $("clips").addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.dl") : null;
+    if (a) {
+      if (Date.now() - S.fetchedAt > LINK_AGE) {
+        e.preventDefault();
+        var i = +a.dataset.i;
+        refresh().then(function () { if (S.files[i]) location.href = dlUrl(S.files[i]); }, function () {});
+      }
+      return;
+    }
+    var b = e.target.closest ? e.target.closest("button.pick") : null;
+    if (b) { select(+b.dataset.i, true); showTv(); }
+  });
+
+  // ---- Pätkälista -----------------------------------------------------------
+
+  function renderList() {
+    var ul = $("clips");
+    ul.textContent = "";
+    S.files.forEach(function (f) {
+      if (f.head) ul.appendChild(el("li", "grp", f.head));
+      var li = el("li", "clip" + (f.i === S.cur ? " cur" : ""));
+      li.dataset.i = f.i;
+      var b = el("button", "pick");
+      b.type = "button";
+      b.dataset.i = f.i;
+      b.appendChild(el("span", "n", pad(f.i)));
+      b.appendChild(el("span", "t", f.title));
+      b.appendChild(el("span", "d", fmt(S.dur[f.i])));
+      var a = el("a", "dl", "↓");
+      a.href = dlUrl(f);
+      a.setAttribute("download", "");
+      a.dataset.i = f.i;
+      a.title = "Lataa pätkä";
+      a.setAttribute("aria-label", "Lataa pätkä " + pad(f.i) + " " + f.title);
+      li.appendChild(b);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    var n = S.files.length;
+    $("count").textContent = "(" + n + ")";
+    $("lista").hidden = false;
+  }
+
+  // ---- Aikajana -------------------------------------------------------------
+
+  function byDate(a, b) { return (a.m || 13) - (b.m || 13) || (a.d || 32) - (b.d || 32) || a.i - b.i; }
+
+  function tape(f) {
+    var t = el("button", "tape" + (f.i === S.cur ? " cur" : ""));
+    t.type = "button";
+    t.dataset.i = f.i;
+    t.setAttribute("aria-label", pad(f.i) + " " + f.title);
+    t.appendChild(el("span", "", pad(f.i)));
+    return t;
+  }
+
+  // Sarake: kasettipino, janan pätkä ja merkintä. Tyhjä sarake kapenee merkinnän levyiseksi.
+  function column(label, items, opts) {
+    opts = opts || {};
+    var col = el("div", "col" + (opts.gap ? " gap" : "") + (opts.q ? " q" : ""));
+    var pile = el("div", "pile");
+    var c = Math.ceil(items.length / ROWS), w = c ? c * TW + (c - 1) * TG : 0;
+    pile.style.width = w + "px";
+    col.style.minWidth = "max(" + (w + 8) + "px, " + (label.length + 0.8) + "ch)";
+    items.forEach(function (f) { pile.appendChild(tape(f)); });
+    col.appendChild(pile);
+    col.appendChild(el("div", "axis"));
+    var tick = el(opts.year ? "button" : "span", "tick", label);
+    if (opts.year) {
+      tick.type = "button";
+      tick.dataset.y = opts.year;
+      tick.setAttribute("aria-label", "Vuoden " + opts.year + " kuukaudet");
+    }
+    if (opts.title) tick.title = opts.title;
+    col.appendChild(tick);
+    return col;
+  }
+
+  function years() {
+    var ys = [];
+    S.files.forEach(function (f) { if (f.y && ys.indexOf(f.y) < 0) ys.push(f.y); });
+    return ys.sort(function (a, b) { return a - b; });
+  }
+  function zoomable() { return S.files.some(function (f) { return f.y && f.m; }); }
+
+  function renderTimeline() {
+    var ys = years(), strip = $("strip");
+    $("aika").hidden = !ys.length;
+    strip.textContent = "";
+    if (!ys.length) return;
+    if (S.zoom && ys.indexOf(S.zoom) < 0) S.zoom = 0;
+    var zoom = zoomable(), most = 0;
+    var count = function (list) { most = Math.max(most, list.length); return list; };
+    $("zoom").hidden = !S.zoom;
+    if (S.zoom) {
+      var y = S.zoom, inYear = S.files.filter(function (f) { return f.y === y; }).sort(byDate);
+      for (var m = 1; m <= 12; m++) {
+        strip.appendChild(column(ABBR[m - 1], count(inYear.filter(function (f) { return f.m === m; }))));
+      }
+      var noMonth = inYear.filter(function (f) { return !f.m; });
+      if (noMonth.length) strip.appendChild(column("?", count(noMonth), { q: true, title: "Vuosi " + y + ", kuukausi ei tiedossa" }));
+      $("yNow").textContent = y;
+      var k = ys.indexOf(y);
+      $("yPrev").disabled = k <= 0;
+      $("yNext").disabled = k >= ys.length - 1;
+    } else {
+      var lo = ys[0], hi = ys[ys.length - 1], run = [];
+      var flush = function () {
+        if (run.length >= 3) strip.appendChild(column("…", [], { gap: true, title: run[0] + "–" + run[run.length - 1] }));
+        else run.forEach(function (yy) { strip.appendChild(column(String(yy), [])); });
+        run = [];
+      };
+      for (var yr = lo; yr <= hi; yr++) {
+        var items = S.files.filter(function (f) { return f.y === yr; }).sort(byDate);
+        if (!items.length) { run.push(yr); continue; }
+        flush();
+        strip.appendChild(column(String(yr), count(items), zoom ? { year: yr } : {}));
+      }
+      flush();
+      var undated = S.files.filter(function (f) { return !f.y; });
+      if (undated.length) strip.appendChild(column("?", count(undated), { q: true, title: "Vuosi ei tiedossa" }));
+    }
+    strip.style.setProperty("--rows", Math.max(1, Math.min(ROWS, most)));
+    caption();
+    var cur = strip.querySelector(".tape.cur");
+    strip.scrollLeft = cur ? Math.max(0, cur.offsetLeft + TW / 2 - strip.clientWidth / 2) : 0;
+  }
+
+  function caption() {
+    var cap = $("cap");
+    if (!cap || $("aika").hidden) return;
+    var i = hover >= 0 ? hover : S.cur, f = S.files[i];
+    cap.textContent = "";
+    if (f) {
+      cap.appendChild(el("b", "", pad(i) + " " + f.title));
+      var extra = [];
+      if (f.group && f.group !== f.title) extra.push(f.group);
+      if (S.dur[i]) extra.push(fmt(S.dur[i]));
+      if (extra.length) cap.appendChild(document.createTextNode(" · " + extra.join(" · ")));
+    }
+    if (hover < 0 && !S.zoom && zoomable()) {
+      cap.appendChild(document.createTextNode((f ? " — " : "") + "Vuotta napauttamalla näet kuukaudet."));
+    }
+  }
+
+  $("strip").addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".tape") : null;
+    if (t) { select(+t.dataset.i, true); showTv(); return; }
+    var y = e.target.closest ? e.target.closest("button.tick") : null;
+    if (y) { S.zoom = +y.dataset.y; renderTimeline(); }
+  });
+  function hoverOn(e) {
+    var t = e.target.closest ? e.target.closest(".tape") : null;
+    var i = t ? +t.dataset.i : -1;
+    if (i !== hover) { hover = i; caption(); }
+  }
+  $("strip").addEventListener("mouseover", hoverOn);
+  $("strip").addEventListener("focusin", hoverOn);
+  $("strip").addEventListener("mouseleave", function () { hover = -1; caption(); });
+  $("strip").addEventListener("focusout", function () { hover = -1; caption(); });
+  $("zoomOut").addEventListener("click", function () { S.zoom = 0; renderTimeline(); });
+  function stepYear(d) {
+    var ys = years(), k = ys.indexOf(S.zoom) + d;
+    if (k >= 0 && k < ys.length) { S.zoom = ys[k]; renderTimeline(); }
+  }
+  $("yPrev").addEventListener("click", function () { stepYear(-1); });
+  $("yNext").addEventListener("click", function () { stepYear(1); });
+
+  // ---- Koodi ----------------------------------------------------------------
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("code").value.trim(), m = /#([A-Za-z0-9]+)/.exec(v);
+    if (m) v = m[1];
+    v = v.replace(/\s+/g, "").toLowerCase();
+    if (!v) return;
+    S.code = v;
+    if (CODE_RE.test(v)) setHash(-1);
+    open(v, 0);
+  });
+
+  $("eject").addEventListener("click", function () {
+    stopProbes();
+    store("");
+    S.code = "";
+    S.zoom = 0;
+    history.replaceState(null, "", location.pathname + location.search);
+    showEmpty();
+    osd("form", null, "");
+  });
+
+  window.addEventListener("hashchange", function () {
+    var h = parseHash();
+    if (!h.code) return;
+    if (h.code !== S.code || !S.data) open(h.code, h.n);
+    else if (h.n >= 1 && h.n <= S.files.length && h.n - 1 !== S.cur) select(h.n - 1, false);
+  });
+
+  // ---- Alku -----------------------------------------------------------------
+
+  var start = parseHash();
+  if (start.code) open(start.code, start.n);
+  else if (stored()) { S.code = stored(); setHash(-1); open(S.code, 0); }
+  else { showEmpty(); osd("form"); }
+})();
+</script>
+</body>
+</html>
