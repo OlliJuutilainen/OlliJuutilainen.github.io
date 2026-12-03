@@ -900,7 +900,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `pointer-events: none` eikä saa `.luin-ui`-luokkaa. Kahvan kohta luetaan otealueen läpi (`#kahvat.lapi`).
 - **Kahvan pääty on hiusviiva** (käyttäjän päätös, opas 4.3): alleviivauksen päässä on suora pystyviiva sanavälin keskellä,
   niin ohut että juuri erottuu; se ulottuu selvästi alleviivauksen alle ja reilusti ylös muttei ylemmän rivin puolelle
-  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). Nivelornamentista ei ole päätetty: älä lisää sitä kysymättä. Ote on
+  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). Nivelornamentista ei ole päätetty: älä lisää sitä kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
+  pystyviivan (käyttäjän päätös): älä siirrä viivaa sen takia. Ote on
   pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
   `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy
   yhtenäisenä (ei katkoviivaa).
