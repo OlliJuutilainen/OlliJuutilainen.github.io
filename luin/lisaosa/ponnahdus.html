@@ -91,6 +91,10 @@
   .ps-kirjat button.kaikki { padding: 0 10px; }
   #ps-huomio { font-size: .8rem; font-style: italic; line-height: 1.4; color: var(--harmaa); margin: 2px 0 6px; }
   #ps-huomio:empty { display: none; }
+  /* Alaviitteiden lajit (Avoin Kalevala): samat salmiakkivalinnat kuin Perseuksen kielissä; ryhmän (kommentaarit) alalajit
+     sisennettyinä, lajin huomautusten määrä haaleana nimen perässä. */
+  .lj-sis { padding-left: 26px; }
+  .lj-maara { color: var(--harmaa); font-size: .76rem; margin-left: .3em; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -114,6 +118,11 @@
     </fieldset>
     <p id="ps-huomio"></p>
   </div>
+  <!-- Alaviitteiden lajit: mitkä lähteen huomautukset tulevat alaviitteiksi. Leikkuri ajetaan valinnan muuttuessa uudelleen. -->
+  <div class="ps" id="lj" hidden>
+    <fieldset><legend class="ps-nimi">Alaviitteet</legend><div id="lj-lista"></div></fieldset>
+  </div>
+  <template id="lj-rivi"><label><span class="sal"><input type="checkbox"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span></span></label></template>
   <label id="valintarivi" hidden><span class="sal"><input type="checkbox" id="valinta"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> Vain valittu kohta</label>
   <div class="napit">
     <button type="button" class="paa" id="lukimeen" disabled>Poimi lukimeen</button>

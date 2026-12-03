@@ -17,6 +17,24 @@
   // nollataan heti, jotta seuraava ajo samalla sivulla alkaa oletuksista. Muut sovitteet eivät katso niitä.
   const PS_VALINNAT = globalThis.__lukimeenPs || null;
   globalThis.__lukimeenPs = null;
+  // Alaviitteiden lajit (Avoin Kalevala): ikkuna antaa pois jätettävät lajit sovitteen tunnuksen alla ({ kalevala: ['ero'] }).
+  // Sovite, joka tuntee lähteensä huomautuslajit, palauttaa tuloksessa lajit (lajitTulos()), ja ikkuna piirtää niistä valitsimet.
+  // Ilman valintoja leike on tavulleen sama kuin ennen lajeja.
+  const LAJIT_POIS = globalThis.__lukimeenLajit || {};
+  globalThis.__lukimeenLajit = null;
+  // Lajien kirjanpito sovitteelle: pois(avain) kertoo, jätetäänkö laji pois, laske(avain, solmu) laskee lajin huomautukset
+  // (sama solmu kerran). nimet: [avain, nimi, ryhmä] näyttöjärjestyksessä.
+  function lajit(tunnus, nimet) {
+    const pois = new Set(Array.isArray(LAJIT_POIS[tunnus]) ? LAJIT_POIS[tunnus] : []), maara = new Map(), nahty = new Set();
+    return {
+      pois: k => pois.has(k),
+      laske: (k, solmu) => { if (solmu) { if (nahty.has(solmu)) return; nahty.add(solmu); } maara.set(k, (maara.get(k) || 0) + 1); },
+      tulos: () => {
+        const lista = nimet.filter(([k]) => maara.get(k)).map(([avain, nimi, ryhma]) => ({ avain, nimi, ryhma: ryhma || '', maara: maara.get(avain) }));
+        return lista.length ? { tunnus, lista, pois: lista.map(x => x.avain).filter(k => pois.has(k)) } : null;
+      }
+    };
+  }
   // Numero tekstinä (Snellman-sovite 21.11.2026): Turndown suojaa rivin alun 1. vain välilyönnin kanssa, ei 1):tä eikä
   // yksinäistä 2.:tä, jotka md.js lukee luettelon merkiksi. Sovite asettaa tämän, ja muunna() suojaa silloin nekin.
   let SULKUNUMEROT = false;
@@ -14869,6 +14887,11 @@
   // Lähdeosion osasto kansiosta (sivun oma murupolku on ohjesivun polku).
   const AK_OSASTO = { runot: 'Runot', esipuheet: 'Esipuheet', artikkelit: 'Artikkelit', liitteet: 'Liitteet', nimiolehdet: 'Nimiölehdet' };
   const AK_MERKKI = /^\s*(?:[*←→↑↓+]|\d{1,3}[a-z]?)\s*$/;
+  // Kalevalan alaviitteiden lajit ikkunan valitsimiin (lajit()): Lönnrotin omat alaviitteet ja editorin huomautukset sivuston
+  // näkymävaihtoehtojen mukaan (Sananselitykset, Kommentaarit, Painetun Kalevalan ja käsikirjoituksen erot), kommentaarit alalajeittain.
+  const AK_LAJIT = [['lonnrot', 'Lönnrotin alaviitteet'], ['selitys', 'sananselitykset'], ['folk', 'folkloristiikka', 'kommentaarit'],
+    ['ch', 'kulttuurihistoria', 'kommentaarit'], ['litt', 'kirjallisuus', 'kommentaarit'], ['kommentaari', 'kommentaarit'],
+    ['ero', 'painetun Kalevalan ja käsikirjoituksen erot']];
   // Kommentaarien kirjanpito akRunko():lle (o.komm); koko Kalevalassa yhteinen kaikille runoille.
   const akKomm = () => ({ lista: [], nimet: new Set(), runoNimet: new Set(), tunnus: new Map(), runoNimi: '' });
   // Kommentaarit tekstin loppuun: luku Kommentaarit ja kommentaari otsikkonaan (koko Kalevalassa runoittain osioina).
@@ -15034,9 +15057,31 @@
       K.tunnus.set(note, tunnus);
       return tunnus;
     };
+    // Alaviitteen laji (o.lajit, vain Avoin Kalevala) huomautusosasta, ei merkinnän tyypistä (kirjoitusvirheet): sananselitys
+    // (popups, artikkelissa popupsArt), käsikirjoitusero (differences) ja kommentaari (commentary). Runon kommentaarin alalaji
+    // on lajimerkinnästä (span rend) tai, jos sitä ei ole, tunnuksesta (c1 folkloristiikka, ch1 kulttuurihistoria, litt1
+    // kirjallisuus); esipuheen kommentaarit ovat alalajittomia. Muu huomautus ei ole lajiteltu, ja se tulee aina.
+    const lajiOf = note => {
+      const d = note.parentNode, ty = d && d.nodeType === 1 && ln(d) === 'div' ? d.getAttribute('type') || '' : '';
+      if (/^popups/.test(ty)) return 'selitys';
+      if (ty === 'differences') return 'ero';
+      if (ty !== 'commentary') return '';
+      if (!o.komm) return 'kommentaari';
+      const s = [...note.getElementsByTagNameNS('*', 'span')].find(x => /^(folk|ch|litt)$/.test(x.getAttribute('rend') || ''));
+      const r = s ? s.getAttribute('rend') : (/^(ch|litt|c)\d/.exec(xid(note)) || [])[1];
+      return { folk: 'folk', c: 'folk', ch: 'ch', litt: 'litt' }[r] || 'kommentaari';
+    };
+    // Pois jätettävä laji: huomautus lasketaan mutta ei tule tekstiin.
+    const lajiPois = note => {
+      const k = o.lajit && lajiOf(note);
+      if (!k) return false;
+      o.lajit.laske(k, note);
+      return o.lajit.pois(k);
+    };
     // Alaviitteet: sama huomautus samalla tunnuksella (sananselitys voi toistua).
     const tunnukset = new Map();
     const viite = (note, etuteksti = '') => {
+      if (lajiPois(note)) return '';
       if (!etuteksti) { const kt = kommentaari(note); if (kt) return kt; }
       if (!etuteksti && tunnukset.has(note)) return tunnukset.get(note);
       const t = huomTeksti(o.skvr ? skViite(note) : note);
@@ -15145,33 +15190,45 @@
       rivit[saeN] = s;
       return s;
     };
-    // Lönnrotin alaviitteet: { rivi, sanat, teksti, lisa }.
+    // Lönnrotin alaviitteet: { rivi, sanat, teksti, lisa }. Alaviitteen käsikirjoitusero on sen hakasulkeinen lisä, ei oma
+    // alaviite: se tulee vain, kun kumpikin laji on mukana, eikä sitä lasketa erojen määrään.
     const alaviitteet = t => {
       [...t.getElementsByTagNameNS('*', 'l')].forEach(l => {
         const teksti = rivi(l.textContent);
         if (!teksti) return;
-        const erot = [...l.getElementsByTagNameNS('*', 'label')].map(etsi).filter(Boolean).map(huomTeksti).filter(Boolean)
+        const erot = [...l.getElementsByTagNameNS('*', 'label')].map(etsi).filter(Boolean)
+          .filter(n => !(o.lajit && lajiOf(n) && o.lajit.pois(lajiOf(n)))).map(huomTeksti).filter(Boolean)
           .map(x => ' [' + x.replace(/\s*\n+\s*/g, ' ') + ']').join('');
         lonnrot.push({ teksti, erot, perus: saeN });
       });
     };
+    const lonnrotTunnus = () => { if (o.lajit) o.lajit.laske('lonnrot'); return o.etu + (++o.laskuri.n); };
     const kohdista = () => {
+      // Lönnrotin alaviitteet pois jätettyinä: vain lasketaan (yksi kutakin alaviitettä kohden kuten alla).
+      if (o.lajit && o.lajit.pois('lonnrot')) {
+        lonnrot.forEach(f => {
+          const m = /^(\d+)\s*([,–—-]\s*\d+(?:\s*,\s*\d+)*)?\s*([:.])\s*(.*)$/.exec(f.teksti);
+          const n = !m || !rivit[+m[1]] ? (rivit[f.perus] ? 1 : 0) : m[2] ? 1 : m[4].split(/;\s*(?=\d+(?:\s*,\s*\d+)*\.\s)/).length;
+          for (let i = 0; i < n; i++) o.lajit.laske('lonnrot');
+        });
+        return;
+      }
       lonnrot.forEach(f => {
         let m = /^(\d+)\s*([,–—-]\s*\d+(?:\s*,\s*\d+)*)?\s*([:.])\s*(.*)$/.exec(f.teksti);
         const lisa = t => 'Lönnrot: ' + t + f.erot;
         if (!m || !rivit[+m[1]]) {
           // Paikaton viite edellisen säkeen perään.
           const r = rivit[f.perus];
-          if (r) { const tun = o.etu + (++o.laskuri.n); o.maar.push(maaritelma(tun, lisa(f.teksti))); r.appendChild(paikka(tun)); }
+          if (r) { const tun = lonnrotTunnus(); o.maar.push(maaritelma(tun, lisa(f.teksti))); r.appendChild(paikka(tun)); }
           return;
         }
         const r = rivit[+m[1]];
         // Säeväli tai useampi säe: koko viite ensimmäisen säkeen loppuun.
-        if (m[2]) { const tun = o.etu + (++o.laskuri.n); o.maar.push(maaritelma(tun, lisa(f.teksti))); r.appendChild(paikka(tun)); return; }
+        if (m[2]) { const tun = lonnrotTunnus(); o.maar.push(maaritelma(tun, lisa(f.teksti))); r.appendChild(paikka(tun)); return; }
         const osat = m[4].split(/;\s*(?=\d+(?:\s*,\s*\d+)*\.\s)/);
         osat.forEach(osa => {
           const s = /^(\d+(?:\s*,\s*\d+)*)\.\s+(.*)$/.exec(osa);
-          const tun = o.etu + (++o.laskuri.n);
+          const tun = lonnrotTunnus();
           if (!s) { o.maar.push(maaritelma(tun, lisa(osa))); r.appendChild(paikka(tun)); return; }
           o.maar.push(maaritelma(tun, lisa(s[2])));
           const nro = Math.max(...s[1].split(',').map(Number));
@@ -15445,6 +15502,8 @@
     const TEOS = { kalevala: 'Kalevala', kanteletar: 'Kanteletar' }[sov];
     const api = p => location.origin + juuri + '/api/document/' + encodeURIComponent(p);
     const maar = [], laskuri = { n: 0 };
+    // Alaviitteiden lajit vain Kalevalassa (Kantelettaressa on vain Lönnrotin alaviitteet).
+    const L = sov === 'kalevala' ? lajit('kalevala', AK_LAJIT) : null;
     const pd = document.querySelector('pb-document[path]');
     if (sov === 'kalevala' && /\/runot\.html$/.test(location.pathname)) {
       // Koko Kalevala runoluettelosta (ilman Kaukosen säeviitteitä).
@@ -15455,7 +15514,7 @@
       let vastuu = [], kohtia = 0;
       for (const p of polut) {
         const X = await psXml(api(p));
-        const R = X && akRunko(X, { etu: 'k' + (/(\d+)\.xml$/.exec(p)[1] | 0) + 'v', laskuri, maar, koko: true, runo: String(/(\d+)\.xml$/.exec(p)[1] | 0), komm });
+        const R = X && akRunko(X, { etu: 'k' + (/(\d+)\.xml$/.exec(p)[1] | 0) + 'v', laskuri, maar, koko: true, runo: String(/(\d+)\.xml$/.exec(p)[1] | 0), komm, lajit: L });
         if (!R || !R.runoja) return null;
         el.append(...R.el.childNodes); kohtia += R.kohtia; vastuu = vastuu.concat(R.vastuu);
       }
@@ -15463,13 +15522,13 @@
       if (kkSanoja(el) < 100) return null;
       return { html: irrota([el]).innerHTML, otsikko: 'Kalevala', tekija: 'Elias Lönnrot', tyyppi: 'kaunokirjallinen', julkaistu: '1849',
         toimittaja: kkLuettelo([...new Set(vastuu)]), sivusto: AK_NIMI, kustantaja: 'Suomalaisen Kirjallisuuden Seura', paikka: 'Helsinki',
-        kohdat: kohtia ? 'yläindeksit' : '', lahde: osoite, polku: 'Runot', maar, naytto: AK_NIMI + ' (koko Kalevala, ' + polut.length + ' runoa)' };
+        kohdat: kohtia ? 'yläindeksit' : '', lahde: osoite, polku: 'Runot', maar, lajit: L.tulos(), naytto: AK_NIMI + ' (koko Kalevala, ' + polut.length + ' runoa)' };
     }
     const polku = pd ? pd.getAttribute('path') : (new RegExp('^' + juuri.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '/(.+\\.xml)$').exec(decodeURIComponent(location.pathname)) || [])[1];
     if (!polku) return null;
     // Kommentaarit lukuun vain runoissa: esipuheen numeroidut kommentaarit (1., 2.) ovat proosan loppuviitteitä.
     const X = await psXml(api(polku)), komm = /^runot\//.test(polku) ? akKomm() : null;
-    const R = X && akRunko(X, { etu: 'ak', laskuri, maar, koko: false, runo: '', komm });
+    const R = X && akRunko(X, { etu: 'ak', laskuri, maar, koko: false, runo: '', komm, lajit: L });
     if (!R || kkSanoja(R.el) < 30) return null;
     if (komm) R.el.append(...akKommentaarit(komm, false));
     const runo = R.runoja > 0, nimi = R.editio || AK_NIMI;
@@ -15479,7 +15538,7 @@
       tekija: kkLuettelo(R.tekijat), tyyppi: R.artikkeli ? 'tieteellinen' : 'kaunokirjallinen', teos,
       julkaistu: runo ? '1849' : R.painovuosi, toimittaja: runo ? kkLuettelo(R.vastuu) : '', sivusto: nimi,
       kustantaja: R.kustantaja || 'Suomalaisen Kirjallisuuden Seura', paikka: R.paikka || 'Helsinki', kohdat: R.kohtia ? 'yläindeksit' : '',
-      lahde: osoite, polku: AK_OSASTO[polku.split('/')[0]] || '', eiPolkua: true, oikeus: R.oikeus, maar, naytto: nimi };
+      lahde: osoite, polku: AK_OSASTO[polku.split('/')[0]] || '', eiPolkua: true, oikeus: R.oikeus, maar, lajit: L && L.tulos(), naytto: nimi };
   }
 
   /* Suomen Kansan Vanhat Runot (SKVR; SKS, aineistot.finlit.fi/exist/apps/skvr, CC BY 4.0): TEI Publisher kuten Avoin
@@ -21272,6 +21331,8 @@
     valintaViitteita: valinta ? valinta.viitteita : 0,
     // Perseus: kirjat ja kielet ponnahdusikkunan valitsimille.
     ps: (blogi && blogi.ps) || null,
+    // Alaviitteiden lajit (lajit()): { tunnus, lista: [{ avain, nimi, ryhma, maara }], pois }.
+    lajit: (blogi && blogi.lajit) || null,
     sarja: sarja.length > 1 ? sarja : null
   };
 })();
