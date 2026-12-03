@@ -1088,7 +1088,7 @@ palvelin.listen(0, async () => {
   await mp.evaluate(() => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.remove('okra')); window.dispatchEvent(new Event('scroll')); });
   await mp.waitForTimeout(120);
   tulos('kahvan pääty: hiusviiva ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === 1 && r.tynka === 0 && !r.rako &&
-    r.vaakaAla.length === 1 && r.siirto === 0 && r.ali > 0 && r.ali <= .15 && r.yla > 0 && r.yla < .3)), JSON.stringify(pt));
+    r.vaakaAla.length === 1 && r.siirto === 0 && r.ali >= .18 && r.ali <= .32 && r.yla > 0 && r.yla < .3)), JSON.stringify(pt));
   const oma = await mp.evaluate(() => [document.documentElement.classList.contains('oma-maalaus'), getComputedStyle(document.querySelector('#teksti')).userSelect]);
   tulos('Luinin maalaus sanarajoihin ilman selaimen valintaa', oma[0] && oma[1] === 'none' && m0.n === 1 && m0.reunat && m0.sel === '' && !m0.kahvat && !m0.pop &&
     m1.kahvat && m1.kahvaEro.every(v => v < .5) && /rivi/.test(m1.pop), JSON.stringify({ oma, m0, m1 }));
