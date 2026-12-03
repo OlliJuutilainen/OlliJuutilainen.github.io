@@ -257,11 +257,11 @@
     box-shadow: 0 3px 0 #050505, 0 6px 6px rgba(0, 0, 0, 0.5); }
   .rec .btn { position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #d8261c;
     box-shadow: 0 3px 0 #8a1009, 0 3px 0 2px #000, 0 5px 4px 2px rgba(0, 0, 0, 0.6); }
-  /* Painatukset samalla rivillä ja samalla versaalikorkeudella: VideoKoti Handycam-logon tapaan raskaana, pyöreäpäätteisenä
-     ja kaltevana; TUSINASOFT hyvin ohuena ja väljästi harvennettuna, Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
+  /* Painatukset samalla rivillä ja samalla versaalikorkeudella: VideoKoti vektorina 1990-luvun Handycam-logon kirjainten
+     tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
+     Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
   .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; }
-  .logo { font: 700 24px/1 "Arial Rounded MT Bold", "Helvetica Rounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-style: oblique 13deg; letter-spacing: -0.01em; color: #c9c9c9; }
+  .logo { flex: none; display: block; height: 17px; width: 94.3px; color: #c9c9c9; }
   .foot { margin: 0; font: 100 23.5px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla. */
   .keys { display: none; margin-left: auto; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; min-width: 0; }
@@ -272,7 +272,7 @@
   .kc b { display: inline-block; min-width: 17px; padding: 2px 3px; border: 1.5px solid currentColor; text-align: center; }
   @media (max-width: 479px) {
     .hw { padding: 10px 14px 12px 10px; border-radius: 14px 14px 0 0; }
-    .logo { font-size: 20px; }
+    .logo { height: 14px; width: 77.6px; }
     .foot { font-size: 13px; letter-spacing: 0.22em; }
   }
 </style>
@@ -366,7 +366,7 @@
   <div class="brand">
     <span class="rec" aria-hidden="true"><span class="lever"></span><span class="ring"></span><span class="btn"></span></span>
     <div class="names2">
-      <span class="logo">VideoKoti</span>
+      <svg class="logo" viewBox="0 0 122 22" role="img" aria-label="VideoKoti" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0L4.5 0L8 13.3L11.5 0L16 0L10.2 22L5.8 22Z"/><path transform="translate(18.5 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/><path transform="translate(24.5 0)" d="M0 7A2 2 0 0 1 2 5L10 5L10 0L14 0L14 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(40.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 15.5L4 15.5L4 18L14 18L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 12L4 12Z"/><path transform="translate(56.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(72.5 0)" d="M0 0L4 0L4 9.5L10 0L15 0L7.6 11L15.5 22L10.5 22L4 12.8L4 22L0 22Z"/><path transform="translate(90 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(106 0)" d="M2 1.5L6 1.5L6 5L10 5L10 9L6 9L6 18L10 18L10 22L4 22A2 2 0 0 1 2 20L2 9L0 9L0 5L2 5Z"/><path transform="translate(118 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/></svg>
       <p class="foot">© TUSINASOFT 2026</p>
     </div>
   </div>

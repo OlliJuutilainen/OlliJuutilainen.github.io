@@ -98,8 +98,11 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   järjestelmäfontteja, pyöreyttä ja varjoja. Vasemmassa alakulmassa REC-koriste: punainen START/STOP-nappi **matalana
   lieriönä** (tasavärinen kansi, kylki kovana varjona, pehmeä pudotusvarjo) mustan lukitusrenkaan keskellä; renkaasta
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
-  (käyttäjän päätökset). Sen oikealla puolella *VideoKoti* (Helvetica Neue, lihavoitu kursiivi, vaalean harmaa) ja
-  `© TUSINASOFT 2026` (Helvetica Neue 200, ei kursiivia, harvennettu, Hi8-painatuksen kulta `#d4b474`). Oikealla
+  (käyttäjän päätökset). Sen oikealla puolella samalla rivillä ja samassa versaalikorkeudessa *VideoKoti* ja
+  `© TUSINASOFT 2026`. VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
+  kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
+  sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. Handycam-nimeä tai -merkkiä ei käytetä.
+  TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä).
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko, selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ja säätimet ovat suoraan tällä pinnalla.
