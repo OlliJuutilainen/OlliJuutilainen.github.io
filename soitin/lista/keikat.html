@@ -473,7 +473,9 @@
       var d = document.createElement("button");
       d.type = "button";
       d.className = "del";
-      d.setAttribute("aria-label", "Poista " + (g.title || g.id));
+      // Poisto koskee vain tätä listaa; itse keikka säilyy ja aukeaa yhä linkistään.
+      d.setAttribute("aria-label", "Poista listalta: " + (g.title || g.id));
+      d.title = "Poista listalta";
       d.innerHTML = ICON_DEL;
       d.addEventListener("click", function () { askDelete(d, g); });
 
