@@ -2,9 +2,10 @@
 paths:
   - "viideo/**"
 ---
-## Viideo (`viideo/`)
+## VITEO·KOTI (`viideo/`)
 
-*Viideo* on kotivideopätkien katselusivu `viideo/index.html`: koodi avaa yhden Dropbox- tai Drive-kansion mp4-videot.
+*VITEO·KOTI* (nimi toistaiseksi; tunnisteet kuten kansio `viideo/`, KV-etuliite `viideo:`, reitti `/api/viideo` ja
+localStorage-avain `viideo-koodi` pysyvät) on kotivideopätkien katselusivu `viideo/index.html`: koodi avaa yhden Dropbox- tai Drive-kansion mp4-videot.
 Se on erillinen ohjelma eikä KEICK•WALK-soittimen tila. Workerista se lainaa vain kansiokeikan kansiokoodin (laji
 `VIIDEO_KANSIO`, ks. alla).
 
@@ -43,7 +44,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   Virheet: `bad_key` 400, `not_found` 404, `invalid_fields` 500 ja kansiovirheet kuten kansiokeikassa (`folder_empty`,
   `too_many_files` ym. 502, puuttuvat avaimet 500).
 - Kansiofunktiot (`folderFiles`, `dropboxFolderFiles`, `driveFolderFiles`, `folderTracks`) ottavat lajin, jonka oletus on
-  `SOITIN_KANSIO`. **KEICK•WALK-reittien toiminta ei saa muuttua**; Viideon säännöt kuuluvat lajiin `VIIDEO_KANSIO`.
+  `SOITIN_KANSIO`. **KEICK•WALK-reittien toiminta ei saa muuttua**; VITEO·KOTIn säännöt kuuluvat lajiin `VIIDEO_KANSIO`.
 - `VIIDEO_KANSIO`: vain `.mp4`-pääte (Drivessakaan MIME-tyyppi ei riitä). Tiedoston ja alikansion nimen alusta poistetaan
   1–3-numeroinen järjestysnumero erottimineen (`2 Kesä` → `Kesä`), mutta vuosiluku ja päiväys jäävät (`1992`,
   `1992 Joulu`, `14.7.1992 Häät`), koska sivun aikajana lukee ne nimestä. Siksi kansiokeikan `fileTitle`a ei käytetä: se
@@ -59,7 +60,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   television näytössä). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
   (`viideo-koodi`), joten pelkkä `viideo/` avaa sen; tuntematon koodi poistaa sen, verkkovirhe ei. *⏏ Vaihda* unohtaa koodin.
 - Video soi `<video controls playsinline preload="metadata">`-elementissä selaimen omin säätimin. Seuraava pätkä alkaa
-  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on Android-kääreen takia, eikä Viideolla ole käärettä).
+  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on Android-kääreen takia, eikä VITEO·KOTIlla ole käärettä).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
 - Toistovirheen jälkeen lista haetaan uudelleen enintään kerran minuutissa ja toisto jatkuu samasta kohdasta. Muuten kuvaruutu
   näyttää *Verkkovirhe* ja *Uudelleen*. Latauslinkit uusitaan ennen latausta, jos lista on yli 3,5 tuntia vanha, koska
@@ -74,9 +75,18 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 ### Ilme
 
-- Harmaa kodinelektroniikan muovi (vaalea ja tumma teema), kuvaputkitelevisio (4:3-ruutu, merkkivalo, pätkän numero
-  punaisena, P− ja P+) ja videonauhurin kuvaruutunäyttö (sininen tausta, valkoinen tasalevyinen versaali) koodikentälle,
-  haulle ja virheille. Soiva pätkä on listassa ja kasetissa samalla sinisellä. Pätkät ovat aikajanalla pieninä kasetteina.
+- Yksi tumma teema: tumma harmaa (`#2b2b2b`, paneelit `#3e3e3e`) ja värit testikuvasta: väripalkit (`#c6c6c8`,
+  `#bec137`, `#28b7b7`, `#1fb122`, `#a917aa`, `#a71110`, `#08069b`, musta), harmaaporras, oranssi `#c38900`, pinkki
+  `#bb3860`, violetti `#6047ff`. Oranssi on korostusväri: soiva pätkä listassa ja kasetin tarrassa (musta teksti),
+  pätkän numero television näytössä.
+- Kuvaputkitelevisio (4:3-ruutu, merkkivalo neliönä, pätkän numero, P− ja P+, alalaidassa `VITEO·KOTI` ja pieni
+  väripalkki). Kun video ei näy, ruudulla on CSS:llä tehty testikuva (ruudukko, väripalkit, harmaaporras, mustassa
+  nimikentässä `VITEO | KOTI`), ja koodikenttä, haku ja virheet ovat sen mustassa keskikentässä. Pätkät ovat aikajanalla
+  pieninä mustina kasetteina (harmaa tarra, kelat neliöinä).
+- **Ei pyöreitä muotoja eikä häivytyksiä** (käyttäjän päätös): kulmat ovat suoria tai karkeita pikseliportaita
+  (`clip-path`), "pallot" neliöitä tai hyvin karkeita pikselipalloja. Ei `border-radius`ta, liukuvärejä, sumeita varjoja
+  eikä hehkuja; kova varjo ilman sumennusta käy. `linear-gradient` vain kovareunaisiin viivoihin (testikuvan ruudukko).
 - **Vain CSS ja järjestelmäfontit; ei kuvia, webfontteja, animaatioita, kohinaa eikä juovia** (käyttäjän päätös: kokemusta
-  kohotetaan, ei monimutkaisteta). Ei valmistajien nimiä eikä logoja.
+  kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+- Testikuvan sisällön pitää mahtua ruutuun 280 px:n leveydestä alkaen kaikissa tiloissa (virhe + koodikenttä).
 - Alatunniste juuren CLAUDE.md:n *Alatunniste*-osion mukaan.
