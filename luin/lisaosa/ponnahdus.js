@@ -27,6 +27,13 @@ let leike = null, arvottu = null, tab = null;
 const PS_ISO = 60000;
 let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin = null;
 
+/* Alaviitteiden lajit (Avoin Kalevala): leikkuri kertoo lähteen huomautuslajit määrineen (leike.lajit), ja ikkuna piirtää niistä
+   salmiakkivalinnat. Valinnan muutos ajaa leikkurin uudelleen kuten Perseuksen valinnat (sama ajastin ja jono; leike.js lukee
+   pois jätettävät lajit muuttujasta __lukimeenLajit). ljPois: sovitteen tunnus → pois jätetyt lajit; muistetaan (lajit), joten
+   uusi laji on oletuksena mukana. Ryhmä (kommentaarit) ja kaikki kytkevät jäsenensä kuten Perseuksen kaikki-nappi: kun kaikki
+   ovat mukana, pois; muuten kaikki mukaan. Tyhjä valinta on sallittu (teksti ilman alaviitteitä). */
+let ljPois = {};
+
 // Sama kuin luin/posti.js: koodi(), valein() ja koodiVirhe().
 function koodi(s) {
   s = String(s || '').trim();
@@ -77,11 +84,61 @@ function nayta() {
   $('tila').textContent = psKesken ? 'Poimitaan valintojen mukaan…' : eiKirjaa ? 'Valitse ainakin yksi kirja.'
     : tyhja ? 'Sivulta ei löytynyt artikkelia. Maalaa luettava kohta ja avaa ikkuna uudelleen.' : '';
   psPiirra();
+  ljPiirra();
+}
+
+function ljPiirra() {
+  const L = leike && leike.lajit;
+  $('lj').hidden = !L;
+  if (!L) return;
+  const lista = $('lj-lista'), pois = new Set(ljPois[L.tunnus] || []);
+  if (lista.dataset.lajit !== L.tunnus + ':' + L.lista.map(x => x.avain).join()) {
+    lista.dataset.lajit = L.tunnus + ':' + L.lista.map(x => x.avain).join();
+    lista.textContent = '';
+    const rivi = (nimi, maara, data, sis) => {
+      // Rivi pohjasta (#lj-rivi), ei innerHTML:llä.
+      const l = $('lj-rivi').content.firstElementChild.cloneNode(true);
+      if (sis) l.className = 'lj-sis';
+      Object.assign(l.querySelector('input').dataset, data);
+      const t = l.lastElementChild;
+      t.textContent = nimi;
+      if (maara) { const m = document.createElement('span'); m.className = 'lj-maara'; m.textContent = maara.toLocaleString('fi-FI'); t.append(' ', m); }
+      lista.appendChild(l);
+    };
+    if (L.lista.length > 1) rivi('kaikki', 0, { kaikki: '1' });
+    const ryhmat = new Set();
+    L.lista.forEach(x => {
+      if (!x.ryhma) return rivi(x.nimi, x.maara, { laji: x.avain });
+      if (ryhmat.has(x.ryhma)) return;
+      ryhmat.add(x.ryhma);
+      const jasenet = L.lista.filter(y => y.ryhma === x.ryhma);
+      if (jasenet.length > 1) rivi(x.ryhma, 0, { ryhma: x.ryhma });
+      jasenet.forEach(y => rivi(jasenet.length > 1 ? y.nimi : x.ryhma + ': ' + y.nimi, y.maara, { laji: y.avain }, jasenet.length > 1));
+    });
+  }
+  const mukana = k => !pois.has(k);
+  lista.querySelectorAll('input').forEach(i => {
+    const d = i.dataset;
+    i.checked = d.laji ? mukana(d.laji) : L.lista.filter(x => d.kaikki || x.ryhma === d.ryhma).every(x => mukana(x.avain));
+  });
+}
+
+function ljMuuta(i) {
+  const L = leike && leike.lajit;
+  if (!L) return;
+  const pois = new Set(ljPois[L.tunnus] || []), d = i.dataset;
+  const jasenet = d.laji ? [d.laji] : L.lista.filter(x => d.kaikki || x.ryhma === d.ryhma).map(x => x.avain);
+  if (d.laji ? !pois.has(d.laji) : jasenet.every(k => !pois.has(k))) jasenet.forEach(k => pois.add(k));
+  else jasenet.forEach(k => pois.delete(k));
+  ljPois = Object.assign({}, ljPois, { [L.tunnus]: [...pois] });
+  api.storage.local.set({ lajit: ljPois });
+  psMuuta();
 }
 
 async function aja(valinnat) {
   try {
-    await api.scripting.executeScript({ target: { tabId: tab.id }, func: v => { globalThis.__lukimeenPs = v; }, args: [valinnat || null] });
+    await api.scripting.executeScript({ target: { tabId: tab.id }, func: (v, l) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; },
+      args: [valinnat || null, ljPois] });
     const r = await api.scripting.executeScript({ target: { tabId: tab.id }, files: TIEDOSTOT });
     return r && r[0] && r[0].result;
   } catch (e) { return null; }
@@ -139,7 +196,7 @@ async function psLeikkaa() {
   if (psTyhja()) { psKesken = false; return nayta(); }
   if (psAjo) { psJono = true; return; }
   psAjo = true;
-  const r = await aja({ kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 });
+  const r = await aja(psValinta ? { kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 } : null);
   psAjo = false;
   if (psJono) { psJono = false; return psLeikkaa(); }
   if (psAjastin) return;
@@ -169,7 +226,8 @@ async function laheta(avaa, posti, lataa) {
 }
 
 async function aloita() {
-  const { posti, lisat, psKielet } = await api.storage.local.get(['posti', 'lisat', 'psKielet']);
+  const { posti, lisat, psKielet, lajit } = await api.storage.local.get(['posti', 'lisat', 'psKielet', 'lajit']);
+  if (lajit && typeof lajit === 'object') ljPois = lajit;
   asetaLisat(lisat === true);
   $('plussa').addEventListener('click', () => {
     const auki = !lisatAuki();
@@ -221,6 +279,7 @@ async function aloita() {
     psValinta.erikseen = r.value === 'erikseen';
     psMuuta();
   }));
+  $('lj-lista').addEventListener('change', e => { if (e.target.matches('input[type="checkbox"]')) ljMuuta(e.target); });
   $('ps-kirjat').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || !psValinta || !leike || !leike.ps) return;

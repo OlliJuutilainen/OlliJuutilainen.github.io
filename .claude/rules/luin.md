@@ -262,6 +262,12 @@ lisäosan tietosuojasivu jää muodolliseksi.
   tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
   laji ja md.js:n ristiviittaus `[otsikko][]`, joka osuu ensimmäiseen samannimiseen otsikkoon: pidä otsikot yksilöllisinä (tarkenteet).
   Esipuheen numeroidut kommentaarit jäävät alaviitteiksi.
+  **Alaviitteiden lajit** (ikkunan *Alaviitteet*): Kalevalan huomautukset lajeittain (`AK_LAJIT`: Lönnrot, sananselitys, kommentaari
+  alalajeittain, käsikirjoitusero) valittaviksi; laji huomautusosasta (`div type`), alalaji `span rend`istä tai tunnuksesta, ei merkinnän
+  tyypistä. Pois jätetyt kulkevat sovitteen tunnuksen alla muuttujassa `__lukimeenLajit` (yleinen `lajit()`, ikkuna muistaa: `lajit`);
+  uusi sovite saa valitsimet palauttamalla `lajit`-tuloksen. Lönnrotin alaviitteen käsikirjoitusero tulee vain, kun molemmat lajit ovat
+  mukana. Määrät lasketaan valinnasta riippumatta. Kantelettaressa ja SKVR:ssä ei lajeja. Ilman valintoja leike on tavulleen sama;
+  testi `lajit-testi.js` (vertaa `--sarja kal`:n leikkeisiin).
   SKVR (`skvr()`) kulkee samassa muuntimessa ehdolla `o.skvr` (l-rivit kappaleiksi, references-huomautukset, keruutiedot):
   aja sekä `--sarja kal` (leikkeiden pitää pysyä tavulleen ennallaan) että `--sarja skvr --elava` (runoluettelo ja haku piirtyvät
   vasta sivun skriptistä). Yksittäisen runon `ladonta: asiakirja` pitää keruutiedot ja lyhyen runon tekstinä (muuten md.js tekee
