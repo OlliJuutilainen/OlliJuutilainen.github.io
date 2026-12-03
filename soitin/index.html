@@ -628,20 +628,20 @@
     </div>
       <div class="times num"><span id="cur">0:00</span><span id="dur">–:––</span><span class="setend" id="setend" aria-hidden="true"></span></div>
     <div class="ctls">
-      <button class="ctl" id="prev" type="button" aria-label="Edellinen kappale">
+      <button class="ctl" id="prev" type="button" aria-label="Edellinen kappale" title="Edellinen kappale">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
       </button>
-      <button class="ctl skip" id="back" type="button" aria-label="15 sekuntia taaksepäin">
+      <button class="ctl skip" id="back" type="button" aria-label="15 sekuntia taaksepäin" title="15 sekuntia taaksepäin">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 1 0 8-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v7L7.5 5z"/></svg>
       </button>
-      <button class="ctl play" id="play" type="button" aria-label="Toista">
+      <button class="ctl play" id="play" type="button" aria-label="Toista" title="Toista (välilyönti)">
         <svg viewBox="0 0 24 24" aria-hidden="true" id="icon-play"><path d="M7 4.5v15L20 12z"/></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true" id="icon-pause" hidden><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>
       </button>
-      <button class="ctl skip" id="fwd" type="button" aria-label="15 sekuntia eteenpäin">
+      <button class="ctl skip" id="fwd" type="button" aria-label="15 sekuntia eteenpäin" title="15 sekuntia eteenpäin">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13a8 8 0 1 1-8-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v7L16.5 5z"/></svg>
       </button>
-      <button class="ctl" id="next" type="button" aria-label="Seuraava kappale">
+      <button class="ctl" id="next" type="button" aria-label="Seuraava kappale" title="Seuraava kappale">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
       </button>
     </div>
@@ -650,15 +650,15 @@
   <!-- Kytkin keskellä, vaihtoehdot sen molemmin puolin. Vasen = pois. -->
   <div class="opts" id="opts">
     <div class="sw" id="scaleopt">
-      <span class="side" data-on="0"><button class="fold" id="fold" type="button" aria-expanded="true" aria-label="Piilota kytkimet"><svg viewBox="0 0 7 3.5" aria-hidden="true"><path d="M.75.75l2.75 2 2.75-2"/></svg></button><span id="gigword">keikka</span></span>
-      <input type="checkbox" role="switch" id="songscale" aria-label="Biisijana">
-      <span class="side" data-on="1">biisi</span>
+      <span class="side" data-on="0" title="Aikajana: koko keikka tai vain soiva kappale"><button class="fold" id="fold" type="button" aria-expanded="true" aria-label="Piilota kytkimet" title="Piilota kytkimet"><svg viewBox="0 0 7 3.5" aria-hidden="true"><path d="M.75.75l2.75 2 2.75-2"/></svg></button><span id="gigword">keikka</span></span>
+      <input type="checkbox" role="switch" id="songscale" aria-label="Biisijana" title="Aikajana: koko keikka tai vain soiva kappale">
+      <span class="side" data-on="1" title="Aikajana: koko keikka tai vain soiva kappale">biisi</span>
       <svg class="minijana" viewBox="0 0 24 6" aria-hidden="true"><path class="bg" d="M4 3H20.267"/><circle cx="4" cy="3" r="2"/><circle class="rengas" cx="20.267" cy="3" r="1.433"/></svg>
     </div>
     <div class="sw" id="setopt" hidden>
-      <span class="side" data-on="0">keikka</span>
-      <input type="checkbox" role="switch" id="setonly" aria-label="Pysähdy setin lopussa">
-      <span class="side" data-on="1">setti</span>
+      <span class="side" data-on="0" title="Soi keikan loppuun tai pysähdy setin loppuun">keikka</span>
+      <input type="checkbox" role="switch" id="setonly" aria-label="Pysähdy setin lopussa" title="Soi keikan loppuun tai pysähdy setin loppuun">
+      <span class="side" data-on="1" title="Soi keikan loppuun tai pysähdy setin loppuun">setti</span>
       <svg class="minikuul" viewBox="0.99 2.8 19.89 17.2" aria-hidden="true"><path d="M3.61 17.38V10.725A7.325 7.325 0 0 1 18.26 10.725V17.38" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3.61" cy="17.38" r="2.62"/><circle cx="18.26" cy="17.38" r="2.62"/></svg>
     </div>
   </div>
@@ -1271,6 +1271,7 @@
     els.iconPlay.toggleAttribute("hidden", playing);
     els.iconPause.toggleAttribute("hidden", !playing);
     els.play.setAttribute("aria-label", playing ? "Tauko" : "Toista");
+    els.play.title = (playing ? "Tauko" : "Toista") + " (välilyönti)";
   }
 
   // Biisien alut näkyvät vain keikkajanalla; biisijana on yksi biisi. Ei-biisien
@@ -1654,6 +1655,7 @@
     els.opts.classList.toggle("kiinni", shut);
     els.fold.setAttribute("aria-expanded", String(!shut));
     els.fold.setAttribute("aria-label", shut ? "Näytä kytkimet" : "Piilota kytkimet");
+    els.fold.title = els.fold.getAttribute("aria-label");
   }
   try { setFold(localStorage.getItem("soitin-kytkimet") === "kiinni"); } catch (e) {}
   els.fold.addEventListener("click", function (e) {
