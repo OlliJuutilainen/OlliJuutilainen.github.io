@@ -2041,7 +2041,8 @@
   // Poistoikonin viiva on okraa, kun alleviivaus on okra (varitaAl()).
   function ikPoista(h) { return h && h.okra ? IK_POISTA.replace('class="ik-ali"', 'class="ik-ali okra"') : IK_POISTA; }
   var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
-  // Kirjauksen merkki tekstissä (käyttäjän päätös): sama kynä onttona (piirraKirjausmerkit()).
+  // Kirjauksen merkki tekstissä (käyttäjän päätös): sama kynä onttona (piirraKirjausmerkit()). Viiva 1,35 px on käyttäjän
+  // valinta: ohuin on paras, älä paksunna.
   var IK_KIRJAUS = '<svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen poisto: sama kynä, jonka yli kulkee vastakkainen viiva; paperin värinen reunus erottaa sen kynästä.
   var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
