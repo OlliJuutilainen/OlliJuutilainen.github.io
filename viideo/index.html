@@ -253,13 +253,12 @@
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
   .names2 { --lh: 36px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 48px; }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #c9c9c9; }
-  /* Kun painatukset eivät mahdu rinnakkain: TUSINASOFT VideoKotin alle reilulla välillä, ja ©-merkki keskelle V:n
-     kärkeä (V:n keskikohta on 8/22 logon korkeudesta vasemmasta reunasta). */
+  /* Kapealla painatukset pysyvät yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
+     matalammaksi); TUSINASOFT pienenä. Alle 480 px koot seuraavat näytön leveyttä, ja rivi mahtuu noin 350 px:iin asti. */
   @media (max-width: 719px) {
     .brand { gap: 16px; }
-    .names2 { flex-direction: column; align-items: flex-start; row-gap: calc(var(--lh) * 0.6); }
-    .names2 .foot { font-size: 22px; }
-    .foot .c { display: inline-block; width: calc(var(--lh) * 16 / 22); text-align: center; letter-spacing: 0; }
+    .names2 { --lh: 28px; column-gap: 18px; }
+    .names2 .foot { font-size: 13px; letter-spacing: 0.22em; }
   }
   .foot { margin: 0; font: 100 30px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
@@ -283,11 +282,8 @@
   @media (max-width: 479px) {
     .hw { padding: 10px 14px 14px 10px; border-radius: 34px 34px 0 0; }
     .brand { gap: 12px; }
-    .names2 { --lh: 24px; }
-    .names2 .foot { font-size: 17px; letter-spacing: 0.22em; }
-  }
-  @media (max-width: 379px) {
-    .names2 .foot { font-size: 13px; }
+    .names2 { --lh: 5.6vw; column-gap: 3.5vw; }
+    .names2 .foot { font-size: 2.85vw; letter-spacing: 0.2em; }
   }
 </style>
 </head>
@@ -372,7 +368,7 @@
     <span class="rec" aria-hidden="true"><span class="lever"></span><span class="ring"></span><span class="btn"></span></span>
     <div class="names2">
       <svg class="logo" viewBox="0 0 122 22" role="img" aria-label="VideoKoti" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0L4 0L4 11L8 17L12 11L12 0L16 0L16 12.5L9.67 22L6.33 22L0 12.5Z"/><path transform="translate(18.5 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/><path transform="translate(24.5 0)" d="M0 7A2 2 0 0 1 2 5L10 5L10 0L14 0L14 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(40.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 15.5L4 15.5L4 18L14 18L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 12L4 12Z"/><path transform="translate(56.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(72.5 0)" d="M0 0L4 0L4 9.5L10 0L15 0L7.6 11L15.5 22L10.5 22L4 12.8L4 22L0 22Z"/><path transform="translate(90 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(106 0)" d="M2 1.5L6 1.5L6 5L10 5L10 9L6 9L6 18L10 18L10 22L4 22A2 2 0 0 1 2 20L2 9L0 9L0 5L2 5Z"/><path transform="translate(118 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/></svg>
-      <p class="foot"><span class="c">©</span> TUSINASOFT 2026</p>
+      <p class="foot">© TUSINASOFT 2026</p>
     </div>
   </div>
   <div class="keys" id="keys" aria-label="Näppäimet" hidden>
