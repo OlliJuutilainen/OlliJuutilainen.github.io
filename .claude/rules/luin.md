@@ -898,20 +898,25 @@ lisäosan tietosuojasivu jää muodolliseksi.
   osoittautuu tarpeettomaksi, käyttäjä harkitsee sen poistoa). Pilotti, opas 4.3: kahvan kosketusvedossa (ei hiirellä) vedettävän pään rivi näkyy
   1,25-kertaisena rivin yläpuolella. Klooni tarvitsee alkuperäisen lasketut tyylit (`lupaKlooni()`); `#lupa` pysyy
   `pointer-events: none` eikä saa `.luin-ui`-luokkaa. Kahvan kohta luetaan otealueen läpi (`#kahvat.lapi`).
-- **Kaarikahva** (käyttäjän päätös, opas 4.3): ote on rivin keskikorkeudella kuten maalauksessa, ei rivin alla.
-  Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy yhtenäisenä (ei katkoviivaa). Nuppi mahtuu
-  sanaväliin (0,2 em); älä levennä sitä kysymättä.
+- **Kahvan pääty on hiusviiva** (käyttäjän päätös, opas 4.3): alleviivauksen päässä on suora pystyviiva sanavälin keskellä,
+  niin ohut että juuri erottuu; se ulottuu vähän alleviivauksen alle ja reilusti ylös muttei ylemmän rivin puolelle
+  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). Nivelornamentista ei ole päätetty: älä lisää sitä kysymättä. Ote on
+  pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
+  `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy
+  yhtenäisenä (ei katkoviivaa).
   **Alleviivaus on maalattu taustana, ei `text-decorationilla`**: natiivi alleviivaus pyöristyy
-  rivi riviltä eri tavoin, joten kahvan sauma ei osu viivaan millään kaavalla. Viiva on ankkuroitu merkin laatikon
-  alareunaan, ja kahvan jatke ja varsi ovat saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`); vain nuppi on SVG.
-  Viivan paksuus ja varren korkeus ovat kokonaisia laitepikseleitä, muuten varren pohja karkaa. Älä palauta
-  `text-decorationia` äläkä siirrä varsia pseudo-elementteihin (laatikko pyöristyy 1 px eri tavoin). Testi mittaa sauman. Eleen jälkeinen haamuklikkaus nielaistaan (`tila.niele`).
+  rivi riviltä eri tavoin, joten pääty ei osu viivaan millään kaavalla. Viiva on ankkuroitu merkin laatikon alareunaan, ja
+  pääty on saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`, `kahvaMerkki()`). Pystyviiva on **koko merkin levyisen**
+  liukuväritason viimeinen (alussa ensimmäinen) `--ali-vw`: erillinen reunaan ankkuroitu taso pyöristyy laitepikselin eri tavoin
+  kuin viiva ja jättää viivasta tyngän pystyviivan ohi, ja `border` pyöristyy vähintään CSS-pikseliksi. Paksuudet ja korkeudet
+  ovat kokonaisia laitepikseleitä. Päädyn alaylitys ei saa siirtää valikkoa (`alRect()` vähentää `--ali-ya`:n). Älä palauta
+  `text-decorationia` äläkä siirrä päätyä pseudo-elementteihin tai `#kahvat`iin. Testi mittaa päädyn kuvasta tiheyksillä 1 ja 2. Eleen jälkeinen haamuklikkaus nielaistaan (`tila.niele`).
 - **Verkko-osoite kokonaan tai ei ollenkaan** (käyttäjän päätös): osoitteeseen (`a.url`) osuva pala laajenee koko osoitteeksi
   (`osoitteetKokonaan()` valinnassa, maalauksessa, sanassa ja kahvan vedossa), ja törmäyksen rajaama reuna osoitteen sisällä jättää osoitteen
   pois (`osoitteetPois()`). Vanhoja osittaisia ei korjata. Testi `takaisinluku-testi.js`.
 - **Törmäys ja värit** (käyttäjän päätös): uusi alleviivaus pysähtyy vanhan rajaan, ei lomitu eikä yhdisty.
-  Vierekkäiset vuorottelevat ruostetta ja okraa (ketjun vanhin ruoste); muita värejä ei tarvita. Kahvat ovat aina
-  samaa väriä kuin viiva (`.kahva.okra`, `kahvaVari()`). Samoin okrat ovat kirjauksen kynä
+  Vierekkäiset vuorottelevat ruostetta ja okraa (ketjun vanhin ruoste); muita värejä ei tarvita. Kahvan pääty on aina
+  samaa väriä kuin viiva, koska se on saman merkin taustaa (`--ac`). Samoin okrat ovat kirjauksen kynä
   tekstissä (`.kirm.okra`), valikon poistoikonin viiva (`ikPoista()`) ja kirjausruudun kohdekatkelman viiva (`.ali-teksti.okra`).
 - **Alleviivauksen loppumerkit** (käyttäjän päätös, opas 4.3): lopetusmerkki vain kokonaiseen virkkeeseen, pilkku/kaksoispiste/puolipiste ei koskaan, valintaan jääneen avaajan sulkeva vastine heti sanan perässä mukaan. Säännöt ovat `valintaPaloiksi()`:ssa eikä naapuri vaikuta niihin; älä siirrä niitä törmäyskoodiin.
 - **Kummitus ja pito** (opas 4.3, `kummitusAskel()`):
