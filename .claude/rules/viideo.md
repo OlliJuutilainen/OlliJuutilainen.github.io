@@ -117,7 +117,9 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   (2 px:n pikselit).
 - **Testikuva** (kun video ei näy): CSS-ruudukko, väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`,
   harmaaporras, `VIDEO | KOTI` pikselikirjasimella, alalaidassa pinkki `#bb3860` ja violetti `#6047ff`. Koodikenttä,
-  haku ja virheet ovat sen mustassa keskikentässä. Testikuva saa venyttää ruutua alaspäin, jos teksti ei muuten mahdu.
+  haku ovat sen mustassa keskikentässä (musta ja valkoinen testikuvan päällä on perustila). **Virhe syrjäyttää
+  testikuvan kokonaan**: koko ruutu umpisininen valkoisin tekstein kuten nauhurin sininen ruutu (käyttäjän päätös: ei
+  sinistä testikuvan takana). Testikuva saa venyttää ruutua alaspäin, jos teksti ei muuten mahdu.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
   (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan kovareunaisiin
   ruudukkoviivoihin. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.

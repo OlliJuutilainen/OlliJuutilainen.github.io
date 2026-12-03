@@ -133,7 +133,10 @@
   .tk-name b > span { padding: 0.4em 0.6em 0.4em 0.7em; }
   .tk-name b > span + span { border-left: var(--bw) solid #f7f7f7; }
   .tk-msg { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 0.6em 0.9em; }
-  .tk-msg.err { background: var(--blue); }
+  /* Virhe syrjäyttää testikuvan kokonaan: koko ruutu umpisininen kuten nauhurin sininen ruutu ilman signaalia. */
+  .tk.err { background: var(--blue); }
+  .tk.err .tk-in { background: none; }
+  .tk.err .bars, .tk.err .tk-steps, .tk.err .tk-name, .tk.err .tk-low { display: none; }
   .tk-low { flex: none; height: 2.5cqw; display: flex; }
   .tk-low i { flex: 1; }
   .tk p { margin: 0; }
@@ -492,7 +495,7 @@
   }
 
   // tila: "form" (koodikenttä, valinnainen virhe), "load", "play" (toistovirhe) tai null (piiloon).
-  // Virheet näkyvät sähkönsinisellä.
+  // Virheessä koko ruutu on sähkönsininen.
   function osd(kind, code, value) {
     var on = !!kind;
     $("osd").hidden = !on;
@@ -502,6 +505,7 @@
     if (!video.paused) video.pause();
     vcr(null);
     var t = kind === "load" ? ["Haetaan…", ""] : code ? errText(code) : ["", ""];
+    $("osd").classList.toggle("err", !!code);
     $("tkm").classList.toggle("err", !!code);
     setText($("msg"), t[0]);
     $("msg").hidden = !t[0];
