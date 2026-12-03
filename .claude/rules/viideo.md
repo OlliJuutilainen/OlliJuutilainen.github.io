@@ -64,8 +64,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   merkkejä eikä säätimiä** (käyttäjän päätös): kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei
   tuplanapsautus ensin pysäytä), tuplanapsautus on koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa
   `webkitEnterFullscreen`), muu näppäimillä (alla). Kelausjanaa eikä laskuria ole. Seuraava pätkä alkaa
-  `ended`-tapahtumassa (KEICK•WALKin
-  ennakkovaihto on Android-kääreen takia, eikä VideoKodilla ole käärettä).
+  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on Android-kääreen takia, eikä VideoKodilla ole käärettä).
 - Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *⏩ FF* ja *⏪ REW* (1 s).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
 - Toistovirheen jälkeen lista haetaan uudelleen enintään kerran minuutissa ja toisto jatkuu samasta kohdasta. Muuten kuvaruutu
