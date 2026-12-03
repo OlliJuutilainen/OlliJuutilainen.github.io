@@ -60,10 +60,11 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 - `#koodi` avaa kansion, `#koodi/3` pätkän 3 (numerointi 1:stä koko listan yli; sama numero listassa, tietolaatikossa ja
   kuvaruudun yläpuolella). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
   (`viideo-koodi`), joten pelkkä `viideo/` avaa sen; tuntematon koodi poistaa sen, verkkovirhe ei. *⏏ Vaihda* unohtaa koodin.
-- Video soi `<video playsinline preload="metadata">`-elementissä ilman selaimen säätimiä. Omat säätimet kuvaruudun alla
-  paljaina pikselimerkkeinä: ▶/‖ toisto ja tauko, ⏪ ⏩ kelaus 10 s, ⏮ ⏭ edellinen ja seuraava pätkä, laskuri (kulunut
-  aika kuten kamerassa), ⛶ koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa `webkitEnterFullscreen`).
-  Kelausjanaa ei ole. Videon napsautus on toisto/tauko. Seuraava pätkä alkaa `ended`-tapahtumassa (KEICK•WALKin
+- Video soi `<video playsinline preload="metadata">`-elementissä ilman selaimen säätimiä. **Kuvaruudun alla ei ole
+  merkkejä eikä säätimiä** (käyttäjän päätös): kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei
+  tuplanapsautus ensin pysäytä), tuplanapsautus on koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa
+  `webkitEnterFullscreen`), muu näppäimillä (alla). Kelausjanaa eikä laskuria ole. Seuraava pätkä alkaa
+  `ended`-tapahtumassa (KEICK•WALKin
   ennakkovaihto on Android-kääreen takia, eikä VideoKodilla ole käärettä).
 - Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *⏩ FF* ja *⏪ REW* (1 s).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
@@ -104,17 +105,17 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä).
-- **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko, selitteet (soiva pätkä
-  kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ja säätimet ovat suoraan tällä pinnalla.
+- **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
+  kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
   reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
   varjoja eikä jakoviivoja.
 - **3 tietolaatikko**: musta, ilman kehystä.
-- **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös säätimet, ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
+- **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
   (isot kirjaimet, ÄÖÅ; muut tarkkeet perusmuotoonsa), joka on piirretty CSS:llä: merkki on yksi `u × u` -elementti ja
-  muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö ja säätimet 4 px, kapealla
+  muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö 4 px, kapealla
   3 px). **Tekstiin ei koskaan reunusta eikä varjoa** (käyttäjän sääntö); kuvaruutunäytön teksti on pelkkä valkoinen.
-  Säätimet ovat karkeita, eivät siroja: napit vähintään 56 × 48 px. Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
+  Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
   pikselikirjasimella ja lopussa umpinainen kohdistin. Varsinainen teksti on näkymättömänä ruudunlukijoille.
 - **Värit**: mustavalkoharmaa. Sähkönsininen `#1f3cff` valkoisella tekstillä vain virheisiin ja muihin poikkeuskohtiin
   (asetukset, varmistukset), ei perusnäkymään; siellä valinnan korostus on keltainen `#f2e205`. Ei oranssia.

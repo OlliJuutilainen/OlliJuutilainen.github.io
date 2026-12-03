@@ -106,17 +106,10 @@
   /* Kuvaruutunäyttö videon päällä: ▶ PLAY, ‖ PAUSE, ⏩ FF, ⏪ REW. Pelkkä valkoinen; tekstiin ei koskaan reunusta. */
   .vcr { position: absolute; left: 5%; top: 6%; --u: 4px; color: #fff; pointer-events: none; }
   @container (max-width: 360px) { .vcr { --u: 3px; } }
-  /* Säätimet ja laskuri isommalla pikselillä (4 px) kuin muu teksti: karkeita, eivät siroja. */
-  .ctl { display: flex; align-items: center; gap: 4px; margin-top: 8px; --u: 4px; }
-  .ib { flex: none; display: flex; align-items: center; justify-content: center; min-width: 56px; height: 48px; padding: 0 12px;
-    border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; }
-  .ib:hover, .ib:focus-visible { outline: none; background: var(--os-ink); color: var(--os); }
-  .ib:disabled { background: none; color: #858585; cursor: default; }
-  .time { flex: none; margin-left: auto; padding: 0 8px; }
+  /* Kuvaruudun alla ei säätimiä: napsautus on toisto/tauko, tuplanapsautus koko ruutu, muu näppäimillä. */
   #tv:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px; background: #000; color: #fff; }
   #tv:fullscreen .screen { flex: 1; aspect-ratio: auto; }
   #tv:fullscreen .now .chan, #tv:fullscreen .now .nd { color: #ababab; }
-  #tv:fullscreen .ib:hover, #tv:fullscreen .ib:focus-visible { background: #fff; color: #000; }
   #tv:-webkit-full-screen { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px; background: #000; color: #fff; }
   #tv:-webkit-full-screen .screen { flex: 1; aspect-ratio: auto; }
 
@@ -228,16 +221,9 @@
     .main.loaded .lista .box { position: absolute; inset: 0; }
     .main.loaded .lista .scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   }
-  @media (max-width: 559px) {
-    .ctl { --u: 3px; gap: 0; }
-    .ib { min-width: 40px; height: 38px; padding: 0 6px; }
-  }
   @media (max-width: 479px) {
     .wrap { padding: 16px 10px 0; }
     .aika .blk { padding: 8px; }
-  }
-  @media (max-width: 379px) {
-    #prev, #next { display: none; }
   }
 
   /* ---- 0: laitteisto (kameran runko) ---- */
@@ -318,15 +304,6 @@
             <div class="tk-low" aria-hidden="true"><i style="background:#bb3860"></i><i style="background:#6047ff"></i></div>
           </div>
         </div>
-      </div>
-      <div class="ctl" id="ctl" hidden>
-        <button class="ib" id="play" type="button" aria-label="Toista" data-px>▶</button>
-        <button class="ib" id="rew" type="button" title="Kelaa taakse 10 s" aria-label="Kelaa taakse 10 s" data-px>⏪</button>
-        <button class="ib" id="ff" type="button" title="Kelaa eteen 10 s" aria-label="Kelaa eteen 10 s" data-px>⏩</button>
-        <button class="ib" id="prev" type="button" title="Edellinen pätkä" aria-label="Edellinen pätkä" disabled data-px>⏮</button>
-        <button class="ib" id="next" type="button" title="Seuraava pätkä" aria-label="Seuraava pätkä" disabled data-px>⏭</button>
-        <span class="time" id="time" aria-label="Kohta"></span>
-        <button class="ib" id="full" type="button" title="Koko ruutu" aria-label="Koko ruutu" data-px>⛶</button>
       </div>
     </section>
 
@@ -505,7 +482,6 @@
     var on = !!kind;
     $("osd").hidden = !on;
     video.hidden = on;
-    $("ctl").hidden = on || !S.files.length;
     if (!on) return;
     if (!video.paused) video.pause();
     vcr(null);
@@ -596,7 +572,7 @@
     try { video.load(); } catch (e) {}
     document.title = "VideoKoti";
     $("main").classList.remove("loaded");
-    ["top", "aika", "lista", "keys", "ctl"].forEach(function (id) { $(id).hidden = true; });
+    ["top", "aika", "lista", "keys"].forEach(function (id) { $(id).hidden = true; });
     S.kk = -1;
     mark();
     vcr(null);
@@ -724,8 +700,6 @@
     $("now").hidden = !f;
     setText($("nowT"), f ? f.title : "");
     setText($("nowD"), f && S.dur[i] ? fmt(S.dur[i]) : "");
-    $("prev").disabled = !f || i <= 0;
-    $("next").disabled = !f || i >= S.files.length - 1;
     each("#clips .clip", function (li) {
       var on = +li.dataset.i === i;
       li.classList.toggle("cur", on);
@@ -733,7 +707,6 @@
     });
     each("#strip .tape", function (t) { t.classList.toggle("cur", +t.dataset.i === i); });
     cursor();
-    bar();
   }
 
   // Kohdistin: negatiivi aikajanalla ja listassa; tietolaatikko näyttää sen pätkän.
@@ -794,16 +767,6 @@
     box.hidden = false;
     if (ms) vcrTimer = setTimeout(function () { box.hidden = true; }, ms);
   }
-  // Laskuri kuten kamerassa: kulunut aika.
-  function bar() {
-    var ok = S.cur >= 0 && video.duration > 0 && isFinite(video.duration);
-    setText($("time"), ok ? fmt(video.currentTime) || "0:00" : "0:00");
-  }
-  function playIcon() {
-    var playing = !video.paused;
-    setText($("play"), playing ? "‖" : "▶");
-    $("play").setAttribute("aria-label", playing ? "Tauko" : "Toista");
-  }
   function playPause() {
     if (S.cur < 0) { select(0, true); return; }
     if (!$("osd").hidden) return;
@@ -814,7 +777,6 @@
     if (S.cur < 0 || !$("osd").hidden || !isFinite(video.duration)) return;
     video.currentTime = Math.max(0, Math.min(video.duration - 0.1, video.currentTime + d));
     vcr(d < 0 ? "rw" : "ff", 1000);
-    bar();
   }
   function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function fullScreen() {
@@ -828,10 +790,9 @@
     else if (video.webkitEnterFullscreen && !video.hidden) video.webkitEnterFullscreen();
   }
 
-  video.addEventListener("play", function () { wantPlay = true; playIcon(); vcr("play", 2000); info(); });
+  video.addEventListener("play", function () { wantPlay = true; vcr("play", 2000); info(); });
   video.addEventListener("pause", function () {
     wantPlay = false;
-    playIcon();
     info();
     if (video.paused && !video.ended && $("osd").hidden && video.getAttribute("src")) vcr("pause");
   });
@@ -839,11 +800,16 @@
     vcr(null);
     if (S.cur + 1 < S.files.length) select(S.cur + 1, true);
   });
-  ["timeupdate", "durationchange", "seeked", "emptied"].forEach(function (ev) { video.addEventListener(ev, bar); });
-  video.addEventListener("click", playPause);
+  // Napsautus on toisto/tauko, tuplanapsautus koko ruutu. Yksittäinen napsautus odottaa hetken, ettei tuplanapsautus
+  // ensin pysäytä ja käynnistä.
+  var clickTimer = 0;
+  video.addEventListener("click", function (e) {
+    clearTimeout(clickTimer);
+    if (e.detail > 1) { fullScreen(); return; }
+    clickTimer = setTimeout(playPause, 250);
+  });
   video.addEventListener("loadedmetadata", function () {
     if (S.cur >= 0 && video.duration > 0 && isFinite(video.duration) && !S.dur[S.cur]) setDur(S.cur, video.duration);
-    bar();
     if (resume) {
       var r = resume;
       resume = null;
@@ -852,10 +818,6 @@
     }
   });
 
-  $("play").addEventListener("click", playPause);
-  $("rew").addEventListener("click", function () { seek(-10); });
-  $("ff").addEventListener("click", function () { seek(10); });
-  $("full").addEventListener("click", fullScreen);
 
   // Toistovirhe: Dropboxin linkki on todennäköisesti vanhentunut. Lista haetaan uudelleen
   // (enintään kerran minuutissa) ja toisto jatkuu samasta kohdasta.
@@ -891,8 +853,6 @@
     video.src = S.files[S.cur].url;
   });
 
-  $("prev").addEventListener("click", function () { select(S.cur - 1, wantPlay || !video.paused); });
-  $("next").addEventListener("click", function () { select(S.cur + 1, wantPlay || !video.paused); });
 
   // ---- Kestot ---------------------------------------------------------------
 
@@ -1234,7 +1194,6 @@
 
   // ---- Alku -----------------------------------------------------------------
 
-  bar();
   var start = parseHash();
   if (start.code) open(start.code, start.n);
   else if (stored()) { S.code = stored(); setHash(-1); open(S.code, 0); }
