@@ -236,10 +236,10 @@
     gap: calc(var(--u) * 14) calc(var(--u) * 26); margin-top: 40px;
     padding: calc(var(--u) * 12) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 12);
     background: var(--hw); color: var(--hw-ink); border-radius: calc(var(--u) * 36) calc(var(--u) * 36) 0 0; }
-  /* Hiirellisellä näytöllä 1240–1360 px koko palkki pienenee näytön mukana, jotta ohje mahtuu riville vähintään 26 u:n
-     päähän TUSINASOFTista: rivi on 1 314 u + ohjeen oikea marginaali (25vw − 309 px), joten logo enintään
-     32 × (0,75 × leveys + 309) / 1 314 (tässä 1 % varaa). 1240 px: logo 29,9. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .hw { --lh: min(32px, calc(1.8082vw + 7.45px)); } }
+  /* Hiirellisellä näytöllä 1240–1325 px koko palkki pienenee näytön mukana, jotta ohje mahtuu riville vähintään 26 u:n
+     päähän TUSINASOFTista: rivi on 1 299 u + ohjeen oikea marginaali (25vw − 319 px), joten logo enintään
+     32 × (0,75 × leveys + 319) / 1 299 (tässä 1 % varaa). 1240 px: logo 30,5. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .hw { --lh: min(32px, calc(1.8291vw + 7.78px)); } }
   /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan lieriön pinnan alareuna (ei varjossa olevaa kylkeä
      eikä vivun nipukkaa): .rec-laatikko päättyy renkaan pinnan alareunaan (48 px), ja sen perusviiva on laatikon
      alareuna. */
@@ -263,10 +263,10 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  /* VideoKotin ja TUSINASOFTin väli 64 u (ensin 72; käyttäjä: TUSINASOFT karva vasemmalle). */
-  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 64); }
+  /* VideoKotin ja TUSINASOFTin väli 56 u (ensin 72; käyttäjä: TUSINASOFT kahdesti karva vasemmalle). */
+  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 56); }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #9d9d9d; }
-  /* Leveällä VideoKoti 32 px (1240–1360 px hiirellisellä 29,9–32), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
+  /* Leveällä VideoKoti 32 px (1240–1325 px hiirellisellä 30,5–32), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
      versaalikorkeus on sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = x-korkeus 17/22 logosta).
      Kapealla (alle 960 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
      matalammaksi), maltillinen logo ja TUSINASOFT pienenä; puhelimessa TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
@@ -283,6 +283,8 @@
     .names2 .foot { font-size: clamp(8px, calc(7.8vw - 19.7px), 14px); letter-spacing: 0.16em; }
   }
   .foot { margin: 0; font: 100 calc(var(--lh) * 1.08125)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
+  /* ©:n ja TUSINASOFTin väli karvan kapeampi kuin sanaväli (käyttäjä): 0,2 em pois (34,6 px:llä musteväli 35 → 28). */
+  .foot .cr { margin-right: -0.2em; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
      Pystysuunnassa ohje on palkin keskellä: selitteiden versaalin yläreunan etäisyys palkin yläreunasta on sama kuin
      näppäinlaatikoiden alareunan etäisyys palkin alareunasta (käyttäjän päätös). Ohjeen näkyvä korkeus on 1,733 × --k
@@ -291,11 +293,11 @@
      24,73 u, väli 19,37 u, laatikot 37,5–62,23 u (alareuna 2,2 u tekstien perusviivan alla). Kokeiltu myös 27,3 u
      (venytetty, väli 17,15) ja 22,16 u (alareuna perusviivalla, väli 21,6). Ohjeen laatikko alkaa REC-renkaan
      yläreunasta (12 u) ja päättyy 62,23 u:hun; negatiivinen alamarginaali pitää palkin korkeuden ennallaan.
-     Vaakasuunnassa oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä 20 px oikealle
-     (sisältö enintään 1140 px keskellä; käyttäjä: ensin keskemmäs, sitten hiukan ja vielä kahdesti karva oikealle). Kapeammalla
+     Vaakasuunnassa oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä 30 px oikealle
+     (sisältö enintään 1140 px keskellä; käyttäjä: ensin keskemmäs, sitten hiukan ja vielä kolmesti karva oikealle). Kapeammalla
      kuin 1240 px, missä ohje ei mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
   .keys { --k: calc(var(--u) * 24.73); display: none; align-self: flex-start; min-height: calc(var(--u) * 50.23);
-    margin: 0 max(0px, calc(25vw - 309px)) calc(var(--u) * -2.23) auto; flex-wrap: wrap;
+    margin: 0 max(0px, calc(25vw - 319px)) calc(var(--u) * -2.23) auto; flex-wrap: wrap;
     align-items: flex-end; align-content: flex-end; gap: calc(var(--u) * 12) calc(var(--u) * 20); min-width: 0; }
   @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
   /* Ohje harmaampana kuin logo (#9d9d9d), toissijaisena painatuksena (käyttäjä: harmaanna hiukan ohjeita, kolmesti;
@@ -395,7 +397,7 @@
     <span class="rec" aria-hidden="true"><span class="lever"></span><span class="ring"></span><span class="btn"></span></span>
     <div class="names2">
       <svg class="logo" viewBox="0 0 122 22" role="img" aria-label="VideoKoti" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0L4 0L4 11L8 17L12 11L12 0L16 0L16 12.5L9.67 22L6.33 22L0 12.5Z"/><path transform="translate(18.5 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/><path transform="translate(24.5 0)" d="M0 7A2 2 0 0 1 2 5L10 5L10 0L14 0L14 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(40.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 15.5L4 15.5L4 18L14 18L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 12L4 12Z"/><path transform="translate(56.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(72.5 0)" d="M0 0L4 0L4 9.5L10 0L15 0L7.6 11L15.5 22L10.5 22L4 12.8L4 22L0 22Z"/><path transform="translate(90 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(106 0)" d="M2 1.5L6 1.5L6 5L10 5L10 9L6 9L6 18L10 18L10 22L4 22A2 2 0 0 1 2 20L2 9L0 9L0 5L2 5Z"/><path transform="translate(118 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/></svg>
-      <p class="foot">© TUSINASOFT 2026</p>
+      <p class="foot"><span class="cr">©</span> TUSINASOFT 2026</p>
     </div>
   </div>
   <div class="keys" id="keys" aria-label="Näppäimet" hidden>
