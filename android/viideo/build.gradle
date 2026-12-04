@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+// VideoKoti Android TV:lle: viideo/?tv ladataan verkosta WebView-näkymään, joten sivu päivittyy itsestään ja APK
+// päivitetään vain, kun kääre muuttuu. Valmis APK on viideo/videokoti.apk (ks. android/README.md).
+// Ei riippuvuuksia: tavallinen Activity ja järjestelmän WebView.
+
+android {
+    namespace 'fi.tusinasaa.viideo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'fi.tusinasaa.viideo'
+        // Android 7; Epsonin projektorien Android TV -tikku (ELPAP12) on Android 9.
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Kaikki versiot (Macin debug-rakennus, julkinen APK) allekirjoitetaan samalla avaimella, jotta ne asentuvat
+    // toistensa päälle eikä koodi katoa: se on WebView:n localStoragessa, ja poisto–asennus tyhjentäisi sen. Avain on
+    // repossa tarkoituksella kuten soittimessa ja Luinissa; se ei suojaa mitään salaista. Älä vaihda sitä.
+    signingConfigs {
+        julkinen {
+            storeFile file('julkinen.jks')
+            storePassword 'videokoti'
+            keyAlias 'videokoti'
+            keyPassword 'videokoti'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.julkinen
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.julkinen
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

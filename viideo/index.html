@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // TV-tila (viideo/?tv, Android TV -sovellus avaa sivun näin): kaukosäätimelle tehty 960 × 540 -näkymä. Viewport
+  // 960 px:n levyiseksi, jotta televisio skaalaa sen koko ruudulle näytön tiheydestä riippumatta.
+  if (/[?&]tv(?:[=&]|$)/.test(location.search)) {
+    document.documentElement.className += " tv";
+    document.querySelector('meta[name="viewport"]').setAttribute("content", "width=960");
+  }
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#b3b3b3">
@@ -314,6 +322,65 @@
   .ar.r { border-width: var(--a) 0 var(--a) var(--b); border-left-color: currentColor; }
   .ar.u { border-width: 0 var(--a) var(--b); border-bottom-color: currentColor; }
   .ar.d { border-width: var(--b) var(--a) 0; border-top-color: currentColor; }
+  /* TV-ohje on vain TV-tilassa (alla). */
+  .keys.tvk { display: none; }
+
+  /* ---- TV-tila (?tv): kaukosäädin, 960 × 540 ----------------------------------------------------------------------
+     Android TV -sovellus avaa sivun osoitteella viideo/?tv. Sivu on yksi 960 × 540 px:n ruutu ilman vieritystä
+     (televisio skaalaa viewportin 960 px:iin; muualla body skaalataan zoomilla). Mitat eivät riipu ikkunan
+     leveydestä, joten työpöydän leveysrajat kumotaan tässä. Vasemmalla kuvaruutu, oikealla tietolaatikko ja lista,
+     alla aikajana koko leveydeltä, alimpana kameran runko kaukosäätimen ohjeineen (yksikkö 0,75 px). */
+  html.tv { height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
+  html.tv body { flex: none; width: 960px; height: 540px; min-height: 0; overflow: hidden; }
+  html.tv ::-webkit-scrollbar { width: 0; height: 0; }
+  html.tv .wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; max-width: none; padding: 16px 24px 12px; }
+  html.tv .top { flex: none; align-items: center; margin: 0 0 10px; }
+  html.tv .top .names { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 16px; }
+  html.tv .top h1 { --u: 3px; }
+  html.tv .top .sub { margin: 0; }
+  html.tv .tbb:focus { outline: none; background: var(--os-ink); color: var(--os); }
+  html.tv .lbl { min-height: 20px; margin: 0 0 4px; }
+  /* Soiva pätkä kuvaruudun yläpuolella yhdellä rivillä, ettei kuvaruutu siirry (pitkä otsikko katkeaa sanan kohdalta). */
+  html.tv .now { flex-wrap: nowrap; height: 20px; overflow: hidden; }
+  html.tv .now .nt { max-height: 14px; overflow: hidden; }
+  html.tv .main { flex: 1 1 auto; min-height: 0; }
+  html.tv .main:not(.loaded) { grid-template-areas: "tv"; gap: 0; align-content: center; }
+  html.tv .main:not(.loaded) .tvsec { width: 576px; max-width: none; }
+  html.tv .main.loaded { grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "tv lista" "aika aika"; gap: 12px 16px; align-items: stretch; }
+  html.tv .main.loaded.noaika { grid-template-columns: 526px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "tv lista"; }
+  /* Lista vierii itse, ja kohdistimen rivi pidetään näkyvissä (listInView). */
+  html.tv .main.loaded .lista { position: relative; align-self: stretch; min-height: 0; }
+  html.tv .main.loaded .lista .box { position: absolute; inset: 0; }
+  html.tv .lista .scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  html.tv .grp { padding: 12px 12px 4px 32px; }
+  html.tv .pick { padding: 6px 8px; }
+  /* Tietolaatikko on TV:ssä listan yläpuolella (siirretään sinne käynnistyksessä), vakiokorkeana: otsikko yhdellä rivillä. */
+  html.tv .info { flex: none; height: 64px; min-height: 0; padding: 8px 12px; overflow: hidden; }
+  html.tv .info b { --u: 3px; max-height: 21px; overflow: hidden; }
+  html.tv .info .n { flex: none; }
+  html.tv .info .m { max-height: 14px; overflow: hidden; }
+  html.tv .aika .blk { padding: 6px 8px; }
+  html.tv .strip { padding: 8px 0 0; scrollbar-width: none; }
+  html.tv .pile { margin: 0 5px 4px; }
+  html.tv .tick { margin: 2px 0 0; }
+  html.tv button.tick:focus { outline: none; background: var(--ink); color: #000; }
+  html.tv .cap { margin: 0 0 0 auto; color: var(--os-muted); }
+  /* Ei latauksia eikä erillisiä nappeja: OK katsoo, takaisin palaa vuosiin. */
+  html.tv #infoPlay, html.tv #all, html.tv #allnote, html.tv .dl, html.tv #zoomOut, html.tv #yPrev, html.tv #yNext { display: none !important; }
+  /* Koko ruutu ilman Fullscreen API:a: sovelluksen ikkuna on jo koko näyttö. Kuten #tv:fullscreen. */
+  html.tv #tv.full { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; padding: 8px; background: #000; color: #fff; }
+  html.tv #tv.full .screen { flex: 1; aspect-ratio: auto; }
+  html.tv #tv.full .now .chan, html.tv #tv.full .now .nd { color: #ababab; }
+  /* Kaukosäätimen ohje koko ruudulla: kuvaruutunäytön tapaan vasemmassa alakulmassa. */
+  .vhint { position: absolute; left: 5%; bottom: 6%; --u: 2px; color: #fff; pointer-events: none; }
+  html.tv .hw { --lh: 24px; margin-top: 0; padding: calc(var(--u) * 12) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 12); }
+  html.tv .brand { gap: calc(var(--u) * 30); height: calc(var(--u) * 48); }
+  html.tv .names2 { --lh: 24px; column-gap: calc(var(--u) * 56); }
+  html.tv .names2 .foot { font-size: calc(var(--lh) * 1.08125); letter-spacing: 0.3em; }
+  html.tv #keys { display: none !important; }
+  html.tv .keys.tvk { display: flex; margin: 0 4px calc(var(--u) * -2.23) auto; }
 </style>
 </head>
 <body>
@@ -332,6 +399,7 @@
       <div class="screen" id="screen">
         <video id="video" playsinline preload="metadata" hidden></video>
         <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
+        <div class="vhint" id="vhint" aria-hidden="true" hidden></div>
         <div class="tk" id="osd">
           <div class="tk-in">
             <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -407,6 +475,11 @@
     <div class="kg"><span class="kl">KELAA</span><span class="kc"><b>R</b><b>F</b></span></div>
     <div class="kg"><span class="kl">KOKO RUUTU</span><span class="kc"><b>K</b></span></div>
   </div>
+  <div class="keys tvk" id="tvkeys" aria-label="Kaukosäädin">
+    <div class="kg"><span class="kl">VALITSE</span><span class="kc"><span class="sr">◀ ▲ ▼ ▶</span><i class="ar l"></i><i class="ar u"></i><i class="ar d"></i><i class="ar r"></i></span></div>
+    <div class="kg"><span class="kl">KATSO</span><span class="kc"><b>OK</b></span></div>
+    <div class="kg"><span class="kl">TAKAISIN</span><span class="kc"><b>ESC</b></span></div>
+  </div>
 </footer>
 
 <script>
@@ -421,12 +494,16 @@
   var RETRY_GAP = 60 * 1000;          // toistovirheen jälkeen lista haetaan enintään kerran minuutissa
   var LINK_AGE = 3.5 * 3600 * 1000;   // Dropboxin linkit vanhenevat neljässä tunnissa
   var PROBES = 4;                     // kestoja luetaan enintään neljästä tiedostosta kerrallaan
-  var ROWS = 4, TW = 36, TG = 4;      // aikajanan kasettipino: rivit, kasetin leveys, väli
+  var TV = document.documentElement.classList.contains("tv"); // TV-tila (?tv): kaukosäädin, ks. tyylit
+  var ROWS = TV ? 2 : 4, TW = 36, TG = 4; // aikajanan kasettipino: rivit (TV:ssä matalampi), kasetin leveys, väli
 
   var $ = function (id) { return document.getElementById(id); };
   var video = $("video");
   // cur = soiva tai valittu pätkä, kk = kohdistin (kaukosäätimen nuolet tai hiiri).
-  var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0 };
+  // TV-tilassa full = koko ruutu ilman Fullscreen API:a, away = kohdistin vuosiluvussa tai Vaihda-napissa,
+  // back = Vaihda-napin jälkeen edellinen koodi (takaisin palaa siihen).
+  var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0,
+    full: false, away: null, back: "", backN: 0 };
   var wantPlay = false, resume = null, lastPointer = "mouse", viaPointer = false;
 
   // ---- Pikselikirjasin --------------------------------------------------------
@@ -441,7 +518,7 @@
     "9": "ehhf12c", ":": "0cc0cc0", ".": "00000cc", ",": "0000c48", "-": "000v000", "/": "01248g0", "·": "000cc00",
     "'": "c480000", "?": "eh12404", "!": "4444404", "(": "2488842", ")": "8422248", "+": "044v440", ";": "0cc0c48",
     "=": "00v0v00", "&": "cik8lid", "_": "000000v", "\"": "aa00000", "*": "04lel40", "#": "aavavaa", "…": "00000l0",
-    "↓": "444le40", "‹": "0248420", "›": "0842480", "█": "vvvvvvv", "▶": "gosusog", "◀": "137f731", "‖": "rrrrrrr",
+    "↓": "444le40", "▲": "7:00,08,1c,3e,7f,00,00", "▼": "7:00,7f,3e,1c,08,00,00", "‹": "0248420", "›": "0842480", "█": "vvvvvvv", "▶": "gosusog", "◀": "137f731", "‖": "rrrrrrr",
     "⏏": "04ev0v0", "⏩": "8:88,cc,ee,ff,ee,cc,88", "⏪": "8:11,33,77,ff,77,33,11", "⏮": "6:21,23,27,2f,27,23,21",
     "⏭": "6:21,31,39,3d,39,31,21", "⛶": "7:63,41,00,00,00,41,63"
   };
@@ -538,6 +615,7 @@
     if (!on) return;
     if (!video.paused) video.pause();
     vcr(null);
+    hint(0);
     var t = kind === "load" ? ["Haetaan…", ""] : code ? errText(code) : ["", ""];
     $("osd").classList.toggle("err", !!code);
     $("tkm").classList.toggle("err", !!code);
@@ -548,9 +626,12 @@
     $("form").hidden = kind !== "form";
     $("hint").hidden = kind !== "form" || !!code;
     $("retryRow").hidden = kind !== "play";
+    // TV: Vaihda-napista tultaessa takaisin palaa edelliseen kansioon; toistovirheessä OK yrittää uudelleen.
+    if (TV && kind === "form" && !code && S.back) { setText($("more"), "Esc palaa edelliseen kansioon."); $("more").hidden = false; }
+    if (TV && kind === "play") $("retry").focus();
     if (kind === "form") {
       if (value != null) $("code").value = value;
-      if (window.matchMedia && matchMedia("(pointer: fine)").matches) $("code").focus();
+      if (TV || (window.matchMedia && matchMedia("(pointer: fine)").matches)) $("code").focus();
       mirror();
     }
   }
@@ -600,6 +681,7 @@
     fetchList(code).then(function (d) {
       if (S.code !== code) return;
       store(code);
+      S.back = "";
       S.dur = [];
       S.zoom = 0;
       setData(d);
@@ -620,7 +702,8 @@
 
   // Ilman koodia: vain kuvaruutu koodikenttineen.
   function showEmpty() {
-    S.data = null; S.files = []; S.cur = -1;
+    S.data = null; S.files = []; S.cur = -1; S.away = null;
+    if (S.full) setFull(false);
     video.removeAttribute("src");
     try { video.load(); } catch (e) {}
     document.title = "VideoKoti";
@@ -763,34 +846,49 @@
   }
 
   // Kohdistin: negatiivi aikajanalla ja listassa; tietolaatikko näyttää sen pätkän.
+  // TV-tilassa kohdistin voi olla myös vuosiluvussa tai Vaihda-napissa (S.away); silloin pätkät eivät ole negatiivina,
+  // ja listan kohdistinrivi pidetään näkyvissä.
   function cursor() {
-    var k = S.kk >= 0 ? S.kk : S.cur;
+    var k = S.kk >= 0 ? S.kk : S.cur, off = TV && !!S.away;
     each("#strip .tape", function (t) {
       var on = +t.dataset.i === k;
-      t.classList.toggle("kk", on);
+      t.classList.toggle("kk", on && !off);
       t.tabIndex = on ? 0 : -1;
     });
-    each("#clips .clip", function (li) { li.classList.toggle("kk", +li.dataset.i === S.kk); });
+    var kl = TV ? k : S.kk;
+    each("#clips .clip", function (li) { li.classList.toggle("kk", !off && +li.dataset.i === kl); });
+    if (TV && !off) listInView(k);
     info();
   }
   function setCursor(i, focusIt) {
     if (i < 0 || i >= S.files.length) return;
     S.kk = i;
+    S.away = null;
     cursor();
     if (!focusIt) return;
     var t = $("aika").hidden ? null : $("strip").querySelector('.tape[data-i="' + i + '"]');
     var target = t || $("clips").querySelector('.pick[data-i="' + i + '"]');
     if (!target) return;
     try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    // Kasetin offsetParent on nauha itse (position: relative), joten offsetLeft on suoraan sen sisällä.
     if (t) {
-      var s = $("strip"), x = t.offsetLeft - s.offsetLeft;
+      var s = $("strip"), x = t.offsetLeft;
       if (x < s.scrollLeft + 8) s.scrollLeft = x - 8;
       else if (x + t.offsetWidth > s.scrollLeft + s.clientWidth - 8) s.scrollLeft = x + t.offsetWidth - s.clientWidth + 8;
     }
+    if (TV) return; // TV-sivu ei vieri: lista vierii itse (listInView)
     var r = (t || target).getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) (t || target).scrollIntoView({ block: "nearest" });
   }
+  // TV: listan kohdistinrivi listan keskelle listan omalla vierityksellä (selain rajaa alun ja lopun).
+  function listInView(i) {
+    var li = $("clips").querySelector('.clip[data-i="' + i + '"]'), sc = li ? li.offsetParent : null;
+    if (!sc || !sc.classList.contains("scroll")) return;
+    sc.scrollTop = Math.max(0, Math.round(li.offsetTop + li.offsetHeight / 2 - sc.clientHeight / 2));
+  }
   function info() {
+    if (TV && S.away) { awayInfo(); return; }
+    $("infoN").hidden = false;
     var i = S.kk >= 0 ? S.kk : S.cur, f = S.files[i], meta = [];
     setText($("infoN"), f ? pad(i) : "");
     setText($("infoT"), f ? f.title : "");
@@ -800,7 +898,30 @@
     setText($("infoM"), meta.join(" · "));
     $("infoPlay").disabled = !f;
   }
-  function playFrom(i) { select(i, true); showTv(); }
+  // TV: katsominen on koko ruudulla; takaisin palaa selaukseen toiston jatkuessa pienessä kuvaruudussa.
+  function playFrom(i) { select(i, true); if (TV) setFull(true); else showTv(); }
+
+  // TV: kohdistin vuosiluvussa (OK avaa kuukaudet) tai Vaihda-napissa; tietolaatikko kertoo, mitä OK tekee.
+  function awayInfo() {
+    var a = S.away, y = a && a.dataset ? +a.dataset.y : 0;
+    $("infoN").hidden = !!y;
+    if (y) {
+      var n = S.files.filter(function (f) { return f.y === y; }).length;
+      setText($("infoN"), "");
+      setText($("infoT"), String(y));
+      setText($("infoM"), n + (n === 1 ? " pätkä" : " pätkää") + " · OK: kuukaudet");
+    } else {
+      setText($("infoN"), "⏏");
+      setText($("infoT"), "Vaihda");
+      setText($("infoM"), "OK: toinen koodi");
+    }
+  }
+  function away(e) {
+    S.away = e;
+    try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); }
+    cursor();
+  }
+  function backToClip() { setCursor(S.kk >= 0 ? S.kk : Math.max(0, S.cur), true); }
 
   // Kuvaruutu näkyviin, kun pätkä valitaan sen alapuolelta (kapea näkymä).
   function showTv() {
@@ -831,8 +952,42 @@
     video.currentTime = Math.max(0, Math.min(video.duration - 0.1, video.currentTime + d));
     vcr(d < 0 ? "rw" : "ff", 1000);
   }
-  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function isFull() { return S.full || !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  // TV: koko ruutu tyyleillä (#tv.full). Kohdistin pois napeista, ettei OK paina niitä; takaisin palattaessa
+  // kohdistin on soivassa pätkässä.
+  function setFull(on) {
+    S.full = on;
+    $("tv").classList.toggle("full", on);
+    if (on) {
+      var a = document.activeElement;
+      if (a && a !== document.body && a.blur) a.blur();
+      hint(4000);
+    } else {
+      hint(0);
+      if (S.files.length) backToClip();
+    }
+  }
+  // TV: kaukosäätimen ohje koko ruudulla: hetken (ms), tauon ajan ("pause") tai piiloon (0).
+  var hintTimer = 0;
+  function hint(ms) {
+    var box = $("vhint");
+    if (!TV) return;
+    if (ms === "pause") {
+      if (!S.full || !$("osd").hidden) return;
+    } else {
+      clearTimeout(hintTimer);
+      hintTimer = 0;
+      if (!ms) { box.hidden = true; return; }
+      hintTimer = setTimeout(function () {
+        hintTimer = 0;
+        if (!(S.full && video.paused && $("osd").hidden)) box.hidden = true;
+      }, ms);
+    }
+    setText(box, "◀ ▶ kelaa · ▲ ▼ pätkä · OK tauko/toisto · Esc takaisin");
+    box.hidden = false;
+  }
   function fullScreen() {
+    if (TV) { setFull(!S.full); return; }
     if (isFull()) {
       var x = document.exitFullscreen || document.webkitExitFullscreen;
       if (x) { var q = x.call(document); if (q && q.catch) q.catch(function () {}); }
@@ -843,11 +998,16 @@
     else if (video.webkitEnterFullscreen && !video.hidden) video.webkitEnterFullscreen();
   }
 
-  video.addEventListener("play", function () { wantPlay = true; vcr("play", 2000); info(); });
+  video.addEventListener("play", function () {
+    wantPlay = true;
+    vcr("play", 2000);
+    if (TV && !hintTimer) $("vhint").hidden = true;
+    info();
+  });
   video.addEventListener("pause", function () {
     wantPlay = false;
     info();
-    if (video.paused && !video.ended && $("osd").hidden && video.getAttribute("src")) vcr("pause");
+    if (video.paused && !video.ended && $("osd").hidden && video.getAttribute("src")) { vcr("pause"); hint("pause"); }
   });
   video.addEventListener("ended", function () {
     vcr(null);
@@ -1083,6 +1243,8 @@
   function renderTimeline() {
     var ys = years(), strip = $("strip");
     $("aika").hidden = !ys.length;
+    $("main").classList.toggle("noaika", !ys.length);
+    if (S.away && S.away !== $("eject")) S.away = null; // vuosiluku piirretään uudelleen
     strip.textContent = "";
     if (!ys.length) return;
     if (S.zoom && ys.indexOf(S.zoom) < 0) S.zoom = 0;
@@ -1117,14 +1279,21 @@
       var undated = S.files.filter(function (f) { return !f.y; });
       if (undated.length) strip.appendChild(column("?", count(undated), { q: true, title: "Vuosi ei tiedossa" }));
     }
-    strip.style.setProperty("--rows", Math.max(1, Math.min(ROWS, most)));
+    // TV: aina saman korkuinen, jotta kuvaruudun koko ei vaihtele.
+    strip.style.setProperty("--rows", TV ? ROWS : Math.max(1, Math.min(ROWS, most)));
     caption();
-    info();
+    if (TV) cursor(); else info();
     var at = strip.querySelector(".tape.kk") || strip.querySelector(".tape.cur");
-    strip.scrollLeft = at ? Math.max(0, at.offsetLeft - strip.offsetLeft + TW / 2 - strip.clientWidth / 2) : 0;
+    strip.scrollLeft = at ? Math.max(0, at.offsetLeft + TW / 2 - strip.clientWidth / 2) : 0;
   }
 
-  function caption() { $("cap").hidden = !!S.zoom || !zoomable(); }
+  // TV: ohje aikajanan selitteen rivillä (siirretty sinne käynnistyksessä).
+  function caption() {
+    if (!TV) { $("cap").hidden = !!S.zoom || !zoomable(); return; }
+    var t = S.zoom ? "Esc: kaikki vuodet" : zoomable() ? "Vuoden kuukaudet: ▼ ja OK" : "";
+    setText($("cap"), t);
+    $("cap").hidden = !t;
+  }
 
   // Hiiri: osoittaminen siirtää kohdistimen, napsautus soittaa. Kosketus: ensimmäinen napautus siirtää
   // kohdistimen (tietolaatikko näyttää pätkän), toinen napautus samaan kasettiin tai Katso soittaa.
@@ -1139,7 +1308,13 @@
       return;
     }
     var y = e.target.closest ? e.target.closest("button.tick") : null;
-    if (y) { S.zoom = +y.dataset.y; renderTimeline(); }
+    if (y) {
+      S.zoom = +y.dataset.y;
+      renderTimeline();
+      // TV: kohdistin vuoden ensimmäiseen pätkään.
+      var first = TV ? $("strip").querySelector(".tape") : null;
+      if (first) setCursor(+first.dataset.i, true);
+    }
   });
   $("strip").addEventListener("pointerover", function (e) {
     if (e.pointerType !== "mouse") return;
@@ -1167,22 +1342,28 @@
   // pätkän, P ja välilyönti toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla ◀▶ kelaa ja
   // ▲▼ vaihtaa pätkää. Kirjoituskentässä näppäimet toimivat tavallisesti.
 
+  // Lähin kohde suuntaan dir; poikkeama sivulle painaa nelinkertaisesti.
+  function nearest(from, list, dir) {
+    var a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = Infinity;
+    list.forEach(function (t) {
+      if (t === from) return;
+      var r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - ax, dy = r.top + r.height / 2 - ay, sc;
+      if (dir === "r" && dx > 4) sc = dx + 4 * Math.abs(dy);
+      else if (dir === "l" && dx < -4) sc = -dx + 4 * Math.abs(dy);
+      else if (dir === "d" && dy > 4) sc = dy + 4 * Math.abs(dx);
+      else if (dir === "u" && dy < -4) sc = -dy + 4 * Math.abs(dx);
+      else return;
+      if (sc < bs) { bs = sc; best = t; }
+    });
+    return best;
+  }
+
   function moveCursor(dir) {
     var strip = $("strip"), tapes = $("aika").hidden ? [] : Array.prototype.slice.call(strip.querySelectorAll(".tape"));
     if (tapes.length) {
       var from = strip.querySelector(".tape.kk") || strip.querySelector(".tape.cur");
       if (!from) { setCursor(+tapes[0].dataset.i, true); return; }
-      var a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = Infinity;
-      tapes.forEach(function (t) {
-        if (t === from) return;
-        var r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - ax, dy = r.top + r.height / 2 - ay, sc;
-        if (dir === "r" && dx > 4) sc = dx + 4 * Math.abs(dy);
-        else if (dir === "l" && dx < -4) sc = -dx + 4 * Math.abs(dy);
-        else if (dir === "d" && dy > 4) sc = dy + 4 * Math.abs(dx);
-        else if (dir === "u" && dy < -4) sc = -dy + 4 * Math.abs(dx);
-        else return;
-        if (sc < bs) { bs = sc; best = t; }
-      });
+      var best = nearest(from, tapes, dir);
       if (best) setCursor(+best.dataset.i, true);
       return;
     }
@@ -1191,10 +1372,118 @@
     setCursor(i, true);
   }
 
+  // ---- TV-tila: kaukosäädin ---------------------------------------------------
+  // Nuolet, OK (Enter) ja takaisin (Esc; sovellus muuntaa takaisin-painikkeen siksi). Selauksessa kohdistin kulkee
+  // kaseteissa, vuosiluvuissa (OK avaa kuukaudet) ja ylimpänä Vaihda-napissa; kuukausinäkymän reunasta ◀▶ jatkaa
+  // edelliseen tai seuraavaan vuoteen. OK katsoo pätkän koko ruudulla. Koko ruudulla ◀▶ kelaa, ▲▼ vaihtaa pätkää,
+  // OK on toisto ja tauko. Mediapainikkeet (sovellus välittää ne näppäiminä) toimivat aina, kun pätkiä on.
+
+  function tvMove(dir) {
+    var a = document.activeElement, ej = $("eject"), strip = $("strip");
+    if (S.away && a !== S.away) { S.away = null; cursor(); }
+    if (a === ej) { if (dir === "d" || dir === "l") backToClip(); return; }
+    var k = S.kk >= 0 ? S.kk : Math.max(0, S.cur);
+    if ($("aika").hidden) {
+      var i = k + (dir === "u" || dir === "l" ? -1 : 1);
+      if (i < 0) away(ej);
+      else setCursor(Math.min(i, S.files.length - 1), true);
+      return;
+    }
+    var list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick"));
+    var from = list.indexOf(a) >= 0 ? a : strip.querySelector('.tape[data-i="' + k + '"]') || strip.querySelector(".tape");
+    if (!from) return;
+    var best = nearest(from, list, dir);
+    if (best) {
+      if (best.classList.contains("tape")) setCursor(+best.dataset.i, true);
+      else away(best);
+      return;
+    }
+    if (S.zoom && (dir === "l" || dir === "r")) {
+      var ys = years(), y = ys[ys.indexOf(S.zoom) + (dir === "r" ? 1 : -1)];
+      if (!y) return;
+      S.zoom = y;
+      renderTimeline();
+      var tapes = strip.querySelectorAll(".tape"), t = tapes[dir === "r" ? 0 : tapes.length - 1];
+      if (t) setCursor(+t.dataset.i, true);
+    } else if (dir === "u") away(ej);
+  }
+
+  function tvBack() {
+    if (S.full) { setFull(false); return true; }
+    if (!$("form").hidden && S.back) {
+      var c = S.back;
+      S.back = "";
+      S.code = c;
+      setHash(-1);
+      open(c, S.backN);
+      return true;
+    }
+    if (!S.files.length) return false;
+    if (S.zoom) { S.zoom = 0; renderTimeline(); backToClip(); return true; }
+    if (S.away) { backToClip(); return true; }
+    return false;
+  }
+
+  function media(k) {
+    if (!S.files.length) return false;
+    var playing = wantPlay || !video.paused;
+    if (k === "MediaPlayPause") playPause();
+    else if (k === "MediaPlay") { if (video.paused) playPause(); }
+    else if (k === "MediaPause" || k === "MediaStop") { if (!video.paused) video.pause(); }
+    else if (k === "MediaFastForward") seek(10);
+    else if (k === "MediaRewind") seek(-10);
+    else if (k === "MediaTrackNext" || k === "ChannelUp") select(S.cur + 1, playing);
+    else if (k === "MediaTrackPrevious" || k === "ChannelDown") select(S.cur - 1, playing);
+    else return false;
+    return true;
+  }
+
+  // Palauttaa true, jos näppäin käsiteltiin.
+  function tvKey(e) {
+    var k = e.key, t = e.target, tag = t && t.tagName ? t.tagName : "";
+    var dir = { ArrowLeft: "l", ArrowRight: "r", ArrowUp: "u", ArrowDown: "d" }[k];
+    if (k === "Escape" || k === "GoBack" || k === "BrowserBack") return tvBack();
+    if (k === "Enter" && !$("retryRow").hidden) { $("retry").click(); return true; }
+    if (!$("form").hidden) {
+      // Koodilomake: ▲◀ kenttään, ▼▶ OK-nappiin. Kentässä muut näppäimet kirjoittavat.
+      if (!dir) return false;
+      var f = dir === "u" || dir === "l" ? $("code") : $("form").querySelector("button");
+      if (t !== f) f.focus();
+      return true;
+    }
+    if (tag === "INPUT" || tag === "TEXTAREA" || !S.files.length) return false;
+    if (S.full) {
+      if (dir === "l" || dir === "r") seek(dir === "l" ? -10 : 10);
+      else if (dir) select(S.cur + (dir === "u" ? -1 : 1), wantPlay || !video.paused);
+      else if (k === "Enter" || k === " ") playPause();
+      else return media(k) || letterKey(k);
+      return true;
+    }
+    if (dir) { tvMove(dir); return true; }
+    if (k === "Enter") {
+      // Vuosiluvun ja Vaihda-napin oma napsautus.
+      if (S.away && document.activeElement === S.away) return false;
+      playFrom(S.kk >= 0 ? S.kk : Math.max(0, S.cur));
+      return true;
+    }
+    return media(k) || letterKey(k);
+  }
+  // Televisioon liitetty näppäimistö: samat kirjaimet kuin työpöydällä (P, R, F, K).
+  function letterKey(k) {
+    k = String(k).toLowerCase();
+    if (k === "p") playPause();
+    else if (k === "r" || k === "f") seek(k === "r" ? -10 : 10);
+    else if (k === "k") fullScreen();
+    else return false;
+    return true;
+  }
+
   document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; viaPointer = true; }, true);
   document.addEventListener("keydown", function (e) {
     viaPointer = false;
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !S.files.length) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (TV) { if (tvKey(e)) e.preventDefault(); return; }
+    if (!S.files.length) return;
     var t = e.target, tag = t && t.tagName ? t.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
     var k = e.key, onCtl = tag === "BUTTON" || tag === "A", full = isFull();
@@ -1229,6 +1518,16 @@
   });
 
   $("eject").addEventListener("click", function () {
+    if (TV) {
+      // Koodi ei unohdu, ennen kuin uusi aukeaa: takaisin palaa edelliseen samaan pätkään (tvBack).
+      S.back = S.code;
+      S.backN = S.cur + 1;
+      stopProbes();
+      S.zoom = 0;
+      showEmpty();
+      osd("form", null, "");
+      return;
+    }
     stopProbes();
     store("");
     S.code = "";
@@ -1246,6 +1545,21 @@
   });
 
   // ---- Alku -----------------------------------------------------------------
+
+  // TV: 960 × 540 -ruutu koko ikkunaan (televisiossa viewport on jo 960 px, muualla zoom), tietolaatikko listan
+  // yläpuolelle ja aikajanan ohje selitteen riville.
+  if (TV) {
+    var fit = function () {
+      var z = Math.min(window.innerWidth / 960, window.innerHeight / 540);
+      if (!(z > 0) || Math.abs(z - 1) <= 0.01) z = 1;
+      document.body.style.zoom = z === 1 ? "" : String(z);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    var box = $("lista").querySelector(".box");
+    box.insertBefore($("info"), box.querySelector(".blk"));
+    $("aika").querySelector(".lbl").appendChild($("cap"));
+  }
 
   var start = parseHash();
   if (start.code) open(start.code, start.n);

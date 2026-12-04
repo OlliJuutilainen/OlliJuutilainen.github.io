@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Verkkovirheen jälkeen sivu ladataan uudelleen, kun verkko palaa (projektori käynnistyy ennen wifiä). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Android TV: näkyy aloitusnäytössä (LEANBACK_LAUNCHER ja banneri), ei vaadi kosketusnäyttöä. Asentuu myös
+         puhelimeen ja tablettiin, mutta sivu on tehty kaukosäätimelle. -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!--
+      singleTask: takaisin ja koti vievät sovelluksen taustalle, ja käynnistys jatkaa samasta kohdasta. configChanges
+      pitää WebView:n ja sen tilan, kun näppäimistö tai näyttö muuttuu. adjustResize: näytön näppäimistö pienentää
+      näkymää, ja sivu skaalaa ruutunsa jäljelle jäävään tilaan, joten koodikenttä näkyy kirjoittaessa.
+    -->
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/banneri"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Teema">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|uiMode|fontScale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+
+            <!-- Katsojan linkki https://ollijuutilainen.github.io/viideo/#<koodi> (esim. adb:llä, ks. android/README.md). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:host="ollijuutilainen.github.io" />
+                <data android:pathPrefix="/viideo" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
