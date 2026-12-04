@@ -100,8 +100,12 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   projektorien ELPAP12) ei ole mediapainikkeita. Nuolet siirtävät kohdistinta aikajanalla ja listassa, ▼ vie vuosiluvulle
   ja ▲ ylimmästä *⏏ Vaihda*-napille (`S.away`; tietolaatikko kertoo, mitä OK tekee). OK katsoo kohdistimen pätkän
   kokoruudussa (`#tv.full`, CSS:llä, ei Fullscreen API:a). Kokoruudussa ◀▶ kelaa 10 s, ▲▼ vaihtaa pätkää, OK on
-  toisto ja tauko, ja ohje näkyy alussa ja tauon ajan. Mediapainikkeet `KeyboardEvent.key`-nimillä (`MediaPlayPause`,
-  `MediaFastForward`, `MediaTrackNext` …; `ChannelUp` on seuraava pätkä kuten kanavanumero).
+  toisto ja tauko, ja ohje näkyy alussa ja tauon ajan.
+- Mediapainikkeet ovat lisä niille säätimille, joissa niitä on (käyttäjän päätös: kokonaisuus ei muutu niiden takia;
+  siksi ne eivät ole alapalkin ohjeessa). Sovellus välittää ne `KeyboardEvent.key`-niminä (`MediaPlayPause`, `MediaPlay`, `MediaPause`, `MediaStop`,
+  `MediaFastForward`, `MediaRewind`, `MediaTrackNext`, `MediaTrackPrevious`; hyppynäppäimet kelauksena; `ChannelUp` on
+  seuraava pätkä kuten kanavanumero). Selatessa ▶ katsoo kohdistimen pätkän kuten OK, samoin ▶‖, kun mikään ei soi
+  (soivan ▶‖ pysäyttää); kokoruudussa ▶‖, ▶ ja ‖ ovat toisto ja tauko ja ■ pysäyttää ja palaa selaukseen (`tvMedia`).
 - **Takaisin on Esc ja peruu yhden askeleen**: kokoruudusta selaukseen soivalle pätkälle, kuukausista vuosiin, *Vaihda*-
   tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (*Vaihda* ei unohda koodia
   TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
@@ -133,23 +137,23 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026`, välissä reilu 56 px (ensin 72, käyttäjä: TUSINASOFT kahdesti karva vasemmalle). ©:n ja TUSINASOFTin väli on
   0,2 em sanaväliä kapeampi (käyttäjä: karva pois). VideoKoti on 32 px
   (käyttäjän valinta C: hiukan pienempi kuin punaisen napin yläreunaan ulottuva 38 px) ja sen alareuna mustan lieriön
-  pinnan alareunassa; TUSINASOFTin koko (logon korkeus × 1,08125, 34,6 px) on valittu niin, että sen versaalikorkeus on
-  sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = logon x-korkeus 17/22). TUSINASOFTin alareuna
-  samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
+  pinnan alareunassa; TUSINASOFT on samankokoinen kuin ohjeen selitteet (logon x-korkeus 17/22 × 0,53 eli logon korkeus
+  × 0,41: 32 px:n logolla 13,1 px, kapealla 11,5, TV-tilassa 9,8; käyttäjän päätös: selvästi pienempi kuin logo, ei ohut).
+  Perusviiva sama kuin logon alareuna
+  (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
   Kaikki palkin mitat (REC, taskumarginaali, kulman säde, välit, logo, TUSINASOFT, ohje) ovat yhden yksikön
   monikertoja; perusmitoissa yksikkö on 1 px eikä palkki kasva leveämmällä näytöllä (käyttäjä valitsi skenaarion B,
   jossa vain ohjetta suurennettiin; kokeiltu A, jossa kaikki kasvoi yhdessä 1,25-kertaiseksi asti). Palkin korkeus
-  81,6 = 12 + REC 48 + 21,6. Hiirellisellä näytöllä 1240–1325 px koko palkki pienenee yhtenä kokonaisuutena, jotta
-  ohje mahtuu samalle riville (logo `min(32px, 1,8291vw + 7,78px)`, 1240 px: 30,5). Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
+  81,6 = 12 + REC 48 + 21,6; TV-tilassa yksikkö on 0,75 px. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
   painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
-  yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT pienenä
-  (13 px; alle 480 px koko seuraa jäljelle jäävää tilaa `clamp(8px, 7.8vw − 19.7px, 14px)`, harvennus .16em);
+  yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT
+  logon mukaan (harvennus .22em; alle 480 px lisäksi enintään jäljelle jäävän tilan verran, `7.8vw − 19.7px`, vähintään 8 px, harvennus .16em);
   REC-nappi täysikokoinen. Rivi mahtuu noin 350 px:iin asti.
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
-  TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
+  TUSINASOFT on Helvetica Neue 400 (ei ohut; käyttäjän päätös), ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
   nuolet kolmioina), harmaampana kuin logo (`#888888`, logo `#9d9d9d`; käyttäjä: harmaanna hiukan ohjeita, kolmesti, toisella
   ja kolmannella kerralla logoa saman verran, askel 0x16; alkuun ohje `#e2e2e2`, logo `#c9c9c9`).
@@ -161,8 +165,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   alareunan alla. Selitteet samalla rivillä. Poikkeuksena nuolet: niiden alareuna ei
   liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös). Ohjeen oikea reuna on
   30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä (käyttäjä: ensin keskemmäs, sitten
-  hiukan oikealle, sitten vielä kolmesti karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
-  puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
+  hiukan oikealle, sitten vielä kolmesti karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan
+  (puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
