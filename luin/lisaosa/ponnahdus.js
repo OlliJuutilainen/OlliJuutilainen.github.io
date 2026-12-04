@@ -38,6 +38,13 @@ let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin
    ovat mukana, pois; muuten kaikki mukaan. Tyhjä valinta on sallittu (teksti ilman alaviitteitä). */
 let ljPois = {};
 
+/* Tekstin valinta (laparola, uskonkirjat): leikkuri kertoo tarjolla olevat tekstit ja tehdyn valinnan (leike.tv), ja ikkuna piirtää
+   tekstin ja rinnakkaistekstin salmiakkivalinnat sekä laparolassa SBL:n tekstivariantit. Muutos ajaa leikkurin uudelleen kuten
+   muut valinnat (leike.js lukee valinnat muuttujasta __lukimeenTv). Valinta muistetaan sivustoittain (tv: tunnus → { teksti,
+   rinnalla, variantit }); variantit vain, jos niitä on itse muutettu, muuten ne tulevat sivulta. Tekstiksi valittu ei ole
+   rinnalla tarjolla; jos se oli rinnalla, entinen teksti siirtyy rinnalle. */
+let tvMuisti = {}, tvValinta = null;
+
 // Sama kuin luin/posti.js: koodi(), valein() ja koodiVirhe().
 function koodi(s) {
   s = String(s || '').trim();
@@ -88,7 +95,49 @@ function nayta() {
   $('tila').textContent = psKesken ? 'Poimitaan valintojen mukaan…' : eiKirjaa ? 'Valitse ainakin yksi kirja.'
     : tyhja ? 'Sivulta ei löytynyt artikkelia. Maalaa luettava kohta ja avaa ikkuna uudelleen.' : '';
   psPiirra();
+  tvPiirra();
   ljPiirra();
+}
+
+function tvPiirra() {
+  const T = leike && leike.tv;
+  $('tv').hidden = !T;
+  if (!T) return;
+  if (!tvValinta) tvValinta = Object.assign({ teksti: T.teksti, rinnalla: T.rinnalla },
+    typeof (tvMuisti[T.tunnus] || {}).variantit === 'boolean' ? { variantit: tvMuisti[T.tunnus].variantit } : {});
+  const avaimet = T.tunnus + ':' + T.tekstit.map(x => x.avain).join();
+  const lista = (id, nimi, rivit) => {
+    const el = $(id);
+    if (el.dataset.tekstit === avaimet) return;
+    el.dataset.tekstit = avaimet;
+    el.textContent = '';
+    rivit.forEach(([avain, teksti]) => {
+      // Rivi pohjasta (#tv-rivi), ei innerHTML:llä.
+      const l = $('tv-rivi').content.firstElementChild.cloneNode(true), i = l.querySelector('input');
+      i.name = nimi; i.value = avain;
+      l.lastElementChild.textContent = teksti;
+      el.appendChild(l);
+    });
+  };
+  lista('tv-tekstit', 'tv-teksti', T.tekstit.map(x => [x.avain, x.nimi]));
+  lista('tv-rinnalla', 'tv-rinnalla', [['', 'ei rinnakkaista']].concat(T.tekstit.map(x => [x.avain, x.nimi])));
+  document.querySelectorAll('input[name="tv-teksti"]').forEach(i => { i.checked = i.value === tvValinta.teksti; });
+  document.querySelectorAll('input[name="tv-rinnalla"]').forEach(i => {
+    i.checked = i.value === tvValinta.rinnalla;
+    i.closest('label').hidden = !!i.value && i.value === tvValinta.teksti;
+  });
+  $('tv-variantit-rivi').hidden = !T.variantitKun || tvValinta.teksti !== T.variantitKun;
+  $('tv-variantit').checked = typeof tvValinta.variantit === 'boolean' ? tvValinta.variantit : !!T.variantit;
+}
+
+function tvMuuta(muutos) {
+  const T = leike && leike.tv;
+  if (!T || !tvValinta) return;
+  if (muutos.teksti && muutos.teksti !== tvValinta.teksti && tvValinta.rinnalla === muutos.teksti) muutos.rinnalla = tvValinta.teksti;
+  tvValinta = Object.assign({}, tvValinta, muutos);
+  tvMuisti = Object.assign({}, tvMuisti, { [T.tunnus]: tvValinta });
+  api.storage.local.set({ tv: tvMuisti });
+  psMuuta();
 }
 
 function ljPiirra() {
@@ -141,8 +190,9 @@ function ljMuuta(i) {
 
 async function aja(valinnat) {
   try {
-    await api.scripting.executeScript({ target: { tabId: tab.id }, func: (v, l) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; },
-      args: [valinnat || null, ljPois] });
+    await api.scripting.executeScript({ target: { tabId: tab.id },
+      func: (v, l, t) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; globalThis.__lukimeenTv = t; },
+      args: [valinnat || null, ljPois, tvMuisti] });
     const r = await api.scripting.executeScript({ target: { tabId: tab.id }, files: TIEDOSTOT });
     return r && r[0] && r[0].result;
   } catch (e) { return null; }
@@ -254,8 +304,9 @@ async function laheta(avaa, posti, lataa) {
 }
 
 async function aloita() {
-  const { posti, lisat, psKielet, lajit } = await api.storage.local.get(['posti', 'lisat', 'psKielet', 'lajit']);
+  const { posti, lisat, psKielet, lajit, tv } = await api.storage.local.get(['posti', 'lisat', 'psKielet', 'lajit', 'tv']);
   if (lajit && typeof lajit === 'object') ljPois = lajit;
+  if (tv && typeof tv === 'object') tvMuisti = tv;
   asetaLisat(lisat === true);
   $('plussa').addEventListener('click', () => {
     const auki = !lisatAuki();
@@ -308,6 +359,9 @@ async function aloita() {
     psMuuta();
   }));
   $('lj-lista').addEventListener('change', e => { if (e.target.matches('input[type="checkbox"]')) ljMuuta(e.target); });
+  $('tv-tekstit').addEventListener('change', e => { if (e.target.checked) tvMuuta({ teksti: e.target.value }); });
+  $('tv-rinnalla').addEventListener('change', e => { if (e.target.checked) tvMuuta({ rinnalla: e.target.value }); });
+  $('tv-variantit').addEventListener('change', e => tvMuuta({ variantit: e.target.checked }));
   $('ps-ryhmat').addEventListener('change', e => {
     const i = e.target;
     if (!i.matches('input[name="ryhma"]') || !i.checked || !psValinta || !leike || !leike.ps) return;

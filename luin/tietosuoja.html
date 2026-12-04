@@ -103,7 +103,7 @@
       muuntaa artikkelin Markdown-tekstiksi selaimessasi. Muita välilehtiä se ei lue, eikä se toimi ilman napsautustasi.</li>
     <li><b>Lisäosan oma muisti.</b> Leike säilytetään selaimen paikallisessa lisäosamuistissa vain siihen asti, kun
       latomon sivu avautuu ja ottaa sen vastaan; sitten se poistetaan. Jos siirto katkeaa, seuraava leike korvaa sen,
-      eikä yli kaksi minuuttia vanhaa leikettä käytetä. Lisäksi se muistaa, jätitkö ikkunan plussan auki vai kiinni, ja ikkunan valinnat: Perseuksen kielet sekä Avoimen Kalevalan, Henrik Ibsens skrifterin, Bokselskapin ja Ludvig Holbergs Skrifterin alaviitteiden lajit.</li>
+      eikä yli kaksi minuuttia vanhaa leikettä käytetä. Lisäksi se muistaa, jätitkö ikkunan plussan auki vai kiinni, ja ikkunan valinnat: Perseuksen kielet, laparola.netin ja Raamattu.uskonkirjat.netin tekstit sekä Avoimen Kalevalan, Henrik Ibsens skrifterin, Bokselskapin ja Ludvig Holbergs Skrifterin alaviitteiden lajit.</li>
     <li><b>Latomo ja luin.</b> Lisäosa avaa latomon (<code>ollijuutilainen.github.io/luin/latomo.html</code>) ja kirjoittaa
       leikkeen sen tekstikenttään. Teksti ei kulje osoitteessa eikä palvelimen kautta. Luin säilyttää tekstit tämän
       selaimen omassa muistissa (localStorage).</li>
@@ -178,6 +178,11 @@
       fragmenttien sivut, enintään 250.</li>
     <li>Jos leikkaat Open Yale Coursesin luennon, lisäosa hakee samalta sivustolta kurssin sivun luennon vuoden vuoksi.</li>
     <li>Jos leikkaat Perseus Digital Libraryn tekstisivun, lisäosa hakee samalta sivustolta teoksen XML-tiedoston (yksi tiedosto); kreikankielisen tekstin sivulta myös sivuston osoittaman englanninkielisen käännöksen XML-tiedoston (toinen tiedosto).</li>
+    <li>Jos leikkaat laparola.netin (laparola.net/greco) luvun tekstillä tai tekstivarianteilla, joita sivu ei näytä, lisäosa hakee
+      samalta sivustolta saman luvun kerran kaikkien tekstien kanssa. Jos leikkaat Raamattu.uskonkirjat.netin
+      (raamattu.uskonkirjat.net) luvun tai jakeen, lisäosa hakee samalta sivustolta luvun kustakin valitusta tekstistä, jota sivu ei
+      näytä kokonaan, yhden sivun tekstiä kohti (enintään kaksi). Näissä hauissa lisäosa ei lähetä eikä tallenna evästeitä, joten
+      asetuksesi sivustolla eivät muutu.</li>
     <li>Jos leikkaat Tertullian Projectin (tertullian.org) sivun teoksesta, joka on jaettu usealle sivulle, lisäosa hakee samalta
       sivustolta teoksen muut sivut, enintään 40.</li>
     <li>Jos leikkaat Korpora.orgin Kant-sivun (korpora.org/kant), lisäosa hakee samalta sivustolta niteen sisällysluettelon ja
@@ -209,7 +214,7 @@
   <p>When you click its icon, it reads the content of the current tab and converts the article to Markdown locally in
     your browser. The clip is kept in the extension’s local storage only until the Latomo page
     (ollijuutilainen.github.io/luin/latomo.html) opens and receives it, then it is deleted; if the transfer is interrupted, the next clip replaces it, and clips
-    older than two minutes are discarded. It also remembers whether you left the window’s plus open or closed, and the window’s choices: the languages on Perseus and the kinds of footnotes on Avoin Kalevala, Henrik Ibsens skrifter, Bokselskap and Ludvig Holbergs Skrifter. Luin keeps texts in your browser’s own storage. If an article’s footnotes are on another page of the
+    older than two minutes are discarded. It also remembers whether you left the window’s plus open or closed, and the window’s choices: the languages on Perseus, the texts on laparola.net and Raamattu.uskonkirjat.net and the kinds of footnotes on Avoin Kalevala, Henrik Ibsens skrifter, Bokselskap and Ludvig Holbergs Skrifter. Luin keeps texts in your browser’s own storage. If an article’s footnotes are on another page of the
     same site, the extension fetches up to three such pages from that site. When you clip the front or archive page of a
     Blogger blog where posts are cut short, it fetches up to 20 of those posts in full from the same blog. When you clip an
     article of Ensyklopedia Logos (filosofia.fi) that refers to other Logos articles, it fetches up to 30 of them from the same
@@ -224,7 +229,11 @@
     on dhammatalks.org, it fetches the book’s front page and its chapters from the same site, up to 250 pages. When you clip
     a bundle page of the electronic edition of Pascal’s Pensées (penseesdepascal.fr), it fetches the bundle’s fragment pages from
     the same site, up to 250. When you clip an Open Yale Courses lecture, it fetches the course page from the same site for the year. When you clip a text page of the
-    Perseus Digital Library, it fetches the work’s XML file from the same site (one file); from a page of a Greek text, also the XML file of the English translation the site links to (a second file). When you clip a page
+    Perseus Digital Library, it fetches the work’s XML file from the same site (one file); from a page of a Greek text, also the XML file of the English translation the site links to (a second file). When you clip a chapter of laparola.net
+    (laparola.net/greco) in a text or with variant readings the page does not show, it fetches the same chapter once from the same site
+    with all texts. When you clip a chapter or verse of Raamattu.uskonkirjat.net (raamattu.uskonkirjat.net), it fetches the chapter from
+    the same site in each chosen text the page does not show in full, one page per text (at most two). These requests neither send nor
+    store cookies, so your settings on the site do not change. When you clip a page
     of the Tertullian Project (tertullian.org) from a work split over several pages, it fetches the work’s other pages from the same site, up to 40.
     When you clip the page of a work or volume of Projekt Runeberg (runeberg.org), it fetches the chapters and scanned pages listed in
     its table of contents from the same site, up to 600 pages. When you clip a work of Litteraturbanken (litteraturbanken.se), it

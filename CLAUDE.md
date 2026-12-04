@@ -34,7 +34,7 @@ Ohjelmien säännöt ovat omissa tiedostoissaan (käyttäjän päätös):
   hallintapaneeli `minun-tusinasaa.html` (Tusina·mää eli mää, kehitystyön lyhenne **MOTS**), Android-sovellus `android/app/` (julkinen `tusinasaa.apk`) ja sen koodisivu `tusinasaa-koodi.html`.
 - `.claude/rules/luin.md`: Luin eli `luin.html`, `luin/` (Latomo, `md.js`, ohjeet, tekstit), Android-kääre
   `android/luin/` ja `docs/viitteet/`. Hegel-repon `pdf_to_markdown.py`:n etukentän lukee Latomo (luin.md, *Tiedostot*).
-- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion)
+- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion; koodin luo Videoloihdin `viideo/uusi.html`)
   ja Android TV -sovellus `android/viideo/` (julkinen `viideo/videokoti.apk`).
 
 Claude Code lataa tiedoston itse, kun luet tai muokkaat sen `paths`-kuvioihin osuvaa tiedostoa. Jos
@@ -109,7 +109,7 @@ hienovarainen `<p class="foot">© TUSINASOFT 2026</p>` (keskitetty, pieni, harve
 sivun omilla väreillä). Vuosiluku on vuosi, jolloin ohjelmaa viimeksi päivitettiin: kun muutat ohjelmaa
 myöhempänä vuonna, päivitä sen vuosiluku. Alatunniste on `tusinasoft.html`:ssä (Tusinasoftin esittelysivu), `tusinapaja.html`:ssä, `generaattori.html`:ssä, `oma-tusinasaa.html`:ssä, `minun-tusinasaa.html`:ssä, `tusinasaa-koodi.html`:ssä,
 `lyriikkamuunnin.html`:ssä, `jouluelokuvabingo.html`:ssä, `luin.html`:ssä, Latomossa, Latomon ohjeessa, tuettujen sivustojen sivulla, palautesivulla, sanaselityssivulla ja LUiN-opistossa, Keikkaloihtimessa, Omat keikkani -listassa ja
-soittimen ohjesivuilla sekä VideoKodissa (siellä alapalkin painatuksena, ks. `.claude/rules/viideo.md`). Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
+soittimen ohjesivuilla sekä VideoKodissa (siellä alapalkin painatuksena, ks. `.claude/rules/viideo.md`) ja Videoloihtimessa. Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
 uudelleenohjaussivulla `index.html` eikä kokoruudun kelloissa (Odotushuone, Ouroboros).
 Luinin sivuilla ©-merkki on SVG (ks. `.claude/rules/luin.md`). Muiden ohjelmien alatunnisteissa on tavallinen ©.
 

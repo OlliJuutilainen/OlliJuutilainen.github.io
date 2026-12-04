@@ -2509,6 +2509,9 @@
       t0 = 1;
       while (!asiakirja && t0 < tokens.length && tokens[t0].t === 'p') {
         var tx = tokens[t0].text.trim();
+        // Kohdan numerolla alkava kappale (kohdat: yläindeksit; jae, pykälä) on leipätekstiä, vaikka se olisi lyhyt ja
+        // välimerkitön (Textus Receptus: Joh. 3:1 ilman välimerkkejä).
+        if (ylaKohdat && /^(?:\^[^\s^]+\^|<sup>)/.test(tx)) break;
         curLn = tokens[t0].ln;
         var em = alaotsikkoon(tx);
         if (em && !res.sub && em[1].indexOf('*') < 0 && !julkRivi(plain(em[1]))) {

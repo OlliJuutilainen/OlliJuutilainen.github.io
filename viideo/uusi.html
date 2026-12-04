@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b3b3b3">
+<title>Videoloihdin</title>
+<!--
+  Videoloihdin: VideoKodin (viideo/index.html) koodin luonti, kuten Keikkaloihdin
+  (soitin/uusi.html) KEICK•WALKille. Tekee kaiken selaimessa: tarkistaa kentät ja
+  tulostaa wrangler-komennon, jonka ajat itse Macin Terminalissa. Sivu ei kirjoita
+  mitään verkkoon; "Hae"-nappi vain lukee jo tallennetun koodin muokattavaksi.
+-->
+<style>
+  /* VideoKodin värit (kerros 1: harmaa pinta, tumma teksti; kentät ja komennot mustina kuten
+     testikuvan koodikenttä; virheet sähkönsinisellä). Työkalusivu, joten järjestelmäfontit eikä
+     pikselikirjasinta. Ei pyöristyksiä, varjoja eikä kuvia; logo on katselusivun alapalkin SVG. */
+  :root {
+    --os: #b3b3b3; --ink: #0b0b0b; --muted: #3b3b3b;
+    --win: #3e3e3e; --win-ink: #f4f4f4; --win-muted: #ababab;
+    --blue: #1f3cff;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--os); color: var(--ink); font: 17px/1.45 var(--sans); }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 16px 48px; }
+  .logo { display: block; height: 32px; width: calc(32px / 22 * 122); margin: 0 0 16px; color: var(--ink); }
+  h1 { text-transform: uppercase; font-size: 2rem; line-height: 1.2; margin: 0 0 28px; letter-spacing: 0.02em; }
+  h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; }
+  input[type=text], input[type=url] {
+    width: 100%; font: inherit; color: #fff; background: #000;
+    border: 0; border-radius: 0; padding: 10px 12px; min-height: 44px;
+  }
+  input::placeholder { color: #8a8a8a; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .row { display: flex; gap: 8px; }
+  .row input { flex: 1 1 auto; min-width: 0; font-family: var(--mono); }
+  button {
+    font: inherit; color: var(--win-ink); background: var(--win); border: 3px solid #000; border-radius: 0;
+    min-height: 44px; padding: 0 14px; cursor: pointer; white-space: nowrap;
+  }
+  .error { background: var(--blue); color: #fff; padding: 10px 12px; margin: 10px 0; }
+  .error ul { margin: 0; padding-left: 1.2em; }
+  pre {
+    background: #000; color: #fff; padding: 12px; margin: 0 0 8px;
+    white-space: pre-wrap; word-break: break-all; font: 0.85rem/1.45 var(--mono);
+  }
+  a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  /* Haetun kansion videot: tummanharmaa lohko mustalla reunalla kuten katselusivun lista. */
+  .list { background: var(--win); color: var(--win-ink); border: 3px solid #000; padding: 6px 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  td { padding: 3px 4px; vertical-align: baseline; }
+  td.n { color: var(--win-muted); text-align: right; width: 2.5em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.tt { overflow-wrap: anywhere; }
+  tr.set td { color: var(--win-muted); font-size: 0.85rem; padding-top: 14px; }
+  tr.set:first-child td { padding-top: 3px; }
+  details { margin-top: 40px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; text-decoration: underline; text-underline-offset: 3px; }
+  details[open] summary { margin-bottom: 10px; }
+  .foot { margin: 0; padding: 0 16px 20px; text-align: center; color: var(--muted); opacity: 0.7;
+    font-size: 0.68rem; line-height: 1.45; letter-spacing: 0.14em; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 122 22" role="img" aria-label="VideoKoti" fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0L4 0L4 11L8 17L12 11L12 0L16 0L16 12.5L9.67 22L6.33 22L0 12.5Z"/><path transform="translate(18.5 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/><path transform="translate(24.5 0)" d="M0 7A2 2 0 0 1 2 5L10 5L10 0L14 0L14 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(40.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 15.5L4 15.5L4 18L14 18L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 12L4 12Z"/><path transform="translate(56.5 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(72.5 0)" d="M0 0L4 0L4 9.5L10 0L15 0L7.6 11L15.5 22L10.5 22L4 12.8L4 22L0 22Z"/><path transform="translate(90 0)" d="M0 7A2 2 0 0 1 2 5L12 5A2 2 0 0 1 14 7L14 20A2 2 0 0 1 12 22L2 22A2 2 0 0 1 0 20ZM4 9L10 9L10 18L4 18Z"/><path transform="translate(106 0)" d="M2 1.5L6 1.5L6 5L10 5L10 9L6 9L6 18L10 18L10 22L4 22A2 2 0 0 1 2 20L2 9L0 9L0 5L2 5Z"/><path transform="translate(118 0)" d="M0 0L4 0L4 3.6L0 3.6ZM0 5L4 5L4 22L0 22Z"/></svg>
+  <h1>Videoloihdin</h1>
+  <p class="muted">Täytä kentät. Sivu tekee komennon, jonka ajat Macin Terminalissa. Sen jälkeen
+    katselulinkki avaa kansion videot VideoKodissa.</p>
+
+  <label for="code">Koodi</label>
+  <div class="row">
+    <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="newcode" type="button">Arvo uusi</button>
+    <button id="fetch" type="button">Hae</button>
+  </div>
+  <p class="muted" style="margin-top:6px">Uudelle kansiolle arvottu koodi. Koodi on ainoa lukko, joten älä keksi sitä itse.
+    Muokataksesi aiemmin tallennettua kirjoita sen koodi tai liitä katselulinkki ja paina <b>Hae</b>; linkki pysyy samana.</p>
+
+  <label for="title">Otsikko</label>
+  <input id="title" type="text">
+
+  <label for="sub">Lisätieto</label>
+  <input id="sub" type="text">
+  <p class="muted" style="margin-top:6px">Vapaaehtoinen. Näkyy otsikon alla.</p>
+
+  <label for="folder">Kansion linkki (Google Drive tai Dropbox)</label>
+  <input id="folder" type="url" placeholder="https://drive.google.com/drive/folders/… tai https://www.dropbox.com/scl/fo/…" autocapitalize="off" spellcheck="false">
+  <p class="muted" style="margin-top:6px">Kansion mp4-videot näkyvät nimen mukaisessa järjestyksessä, ja jokainen alikansio
+    on oma ryhmänsä. Vuosiluku tai päiväys nimessä (<code>1992 Joulu</code>, <code>14.7.1992 Häät</code>) vie videon
+    aikajanalle; 1–3-numeroinen järjestysnumero nimen alussa jää näkymättä. Enintään 44 videota. Drive-kansio jaetaan
+    kaikille linkin saaneille; Dropbox-kansion pitää olla sen tilin, jolle workerin Dropbox-avain on tehty.</p>
+
+  <div id="problems" class="error" role="alert" hidden></div>
+
+  <div id="result" hidden>
+    <h2 id="listHead">Kansion videot</h2>
+    <p class="muted" id="folderNote">Videot luetaan kansiosta vasta, kun VideoKoti avataan. Kun olet ajanut
+      komennon, paina ylhäällä <b>Hae</b>, niin näet tässä kansion videot.</p>
+    <div class="list" id="listBox" hidden><table><tbody id="preview"></tbody></table></div>
+
+    <h2>1. Aja tämä Macin Terminalissa</h2>
+    <pre id="cmd"></pre>
+    <button id="copyCmd" type="button">Kopioi komento</button>
+    <p class="muted" style="margin-top:8px">Komento tallentaa koodin ja tulostaa sen heti takaisin
+      tarkistukseksi. Saman koodin uudelleen tallentaminen korvaa vanhan.</p>
+
+    <h2>2. Jaa tämä linkki</h2>
+    <pre id="link"></pre>
+    <button id="copyLink" type="button">Kopioi linkki</button>
+    <a id="open" href="#" target="_blank" rel="noopener" style="margin-left:12px">Avaa VideoKoti</a>
+  </div>
+
+  <details id="del" hidden>
+    <summary>Koodin poisto</summary>
+    <pre id="delCmd"></pre>
+    <button id="copyDel" type="button">Kopioi komento</button>
+    <p class="muted" style="margin-top:8px">Poisto sulkee katselulinkin. VideoKoti näyttää katsojalle myös kansion
+      linkin (koko kansion lataus), joten jos linkki on jo nähty, uusi myös kansion jakolinkki.</p>
+  </details>
+</main>
+<p class="foot">© TUSINASOFT 2026</p>
+
+<script>
+(function () {
+  "use strict";
+
+  // Sama KV-nimiavaruus kuin Keikkaloihtimessa ja generaattori.html:ssä (LOCATIONS).
+  // VideoKodin koodit ovat siellä etuliitteellä "viideo:".
+  var NS = "033276b4df18419a8eb60a7d42a4efef";
+  var API = "https://tusinasaa-worker.ollijuutilainen.workers.dev/api/viideo";
+  var VIEWER = "https://ollijuutilainen.github.io/viideo/";
+  // Ei sekoittuvia merkkejä (0/o, 1/l), koska koodi näppäillään joskus kaukosäätimellä.
+  // 32 merkkiä, joten tavu % 32 ei painota mitään merkkiä; 20 merkkiä = 100 bittiä.
+  var ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
+  var CODE_LEN = 20;
+  var CODE_RE = /^[a-z0-9]{12,32}$/;   // sama kuin workerissa (VIIDEO_KEY_RE)
+
+  var $ = function (id) { return document.getElementById(id); };
+  var f = { code: $("code"), title: $("title"), sub: $("sub"), folder: $("folder") };
+  // Hae-napilla luettu kansion sisältö { url, files } esikatselua varten.
+  var fetched = null;
+
+  function randomCode() {
+    var b = new Uint8Array(CODE_LEN), s = "";
+    crypto.getRandomValues(b);
+    for (var i = 0; i < b.length; i++) s += ALPHABET[b[i] % ALPHABET.length];
+    return s;
+  }
+
+  // Kansion jakolinkki samaan muotoon kuin Keikkaloihtimen kansiokeikassa (workerin FOLDER_RE).
+  // Dropbox: dl-parametri pois, rlkey (avain) jää. Drive: …/drive/folders/<ID>, resourcekey jää.
+  function normalizeFolder(s) {
+    s = s.trim();
+    if (!s) return { url: "", error: "Kansion linkki puuttuu." };
+    var u;
+    try { u = new URL(s); } catch (e) { return { url: "", error: "Kansion linkki ei ole kelvollinen osoite." }; }
+    var file = "Tämä on yksittäisen tiedoston linkki. Kopioi kansion linkki.";
+    if (u.protocol === "https:" && u.hostname === "drive.google.com") {
+      if (/^\/file\/d\//.test(u.pathname)) return { url: "", error: file };
+      var m = /^\/drive\/(?:u\/\d+\/)?folders\/([A-Za-z0-9_-]{10,})\/?$/.exec(u.pathname);
+      if (!m) return { url: "", error: "Linkki ei näytä Drive-kansion jakolinkiltä (…/drive/folders/…)." };
+      var rk = u.searchParams.get("resourcekey");
+      return { url: "https://drive.google.com/drive/folders/" + m[1] +
+        (rk && /^[A-Za-z0-9_-]+$/.test(rk) ? "?resourcekey=" + rk : "") };
+    }
+    if (u.protocol === "https:" && /^(www\.)?dropbox\.com$/.test(u.hostname)) {
+      if (/^\/scl\/fi\//.test(u.pathname)) return { url: "", error: file };
+      if (!/^\/(?:scl\/fo|sh)\//.test(u.pathname)) return { url: "", error: "Linkki ei näytä Dropbox-kansion jakolinkiltä." };
+      u.searchParams.delete("dl");
+      return { url: u.toString() };
+    }
+    return { url: "", error: "Kansion linkin pitää olla Dropboxin tai Google Driven jakolinkki." };
+  }
+
+  function sq(v) { return "'" + String(v).replace(/'/g, "'\\''") + "'"; }
+
+  function update() {
+    var problems = [];
+    var code = f.code.value.trim().toLowerCase();
+    var codeOk = CODE_RE.test(code);
+    if (!codeOk) problems.push("Koodissa saa olla vain pieniä kirjaimia a–z ja numeroita, 12–32 merkkiä.");
+    var title = f.title.value.replace(/[\r\n]+/g, " ").trim();
+    if (!title) problems.push("Otsikko puuttuu.");
+    var sub = f.sub.value.replace(/[\r\n]+/g, " ").trim();
+    if (sub.length > 200) problems.push("Lisätieto on liian pitkä (enintään 200 merkkiä).");
+    var folder = normalizeFolder(f.folder.value);
+    if (folder.error) problems.push(folder.error);
+
+    var box = $("problems");
+    box.innerHTML = "";
+    var anyInput = f.title.value || f.folder.value;
+    if (problems.length && anyInput) {
+      var ul = document.createElement("ul");
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        li.textContent = p;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    box.hidden = !(problems.length && anyInput);
+
+    $("del").hidden = !codeOk;
+    if (codeOk) {
+      $("delCmd").textContent = "npx -y wrangler@3.114.17 kv:key delete --namespace-id '" + NS + "' " + sq("viideo:" + code);
+    }
+
+    var files = fetched && fetched.url === folder.url ? fetched.files : null;
+    renderList(files);
+    if (problems.length) { $("result").hidden = true; return; }
+
+    var head = { title: title };
+    if (sub) head.sub = sub;
+    head.folder = folder.url;
+    // Ei #-kommenttiriviä: macOS:n zsh ei tulkitse sitä kommentiksi oletuksena.
+    $("cmd").textContent = [
+      "NS='" + NS + "'",
+      "KEY=" + sq("viideo:" + code),
+      "VAL=" + sq(JSON.stringify(head)),
+      "",
+      'npx -y wrangler@3.114.17 kv:key put --namespace-id "$NS" "$KEY" "$VAL" \\',
+      '&& npx -y wrangler@3.114.17 kv:key get --namespace-id "$NS" "$KEY" --text'
+    ].join("\n");
+    var link = VIEWER + "#" + code;
+    $("link").textContent = link;
+    $("open").href = link;
+    $("result").hidden = false;
+  }
+
+  // Haetun kansion videot katselusivun numeroinnilla (1:stä koko listan yli) ja
+  // alikansiot ryhmien otsikkoina. Juuren videot ovat ensimmäinen, nimetön ryhmä.
+  function renderList(files) {
+    var tb = $("preview");
+    tb.innerHTML = "";
+    $("folderNote").hidden = !!files;
+    $("listBox").hidden = !files;
+    $("listHead").textContent = files ? "Kansion videot (" + files.length + ")" : "Kansion videot";
+    if (!files) return;
+    files.forEach(function (fl, i) {
+      if (fl.name || (fl.set && i)) {
+        var h = document.createElement("tr"), hd = document.createElement("td");
+        h.className = "set";
+        hd.colSpan = 2;
+        hd.textContent = fl.name ? String(fl.name) : "(nimetön alikansio)";
+        h.appendChild(hd);
+        tb.appendChild(h);
+      }
+      var row = document.createElement("tr");
+      [["n", (i + 1) + "."], ["tt", String(fl.title || "")]].forEach(function (c) {
+        var td = document.createElement("td");
+        td.className = c[0];
+        td.textContent = c[1];
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+  }
+
+  // Workerin virhekoodit (worker/src/index.js, kansiokeikan kansiofunktiot).
+  var FOLDER_ERRORS = {
+    dropbox_not_configured: "workerista puuttuvat Dropbox-avaimet.",
+    dropbox_auth: "Dropbox ei hyväksynyt workerin avaimia.",
+    folder_not_owned: "kansio ei ole sen Dropbox-tilin, jolle avaimet on tehty.",
+    drive_not_configured: "workerista puuttuu Googlen API-avain.",
+    drive_key_invalid: "Google ei hyväksynyt workerin API-avainta.",
+    drive_api_disabled: "Googlen projektissa ei ole Drive API:a päällä.",
+    folder_not_found: "kansiota ei löytynyt (poistettu, tai Drivessa ei jaettu kaikille linkin saaneille).",
+    not_a_folder: "linkki ei osoita kansioon.",
+    folder_empty: "kansiossa ei ole mp4-videoita.",
+    too_many_files: "kansiossa on yli 44 videota."
+  };
+
+  function fetchExisting() {
+    var code = f.code.value.trim().toLowerCase();
+    var box = $("problems");
+    var say = function (msg) { box.textContent = msg; box.hidden = false; };
+    if (!CODE_RE.test(code)) return say("Kirjoita ensin koodi (12–32 merkkiä, a–z ja 0–9).");
+    fetch(API + "?k=" + encodeURIComponent(code), { cache: "no-store" })
+      .then(function (res) {
+        if (res.status === 404) throw new Error("Koodilla " + code + " ei ole tallennettua kansiota.");
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (b) {
+            var msg = b && FOLDER_ERRORS[b.error];
+            throw new Error(msg ? "Koodi on tallennettu, mutta kansiota ei saatu luettua: " + msg
+                                : "Palvelin vastasi virheellä " + res.status + (b && b.error ? " (" + b.error + ")" : "") + ".");
+          });
+        }
+        return res.json();
+      })
+      .then(function (d) {
+        f.title.value = d.title || "";
+        f.sub.value = typeof d.sub === "string" ? d.sub : "";
+        f.folder.value = d.folder || "";
+        fetched = { url: normalizeFolder(f.folder.value).url, files: Array.isArray(d.files) ? d.files : [] };
+        update();
+      })
+      .catch(function (e) {
+        say(e && e.message && !/fetch/i.test(e.message) ? e.message : "Haku epäonnistui. Tarkista verkkoyhteys.");
+      });
+  }
+
+  function copy(text, btn) {
+    var label = btn.textContent;
+    var done = function () { btn.textContent = "Kopioitu"; setTimeout(function () { btn.textContent = label; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt("Kopioi:", text); });
+    } else {
+      window.prompt("Kopioi:", text);
+    }
+  }
+
+  f.code.value = randomCode();
+  // Koodikenttään saa liittää myös katselulinkin (…/viideo/#koodi/3, …/viideo/?tv#koodi):
+  // koodi poimitaan siitä. Ennen muita käsittelijöitä, jotta ne näkevät pelkän koodin.
+  f.code.addEventListener("input", function () {
+    var m = /#([a-z0-9]{12,32})(?:[\/?&\s]|$)/i.exec(f.code.value.trim());
+    if (m) f.code.value = m[1].toLowerCase();
+  });
+  ["code", "title", "sub", "folder"].forEach(function (k) { f[k].addEventListener("input", update); });
+  $("newcode").addEventListener("click", function () { f.code.value = randomCode(); update(); });
+  $("fetch").addEventListener("click", fetchExisting);
+  $("copyCmd").addEventListener("click", function () { copy($("cmd").textContent, this); });
+  $("copyLink").addEventListener("click", function () { copy($("link").textContent, this); });
+  $("copyDel").addEventListener("click", function () { copy($("delCmd").textContent, this); });
+  update();
+})();
+</script>
+</body>
+</html>
