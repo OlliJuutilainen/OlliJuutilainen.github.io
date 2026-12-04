@@ -567,10 +567,16 @@
   .valikko button.ik svg { display: block; width: 20px; height: 20px; }
   .valikko button.ik svg.kyna { width: 24px; height: 24px; }
   .valikko button.ik svg.sanasto { width: 22.5px; }
-  /* Valinnan ja alleviivauksen valikon raksi (käyttäjän pyynnöt 7.11.2026): reunanapautus ja pitkä alleviivaus vievät ne alueet, joiden
-     napautus vain sulkisi valikon. Ohut kuin sanaselityksen raksi, ettei sitä sekoita poistoikoniin. */
-  .valikko button.ik.sulje-ik { min-width: 44px; padding: 0 12px; color: var(--muste); }
-  .valikko button.ik.sulje-ik svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+  /* Valinnan ja alleviivauksen valikon raksi (käyttäjän päätös): reunanapautus ja pitkä alleviivaus vievät ne alueet, joiden
+     napautus vain sulkisi valikon, joten raksi tarvitaan. Se on pieni laatikko valikon oikean yläkulman päällä eikä rivin nappi:
+     rivissä samankokoinen raksi sekoittui poistoikoniin (raksi viivan päällä) ja vei kapealla ruudulla rivin tilaa. Laatikon
+     keskipiste on valikon kulmassa, joten se peittää vähiten valikon yläpuolista tekstiä. Napautusalue (36 px) jatkuu laatikosta
+     ulospäin ylös ja oikealle, joten valikosta se vie vain laatikon neljänneksen. sijoitaPop() varaa laatikolle tilan (KULMA_YLI). */
+  .valikko.rivi button.ik.sulje-ik { position: absolute; right: -26px; top: -26px; z-index: 1; width: 36px; height: 36px;
+    min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--muste); }
+  .valikko button.ik.sulje-ik .kulma { position: absolute; left: 0; bottom: 0; width: 20px; height: 20px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; border: 1px solid var(--muste); background: var(--paperi); }
+  .valikko button.ik.sulje-ik svg { width: 7px; height: 7px; stroke: currentColor; stroke-width: 1.4; fill: none; }
   svg.sanasto { overflow: visible; } /* pyöreä linssi nousee laatikon yläpuolelle (IK_SANASTO) */
   /* Sanakirja (avoin kirja) ja käännös (nuoli ja kohdekieli), pilotti 5.11.2026. */
   .ik-kaanna { display: inline-flex; align-items: center; gap: 3px; font-size: .9rem; font-style: italic; color: var(--muste); }
@@ -2042,16 +2048,18 @@
   var IK_POISTA = '<span class="ik-ali"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></span>';
   // Poistoikonin viiva on okraa, kun alleviivaus on okra (varitaAl()).
   function ikPoista(h) { return h && h.okra ? IK_POISTA.replace('class="ik-ali"', 'class="ik-ali okra"') : IK_POISTA; }
-  var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
+  // Valikon Kirjaa (käyttäjän päätös): sama kynä onttona kuin tekstissä; 24 px:n koossa viiva 1,4 px kuten kopioikonin.
+  var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.17" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen merkki tekstissä (käyttäjän päätös): sama kynä onttona (piirraKirjausmerkit()). Viiva 1,35 px on käyttäjän
   // valinta: ohuin on paras, älä paksunna.
   var IK_KIRJAUS = '<svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen poisto: sama kynä, jonka yli kulkee vastakkainen viiva; paperin värinen reunus erottaa sen kynästä.
-  var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
+  var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.17" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
     '<path d="M3.5 3.5L16.5 16.5" stroke="var(--paperi)" stroke-width="4.2" fill="none"/><path d="M3.5 3.5L16.5 16.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
   var IK_KOPIOI = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.7" y="1.7" width="9.6" height="12.6"/>' +
     '<rect x="7.7" y="5.7" width="9.6" height="12.6" fill="var(--paperi)"/></svg>';
-  var IK_SULJE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg>';
+  // Valinnan ja alleviivauksen valikon raksi pienessä laatikossa valikon oikeassa yläkulmassa (CSS .sulje-ik, sijoitaPop()).
+  var IK_SULJE = '<span class="kulma"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg></span>';
   var IK_KOPIOITU = '<svg viewBox="0 0 20 20"><path d="M4.5 10.5L8.5 14.5L15.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   function ikNappi(k, ikoni, nimi, luokka) {
     return '<button type="button" data-k="' + k + '" class="ik' + (luokka ? ' ' + luokka : '') + '" aria-label="' + nimi + '" title="' + nimi + '">' + ikoni + '</button>';
@@ -5634,9 +5642,13 @@
     // Porrasvalikon alavalikko: napin puoleinen reuna pysyy (avaaAli()).
     else if (popPaikka.reuna) y = popPaikka.reuna.yla != null ? popPaikka.reuna.yla : popPaikka.reuna.ala - h;
     else if (y + h > ala - 8) y = rect.top - h - 8;
-    pop.style.left = clamp(x, 8, vw - w - 8) + 'px';
-    pop.style.top = clamp(y, yla + 8, ala - h - 8) + 'px';
+    // Kulman raksilaatikko (.sulje-ik) ulottuu valikon yli ylös ja oikealle: se pysyy ruudulla kuten valikko.
+    var k = pop.querySelector('.sulje-ik') ? KULMA_YLI : 0;
+    pop.style.left = clamp(x, 8, vw - w - 8 - k) + 'px';
+    pop.style.top = clamp(y, yla + 8 + k, ala - h - 8) + 'px';
   }
+  // Raksilaatikon (20 px, keskipiste valikon reunaviivan sisäkulmassa) ylitys valikon reunasta.
+  var KULMA_YLI = 9;
   /* Vierivän valikon alareuna leikkaa napin tekstin (35–50 % napista näkyvissä), jotta puolikas nappi kertoo valikon
      jatkuvan: mobiilin vierityspalkki näkyy vasta vieritettäessä, ja napin rajaan osuva reuna näyttäisi valikon loppuvan siihen.
      Valikko lyhenee tästä enintään 48 px; tekstiin (alaviite, sanaselitys) osuva reuna jää ennalleen. */
