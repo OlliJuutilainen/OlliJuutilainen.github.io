@@ -142,7 +142,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `__lukimeenPs` (ikkuna asettaa sen `executeScript`-funktiolla ennen tiedostoja), ja XML pysyy sivun muistissa (`__lukimeenPsXml`).
   Ilman valintoja leike on tavulleen sama kuin ilman valintaikkunaa; testi `perseus-valinnat-testi.js` (vertaa pesukoneen leikkeisiin).
   *Kukin omaksi tekstikseen* (opas 7.5): leikkeen `sarja` → `odottaa.sarja` → Latomon piilokenttä `#sarja` (JSON,
-  lisäosarajapinta) → siirron `sarja` → lukimen `tuo()`. Muuta ketju yhdessä.
+  lisäosarajapinta) → siirron `sarja` → lukimen `tuo()`. Muuta ketju yhdessä. Sovitteen `sarja`-taulukko ei ole etukentän
+  `sarja:` (julkaisusarjan nimi, merkkijono).
+  Samat valitsimet palvelevat Runebergin Raamattua: `ps.nimet` (kirjanappien lyhenteet, `ps.kuvaukset` koko nimet) ja `ps.ryhmat`
+  (salmiakkivalinnat, jotka valitsevat kirjat; luvun sivulla *tämä luku* = `psValinta.luku` ilman kirjoja ja *tämä kirja*).
   Kuvateksti on sovitteissa kokonaan kursiivinen kappale, joka alkaa tunnisteella (`*Table 1. …*`; opas 3.2): md.js tunnistaa sen
   siitä (`kuvateksti()`, `p.kuvateksti`), joten älä vaihda muotoa; puuttuvan taulukon huomautus tulee perään hakasulkeissa.
   **Sisältökuva** (`muunna()`): `figure`-elementin kuva tai sovitteen merkitsemä `img[data-luin-kuva]` (arvona saa olla kuvan
@@ -244,6 +247,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
   rajoja mittaamatta), ja alkuun Luinin huomautus *[Teksti on lähteessä koneluettu …]* (md.js:n `RE_HUOM` tuntee alkusanan *Teksti*).
   Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
   numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
+  Raamattu (`rbRaamattu()`): etusivu ja Uuden testamentin 1938 e-tekstin luvut kootaan omana tapauksenaan, koska sisällyksen
+  faksimiliniteet (vt1933/, ut1938/) estävät yleisen kokoajan. Kirjat `RB_UT` (vuoden 1938 nimet ja järjestys) ja ryhmät
+  `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös). Rajaus ikkunan valinnoista
+  (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
+  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
+  `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
+  (`--sarja pr` ennallaan).
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
@@ -403,7 +413,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (Projekt Runeberg ja Litteraturbanken) ja `otsikot-oikeus.txt` (Finlexin ennakkopäätökset) ovat tusina-radan
   `hakemisto/julkaise.js`:n tuotteita, eivät käsin muokattavia: aja se uudelleen, kun hakemisto pestään tai listan nimiä muutetaan
   (otsake on sivuston nimi täsmälleen kuten listassa). Ei Faded Pagea eikä PROPYLÄENiä. Sivu lataa ytimen vasta ensimmäisellä
-  otsikkohaulla ja Gutenbergin, pohjoismaiset ja oikeuskäytännön sen jälkeen yksi kerrallaan (`LISAT`; haku toimii jo niitä odottaessa); `robots.txt` kieltää kansion. Osumia voi olla
+  otsikkohaulla ja Gutenbergin, pohjoismaiset ja oikeuskäytännön sen jälkeen yksi kerrallaan (`LISAT`; haku toimii jo niitä odottaessa); `robots.txt` kieltää kansion.
+  Merkinnän osoitteessa voi olla #-osa, jonka sovite lukee (Runebergin Raamatun kirjat ja ryhmät); nouto välittää sen leikkurille. Osumia voi olla
   kymmeniätuhansia: korien luvut lasketaan yhdellä läpikäynnillä (`laskeOtsikot()`) ja järjestys lokeroimalla, ei korikohtaisesti.
   Korit rajaavat osumia (merkinnän omat aihekorit ja kieli, muuten sivuston), ja korin luku on otsikkohaun aikana otsikko-osumien määrä.
   Osumat ovat sivustoittain (käyttäjän päätös): yksi rivi sivustoa kohden (nimi ja osumien määrä), napautus avaa ja sulkee. Haku-rivi
