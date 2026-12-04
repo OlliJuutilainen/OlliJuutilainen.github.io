@@ -8049,17 +8049,18 @@
     if (a && !kahvaEl.alku.hidden) kahvaMerkki(a, 'k-alku');
     if (z && !kahvaEl.loppu.hidden) kahvaMerkki(z, 'k-loppu');
   }
-  // Päädyn mitat em:inä (käyttäjän päätös): pystyviiva sanavälin keskellä (KAHVA_X, sanaväli on 0,2 em), paksuus noin puolet
-  // alleviivauksesta (KAHVA_VW, vähintään laitepikseli), alapää KAHVA_ALI alleviivauksen alle ja yläpää KAHVA_YLA sisältöalueen yläreunan alle.
+  // Päädyn mitat (käyttäjän päätös): pystyviiva sanavälin keskellä (KAHVA_X em, sanaväli on 0,2 em), paksuus KAHVA_VW
+  // CSS-pikseleinä kirjasinkoosta riippumatta (laitepikseleiksi pyöristettynä), alapää KAHVA_ALI em alleviivauksen alle ja
+  // yläpää KAHVA_YLA em sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = .065, KAHVA_ALI = .25, KAHVA_YLA = .12;
+  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12;
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
     var ya = dp(KAHVA_ALI * fs), sis = r ? r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : 1.49 * fs;
     m.classList.add(luokka);
-    m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW * fs) + 'px');
+    m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW) + 'px');
     m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', dp(sis + .0142 * fs + ya - KAHVA_YLA * fs) + 'px');
   }
   function sijoitaKahvat() {
