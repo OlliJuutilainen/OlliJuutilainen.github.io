@@ -3451,42 +3451,72 @@
     });
   }
   // Soiton kuittaus ei valittele tyhjästä laatikosta (käyttäjän päätös): soitto myös lähettää odottavat merkinnät, joten
-  // *Huilua soitettiin.* riittää, ja vain todella kantautunut posti mainitaan.
-  function kantautui(n) { return n === 1 ? 'Postihuilun kautta kantautui teksti.' : 'Postihuilun kautta kantautui ' + n + ' tekstiä.'; }
+  // *Huilua soitettiin.* riittää, ja vain todella kantautunut posti mainitaan. Käsikirjastoon kantautunut (käsikirja ei nouse
+  // pinoon) mainitaan erikseen, muuten kuittaus näyttäisi tyhjältä, vaikka teksti tuli.
+  function kantautui(n, kk) {
+    kk = kk || 0;
+    var t = n + kk;
+    return 'Postihuilun kautta kantautui ' + (t === 1 ? 'teksti' : t + ' tekstiä') +
+      (!kk ? '' : !n ? ' käsikirjastoon' : ', joista ' + kk + ' käsikirjastoon') + '.';
+  }
+  // Laatikossa ollut teksti, jota ei saatu pinoon: kerrotaan painalluksesta (Soita postihuilua, asetukset, #l=), ei automaattisesta
+  // hausta. Ilman tätä yhä uudelleen epäonnistuva teksti näkyi vain kuittauksena *Huilua soitettiin.*
+  function eiKantautunut(v) {
+    if (!v || !v.length) return '';
+    if (v.length === 1) return ' Teksti ”' + v[0].id + '” ei kantautunut (' + v[0].syy + '). Sitä yritetään uudelleen seuraavalla haulla.';
+    var syyt = v.map(function (x) { return x.syy; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    return ' ' + v.length + ' tekstiä ei kantautunut (' + syyt.join(', ') + '). Niitä yritetään uudelleen seuraavalla haulla.';
+  }
   function haeLaatikko(pakko) {
     var k = laatikonKoodi();
     if (!LAATIKKO_RE.test(k) || !window.fetch || !pakko && Date.now() - laatikkoHaettu < 60000) return Promise.resolve(null);
     laatikkoHaettu = Date.now();
     var osoite = LAATIKKO_API + '?l=' + encodeURIComponent(k);
     return haeLaatikosta(osoite, true).then(function (d) {
-      var nahdyt = LS.get('luin-laatikko-nahdyt', {});
+      var nahdyt = LS.get('luin-laatikko-nahdyt', {}), virheet = [];
       var uudet = (d.texts || []).filter(function (x) { return nahdyt[k + ':' + x.id] !== x.t; });
+      function jai(x, syy) { virheet.push({ id: x.id, syy: syy }); return null; }
       return Promise.all(uudet.map(function (x) {
         return haeLaatikosta(osoite + '&id=' + encodeURIComponent(x.id)).then(function (md) {
           // Osoitteesta avattu teksti, joka huilutettiin pinosta (huiluta()), päivittää saman osoitteen tekstin, jos se on jo täällä.
-          var id = /^u-/.test(x.id) && lista.some(function (e) { return e.id === x.id; }) ? x.id : 'p-' + x.id;
+          var id = /^u-/.test(x.id) && lista.some(function (e) { return e.id === x.id; }) ? x.id : 'p-' + x.id, doc;
+          try { doc = LuinMD.parse(md); } catch (err) { return jai(x, 'tekstiä ei voitu jäsentää'); }
           return TX.kirjoita(id, md).then(function (ok) {
-            if (!ok) return null;
-            nahdyt[k + ':' + x.id] = x.t;
+            if (!ok) return jai(x, 'tallennustila on täynnä');
             // Uudelleen lähetetty teksti palaa kellarin veivihyllystöstä pinoon (käsikirja ei: se pysyy käsikirjastossa).
-            var e = lisaaListaan(id, LuinMD.parse(md), { src: 'laatikko' });
+            var e = lisaaListaan(id, doc, { src: 'laatikko' });
             if (!e.kasikirja) pinoonTuli(e);
             delete e.huiluNahty;
+            // Nähdyksi vasta pinossa: muuten kaatunut lisäys kirjasi tekstin nähdyksi, eikä laatikko tuonut sitä enää.
+            nahdyt[k + ':' + x.id] = x.t;
             return e;
           });
-        }).catch(function () { return null; });
+        }, function (err) {
+          return jai(x, /^HTTP /.test(err && err.message) ? err.message : 'ei yhteyttä');
+        }).catch(function () { return jai(x, 'tekstiä ei voitu lisätä pinoon'); });
       })).then(function (es) {
-        var tulleet = es.filter(Boolean), n = tulleet.filter(pinossa).length;
+        var tulleet = es.filter(Boolean);
+        function laske() {
+          return { n: tulleet.filter(pinossa).length, kk: tulleet.filter(function (e) { return e.kasikirja; }).length };
+        }
+        var a = laske(), n = a.n;
         if (n) tusina(es);
         // Nähdyiksi vasta, kun pino on tallessa: muuten täydellä tallennustilalla haettu teksti jäisi pinon ulkopuolelle, eikä
         // laatikko toisi sitä uudelleen. Pino tallennetaan myös, kun tullut teksti on kellarissa tai käsikirjastossa.
         if (!tulleet.length || LS.set('luin-lista', lista)) LS.set('luin-laatikko-nahdyt', nahdyt);
         else viesti('Tallennustila on täynnä: pinoa ei voitu tallentaa.');
-        if (n && tila.nakyma === 'lista' && !tila.arkisto) { naytaLista(); viesti(kantautui(n) + tusinaLisa()); }
-        // Merkinnät tekstien jälkeen, jotta juuri tullut teksti saa omansa.
+        var pinoNakyy = function () { return tila.nakyma === 'lista' && !tila.arkisto; };
+        if ((n || a.kk) && pinoNakyy()) {
+          if (n) naytaLista();
+          viesti(kantautui(n, a.kk) + tusinaLisa() + (pakko ? eiKantautunut(virheet) : ''));
+        }
+        // Merkinnät tekstien jälkeen, jotta juuri tullut teksti saa omansa. Niiden luokittelu voi viedä juuri tulleen
+        // käsikirjastoon (P.yhdistaLk()): kuittaus päivitetään vastaamaan sitä.
         return postiVastaanota(k, d.merk || []).then(function () {
           postiLahetaLikaiset();
-          return { n: n, kaikki: (d.texts || []).length };
+          var b = laske();
+          if (b.kk > a.kk && pinoNakyy()) viesti(kantautui(b.n, b.kk) + (pakko ? eiKantautunut(virheet) : ''));
+          return { n: b.n, kk: b.kk, virheet: virheet, kaikki: (d.texts || []).length };
         });
       });
     }).catch(function (err) { if (pakko) throw err; return null; });
@@ -3719,7 +3749,7 @@
     laatikkoHaettu = Date.now(); naytaLista();
     viesti('Huilu soi laatikkolauseella ' + k + '…');
     haeLaatikko(true).then(function (r) {
-      if (!r.n) viesti('Laatikkolause ' + k + ' on käytössä. Huilua soitettiin.');
+      if (!r.n && !r.kk) viesti('Laatikkolause ' + k + ' on käytössä. Huilua soitettiin.' + eiKantautunut(r.virheet));
     }, function (err) {
       viesti('Laatikkolause ' + k + ' on käytössä, mutta laatikkoa ei tavoitettu (' + err.message + '). Haku yritetään uudelleen.');
     });
@@ -3733,7 +3763,7 @@
     soitaHuilua($('#huilulohko-aset'));
     tieto.textContent = 'Haetaan…'; piirraPosti();
     haeLaatikko(true).then(function (r) {
-      tieto.textContent = 'Laatikkolause tallennettu. Huilua soitettiin.' + (r.n ? ' ' + kantautui(r.n) : '');
+      tieto.textContent = 'Laatikkolause tallennettu. Huilua soitettiin.' + (r.n || r.kk ? ' ' + kantautui(r.n, r.kk) : '') + eiKantautunut(r.virheet);
     }, function (err) {
       tieto.textContent = 'Laatikkolause tallennettu, mutta laatikkoa ei tavoitettu (' + err.message + '). Haku yritetään uudelleen pinossa.';
     });
@@ -3817,7 +3847,7 @@
     if (!LAATIKKO_RE.test(laatikonKoodi())) return;
     viesti('Huilu soi…');
     haeLaatikko(true).then(function (r) {
-      if (r && !r.n) { viesti('Huilua soitettiin.'); ajastaUusinta(); }
+      if (r && !r.n && !r.kk) { viesti('Huilua soitettiin.' + eiKantautunut(r.virheet)); ajastaUusinta(); }
     }, function (err) {
       viesti('Laatikkoa ei tavoitettu (' + err.message + '). Yritä uudelleen.');
     });
