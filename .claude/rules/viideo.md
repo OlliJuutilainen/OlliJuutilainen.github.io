@@ -106,8 +106,13 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   pinnan alareunassa; TUSINASOFTin koko (logon korkeus × 1,08125, 34,6 px) on valittu niin, että sen versaalikorkeus on
   sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = logon x-korkeus 17/22). TUSINASOFTin ja
   näppäinohjeen alareuna samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
-  1240–1399 px leveydellä logo, TUSINASOFT ja ohje pienenevät näytön mukana (`2,18vw + 1,5px`; 1240 px: 28,5 px), jotta
-  ohje mahtuu riville. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
+  Kaikki palkin mitat (REC, taskumarginaali, kulman säde, välit, logo, TUSINASOFT, ohje) ovat yhden yksikön
+  monikertoja ja kasvavat yhdessä (käyttäjä: "suurenna nappia ja ohjeita ja pratityasamutpada-meiningillä kaikkea").
+  1240 px:stä ylöspäin koko seuraa näytön leveyttä niin, että ohje mahtuu samalle riville vähintään 56 yksikön päähän
+  TUSINASOFTista: logo `min(40px, 1,757vw + 6,77px)` (1240: 28,5; 1440: 32; 1680: 36,3; 1890 ja yli: 40, REC-rengas
+  60). Alle 1240 px logo 32. Palkin alareuna on laskettu niin, että koko ohjeen (selitteiden versaalin yläreunasta
+  näppäinlaatikoiden alareunaan) pystysuuntainen keskikohta on palkin keskikohdassa (käyttäjän päätös): palkin korkeus
+  = 2 × perusviiva − ohjeen korkeus. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
   painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
   yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT pienenä
   (13 px; alle 480 px koko seuraa jäljelle jäävää tilaa `clamp(8px, 7.8vw − 19.7px, 14px)`, harvennus .16em);
