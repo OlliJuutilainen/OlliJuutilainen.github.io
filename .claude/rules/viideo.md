@@ -7,6 +7,7 @@ paths:
 
 *VideoKoti* (käyttäjän antama nimi; aiemmat työnimet Viideo ja VITEO·KOTI; tunnisteet kuten kansio `viideo/`,
 KV-etuliite `viideo:`, reitti `/api/viideo` ja localStorage-avain `viideo-koodi` pysyvät) on kotivideopätkien katselusivu `viideo/index.html`: koodi avaa yhden Dropbox- tai Drive-kansion mp4-videot.
+Koodin luo *Videoloihdin* `viideo/uusi.html` (alla).
 Se on erillinen ohjelma eikä KEICK•WALK-soittimen tila. Workerista se lainaa vain kansiokeikan kansiokoodin (laji
 `VIIDEO_KANSIO`, ks. alla).
 
@@ -17,14 +18,15 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 - KV `LOCATIONS`, avain `viideo:<koodi>`, arvo `{ "title": "…", "sub": "…", "folder": "<kansion jakolinkki>" }`
   (`sub` valinnainen, näkyy otsikon alla).
-- Koodi on muotoa `^[a-z0-9]{12,32}$`. Se on pidempi kuin keikan tunnus, koska koodi on ainoa lukko; tee se satunnaisena
-  (`LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 20`).
+- Koodi on muotoa `^[a-z0-9]{12,32}$`. Se on pidempi kuin keikan tunnus, koska koodi on ainoa lukko; tee se satunnaisena.
+  Videoloihdin arpoo 20 merkkiä `crypto.getRandomValues`illa ilman sekoittuvia merkkejä (ei `0`, `1`, `l`, `o`; 32 merkin
+  aakkosto, 100 bittiä), koska koodi näppäillään joskus kaukosäätimellä. Käsin: `LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 20`.
 - Kansiolinkki samassa muodossa kuin kansiokeikassa: Drive `https://drive.google.com/drive/folders/<ID>` (valinnainen
   `?resourcekey=…`, muut parametrit kuten `?usp=sharing` pois), Dropbox `https://www.dropbox.com/scl/fo/…` ilman
   `dl`-parametria. Dropbox-kansion pitää olla sen tilin oma, jolle workerin Dropbox-avain on tehty; Drive-kansio jaetaan
   kaikille linkin saaneille.
-- Tallennus tehdään vain wranglerilla: julkista luontireittiä tai luontisivua ei ole. Komento on samaa muotoa kuin
-  Keikkaloihtimen tulostama (wrangler 3.114.17); heittomerkki arvossa kirjoitetaan `'\''`:
+- Tallennus tehdään wranglerilla: julkista luontireittiä ei ole, ja Videoloihdin vain tulostaa komennon. Komento on samaa
+  muotoa kuin Keikkaloihtimen tulostama (wrangler 3.114.17); heittomerkki arvossa kirjoitetaan `'\''`:
 
   ```
   NS='033276b4df18419a8eb60a7d42a4efef'
@@ -38,6 +40,18 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   Katsojan linkki on `https://ollijuutilainen.github.io/viideo/#<koodi>`.
 - Pääsyn peruminen: vastaus sisältää kansiolinkin (koko kansion lataus), joten koodin poisto (`kv:key delete`) ei riitä,
   jos linkki on jo nähty. Uusi myös kansion jakolinkki.
+
+### Videoloihdin (`viideo/uusi.html`)
+
+VideoKodin vastine Keikkaloihtimelle (nimi on työnimi). Kentät koodi (*Arvo uusi*, *Hae*), otsikko, lisätieto ja kansion
+linkki; tulostaa yllä olevan `kv:key put` -komennon, katselulinkin ja *Koodin poisto* -kohdassa `kv:key delete` -komennon.
+Sivu ei kirjoita verkkoon. Kansiolinkki muutetaan samaan muotoon kuin Keikkaloihtimen kansiokeikassa (`normalizeFolder`,
+workerin `FOLDER_RE`). Koodikenttään saa liittää katselulinkin (`…/viideo/#koodi/3`, `?tv#koodi`). *Hae* lukee
+`/api/viideo`:sta otsikon, lisätiedon ja kansion sekä näyttää kansion videot katselusivun numeroinnilla, alikansiot
+ryhmäotsikkoina; esikatselua ennen tallennusta ei ole, koska kansion luku vaatii KV:ssä olevan koodin.
+Katselusivu ei linkitä Videoloihtimeen. Ilme on työkalusivun: VideoKodin värit (harmaa pinta, mustat kentät ja komennot,
+tummanharmaat napit mustalla reunalla, virheet sähkönsinisellä), järjestelmäfontit, ei pikselikirjasinta eikä pyöristyksiä,
+logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 
 ### Worker
 
