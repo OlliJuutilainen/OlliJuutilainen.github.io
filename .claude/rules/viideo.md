@@ -101,10 +101,13 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026` (30 px, logon kokoon vertautuvana), välissä
-  reilu 72 px. VideoKotin yläreuna on punaisen napin yläreunassa ja alareuna mustan lieriön pinnan alareunassa
-  (38 px); TUSINASOFTin ja näppäinohjeen alareuna samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän
-  päätökset). Kapealla (alle 720 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
+  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026`, välissä reilu 72 px. VideoKoti on 32 px
+  (käyttäjän valinta C: hiukan pienempi kuin punaisen napin yläreunaan ulottuva 38 px) ja sen alareuna mustan lieriön
+  pinnan alareunassa; TUSINASOFTin koko (logon korkeus × 1,08125, 34,6 px) on valittu niin, että sen versaalikorkeus on
+  sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = logon x-korkeus 17/22). TUSINASOFTin ja
+  näppäinohjeen alareuna samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
+  1240–1399 px leveydellä logo, TUSINASOFT ja ohje pienenevät näytön mukana (`2,18vw + 1,5px`; 1240 px: 28,5 px), jotta
+  ohje mahtuu riville. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
   painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
   yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT pienenä
   (13 px; alle 480 px koko seuraa jäljelle jäävää tilaa `clamp(8px, 7.8vw − 19.7px, 14px)`, harvennus .16em);
@@ -115,8 +118,10 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
-  nuolet kolmioina); ohjeen alareuna samalla viivalla kuin painatusten ja renkaan alareuna, selitteet samalla rivillä.
-  Ohjeen oikea reuna on sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä (keskikohta noin 81–84 %
+  nuolet kolmioina). Näppäinlaatikoiden korkeus on logon x-korkeus: laatikoiden yläreuna samassa kuin e, o ja
+  TUSINASOFT, alareuna painatusten ja renkaan alareunan viivalla; selitteet samalla rivillä. Poikkeuksena nuolet: niiden
+  alareuna ei liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös).
+  Ohjeen oikea reuna on sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä (keskikohta noin 80–82 %
   leveydestä; käyttäjä: ensin keskemmäs, sitten hiukan oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
   puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä

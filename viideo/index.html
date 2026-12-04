@@ -229,7 +229,7 @@
   /* ---- 0: laitteisto (kameran runko) ---- */
   /* REC-nappi on nurkassa kuin taskussa: sama marginaali (12 px) vasemmalle ja ylös, ja yläkulman pyöristys on
      samankeskinen renkaan kanssa (säde = renkaan säde 24 + marginaali). */
-  .hw { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 40px; padding: 12px 24px 16px 12px;
+  .hw { --lh: 32px; flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 40px; padding: 12px 24px 16px 12px;
     background: var(--hw); color: var(--hw-ink); border-radius: 36px 36px 0 0; }
   /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan lieriön pinnan alareuna (ei varjossa olevaa kylkeä
      eikä vivun nipukkaa): .rec-laatikko päättyy renkaan pinnan alareunaan (48 px), ja sen perusviiva on laatikon
@@ -251,12 +251,13 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  .names2 { --lh: 38px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 72px; }
+  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 72px; }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #c9c9c9; }
-  /* Leveällä VideoKotin yläreuna punaisen napin yläreunassa ja alareuna lieriön pinnan alareunassa (38 px).
-     Kapealla (alle 720 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
+  /* Leveällä VideoKoti 32 px, alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
+     versaalikorkeus on sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = x-korkeus 17/22 logosta).
+     Kapealla (alle 960 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
      matalammaksi), maltillinen logo ja TUSINASOFT pienenä; puhelimessa TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
-  @media (max-width: 719px) {
+  @media (max-width: 959px) {
     .brand { gap: 16px; }
     .names2 { --lh: 28px; column-gap: 18px; }
     .names2 .foot { font-size: 13px; letter-spacing: 0.22em; }
@@ -267,26 +268,32 @@
     .names2 { --lh: 25px; column-gap: 12px; }
     .names2 .foot { font-size: clamp(8px, calc(7.8vw - 19.7px), 14px); letter-spacing: 0.16em; }
   }
-  .foot { margin: 0; font: 100 30px/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
+  .foot { margin: 0; font: 100 calc(var(--lh) * 1.08125)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
      Ohjeen alareuna (napit ja nuolet) samalla viivalla kuin painatusten alareuna: laatikko alkaa REC-renkaan
      yläreunasta ja on yhtä korkea kuin .rec, sisältö laatikon pohjassa. Vaakasuunnassa keskellä painatusten ja
      oikean reunan välistä tilaa: oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä
      (sisältö enintään 1140 px keskellä, joten puoliväli on 0,75 × leveys + 265 px). Kapeammalla kuin 1240 px, missä ohje ei enää
      mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
-  .keys { display: none; align-self: flex-start; min-height: 48px; margin: 0 max(0px, calc(25vw - 289px)) 0 auto; flex-wrap: wrap; align-items: flex-end;
+  .keys { --k: calc(var(--lh) * 17 / 22); display: none; align-self: flex-start; min-height: 48px; margin: 0 max(0px, calc(25vw - 289px)) 0 auto; flex-wrap: wrap; align-items: flex-end;
     align-content: flex-end; gap: 12px 20px; min-width: 0; }
   @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
-  .kg { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .kl { font: 600 9.5px/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
-  .kc { display: flex; align-items: flex-end; gap: 4px; min-height: 18px; font: 700 11px/1 var(--sans); color: var(--hw-ink); white-space: nowrap; }
-  .kc b { display: block; min-width: 17px; padding: 2px 3px; border: 1.5px solid currentColor; text-align: center; }
-  /* Nuolet kolmioina, jotta niiden alareuna osuu tarkasti viivalle. */
-  .ar { width: 0; height: 0; border: 0 solid transparent; }
-  .ar.l { border-width: 5px 9px 5px 0; border-right-color: currentColor; }
-  .ar.r { border-width: 5px 0 5px 9px; border-left-color: currentColor; }
-  .ar.u { border-width: 0 5px 9px; border-bottom-color: currentColor; }
-  .ar.d { border-width: 9px 5px 0; border-top-color: currentColor; }
+  /* 1240–1399 px: logo, TUSINASOFT ja ohje pienenevät näytön mukana (1240 px: 28,5 px logo), jotta ohje mahtuu riville. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) and (max-width: 1399px) { .hw { --lh: calc(2.18vw + 1.5px); } }
+  /* Näppäinlaatikon korkeus --k = logon x-korkeus (= TUSINASOFTin versaali): laatikoiden yläreuna samassa kuin e, o
+     ja TUSINASOFT, alareuna perusviivalla. Muut ohjeen mitat suhteessa siihen. */
+  .kg { display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * 0.28); }
+  .kl { font: 600 calc(var(--k) * 0.53)/1 var(--sans); letter-spacing: 0.08em; color: var(--hw-ink); white-space: nowrap; }
+  .kc { display: flex; align-items: flex-end; gap: calc(var(--k) * 0.2); min-height: var(--k); font: 700 calc(var(--k) * 0.6)/1 var(--sans);
+    color: var(--hw-ink); white-space: nowrap; }
+  .kc b { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: var(--k); min-width: var(--k);
+    padding: 0 calc(var(--k) * 0.22); border: 2px solid currentColor; }
+  /* Nuolet kolmioina (tarkka koko); poikkeuksena muista niiden keskikohta on laatikoiden keskikohdan korkeudella. */
+  .ar { align-self: center; width: 0; height: 0; border: 0 solid transparent; --a: calc(var(--k) * 0.28); --b: calc(var(--k) * 0.5); }
+  .ar.l { border-width: var(--a) var(--b) var(--a) 0; border-right-color: currentColor; }
+  .ar.r { border-width: var(--a) 0 var(--a) var(--b); border-left-color: currentColor; }
+  .ar.u { border-width: 0 var(--a) var(--b); border-bottom-color: currentColor; }
+  .ar.d { border-width: var(--b) var(--a) 0; border-top-color: currentColor; }
 </style>
 </head>
 <body>
