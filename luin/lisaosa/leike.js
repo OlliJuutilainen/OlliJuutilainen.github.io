@@ -23,6 +23,11 @@
   // Ilman valintoja leike on tavulleen sama kuin ennen lajeja.
   const LAJIT_POIS = globalThis.__lukimeenLajit || {};
   globalThis.__lukimeenLajit = null;
+  // Tekstin valinta (laparola, uskonkirjat): ikkuna antaa sovitteen tunnuksen alla { teksti, rinnalla, variantit }. Luetaan ja
+  // nollataan kuten muut valinnat. Sovite palauttaa tuloksessa tv:n (tarjolla olevat tekstit ja tehty valinta), ja ikkuna piirtää
+  // siitä valitsimet. Ilman valintoja leike on sama kuin sivun näyttämästä tekstistä.
+  const TV_VALINNAT = globalThis.__lukimeenTv || {};
+  globalThis.__lukimeenTv = null;
   // Lajien kirjanpito sovitteelle: pois(avain) kertoo, jätetäänkö laji pois, laske(avain, solmu) laskee lajin huomautukset
   // (sama solmu kerran). nimet: [avain, nimi, ryhmä] näyttöjärjestyksessä.
   function lajit(tunnus, nimet) {
@@ -43,12 +48,13 @@
     if (!m.has(avain)) m.set(avain, Promise.resolve().then(hae).catch(() => '').then(t => { if (!t) m.delete(avain); return t || ''; }));
     return m.get(avain);
   }
-  // Sivu tekstinä muistiin (credentials kuten hae()); ms: aikaraja.
-  function muistiTeksti(u, ms) {
+  // Sivu tekstinä muistiin (credentials kuten hae()); ms: aikaraja. vieras: haku ei lähetä eikä tallenna evästeitä (laparola ja
+  // uskonkirjat tallentavat näytön valinnat evästeeseen, eikä leikkurin oma haku saa muuttaa käyttäjän asetuksia sivustolla).
+  function muistiTeksti(u, ms, vieras) {
     return muistissa(u, async () => {
       const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), ms);
       try {
-        const r = await fetch(u, { credentials: 'same-origin', signal: ohi.signal });
+        const r = await fetch(u, { credentials: vieras ? 'omit' : 'same-origin', signal: ohi.signal });
         return r.ok ? await r.text() : '';
       } finally { clearTimeout(ajastin); }
     });
@@ -7471,61 +7477,129 @@
   /* laparola.net/greco (mietintämyssy 22.11.2026, sivustoehdokkaat-3 kärki 12): Uuden testamentin kreikkalainen teksti (SBL Greek
      New Testament) luku kerrallaan ja valinnaisesti tekstivariantit käsikirjoitussiglumeineen. Sivu: h3 Kirja N (Manuscript
      Comparator, Audio), sitten yksi p, jossa jae on <strong>N</strong>&nbsp;<span class="uni"> ja jokainen sana linkki
-     (parola.php), kappaleraja <br> jakeen lopussa; mahdolliset rinnakkaistekstit (h3 Westcott and Hort, Tischendorf) ja h3 Variant
-     readings (h4), jonka kappaleet ovat jakeittain: <b>1:3</b> (Münster)<br> lemma] todistajat<br> lemma] todistajat (todistajan nimiö
-     title-attribuutissa jää pois). Yleinen leikkaus ei erota tekstiä ja apparaattia, ja jokaisesta sanasta tulee viitelinkki.
-     Sovite: kappaleet <br>-rajoista, jaenumero yläindeksiksi (kohdat:
-     yläindeksit), jakeen variantit sen loppuun yhdeksi alaviitteeksi (lukema rivillään). Monisanainen yläindeksi (Heracleon
-     according to Origen) sulkeisiin, koska yläindeksissä ei voi olla välilyöntiä; kirjoitussuunnan merkit (U+202D א:n edellä) pois.
-     Rinnakkaistekstit jäävät pois (ne toistaisivat luvun ja sen jaenumerot). Lomake lähettää POSTin, joten lähteeksi pysyvä
+     (parola.php), kappaleraja <br> jakeen lopussa; asetusten mukaan muut tekstit (h4 Westcott and Hort, Tischendorf, Byzantine,
+     kukin samanlaisena p:nä) ja h4 Variant readings, jonka kappaleet ovat jakeittain: <b>1:3</b> (Münster)<br> lemma] todistajat<br>
+     lemma] todistajat (todistajan nimiö title-attribuutissa jää pois). Yleinen leikkaus ei erota tekstiä ja apparaattia, ja
+     jokaisesta sanasta tulee viitelinkki.
+     Sovite: kappaleet <br>-rajoista, jaenumero yläindeksiksi (kohdat: yläindeksit), jakeen variantit sen loppuun yhdeksi
+     alaviitteeksi (lukema rivillään). Monisanainen yläindeksi (Heracleon according to Origen) sulkeisiin, koska yläindeksissä ei
+     voi olla välilyöntiä; kirjoitussuunnan merkit (U+202D א:n edellä) pois. Lomake lähettää POSTin, joten lähteeksi pysyvä
      GET-osoite lomakkeen valinnoista (index.php?rif1=50&rif2=1&varianti=s). Ei mainoksia eikä lahjoituspyyntöä; sivu ei kerro
-     tekstin lisenssiä. Testi --sarja laparola. */
-  function laparola() {
-    if (!/(^|\.)laparola\.net$/i.test(location.hostname) || !/^\/greco\//.test(location.pathname)) return null;
-    const SUUNTA = /[‪-‮⁦-⁩]/g;
-    const el = document.createElement('div'), maar = [];
-    let otsikko = '', luku = '', jakeita = 0;
-    const loppu = new Map();
-    const varaosa = [...document.querySelectorAll('h3, h4')].find(h => /^variant readings$/i.test(rivi(h.textContent)));
-    const vain = n => n.replace(SUUNTA, '');
-    for (const h of document.querySelectorAll('h3')) {
+     tekstin lisenssiä. Testi --sarja laparola.
+     Tekstin valinta (TV_VALINNAT.laparola): teksti (SBL, Westcott–Hort, Tischendorf, bysanttilainen) ja toinen rinnalle
+     jakeittain lomitettuna (lomitaJaksot()), variantit päälle tai pois. Ilman valintaa SBL ja variantit sivun mukaan. Sivulta
+     puuttuva teksti tai apparaatti haetaan kerran saman luvun sivulta kaikkien tekstien kanssa ilman evästeitä (sivusto tallentaa
+     näyttövalinnat evästeeseen). Variantit vain SBL:n kanssa, koska apparaatin lemmat ovat SBL:n tekstiä. WH:lla on oma
+     kappalejako ja lainausten rivitys (<br> jakeen sisällä välilyönniksi, lihavoidut Vanhan testamentin lainaukset
+     lihavoinneiksi); Tischendorfin ja bysanttilaisen tekstin kappalejako on vajaa tai puuttuu, joten ne saavat SBL:n kappaleet. */
+  const LP_TEKSTIT = [
+    { avain: 'sbl', nimi: 'SBL', teos: 'SBL Greek New Testament', oma: true },
+    { avain: 'wh', nimi: 'Westcott–Hort', teos: 'Westcott–Hort (1881)', h: /westcott/i, oma: true },
+    { avain: 'tisch', nimi: 'Tischendorf', teos: 'Tischendorf, 8. laitos (1869–1872)', h: /tischendorf/i },
+    { avain: 'biz', nimi: 'bysanttilainen', teos: 'Bysanttilainen teksti (Robinson 2005)', h: /byzant|bizantin/i }
+  ];
+  const LP_SUUNTA = /[\u202a-\u202e\u2066-\u2069]/g;
+  // Sivun osat: luvun otsikko ja numero, tekstien kappaleet avaimittain ja varianttien otsake.
+  function lpOsiot(d) {
+    const o = { otsikko: '', luku: '', p: {}, varaosa: null };
+    for (const h of d.querySelectorAll('h3')) {
       const nimi = rivi(h.textContent.replace(/\([^()]*\)/g, ''));
       const m = /^(.+?)\s+(\d+)$/.exec(nimi);
       const p = h.nextElementSibling;
       if (!m || !p || p.tagName !== 'P' || !p.querySelector('strong + span.uni, strong')) continue;
-      if (!otsikko) otsikko = nimi;
-      luku = m[2];
-      let kpl = document.createElement('p');
-      const valmis = () => { if (rivi(kpl.textContent)) el.appendChild(kpl); kpl = document.createElement('p'); };
-      for (const x of [...p.childNodes]) {
-        if (x.nodeName === 'STRONG' && /^\d+$/.test(rivi(x.textContent))) {
-          const sup = document.createElement('sup'); sup.textContent = rivi(x.textContent);
-          if (kpl.childNodes.length) kpl.appendChild(document.createTextNode(' '));
-          kpl.appendChild(sup); kpl.appendChild(document.createTextNode(' ')); jakeita++;
-          continue;
-        }
-        if (x.nodeName === 'SPAN') {
-          const k = x.cloneNode(true);
-          k.querySelectorAll('a').forEach(a => a.replaceWith(...a.childNodes));
-          const br = !!k.querySelector('br');
-          k.querySelectorAll('br').forEach(b => b.remove());
-          kpl.append(document.createTextNode(vain(k.textContent).replace(/\s+/g, ' ').trim()));
-          // Jakeen loppu: variantin alaviitteen paikka.
-          const nro = kpl.querySelector('sup:last-of-type');
-          if (nro) loppu.set(luku + ':' + nro.textContent, { kpl, solmu: kpl.lastChild });
-          if (br) valmis();
-          continue;
-        }
-      }
-      valmis();
+      o.otsikko = nimi; o.luku = m[2]; o.p.sbl = p;
       break;
     }
-    if (jakeita < 3) return null;
+    for (const h of d.querySelectorAll('h3, h4')) {
+      const nimi = rivi(h.textContent);
+      if (/^variant readings$/i.test(nimi)) { if (!o.varaosa) o.varaosa = h; continue; }
+      const t = h.tagName === 'H4' && LP_TEKSTIT.find(x => x.h && x.h.test(nimi));
+      if (!t || o.p[t.avain]) continue;
+      // <h4>…</h4><p><p><strong>1</strong>: ensimmäinen p on tyhjä.
+      let p = h.nextElementSibling;
+      while (p && p.tagName === 'P' && !rivi(p.textContent)) p = p.nextElementSibling;
+      if (p && p.tagName === 'P' && p.querySelector('strong')) o.p[t.avain] = p;
+    }
+    return o;
+  }
+  // Tekstin kappale leikkeen kappaleiksi: jaenumero yläindeksiksi (data-ps lomitusta varten). Kappaleraja on <br> jakeen lopussa,
+  // tai rajat (jakeet, joiden jälkeen SBL:n kappale vaihtuu), kun tekstillä ei ole omaa jakoa. loppu: jakeen viimeinen solmu
+  // (variantin alaviitteen paikka).
+  function lpRunko(p, luku, rajat) {
+    const el = document.createElement('div'), loppu = new Map(), omat = new Set();
+    const vain = n => n.replace(LP_SUUNTA, '');
+    let kpl = document.createElement('p'), jakeita = 0, jae = '';
+    const valmis = () => { if (rivi(kpl.textContent)) el.appendChild(kpl); kpl = document.createElement('p'); };
+    for (const x of [...p.childNodes]) {
+      if (x.nodeName === 'STRONG' && /^\d+$/.test(rivi(x.textContent))) {
+        const sup = document.createElement('sup'); sup.textContent = jae = rivi(x.textContent); sup.setAttribute('data-ps', '');
+        if (kpl.childNodes.length) kpl.appendChild(document.createTextNode(' '));
+        kpl.appendChild(sup); kpl.appendChild(document.createTextNode(' ')); jakeita++;
+        continue;
+      }
+      if (x.nodeName !== 'SPAN') continue;
+      const k = x.cloneNode(true);
+      k.querySelectorAll('a').forEach(a => a.replaceWith(...a.childNodes));
+      let raja = false;
+      for (let c = k.lastChild; c; c = c.previousSibling) { if (c.nodeType === 3 && !c.nodeValue.trim()) continue; raja = c.nodeName === 'BR'; break; }
+      k.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+      k.querySelectorAll('b').forEach(b => { const v = document.createElement('strong'); v.append(...b.childNodes); b.replaceWith(v); });
+      k.normalize();
+      if (!k.firstElementChild) kpl.append(document.createTextNode(vain(k.textContent).replace(/\s+/g, ' ').trim()));
+      else {
+        const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT), tekstit = [];
+        while (w.nextNode()) { w.currentNode.nodeValue = vain(w.currentNode.nodeValue).replace(/\s+/g, ' '); tekstit.push(w.currentNode); }
+        if (tekstit.length) {
+          tekstit[0].nodeValue = tekstit[0].nodeValue.replace(/^ /, '');
+          tekstit[tekstit.length - 1].nodeValue = tekstit[tekstit.length - 1].nodeValue.replace(/ $/, '');
+        }
+        kpl.append(...k.childNodes);
+      }
+      const nro = kpl.querySelector('sup:last-of-type');
+      if (nro) loppu.set(luku + ':' + nro.textContent, { kpl, solmu: kpl.lastChild });
+      if (raja) omat.add(jae);
+      if (rajat ? rajat.has(jae) : raja) valmis();
+    }
+    valmis();
+    return { el, jakeita, loppu, rajat: omat };
+  }
+  async function laparola() {
+    if (!/(^|\.)laparola\.net$/i.test(location.hostname) || !/^\/greco\//.test(location.pathname)) return null;
+    const V = TV_VALINNAT.laparola || {};
+    let o = lpOsiot(document);
+    if (!o.p.sbl) return null;
+    const otsikko = o.otsikko, maar = [];
+    const tieto = k => LP_TEKSTIT.find(t => t.avain === k);
+    let teksti = tieto(V.teksti) ? V.teksti : 'sbl', rinnalla = tieto(V.rinnalla) && V.rinnalla !== teksti ? V.rinnalla : '';
+    let variantit = teksti === 'sbl' && (typeof V.variantit === 'boolean' ? V.variantit : !!o.varaosa);
+    // Pysyvä osoite lomakkeen valinnoista (POST-sivulla osoitteessa ei ole kohtaa).
+    const kirjaV = document.querySelector('select[name="rif1"] option[selected], select[name="rif1"] option:checked');
+    const kohtaV = document.querySelector('input[name="rif2"]');
+    const pysyva = q => kirjaV && kohtaV && kohtaV.value ? new URL('index.php?rif1=' + encodeURIComponent(kirjaV.value) + '&rif2=' + encodeURIComponent(kohtaV.value)
+      + q, location.href).href : '';
+    let syy = '';
+    if ([teksti, rinnalla].some(k => k && !o.p[k]) || variantit && !o.varaosa) {
+      const u = pysyva('&varianti=s&wh=s&tisch=s&biz=s');
+      const t = u ? await muistiTeksti(u, 20000, true) : '';
+      const o2 = t ? lpOsiot(jasenna(t)) : null;
+      if (o2 && o2.p.sbl && o2.luku === o.luku) o = o2;
+      else {
+        syy = 'valittua tekstiä ei saatu';
+        if (!o.p[teksti]) teksti = 'sbl';
+        if (rinnalla && !o.p[rinnalla]) rinnalla = '';
+        variantit = variantit && teksti === 'sbl' && !!o.varaosa;
+      }
+    }
+    const sbl = lpRunko(o.p.sbl, o.luku, null);
+    const runko = k => k === 'sbl' ? sbl : lpRunko(o.p[k], o.luku, tieto(k).oma ? null : sbl.rajat);
+    const A = runko(teksti);
+    if (A.jakeita < 3) return null;
     // Variantit jakeittain: <b>1:50</b> aloittaa jakeen, seuraavat kappaleet ilman sitä jatkavat samaa.
-    if (varaosa) {
+    if (variantit && o.varaosa) {
+      const vain = n => n.replace(LP_SUUNTA, '');
       let jae = '', lukemat = [];
       const kirjaa = () => {
-        const kohta = loppu.get(jae);
+        const kohta = A.loppu.get(jae);
         if (kohta && lukemat.length) {
           const tunnus = 'lp' + (maar.length + 1);
           kohta.solmu.after(merkki(tunnus));
@@ -7533,7 +7607,7 @@
         }
         lukemat = [];
       };
-      for (let n = varaosa.nextElementSibling; n && n.tagName === 'P'; n = n.nextElementSibling) {
+      for (let n = o.varaosa.nextElementSibling; n && n.tagName === 'P'; n = n.nextElementSibling) {
         const k = n.cloneNode(true);
         const b = k.querySelector('b');
         if (b && /^\d+:\d+$/.test(rivi(b.textContent))) {
@@ -7550,14 +7624,101 @@
       }
       kirjaa();
     }
+    let el = A.el, lomitus = null;
+    if (rinnalla) {
+      const B = runko(rinnalla);
+      const L = B.jakeita >= 3 ? lomitaJaksot(A.el, B.el) : {};
+      if (L.el) { el = L.el; lomitus = rinnalla; } else syy = syy || 'rinnakkaistekstin jakeet eivät osu';
+    }
+    el.querySelectorAll('sup[data-ps]').forEach(x => x.removeAttribute('data-ps'));
     el.normalize();
-    // Pysyvä osoite lomakkeen valinnoista (POST-sivulla osoitteessa ei ole kohtaa).
-    const kirjaV = document.querySelector('select[name="rif1"] option[selected], select[name="rif1"] option:checked');
-    const kohtaV = document.querySelector('input[name="rif2"]');
-    const lahde = kirjaV && kohtaV && kohtaV.value ? new URL('index.php?rif1=' + encodeURIComponent(kirjaV.value) + '&rif2=' + encodeURIComponent(kohtaV.value)
-      + (maar.length ? '&varianti=s' : ''), location.href).href : osoite;
-    return { html: irrota([el]).innerHTML, otsikko, teos: 'SBL Greek New Testament', sivusto: 'laparola.net', kohdat: 'yläindeksit', lahde, maar,
-      naytto: 'laparola.net' };
+    const lahde = pysyva((maar.length ? '&varianti=s' : '') + [teksti, lomitus].filter(k => k && k !== 'sbl').map(k => '&' + k + '=s').join('')) || osoite;
+    const nimet = [teksti, lomitus].filter(Boolean).map(k => tieto(k));
+    return { html: irrota([el]).innerHTML, otsikko, teos: nimet.map(t => t.teos).join(' ja '), sivusto: 'laparola.net', kohdat: 'yläindeksit',
+      ladonta: lomitus ? 'lomitettu käännös' : '', lahde, maar,
+      naytto: 'laparola.net' + (teksti !== 'sbl' || lomitus ? ' (' + nimet.map(t => t.nimi).join(' ja ') + ')' : '') + (syy ? ' (' + syy + ')' : ''),
+      tv: { tunnus: 'laparola', tekstit: LP_TEKSTIT.map(t => ({ avain: t.avain, nimi: t.nimi })), teksti, rinnalla: lomitus || '', variantitKun: 'sbl',
+        variantit: teksti === 'sbl' ? maar.length > 0 : null } };
+  }
+
+  /* Raamattu.uskonkirjat.net (raamattuhaku): Uusi testamentti luku kerrallaan valittuna tekstinä ja toinen rinnalla jakeittain.
+     Sivu: lomake (ref: Luuk. 11, ctx, mod1–mod3: valitut käännökset option[selected]), table.search (td.colcenter strong: Luukas 11;
+     muulla kuin koko luvun sivulla myös Näytä koko luku -linkki) ja table.text, jonka rivillä on solu kutakin valittua käännöstä
+     kohden: div.text "1 Ja kun hän …" (kreikan sanat linkkejä Thayerin sanakirjaan). Kreikan tekstit Westcott–Hort, Textus
+     Receptus ja bysanttilainen ovat sivustolla aksentittomia ja pienaakkosin, SBLGNT aksentein. Kappalejakoa ei ole.
+     Sovite: jae kappaleekseen, numero yläindeksiksi (kohdat: yläindeksit). Tekstin valinta (TV_VALINNAT.uskonkirjat): teksti ja
+     toinen rinnalle jakeittain lomitettuna (lomitaJaksot()); tarjolla SBLGNT, Westcott–Hort, Textus Receptus, bysanttilainen ja
+     Raamattu 1933/38. Ilman valintaa sivun käännökset sarakkeiden järjestyksessä. Raamattu 1992 ei ole tarjolla, koska sivuston
+     copyright-tiedote kieltää sen kopioimisen. Sivulta puuttuva käännös tai muu kuin koko luku haetaan käännös kerrallaan
+     (ctx=-1) ilman evästeitä: sivusto tallentaa valitut käännökset evästeeseen. Oikeudet copyright-tiedotteesta. */
+  const UK_TEKSTIT = [
+    { avain: 'MorphGNT', nimi: 'SBL', teos: 'SBL Greek New Testament',
+      oikeus: '© 2010 Society of Biblical Literature ja Logos Bible Software, vapaasti levitettävä' },
+    { avain: 'WHNU', nimi: 'Westcott–Hort', teos: 'Westcott–Hort', oikeus: 'vapaassa käytössä' },
+    { avain: 'TR', nimi: 'Textus Receptus', teos: 'Textus Receptus', oikeus: 'vapaassa käytössä' },
+    { avain: 'Byz', nimi: 'bysanttilainen', teos: 'Bysanttilainen tekstilaitos', oikeus: 'vapaassa käytössä' },
+    { avain: 'FinPR', nimi: 'Raamattu 1933/38', teos: 'Raamattu 1933/38', oikeus: 'vapaassa käytössä' }
+  ];
+  // Sivun valitut käännökset sarakkeiden järjestyksessä, kunkin jakeet [numero, teksti], luvun nimi ja onko sivulla koko luku.
+  function ukSarakkeet(d) {
+    const modit = ['mod1', 'mod2', 'mod3'].map(n => { const x = d.querySelector('select[name="' + n + '"] option[selected]'); return x ? x.value.trim() : ''; }).filter(Boolean);
+    const jakeet = modit.map(() => []), taulu = d.querySelector('table.text');
+    if (taulu) for (const tr of taulu.querySelectorAll('tr')) {
+      const solut = [...tr.children].filter(x => x.tagName === 'TD');
+      if (solut.length !== modit.length) continue;
+      solut.forEach((td, i) => { const m = /^(\d+)\s+(\S[\s\S]*)$/.exec(rivi(td.textContent)); if (m) jakeet[i].push([m[1], m[2]]); });
+    }
+    const kc = d.querySelector('table.search td.colcenter'), st = kc && kc.querySelector('strong');
+    const nimi = st ? rivi(st.textContent) : '';
+    return { modit, jakeet, nimi, koko: /\s\d+$/.test(nimi) && !/koko\s+luku/i.test(kc.textContent) };
+  }
+  async function uskonkirjat() {
+    if (!/(^|\.)raamattu\.uskonkirjat\.net$/i.test(location.hostname) || !/\/biblesite\.Bible$/i.test(location.pathname)) return null;
+    const S = ukSarakkeet(document), refK = document.querySelector('input[name="ref"]');
+    const ref = refK ? rivi(refK.value).replace(/:.*$/, '') : '';
+    if (!/\s\d+$/.test(S.nimi) || !/\s\d+$/.test(ref)) return null;
+    const refU = ref.split(' ').map(encodeURIComponent).join('+');
+    const V = TV_VALINNAT.uskonkirjat || {};
+    const tieto = k => UK_TEKSTIT.find(t => t.avain === k);
+    const sivulla = S.modit.filter(tieto);
+    let teksti = tieto(V.teksti) ? V.teksti : sivulla[0];
+    if (!teksti) return null;
+    let rinnalla = tieto(V.teksti) ? (tieto(V.rinnalla) ? V.rinnalla : '') : sivulla[1] || '';
+    if (rinnalla === teksti) rinnalla = '';
+    const jakeet = async k => {
+      const i = S.koko ? S.modit.indexOf(k) : -1;
+      if (i >= 0) return S.jakeet[i];
+      const t = await muistiTeksti(location.origin + '/servlet/biblesite.Bible?ref=' + refU + '&ctx=-1&mod1=' + encodeURIComponent(k), 20000, true);
+      const s = t ? ukSarakkeet(jasenna(t)) : null;
+      return s && s.koko && s.nimi === S.nimi && s.modit[0] === k ? s.jakeet[0] : [];
+    };
+    const runko = lista => {
+      const el = document.createElement('div');
+      lista.forEach(([n, t]) => {
+        const p = document.createElement('p'), sup = document.createElement('sup');
+        sup.textContent = n; sup.setAttribute('data-ps', '');
+        p.append(sup, ' ' + t);
+        el.appendChild(p);
+      });
+      return el;
+    };
+    let syy = '', JA = await jakeet(teksti);
+    if (JA.length < 3 && sivulla[0] && teksti !== sivulla[0]) { syy = 'valittua tekstiä ei saatu'; teksti = sivulla[0]; JA = await jakeet(teksti); }
+    if (JA.length < 3) return null;
+    let el = runko(JA), lomitus = '';
+    if (rinnalla && rinnalla !== teksti) {
+      const JB = await jakeet(rinnalla);
+      const L = JB.length >= 3 ? lomitaJaksot(el, runko(JB)) : {};
+      if (L.el) { el = L.el; lomitus = rinnalla; } else syy = syy || (JB.length ? 'rinnakkaistekstin jakeet eivät osu' : 'rinnakkaistekstiä ei saatu');
+    }
+    el.querySelectorAll('sup[data-ps]').forEach(x => x.removeAttribute('data-ps'));
+    const nimet = [teksti, lomitus].filter(Boolean).map(tieto);
+    return { html: irrota([el]).innerHTML, otsikko: S.nimi, teos: nimet.map(t => t.teos).join(' ja '), sivusto: 'Raamattu.uskonkirjat.net',
+      kohdat: 'yläindeksit', ladonta: lomitus ? 'lomitettu käännös' : '',
+      lahde: location.origin + '/servlet/biblesite.Bible?ref=' + refU + '&ctx=-1&mod1=' + teksti + (lomitus ? '&mod2=' + lomitus : ''), maar: [],
+      oikeus: { teksti: nimet.map(t => t.teos + ': ' + t.oikeus).join('; '), lahde: location.origin + '/help/copyright.html' },
+      naytto: 'Raamattu.uskonkirjat.net (' + nimet.map(t => t.nimi).join(' ja ') + ')' + (syy ? ' (' + syy + ')' : ''),
+      tv: { tunnus: 'uskonkirjat', tekstit: UK_TEKSTIT.map(t => ({ avain: t.avain, nimi: t.nimi })), teksti, rinnalla: lomitus, variantit: null } };
   }
 
   /* Emergence Magazine (emergencemagazine.org; käyttäjän pyyntö 16.11.2026, pahvin B7: mittaa ensin kuten Noema). Mitattu:
@@ -19911,12 +20072,26 @@
     if (!X) return { syy: 'käännöstä ei saatu' };
     const maar = [], R = psRunko(X, avaimet, false, 'pk', maar, '', valitut);
     if (!R || kkSanoja(R.el) < 50) return { syy: 'käännös tyhjä' };
-    const A = psJaksot(alku.cloneNode(true)), K = psJaksot(R.el);
+    const L = lomitaJaksot(alku, R.el);
+    if (!L.el) return { syy: 'käännöksen kohdat eivät osu, ' + L.osuu + '/' + L.numeroita };
+    // Kääntäjä käännöksen teiHeaderista: lähdeteoksen nimi (… translated by Paul Shorey; The Iliad with an English
+    // Translation by A.T. Murray, Ph.D. in two volumes.) tai editor role=translator. Crawleyn Thukydideessa nimeä ei ole.
+    const sd = X.getElementsByTagName('sourceDesc')[0];
+    const lt = sd && sd.getElementsByTagName('title')[0] ? rivi(sd.getElementsByTagName('title')[0].textContent) : '';
+    const km = /\btranslat(?:ed|ion)\s+by\s+(.+?)(?:,?\s+(?:Ph\.\s?D|M\.\s?A|LL\.\s?D)\.?)?(?:\s+in\s+\w+\s+volumes?)?\.?$/i.exec(lt);
+    const kaantaja = km ? km[1] : [...(sd ? sd.getElementsByTagName('editor') : [])].filter(e => /transl/i.test(e.getAttribute('role') || '')).map(e => rivi(e.textContent)).join(' & ');
+    return { el: L.el, maar, kaantaja, pareja: L.osuu, numeroita: L.numeroita };
+  }
+  /* Kaksi runkoa lomitukseen jaksoittain (sup[data-ps]; Perseus, laparola, uskonkirjat): alkutekstin jakson perään käännöksen
+     sama jakso lainauksena. Käännöksen jakso, jota alkutekstissä ei ole, liitetään edelliseen pariin. Alle 80 %:n osumilla ei
+     lomiteta (tulos ilman el:ää). alku kopioidaan, kaannos kulutetaan. */
+  function lomitaJaksot(alku, kaannosEl) {
+    const A = psJaksot(alku.cloneNode(true)), K = psJaksot(kaannosEl);
     const paikka = new Map();
     A.forEach((j, i) => { if (j.n && !paikka.has(j.n)) paikka.set(j.n, i); });
     const numeroita = A.filter(j => j.n).length;
     const osuu = K.filter(j => j.n && paikka.has(j.n)).length;
-    if (!numeroita || osuu < 0.8 * numeroita) return { syy: 'käännöksen kohdat eivät osu, ' + osuu + '/' + numeroita };
+    if (!numeroita || osuu < 0.8 * numeroita) return { osuu, numeroita };
     const kaannos = A.map(() => []);
     let ed = 0;
     K.forEach(j => {
@@ -19942,13 +20117,7 @@
       }
       el.append(...j.solmut.slice(k));
     });
-    // Kääntäjä käännöksen teiHeaderista: lähdeteoksen nimi (… translated by Paul Shorey; The Iliad with an English
-    // Translation by A.T. Murray, Ph.D. in two volumes.) tai editor role=translator. Crawleyn Thukydideessa nimeä ei ole.
-    const sd = X.getElementsByTagName('sourceDesc')[0];
-    const lt = sd && sd.getElementsByTagName('title')[0] ? rivi(sd.getElementsByTagName('title')[0].textContent) : '';
-    const km = /\btranslat(?:ed|ion)\s+by\s+(.+?)(?:,?\s+(?:Ph\.\s?D|M\.\s?A|LL\.\s?D)\.?)?(?:\s+in\s+\w+\s+volumes?)?\.?$/i.exec(lt);
-    const kaantaja = km ? km[1] : [...(sd ? sd.getElementsByTagName('editor') : [])].filter(e => /transl/i.test(e.getAttribute('role') || '')).map(e => rivi(e.textContent)).join(' & ');
-    return { el, maar, kaantaja, pareja: osuu, numeroita };
+    return { el, osuu, numeroita };
   }
   /* Valittujen kirjojen nimi otsikkoon: peräkkäiset väliviivalla (Πολιτεία Αʹ–Γʹ, Ϛʹ; de Finibus I–III; Republic, Books 1–3, 6).
      Kaksi peräkkäistä pilkulla (Αʹ, Βʹ). */
@@ -21443,7 +21612,7 @@
       naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
   }
 
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }
@@ -21521,6 +21690,8 @@
     ps: (blogi && blogi.ps) || null,
     // Alaviitteiden lajit (lajit()): { tunnus, lista: [{ avain, nimi, ryhma, maara }], pois }.
     lajit: (blogi && blogi.lajit) || null,
+    // Tekstin valinta (laparola, uskonkirjat): { tunnus, tekstit: [{ avain, nimi }], teksti, rinnalla, variantit }.
+    tv: (blogi && blogi.tv) || null,
     sarja: sarja.length > 1 ? sarja : null
   };
 })();

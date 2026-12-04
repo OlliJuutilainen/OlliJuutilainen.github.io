@@ -254,6 +254,14 @@ lisäosan tietosuojasivu jää muodolliseksi.
   UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
   `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
   (`--sarja pr` ennallaan).
+  **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `laparola()`, `uskonkirjat()`): valinnat kulkevat sovitteen tunnuksen alla
+  muuttujassa `__lukimeenTv` (`{ teksti, rinnalla, variantit }`, ikkuna muistaa: `tv`), ja sovite palauttaa `tv`-tuloksen (tekstit
+  ja tehty valinta). Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`).
+  Ilman valintoja leike on sivun mukainen (laparola: tavulleen sama kuin ennen valintoja). Molemmat sivustot tallentavat
+  näyttövalinnat evästeeseen, joten leikkurin oma haku on evästeetön (`muistiTeksti(u, ms, true)`): muuten leike muuttaisi
+  käyttäjän asetukset sivustolla. Kumpikaan ei salli hakua toiselta sivustolta (ei CORS-otsaketta), joten Textus Receptus ja
+  suomennos ovat vain uskonkirjat.netissä ja Tischendorf vain laparolassa. Raamattu 1992 ei ole tarjolla (sivuston
+  copyright-tiedote kieltää kopioinnin). Testit `tekstivalinta-testi.js` ja pesukoneen `--sarja laparola` ja `--sarja uskonkirjat`.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
@@ -710,6 +718,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   kohdan numero-osa on osio (Valtio: Stephanus-sivu 327, kohta 327a). Ciceron luvut (caput) eivät
   ole tasoa: viitenumeron tasot luetaan teoksen `refsDecl`istä.
   Kohtanumero on `sup.kohta` ja harmaa (`--harmaa`; käyttäjän päätös; okra on merkintöjen, ruoste napautettavan).
+  Kohdan numerolla alkava kappale on leipätekstiä eikä otsikkolohkon tietorivi, vaikka se olisi lyhyt ja välimerkitön (jae).
 - **Kielet** (`aset.lomitus`, opas 3.2): lomitetussa käännöksessä molemmat, alkuteksti tai käännös
   pelkällä CSS-luokalla; piilotettu kieli pysyy DOMissa (kohdat, merkinnät ja aikajana eivät muutu). Älä poista piilotettua tekstiä
   DOMista äläkä jäsennä tekstiä tilan mukaan uudelleen. `asettele()`:n `art.className` pyyhkii luokan, siksi `lomitusLuokat()`.
