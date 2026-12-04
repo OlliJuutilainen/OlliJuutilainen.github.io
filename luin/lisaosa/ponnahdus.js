@@ -39,11 +39,17 @@ let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin
 let ljPois = {};
 
 /* Tekstin valinta (laparola, uskonkirjat): leikkuri kertoo tarjolla olevat tekstit ja tehdyn valinnan (leike.tv), ja ikkuna piirtää
-   tekstin ja rinnakkaistekstin salmiakkivalinnat sekä laparolassa SBL:n tekstivariantit. Muutos ajaa leikkurin uudelleen kuten
+   tekstin ja rinnakkaistekstin salmiakkivalinnat sekä SBL:n tekstivariantit. Muutos ajaa leikkurin uudelleen kuten
    muut valinnat (leike.js lukee valinnat muuttujasta __lukimeenTv). Valinta muistetaan sivustoittain (tv: tunnus → { teksti,
    rinnalla, variantit }); variantit vain, jos niitä on itse muutettu, muuten ne tulevat sivulta. Tekstiksi valittu ei ole
    rinnalla tarjolla; jos se oli rinnalla, entinen teksti siirtyy rinnalle. */
 let tvMuisti = {}, tvValinta = null;
+/* Toisen sivuston teksti (leike.js utLuku()): leikkuri ei voi hakea toisen sivuston sivua (ei CORS-otsaketta), joten se kertoo
+   tarvitsemansa sivut (leike.tv.haettavat). Ikkuna hakee ne lisäosan luvalla (manifestin host_permissions; vain VIERAAT)
+   ilman evästeitä ja ajaa leikkurin uudelleen sivuineen (__lukimeenHaetut). Haetut pysyvät ikkunan auki ollessa (osoite → HTML,
+   tyhjä: haku epäonnistui, eikä sitä yritetä uudelleen). */
+const VIERAAT = ['https://www.laparola.net/greco/', 'https://raamattu.uskonkirjat.net/servlet/'];
+const haetut = new Map();
 
 // Sama kuin luin/posti.js: koodi(), valein() ja koodiVirhe().
 function koodi(s) {
@@ -188,14 +194,31 @@ function ljMuuta(i) {
   psMuuta();
 }
 
-async function aja(valinnat) {
+async function ajaKerran(valinnat) {
   try {
     await api.scripting.executeScript({ target: { tabId: tab.id },
-      func: (v, l, t) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; globalThis.__lukimeenTv = t; },
-      args: [valinnat || null, ljPois, tvMuisti] });
+      func: (v, l, t, h) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; globalThis.__lukimeenTv = t; globalThis.__lukimeenHaetut = h; },
+      args: [valinnat || null, ljPois, tvMuisti, Object.fromEntries(haetut)] });
     const r = await api.scripting.executeScript({ target: { tabId: tab.id }, files: TIEDOSTOT });
     return r && r[0] && r[0].result;
   } catch (e) { return null; }
+}
+
+async function haeVieras(u) {
+  if (!VIERAAT.some(v => u.startsWith(v))) return '';
+  const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), 20000);
+  try {
+    const r = await fetch(u, { credentials: 'omit', signal: ohi.signal });
+    return r.ok ? await r.text() : '';
+  } catch (e) { return ''; } finally { clearTimeout(ajastin); }
+}
+
+async function aja(valinnat) {
+  const r = await ajaKerran(valinnat);
+  const uudet = r && r.tv && Array.isArray(r.tv.haettavat) ? r.tv.haettavat.filter(u => typeof u === 'string' && !haetut.has(u)) : [];
+  if (!uudet.length) return r;
+  await Promise.all(uudet.map(async u => { haetut.set(u, await haeVieras(u)); }));
+  return ajaKerran(valinnat);
 }
 
 function psPiirra() {

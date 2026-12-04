@@ -631,7 +631,8 @@
      etukentässä ja lähdeviitteessä), kunnioituksesta tekstin julkaisijaa kohtaan. Syntyy etukentän `lähde:`-osoitteesta
      tekijänoikeusosion edelle; muut tiedot vain, jos ne ovat etukentässä: `sivusto`, `ylläpitäjä` (sivuston pitäjä, ei
      teoksen kustantaja), `polku` (sivuston osasto, lisäosan murupolusta), `haettu` ja `alkuteksti` (alkukielinen laitos,
-     esim. Snellmanin koottujen teosten pdf) ja `lähdepainos` (painos, josta sivuston teksti on digitoitu). Osoite näkyy
+     esim. Snellmanin koottujen teosten pdf), `rinnakkaisteksti` (lomitettu teksti toiselta sivustolta, Uuden testamentin
+     tekstit laparolasta ja uskonkirjat.netistä) ja `lähdepainos` (painos, josta sivuston teksti on digitoitu). Osoite näkyy
      kirjoitettuna kuten tekijänoikeusosiossa (verkkolinkit ovat oletuksena pois); prosenttikoodaus puretaan näkyvästä tekstistä (1826%E2%80%9328 → 1826–28). → { kappaleet } tai null */
   var LAHDE_OTSIKKO = 'Lähde';
   function suojaaMd(x) { return String(x).replace(/[\\`*_[\]<>#|~^=$]/g, '\\$&'); }
@@ -658,6 +659,8 @@
     var lp = k('lähdepainos');
     if (lp) t += '<br>*Lähdepainos:*<br>' + suojaaMd(lp);
     if (/^https?:\/\/[^\s]+$/i.test(alku)) t += '<br>*Alkukielinen teksti' + (/\.pdf([?#]|$)/i.test(alku) ? ' (pdf)' : '') + ':*<br>' + osoiteMd(alku);
+    var rinn = k('rinnakkaisteksti');
+    if (/^https?:\/\/[^\s]+$/i.test(rinn)) t += '<br>*Rinnakkaisteksti:*<br>' + osoiteMd(rinn);
     return { kappaleet: [t], osoite: u };
   }
   /* ---------- Rahoitushuomautus ----------

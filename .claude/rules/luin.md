@@ -254,18 +254,28 @@ lisäosan tietosuojasivu jää muodolliseksi.
   UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
   `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
   (`--sarja pr` ennallaan).
-  **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `laparola()`, `uskonkirjat()`): valinnat kulkevat sovitteen tunnuksen alla
-  muuttujassa `__lukimeenTv` (`{ teksti, rinnalla, variantit }`, ikkuna muistaa: `tv`), ja sovite palauttaa `tv`-tuloksen (tekstit
-  ja tehty valinta). Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`).
-  Ilman valintoja leike on sivun mukainen. Kreikkalaisen tekstin otsikko on kreikaksi (käyttäjän pyyntö; `UT_KIRJAT`: inscriptio
-  versaalein ja luku keraialla kuten Perseuksen kirjoissa, *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), suomennoksen sivuston nimellä; sama
-  kirjaluettelo suomenkielisin nimin on tusina-radan hakemiston laparola-keräimessä (haku *luuk*, *mark*): muuta yhdessä. Jae, jota
-  vain rinnakkaistekstissä on (Mt 17:21 Textus Receptuksessa), on oma tyhjä kappaleensa numeroineen ja lainauksena
-  (`lomitaJaksot()`:n kolmas parametri; Perseus ilman sitä), ei edellisen jakeen jatko. Molemmat sivustot tallentavat
-  näyttövalinnat evästeeseen, joten leikkurin oma haku on evästeetön (`muistiTeksti(u, ms, true)`): muuten leike muuttaisi
-  käyttäjän asetukset sivustolla. Kumpikaan ei salli hakua toiselta sivustolta (ei CORS-otsaketta), joten Textus Receptus ja
-  suomennos ovat vain uskonkirjat.netissä ja Tischendorf vain laparolassa. Raamattu 1992 ei ole tarjolla (sivuston
-  copyright-tiedote kieltää kopioinnin). Testit `tekstivalinta-testi.js` ja pesukoneen `--sarja laparola` ja `--sarja uskonkirjat`.
+  **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `utLuku()`, jota `laparola()` ja `uskonkirjat()` kutsuvat): molemmilla
+  sivustoilla samat neljä tekstiä (`UT_TEKSTIT`), kukin parhaasta lähteestään (käyttäjän päätös): SBL kappaleineen ja
+  tekstivariantteineen sekä aksentoitu bysanttilainen teksti laparolasta, Textus Receptus ja Raamattu 1933/38 uskonkirjat.netistä.
+  Westcott–Hort ja Tischendorf eivät ole tarjolla (käyttäjän päätös); variantit vain SBL:n kanssa. Valinnat kulkevat sovitteen
+  tunnuksen alla muuttujassa `__lukimeenTv` (`{ teksti, rinnalla, variantit }`, ikkuna muistaa sivustoittain: `tv`), ja sovite
+  palauttaa `tv`-tuloksen (tekstit, tehty valinta, `haettavat`). Sisältöskripti ei saa toisen sivuston sivua (ei CORS-otsaketta):
+  sovite palauttaa osoitteen `tv.haettavat`issa, ikkuna (`ponnahdus.js`, `VIERAAT`) hakee sen evästeettä ja ajaa leikkurin
+  uudelleen sivut muuttujassa `__lukimeenHaetut` (osoite → HTML, tyhjä: ei saatu; silloin varateksti ja syy metarivillä).
+  Pesukone tekee saman toisen kierroksen. Sivustot ovat manifestin `host_permissions`issa eivätkä valinnaisia, koska valinnaisen
+  oikeuden pyyntöä ikkunasta ei ole todennettu Firefoxissa. Lähde on päätekstin sivuston osoite, toisen sivuston osoite on
+  etukentässä `rinnakkaisteksti` (md.js näyttää sen Lähde-osiossa); oikeudet vain uskonkirjat.netin teksteistä. Ilman valintoja
+  leike on sivun mukainen, paitsi uskonkirjat.netin SBL- (MorphGNT) ja bysanttilaisella sivulla, joiden teksti haetaan laparolasta.
+  Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`). Kreikkalaisen tekstin
+  otsikko on kreikaksi (käyttäjän pyyntö; `UT_KIRJAT`: inscriptio versaalein ja luku keraialla kuten Perseuksen kirjoissa,
+  *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), suomennoksen sivuston nimellä; sama kirjaluettelo suomenkielisin nimin on tusina-radan
+  hakemiston laparola-keräimessä (haku *luuk*, *mark*): muuta yhdessä. Jae, jota vain rinnakkaistekstissä on (Mt 17:21 Textus
+  Receptuksessa), on oma tyhjä kappaleensa numeroineen ja lainauksena (`lomitaJaksot()`:n kolmas parametri; Perseus ilman sitä),
+  ei edellisen jakeen jatko. Molemmat sivustot tallentavat näyttövalinnat evästeeseen, joten leikkurin ja ikkunan haut ovat
+  evästeettömiä (`muistiTeksti(u, ms, true)`, `credentials: 'omit'`): muuten leike muuttaisi käyttäjän asetukset sivustolla.
+  Laparolan robots.txt kieltää automaattiset `index.php?`-haut: testit ajetaan välimuistista, ei hakemalla laparolasta. Raamattu
+  1992 ei ole tarjolla (sivuston copyright-tiedote kieltää kopioinnin). Testit `tekstivalinta-testi.js` ja pesukoneen
+  `--sarja laparola` ja `--sarja uskonkirjat`.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
