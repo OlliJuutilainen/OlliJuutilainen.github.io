@@ -109,8 +109,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   Kaikki palkin mitat (REC, taskumarginaali, kulman säde, välit, logo, TUSINASOFT, ohje) ovat yhden yksikön
   monikertoja; perusmitoissa yksikkö on 1 px eikä palkki kasva leveämmällä näytöllä (käyttäjä valitsi skenaarion B,
   jossa vain ohjetta suurennettiin; kokeiltu A, jossa kaikki kasvoi yhdessä 1,25-kertaiseksi asti). Palkin korkeus
-  81,6 = 12 + REC 48 + 21,6. Hiirellisellä näytöllä 1240–1370 px koko palkki pienenee yhtenä kokonaisuutena, jotta
-  ohje mahtuu samalle riville (logo `min(32px, 1,8082vw + 7,21px)`, 1240 px: 29,6). Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
+  81,6 = 12 + REC 48 + 21,6. Hiirellisellä näytöllä 1240–1360 px koko palkki pienenee yhtenä kokonaisuutena, jotta
+  ohje mahtuu samalle riville (logo `min(32px, 1,8082vw + 7,45px)`, 1240 px: 29,9). Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
   painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
   yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT pienenä
   (13 px; alle 480 px koko seuraa jäljelle jäävää tilaa `clamp(8px, 7.8vw − 19.7px, 14px)`, harvennus .16em);
@@ -130,8 +130,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   laatikko on logon e:n ja o:n korkuinen (24,73 px), väli 19,4 px, laatikot 37,5–62,2 px eli alareuna 2,2 px tekstien
   alareunan alla. Selitteet samalla rivillä. Poikkeuksena nuolet: niiden alareuna ei
   liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös). Ohjeen oikea reuna on
-  10 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä (käyttäjä: ensin keskemmäs, sitten
-  hiukan oikealle, sitten vielä karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
+  20 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä (käyttäjä: ensin keskemmäs, sitten
+  hiukan oikealle, sitten vielä kahdesti karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
   puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
