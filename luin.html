@@ -1126,7 +1126,7 @@
     background-repeat: no-repeat; background-size: 100% var(--ali-h); background-position: 0 100%;
     -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .ali-piilo mark.ali { background-image: none; cursor: inherit; }
-  /* Kahvan pääty (käyttäjän päätös): alleviivaus jatkuu sanavälin keskelle ja päättyy hiusviivan ohueen pystyviivaan, joka
+  /* Kahvan pääty (käyttäjän päätös): alleviivaus jatkuu sanavälin keskelle ja päättyy ohueen pystyviivaan, joka
      ulottuu selvästi alleviivauksen alle ja reilusti ylös, muttei ylemmän rivin puolelle. kahvaPaat() lisää luokan k-alku / k-loppu
      vain näkyvien kahvojen päiden merkkeihin. Jatke ja pystyviiva ovat saman merkin omaa taustaa eikä erillistä laatikkoa:
      merkki laajenee sanan reunan yli (padding, jonka negatiivinen marginaali kumoaa, joten teksti ei liiku) ja alleviivauksen
@@ -8049,11 +8049,11 @@
     if (a && !kahvaEl.alku.hidden) kahvaMerkki(a, 'k-alku');
     if (z && !kahvaEl.loppu.hidden) kahvaMerkki(z, 'k-loppu');
   }
-  // Päädyn mitat em:inä (käyttäjän päätös): pystyviiva sanavälin keskellä (KAHVA_X, sanaväli on 0,2 em), paksuus hiusviiva
-  // (KAHVA_VW, vähintään laitepikseli), alapää KAHVA_ALI alleviivauksen alle ja yläpää KAHVA_YLA sisältöalueen yläreunan alle.
+  // Päädyn mitat em:inä (käyttäjän päätös): pystyviiva sanavälin keskellä (KAHVA_X, sanaväli on 0,2 em), paksuus noin puolet
+  // alleviivauksesta (KAHVA_VW, vähintään laitepikseli), alapää KAHVA_ALI alleviivauksen alle ja yläpää KAHVA_YLA sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = .03, KAHVA_ALI = .25, KAHVA_YLA = .12;
+  var KAHVA_X = .1, KAHVA_VW = .065, KAHVA_ALI = .25, KAHVA_YLA = .12;
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
