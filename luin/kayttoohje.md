@@ -474,11 +474,11 @@ Maalaus avaa valinnan valikon, ja alleviivauksen napautus alleviivauksen valikon
 
 - **Alleviivaa** (*asdf* paksun viivan päällä): vain valinnan valikossa.
 - **Poista** (viiva, jonka päällä on raksi): vain alleviivauksen valikossa. Jos alleviivauksessa on kirjaus, nappi kysyy *Poista myös kirjaus?*, ja *älä!* palauttaa valikon.
-- **Kirjaa** (kynä): kirjoita alleviivaukseen kirjaus (luku 6.6).
+- **Kirjaa** (ontto kynä): kirjoita alleviivaukseen kirjaus (luku 6.6).
 - **Sanaselitys** (lambda ja suurennuslasi): kun valittuna on enintään kymmenen sanaa (luku 7.5).
 - **Käännä** (nuoli ja kielikoodi, esimerkiksi →fi): avaa tekstin käännöksen toiseen välilehteen (luku 7.6). Oletuksena pois valikosta.
 - **Kopioi** (kaksi päällekkäistä suorakaidetta): kopioi tekstin, asetuksen mukaan lähteen kanssa (luku 6.7).
-- **Raksi** sulkee valikon ja poistaa luonnoksen tai kahvat.
+- **Raksi** pienessä laatikossa valikon oikeassa yläkulmassa sulkee valikon ja poistaa luonnoksen tai kahvat.
 
 Valikon sulkee myös napautus sen ulkopuolelle. Kirjanmerkkiä valikossa ei ole; kirjanmerkki tulee vain alapalkin nauhasta.
 

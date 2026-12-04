@@ -885,6 +885,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - Merkintöjen tuonti (opas 4.6): ei virallista tiedostomuodon tunnistetta; vientiä muutetaan vain sen verran kuin
   tuonti ehdottomasti vaatii.
 - Valinnan valikon alleviivausikonin 3 px:n ruosteviiva on liioiteltu tarkoituksella.
+- **Valinnan ja alleviivauksen valikon raksi** (käyttäjän päätös): pieni laatikko valikon oikean yläkulman päällä, ei rivin nappi
+  (rivissä se sekoittui poistoikonin raksiin ja vei kapealla ruudulla tilaa). Raksi pysyy, koska reunanapautus ja pitkä alleviivaus
+  vievät ne alueet, joiden napautus vain sulkisi valikon. Napautusalue jatkuu laatikosta ulospäin, ja `sijoitaPop()` pitää laatikon
+  ruudulla (`KULMA_YLI`).
 - **Maalauskone** (käyttäjän päätös, pilotti, opas 4.3): Luinin oma maalaus (`aset.maalaus`, oletus) ottaa selaimen valinnan
   pois tekstistä tarkoituksella (`html.oma-maalaus`, käyttäjä: "lukurauhan astia, ei joka paikan höylä"); kopiointi
   on valikon napissa. Älä palauta valintaa "korjauksena". Sanaraja on `sanassa()`, jota käyttävät myös
@@ -931,7 +935,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   neliön edelle, kun sormi on viimeisen rivin lopussa ruudun reunan lähellä); älä palauta sitä. Rivi mitataan
   rajan lähimmästä sanan merkistä, ei rajasta (välilyönnin laatikko voi hypätä edelliselle sivulle).
 - **Kirjauksen kynä** (käyttäjän päätös): ontto ohuella 1,35 px:n viivalla (`IK_KIRJAUS`; käyttäjän päätös: ohuin on paras, älä
-  paksunna; valikon *Kirjaa*-kuvake on täytetty) juuri alleviivauksen oikean pään oikealla
+  paksunna; valikon *Kirjaa*-kuvake ja kirjauksen poiston kynä ovat samaa onttoa kynää) juuri alleviivauksen oikean pään oikealla
   puolella: kärki osoittaa viimeiseen merkkiin (0,5 px sen oikean reunan vasemmalla) ja ohittaa heti perässä
   olevan alaviitteen numeron (`kynaKarki()`); korkeus on mitattu (`piirraKirjausmerkit()`). Rivin lopussa kynä on oikeassa
   marginaalissa. Vain kappaleen alun kirjanmerkin nauha väistetään (oikealle). Napautus näyttää kirjauksen, toinen napautus
