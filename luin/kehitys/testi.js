@@ -1063,13 +1063,15 @@ palvelin.listen(0, async () => {
       await mp.evaluate(p => document.querySelector('mark.k-' + p).classList.remove('k-' + p), k.paa);
       const b0 = await kuvaa(clip);
       await mp.evaluate(() => window.dispatchEvent(new Event('scroll'))); await mp.waitForTimeout(80);
-      const [m1, m0] = await mp.evaluate(async ([kuvat, okra]) => Promise.all(kuvat.map(async b64 => {
+      const [[m1, m1p], [m0]] = await mp.evaluate(async ([kuvat, okra]) => Promise.all(kuvat.map(async b64 => {
         const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
         const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const q = c.getContext('2d'); q.drawImage(bm, 0, 0);
         const d = q.getImageData(0, 0, c.width, c.height).data;
         const vari = (x, y) => { const i = (y * c.width + x) * 4, R = d[i], G = d[i + 1], B = d[i + 2]; return okra ? R > 150 && G > 100 && B < 110 && R - B > 70 : R - B > 45 && G < R - 25; };
-        const rivit = []; for (let y = 0; y < c.height; y++) { let r = ''; for (let x = 0; x < c.width; x++) r += vari(x, y) ? '#' : '.'; rivit.push(r); }
-        return rivit;
+        // Pehmeä maski kaarelle: sen terävät kärjet ovat tiheydellä 1 osittain peittäviä pikseleitä, joita tiukka maski ei tunnista.
+        const savy = (x, y) => { const i = (y * c.width + x) * 4; return d[i] - d[i + 2] > 30 && d[i + 1] < d[i]; };
+        const rivit = [], rivitP = []; for (let y = 0; y < c.height; y++) { let r = '', q = ''; for (let x = 0; x < c.width; x++) { r += vari(x, y) ? '#' : '.'; q += savy(x, y) ? '#' : '.'; } rivit.push(r); rivitP.push(q); }
+        return [rivit, rivitP];
       })), [[b1, b0], okra]);
       const sc = tiheys, W = m1[0].length, H = m1.length, pitka = k.fs * sc * .8, X = [...Array(W).keys()];
       const sar = m => X.map(x => { let ala = -1, yla = -1, n = 0; for (let y = 0; y < H; y++) if (m[y][x] === '#') { ala = y; if (yla < 0) yla = y; n++; } return [ala, yla, n]; });
@@ -1081,7 +1083,7 @@ palvelin.listen(0, async () => {
       const pohja = (m, x) => { let y = v1; if (m[y][x] !== '#') return -1; while (y + 1 < H && m[y + 1][x] === '#') y++; return y; };
       const siirto = X.filter(x => (k.s > 0 ? x < p - 6 * sc : x > pz + 6 * sc) && pohja(m0, x) !== pohja(m1, x));
       const t0 = s1[p][1]; let tL = p, tR = pz; while (tL > 0 && m1[t0][tL - 1] === '#') tL--; while (tR < W - 1 && m1[t0][tR + 1] === '#') tR++;
-      const kaari = puoli => X.filter(x => (puoli < 0 ? x < p : x > pz) && [...Array(H).keys()].some(y => y > v2 + 1 && y <= s1[p][0] + .2 * k.fs * sc && m1[y][x] === '#')).length;
+      const kaari = puoli => X.filter(x => (puoli < 0 ? x < p : x > pz) && [...Array(H).keys()].some(y => y > v2 + 1 && y <= s1[p][0] + .2 * k.fs * sc && m1p[y][x] === '#')).length;
       out.push({ paa: k.paa, leveys: pysty.length, odotus: Math.round(k.vw * sc), yhtena: pz - p + 1 === pysty.length, tynka: ulko.length, rako: !kaista(m1, k.s > 0 ? p - 1 : pz + 1),
         siirto: siirto.length, ali: +((s1[p][0] - v2) / sc / k.fs).toFixed(3), yla: +((clip.y + t0 / sc - k.y) / k.fs).toFixed(3),
         t: [p - tL, tR - pz], tOdotus: Math.round(k.tv * sc), kaari: [kaari(-1), kaari(1)] });
