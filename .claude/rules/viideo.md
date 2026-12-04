@@ -118,7 +118,7 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
-  nuolet kolmioina). Näppäinlaatikoiden korkeus on logon x-korkeus: laatikoiden yläreuna samassa kuin e, o ja
+  nuolet kolmioina), harmaampana kuin logo (`#b4b4b4`, logo `#c9c9c9`; käyttäjä: harmaanna hiukan ohjeita). Näppäinlaatikoiden korkeus on logon x-korkeus: laatikoiden yläreuna samassa kuin e, o ja
   TUSINASOFT, alareuna painatusten ja renkaan alareunan viivalla; selitteet samalla rivillä. Poikkeuksena nuolet: niiden
   alareuna ei liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös).
   Ohjeen oikea reuna on sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä (keskikohta noin 80–82 %
