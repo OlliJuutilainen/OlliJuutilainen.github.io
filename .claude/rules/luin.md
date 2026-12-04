@@ -931,9 +931,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   neliön edelle, kun sormi on viimeisen rivin lopussa ruudun reunan lähellä); älä palauta sitä. Rivi mitataan
   rajan lähimmästä sanan merkistä, ei rajasta (välilyönnin laatikko voi hypätä edelliselle sivulle).
 - **Kirjauksen kynä** (käyttäjän päätös): ontto ohuella 1,35 px:n viivalla (`IK_KIRJAUS`; käyttäjän päätös: ohuin on paras, älä
-  paksunna; valikon *Kirjaa*-kuvake on täytetty) alleviivauksen oikeassa
-  päässä, musteen oikea reuna tasan alleviivauksen lopussa eikä yli; korkeus on mitattu (`piirraKirjausmerkit()`). Vain kappaleen
-  alun kirjanmerkin nauha väistetään (oikealle). Napautus näyttää kirjauksen, toinen napautus muokkaa. Testi `testi.js`.
+  paksunna; valikon *Kirjaa*-kuvake on täytetty) juuri alleviivauksen oikean pään oikealla
+  puolella: kärki osoittaa viimeiseen merkkiin (0,5 px sen oikean reunan vasemmalla) ja ohittaa heti perässä
+  olevan alaviitteen numeron (`kynaKarki()`); korkeus on mitattu (`piirraKirjausmerkit()`). Rivin lopussa kynä on oikeassa
+  marginaalissa. Vain kappaleen alun kirjanmerkin nauha väistetään (oikealle). Napautus näyttää kirjauksen, toinen napautus
+  muokkaa. Testi `testi.js`.
 - **Sanaselitys ja käännös** ovat ainoat lukijan verkkohaut, vain napautuksesta (poikkeus suljetusta lukuympäristöstä,
   käyttäjän päätös). DeepL-osoitteessa `/` on `\/`, ja lähdekieli on pakollinen (`auto` ei toimi). Kohdekieli on suomesta
   latina, muista suomi (`kohdeKieli()`). Käännös on oletuksena pois valikosta.

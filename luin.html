@@ -1157,7 +1157,7 @@
   /* Törmäävät alleviivaukset (käyttäjän päätös 5.11.2026): toisiinsa rajautuvat vuorottelevat ruostetta ja okraa
      (varitaAl()); ketjun vanhin on ruoste. */
   mark.ali.okra { --ac: var(--okra); }
-  /* Kirjauksen merkki: ontto ruosteinen kynä alleviivauksen oikean pään yläpuolella (piirraKirjausmerkit()). */
+  /* Kirjauksen merkki: ontto ruosteinen kynä juuri alleviivauksen oikean pään oikealla puolella (piirraKirjausmerkit()). */
   .kirm { position: absolute; width: 22px; height: 22px; color: var(--ruoste); cursor: pointer; z-index: 2;
     -webkit-tap-highlight-color: transparent; }
   .kirm.okra { color: var(--okra); }
@@ -8951,10 +8951,11 @@
     if (sivut && raja === yla) ala = Math.max(Math.min(ala, tilaa - NAUHA_KATTO), Math.min(2, tilaa / 2));
     return { left: r.left, top: nousu - NAUHA_K - ala };
   }
-  // Kirjauksen merkki (käyttäjän päätös): ontto kynä alleviivauksen oikeassa päässä, musteen oikea reuna tasan alleviivauksen
-  // lopussa eikä yli, joten kynä ja kärki ovat alleviivatun tekstin päällä eivätkä naapurisanan (alussa kärki osui edelliseen
-  // sanaan). Korkeus on mitattu (musteen alareuna 8,5 px merkin laatikon yläreunasta): kynä ei mahdu riviväliin, ja tällä korkeudella se
-  // osuu harvimmin oman rivin kirjaimiin ja edellisen rivin alaosiin. Napautus näyttää kirjauksen, toinen napautus avaa muokkaimen.
+  // Kirjauksen merkki (käyttäjän päätös): ontto kynä juuri alleviivauksen oikean pään oikealla puolella, kärki viimeisen merkin
+  // yläkulmassa (0,5 px vasemmalla sen oikeasta reunasta), joten kärki osoittaa alleviivatun tekstin loppuun eikä naapurisanaan.
+  // Heti perässä oleva alaviitteen numero ohitetaan (kynaKarki()). Kynän runko on rivin yläpuolella seuraavan sanan alussa;
+  // korkeus on mitattu (musteen alareuna 9 px merkin laatikon yläreunasta), ja tällä korkeudella se osuu harvoin kirjaimiin.
+  // Rivin lopussa kynä ulottuu oikeaan marginaaliin. Napautus näyttää kirjauksen, toinen napautus avaa muokkaimen.
   function piirraKirjausmerkit() {
     $$('.kirm', sivuEl).forEach(function (n) { n.remove(); });
     if (!nyt || !aset.alTekstissa) return;
@@ -8962,11 +8963,11 @@
     nyt.merk.al.forEach(function (h) {
       var z = h.segs[h.segs.length - 1];
       if (!h.n || !z || z.e <= z.s || h.segs.some(function (q) { return q.orpo; }) || !nyt.blocks[z.b]) return;
-      var r = viimeinenMerkki(z);
-      if (!r) return;
-      if (sivut && Math.floor((r.left - al + 2) / tila.stride) !== tila.sivu) return;
-      var x = r.right - KYNA_OIKEA, y = r.top - 10;
-      // Kappaleen alun kirjanmerkin nauha on ensimmäisen merkin yläpuolella: lyhyen alkusanan kynä väistää sen oikealle.
+      var k = kynaKarki(z);
+      if (!k) return;
+      if (sivut && Math.floor((k.r.left - al + 2) / tila.stride) !== tila.sivu) return;
+      var x = k.x - 0.5 - KYNA_KARKI, y = k.r.top - 9.5;
+      // Kappaleen alun kirjanmerkin nauha on ensimmäisen merkin yläpuolella: hyvin lyhyen alkusanan kynä väistää sen oikealle.
       var km = aset.kmTekstissa && nyt.merk.km.filter(function (k) { return k.b === z.b && k.o === 0 && !k.orpo; })[0];
       if (km) {
         var kr = kohdanLaatikko(km), q = kr && nauhanPaikka(km, kr, sr, sivut ? parseFloat(art.style.marginLeft) || 0 : al - sr.left, sivut);
@@ -8983,14 +8984,30 @@
     });
   }
   // Ontan kynän musteen oikea ja alareuna (18,5) sekä vasen ja yläreuna (3,5) .kirm-laatikon kulmasta (polku, puolet viivasta
-  // ja svg:n 1 px; mitattu laitepikseleistä).
-  var KYNA_OIKEA = 18.5, KYNA_VASEN = 3.5;
-  // Alleviivauksen viimeisen näkyvän merkin laatikko (välilyönti lopussa ohitetaan).
-  function viimeinenMerkki(z) {
+  // ja svg:n 1 px; mitattu laitepikseleistä). Kärjen kohta polulla on noin (4,4; 17,6) laatikon kulmasta.
+  var KYNA_OIKEA = 18.5, KYNA_VASEN = 3.5, KYNA_KARKI = 4.4;
+  // Alleviivauksen viimeisen näkyvän merkin laatikko (välilyönti lopussa ohitetaan) ja kärjen x: merkin oikea reuna tai, jos
+  // samaan kohtaan päättyvää tekstiä seuraa heti alaviitteen numero samalla rivillä, numeron oikea reuna.
+  var KARKI_SUODIN = { acceptNode: function (n) {
+    if (n.nodeType === 1) return n.matches('.fnref') ? NodeFilter.FILTER_ACCEPT : n.matches('.sidenote, input, .luin-ui') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+    return n.parentElement.closest('.fnref, .sidenote, .luin-ui') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+  } };
+  function kynaKarki(z) {
     var t = nyt.txt[z.b] || '', o = z.e - 1;
     while (o > z.s && /\s/.test(t.charAt(o))) o--;
     var r = kohdanLaatikko({ b: z.b, o: o });
-    return r && r.height ? r : null;
+    if (!r || !r.height) return null;
+    var el = nyt.blocks[z.b], p = solmuun(el, o), x = r.right;
+    if (!p || p.i >= p.n.nodeValue.length || pituus(p.n.nodeValue.slice(p.i + 1))) return { r: r, x: x };
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, KARKI_SUODIN), n;
+    tw.currentNode = p.n;
+    while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) { if (pituus(n.nodeValue)) break; continue; }
+      var q = n.getClientRects(), v = q.length && q[q.length - 1];
+      if (!v || Math.abs(v.bottom - r.bottom) > r.height) break;
+      x = Math.max(x, v.right);
+    }
+    return { r: r, x: x };
   }
   function kirjausMerkista(id, rect) {
     var h = nyt.merk.al.filter(function (x) { return x.id === id; })[0];
