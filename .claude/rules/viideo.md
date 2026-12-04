@@ -121,8 +121,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
-  nuolet kolmioina), harmaampana kuin logo (`#9e9e9e`, logo `#b3b3b3`; käyttäjä: harmaanna hiukan ohjeita, kahdesti, toisella
-  kerralla logoa saman verran). Pystysuunnassa (käyttäjän valitsema skenaario B: "älä muuta minkään muun kokoa kuin
+  nuolet kolmioina), harmaampana kuin logo (`#888888`, logo `#9d9d9d`; käyttäjä: harmaanna hiukan ohjeita, kolmesti, toisella
+  ja kolmannella kerralla logoa saman verran, askel 0x16; alkuun ohje `#e2e2e2`, logo `#c9c9c9`). Pystysuunnassa (käyttäjän valitsema skenaario B: "älä muuta minkään muun kokoa kuin
   ohjeiden. venytä ohjetta ... niin isoksi, että tiiliskivinapin ja palkin alareunan välillä on yhtä paljon välimatkaa
   kuin tekstin yläosan ja palkin yläosan"): selitteiden versaalin yläreuna pysyi entisellä paikallaan (17,15 px palkin
   yläreunasta), ja ohjetta on suurennettu 1,104-kertaiseksi niin, että näppäinlaatikoiden alareuna on yhtä kaukana
