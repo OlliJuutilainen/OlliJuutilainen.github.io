@@ -494,7 +494,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Latomoa (käyttäjän rajaus; poikkeus nimikkeen valikon *Latomo*-kohta, alla); linkki kellarin veivihyllystöön on himmeänä ja vain, kun siellä on jotain.
 - **Pinon alla** (`.pino-ala`): 1. *Soita postihuilua* laatikkonappina palstan laidassa, vain kun laatikkolause on annettu
   (hakee laatikon heti ja lähettää odottavat merkinnät), ja oikeassa laidassa kellarilinkki päällekkäisinä riveinä KELLARIN / VEIVIHYLLYSTÖ (`.kk-yla`, käyttäjän päätös; kellarin oma otsikko yhdellä rivillä), alarivin vasemmalla kampi yhden tekstirivin kokoisena kuten ö-mapin paluulinkissä (säde .894 em, rako .4 em; käyttäjän päätös: tekstin ja merkin koko kuin *pino*-linkissä, ei kahden rivin korkuista pyörylää; jatkeviiva linkin täytteenä, ei `::before`, koska murtopikselinen korkeus teki portaan): napin rivillä alareunat tasan, ja jos se ei mahdu, napin alla. **Alalaidan näkymälinkit** (kellarilinkki, ö-mappi, *pino*, ö-mapin paluu) ovat ilman paikallissijoja (käyttäjän päätös: *kellarin veivihyllystö*, *ö-mappi*, *pino*) ja .74rem, paitsi pinon kaksirivinen kellarilinkki .64rem (käyttäjän päätökset: kahtena rivinä .74rem on liian iso). Yhtenäinen ja yksinkertainen viivasto (käyttäjän päätös): kaikissa sama pieni väkänen (.3662 × .5859 em, ei omaa täytettyä kärkeä), viiva ja väkäsen viiva .0977 em, rivikorkeus 1.8 ja viiva linkkilaatikon alla, jotta väkänen mahtuu tekstin ja viivan väliin. Koko ei seuraa Soita postihuilua -nappia eikä palstan leveyttä, eikä kellarilinkkiä mitoiteta napin korkuiseksi (käyttäjän päätös); testit `omappi-testi.js` ja `postihuilu-testi.js`. Alleviivaus on taustapalkki ja `svg.veivi` sekä `svg.nuoli` palkin kulmissa 1 px:n laatikkoina, kaari ja kärki sisemmissä svg:issä: muuten ne ja viiva pyöristyvät eri laitepikseleihin (sauma, ontuva kärki); palkki päättyy kärkeen, 2. linkit. Soiton kuittaus ei valittele tyhjästä laatikosta: *Huilua soitettiin.*, ja vain
-  todella kantautunut posti mainitaan (käyttäjän päätös; myös asetusten *Soita huilua!* ja `#l=`). **Postihuilu
+  todella kantautunut posti mainitaan (käyttäjän päätös; myös asetusten *Soita huilua!* ja `#l=`). Käsikirjastoon kantautunut
+  mainitaan erikseen (`kantautui(n, kk)`), myös merkintäpaketin luokittelun sinne viemä; laatikossa ollut mutta kantautumaton teksti
+  syineen vain painalluksesta, ei automaattisesta hausta (`eiKantautunut()`). Tekstiä ei kirjata nähdyksi ennen kuin se on pinossa
+  (kaatunut lisäys jäisi pysyvästi tulematta). Testi `laatikko-kuittaus-testi.js`. **Postihuilu
   on poissa pinosta** (käyttäjän päätös: esitäyttämätön laatikko on epätyydyttävä ja paikka laatikkolauseelle liian näkyvä); lause annetaan
   asetuksissa tai `#l=`:llä. Linkkien mitat em:inä, joten kammet, renkaat ja nuolet seuraavat kokoa. Sanat
   *Luin.* ja *Poimi pinoon* ovat käyttäjän. Valinnan merkki on asetusten kytkimen salmiakki (ei ruutua: "ei Windows 95").
@@ -1063,7 +1066,8 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Cloudflaren ratelimit-sidontaa tai isolaatin muistia: kumpikaan ei rajoita. Koodia ei kirjoiteta repoon.
   Worker hylkää merkintäpaketin ilman `v: 1`:tä ja pyynnön, jossa on sekä teksti että merkinnät; laatikon listaus on 1000 avainta.
   Pino hakee laatikon enintään minuutin välein ja tyhjän haun jälkeen kerran uudelleen (`haePinoon()`): KV:n listaus näyttää
-  edellisen minuutin sisällä luetun tilan. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
+  edellisen minuutin sisällä luetun tilan. Myös tyhjä *Soita postihuilua* ajastaa uusinnan, ja pakotetun haun siirtämään minuuttirajaan
+  osuva uusinta siirtyy eikä putoa (`ajastaUusinta()`; muuten painallus viiveen aikana nieli pinon uusinnan). Testi `laatikko-uusinta-testi.js`. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
   että `tusinasaa-worker` on julkaistu tämän repon koodilla (`npx -y wrangler@3.114.17 deploy` repon juuressa).
 - **Postihuilun kuvio** (käyttäjän päätös): `luin/huilu.js` (`?v=` kuten md.js:n), piirto `piirraHuilu()`. Testi `postihuilu-testi.js`.
   Muokkaa pienin askelin, älä rakenna uudelleen (`SYLI`, testi mittaa).
@@ -1150,6 +1154,8 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laatikkolause-testi.js [kuvakansio]`: laatikkolauseen arpoja ja Latomon Arvo.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/huiluta-testi.js [kuvakansio]`: pinon tekstin huilutus kahdella laitteella (myös `#u=`-tekstit).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/postihuilu-testi.js [kuvakansio]`: huilun geometria, `huilu.js?v=` kuvio asetuksissa, pinossa ei Postihuilua ja Soita postihuilua.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laatikko-uusinta-testi.js`: pinon laatikkohaun uusinta KV:n listausviiveen aikana, myös Soita postihuilua -painallusten jälkeen (sivun kello kelataan).
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laatikko-kuittaus-testi.js`: Postihuilun kuittaukset vastaanottajalla (käsikirjastoon kantautunut, kantautumaton syineen, automaattisen haun hiljaisuus, asetukset).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin
   (myös tekijä- ja aikarivin päivitys).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/takaisinluku-testi.js [kuvakansio]`: merkinnöin imuroitu .md ja .txt Latomon kautta

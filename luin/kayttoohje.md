@@ -695,6 +695,10 @@ Anna laatikkolause asetusten *Postihuilu*-osiossa ja paina *Soita huilua!*. Sill
 
 Sen jälkeen pino hakee laatikon itsestään aina, kun avaat pinon. *Soita postihuilua* hakee laatikon heti ja lähettää odottavat merkinnät. Kuittaus kertoo vain todella kantautuneen postin; tyhjästä laatikosta ei valiteta.
 
+Käsikirjastoon kantautunut teksti mainitaan kuittauksessa erikseen, koska käsikirja ei nouse pinoon. Jos laatikossa on teksti, joka ei kantautunut (esimerkiksi tallennustila on täynnä), painallus kertoo sen syineen, ja tekstiä yritetään uudelleen seuraavalla haulla.
+
+Juuri lähetetty teksti näkyy laatikossa vasta noin minuutin viiveellä. Jos haku ei tuonut mitään, pino hakee laatikon vielä kerran minuutin päästä, kun se on yhä näkyvissä; samoin *Soita postihuilua* -painalluksen jälkeen.
+
 Lauseen voi vaihtaa tai poistaa samassa paikassa. Laatikon voi ottaa käyttöön myös sen linkistä: latomo antaa lähetyksen jälkeen linkin, joka avattuna toisessa laitteessa antaa sille lauseen ja hakee laatikon. Linkin voi kopioida myös asetusten laatikkolauseen kenttään.
 
 Postihuilun kautta kantautuneen tekstin nimen perässä on pinossa pieni huilu, kunnes avaat tekstin.
