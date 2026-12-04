@@ -928,9 +928,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Kahvan pääty on ohut pystyviiva** (käyttäjän päätös, opas 4.3): alleviivauksen päässä on suora pystyviiva sanavälin keskellä,
   paksuudeltaan 1 CSS-pikseli kirjasinkoosta riippumatta; se ulottuu selvästi alleviivauksen alle ja reilusti ylös muttei ylemmän rivin puolelle
   (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). **Päädykkeet** (käyttäjän päätös): yläpäässä pieni T (`KAHVA_T`) ja alapäässä
-  loiva, kulmaton kaari, jonka keskikohta on pystyviivan alapäässä; pystyviivan paksuisia. Kaari on kuin T:n poikkiviiva, jonka jalkana
-  ovat pystyviiva ja alleviivaus: kovera puoli ulospäin, kuvitteellisen ympyrän säde 115°:n kulmassa alleviivaukseen (jänne lähempänä
-  alleviivauksen kuin pystyviivan suuntaa), ympyrän koko ja kaaren pituus `KAHVA_KAARI`ssa. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
+  loiva, kulmaton kaari, joka kiinnittyy pystyviivan alapäähän; pystyviivan paksuisia. Kaari on kuin T:n poikkiviiva, jonka jalkana
+  ovat pystyviiva ja alleviivaus: kovera puoli ulospäin, kuvitteellisen ympyrän säde kiinnityskohdassa 115°:n kulmassa alleviivaukseen,
+  ja sanasta poispäin nouseva ulompi haara (kohti ympyrän lakea) on sisempää pidempi. Ympyrän koko ja haarojen pituudet `KAHVA_KAARI`ssa. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
   pystyviivan (käyttäjän päätös): älä siirrä viivaa sen takia. Ote on
   pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
   `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy

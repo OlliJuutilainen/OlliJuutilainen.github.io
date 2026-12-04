@@ -1144,8 +1144,8 @@
      taustan koon ja paikan erikseen, ja murtoluvuilla alleviivaus siirtyisi päätymerkissä naapuriaan alemmas. Ylitys vaihtelee
      silti laitepikselin verran rivin paikan mukaan. slice, ettei pääty toistu joka rivin päässä. */
   /* Päädykkeet (käyttäjän päätös): pystyviivan yläpäässä pieni T (sama paksuus, 90°) ja alapäässä loiva, kulmaton kaari,
-     jonka keskikohta on pystyviivan alapäässä. Kaari on kuin T:n poikkiviiva, jonka jalkana ovat pystyviiva ja alleviivaus:
-     kovera puoli on ulospäin, ja jänne nousee ulospäin lähempänä alleviivauksen kuin pystyviivan suuntaa (KAHVA_KAARI).
+     joka kiinnittyy pystyviivan alapäähän. Kaari on kuin T:n poikkiviiva, jonka jalkana ovat pystyviiva ja alleviivaus:
+     kovera puoli on ulospäin, ja ulompi haara on sisempää pidempi ja nousee kohti kuvitteellisen ympyrän lakea (KAHVA_KAARI).
      Merkki laajenee pystyviivan ulkopuolelle --ali-u:n ja alapään alle --ali-sd:n verran, jotta T ja kaari mahtuvat sen
      taustaan. Alleviivaus päättyy pystyviivan ulkoreunaan, ja sekin on koko merkin levyinen liukuväritaso (--ali-bar-k), jonka
      reuna lasketaan samoin kuin pystyviivan: erikseen sijoitettu kapeampi taso ja läpinäkyvä reunus (leveys pyöristyy) jättivät
@@ -8125,7 +8125,7 @@
   // yläpää KAHVA_YLA em sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 24, 25];
+  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 24, 34, 25];
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
@@ -8134,11 +8134,12 @@
     m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW) + 'px');
     m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', dp(sis + .0142 * fs + ya - KAHVA_YLA * fs) + 'px');
     // Päädykkeet: T:n puolikas pystyviivan kummallakin puolella (KAHVA_T) ja alapään kaari (KAHVA_KAARI: säde em, kaaren
-    // puolikas ja jänteen nousu vaakatasosta asteina). Kaaren kärki on pystyviivan alapään keskellä ja keskipiste ulkona sen
-    // alapuolella, joten kovera puoli on ulospäin. Päät lasketaan kärjestä: x ulospäin, y alaspäin.
-    var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, th = KAHVA_KAARI[1] * Math.PI / 180,
-      al = KAHVA_KAARI[2] * Math.PI / 180, f0 = Math.atan2(-Math.cos(al), -Math.sin(al));
-    var paat = [f0 - th, f0 + th].map(function (f) { return [R * (Math.sin(al) + Math.cos(f)), R * (Math.cos(al) + Math.sin(f))]; });
+    // sisempi ja ulompi haara sekä säteen kallistus pystystä asteina). Kaari kiinnittyy pystyviivan alapään keskelle, ja
+    // ympyrän keskipiste on ulkona sen alapuolella, joten kovera puoli on ulospäin. Ulompi haara nousee kohti ympyrän lakea.
+    // Päät lasketaan kiinnityskohdasta: x ulospäin, y alaspäin.
+    var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, rad = Math.PI / 180,
+      al = KAHVA_KAARI[3] * rad, f0 = Math.atan2(-Math.cos(al), -Math.sin(al));
+    var paat = [f0 - KAHVA_KAARI[1] * rad, f0 + KAHVA_KAARI[2] * rad].map(function (f) { return [R * (Math.sin(al) + Math.cos(f)), R * (Math.cos(al) + Math.sin(f))]; });
     var u = dp(Math.max(tv, paat[0][0], paat[1][0]) + vw), sd = Math.ceil((Math.max(paat[0][1], paat[1][1]) + vw / 2) * d) / d;
     m.style.setProperty('--ali-u', u + 'px'); m.style.setProperty('--ali-tv', tv + 'px'); m.style.setProperty('--ali-sd', sd + 'px');
     var vari = cs.getPropertyValue('--ac').trim() || '#000', n = function (v) { return +v.toFixed(3); };
