@@ -1,6 +1,7 @@
 // Tekstin valinta Lukimeen-lisäosan ponnahdusikkunassa: laparola.netin SBL, Westcott–Hort, Tischendorf ja bysanttilainen
 // teksti, toinen rinnalle jakeittain lomitettuna ja SBL:n tekstivariantit sekä Raamattu.uskonkirjat.netin SBLGNT, Westcott–Hort,
-// Textus Receptus, bysanttilainen ja Raamattu 1933/38. Ajo repon juuressa:
+// Textus Receptus, bysanttilainen ja Raamattu 1933/38. Kreikkalaisen tekstin otsikko kreikaksi, ja jae, jota vain rinnakkaistekstissä
+// on (Mt 17:21 Textus Receptuksessa), saa oman numeronsa. Ajo repon juuressa:
 //   NODE_PATH=$(npm root -g) node luin/kehitys/tekstivalinta-testi.js [välimuisti] [kuvakansio]
 // Välimuisti on hakuteospesukoneen (oletus tmp/hakuteos-pesukone): sivut tarjotaan sieltä (puuttuvat haetaan curlilla 2 s
 // välein). Vertailuleikkeet ovat pesukoneen tuloksia samassa kansiossa, joten aja ensin
@@ -121,7 +122,7 @@ const ilmanViitteita = md => runko(md).map(k => k.replace(/\[\^[^\]]+\]/g, '')).
   tulos('laparola: valitsimet, SBL ja ei rinnakkaista valittuina, variantit päällä', t.nakyy && t.tekstit === 'SBL* | Westcott–Hort | Tischendorf | bysanttilainen' &&
     t.rinnalla === 'ei rinnakkaista* | Westcott–Hort | Tischendorf | bysanttilainen' && t.variantit === 'päällä', t.tekstit + ' / ' + t.rinnalla + ' / ' + t.variantit);
   const vJ1 = vertailu(J1);
-  tulos('laparola: oletus sama kuin pesukoneen leike', vJ1 && ilmanPaivaa(t.md) === ilmanPaivaa(vJ1) && haut.length === 0, t.otsikko + ', ' + jakeet(t.md) + ' jaetta, ' + viitteita(t.md) + ' alaviitettä');
+  tulos('laparola: oletus sama kuin pesukoneen leike, otsikko kreikaksi', vJ1 && ilmanPaivaa(t.md) === ilmanPaivaa(vJ1) && haut.length === 0 && t.otsikko === 'ΚΑΤΑ ΙΩΑΝΝΗΝ Α\u0374', t.otsikko + ', ' + jakeet(t.md) + ' jaetta, ' + viitteita(t.md) + ' alaviitettä');
   const sblKpl = kappaleita(t.md);
   if (KUVAT) await ikkuna.screenshot({ path: path.join(KUVAT, 'tv-laparola.png'), fullPage: true });
 
@@ -183,12 +184,14 @@ const ilmanViitteita = md => runko(md).map(k => k.replace(/\[\^[^\]]+\]/g, '')).
   tulos('uskonkirjat: tekstit ilman Raamattu 1992:ta, sivun valinta, ei variantteja', t.tekstit === 'SBL | Westcott–Hort | Textus Receptus | bysanttilainen | Raamattu 1933/38*' &&
     t.rinnalla === 'ei rinnakkaista | SBL | Westcott–Hort | Textus Receptus* | bysanttilainen' && t.variantit === '', t.tekstit + ' / ' + t.rinnalla);
   const vL11 = vertailu(L11);
-  tulos('uskonkirjat: oletus sama kuin pesukoneen leike, ei hakuja', vL11 && ilmanPaivaa(t.md) === ilmanPaivaa(vL11) && haut.length === 0 && lainauksia(t.md) === 54,
+  tulos('uskonkirjat: oletus sama kuin pesukoneen leike, ei hakuja, suomennoksen otsikko sivuston', vL11 && ilmanPaivaa(t.md) === ilmanPaivaa(vL11) && haut.length === 0 && lainauksia(t.md) === 54 &&
+    t.otsikko === 'Luukas 11',
     t.otsikko + ', ' + jakeet(t.md) + ' jaetta, ' + lainauksia(t.md) + ' lainausta');
   await valitse('tv-teksti', 'TR');
   t = await tila();
-  tulos('Textus Receptus tekstiksi: suomi rinnalle, sivulta ilman hakua', /Raamattu 1933\/38\*/.test(t.rinnalla) && kentta(t.md, 'teos') === 'Textus Receptus ja Raamattu 1933/38' &&
-    /^<sup>1<\/sup> και εγενετο/m.test(t.md) && /^> Ja kun hän oli/m.test(t.md) && haut.length === 0 && /mod1=TR&mod2=FinPR$/.test(kentta(t.md, 'lähde')), t.rinnalla + ' / ' + kentta(t.md, 'lähde').replace(UK, ''));
+  tulos('Textus Receptus tekstiksi: suomi rinnalle, sivulta ilman hakua, otsikko kreikaksi', /Raamattu 1933\/38\*/.test(t.rinnalla) && kentta(t.md, 'teos') === 'Textus Receptus ja Raamattu 1933/38' &&
+    t.otsikko === 'ΚΑΤΑ ΛΟΥΚΑΝ ΙΑ\u0374' && /^# ΚΑΤΑ ΛΟΥΚΑΝ ΙΑ\u0374$/m.test(t.md) &&
+    /^<sup>1<\/sup> και εγενετο/m.test(t.md) && /^> Ja kun hän oli/m.test(t.md) && haut.length === 0 && /mod1=TR&mod2=FinPR$/.test(kentta(t.md, 'lähde')), t.otsikko + ' / ' + t.rinnalla + ' / ' + kentta(t.md, 'lähde').replace(UK, ''));
   if (KUVAT) await ikkuna.screenshot({ path: path.join(KUVAT, 'tv-uskonkirjat.png'), fullPage: true });
   await valitse('tv-teksti', 'MorphGNT');
   t = await tila();
@@ -204,22 +207,47 @@ const ilmanViitteita = md => runko(md).map(k => k.replace(/\[\^[^\]]+\]/g, '')).
   haut.length = 0;
   await avaa(UK + 'ref=Joh.+3%3A16&mod1=FinPR&mod2=TR');
   t = await tila();
-  tulos('jakeen sivu: koko luku (Johannes 3) muistetuilla teksteillä, kaksi hakua', t.otsikko === 'Johannes 3' && jakeet(t.md) === 36 && lainauksia(t.md) === 36 && haut.length === 2 &&
+  tulos('jakeen sivu: koko luku (ΚΑΤΑ ΙΩΑΝΝΗΝ Γ\u0374) muistetuilla teksteillä, kaksi hakua', t.otsikko === 'ΚΑΤΑ ΙΩΑΝΝΗΝ Γ\u0374' && jakeet(t.md) === 36 && lainauksia(t.md) === 36 && haut.length === 2 &&
     haut.every(h => !h.evaste) && /^<sup>16<\/sup> ουτως γαρ ηγαπησεν/m.test(t.md), t.otsikko + ', ' + jakeet(t.md) + ' jaetta / ' + haut.map(h => h.u.replace(UK, '')).join(', '));
 
   talleta('joh3-tr-fi', t.md);
   // 5. Luin: lomitettu käännös (blockquote.kaannos, Kielet-asetus), jaenumerot kohtina.
-  const uusi = ctx.waitForEvent('page');
-  await ikkuna.click('#lukimeen');
-  const luin = await uusi;
-  await luin.waitForURL(/luin\.html#id=/, { timeout: 60000 });
-  await luin.waitForSelector('#lukija:not([hidden]) h1', { timeout: 60000 });
-  const L = await luin.evaluate(() => ({ auki: document.querySelector('#lukija h1').textContent, kaannos: document.querySelectorAll('#teksti blockquote.kaannos').length,
-    kohdat: document.querySelectorAll('#teksti sup.kohta').length,
-    muut: [...document.querySelectorAll('#teksti sup:not(.kohta)')].map(x => x.outerHTML + ' @ ' + x.parentElement.outerHTML.slice(0, 120)).join(' | ') }));
+  // kuva: kuvakansioon näkymä kohdasta (kohdan numero) luin-<kuva>.png.
+  const lukimeen = async (kuva, kohta) => {
+    const uusi = ctx.waitForEvent('page');
+    await ikkuna.click('#lukimeen');
+    const luin = await uusi;
+    await luin.waitForURL(/luin\.html#id=/, { timeout: 60000 });
+    await luin.waitForSelector('#lukija:not([hidden]) h1', { timeout: 60000 });
+    const L = await luin.evaluate(() => ({ auki: document.querySelector('#lukija h1').textContent, kaannos: document.querySelectorAll('#teksti blockquote.kaannos').length,
+      kohdat: [...document.querySelectorAll('#teksti sup.kohta')].map(x => x.textContent),
+      muut: [...document.querySelectorAll('#teksti sup:not(.kohta)')].map(x => x.outerHTML + ' @ ' + x.parentElement.outerHTML.slice(0, 120)).join(' | ') }));
+    if (KUVAT && kuva) {
+      await luin.evaluate(n => { const x = [...document.querySelectorAll('#teksti sup.kohta')].find(s => s.textContent === n); if (x) x.scrollIntoView({ block: 'center' }); }, kohta);
+      await luin.waitForTimeout(500);
+      await luin.screenshot({ path: path.join(KUVAT, 'luin-' + kuva + '.png') });
+    }
+    await luin.close();
+    return L;
+  };
+  let L = await lukimeen();
   // Ensimmäinen jae on leipätekstiä eikä otsikkolohkon tietorivi, vaikka Textus Receptuksessa ei ole välimerkkejä.
-  tulos('Luin: Johannes 3, 36 käännöstä (lomitettu käännös) ja 36 kohtaa', /Johannes 3/.test(L.auki) && L.kaannos === 36 && L.kohdat === 36 && !L.muut,
-    L.auki + ' / ' + L.kaannos + ' käännöstä, ' + L.kohdat + ' kohtaa' + (L.muut ? ' / ' + L.muut : ''));
+  tulos('Luin: ΚΑΤΑ ΙΩΑΝΝΗΝ Γ\u0374, 36 käännöstä (lomitettu käännös) ja 36 kohtaa', L.auki.includes('ΚΑΤΑ ΙΩΑΝΝΗΝ Γ\u0374') && L.kaannos === 36 && L.kohdat.length === 36 && !L.muut,
+    L.auki + ' / ' + L.kaannos + ' käännöstä, ' + L.kohdat.length + ' kohtaa' + (L.muut ? ' / ' + L.muut : ''));
+
+  // 6. Jae vain rinnakkaistekstissä: Matteus 17 SBLGNT:nä (ei jaetta 21) ja Textus Receptus rinnalla. Jae 21 on oma kappaleensa
+  // numeroineen ja lainauksineen, ei edellisen jakeen lainauksen jatkona.
+  await avaa(UK + 'ref=Matt.+17&ctx=-1&mod1=TR&mod2=MorphGNT');
+  await valitse('tv-teksti', 'MorphGNT'); await valitse('tv-rinnalla', 'TR');
+  t = await tila();
+  talleta('mt17-sbl-tr', t.md);
+  const j20 = t.md.split('\n\n').findIndex(k => /^<sup>20<\/sup>/.test(k)), kpl = t.md.split('\n\n').slice(j20, j20 + 5);
+  tulos('Matteus 17, SBL ja Textus Receptus: jae 21 numeroineen omana lainauksenaan', t.otsikko === 'ΚΑΤΑ ΜΑΘΘΑΙΟΝ ΙΖ\u0374' && kpl[2] === '<sup>21</sup>' &&
+    /^> τουτο δε το γενος/.test(kpl[3]) && !/\n/.test(kpl[1]) && /^<sup>22<\/sup>/.test(kpl[4]) && jakeet(t.md) === 27 && lainauksia(t.md) === 27,
+    t.otsikko + ' / ' + jakeet(t.md) + ' jaetta, ' + lainauksia(t.md) + ' lainausta / ' + kpl.map(k => k.slice(0, 24)).join(' ¦ '));
+  L = await lukimeen('mt17-sbl-tr', '21');
+  tulos('Luin: Matteus 17, 27 kohtaa (myös 21) ja 27 käännöstä', L.auki.includes('ΚΑΤΑ ΜΑΘΘΑΙΟΝ ΙΖ\u0374') && L.kaannos === 27 && L.kohdat.length === 27 && L.kohdat[20] === '21' && !L.muut,
+    L.auki + ' / ' + L.kaannos + ' käännöstä, ' + L.kohdat.length + ' kohtaa' + (L.muut ? ' / ' + L.muut : ''));
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await ctx.close();

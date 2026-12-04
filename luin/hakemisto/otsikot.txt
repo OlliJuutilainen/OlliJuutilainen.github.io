@@ -28454,33 +28454,33 @@ Spello, Bevagna, Montefalco	Giulio Urbini	W_Texts/URBSBM/home.html	dh	it	4m
 Formação Histórica do Brasil	João Pandiá Calógeras	0P/Gazetteer/Places/America/Brazil/_Texts/CALFHB/home.html	dh	pt	2n	
 Influencia de la Civilización Romana en Cataluña comprobada por la orografía	José Balari y Jovany	0S/Gazetteer/Places/Europe/Spain/Catalunya/_Periods/Roman/_Texts/BALICR/home.html	dh	es	4m	
 #laparola.net	https://www.laparola.net/greco/index.php?rif1=	&rif2=1
-Matthew		047	c	grc		
-Mark		18	c	grc		
-Luke		19	c	grc		
-John		050	c	grc		
-Acts		11	c	grc		
-Romans		12	c	grc		
-1Corinthians		13	c	grc		
-2Corinthians		14	c	grc		
-Galatians		15	c	grc		
-Ephesians		16	c	grc		
-Philippians		17	c	grc		
-Colossians		18	c	grc		
-1Thessalonians		19	c	grc		
-2Thessalonians		060	c	grc		
-1Timothy		11	c	grc		
-2Timothy		12	c	grc		
-Titus		13	c	grc		
-Philemon		14	c	grc		
-Hebrews		15	c	grc		
-James		16	c	grc		
-1Peter		17	c	grc		
-2Peter		18	c	grc		
-1John		19	c	grc		
-2John		070	c	grc		
-3John		11	c	grc		
-Jude		12	c	grc		
-Revelation		13	c	grc		
+ΚΑΤΑ ΜΑΘΘΑΙΟΝ		047	c	grc		Matteuksen evankeliumi|Matthew
+ΚΑΤΑ ΜΑΡΚΟΝ		18	c	grc		Markuksen evankeliumi|Mark
+ΚΑΤΑ ΛΟΥΚΑΝ		19	c	grc		Luukkaan evankeliumi|Luke
+ΚΑΤΑ ΙΩΑΝΝΗΝ		050	c	grc		Johanneksen evankeliumi|John
+ΠΡΑΞΕΙΣ ΑΠΟΣΤΟΛΩΝ		11	c	grc		Apostolien teot|Acts
+ΠΡΟΣ ΡΩΜΑΙΟΥΣ		12	c	grc		Roomalaiskirje|Romans
+ΠΡΟΣ ΚΟΡΙΝΘΙΟΥΣ Α		13	c	grc		1. Korinttilaiskirje|1Corinthians
+ΠΡΟΣ ΚΟΡΙΝΘΙΟΥΣ Β		14	c	grc		2. Korinttilaiskirje|2Corinthians
+ΠΡΟΣ ΓΑΛΑΤΑΣ		15	c	grc		Galatalaiskirje|Galatians
+ΠΡΟΣ ΕΦΕΣΙΟΥΣ		16	c	grc		Efesolaiskirje|Ephesians
+ΠΡΟΣ ΦΙΛΙΠΠΗΣΙΟΥΣ		17	c	grc		Filippiläiskirje|Philippians
+ΠΡΟΣ ΚΟΛΟΣΣΑΕΙΣ		18	c	grc		Kolossalaiskirje|Colossians
+ΠΡΟΣ ΘΕΣΣΑΛΟΝΙΚΕΙΣ Α		19	c	grc		1. Tessalonikalaiskirje|1Thessalonians
+ΠΡΟΣ ΘΕΣΣΑΛΟΝΙΚΕΙΣ Β		060	c	grc		2. Tessalonikalaiskirje|2Thessalonians
+ΠΡΟΣ ΤΙΜΟΘΕΟΝ Α		11	c	grc		1. Timoteuksen kirje|1Timothy
+ΠΡΟΣ ΤΙΜΟΘΕΟΝ Β		12	c	grc		2. Timoteuksen kirje|2Timothy
+ΠΡΟΣ ΤΙΤΟΝ		13	c	grc		Kirje Titukselle|Titus
+ΠΡΟΣ ΦΙΛΗΜΟΝΑ		14	c	grc		Kirje Filemonille|Philemon
+ΠΡΟΣ ΕΒΡΑΙΟΥΣ		15	c	grc		Heprealaiskirje|Hebrews
+ΙΑΚΩΒΟΥ		16	c	grc		Jaakobin kirje|James
+ΠΕΤΡΟΥ Α		17	c	grc		1. Pietarin kirje|1Peter
+ΠΕΤΡΟΥ Β		18	c	grc		2. Pietarin kirje|2Peter
+ΙΩΑΝΝΟΥ Α		19	c	grc		1. Johanneksen kirje|1John
+ΙΩΑΝΝΟΥ Β		070	c	grc		2. Johanneksen kirje|2John
+ΙΩΑΝΝΟΥ Γ		11	c	grc		3. Johanneksen kirje|3John
+ΙΟΥΔΑ		12	c	grc		Juudaksen kirje|Jude
+ΑΠΟΚΑΛΥΨΙΣ ΙΩΑΝΝΟΥ		13	c	grc		Ilmestyskirja|Revelation
 #Livius.org	https://www.livius.org/	/
 Actium (31 BCE)		0articles/battle/	h	en	4u	
 Adrianople (378 CE)		@adrianople	h	en	4u	
