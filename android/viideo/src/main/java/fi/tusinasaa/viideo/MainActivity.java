@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
 
         String media = mediaNimi(k);
         if (media != null) {
-            boolean kelaus = k == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD || k == KeyEvent.KEYCODE_MEDIA_REWIND;
+            boolean kelaus = "MediaFastForward".equals(media) || "MediaRewind".equals(media);
             if (alas && (!toisto || kelaus) && oma && !virhesivu && kokoNakyma == null) {
                 nappain(media, null);
             }
@@ -217,8 +217,10 @@ public class MainActivity extends Activity {
             case KeyEvent.KEYCODE_MEDIA_STOP:
                 return "MediaStop";
             case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD:
+            case KeyEvent.KEYCODE_MEDIA_SKIP_FORWARD:
                 return "MediaFastForward";
             case KeyEvent.KEYCODE_MEDIA_REWIND:
+            case KeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD:
                 return "MediaRewind";
             case KeyEvent.KEYCODE_MEDIA_NEXT:
                 return "MediaTrackNext";
