@@ -3713,6 +3713,142 @@
     paata();
     return rivit;
   }
+  /* Raamattu: Uusi testamentti 1938 (runeberg.org/raamattu/: vuoden 1994 e-teksti, luku sivullaan, jakeet <pre>-lohkossa).
+     Etusivun sisällyksessä ovat myös faksimiliniteet (vt1933/, ut1938/), joiden takia yleinen kokoaja ei koske sivuun, joten
+     Raamattu kootaan omana tapauksenaan: kirjat otsikoiksi (nimet vuoden 1938 laitoksen mukaan), luvut niiden alle (Luku N;
+     yksilukuisessa kirjassa ei lukuotsikkoa) ja jakeet numeroiduiksi luetteloiksi kuten luvun sivulla. Yhden kirjan leikkeessä
+     kirja on otsikko ja luvut ylimpänä tasona. Vanhaa testamenttia ei ole e-tekstinä (vain koneluettu faksimili).
+     Rajaus ponnahdusikkunan valinnoista (PS_VALINNAT: kirjat, luku, erikseen), muuten osoitteen #-osasta (hakemiston merkinnät,
+     nouto): pilkuin erotellut kirjojen avaimet (lk, 1kr) ja ryhmät (evankeliumit, kirjeet, paavalin-kirjeet, muut-kirjeet, ut).
+     Ilman rajausta etusivu antaa koko Uuden testamentin ja luvun sivu luvun. Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin
+     kirjeisiin (käyttäjän päätös). Kirjat lähteen järjestyksessä (vuoden 1938 laitos: Jaakobin kirje Johanneksen kirjeiden
+     jälkeen). Lähde-kentän osoite toistaa rajauksen, joten nouto saa siitä saman leikkeen. Luvut haetaan kuuden erissä sivun
+     muistiin (muistiTeksti), joten valinnan muutos ei hae samaa lukua uudelleen. Luku, jota ei saatu, näkyy tekstissä
+     huomautuksena eikä katoa hiljaa. */
+  // [Runebergin numero, lyhenne (sisällyksen; avain on sama pienin kirjaimin ilman pisteitä), nimi vuoden 1938 laitoksessa]
+  const RB_UT = [['40', 'Mt', 'Evankeliumi Matteuksen mukaan'], ['41', 'Mk', 'Evankeliumi Markuksen mukaan'],
+    ['42', 'Lk', 'Evankeliumi Luukkaan mukaan'], ['43', 'Jh', 'Evankeliumi Johanneksen mukaan'], ['44', 'Ap.t.', 'Apostolien teot'],
+    ['45', 'Rm', 'Paavalin kirje roomalaisille'], ['46', '1Kr', 'Paavalin ensimmäinen kirje korinttolaisille'],
+    ['47', '2Kr', 'Paavalin toinen kirje korinttolaisille'], ['48', 'Gl', 'Paavalin kirje galatalaisille'],
+    ['49', 'Ef', 'Paavalin kirje efesolaisille'], ['50', 'Fl', 'Paavalin kirje filippiläisille'],
+    ['51', 'Kl', 'Paavalin kirje kolossalaisille'], ['52', '1Ts', 'Paavalin ensimmäinen kirje tessalonikalaisille'],
+    ['53', '2Ts', 'Paavalin toinen kirje tessalonikalaisille'], ['54', '1Tm', 'Paavalin ensimmäinen kirje Timoteukselle'],
+    ['55', '2Tm', 'Paavalin toinen kirje Timoteukselle'], ['56', 'Tt', 'Paavalin kirje Tiitukselle'],
+    ['57', 'Flm', 'Paavalin kirje Filemonille'], ['58', 'Hb', 'Kirje hebrealaisille'], ['59', '1Pt', 'Pietarin ensimmäinen kirje'],
+    ['60', '2Pt', 'Pietarin toinen kirje'], ['61', '1Jh', 'Johanneksen ensimmäinen kirje'], ['62', '2Jh', 'Johanneksen toinen kirje'],
+    ['63', '3Jh', 'Johanneksen kolmas kirje'], ['64', 'Jk', 'Jaakobin kirje'], ['65', 'Jd', 'Juudaan kirje'],
+    ['66', 'Ilm', 'Johanneksen ilmestys']];
+  const rbUtAvain = k => k[1].toLowerCase().replace(/\./g, '');
+  // Ryhmät: [avain (#-osa; Apostolien teot ja Ilmestyskirja ovat kirjan avaimia), nimi ikkunassa, leikkeen otsikko, ensimmäinen ja
+  // viimeinen kirja].
+  const RB_UT_RYHMAT = [['evankeliumit', 'evankeliumit', 'Evankeliumit', 40, 43], ['apt', 'Apostolien teot', 'Apostolien teot', 44, 44],
+    ['kirjeet', 'kaikki kirjeet', 'Kirjeet', 45, 65], ['paavalin-kirjeet', 'Paavalin kirjeet', 'Paavalin kirjeet', 45, 57],
+    ['muut-kirjeet', 'muut kirjeet', 'Muut kirjeet', 58, 65], ['ilm', 'Ilmestyskirja', 'Johanneksen ilmestys', 66, 66],
+    ['ut', 'koko Uusi testamentti', 'Uusi testamentti', 40, 66]];
+  const rbUtRyhma = r => RB_UT.filter(k => +k[0] >= r[3] && +k[0] <= r[4]).map(k => k[0]);
+  // #-osan rajaus kirjojen numeroiksi lähteen järjestyksessä; tuntemattomat avaimet ohitetaan.
+  function rbUtRisu(h) {
+    let s = '';
+    try { s = decodeURIComponent(String(h || '').replace(/^#/, '')); } catch (e) { return []; }
+    const nrot = new Set();
+    s.toLowerCase().split(/[\s,+]+/).filter(Boolean).forEach(a => {
+      const r = RB_UT_RYHMAT.find(x => x[0] === a), k = RB_UT.find(x => rbUtAvain(x) === a);
+      (r ? rbUtRyhma(r) : k ? [k[0]] : []).forEach(n => nrot.add(n));
+    });
+    return RB_UT.map(k => k[0]).filter(n => nrot.has(n));
+  }
+  // Etusivun sisällyksen e-tekstin luvut kirjoittain: { '42': [{ u, luku }] }; yksilukuisen kirjan luku on 0.
+  function rbUtLuvut(d) {
+    const kirjat = {};
+    (rbSisallys(d) || []).forEach(r => {
+      const m = r.laji === 'artikkeli' && /\/raamattu\/(\d\d)(?:_(\d+))?\.html$/.exec(r.u);
+      if (m && RB_UT.some(k => k[0] === m[1])) (kirjat[m[1]] = kirjat[m[1]] || []).push({ u: r.u, luku: m[2] ? +m[2] : 0 });
+    });
+    return kirjat;
+  }
+  // Valittujen kirjojen luvut yhdeksi tekstiksi.
+  async function rbUtKoonti(valitut, luvut, perus) {
+    const osoitteet = valitut.flatMap(n => luvut[n].map(l => l.u)), sivut = [];
+    for (let i = 0; i < osoitteet.length; i += 6) {
+      sivut.push(...await Promise.all(osoitteet.slice(i, i + 6).map(u => muistiTeksti(u, 8000).then(t => t ? jasenna(t) : null))));
+    }
+    const el = document.createElement('div'), monta = valitut.length > 1;
+    const otsikko = (t, taso) => { const h = document.createElement('h' + taso); h.textContent = t; el.appendChild(h); };
+    let i = 0, lukuja = 0, puuttuu = 0;
+    for (const n of valitut) {
+      const kirja = RB_UT.find(k => k[0] === n);
+      if (monta) otsikko(kirja[2], 2);
+      for (const l of luvut[n]) {
+        const a = sivut[i] && rbArtikkeli(sivut[i]);
+        i++;
+        if (l.luku && luvut[n].length > 1) otsikko('Luku ' + l.luku, monta ? 3 : 2);
+        if (!a || kkSanoja(a) < 3) {
+          const p = document.createElement('p');
+          p.textContent = '[Teksti puuttuu: luvun haku lähteestä epäonnistui.]';
+          el.appendChild(p);
+          puuttuu++;
+          continue;
+        }
+        a.querySelectorAll(OTSIKOT).forEach(h => h.remove());
+        el.append(...a.childNodes);
+        lukuja++;
+      }
+    }
+    if (!lukuja) return null;
+    kkTasoita(el);
+    el.normalize();
+    const ryhma = RB_UT_RYHMAT.find(r => { const k = rbUtRyhma(r); return k.length === valitut.length && k.every(n => valitut.includes(n)); });
+    const yksi = !monta && RB_UT.find(k => k[0] === valitut[0]);
+    const koko = ryhma && ryhma[0] === 'ut';
+    const otsikkoTeksti = yksi ? yksi[2] : ryhma ? ryhma[2] : 'Uusi testamentti: ' + valitut.map(n => RB_UT.find(k => k[0] === n)[1]).join(', ');
+    const risu = koko ? '' : '#' + (yksi ? rbUtAvain(yksi) : ryhma ? ryhma[0] : valitut.map(n => rbUtAvain(RB_UT.find(k => k[0] === n))).join(','));
+    return { ...perus, html: el.innerHTML, otsikko: otsikkoTeksti, teos: koko ? 'Raamattu' : 'Raamattu / Uusi testamentti', julkaistu: '1938',
+      lahde: location.origin + '/raamattu/' + risu, maar: [],
+      naytto: RB_NIMI + ' (' + (monta ? valitut.length + ' kirjaa, ' : '') + lukuja + (lukuja === 1 ? ' luku' : ' lukua') +
+        (puuttuu ? ', ' + puuttuu + ' puuttuu' : '') + ')' };
+  }
+  // kirjaNyt ja lukuNyt: luvun sivun kirja ('42') ja luku (1; yksilukuisen kirjan sivulla 0), etusivulla '' ja 0.
+  async function rbRaamattu(kirjaNyt, lukuNyt, perus) {
+    const V = PS_VALINNAT || {}, kaikki = RB_UT.map(k => k[0]);
+    const nyt = kirjaNyt && RB_UT.find(k => k[0] === kirjaNyt);
+    if (kirjaNyt && !nyt) return null;
+    let valitut = null, luku = false;
+    if (V.luku && lukuNyt) luku = true;
+    else if (Array.isArray(V.kirjat) && V.kirjat.length) valitut = kaikki.filter(n => V.kirjat.includes(n));
+    else if (rbUtRisu(location.hash).length) valitut = rbUtRisu(location.hash);
+    else if (lukuNyt) luku = true;
+    else valitut = nyt ? [kirjaNyt] : kaikki;
+    // Ikkunan valitsimet: kirjat lyhenteinä, ryhmät (luvun sivulla myös tämä luku ja tämä kirja) ja tehty valinta.
+    const ps = (v, erikseen) => ({ kirjat: kaikki, nimet: Object.fromEntries(RB_UT.map(k => [k[0], k[1]])),
+      kuvaukset: Object.fromEntries(RB_UT.map(k => [k[0], k[2]])),
+      ryhmat: [...(lukuNyt ? [{ avain: 'luku', nimi: 'tämä luku (' + nyt[1] + ' ' + lukuNyt + ')', kirjat: [] }] : []),
+        ...(nyt ? [{ avain: 'kirja', nimi: 'tämä kirja (' + nyt[2] + ')', kirjat: [kirjaNyt] }] : []),
+        ...RB_UT_RYHMAT.map(r => ({ avain: r[0], nimi: r[1], kirjat: rbUtRyhma(r) }))],
+      valitut: v, luku: !v.length, erikseen: !!erikseen, kieli: '', kaannos: false, kielet: 'alku' });
+    if (luku) {
+      const el = rbArtikkeli(document);
+      if (kkSanoja(el) < 3) return null;
+      el.querySelectorAll(OTSIKOT).forEach(h => h.remove());
+      return { ...perus, html: el.innerHTML, otsikko: nyt[2] + ', luku ' + lukuNyt, teos: 'Raamattu / Uusi testamentti', julkaistu: '1938',
+        lahde: osoite, naytto: RB_NIMI, ps: ps([]) };
+    }
+    const idx = kirjaNyt ? await muistiTeksti(location.origin + '/raamattu/', 8000).then(t => t ? jasenna(t) : null) : document;
+    const luvut = idx ? rbUtLuvut(idx) : {};
+    valitut = valitut.filter(n => luvut[n]);
+    if (!valitut.length) return null;
+    if (V.erikseen && valitut.length > 1) {
+      const sarja = [];
+      for (const n of valitut) { const o = await rbUtKoonti([n], luvut, perus); if (o) sarja.push(o); }
+      if (sarja.length > 1) {
+        // Ikkunan rivi koko valinnasta, ei ensimmäisestä kirjasta (naytto ei mene etukenttään).
+        const lukuja = valitut.reduce((n, k) => n + luvut[k].length, 0);
+        return Object.assign(sarja[0], { sarja, ps: ps(valitut, true), naytto: RB_NIMI + ' (' + sarja.length + ' kirjaa, ' + lukuja + ' lukua)' });
+      }
+    }
+    const r = await rbUtKoonti(valitut, luvut, perus);
+    if (r) r.ps = ps(valitut);
+    return r;
+  }
   async function projektRuneberg() {
     if (!/(^|\.)runeberg\.org$/i.test(location.hostname)) return null;
     const tiedosto = location.pathname.split('/').pop();
@@ -3728,6 +3864,9 @@
         : n === m ? ' ja oikoluettu.]' : !n ? ', eikä sitä ole oikoluettu.]' : '; ' + n + '/' + m + ' sivua on oikoluettu.]');
       return p;
     };
+    // Raamatun etusivu ja e-tekstin luvut (rbRaamattu); muut raamattu/-sivut (faksimiliniteet) kuten muutkin teokset.
+    const rm = /^\/raamattu\/(?:index\.html)?$|^\/raamattu\/(\d\d)(?:_(\d+))?\.html$/.exec(location.pathname);
+    if (rm) { const r = await rbRaamattu(rm[1] || '', rm[2] ? +rm[2] : 0, perus); if (r) return r; }
     // Skannattu sivu.
     if (RB_SIVU.test(tiedosto)) {
       const r = rbSivu(document);
@@ -21326,7 +21465,8 @@
     kentta('numero', blogi && blogi.numero);
     kentta('sivut', blogi && blogi.sivut);
     kentta('toimittaja', blogi && blogi.toimittaja);
-    kentta('sarja', blogi && blogi.sarja);
+    // Julkaisusarjan nimi; erillisten tekstien sarja (taulukko, Perseuksen ja Raamatun kirjat erikseen) ei ole etukenttä.
+    kentta('sarja', blogi && typeof blogi.sarja === 'string' ? blogi.sarja : '');
     kentta('laji', blogi && blogi.laji);
     kentta('suomentaja', blogi && blogi.suomentaja);
     kentta('sivusto', blogi ? blogi.sivusto : artikkeli && artikkeli.siteName);

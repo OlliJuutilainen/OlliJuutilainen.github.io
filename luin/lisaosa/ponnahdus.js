@@ -25,6 +25,10 @@ let leike = null, arvottu = null, tab = null;
    sanaa, koko teos 305 000; käyttäjän laitteilla koko teos on ollut raskas (19.11.2026). Kun suuret paketit toimivat sulavasti,
    nosta rajaa tai poista huomio. */
 const PS_ISO = 60000;
+/* Runebergin Raamattu (Uusi testamentti 1938) käyttää samoja valitsimia: kirjat ovat lyhenteinä (leike.ps.nimet, koko nimi
+   ruudunlukijalle ja vihjeeksi), ja ryhmät (leike.ps.ryhmat: evankeliumit, kirjeet …) valitsevat kirjat kerralla salmiakkivalintoina.
+   Valittuna näkyy ryhmä, jonka kirjat valinta täsmälleen on; kirjanapeilla tehty muu valinta jättää ryhmät valitsematta. Luvun
+   sivulla ensimmäinen ryhmä on tämä luku (psValinta.luku: ei kirjoja, leikkuri antaa sivun luvun) ja toinen tämä kirja. */
 let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin = null;
 
 /* Alaviitteiden lajit (Avoin Kalevala, Ibsen, Bokselskap, Holberg): leikkuri kertoo lähteen huomautuslajit määrineen (leike.lajit), ja ikkuna piirtää niistä
@@ -65,7 +69,7 @@ function asetaLisat(auki) {
 
 function valittu() { return leike && leike.valinta && $('valinta').checked; }
 // Perseuksen kirjavalinta tyhjänä: ei leikata, eikä koko leikettä voi poimia (Vain valittu kohta ei riipu kirjoista).
-function psTyhja() { return !!(leike && leike.ps && psValinta && !psValinta.kirjat.length); }
+function psTyhja() { return !!(leike && leike.ps && psValinta && !psValinta.luku && !psValinta.kirjat.length); }
 function huiluAuki() { return !$('posti-osa').hidden; }
 
 function nayta() {
@@ -148,14 +152,15 @@ function psPiirra() {
   const ps = leike && leike.ps;
   $('ps').hidden = !ps;
   if (!ps) return;
-  if (!psValinta) psValinta = { kielet: ps.kielet, kirjat: ps.valitut.length ? ps.valitut.slice() : ps.kirjat.slice(), erikseen: false };
+  if (!psValinta) psValinta = { kielet: ps.kielet, kirjat: ps.luku ? [] : ps.valitut.length ? ps.valitut.slice() : ps.kirjat.slice(), erikseen: false, luku: !!ps.luku };
   // Laajuus vain, kun valittuna on useampi kirja.
-  $('ps-laajuus').hidden = psValinta.kirjat.length < 2;
+  $('ps-laajuus').hidden = psValinta.luku || psValinta.kirjat.length < 2;
   document.querySelectorAll('input[name="laajuus"]').forEach(r => { r.checked = r.value === (psValinta.erikseen ? 'erikseen' : 'yhteen'); });
   $('ps-kielet').hidden = !ps.kaannos;
   $('ps-molemmat').textContent = ps.kieli + ' ja englanti';
   $('ps-alku').textContent = ps.kieli;
   document.querySelectorAll('input[name="kielet"]').forEach(r => { r.checked = r.value === psValinta.kielet; });
+  psRyhmat(ps);
   $('ps-kirjat-osa').hidden = ps.kirjat.length < 2;
   const k = $('ps-kirjat');
   if (k.dataset.kirjat !== ps.kirjat.join()) {
@@ -163,7 +168,9 @@ function psPiirra() {
     k.textContent = '';
     ps.kirjat.forEach(n => {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = n; b.dataset.n = n; b.setAttribute('aria-label', 'Kirja ' + n);
+      const kuvaus = ps.kuvaukset && ps.kuvaukset[n];
+      b.type = 'button'; b.textContent = (ps.nimet && ps.nimet[n]) || n; b.dataset.n = n; b.setAttribute('aria-label', kuvaus || 'Kirja ' + n);
+      if (kuvaus) b.title = kuvaus;
       k.appendChild(b);
     });
     const kaikki = document.createElement('button');
@@ -183,6 +190,26 @@ function psPiirra() {
     ? 'Iso paketti. Jos lukeminen tökkii, kokeile pienempää: ' + keinot.join(' tai ') + '.' : '';
 }
 
+// Ryhmien salmiakkivalinnat (Raamattu) pohjasta #ps-ryhma; tämä luku ja tämä kirja koko leveydeltä.
+function psRyhmat(ps) {
+  const ryhmat = ps.ryhmat || [], lista = $('ps-ryhmat');
+  $('ps-ryhmat-osa').hidden = !ryhmat.length;
+  if (lista.dataset.ryhmat !== ryhmat.map(r => r.avain).join()) {
+    lista.dataset.ryhmat = ryhmat.map(r => r.avain).join();
+    lista.textContent = '';
+    ryhmat.forEach(r => {
+      const l = $('ps-ryhma').content.firstElementChild.cloneNode(true);
+      if (r.avain === 'luku' || r.avain === 'kirja') l.className = 'oma';
+      l.querySelector('input').value = r.avain;
+      l.lastElementChild.textContent = r.nimi;
+      lista.appendChild(l);
+    });
+  }
+  const sama = r => r.kirjat.length && r.kirjat.length === psValinta.kirjat.length && r.kirjat.every(n => psValinta.kirjat.includes(n));
+  const valittu = psValinta.luku ? 'luku' : (ryhmat.find(sama) || {}).avain;
+  lista.querySelectorAll('input').forEach(i => { i.checked = i.value === valittu; });
+}
+
 function psMuuta() {
   clearTimeout(psAjastin);
   psAjastin = null;
@@ -196,7 +223,8 @@ async function psLeikkaa() {
   if (psTyhja()) { psKesken = false; return nayta(); }
   if (psAjo) { psJono = true; return; }
   psAjo = true;
-  const r = await aja(psValinta ? { kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 } : null);
+  const r = await aja(psValinta ? { kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 && !psValinta.luku,
+    luku: !!psValinta.luku } : null);
   psAjo = false;
   if (psJono) { psJono = false; return psLeikkaa(); }
   if (psAjastin) return;
@@ -280,9 +308,20 @@ async function aloita() {
     psMuuta();
   }));
   $('lj-lista').addEventListener('change', e => { if (e.target.matches('input[type="checkbox"]')) ljMuuta(e.target); });
+  $('ps-ryhmat').addEventListener('change', e => {
+    const i = e.target;
+    if (!i.matches('input[name="ryhma"]') || !i.checked || !psValinta || !leike || !leike.ps) return;
+    const r = (leike.ps.ryhmat || []).find(x => x.avain === i.value);
+    if (!r) return;
+    psValinta.luku = r.avain === 'luku';
+    psValinta.kirjat = r.kirjat.slice();
+    psMuuta();
+  });
   $('ps-kirjat').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || !psValinta || !leike || !leike.ps) return;
+    // Tämä luku -valinnasta kirjanappi aloittaa tyhjästä: napautettu kirja (tai kaikki).
+    if (psValinta.luku) { psValinta.luku = false; psValinta.kirjat = []; }
     const kaikki = leike.ps.kirjat;
     if (!b.dataset.n) psValinta.kirjat = psValinta.kirjat.length === kaikki.length ? [] : kaikki.slice();
     else if (psValinta.kirjat.includes(b.dataset.n)) psValinta.kirjat = psValinta.kirjat.filter(n => n !== b.dataset.n);
