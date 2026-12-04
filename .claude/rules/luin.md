@@ -257,7 +257,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `laparola()`, `uskonkirjat()`): valinnat kulkevat sovitteen tunnuksen alla
   muuttujassa `__lukimeenTv` (`{ teksti, rinnalla, variantit }`, ikkuna muistaa: `tv`), ja sovite palauttaa `tv`-tuloksen (tekstit
   ja tehty valinta). Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`).
-  Ilman valintoja leike on sivun mukainen (laparola: tavulleen sama kuin ennen valintoja). Molemmat sivustot tallentavat
+  Ilman valintoja leike on sivun mukainen. Kreikkalaisen tekstin otsikko on kreikaksi (käyttäjän pyyntö; `UT_KIRJAT`: inscriptio
+  versaalein ja luku keraialla kuten Perseuksen kirjoissa, *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), suomennoksen sivuston nimellä; sama
+  kirjaluettelo suomenkielisin nimin on tusina-radan hakemiston laparola-keräimessä (haku *luuk*, *mark*): muuta yhdessä. Jae, jota
+  vain rinnakkaistekstissä on (Mt 17:21 Textus Receptuksessa), on oma tyhjä kappaleensa numeroineen ja lainauksena
+  (`lomitaJaksot()`:n kolmas parametri; Perseus ilman sitä), ei edellisen jakeen jatko. Molemmat sivustot tallentavat
   näyttövalinnat evästeeseen, joten leikkurin oma haku on evästeetön (`muistiTeksti(u, ms, true)`): muuten leike muuttaisi
   käyttäjän asetukset sivustolla. Kumpikaan ei salli hakua toiselta sivustolta (ei CORS-otsaketta), joten Textus Receptus ja
   suomennos ovat vain uskonkirjat.netissä ja Tischendorf vain laparolassa. Raamattu 1992 ei ole tarjolla (sivuston
