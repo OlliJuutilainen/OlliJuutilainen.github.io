@@ -936,7 +936,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   ovat pystyviiva ja alleviivaus: kovera puoli ulospäin, kuvitteellisen ympyrän säde kiinnityskohdassa 135°:n kulmassa alleviivaukseen,
   sisempi (alas painuva) haara lyhyt ja sanasta poispäin nouseva ulompi haara ympyrän lakeen asti. Ympyrän koko, sisemmän haaran
   pituus ja kulma `KAHVA_KAARI`ssa. Kaaren päät ovat teräviä: viiste kulkee sisäreunasta ulkoreunaan asti, joten kärki on kaaren
-  ulkoreunalla, ei viivan keskellä eikä sisäreunalla (`KAHVA_VIISTE`). Liitoksissa ei saa näkyä porrasta eikä piikkiä. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
+  ulkoreunalla, ei viivan keskellä eikä sisäreunalla (`KAHVA_VIISTE`). Viiste kaartuu sisäreunasta ilman kulmaa (`KAHVA_HOYLA`;
+  käyttäjän päätös): suoran viisteen alku näkyi kaaren alapinnassa töyssynä. Liitoksissa ei saa näkyä porrasta eikä piikkiä. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
   pystyviivan (käyttäjän päätös): älä siirrä viivaa sen takia. Ote on
   pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
   `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy

@@ -1144,7 +1144,8 @@
   /* Päädykkeet (käyttäjän päätös): pystyviivan yläpäässä pieni T (sama paksuus, 90°) ja alapäässä loiva, kulmaton kaari,
      joka kiinnittyy pystyviivan alapäähän. Kaari on kuin T:n poikkiviiva, jonka jalkana ovat pystyviiva ja alleviivaus:
      kovera puoli on ulospäin, sisempi haara on lyhyt ja ulompi ulottuu kuvitteellisen ympyrän lakeen (KAHVA_KAARI). Päät ovat
-     teräviä: viiste kulkee sisäreunasta ulkoreunaan asti, joten kärki on kaaren ulkoreunalla (KAHVA_VIISTE).
+     teräviä: viiste kulkee sisäreunasta ulkoreunaan asti, joten kärki on kaaren ulkoreunalla (KAHVA_VIISTE), ja viiste kaartuu
+     sisäreunasta ilman kulmaa (KAHVA_HOYLA).
      Pystyviiva, T ja kaari ovat yksi SVG-kuva (--ali-kaari-a, --ali-kaari-l, kahvaMerkki(); väri merkin --ac), joten niiden
      liitokset ovat saumattomia. Kuva on pieni, kokonaisten CSS-pikselien kokoinen (--ali-kl × --ali-kk) ja ankkuroitu omaan
      päähänsä; taso valitaan luokan mukaan (--ali-kuva-a, --ali-kuva-l), joten luokan poisto poistaa myös kuvan. Alleviivaus (liukuväritaso --ali-bar-k, luonnoksella katkoviiva --ali-kw, --ali-kx) päättyy pystyviivan
@@ -8117,7 +8118,7 @@
   // yläpää KAHVA_YLA em sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 22, 45], KAHVA_VIISTE = 2;
+  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 22, 45], KAHVA_VIISTE = 2, KAHVA_HOYLA = 2;
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
@@ -8130,12 +8131,18 @@
     // haaran pituus kärkeen ja säteen kallistus pystystä asteina). Kaari kiinnittyy pystyviivan alapään keskelle, ja ympyrän
     // keskipiste on ulkona sen alapuolella, joten kovera puoli on ulospäin; ulompi haara ulottuu ympyrän lakeen. Kaari on
     // täytetty muoto, jonka kummankin pään viiste (KAHVA_VIISTE pystyviivan paksuuksina) kulkee sisäreunasta ulkoreunaan
-    // asti: kärki on ulkoreunalla. Pisteet kiinnityskohdasta: x ulospäin, y alaspäin.
+    // asti: kärki on ulkoreunalla. Viiste kaartuu sisäreunasta ilman kulmaa (suoran viisteen alku oli töyssy): sisäreuna nousee
+    // kärkeä kohti käyrällä g, joka alkaa sisäreunan suuntaisena KAHVA_HOYLA viisteen pituuden päästä (1,5–3; 2 on paraabeli) ja
+    // päättyy kärkeen suoran viisteen kulmassa. Kupera g on suoran viisteen ulkopuolella, joten kaari vain ohenee eikä kärki muutu.
+    // Pisteet kiinnityskohdasta: x ulospäin, y alaspäin.
     var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, rad = Math.PI / 180, Ro = R + vw / 2, Ri = R - vw / 2,
       al = KAHVA_KAARI[2] * rad, f0 = Math.atan2(-Math.cos(al), -Math.sin(al)), vi = KAHVA_VIISTE * vw / R;
     var pt = function (f, r) { return [R * Math.sin(al) + r * Math.cos(f), R * Math.cos(al) + r * Math.sin(f)]; };
     var tA = f0 - KAHVA_KAARI[1] * rad, tB = -Math.PI / 2;
-    var muoto = [pt(tA, Ro), pt(tB, Ro), pt(Math.max(f0, tB - vi), Ri), pt(Math.min(f0, tA + vi), Ri)];
+    var vA = Math.min(vi, f0 - tA), vB = Math.min(vi, tB - f0), ho = KAHVA_HOYLA, N = Math.ceil((tB - tA) / (1.5 * rad));
+    var g = function (x, v) { var w = 1 - x / (ho * v); return w <= 0 ? 0 : (3 - ho) * w * w + (ho - 2) * w * w * w; };
+    var muoto = [pt(tA, Ro), pt(tB, Ro)];
+    for (var i = 1; i < N; i++) { var f = tB - (tB - tA) * i / N; muoto.push(pt(f, Ri + vw * Math.max(g(tB - f, vB), g(f - tA, vA)))); }
     var kaikki = function (i) { return muoto.map(function (q) { return q[i]; }); };
     var u = dp(Math.max.apply(null, kaikki(0).concat(tv)) + vw), sd = Math.ceil(Math.max.apply(null, kaikki(1)) + vw / 2);
     m.style.setProperty('--ali-u', u + 'px'); m.style.setProperty('--ali-tv', tv + 'px'); m.style.setProperty('--ali-sd', sd + 'px');
@@ -8146,8 +8153,8 @@
     var paaty = function (x, s) {
       var p = function (q) { return n(x + s * q[0]) + ' ' + n(H - sd + q[1]); }, k = s > 0 ? 1 : 0;
       var nelio = function (x0, y0, x1, y1) { return 'M' + p([x0, y0]) + 'L' + p([x1, y0]) + 'L' + p([x1, y1]) + 'L' + p([x0, y1]) + 'Z'; };
-      return '<path d="M' + p(muoto[0]) + 'A' + n(Ro) + ' ' + n(Ro) + ' 0 0 ' + k + ' ' + p(muoto[1]) + 'L' + p(muoto[2]) +
-        'A' + n(Ri) + ' ' + n(Ri) + ' 0 0 ' + (1 - k) + ' ' + p(muoto[3]) + 'Z"/><path shape-rendering="crispEdges" d="' +
+      return '<path d="M' + p(muoto[0]) + 'A' + n(Ro) + ' ' + n(Ro) + ' 0 0 ' + k + ' ' + p(muoto[1]) +
+        muoto.slice(2).map(function (q) { return 'L' + p(q); }).join('') + 'Z"/><path shape-rendering="crispEdges" d="' +
         nelio(-vw / 2, -sh, vw / 2, 0) + nelio(-vw / 2 - tv, -sh, vw / 2 + tv, vw - sh) + '"/>';
     };
     var aseta = function (v, paa, g) {
