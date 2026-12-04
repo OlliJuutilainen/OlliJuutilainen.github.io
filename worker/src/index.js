@@ -492,6 +492,65 @@ async function handleGig(req, env) {
   );
 }
 
+// ---- VideoKoti (viideo/) --------------------------------------------------
+// Kotivideoiden katselusivu: KV-avain "viideo:<koodi>", arvo { title, sub?, folder }.
+// Koodi on ainoa lukko, joten se on pidempi kuin keikan tunnus. Kansio luetaan
+// kansiokeikan funktioilla lajilla VIIDEO_KANSIO (vain .mp4). Vastaus on
+// kansiokeikan muotoinen; folder on mukana koko kansion latausta varten.
+const VIIDEO_KEY_RE = /^[a-z0-9]{12,32}$/;
+
+async function handleViideo(req, env) {
+  const url = new URL(req.url);
+  const key = (url.searchParams.get("k") || "").trim().toLowerCase();
+  if (!VIIDEO_KEY_RE.test(key)) {
+    logEvent("viideo_bad_key");
+    return errorResponse("bad_key", 400);
+  }
+  if (!env.LOCATIONS || typeof env.LOCATIONS.get !== "function") {
+    logEvent("kv_error", { reason: "missing_binding" });
+    return errorResponse("bad_payload", 500);
+  }
+
+  let raw;
+  try {
+    raw = await env.LOCATIONS.get(`viideo:${key}`);
+  } catch (err) {
+    logEvent("kv_error", { reason: "fetch_failed" });
+    return errorResponse("bad_payload", 500);
+  }
+  if (!raw) {
+    logEvent("viideo_not_found");
+    return errorResponse("not_found", 404);
+  }
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (err) {
+    logEvent("viideo_bad_payload");
+    return errorResponse("bad_payload", 500);
+  }
+  if (!data || typeof data.title !== "string" || typeof data.folder !== "string" || !FOLDER_RE.test(data.folder)) {
+    logEvent("viideo_invalid_fields");
+    return errorResponse("invalid_fields", 500);
+  }
+
+  let files;
+  try {
+    files = await folderFiles(data.folder, env, url.origin, VIIDEO_KANSIO);
+  } catch (err) {
+    const code = err && err.code ? err.code : "folder_error";
+    logEvent("viideo_folder_error", { code, detail: err && err.detail ? err.detail : String(err) });
+    return errorResponse(code, folderErrorStatus(code));
+  }
+  logEvent("viideo_200", { files: files.length });
+  const sub = gigSub(data);
+  return jsonResponse(
+    { v: 1, title: data.title, ...(sub && { sub }), folder: data.folder, files },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+}
+
 // ---- Luinin postilaatikko ---------------------------------------------
 // Latomo (luin/latomo.html) tulostaa komennon, joka tallentaa Markdown-tekstin
 // avaimella "luin:<laatikko>:<tekstin tunnus>" ja metatietona lähetysajan {t}.
@@ -882,22 +941,50 @@ function setTitle(name) {
 const byName = (a, b) => a.name.localeCompare(b.name, "fi", { numeric: true, sensitivity: "base" });
 const isAudioName = (name) => AUDIO_EXT_RE.test(name) && !name.startsWith(".");
 
+// Kansion laji: mitkä tiedostot kelpaavat ja miten tiedoston ja alikansion nimi
+// näytetään. Kansiokeikka (SOITIN_KANSIO) on oletus; VideoKoti (viideo/) käyttää
+// samoja Dropbox- ja Drive-funktioita omalla lajillaan.
+const SOITIN_KANSIO = {
+  isName: isAudioName,
+  isDriveType: (mime) => mime.startsWith("audio/"),
+  fileTitle,
+  setTitle,
+};
+
+// VideoKoti: vain .mp4. Alusta poistetaan 1–3-numeroinen järjestysnumero
+// erottimineen ("2 Kesä" → "Kesä", "01 - Joulu" → "Joulu"), mutta vuosiluku ja
+// päiväys jäävät ("1992", "1992 Joulu", "14.7.1992 Mökki"), koska sivun
+// aikajana lukee ne nimestä. Alikansion nimeä ei laiteta sulkuihin.
+const isMp4Name = (name) => /\.mp4$/i.test(name) && !name.startsWith(".");
+
+function viideoName(name) {
+  const t = name.trim();
+  return t.replace(/^\d{1,3}(?:\s*[-.)–—:]\s*(?=\D)|\s+(?=\S))/, "").trim() || t;
+}
+
+const VIIDEO_KANSIO = {
+  isName: isMp4Name,
+  isDriveType: () => false,
+  fileTitle: (name) => viideoName(name.replace(/\.[^.]+$/, "").replace(/_/g, " ")),
+  setTitle: viideoName,
+};
+
 // Yhteinen järjestys molemmille: juuren tiedostot ovat ensimmäinen setti,
 // sitten alikansiot nimen mukaan. rootFiles: [{ name, ... }],
 // subFolders: [{ name, files: [{ name, ... }] }]. Palauttaa kappalelistan,
 // jossa tiedoston omat kentät ovat mukana (file).
-function folderTracks(rootFiles, subFolders) {
+function folderTracks(rootFiles, subFolders, kind = SOITIN_KANSIO) {
   const groups = [];
   if (rootFiles.length) groups.push({ name: "", files: rootFiles.slice().sort(byName) });
   subFolders
     .filter((f) => f.files.length && f.name)
     .sort(byName)
-    .forEach((f) => groups.push({ name: setTitle(f.name), files: f.files.slice().sort(byName) }));
+    .forEach((f) => groups.push({ name: kind.setTitle(f.name), files: f.files.slice().sort(byName) }));
 
   const list = [];
   groups.forEach((g, gi) => {
     g.files.forEach((file, fi) => {
-      const o = { title: fileTitle(file.name).slice(0, 200), file };
+      const o = { title: kind.fileTitle(file.name).slice(0, 200), file };
       if (fi === 0 && gi > 0) o.set = true;
       if (fi === 0 && g.name) o.name = g.name.slice(0, 80);
       list.push(o);
@@ -917,8 +1004,9 @@ function toPlayerFiles(list, urls) {
   });
 }
 
-function folderFiles(folderUrl, env, origin) {
-  return DRIVE_FOLDER_RE.test(folderUrl) ? driveFolderFiles(folderUrl, env, origin) : dropboxFolderFiles(folderUrl, env);
+function folderFiles(folderUrl, env, origin, kind = SOITIN_KANSIO) {
+  return DRIVE_FOLDER_RE.test(folderUrl) ? driveFolderFiles(folderUrl, env, origin, kind)
+    : dropboxFolderFiles(folderUrl, env, kind);
 }
 
 // Virhekoodi, jolla avaimet puuttuvat, on palvelimen oma vika (500); muut
@@ -971,7 +1059,7 @@ async function dropboxRpc(token, endpoint, body) {
   return JSON.parse(text);
 }
 
-async function dropboxFolderFiles(folderUrl, env) {
+async function dropboxFolderFiles(folderUrl, env, kind = SOITIN_KANSIO) {
   const token = await dropboxAccessToken(env);
   const meta = await dropboxRpc(token, "sharing/get_shared_link_metadata", { url: folderUrl });
   if (!meta || meta[".tag"] !== "folder") throw folderError("not_a_folder");
@@ -987,7 +1075,7 @@ async function dropboxFolderFiles(folderUrl, env) {
     entries.push(...page.entries);
   }
 
-  // Syvemmät kansiot ja muut kuin äänitiedostot ohitetaan.
+  // Syvemmät kansiot ja lajiin kuulumattomat tiedostot ohitetaan.
   const rootFiles = [];
   const subFolders = new Map(); // path_lower → { name, files }
   for (const e of entries) {
@@ -997,7 +1085,7 @@ async function dropboxFolderFiles(folderUrl, env) {
       const f = subFolders.get(e.path_lower) || { files: [] };
       f.name = e.name;
       subFolders.set(e.path_lower, f);
-    } else if (e[".tag"] === "file" && isAudioName(e.name)) {
+    } else if (e[".tag"] === "file" && kind.isName(e.name)) {
       if (parts.length === 1) rootFiles.push(e);
       else if (parts.length === 2) {
         const key = `${root}/${parts[0]}`;
@@ -1008,7 +1096,7 @@ async function dropboxFolderFiles(folderUrl, env) {
     }
   }
 
-  const list = folderTracks(rootFiles, [...subFolders.values()]);
+  const list = folderTracks(rootFiles, [...subFolders.values()], kind);
   const links = await Promise.all(list.map((f) =>
     dropboxRpc(token, "files/get_temporary_link", { path: f.file.path_lower })));
   return toPlayerFiles(list, links.map((l) => l.link));
@@ -1070,10 +1158,11 @@ function driveFileUrl(file, origin) {
     (file.resourceKey ? `&rk=${encodeURIComponent(file.resourceKey)}` : "");
 }
 
-const isDriveAudio = (f) => f.mimeType !== DRIVE_FOLDER_MIME &&
-  (isAudioName(f.name) || (typeof f.mimeType === "string" && f.mimeType.startsWith("audio/")));
+const isDriveFile = (kind) => (f) => f.mimeType !== DRIVE_FOLDER_MIME &&
+  (kind.isName(f.name) || (typeof f.mimeType === "string" && kind.isDriveType(f.mimeType)));
 
-async function driveFolderFiles(folderUrl, env, origin) {
+async function driveFolderFiles(folderUrl, env, origin, kind = SOITIN_KANSIO) {
+  const isFile = isDriveFile(kind);
   const key = env.GOOGLE_API_KEY;
   if (!key) throw folderError("drive_not_configured");
   const m = DRIVE_FOLDER_RE.exec(folderUrl);
@@ -1084,15 +1173,15 @@ async function driveFolderFiles(folderUrl, env, origin) {
   if (!meta || meta.mimeType !== DRIVE_FOLDER_MIME) throw folderError("not_a_folder");
 
   const children = await driveChildren(rootId, key, rk);
-  const rootFiles = children.filter(isDriveAudio);
+  const rootFiles = children.filter(isFile);
   const folders = children.filter((f) => f.mimeType === DRIVE_FOLDER_MIME).sort(byName).slice(0, MAX_SUBFOLDERS);
   const subFolders = await Promise.all(folders.map(async (f) => {
     const keys = f.resourceKey ? rk.concat(`${f.id}/${f.resourceKey}`) : rk;
-    const files = (await driveChildren(f.id, key, keys)).filter(isDriveAudio);
+    const files = (await driveChildren(f.id, key, keys)).filter(isFile);
     return { name: f.name, files };
   }));
 
-  const list = folderTracks(rootFiles, subFolders);
+  const list = folderTracks(rootFiles, subFolders, kind);
   return toPlayerFiles(list, list.map((f) => driveFileUrl(f.file, origin)));
 }
 
@@ -1125,6 +1214,9 @@ async function handleFolderCheck(check, env) {
 // ilman selaimen otsakkeita ja välittää kelauksen (Range) sellaisenaan.
 // Vain äänitiedostot kelpaavat, jottei reitti ole yleinen välityspalvelu.
 // Dropbox-linkit ja tavallinen keikka eivät käytä tätä.
+// VideoKodin latausnappi lisää &dl=1: vastaus tulee liitteenä (Driven oma
+// Content-Disposition tiedostonimineen), jolloin selain tallentaa sen eikä toista.
+// Ilman dl:ää vastaus on ennallaan.
 const DRIVE_ID_RE = /^[A-Za-z0-9_-]{10,}$/;
 const PASS_HEADERS = ["content-type", "content-length", "content-range", "accept-ranges", "last-modified", "etag"];
 
@@ -1132,6 +1224,7 @@ async function handleDriveFile(req) {
   const url = new URL(req.url);
   const id = url.searchParams.get("id") || "";
   const rk = url.searchParams.get("rk") || "";
+  const dl = url.searchParams.get("dl") === "1";
   if (!DRIVE_ID_RE.test(id) || (rk && !DRIVE_ID_RE.test(rk))) return errorResponse("bad_id", 400);
 
   const upstream = "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(id) +
@@ -1152,6 +1245,10 @@ async function handleDriveFile(req) {
   }
   const out = new Headers();
   PASS_HEADERS.forEach((h) => { const v = res.headers.get(h); if (v) out.set(h, v); });
+  if (dl) {
+    const cd = res.headers.get("content-disposition") || "";
+    out.set("Content-Disposition", /^attachment/i.test(cd) ? cd : 'attachment; filename="video.mp4"');
+  }
   out.set("Cache-Control", "private, max-age=3600");
   return new Response(req.method === "HEAD" ? null : res.body, { status: res.status, headers: out });
 }
@@ -1182,6 +1279,13 @@ export default {
       if (url.pathname === "/api/dropbox" || url.pathname === "/api/drive") {
         const check = url.pathname === "/api/drive" ? driveCheck : dropboxCheck;
         return corsify(await handleFolderCheck(check, env), {
+          origin,
+          requestHeaders: acrHeaders,
+          allowedOrigins,
+        });
+      }
+      if (url.pathname === "/api/viideo") {
+        return corsify(await handleViideo(req, env), {
           origin,
           requestHeaders: acrHeaders,
           allowedOrigins,
