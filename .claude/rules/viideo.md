@@ -101,18 +101,16 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
   ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026`, välissä reilu 72 px. VideoKoti on 32 px
+  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026`, välissä reilu 64 px (ensin 72, käyttäjä: TUSINASOFT karva vasemmalle). VideoKoti on 32 px
   (käyttäjän valinta C: hiukan pienempi kuin punaisen napin yläreunaan ulottuva 38 px) ja sen alareuna mustan lieriön
   pinnan alareunassa; TUSINASOFTin koko (logon korkeus × 1,08125, 34,6 px) on valittu niin, että sen versaalikorkeus on
-  sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = logon x-korkeus 17/22). TUSINASOFTin ja
-  näppäinohjeen alareuna samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
+  sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = logon x-korkeus 17/22). TUSINASOFTin alareuna
+  samassa (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
   Kaikki palkin mitat (REC, taskumarginaali, kulman säde, välit, logo, TUSINASOFT, ohje) ovat yhden yksikön
-  monikertoja ja kasvavat yhdessä (käyttäjä: "suurenna nappia ja ohjeita ja pratityasamutpada-meiningillä kaikkea").
-  1240 px:stä ylöspäin koko seuraa näytön leveyttä niin, että ohje mahtuu samalle riville vähintään 56 yksikön päähän
-  TUSINASOFTista: logo `min(40px, 1,757vw + 6,77px)` (1240: 28,5; 1440: 32; 1680: 36,3; 1890 ja yli: 40, REC-rengas
-  60). Alle 1240 px logo 32. Palkin alareuna on laskettu niin, että koko ohjeen (selitteiden versaalin yläreunasta
-  näppäinlaatikoiden alareunaan) pystysuuntainen keskikohta on palkin keskikohdassa (käyttäjän päätös): palkin korkeus
-  = 2 × perusviiva − ohjeen korkeus. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
+  monikertoja; perusmitoissa yksikkö on 1 px eikä palkki kasva leveämmällä näytöllä (käyttäjä valitsi skenaarion B,
+  jossa vain ohjetta suurennettiin; kokeiltu A, jossa kaikki kasvoi yhdessä 1,25-kertaiseksi asti). Palkin korkeus
+  81,6 = 12 + REC 48 + 21,6. Hiirellisellä näytöllä 1240–1415 px koko palkki pienenee yhtenä kokonaisuutena, jotta
+  ohje mahtuu samalle riville (logo `min(32px, 1,7626vw + 7,03px)`, 1240 px: 28,9). Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
   painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
   yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT pienenä
   (13 px; alle 480 px koko seuraa jäljelle jäävää tilaa `clamp(8px, 7.8vw − 19.7px, 14px)`, harvennus .16em);
@@ -124,11 +122,15 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   TUSINASOFT on Helvetica Neue 100, ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
   kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
   nuolet kolmioina), harmaampana kuin logo (`#9e9e9e`, logo `#b3b3b3`; käyttäjä: harmaanna hiukan ohjeita, kahdesti, toisella
-  kerralla logoa saman verran). Näppäinlaatikoiden korkeus on logon x-korkeus: laatikoiden yläreuna samassa kuin e, o ja
-  TUSINASOFT, alareuna painatusten ja renkaan alareunan viivalla; selitteet samalla rivillä. Poikkeuksena nuolet: niiden
-  alareuna ei liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös).
-  Ohjeen oikea reuna on sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä (keskikohta noin 80–82 %
-  leveydestä; käyttäjä: ensin keskemmäs, sitten hiukan oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
+  kerralla logoa saman verran). Pystysuunnassa (käyttäjän valitsema skenaario B: "älä muuta minkään muun kokoa kuin
+  ohjeiden. venytä ohjetta ... niin isoksi, että tiiliskivinapin ja palkin alareunan välillä on yhtä paljon välimatkaa
+  kuin tekstin yläosan ja palkin yläosan"): selitteiden versaalin yläreuna pysyi entisellä paikallaan (17,15 px palkin
+  yläreunasta), ja ohjetta on suurennettu 1,104-kertaiseksi niin, että näppäinlaatikoiden alareuna on yhtä kaukana
+  palkin alareunasta (laatikko 27,3 px, laatikot 37,15–64,45 px). Laatikot eivät siksi ole enää e/o-yläreunan ja
+  perusviivan välissä (aiempi päätös korvautui). Selitteet samalla rivillä. Poikkeuksena nuolet: niiden alareuna ei
+  liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös). Ohjeen oikea reuna on
+  10 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä (käyttäjä: ensin keskemmäs, sitten
+  hiukan oikealle, sitten vielä karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan (ei mahtuisi samalle riville;
   puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.

@@ -228,22 +228,18 @@
   }
 
   /* ---- 0: laitteisto (kameran runko) ---- */
-  /* Kaikki palkin mitat ovat yksikön --u (logon korkeus / 32) monikertoja, joten REC, marginaalit, välit, logo,
-     TUSINASOFT ja ohje kasvavat yhdessä (käyttäjä: suurenna nappia ja ohjeita, kaikki muu niiden mukaan).
+  /* Kaikki palkin mitat ovat yksikön --u (logon korkeus / 32) monikertoja. Perusmitoissa u = 1 px; kun ohje ei muuten
+     mahtuisi riville, koko palkki pienenee yhtenä kokonaisuutena.
      REC-nappi on nurkassa kuin taskussa: sama marginaali (12 u) vasemmalle ja ylös, ja yläkulman pyöristys on
-     samankeskinen renkaan kanssa (säde = renkaan säde 24 u + marginaali).
-     Alamarginaali on laskettu niin, että koko ohjeen (selitteiden versaalin yläreunasta näppäinlaatikoiden alareunaan,
-     1,733 × --k; selitteen rivin yläreunan ja versaalin väli noin 0,15 em) keskikohta on palkin keskikohdassa:
-     palkin korkeus = 2 × perusviiva − ohjeen korkeus, perusviiva 60 u palkin yläreunasta (käyttäjän päätös). */
-  .hw { --lh: 32px; --u: calc(var(--lh) / 32); --k: calc(var(--lh) * 17 / 22); flex: none; display: flex; align-items: center;
-    flex-wrap: wrap; gap: calc(var(--u) * 14) calc(var(--u) * 56); margin-top: 40px;
-    padding: calc(var(--u) * 12) calc(var(--u) * 24) calc(var(--u) * 60 - var(--k) * 1.733) calc(var(--u) * 12);
+     samankeskinen renkaan kanssa (säde = renkaan säde 24 u + marginaali). Palkin korkeus 81,6 u = 12 + REC 48 + 21,6. */
+  .hw { --lh: 32px; --u: calc(var(--lh) / 32); flex: none; display: flex; align-items: center; flex-wrap: wrap;
+    gap: calc(var(--u) * 14) calc(var(--u) * 26); margin-top: 40px;
+    padding: calc(var(--u) * 12) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 12);
     background: var(--hw); color: var(--hw-ink); border-radius: calc(var(--u) * 36) calc(var(--u) * 36) 0 0; }
-  /* 1240 px:stä ylöspäin kaikki kasvaa näytön mukana, enintään 1,25-kertaiseksi (logo 40 px), kuitenkin niin että
-     ohje mahtuu samalle riville vähintään 56 u:n päähän TUSINASOFTista: rivi on 1 352 u + ohjeen oikea marginaali
-     (25vw − 289 px), joten logo enintään 1,775vw + 6,84 px (tässä 1 % varaa). 1240 px: logo 28,6; 1440: 32,1;
-     1680: 36,3; 1890 px ja yli: 40. */
-  @media (min-width: 1240px) { .hw { --lh: min(40px, calc(1.757vw + 6.77px)); } }
+  /* Hiirellisellä näytöllä 1240–1415 px koko palkki pienenee näytön mukana, jotta ohje mahtuu riville vähintään 26 u:n
+     päähän TUSINASOFTista: rivi on 1 348 u + ohjeen oikea marginaali (25vw − 299 px), joten logo enintään
+     32 × (0,75 × leveys + 299) / 1 348 (tässä 1 % varaa). 1240 px: logo 28,9. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .hw { --lh: min(32px, calc(1.7626vw + 7.03px)); } }
   /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan lieriön pinnan alareuna (ei varjossa olevaa kylkeä
      eikä vivun nipukkaa): .rec-laatikko päättyy renkaan pinnan alareunaan (48 px), ja sen perusviiva on laatikon
      alareuna. */
@@ -267,9 +263,10 @@
   /* Painatukset samalla rivillä: VideoKoti isompana vektorina 1990-luvun Handycam-logon kirjainten
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
-  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 72); }
+  /* VideoKotin ja TUSINASOFTin väli 64 u (ensin 72; käyttäjä: TUSINASOFT karva vasemmalle). */
+  .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 64); }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #b3b3b3; }
-  /* Leveällä VideoKoti 32 px (1240 px:stä ylöspäin näytön mukana 29–40 px), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
+  /* Leveällä VideoKoti 32 px (1240–1415 px hiirellisellä 28,9–32), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
      versaalikorkeus on sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = x-korkeus 17/22 logosta).
      Kapealla (alle 960 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
      matalammaksi), maltillinen logo ja TUSINASOFT pienenä; puhelimessa TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
@@ -287,18 +284,22 @@
   }
   .foot { margin: 0; font: 100 calc(var(--lh) * 1.08125)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
-     Ohjeen alareuna (napit ja nuolet) samalla viivalla kuin painatusten alareuna: laatikko alkaa REC-renkaan
-     yläreunasta ja on yhtä korkea kuin .rec, sisältö laatikon pohjassa. Vaakasuunnassa keskellä painatusten ja
-     oikean reunan välistä tilaa: oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälissä
-     (sisältö enintään 1140 px keskellä, joten puoliväli on 0,75 × leveys + 265 px). Kapeammalla kuin 1240 px, missä ohje ei enää
-     mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
-  .keys { display: none; align-self: flex-start; min-height: calc(var(--u) * 48); margin: 0 max(0px, calc(25vw - 289px)) 0 auto; flex-wrap: wrap;
+     Pystysuunnassa (käyttäjän valitsema skenaario B: muiden koot ennallaan, vain ohje venytetty): selitteiden versaalin
+     yläreunan etäisyys palkin yläreunasta on sama kuin näppäinlaatikoiden alareunan etäisyys palkin alareunasta.
+     Ohjeen näkyvä yläreuna on entisellä paikallaan 60 − 1,733 × 24,73 = 17,15 u (1,733 × --k = ohjeen korkeus
+     selitteen versaalista laatikon alareunaan; selitteen rivin yläreunan ja versaalin väli noin 0,15 em), joten
+     alareuna on 81,6 − 17,15 = 64,45 u ja --k = (64,45 − 17,15) / 1,733 = 27,3 u (1,104 × logon x-korkeus).
+     Laatikot ovat siksi 37,15–64,45 u eivätkä enää e/o-yläreunan ja perusviivan välissä. Ohjeen laatikko alkaa
+     REC-renkaan yläreunasta (12 u) ja päättyy 64,45 u:hun; negatiivinen alamarginaali pitää palkin korkeuden ennallaan.
+     Vaakasuunnassa oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä 10 px oikealle
+     (sisältö enintään 1140 px keskellä; käyttäjä: ensin keskemmäs, sitten hiukan ja vielä karva oikealle). Kapeammalla
+     kuin 1240 px, missä ohje ei mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
+  .keys { --k: calc(var(--u) * 27.3); display: none; align-self: flex-start; min-height: calc(var(--u) * 52.45);
+    margin: 0 max(0px, calc(25vw - 299px)) calc(var(--u) * -4.45) auto; flex-wrap: wrap;
     align-items: flex-end; align-content: flex-end; gap: calc(var(--u) * 12) calc(var(--u) * 20); min-width: 0; }
   @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
   /* Ohje harmaampana kuin logo (#b3b3b3), toissijaisena painatuksena (käyttäjä: harmaanna hiukan ohjeita, kahdesti;
-     toisella kerralla logoa saman verran).
-     Näppäinlaatikon korkeus --k = logon x-korkeus (= TUSINASOFTin versaali): laatikoiden yläreuna samassa kuin e, o
-     ja TUSINASOFT, alareuna perusviivalla. Muut ohjeen mitat suhteessa siihen. */
+     toisella kerralla logoa saman verran). Muut ohjeen mitat suhteessa näppäinlaatikon korkeuteen --k. */
   .kg { display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * 0.28); }
   .kl { font: 600 calc(var(--k) * 0.53)/1 var(--sans); letter-spacing: 0.08em; color: var(--key-ink); white-space: nowrap; }
   .kc { display: flex; align-items: flex-end; gap: calc(var(--k) * 0.2); min-height: var(--k); font: 700 calc(var(--k) * 0.6)/1 var(--sans);
