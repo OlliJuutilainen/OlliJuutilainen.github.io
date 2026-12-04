@@ -763,7 +763,12 @@ const palvelin = http.createServer((q, r) => {
         return { otsikot: r ? [...r.children].filter(p => p.tagName === 'P' && p.querySelector('a[name] strong, a[id] strong')).length : 0,
           viitteet: r ? [...r.querySelectorAll('a[href]')].filter(a => /\/node\/|\/ensyklopedia\//.test(a.getAttribute('href'))).length : 0 };
       });
-      const leike = await s.evaluate(k => (0, eval)(k), koodi);
+      let leike = await s.evaluate(k => (0, eval)(k), koodi);
+      // Toisen sivuston teksti (laparola ↔ uskonkirjat, leike.js utLuku()): lisäosan ikkuna hakee leikkurin pyytämät sivut ja ajaa
+      // sen uudelleen sivuineen; samoin tässä välimuistista.
+      const haettavat = leike && leike.tv && leike.tv.haettavat || [];
+      if (haettavat.length) leike = await s.evaluate(([k, h]) => { globalThis.__lukimeenHaetut = h; return (0, eval)(k); },
+        [koodi, Object.fromEntries(haettavat.map(u => [u, valimuisti(u) || '']))]);
       await s.close();
       fs.writeFileSync(path.join(ULOS, nimi + '.leike.md'), leike.koko);
       const L = await ctx.newPage(); sivut.push(L);
