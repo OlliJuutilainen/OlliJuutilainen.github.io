@@ -1042,7 +1042,7 @@ palvelin.listen(0, async () => {
   tulos('kahva: ote rivin keskellä ulospäin, nuolikursori', ks.length === 2 && paat[0] === 1 && paat[1] === 1 && ks.every(k => Math.abs(k.oteY) < .3 && k.oteUlos) &&
     ks[0].kursori === 'w-resize' && ks[1].kursori === 'e-resize', JSON.stringify({ ks, paat }));
   // Pääty mitataan kuvasta sarakkeittain (laitepikseleinä, tiheydellä 1 ja 2, ruosteella ja okralla): pystyviiva on --ali-vw:n
-  // levyinen (tiheydellä 2 vähintään CSS-pikseli), alleviivaus päättyy siihen ilman tynkää tai rakoa, viiva ei siirry päätyluokasta, pystyviiva
+  // levyinen eli 1 CSS-pikseli, alleviivaus päättyy siihen ilman tynkää tai rakoa, viiva ei siirry päätyluokasta, pystyviiva
   // ulottuu viivan alle ja ylös muttei oman rivinsä sisältöalueen yläpuolelle.
   const pcdp = await mk.newCDPSession(mp);
   // Kuva CDP:llä: Playwrightin kuvakaappaus ei noudata CDP:n tiheyttä. Rajaus on dokumentin koordinaateissa.
@@ -1088,7 +1088,7 @@ palvelin.listen(0, async () => {
   await pcdp.send('Emulation.clearDeviceMetricsOverride');
   await mp.evaluate(() => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.remove('okra')); window.dispatchEvent(new Event('scroll')); });
   await mp.waitForTimeout(120);
-  tulos('kahvan pääty: hiusviiva ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === r.odotus && r.yhtena && (t.tiheys < 2 || r.leveys >= 2) && r.tynka === 0 && !r.rako &&
+  tulos('kahvan pääty: hiusviiva ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === r.odotus && r.yhtena && r.leveys === t.tiheys && r.tynka === 0 && !r.rako &&
     r.vaakaAla.length === 1 && r.siirto === 0 && r.ali >= .18 && r.ali <= .32 && r.yla > 0 && r.yla < .3)), JSON.stringify(pt));
   const oma = await mp.evaluate(() => [document.documentElement.classList.contains('oma-maalaus'), getComputedStyle(document.querySelector('#teksti')).userSelect]);
   tulos('Luinin maalaus sanarajoihin ilman selaimen valintaa', oma[0] && oma[1] === 'none' && m0.n === 1 && m0.reunat && m0.sel === '' && !m0.kahvat && !m0.pop &&
