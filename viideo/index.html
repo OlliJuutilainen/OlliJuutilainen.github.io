@@ -36,7 +36,7 @@
     --blue: #1f3cff;
     --hw: #2b2b2d;
     --hw-ink: #e2e2e2;
-    --key-ink: #b4b4b4;
+    --key-ink: #9e9e9e;
     --gold: #d4b474;
     /* testikuvan väripalkit */
     --b1: #c6c6c8; --b2: #bec137; --b3: #28b7b7; --b4: #1fb122; --b5: #a917aa; --b6: #a71110; --b7: #08069b; --b8: #000;
@@ -268,7 +268,7 @@
      tapaan (pystysuora, raskas, kulmikkaan pyöreä, tiivis; ks. logo.py); TUSINASOFT hyvin ohuena ja väljästi harvennettuna,
      Hi8-painatuksen kullalla. Laitteistossa ei pikseleitä. */
   .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 72); }
-  .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #c9c9c9; }
+  .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #b3b3b3; }
   /* Leveällä VideoKoti 32 px (1240 px:stä ylöspäin näytön mukana 29–40 px), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
      versaalikorkeus on sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = x-korkeus 17/22 logosta).
      Kapealla (alle 960 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
@@ -295,7 +295,8 @@
   .keys { display: none; align-self: flex-start; min-height: calc(var(--u) * 48); margin: 0 max(0px, calc(25vw - 289px)) 0 auto; flex-wrap: wrap;
     align-items: flex-end; align-content: flex-end; gap: calc(var(--u) * 12) calc(var(--u) * 20); min-width: 0; }
   @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
-  /* Ohje harmaampana kuin logo (#c9c9c9), toissijaisena painatuksena (käyttäjä: harmaanna hiukan ohjeita).
+  /* Ohje harmaampana kuin logo (#b3b3b3), toissijaisena painatuksena (käyttäjä: harmaanna hiukan ohjeita, kahdesti;
+     toisella kerralla logoa saman verran).
      Näppäinlaatikon korkeus --k = logon x-korkeus (= TUSINASOFTin versaali): laatikoiden yläreuna samassa kuin e, o
      ja TUSINASOFT, alareuna perusviivalla. Muut ohjeen mitat suhteessa siihen. */
   .kg { display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * 0.28); }
