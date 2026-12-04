@@ -1063,7 +1063,8 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Cloudflaren ratelimit-sidontaa tai isolaatin muistia: kumpikaan ei rajoita. Koodia ei kirjoiteta repoon.
   Worker hylkää merkintäpaketin ilman `v: 1`:tä ja pyynnön, jossa on sekä teksti että merkinnät; laatikon listaus on 1000 avainta.
   Pino hakee laatikon enintään minuutin välein ja tyhjän haun jälkeen kerran uudelleen (`haePinoon()`): KV:n listaus näyttää
-  edellisen minuutin sisällä luetun tilan. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
+  edellisen minuutin sisällä luetun tilan. Myös tyhjä *Soita postihuilua* ajastaa uusinnan, ja pakotetun haun siirtämään minuuttirajaan
+  osuva uusinta siirtyy eikä putoa (`ajastaUusinta()`; muuten painallus viiveen aikana nieli pinon uusinnan). Testi `laatikko-uusinta-testi.js`. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
   että `tusinasaa-worker` on julkaistu tämän repon koodilla (`npx -y wrangler@3.114.17 deploy` repon juuressa).
 - **Postihuilun kuvio** (käyttäjän päätös): `luin/huilu.js` (`?v=` kuten md.js:n), piirto `piirraHuilu()`. Testi `postihuilu-testi.js`.
   Muokkaa pienin askelin, älä rakenna uudelleen (`SYLI`, testi mittaa).
@@ -1150,6 +1151,7 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laatikkolause-testi.js [kuvakansio]`: laatikkolauseen arpoja ja Latomon Arvo.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/huiluta-testi.js [kuvakansio]`: pinon tekstin huilutus kahdella laitteella (myös `#u=`-tekstit).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/postihuilu-testi.js [kuvakansio]`: huilun geometria, `huilu.js?v=` kuvio asetuksissa, pinossa ei Postihuilua ja Soita postihuilua.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laatikko-uusinta-testi.js`: pinon laatikkohaun uusinta KV:n listausviiveen aikana, myös Soita postihuilua -painallusten jälkeen (sivun kello kelataan).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin
   (myös tekijä- ja aikarivin päivitys).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/takaisinluku-testi.js [kuvakansio]`: merkinnöin imuroitu .md ja .txt Latomon kautta

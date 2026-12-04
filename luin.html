@@ -3497,14 +3497,22 @@
   // poistui ja palasi. Jos haku ei tuonut mitään (tai jäi minuutin rajaan), tarkistetaan kerran uudelleen, kun minuutti
   // on kulunut, jos pino on yhä näkyvissä. Vain yksi uusinta näyttökertaa kohden: listaus maksaa ilmaistasolla
   // (1000 listausta päivässä, haku tekee kaksi), joten jatkuvaa kyselyä ei tehdä.
+  // Myös tyhjä Soita postihuilua ajastaa uusinnan. Pakotettu haku siirtää minuuttirajaa, joten rajaan osuva uusinta siirtyy
+  // eikä putoa: muuten painallus listauksen viiveen aikana nieli pinon uusinnan, eikä teksti tullut ennen seuraavaa näyttöä.
   var laatikkoUusinta = 0;
+  function ajastaUusinta() {
+    clearTimeout(laatikkoUusinta);
+    laatikkoUusinta = setTimeout(function () {
+      if (document.hidden || tila.nakyma !== 'lista' || tila.arkisto) return;
+      if (Date.now() - laatikkoHaettu < 60000) return ajastaUusinta();
+      haeLaatikko();
+    }, Math.max(1000, laatikkoHaettu + 61000 - Date.now()));
+  }
   function haePinoon() {
     clearTimeout(laatikkoUusinta);
     haeLaatikko().then(function (r) {
       if (r && r.n || !LAATIKKO_RE.test(laatikonKoodi())) return;
-      laatikkoUusinta = setTimeout(function () {
-        if (!document.hidden && tila.nakyma === 'lista' && !tila.arkisto) haeLaatikko();
-      }, Math.max(1000, laatikkoHaettu + 61000 - Date.now()));
+      ajastaUusinta();
     });
   }
 
@@ -3809,7 +3817,7 @@
     if (!LAATIKKO_RE.test(laatikonKoodi())) return;
     viesti('Huilu soi…');
     haeLaatikko(true).then(function (r) {
-      if (r && !r.n) viesti('Huilua soitettiin.');
+      if (r && !r.n) { viesti('Huilua soitettiin.'); ajastaUusinta(); }
     }, function (err) {
       viesti('Laatikkoa ei tavoitettu (' + err.message + '). Yritä uudelleen.');
     });
