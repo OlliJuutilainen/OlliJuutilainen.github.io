@@ -34,7 +34,8 @@ Ohjelmien säännöt ovat omissa tiedostoissaan (käyttäjän päätös):
   hallintapaneeli `minun-tusinasaa.html` (Tusina·mää eli mää, kehitystyön lyhenne **MOTS**), Android-sovellus `android/app/` (julkinen `tusinasaa.apk`) ja sen koodisivu `tusinasaa-koodi.html`.
 - `.claude/rules/luin.md`: Luin eli `luin.html`, `luin/` (Latomo, `md.js`, ohjeet, tekstit), Android-kääre
   `android/luin/` ja `docs/viitteet/`. Hegel-repon `pdf_to_markdown.py`:n etukentän lukee Latomo (luin.md, *Tiedostot*).
-- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion).
+- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion)
+  ja Android TV -sovellus `android/viideo/` (julkinen `viideo/videokoti.apk`).
 
 Claude Code lataa tiedoston itse, kun luet tai muokkaat sen `paths`-kuvioihin osuvaa tiedostoa. Jos
 ohjelman työ alkaa muualta (esim. `worker/src/index.js`: reitit `/api/gig`, `/api/drive*` ja `/api/dropbox`

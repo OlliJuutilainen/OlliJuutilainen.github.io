@@ -40,7 +40,7 @@ Ennen tätä avainta Macin debug-avaimella asennettu perusversio pitää poistaa
 Rakennettu APK löytyy `app/build/outputs/apk/debug/` -hakemistosta. Se voidaan asentaa
 esimerkiksi `adb install` -komennolla. Huomaa, että juuriprojektiin on liitetty myös
 kehitysvaiheessa olevat moduulit (`:odotushuone`, `:ouroboros`), keikkasoitin
-(`:soitin`) ja Luin (`:luin`). Siksi komennossa on moduuliprefiksi `:app:` – ilman sitä Gradle rakentaa
+(`:soitin`), Luin (`:luin`) ja VideoKoti (`:viideo`). Siksi komennossa on moduuliprefiksi `:app:` – ilman sitä Gradle rakentaa
 kaikki moduulit.
 
 Projektissa on mukana Gradlen 8.14.3 wrapperi ja Android Gradle Plugin 8.3.2.
@@ -237,6 +237,67 @@ esimerkiksi emulaattorissa koneen omasta palvelimesta (repon juuressa `python3 -
 ```
 
 Light Phonessa sovellus löytyy Key Mapperista nimellä "Luin.".
+
+## VideoKoti (Android TV)
+
+Moduuli `:viideo` (`fi.tusinasaa.viideo`, nimi "VideoKoti") avaa VideoKodin TV-tilan
+(`https://ollijuutilainen.github.io/viideo/?tv`) WebView-näkymässä, kaukosäätimellä ohjattavaksi. Sivu ladataan
+verkosta, joten se päivittyy itsestään; APK päivitetään vain, kun kääre muuttuu. Sovellus näkyy Android TV:n
+aloitusnäytössä bannerina ja asentuu myös puhelimeen, mutta sivu on tehty televisiolle. Sivun ja sovelluksen säännöt:
+`.claude/rules/viideo.md`.
+
+Kaukosäädin: nuolet valitsevat pätkän (▼ vuosiluvulle, OK avaa vuoden kuukaudet; ▲ ylimmästä *⏏ Vaihda*), OK katsoo
+koko ruudulla, takaisin peruu askeleen ja vie lopuksi sovelluksen taustalle. Koko ruudulla ◀ ▶ kelaa 10 s, ▲ ▼ vaihtaa
+pätkää ja OK on tauko. Mediapainikkeet toimivat, jos kaukosäätimessä on niitä. Sovellus pysäyttää videon, kun se menee
+taustalle, ja pitää näytön päällä videon soidessa.
+
+### Valmis APK
+
+Julkinen APK on **https://ollijuutilainen.github.io/viideo/videokoti.apk** (release).
+
+Asennus televisioon Macilta verkon yli. Televisiossa kerran: *Asetukset › Laiteasetukset › Tietoja › Koontiversio*
+OK:lla seitsemän kertaa (kehittäjäasetukset), sitten *Kehittäjäasetukset › USB-vianetsintä* päälle. IP-osoite on
+verkkoasetuksissa. Ensimmäinen `adb connect` kysyy televisiossa luvan (salli).
+
+```bash
+cd ~/OlliJuutilainen.github.io && git checkout main && git pull && git log --oneline -1
+adb connect <IP>:5555
+adb -s <IP>:5555 install -r viideo/videokoti.apk
+```
+
+Ilman adb:tä APK:n voi ladata televisioon osoitteesta yllä esimerkiksi Play-kaupan Downloader-sovelluksella.
+
+Koodi kirjoitetaan ensimmäisellä käynnistyksellä: OK koodikentässä avaa näytön näppäimistön (myös puhelimen
+Google TV -sovelluksen näppäimistö käy). Macilta koodin voi antaa linkkinä (sama kuin katsojan linkki):
+
+```bash
+adb -s <IP>:5555 shell am start -a android.intent.action.VIEW -d 'https://ollijuutilainen.github.io/viideo/#<koodi>' -n fi.tusinasaa.viideo/.MainActivity
+```
+
+Sivu tarvitsee järjestelmän WebView'n version 105 tai uudemman; vanhemmasta sovellus ilmoittaa käynnistyessään.
+Päivitys: Play-kauppa › *Android System WebView*.
+
+Uusi versio: nosta `versionCode`/`versionName` tiedostossa `viideo/build.gradle`, rakenna ja kopioi:
+
+```bash
+./gradlew :viideo:assembleRelease
+cp viideo/build/outputs/apk/release/viideo-release.apk ../viideo/videokoti.apk
+```
+
+### Allekirjoitus
+
+Kaikki versiot allekirjoitetaan repon avaimella `viideo/julkinen.jks` (salasana `videokoti`). Kuten soittimessa avain on
+julkinen tarkoituksella: Macilla rakennettu debug-versio ja julkinen APK asentuvat toistensa päälle. Älä vaihda sitä:
+eri avaimella allekirjoitettu versio vaatii vanhan poistamisen, ja poisto tyhjentää tallennetun koodin.
+
+### Rakennus Macilla
+
+```bash
+./gradlew :viideo:installDebug -Pandroid.injected.device.serial=<IP>:5555
+```
+
+Debug-rakennuksen sivun näkee Macin Chromessa osoitteessa `chrome://inspect`. Banneri ja kuvake syntyvät sivun logosta:
+`node scripts/videokoti-kuvake.js` (tässä hakemistossa).
 
 ## QR-intentin pohja
 

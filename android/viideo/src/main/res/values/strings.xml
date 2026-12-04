@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">VideoKoti</string>
+    <string name="load_error_title">Verkkovirhe</string>
+    <string name="load_error">VideoKoti ei latautunut. Onko laite verkossa? Sivu latautuu itsestään, kun verkko palaa.</string>
+    <string name="renderer_gone">Sivun näyttävä WebView kaatui toistuvasti.</string>
+    <string name="retry">Yritä uudelleen</string>
+    <string name="no_app_for_link">Linkkiä ei voi avata tällä laitteella.</string>
+    <string name="old_webview">Järjestelmän WebView on vanha (versio %1$d). Päivitä Android System WebView Play-kaupasta, muuten VideoKoti voi näkyä väärin.</string>
+</resources>

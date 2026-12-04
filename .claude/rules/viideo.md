@@ -1,6 +1,7 @@
 ---
 paths:
   - "viideo/**"
+  - "android/viideo/**"
 ---
 ## VideoKoti (`viideo/`)
 
@@ -55,7 +56,7 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
 
 ### Sivu
 
-- Yksi tiedosto, ei kirjastoja, `noindex`. Ei Android-käärettä eikä omaa koodilistaa. Pääkäyttö on isoilla näytöillä
+- Yksi tiedosto, ei kirjastoja, `noindex`. Ei omaa koodilistaa. Pääkäyttö on isoilla näytöillä
   (käyttäjän linjaus); kapea näkymä toimii ylivuodotta 280 px:stä, mutta sitä ei hiota.
 - `#koodi` avaa kansion, `#koodi/3` pätkän 3 (numerointi 1:stä koko listan yli; sama numero listassa, tietolaatikossa ja
   kuvaruudun yläpuolella). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
@@ -64,7 +65,8 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   merkkejä eikä säätimiä** (käyttäjän päätös): kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei
   tuplanapsautus ensin pysäytä), tuplanapsautus on koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa
   `webkitEnterFullscreen`), muu näppäimillä (alla). Kelausjanaa eikä laskuria ole. Seuraava pätkä alkaa
-  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on Android-kääreen takia, eikä VideoKodilla ole käärettä).
+  `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on sen kääreen taustasoiton takia; VideoKodin sovellus soi vain
+  edustalla, ja sen silta sammuttaa näytön valvonnan viiveellä).
 - Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *⏩ FF* ja *⏪ REW* (1 s).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
 - Toistovirheen jälkeen lista haetaan uudelleen enintään kerran minuutissa ja toisto jatkuu samasta kohdasta. Muuten kuvaruutu
@@ -83,11 +85,38 @@ tehdään keksityillä arvoilla, ja ne kirjataan tusina-rataan.
   aikajanalla tilan mukaan (lähin kasetti siihen suuntaan; ilman aikajanaa listassa), Enter soittaa kohdistimen pätkän,
   P (ja välilyönti, kun mikään nappi ei ole valittuna) toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
   ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`),
-  ja vähintään 1240 px leveydellä.
+  ja vähintään 1240 px leveydellä (TV-tilassa aina, alla).
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
   piilossa, jos millään pätkällä ei ole vuotta.
+
+### TV-tila ja Android TV -sovellus
+
+- `viideo/?tv` (sovellus avaa sivun näin): `html.tv`, viewport `width=960` ja body 960 × 540; muualla (selain,
+  näytön näppäimistön pienentämä ikkuna) `zoom` sovittaa ruudun ikkunaan. TV-säännöt ovat `html.tv`-alkuisia ja koodi
+  `TV`-ehdon takana: **työpöytänäkymä ei saa muuttua** (vertaa ennen ja jälkeen kuvina kaikilla leveyksillä).
+- Kaikki toimii nuolilla, OK:lla ja takaisin-näppäimellä, koska Android TV -tikkujen kaukosäätimissä (Epsonin
+  projektorien ELPAP12) ei ole mediapainikkeita. Nuolet siirtävät kohdistinta aikajanalla ja listassa, ▼ vie vuosiluvulle
+  ja ▲ ylimmästä *⏏ Vaihda*-napille (`S.away`; tietolaatikko kertoo, mitä OK tekee). OK katsoo kohdistimen pätkän
+  kokoruudussa (`#tv.full`, CSS:llä, ei Fullscreen API:a). Kokoruudussa ◀▶ kelaa 10 s, ▲▼ vaihtaa pätkää, OK on
+  toisto ja tauko, ja ohje näkyy alussa ja tauon ajan. Mediapainikkeet `KeyboardEvent.key`-nimillä (`MediaPlayPause`,
+  `MediaFastForward`, `MediaTrackNext` …; `ChannelUp` on seuraava pätkä kuten kanavanumero).
+- **Takaisin on Esc ja peruu yhden askeleen**: kokoruudusta selaukseen soivalle pätkälle, kuukausista vuosiin, *Vaihda*-
+  tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (*Vaihda* ei unohda koodia
+  TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
+  jotain; muuten sovellus menee taustalle. Älä nappaa Esciä ehdoitta, tai takaisin ei koskaan vie sovelluksesta pois.
+- TV-tilassa piilossa: *▶ Katso*, lataukset, *Lataa kaikki* ja aikajanan zoom- ja vuosinapit. Alapalkin ohje on
+  VALITSE / KATSO OK / TAKAISIN ESC (`#tvkeys`).
+- Sovellus `android/viideo/` (`fi.tusinasaa.viideo`, nimi *VideoKoti*): WebView-kääre ilman riippuvuuksia, lataa
+  `viideo/?tv`:n verkosta (workerin CORS sallii vain Pagesin alkuperän, ja sivu päivittyy ilman uutta APK:ta).
+  Sivu ei tiedä sovelluksesta; `assets/silta.js` nojaa `#video`on ja `__vkNappain`-sopimukseen (yllä) ja ilmoittaa
+  soiko video (näyttö päällä) ja onko tekstikenttä valittuna (OK avaa silloin näytön näppäimistön, muuten OK on Enter).
+  Kun muutat näitä, aja sillan testi (tusina-rata `loki/`). Valmis APK `viideo/videokoti.apk` (`android/README.md`);
+  allekirjoitusavain `android/viideo/julkinen.jks` on repossa tarkoituksella kuten soittimessa: älä vaihda sitä, tai
+  päivitys vaatii poiston, joka tyhjentää tallennetun koodin.
+- Sovelluksen banneri (Android TV:n aloitusnäyttö) ja kuvake syntyvät sivun logosta ja REC-napista
+  `android/scripts/videokoti-kuvake.js`:llä; kun logo tai nappi muuttuu, aja se.
 
 ### Ilme
 

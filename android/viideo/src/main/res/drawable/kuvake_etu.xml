@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuottaa android/scripts/videokoti-kuvake.js; älä muokkaa käsin. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="30.92" android:translateY="32.64" android:scaleX="0.8" android:scaleY="0.8">
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <group android:translateX="3" android:translateY="5">
+        <path android:fillColor="#000000" android:fillAlpha="0.35" android:pathData="M5 0H25A10 10 0 0 1 35 10A10 10 0 0 1 25 20H5A5 5 0 0 1 0 15V5A5 5 0 0 1 5 0Z" />
+      </group>
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <group android:translateX="1.8" android:translateY="2.4">
+        <path android:fillColor="#050505" android:pathData="M5 0H25A10 10 0 0 1 35 10A10 10 0 0 1 25 20H5A5 5 0 0 1 0 15V5A5 5 0 0 1 5 0Z" />
+      </group>
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#161617" android:pathData="M5 0H25A10 10 0 0 1 35 10A10 10 0 0 1 25 20H5A5 5 0 0 1 0 15V5A5 5 0 0 1 5 0Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#030303" android:pathData="M25 4h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#2e2e30" android:pathData="M25 5.5h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#030303" android:pathData="M25 8h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#2e2e30" android:pathData="M25 9.5h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#030303" android:pathData="M25 12h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#2e2e30" android:pathData="M25 13.5h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#030303" android:pathData="M25 16h6.5v1.5h-6.5Z" />
+    </group>
+    <group android:translateX="24" android:translateY="14" android:rotation="38" android:pivotX="0" android:pivotY="10">
+      <path android:fillColor="#2e2e30" android:pathData="M25 17.5h6.5v1.5h-6.5Z" />
+    </group>
+    <path android:fillColor="#000000" android:fillAlpha="0.3" android:pathData="M0 30A24 24 0 1 0 48 30A24 24 0 1 0 0 30Z" />
+    <path android:fillColor="#050505" android:pathData="M0 27A24 24 0 1 0 48 27A24 24 0 1 0 0 27Z" />
+    <path android:fillColor="#161617" android:pathData="M0 24A24 24 0 1 0 48 24A24 24 0 1 0 0 24Z" />
+    <path android:fillColor="#000000" android:fillAlpha="0.4" android:pathData="M9 27A15 15 0 1 0 39 27A15 15 0 1 0 9 27Z" />
+    <path android:fillColor="#000000" android:pathData="M10 25A14 14 0 1 0 38 25A14 14 0 1 0 10 25Z" />
+    <path android:fillColor="#8a1009" android:pathData="M12 25A12 12 0 1 0 36 25A12 12 0 1 0 12 25Z" />
+    <path android:fillColor="#d8261c" android:pathData="M12 22A12 12 0 1 0 36 22A12 12 0 1 0 12 22Z" />
+  </group>
+</vector>
