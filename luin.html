@@ -1145,12 +1145,16 @@
      silti laitepikselin verran rivin paikan mukaan. slice, ettei pääty toistu joka rivin päässä. */
   /* Päädykkeet (käyttäjän päätös): pystyviivan yläpäässä pieni T (sama paksuus, 90°) ja alapäässä loiva, kulmaton kaari,
      joka kiinnittyy pystyviivan alapäähän. Kaari on kuin T:n poikkiviiva, jonka jalkana ovat pystyviiva ja alleviivaus:
-     kovera puoli on ulospäin, ja ulompi haara on sisempää pidempi ja nousee kohti kuvitteellisen ympyrän lakea (KAHVA_KAARI).
+     kovera puoli on ulospäin, ja ulompi haara on sisempää pidempi (KAHVA_KAARI). Päät ovat teräviä: viiste kulkee
+     sisäreunasta ulkoreunaan asti, joten kärki on kaaren ulkoreunalla, ei keskellä eikä sisäreunalla (KAHVA_VIISTE).
      Merkki laajenee pystyviivan ulkopuolelle --ali-u:n ja alapään alle --ali-sd:n verran, jotta T ja kaari mahtuvat sen
      taustaan. Alleviivaus päättyy pystyviivan ulkoreunaan, ja sekin on koko merkin levyinen liukuväritaso (--ali-bar-k), jonka
      reuna lasketaan samoin kuin pystyviivan: erikseen sijoitettu kapeampi taso ja läpinäkyvä reunus (leveys pyöristyy) jättivät
      tyngän. Luonnoksen katkoviiva ei mahdu liukuväriin, joten se on kapeampana tasona (--ali-kw, --ali-kx). T on liukuväritaso
-     kuten pystyviiva; kaari on SVG-taso (--ali-kaari, kahvaMerkki()), jonka väri on merkin --ac. */
+     kuten pystyviiva; kaari on SVG-taso (--ali-kaari-a, --ali-kaari-l, kahvaMerkki()), jonka väri on merkin --ac. Kaaren taso
+     on pieni, kokonaisten CSS-pikselien kokoinen (--ali-kl × --ali-kk) ja ankkuroitu omaan päähänsä, ja --ali-sd on kokonainen
+     CSS-pikseli: koko merkin levyisenä tai murtolukumitoin SVG piirtyi pystyviivasta irti (monirivisessä slice-merkissä pystyviiva
+     jatkui kaaren läpi piikkinä), koska taustan laatikko pyöristyy eri tavoin kuin kuvan laatta. */
   mark.ali.k-loppu, mark.ali.k-alku { -webkit-box-decoration-break: slice; box-decoration-break: slice;
     --ali-ex: calc(.1em + var(--ali-vw) / 2 + var(--ali-u)); padding-bottom: calc(var(--ali-pb) + var(--ali-ya) + var(--ali-sd, 0px));
     --ali-kw: 100%; --ali-kx: 0px; }
@@ -1169,10 +1173,10 @@
   mark.ali.luonnos.k-loppu, mark.ali.luonnos.k-alku { --ali-bar-k: var(--ali-bar); --ali-kw: calc(100% - var(--ali-u)); }
   mark.ali.luonnos.k-alku { --ali-kx: var(--ali-u); }
   mark.ali.luonnos.k-alku.k-loppu { --ali-kw: calc(100% - 2 * var(--ali-u)); }
-  mark.ali.k-loppu, mark.ali.k-alku { background-image: var(--ali-bar-k), var(--ali-paaty), var(--ali-t), var(--ali-kaari, none);
-    background-size: var(--ali-kw) var(--ali-h), 100% var(--ali-sh), 100% var(--ali-vw), 100% calc(var(--ali-sh) + var(--ali-sd, 0px));
+  mark.ali.k-loppu, mark.ali.k-alku { background-image: var(--ali-bar-k), var(--ali-paaty), var(--ali-t), var(--ali-kaari-a, none), var(--ali-kaari-l, none);
+    background-size: var(--ali-kw) var(--ali-h), 100% var(--ali-sh), 100% var(--ali-vw), var(--ali-kl) var(--ali-kk), var(--ali-kl) var(--ali-kk);
     background-position: left var(--ali-kx) bottom calc(var(--ali-ya) + var(--ali-sd, 0px)), left 0 bottom var(--ali-sd, 0px),
-      left 0 bottom calc(var(--ali-sh) + var(--ali-sd, 0px) - var(--ali-vw)), left 0 bottom 0; }
+      left 0 bottom calc(var(--ali-sh) + var(--ali-sd, 0px) - var(--ali-vw)), left 0 bottom 0, right 0 bottom 0; }
   /* Maalauskone (pilotti 5.11.2026): Luinin oma maalaus ottaa selaimen valinnan pois tekstistä, jotta selaimen
      maalausväri ei sekoitu alleviivaukseen. Luonnos (valikolla alleviivattaessa) on katkoviiva; kahvat ovat
      ruosteiset salmiakit varren alapäässä. Kahvojen kerros on palkkien alla, valikon alla ja tekstin päällä. */
@@ -8109,12 +8113,12 @@
   function piilotaKahvat() { kahvaH = null; if (kahvatEl) kahvatEl.hidden = true; kahvaPaat(); piilotaLupa(); }
   // Kahvan pääty (jatke ja pystyviiva) on alleviivauksen ensimmäisen ja viimeisen merkin omaa taustaa (CSS .k-alku / .k-loppu):
   // sama laatikko ja sama maalaus kuin viivassa, joten sauma on yhtenäinen ja väri sama. Luokka vain näkyvien kahvojen päihin.
-  var KAHVA_MUUT = ['--ali-h', '--ali-vw', '--ali-ya', '--ali-sh', '--ali-u', '--ali-tv', '--ali-sd', '--ali-kaari'];
+  var KAHVA_MUUT = ['--ali-h', '--ali-vw', '--ali-ya', '--ali-sh', '--ali-u', '--ali-tv', '--ali-sd', '--ali-kaari-a', '--ali-kaari-l', '--ali-kl', '--ali-kk'];
   function kahvaPaat() {
     var mk = kahvaH ? $$('mark.ali[data-h="' + kahvaH.id + '"]', art) : [], a = mk[0], z = mk[mk.length - 1];
     $$('mark.k-alku, mark.k-loppu', art).forEach(function (m) {
-      if (m !== a) m.classList.remove('k-alku');
-      if (m !== z) m.classList.remove('k-loppu');
+      if (m !== a) { m.classList.remove('k-alku'); m.style.removeProperty('--ali-kaari-a'); }
+      if (m !== z) { m.classList.remove('k-loppu'); m.style.removeProperty('--ali-kaari-l'); }
       if (m !== a && m !== z) KAHVA_MUUT.forEach(function (v) { m.style.removeProperty(v); });
     });
     if (a && !kahvaEl.alku.hidden) kahvaMerkki(a, 'k-alku');
@@ -8125,35 +8129,45 @@
   // yläpää KAHVA_YLA em sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 24, 34, 25];
+  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 24, 34, 45], KAHVA_VIISTE = 2;
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
     var ya = dp(KAHVA_ALI * fs), sis = r ? r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : 1.49 * fs;
     m.classList.add(luokka);
     m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW) + 'px');
-    m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', dp(sis + .0142 * fs + ya - KAHVA_YLA * fs) + 'px');
+    var sh = dp(sis + .0142 * fs + ya - KAHVA_YLA * fs);
+    m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', sh + 'px');
     // Päädykkeet: T:n puolikas pystyviivan kummallakin puolella (KAHVA_T) ja alapään kaari (KAHVA_KAARI: säde em, kaaren
     // sisempi ja ulompi haara sekä säteen kallistus pystystä asteina). Kaari kiinnittyy pystyviivan alapään keskelle, ja
-    // ympyrän keskipiste on ulkona sen alapuolella, joten kovera puoli on ulospäin. Ulompi haara nousee kohti ympyrän lakea.
-    // Päät lasketaan kiinnityskohdasta: x ulospäin, y alaspäin.
-    var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, rad = Math.PI / 180,
-      al = KAHVA_KAARI[3] * rad, f0 = Math.atan2(-Math.cos(al), -Math.sin(al));
-    var paat = [f0 - KAHVA_KAARI[1] * rad, f0 + KAHVA_KAARI[2] * rad].map(function (f) { return [R * (Math.sin(al) + Math.cos(f)), R * (Math.cos(al) + Math.sin(f))]; });
-    var u = dp(Math.max(tv, paat[0][0], paat[1][0]) + vw), sd = Math.ceil((Math.max(paat[0][1], paat[1][1]) + vw / 2) * d) / d;
+    // ympyrän keskipiste on ulkona sen alapuolella, joten kovera puoli on ulospäin. Kaari on täytetty muoto, jonka kummankin
+    // pään viiste (KAHVA_VIISTE pystyviivan paksuuksina) kulkee sisäreunasta ulkoreunaan asti: kärki on ulkoreunalla ja
+    // ulottuu pyöreän pään verran haaran päätä pidemmälle. Pisteet kiinnityskohdasta: x ulospäin, y alaspäin.
+    var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, rad = Math.PI / 180, Ro = R + vw / 2, Ri = R - vw / 2,
+      al = KAHVA_KAARI[3] * rad, f0 = Math.atan2(-Math.cos(al), -Math.sin(al)), e = vw / 2 / R, vi = KAHVA_VIISTE * vw / R;
+    var pt = function (f, r) { return [R * Math.sin(al) + r * Math.cos(f), R * Math.cos(al) + r * Math.sin(f)]; };
+    var tA = f0 - KAHVA_KAARI[1] * rad - e, tB = f0 + KAHVA_KAARI[2] * rad + e;
+    var muoto = [pt(tA, Ro), pt(tB, Ro), pt(Math.max(f0, tB - vi), Ri), pt(Math.min(f0, tA + vi), Ri)];
+    var kaikki = function (i) { return muoto.map(function (q) { return q[i]; }); };
+    var u = dp(Math.max.apply(null, kaikki(0).concat(tv)) + vw), sd = Math.ceil(Math.max.apply(null, kaikki(1)) + vw / 2);
     m.style.setProperty('--ali-u', u + 'px'); m.style.setProperty('--ali-tv', tv + 'px'); m.style.setProperty('--ali-sd', sd + 'px');
-    var vari = cs.getPropertyValue('--ac').trim() || '#000', n = function (v) { return +v.toFixed(3); };
+    // Kaaren taso on kokonaisten CSS-pikselien kokoinen (W × H) ja ankkuroitu päähänsä: murtolukukokoinen kuva skaalautuu
+    // piirrettäessä ja siirtää kaarta pystyviivan alapäästä.
+    var W = Math.ceil(u + fs), H = Math.ceil(sh + sd), vari = cs.getPropertyValue('--ac').trim() || '#000', n = function (v) { return +v.toFixed(3); };
+    m.style.setProperty('--ali-kl', W + 'px'); m.style.setProperty('--ali-kk', H + 'px');
     var kaari = function (x, s) {
-      var p = function (q) { return n(x + s * q[0]) + ' ' + n(q[1] - sd); };
-      return 'M' + p(paat[0]) + 'A' + n(R) + ' ' + n(R) + ' 0 0 ' + (s > 0 ? 1 : 0) + ' ' + p(paat[1]);
+      var p = function (q) { return n(x + s * q[0]) + ' ' + n(H - sd + q[1]); }, k = s > 0 ? 1 : 0;
+      return 'M' + p(muoto[0]) + 'A' + n(Ro) + ' ' + n(Ro) + ' 0 0 ' + k + ' ' + p(muoto[1]) + 'L' + p(muoto[2]) +
+        'A' + n(Ri) + ' ' + n(Ri) + ' 0 0 ' + (1 - k) + ' ' + p(muoto[3]) + 'Z';
     };
-    var g = '';
-    if (m.classList.contains('k-alku')) g += '<svg y="100%" overflow="visible"><path d="' + kaari(u + vw / 2, -1) + '"/></svg>';
-    if (m.classList.contains('k-loppu')) g += '<svg x="100%" y="100%" overflow="visible"><path d="' + kaari(-u - vw / 2, 1) + '"/></svg>';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="' + vari + '" stroke-width="' + vw +
-      '" stroke-linecap="round">' + g + '</g></svg>';
-    svg = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-    if (m.style.getPropertyValue('--ali-kaari') !== svg) m.style.setProperty('--ali-kaari', svg);
+    var aseta = function (v, paa, d) {
+      if (!m.classList.contains(paa)) { m.style.removeProperty(v); return; }
+      var svg = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H +
+        '" viewBox="0 0 ' + W + ' ' + H + '"><path fill="' + vari + '" d="' + d + '"/></svg>') + '")';
+      if (m.style.getPropertyValue(v) !== svg) m.style.setProperty(v, svg);
+    };
+    aseta('--ali-kaari-a', 'k-alku', kaari(u + vw / 2, -1));
+    aseta('--ali-kaari-l', 'k-loppu', kaari(W - u - vw / 2, 1));
   }
   function sijoitaKahvat() {
     if (!kahvaH || !nyt) return;
