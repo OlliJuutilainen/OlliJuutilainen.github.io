@@ -918,7 +918,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `pointer-events: none` eikä saa `.luin-ui`-luokkaa. Kahvan kohta luetaan otealueen läpi (`#kahvat.lapi`).
 - **Kahvan pääty on ohut pystyviiva** (käyttäjän päätös, opas 4.3): alleviivauksen päässä on suora pystyviiva sanavälin keskellä,
   paksuudeltaan 1 CSS-pikseli kirjasinkoosta riippumatta; se ulottuu selvästi alleviivauksen alle ja reilusti ylös muttei ylemmän rivin puolelle
-  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). Nivelornamentista ei ole päätetty: älä lisää sitä kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
+  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). **Päädykkeet** (käyttäjän päätös): yläpäässä pieni T (`KAHVA_T`) ja alapäässä
+  loiva, kulmaton kaari, jonka keskikohta on pystyviivan alapäässä; pystyviivan paksuisia. Kaari on kuin T:n poikkiviiva, jonka jalkana
+  ovat pystyviiva ja alleviivaus: kovera puoli ulospäin, kuvitteellisen ympyrän säde 115°:n kulmassa alleviivaukseen (jänne lähempänä
+  alleviivauksen kuin pystyviivan suuntaa), ympyrän koko ja kaaren pituus `KAHVA_KAARI`ssa. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
   pystyviivan (käyttäjän päätös): älä siirrä viivaa sen takia. Ote on
   pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
   `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy
@@ -926,9 +929,12 @@ lisäosan tietosuojasivu jää muodolliseksi.
   **Alleviivaus on maalattu taustana, ei `text-decorationilla`**: natiivi alleviivaus pyöristyy
   rivi riviltä eri tavoin, joten pääty ei osu viivaan millään kaavalla. Viiva on ankkuroitu merkin laatikon alareunaan, ja
   pääty on saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`, `kahvaMerkki()`). Pystyviiva on **koko merkin levyisen**
-  liukuväritason viimeinen (alussa ensimmäinen) `--ali-vw`: erillinen reunaan ankkuroitu taso pyöristyy laitepikselin eri tavoin
-  kuin viiva ja jättää viivasta tyngän pystyviivan ohi, ja `border` pyöristyy vähintään CSS-pikseliksi. Paksuudet ja korkeudet
-  ovat kokonaisia laitepikseleitä. Päädyn alaylitys ei saa siirtää valikkoa (`alRect()` vähentää `--ali-ya`:n). Älä palauta
+  liukuväritason raita `--ali-vw` (T samoin), ja merkki laajenee sen ulkopuolelle `--ali-u`:n (T ja kaari) ja alapään alle `--ali-sd`:n
+  verran. Siksi päätymerkin alleviivauskin on koko merkin levyinen liukuväri, joka katkeaa pystyviivan ulkoreunaan (`--ali-bar-k`):
+  erillinen reunaan ankkuroitu tai kapeampi taso pyöristyy laitepikselin eri tavoin ja jättää tyngän pystyviivan ohi, ja `border`
+  pyöristyy kokonaisiksi pikseleiksi. Vain luonnoksen katkoviiva on kapeampana tasona (`--ali-kw`, `--ali-kx`). Kaari on SVG-taso
+  (`--ali-kaari`), jonka väri luetaan merkin `--ac`:sta, joten okraksi vaihtuva alleviivaus piirtää päädyn uudelleen. Paksuudet ja korkeudet
+  ovat kokonaisia laitepikseleitä. Päädyn alaylitys ei saa siirtää valikkoa (`alRect()` vähentää `--ali-ya`:n ja `--ali-sd`:n). Älä palauta
   `text-decorationia` äläkä siirrä päätyä pseudo-elementteihin tai `#kahvat`iin. Testi mittaa päädyn kuvasta tiheyksillä 1 ja 2. Eleen jälkeinen haamuklikkaus nielaistaan (`tila.niele`).
 - **Verkko-osoite kokonaan tai ei ollenkaan** (käyttäjän päätös): osoitteeseen (`a.url`) osuva pala laajenee koko osoitteeksi
   (`osoitteetKokonaan()` valinnassa, maalauksessa, sanassa ja kahvan vedossa), ja törmäyksen rajaama reuna osoitteen sisällä jättää osoitteen
