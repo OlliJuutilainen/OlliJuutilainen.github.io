@@ -1404,16 +1404,17 @@ palvelin.listen(0, async () => {
   await tp2.mouse.click(ts[2].x, ts[2].y); await tp2.waitForTimeout(200);
   await tp2.click('#pop button[data-k="kir"]'); await tp2.waitForTimeout(150);
   await tp2.keyboard.type('Kirjaus kynää varten.'); await tp2.click('#pop button[data-k="tallenna"]'); await tp2.waitForTimeout(200);
-  // Kynä on ontto, ja sen musteen oikea reuna (laatikon kulmasta 18,5 px) on tasan alleviivauksen lopussa; alareuna 8,5 px merkin yläreunasta.
+  // Kynä on ontto ja juuri alleviivauksen oikealla puolella: kärki (laatikon kulmasta 4,4 px) 0,5 px viimeisen merkin oikean reunan
+  // vasemmalla; musteen alareuna (18,5 px) 9 px merkin yläreunasta.
   const ky = await tp2.evaluate(() => { const k = document.querySelector('.kirm'); if (!k) return null; const n = window.__luin.nyt(), h = n.merk.al.find(x => x.n), r = k.getBoundingClientRect();
     const ms = [...document.querySelectorAll('mark.ali[data-h="' + h.id + '"]')].flatMap(m => [...m.getClientRects()]).filter(q => q.width), m = ms[ms.length - 1];
-    return { n: document.querySelectorAll('.kirm').length, dx: +(r.left + 18.5 - m.right).toFixed(1), dy: +(r.top + 18.5 - m.top).toFixed(1), ontto: k.querySelector('path').getAttribute('fill') === 'none', x: r.left + 11, y: r.top + 11 }; });
+    return { n: document.querySelectorAll('.kirm').length, dx: +(r.left + 4.4 - m.right).toFixed(1), dy: +(r.top + 18.5 - m.top).toFixed(1), ontto: k.querySelector('path').getAttribute('fill') === 'none', x: r.left + 11, y: r.top + 11 }; });
   await tp2.mouse.click(ky.x, ky.y); await tp2.waitForTimeout(200);
   const ky1 = await tp2.evaluate(() => ({ luokka: document.querySelector('#pop').className, teksti: document.querySelector('#pop').innerText, kahvat: !document.querySelector('#kahvat').hidden }));
   await tp2.mouse.click(ky.x, ky.y); await tp2.waitForTimeout(200);
   const ky2 = await tp2.evaluate(() => ({ luokka: document.querySelector('#pop').className, ta: (document.querySelector('#pop textarea') || {}).value }));
   await tp2.keyboard.press('Escape');
-  tulos('kirjauksen kynä: ontto, alleviivauksen oikeassa päässä, näyttää, toinen napautus muokkaa', ky && ky.n === 1 && Math.abs(ky.dx) < .3 && Math.abs(ky.dy - 8.5) < .3 && ky.ontto && /kirnaky/.test(ky1.luokka) && ky1.teksti === 'Kirjaus kynää varten.' && !ky1.kahvat &&
+  tulos('kirjauksen kynä: ontto, juuri alleviivauksen oikealla puolella, näyttää, toinen napautus muokkaa', ky && ky.n === 1 && Math.abs(ky.dx + .5) < .3 && Math.abs(ky.dy - 9) < .3 && ky.ontto && /kirnaky/.test(ky1.luokka) && ky1.teksti === 'Kirjaus kynää varten.' && !ky1.kahvat &&
     /kirjaus/.test(ky2.luokka) && ky2.ta === 'Kirjaus kynää varten.', JSON.stringify({ ky, ky1, ky2 }));
   await tk.close();
   }
