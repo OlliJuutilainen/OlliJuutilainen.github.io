@@ -236,10 +236,10 @@
     gap: calc(var(--u) * 14) calc(var(--u) * 26); margin-top: 40px;
     padding: calc(var(--u) * 12) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 12);
     background: var(--hw); color: var(--hw-ink); border-radius: calc(var(--u) * 36) calc(var(--u) * 36) 0 0; }
-  /* Hiirellisellä näytöllä 1240–1415 px koko palkki pienenee näytön mukana, jotta ohje mahtuu riville vähintään 26 u:n
-     päähän TUSINASOFTista: rivi on 1 348 u + ohjeen oikea marginaali (25vw − 299 px), joten logo enintään
-     32 × (0,75 × leveys + 299) / 1 348 (tässä 1 % varaa). 1240 px: logo 28,9. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .hw { --lh: min(32px, calc(1.7626vw + 7.03px)); } }
+  /* Hiirellisellä näytöllä 1240–1370 px koko palkki pienenee näytön mukana, jotta ohje mahtuu riville vähintään 26 u:n
+     päähän TUSINASOFTista: rivi on 1 314 u + ohjeen oikea marginaali (25vw − 299 px), joten logo enintään
+     32 × (0,75 × leveys + 299) / 1 314 (tässä 1 % varaa). 1240 px: logo 29,6. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .hw { --lh: min(32px, calc(1.8082vw + 7.21px)); } }
   /* Tekstin alareuna (perusviiva) samalla korkeudella kuin mustan lieriön pinnan alareuna (ei varjossa olevaa kylkeä
      eikä vivun nipukkaa): .rec-laatikko päättyy renkaan pinnan alareunaan (48 px), ja sen perusviiva on laatikon
      alareuna. */
@@ -266,7 +266,7 @@
   /* VideoKotin ja TUSINASOFTin väli 64 u (ensin 72; käyttäjä: TUSINASOFT karva vasemmalle). */
   .names2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 64); }
   .logo { flex: none; display: block; height: var(--lh); width: calc(var(--lh) * 5.5455); color: #9d9d9d; }
-  /* Leveällä VideoKoti 32 px (1240–1415 px hiirellisellä 28,9–32), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
+  /* Leveällä VideoKoti 32 px (1240–1370 px hiirellisellä 29,6–32), alareuna lieriön pinnan alareunassa. TUSINASOFTin koko on valittu niin, että sen
      versaalikorkeus on sama kuin logon e:n ja o:n korkeus (Helvetica Neuen versaali 0,714 em = x-korkeus 17/22 logosta).
      Kapealla (alle 960 px) painatukset yhdellä rivillä samalla perusviivalla (käyttäjä: ei kahden rivin mallia, palkki
      matalammaksi), maltillinen logo ja TUSINASOFT pienenä; puhelimessa TUSINASOFTin koko seuraa jäljelle jäävää tilaa. */
@@ -284,18 +284,18 @@
   }
   .foot { margin: 0; font: 100 calc(var(--lh) * 1.08125)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Kaukosäätimen ohje kameran painatusten tapaan: selite napin yläpuolella. Vain hiirellisillä laitteilla.
-     Pystysuunnassa (käyttäjän valitsema skenaario B: muiden koot ennallaan, vain ohje venytetty): selitteiden versaalin
-     yläreunan etäisyys palkin yläreunasta on sama kuin näppäinlaatikoiden alareunan etäisyys palkin alareunasta.
-     Ohjeen näkyvä yläreuna on entisellä paikallaan 60 − 1,733 × 24,73 = 17,15 u (1,733 × --k = ohjeen korkeus
-     selitteen versaalista laatikon alareunaan; selitteen rivin yläreunan ja versaalin väli noin 0,15 em), joten
-     alareuna on 81,6 − 17,15 = 64,45 u ja --k = (64,45 − 17,15) / 1,733 = 27,3 u (1,104 × logon x-korkeus).
-     Laatikot ovat siksi 37,15–64,45 u eivätkä enää e/o-yläreunan ja perusviivan välissä. Ohjeen laatikko alkaa
-     REC-renkaan yläreunasta (12 u) ja päättyy 64,45 u:hun; negatiivinen alamarginaali pitää palkin korkeuden ennallaan.
+     Pystysuunnassa ohje on palkin keskellä: selitteiden versaalin yläreunan etäisyys palkin yläreunasta on sama kuin
+     näppäinlaatikoiden alareunan etäisyys palkin alareunasta (käyttäjän päätös). Ohjeen näkyvä korkeus on 1,733 × --k
+     (selitteen versaalista laatikon alareunaan; selitteen rivin yläreunan ja versaalin väli noin 0,15 em), joten väli
+     on (81,6 − 1,733 × --k) / 2. Koko (käyttäjän valinta 2, maltillinen pienennys): laatikko = logon x-korkeus
+     24,73 u, väli 19,37 u, laatikot 37,5–62,23 u (alareuna 2,2 u tekstien perusviivan alla). Kokeiltu myös 27,3 u
+     (venytetty, väli 17,15) ja 22,16 u (alareuna perusviivalla, väli 21,6). Ohjeen laatikko alkaa REC-renkaan
+     yläreunasta (12 u) ja päättyy 62,23 u:hun; negatiivinen alamarginaali pitää palkin korkeuden ennallaan.
      Vaakasuunnassa oikea reuna sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä 10 px oikealle
      (sisältö enintään 1140 px keskellä; käyttäjä: ensin keskemmäs, sitten hiukan ja vielä karva oikealle). Kapeammalla
      kuin 1240 px, missä ohje ei mahtuisi samalle riville, ei ohjetta lainkaan: puhelimessa ei ole näppäimiä. */
-  .keys { --k: calc(var(--u) * 27.3); display: none; align-self: flex-start; min-height: calc(var(--u) * 52.45);
-    margin: 0 max(0px, calc(25vw - 299px)) calc(var(--u) * -4.45) auto; flex-wrap: wrap;
+  .keys { --k: calc(var(--u) * 24.73); display: none; align-self: flex-start; min-height: calc(var(--u) * 50.23);
+    margin: 0 max(0px, calc(25vw - 299px)) calc(var(--u) * -2.23) auto; flex-wrap: wrap;
     align-items: flex-end; align-content: flex-end; gap: calc(var(--u) * 12) calc(var(--u) * 20); min-width: 0; }
   @media (hover: hover) and (pointer: fine) and (min-width: 1240px) { .keys:not([hidden]) { display: flex; } }
   /* Ohje harmaampana kuin logo (#9d9d9d), toissijaisena painatuksena (käyttäjä: harmaanna hiukan ohjeita, kolmesti;
