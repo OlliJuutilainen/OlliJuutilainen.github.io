@@ -1,3 +1,5 @@
+import { vahti } from "./vahti.js";
+
 const DEFAULT_ALLOWED = [
   "https://ollijuutilainen.github.io",
   "http://localhost:8080",
@@ -1254,6 +1256,10 @@ async function handleDriveFile(req) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(vahti(env, controller.scheduledTime));
+  },
+
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const origin = req.headers.get("Origin") || "";

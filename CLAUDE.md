@@ -42,6 +42,11 @@ ohjelman työ alkaa muualta (esim. `worker/src/index.js`: reitit `/api/gig`, `/a
 ovat soittimen, `/api/viideo` VideoKodin (käyttää soittimen kansiofunktioita ja `/api/drive-file`a), `/api/luin`, `/api/palaute` ja
 `/api/nouto` Luinin, `/api/loc` ja `/api/avain` Tusinasään) tai tiedoston sisältö ei näy kontekstissa, lue se itse ennen muutoksia.
 
+**`tusinasaa-worker` julkaistaan itsestään**, kun `main` päivittyy (Cloudflaren Git-kytkentä); kehityshaarojen pushit tekevät
+vain esikatseluversioita. Älä neuvo julkaisemaan sitä Macilta `wrangler deploy`lla: vanha klooni korvaisi uudemman koodin.
+Salaisuudet lisätään hallintapaneelissa (Settings › Variables and Secrets). Sama worker ajaa kerran vuorokaudessa
+ilmaistason vahdin (`worker/src/vahti.js`), joka kirjaa Todoistiin tehtävän, kun jokin päiväraja on puoliksi täynnä.
+
 Mihin kirjataan: yhden ohjelman päätös sen omaan tiedostoon, kaikkia ohjelmia koskeva tähän. Kun huomaat
 opin, joka palvelisi koko Tusinasoftin kehitystä, ehdota käyttäjälle lyhyttä kirjausta tähän tiedostoon;
 käyttäjä päättää. Pidä tämä tiedosto lyhyenä.
