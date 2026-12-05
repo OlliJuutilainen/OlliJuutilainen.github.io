@@ -41,7 +41,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   *LUKIMESSA LUETTAVAA* -linkin perässä (alleviivaus sanan alta merkkiin asti kuten sanaselityksessä) ja sivustot.html:n otsikossa;
   sama SVG kahdesti, pidä yhtenevinä. Luonnokset tusina-radassa `myssy/luin-lukemiston-merkki-3.html` (C3).
 - `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan (alaotsikko kursiivilla *lukimen ulkopuolisena*), käyttäjän oikotie; pinon linkeissä heti
-  *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (pysty, ruoste), perässä sanaselityksen merkki (värit kuten IK_SANASTO, ei alleviivausta); rivi on yksi linkki, alleviivaus sanan alta lambdaan asti, ei merkin alle (käyttäjän päätös). Logo ja pinomerkki kuten muilla alasivuilla (käyttäjän päätös); pinomerkki on `body`n lapsi, koska kapeassa 34rem-palstassa muiden sivujen kaava siirtäisi sen pinon kohdalta. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
+  *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (pysty, ruoste), perässä sanaselityksen merkki (linssi ruosteella kuten IK_SANASTO, lambda harmaalla; ei alleviivausta); rivi on yksi linkki, alleviivaus sanan alta lambdaan asti, ei merkin alle (käyttäjän päätös). Logo ja pinomerkki kuten muilla alasivuilla (käyttäjän päätös); pinomerkki on `body`n lapsi, koska kapeassa 34rem-palstassa muiden sivujen kaava siirtäisi sen pinon kohdalta. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
   alussa on kielikoodi ja kaksoispiste (`fi:`, `en:`, käyttäjän päätös): silloin haku on kuin sen kielen leipätekstissä.
   Osoitteen #-osa on haku (`#fi:käsitteen`; selaimen hakusanaksi `#%s`). Raksin paikka on mitattu erikseen (ei ikkunan yläreunusta).
   **Kielivalikko** (käyttäjän päätös: oletus *kaikki kielet*, ei muistia) rajaa ketjun ja selityksen kieleen (`LuinSana.rajaa()`,
@@ -69,7 +69,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - `luin/latomo.html` (*Latomo*): tarkistaa md:n, täydentää etukentän, siirtää tekstin Luiniin tekstikannan siirrolla (`asetaSiirto()`)
   tai antaa .md:n ladattavaksi. Ohje kirjoittajalle: `luin/latomo-ohje.html`.
   **Latomomerkki** (käyttäjän valinta, luonnos *Kehys*: lukittu forme) on Latomon otsikon perässä ja pinon *Uusi teksti LATOMOSSA*
-  -rivillä (rivi yhtenä linkkinä kuten Sanaselitys); sama polku molemmissa, muuta yhdessä.
+  -rivillä (rivi yhtenä linkkinä kuten Sanaselitys); sama polku molemmissa, muuta yhdessä. Kehys harmaalla, keskusta ruosteella.
+  Pinon alla olevien linkkien merkit ovat harmaalla kuten otsikon pinomerkki, eivät musteella (käyttäjän päätös); ruosteiset korostukset pysyvät.
 - `luin/docx/docx.js` (`LuinDocx.muunna(puskuri)`, opas 7.9): Word (.docx, .dotx) Markdowniksi Latomon tekstikenttään (`lueWord()`).
   Ladataan vasta Word-tiedostosta, `?v=` on SHA-1:n alku (md-testi tarkistaa). mammoth.js versio nimessä (`LISENSSIT.md`), Turndown
   lisäosan kirjastoista leikkurin asetuksin. Ei .doc-muotoa. Käyttäjän oikeita Word-tiedostoja (kurssimateriaali, yliopiston

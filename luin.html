@@ -391,25 +391,26 @@
   .lisaa a { color: var(--ruoste); text-underline-offset: 3px; }
   .lisaa.uusi { margin-top: 12px; }
   .lisaa svg.sanasto { width: 1.2em; height: 1.067em; margin-left: .2em; vertical-align: -.128em; }
-  /* Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella, merkki kuten
-     IK_SANASTO (lambda musteella, linssi ruosteella). Alleviivaus kulkee sanan alta lambdaan asti, ei sen alle: väli on
+  /* Pinon alla olevien linkkien merkit ovat otsikon pinomerkin harmaalla, eivät musteella (käyttäjän päätös); ruosteiset
+     korostukset pysyvät. Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella,
+     merkki kuten IK_SANASTO mutta lambda harmaalla (linssi ruosteella). Alleviivaus kulkee sanan alta lambdaan asti, ei sen alle: väli on
      alleviivatun osan sitova sanaväli (&nbsp;, levennetty), ei merkin marginaali. */
   .lisaa a.sk-rivi { text-decoration: none; }
   .lisaa a.lk-rivi { text-decoration: none; }
   .lisaa a.lk-rivi .lk-sana { text-decoration: underline; }
-  .lisaa svg.lukemisto { width: 1.28em; height: 1.067em; vertical-align: -.128em; color: var(--muste); overflow: visible; }
+  .lisaa svg.lukemisto { width: 1.28em; height: 1.067em; vertical-align: -.128em; color: var(--harmaa); overflow: visible; }
   .lisaa a.sk-rivi .sk-sana { text-decoration: underline; word-spacing: .2em; }
-  .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: 0; }
+  .lisaa a.sk-rivi svg.sanasto { color: var(--harmaa); margin-left: 0; }
   /* Latomo-rivi kuten Sanaselitys-rivi: yksi linkki, alleviivaus tekstin ja levennetyn sitovan sanavälin alla, ei merkin.
      Levennys vain välilyönnille (.la-vali), jotta tekstin sanavälit pysyvät. Latomomerkki (luonnos *Kehys*, sama kuin Latomon
-     otsikossa) musteella: musteen korkeus 1,2 × versaalikorkeus ja keskikohta versaalien pystykeskellä (svg .78 em ja 1 px:n
+     otsikossa) harmaalla ja keskusta ruosteella: kehyksen korkeus 1,2 × versaalikorkeus ja keskikohta versaalien pystykeskellä (svg .78 em ja 1 px:n
      viiva viewBoxin ulkopuolelle). */
   .lisaa a.la-rivi { text-decoration: none; }
   .lisaa a.la-rivi .la-sana { text-decoration: underline; }
   .lisaa a.la-rivi .la-vali { word-spacing: .2em; }
-  .lisaa svg.latomom { width: .78em; height: .78em; vertical-align: -.036em; overflow: visible; color: var(--muste); }
+  .lisaa svg.latomom { width: .78em; height: .78em; vertical-align: -.036em; overflow: visible; color: var(--harmaa); }
   .lisaa svg.latomom .k { fill: none; stroke: currentColor; stroke-width: 1px; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-  .lisaa svg.latomom .y { fill: currentColor; }
+  .lisaa svg.latomom .y { fill: var(--ruoste); }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */
