@@ -248,7 +248,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
   numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
   Raamattu (`rbRaamattu()`): etusivu ja Uuden testamentin 1938 e-tekstin luvut kootaan omana tapauksenaan, koska sisällyksen
-  faksimiliniteet (vt1933/, ut1938/) estävät yleisen kokoajan. Kirjat `RB_UT` (vuoden 1938 nimet ja järjestys) ja ryhmät
+  faksimiliniteet (vt1933/, ut1938/) estävät yleisen kokoajan. Kirjat `RB_UT` (vuoden 1938 nimet ja järjestys; näkyvät lyhenteet kirkkoraamatun, *Luuk.*, *1. Kor.*, käyttäjän päätös:
+  Runebergin omat *Lk*, *1Kr* ovat vain #-avaimia) ja ryhmät
   `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös). Rajaus ikkunan valinnoista
   (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
   UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
@@ -268,7 +269,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   leike on sivun mukainen, paitsi uskonkirjat.netin SBL- (MorphGNT) ja bysanttilaisella sivulla, joiden teksti haetaan laparolasta.
   Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`). Kreikkalaisen tekstin
   otsikko on kreikaksi (käyttäjän pyyntö; `UT_KIRJAT`: inscriptio versaalein ja luku keraialla kuten Perseuksen kirjoissa,
-  *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), suomennoksen sivuston nimellä; sama kirjaluettelo suomenkielisin nimin on tusina-radan
+  *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), Raamatun 1933/38 vuoden 1938 kirjan nimellä kuten Runebergin Raamatussa (`utSuomi()`,
+  *Evankeliumi Luukkaan mukaan, luku 11*; käyttäjän päätös); sama kirjaluettelo suomenkielisin nimin on tusina-radan
   hakemiston laparola-keräimessä (haku *luuk*, *mark*): muuta yhdessä. Jae, jota vain rinnakkaistekstissä on (Mt 17:21 Textus
   Receptuksessa), on oma tyhjä kappaleensa numeroineen ja lainauksena (`lomitaJaksot()`:n kolmas parametri; Perseus ilman sitä),
   ei edellisen jakeen jatko. Molemmat sivustot tallentavat näyttövalinnat evästeeseen, joten leikkurin ja ikkunan haut ovat

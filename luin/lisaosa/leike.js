@@ -3735,19 +3735,20 @@
      jälkeen). Lähde-kentän osoite toistaa rajauksen, joten nouto saa siitä saman leikkeen. Luvut haetaan kuuden erissä sivun
      muistiin (muistiTeksti), joten valinnan muutos ei hae samaa lukua uudelleen. Luku, jota ei saatu, näkyy tekstissä
      huomautuksena eikä katoa hiljaa. */
-  // [Runebergin numero, lyhenne (sisällyksen; avain on sama pienin kirjaimin ilman pisteitä), nimi vuoden 1938 laitoksessa]
-  const RB_UT = [['40', 'Mt', 'Evankeliumi Matteuksen mukaan'], ['41', 'Mk', 'Evankeliumi Markuksen mukaan'],
-    ['42', 'Lk', 'Evankeliumi Luukkaan mukaan'], ['43', 'Jh', 'Evankeliumi Johanneksen mukaan'], ['44', 'Ap.t.', 'Apostolien teot'],
-    ['45', 'Rm', 'Paavalin kirje roomalaisille'], ['46', '1Kr', 'Paavalin ensimmäinen kirje korinttolaisille'],
-    ['47', '2Kr', 'Paavalin toinen kirje korinttolaisille'], ['48', 'Gl', 'Paavalin kirje galatalaisille'],
-    ['49', 'Ef', 'Paavalin kirje efesolaisille'], ['50', 'Fl', 'Paavalin kirje filippiläisille'],
-    ['51', 'Kl', 'Paavalin kirje kolossalaisille'], ['52', '1Ts', 'Paavalin ensimmäinen kirje tessalonikalaisille'],
-    ['53', '2Ts', 'Paavalin toinen kirje tessalonikalaisille'], ['54', '1Tm', 'Paavalin ensimmäinen kirje Timoteukselle'],
-    ['55', '2Tm', 'Paavalin toinen kirje Timoteukselle'], ['56', 'Tt', 'Paavalin kirje Tiitukselle'],
-    ['57', 'Flm', 'Paavalin kirje Filemonille'], ['58', 'Hb', 'Kirje hebrealaisille'], ['59', '1Pt', 'Pietarin ensimmäinen kirje'],
-    ['60', '2Pt', 'Pietarin toinen kirje'], ['61', '1Jh', 'Johanneksen ensimmäinen kirje'], ['62', '2Jh', 'Johanneksen toinen kirje'],
-    ['63', '3Jh', 'Johanneksen kolmas kirje'], ['64', 'Jk', 'Jaakobin kirje'], ['65', 'Jd', 'Juudaan kirje'],
-    ['66', 'Ilm', 'Johanneksen ilmestys']];
+  // [Runebergin numero, lyhenne (sisällyksen; avain on sama pienin kirjaimin ilman pisteitä), nimi vuoden 1938 laitoksessa,
+  // kirkkoraamatun lyhenne (Luuk., 1. Kor.; ikkunan kirjanapit ja usean kirjan otsikko, käyttäjän päätös)]
+  const RB_UT = [['40', 'Mt', 'Evankeliumi Matteuksen mukaan', 'Matt.'], ['41', 'Mk', 'Evankeliumi Markuksen mukaan', 'Mark.'],
+    ['42', 'Lk', 'Evankeliumi Luukkaan mukaan', 'Luuk.'], ['43', 'Jh', 'Evankeliumi Johanneksen mukaan', 'Joh.'], ['44', 'Ap.t.', 'Apostolien teot', 'Ap. t.'],
+    ['45', 'Rm', 'Paavalin kirje roomalaisille', 'Room.'], ['46', '1Kr', 'Paavalin ensimmäinen kirje korinttolaisille', '1. Kor.'],
+    ['47', '2Kr', 'Paavalin toinen kirje korinttolaisille', '2. Kor.'], ['48', 'Gl', 'Paavalin kirje galatalaisille', 'Gal.'],
+    ['49', 'Ef', 'Paavalin kirje efesolaisille', 'Ef.'], ['50', 'Fl', 'Paavalin kirje filippiläisille', 'Fil.'],
+    ['51', 'Kl', 'Paavalin kirje kolossalaisille', 'Kol.'], ['52', '1Ts', 'Paavalin ensimmäinen kirje tessalonikalaisille', '1. Tess.'],
+    ['53', '2Ts', 'Paavalin toinen kirje tessalonikalaisille', '2. Tess.'], ['54', '1Tm', 'Paavalin ensimmäinen kirje Timoteukselle', '1. Tim.'],
+    ['55', '2Tm', 'Paavalin toinen kirje Timoteukselle', '2. Tim.'], ['56', 'Tt', 'Paavalin kirje Tiitukselle', 'Tit.'],
+    ['57', 'Flm', 'Paavalin kirje Filemonille', 'Filem.'], ['58', 'Hb', 'Kirje hebrealaisille', 'Hepr.'], ['59', '1Pt', 'Pietarin ensimmäinen kirje', '1. Piet.'],
+    ['60', '2Pt', 'Pietarin toinen kirje', '2. Piet.'], ['61', '1Jh', 'Johanneksen ensimmäinen kirje', '1. Joh.'], ['62', '2Jh', 'Johanneksen toinen kirje', '2. Joh.'],
+    ['63', '3Jh', 'Johanneksen kolmas kirje', '3. Joh.'], ['64', 'Jk', 'Jaakobin kirje', 'Jaak.'], ['65', 'Jd', 'Juudaan kirje', 'Juud.'],
+    ['66', 'Ilm', 'Johanneksen ilmestys', 'Ilm.']];
   const rbUtAvain = k => k[1].toLowerCase().replace(/\./g, '');
   // Ryhmät: [avain (#-osa; Apostolien teot ja Ilmestyskirja ovat kirjan avaimia), nimi ikkunassa, leikkeen otsikko, ensimmäinen ja
   // viimeinen kirja].
@@ -3810,7 +3811,7 @@
     const ryhma = RB_UT_RYHMAT.find(r => { const k = rbUtRyhma(r); return k.length === valitut.length && k.every(n => valitut.includes(n)); });
     const yksi = !monta && RB_UT.find(k => k[0] === valitut[0]);
     const koko = ryhma && ryhma[0] === 'ut';
-    const otsikkoTeksti = yksi ? yksi[2] : ryhma ? ryhma[2] : 'Uusi testamentti: ' + valitut.map(n => RB_UT.find(k => k[0] === n)[1]).join(', ');
+    const otsikkoTeksti = yksi ? yksi[2] : ryhma ? ryhma[2] : 'Uusi testamentti: ' + valitut.map(n => RB_UT.find(k => k[0] === n)[3]).join(', ');
     const risu = koko ? '' : '#' + (yksi ? rbUtAvain(yksi) : ryhma ? ryhma[0] : valitut.map(n => rbUtAvain(RB_UT.find(k => k[0] === n))).join(','));
     return { ...perus, html: el.innerHTML, otsikko: otsikkoTeksti, teos: koko ? 'Raamattu' : 'Raamattu / Uusi testamentti', julkaistu: '1938',
       lahde: location.origin + '/raamattu/' + risu, maar: [],
@@ -3829,9 +3830,9 @@
     else if (lukuNyt) luku = true;
     else valitut = nyt ? [kirjaNyt] : kaikki;
     // Ikkunan valitsimet: kirjat lyhenteinä, ryhmät (luvun sivulla myös tämä luku ja tämä kirja) ja tehty valinta.
-    const ps = (v, erikseen) => ({ kirjat: kaikki, nimet: Object.fromEntries(RB_UT.map(k => [k[0], k[1]])),
+    const ps = (v, erikseen) => ({ kirjat: kaikki, nimet: Object.fromEntries(RB_UT.map(k => [k[0], k[3]])),
       kuvaukset: Object.fromEntries(RB_UT.map(k => [k[0], k[2]])),
-      ryhmat: [...(lukuNyt ? [{ avain: 'luku', nimi: 'tämä luku (' + nyt[1] + ' ' + lukuNyt + ')', kirjat: [] }] : []),
+      ryhmat: [...(lukuNyt ? [{ avain: 'luku', nimi: 'tämä luku (' + nyt[3] + ' ' + lukuNyt + ')', kirjat: [] }] : []),
         ...(nyt ? [{ avain: 'kirja', nimi: 'tämä kirja (' + nyt[2] + ')', kirjat: [kirjaNyt] }] : []),
         ...RB_UT_RYHMAT.map(r => ({ avain: r[0], nimi: r[1], kirjat: rbUtRyhma(r) }))],
       valitut: v, luku: !v.length, erikseen: !!erikseen, kieli: '', kaannos: false, kielet: 'alku' });
@@ -7510,6 +7511,9 @@
   // Kirjan indeksi nimestä (sarake 1 tai 2) ilman välilyöntejä, pisteitä ja kirjainkokoa; ei osumaa → -1.
   const utNorm = s => String(s || '').toLowerCase().replace(/[\s.]+/g, '');
   const utKirja = (nimi, sarake) => UT_KIRJAT.findIndex(k => utNorm(k[sarake]) === utNorm(nimi));
+  // Raamatun 1933/38 otsikko kuten Runebergin Raamatussa (rbRaamattu()): vuoden 1938 kirjan nimi ja luku (Evankeliumi Luukkaan
+  // mukaan, luku 11), kirja RB_UT:n kirkkoraamatun lyhenteestä, joka on sama kuin uskonkirjat.netin (UT_KIRJAT[i][2]).
+  const utSuomi = (i, luku) => { const k = UT_KIRJAT[i] && RB_UT.find(x => x[3] === UT_KIRJAT[i][2]); return k && /^\d+$/.test(luku) ? k[2] + ', luku ' + luku : ''; };
   const utOtsikko = (i, luku) => UT_KIRJAT[i] && /^\d+$/.test(luku) ? UT_KIRJAT[i][0] + (/ [ΑΒΓ]$/.test(UT_KIRJAT[i][0]) ? ', ' : ' ') + psKirja(luku, 'kreikka') : '';
   /* Uuden testamentin tekstit (laparola, uskonkirjat; käyttäjän päätös): samat neljä tekstiä samalla valinnalla kummallakin
      sivustolla, kukin parhaasta lähteestään. SBL (kappalejako, tekstivariantit) ja bysanttilainen teksti aksentein laparolasta,
@@ -7725,7 +7729,7 @@
     el.normalize();
     const nimet = [teksti, lomitus].filter(Boolean).map(utTieto), lahde = t => t.lp ? 'lp' : 'uk';
     // Kreikkalaisen tekstin otsikko kreikaksi (UT_KIRJAT), suomennoksen uskonkirjat.netin luvun nimellä (Luukas 11).
-    const otsikko = (nimet[0].suomi ? A.nimi : utOtsikko(ut.i, ut.luku)) || ut.nimi;
+    const otsikko = (nimet[0].suomi ? utSuomi(ut.i, ut.luku) || A.nimi : utOtsikko(ut.i, ut.luku)) || ut.nimi;
     // Pysyvä osoite sivustoittain: laparolassa variantit ja bysanttilainen, uskonkirjat.netissä käännökset sen teksteistä.
     const osoiteOf = x => x === 'lp' ? ut.lp.pohja && ut.lp.pohja + (maar.length ? '&varianti=s' : '') + (nimet.some(t => t.avain === 'byz') ? '&biz=s' : '')
       : ut.uk.pohja && ut.uk.pohja + nimet.filter(t => t.uk).map((t, j) => '&mod' + (j + 1) + '=' + t.uk).join('');

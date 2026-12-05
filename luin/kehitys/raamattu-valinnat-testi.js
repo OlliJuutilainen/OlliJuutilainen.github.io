@@ -96,21 +96,22 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
     nakyy: !document.querySelector('#ps').hidden, kieletNakyy: !document.querySelector('#ps-kielet').hidden,
     laajuusNakyy: !document.querySelector('#ps-laajuus').hidden,
     ryhmat: [...document.querySelectorAll('#ps-ryhmat label')].map(l => l.textContent.trim() + (l.querySelector('input').checked ? '*' : '')).join(' | '),
-    kirjat: [...document.querySelectorAll('#ps-kirjat button')].map(b => b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' '),
+    kirjat: [...document.querySelectorAll('#ps-kirjat button')].map(b => b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' | '),
     nimi: (document.querySelector('#ps-kirjat button[data-n="42"]') || {}).ariaLabel || '',
     huomio: document.querySelector('#ps-huomio').textContent, poimi: !document.querySelector('#lukimeen').disabled, tila: document.querySelector('#tila').textContent }));
   const ryhma = async a => { await ikkuna.click(`input[name="ryhma"][value="${a}"]`); await valmis(); };
   const kirja = async n => { await ikkuna.click(`#ps-kirjat button:text-is("${n}")`); };
   const h2 = md => (md.match(/^## .*/gm) || []).map(x => x.slice(3));
   const h3 = md => (md.match(/^### .*/gm) || []).map(x => x.slice(4));
-  const KAIKKI = 'Mt Mk Lk Jh Ap.t. Rm 1Kr 2Kr Gl Ef Fl Kl 1Ts 2Ts 1Tm 2Tm Tt Flm Hb 1Pt 2Pt 1Jh 2Jh 3Jh Jk Jd Ilm';
-  const painettu = lista => KAIKKI.split(' ').map(k => k + (lista.includes(k) ? '*' : '')).join(' ');
+  // Kirjanapit kirkkoraamatun lyhentein (leike.js RB_UT).
+  const KAIKKI = 'Matt.|Mark.|Luuk.|Joh.|Ap. t.|Room.|1. Kor.|2. Kor.|Gal.|Ef.|Fil.|Kol.|1. Tess.|2. Tess.|1. Tim.|2. Tim.|Tit.|Filem.|Hepr.|1. Piet.|2. Piet.|1. Joh.|2. Joh.|3. Joh.|Jaak.|Juud.|Ilm.';
+  const painettu = lista => KAIKKI.split('|').map(k => k + (lista.includes(k) ? '*' : '')).join(' | ');
 
   // 1. Etusivu: koko Uusi testamentti, kaikki kirjat ja ryhmä koko Uusi testamentti valittuina.
   await avaa(RB);
   let t = await tila();
   tulos('etusivu: ryhmät näkyvät, koko UT valittuna', t.ryhmat === 'evankeliumit | Apostolien teot | kaikki kirjeet | Paavalin kirjeet | muut kirjeet | Ilmestyskirja | koko Uusi testamentti*', t.ryhmat);
-  tulos('etusivu: kirjat lyhenteinä, kaikki valittuina, ei kielivalintaa', t.kirjat === painettu(KAIKKI) + ' kaikki*' && t.nakyy && !t.kieletNakyy && t.nimi === 'Evankeliumi Luukkaan mukaan', t.kirjat + ' / ' + t.nimi);
+  tulos('etusivu: kirjat lyhenteinä, kaikki valittuina, ei kielivalintaa', t.kirjat === painettu(KAIKKI.split('|')) + ' | kaikki*' && t.nakyy && !t.kieletNakyy && t.nimi === 'Evankeliumi Luukkaan mukaan', t.kirjat + ' / ' + t.nimi);
   const v0 = vertailu(RB);
   tulos('etusivu: sama leike kuin pesukoneen', v0 && ilmanPaivaa(t.md) === ilmanPaivaa(v0), t.otsikko + ', ' + t.sanoja + ' sanaa');
   tulos('etusivu: 27 kirjaa, 256 lukuotsikkoa (yksilukuisissa ei), otsikko Uusi testamentti', t.otsikko === 'Uusi testamentti' && h2(t.md).length === 27 && h3(t.md).length === 256 &&
@@ -124,7 +125,7 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   const ve = vertailu(RB + '#evankeliumit');
   tulos('evankeliumit: neljä kirjaa, sama kuin osoitteen #evankeliumit', t.otsikko === 'Evankeliumit' && h2(t.md).join(' | ') === 'Evankeliumi Matteuksen mukaan | Evankeliumi Markuksen mukaan | Evankeliumi Luukkaan mukaan | Evankeliumi Johanneksen mukaan' &&
     lahde(t.md) === RB + '#evankeliumit' && ve && ilmanPaivaa(t.md) === ilmanPaivaa(ve), t.otsikko + ' / ' + lahde(t.md));
-  tulos('evankeliumit: ryhmä ja kirjanapit', /^evankeliumit\* \| Apostolien teot \|/.test(t.ryhmat) && t.kirjat === painettu(['Mt', 'Mk', 'Lk', 'Jh']) + ' kaikki' && t.laajuusNakyy, t.ryhmat + ' / ' + t.kirjat);
+  tulos('evankeliumit: ryhmä ja kirjanapit', /^evankeliumit\* \| Apostolien teot \|/.test(t.ryhmat) && t.kirjat === painettu(['Matt.', 'Mark.', 'Luuk.', 'Joh.']) + ' | kaikki' && t.laajuusNakyy, t.ryhmat + ' / ' + t.kirjat);
   await ryhma('paavalin-kirjeet');
   t = await tila();
   tulos('Paavalin kirjeet: 13 kirjettä, Heprealaiskirje ei', t.otsikko === 'Paavalin kirjeet' && h2(t.md).length === 13 && h2(t.md)[12] === 'Paavalin kirje Filemonille' && !h2(t.md).includes('Kirje hebrealaisille') &&
@@ -142,13 +143,13 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
     !t.laajuusNakyy, t.otsikko + ': ' + h2(t.md).length + ' / ' + lahde(t.md));
   // Kirjanapeista oma valinta: ryhmä ei ole valittuna, otsikko lyhentein.
   await ryhma('paavalin-kirjeet');
-  await kirja('Rm'); await kirja('Gl'); await valmis();
+  await kirja('Room.'); await kirja('Gal.'); await valmis();
   t = await tila();
-  tulos('oma valinta kirjanapeista: ei ryhmää, otsikko lyhentein', !/\*/.test(t.ryhmat) && t.otsikko === 'Uusi testamentti: 1Kr, 2Kr, Ef, Fl, Kl, 1Ts, 2Ts, 1Tm, 2Tm, Tt, Flm' &&
+  tulos('oma valinta kirjanapeista: ei ryhmää, otsikko lyhentein', !/\*/.test(t.ryhmat) && t.otsikko === 'Uusi testamentti: 1. Kor., 2. Kor., Ef., Fil., Kol., 1. Tess., 2. Tess., 1. Tim., 2. Tim., Tit., Filem.' &&
     lahde(t.md) === RB + '#1kr,2kr,ef,fl,kl,1ts,2ts,1tm,2tm,tt,flm', t.otsikko + ' / ' + lahde(t.md));
   await ryhma('ut');
   t = await tila();
-  tulos('koko Uusi testamentti takaisin: sama kuin etusivu', v0 && ilmanPaivaa(t.md) === ilmanPaivaa(v0) && t.kirjat === painettu(KAIKKI) + ' kaikki*');
+  tulos('koko Uusi testamentti takaisin: sama kuin etusivu', v0 && ilmanPaivaa(t.md) === ilmanPaivaa(v0) && t.kirjat === painettu(KAIKKI.split('|')) + ' | kaikki*');
   const eri = new Set(haut);
   tulos('etusivulla jokainen luku haetaan kerran', haut.length === 260 && eri.size === 260, haut.length + ' hakua, ' + eri.size + ' eri');
 
@@ -178,8 +179,8 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   haut.length = 0;
   await avaa(RB + '42_1.html');
   t = await tila();
-  tulos('luvun sivu: tämä luku ja tämä kirja ryhminä, tämä luku valittuna', /^tämä luku \(Lk 1\)\* \| tämä kirja \(Evankeliumi Luukkaan mukaan\) \| evankeliumit \|/.test(t.ryhmat) &&
-    t.kirjat === KAIKKI + ' kaikki' && !t.laajuusNakyy, t.ryhmat.split(' | ').slice(0, 3).join(' | ') + ' / ' + t.kirjat.slice(0, 20));
+  tulos('luvun sivu: tämä luku ja tämä kirja ryhminä, tämä luku valittuna', /^tämä luku \(Luuk\. 1\)\* \| tämä kirja \(Evankeliumi Luukkaan mukaan\) \| evankeliumit \|/.test(t.ryhmat) &&
+    t.kirjat === painettu([]) + ' | kaikki' && !t.laajuusNakyy, t.ryhmat.split(' | ').slice(0, 3).join(' | ') + ' / ' + t.kirjat.slice(0, 20));
   const vluku = vertailu(RB + '42_1.html');
   tulos('luvun sivu: luku, sama kuin pesukoneen', t.otsikko === 'Evankeliumi Luukkaan mukaan, luku 1' && vluku && ilmanPaivaa(t.md) === ilmanPaivaa(vluku) && lahde(t.md) === RB + '42_1.html' &&
     /^1\. {2}Koska monet/m.test(t.md) && /^80\. {2}/m.test(t.md), t.otsikko + ', ' + t.sanoja + ' sanaa');
@@ -187,13 +188,13 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   await ryhma('kirja');
   t = await tila();
   tulos('tämä kirja: Luukas kokonaan, sama kuin osoitteen #lk', t.otsikko === 'Evankeliumi Luukkaan mukaan' && h2(t.md).length === 24 && vl && ilmanPaivaa(t.md) === ilmanPaivaa(vl) &&
-    /^tämä luku \(Lk 1\) \| tämä kirja \(Evankeliumi Luukkaan mukaan\)\* \|/.test(t.ryhmat) && t.kirjat === painettu(['Lk']) + ' kaikki', t.otsikko + ': ' + h2(t.md).length);
+    /^tämä luku \(Luuk\. 1\) \| tämä kirja \(Evankeliumi Luukkaan mukaan\)\* \|/.test(t.ryhmat) && t.kirjat === painettu(['Luuk.']) + ' | kaikki', t.otsikko + ': ' + h2(t.md).length);
   await ryhma('luku');
   t = await tila();
-  tulos('takaisin tämä luku', t.otsikko === 'Evankeliumi Luukkaan mukaan, luku 1' && ilmanPaivaa(t.md) === ilmanPaivaa(vluku) && t.kirjat === KAIKKI + ' kaikki');
-  await kirja('Mk'); await valmis();
+  tulos('takaisin tämä luku', t.otsikko === 'Evankeliumi Luukkaan mukaan, luku 1' && ilmanPaivaa(t.md) === ilmanPaivaa(vluku) && t.kirjat === painettu([]) + ' | kaikki');
+  await kirja('Mark.'); await valmis();
   t = await tila();
-  tulos('kirjanappi tämä luku -valinnasta: vain napautettu kirja', t.otsikko === 'Evankeliumi Markuksen mukaan' && t.kirjat === painettu(['Mk']) + ' kaikki' && !/\*/.test(t.ryhmat.split(' | ').slice(0, 2).join()), t.otsikko + ' / ' + t.kirjat.slice(0, 20));
+  tulos('kirjanappi tämä luku -valinnasta: vain napautettu kirja', t.otsikko === 'Evankeliumi Markuksen mukaan' && t.kirjat === painettu(['Mark.']) + ' | kaikki' && !/\*/.test(t.ryhmat.split(' | ').slice(0, 2).join()), t.otsikko + ' / ' + t.kirjat.slice(0, 20));
   const lk = haut.filter(u => /\/42_\d+\.html$/.test(u));
   tulos('luvun sivulla Luukkaan luvut haetaan kerran', lk.length === new Set(lk).size && new Set(lk).size === 24, lk.length + ' hakua');
 
@@ -205,7 +206,7 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   // Matteuksen luvun osoite on sisällyksessä nollalla täytetty (40_01.html).
   await avaa(RB + '40_01.html');
   t = await tila();
-  tulos('Matteuksen 1. luku (40_01.html)', t.otsikko === 'Evankeliumi Matteuksen mukaan, luku 1' && /^tämä luku \(Mt 1\)\*/.test(t.ryhmat), t.otsikko);
+  tulos('Matteuksen 1. luku (40_01.html)', t.otsikko === 'Evankeliumi Matteuksen mukaan, luku 1' && /^tämä luku \(Matt\. 1\)\*/.test(t.ryhmat), t.otsikko);
 
   tulos('ei sivuvirheitä', !virheet.length, virheet.join(' | '));
   await ctx.close(); palvelin.close();

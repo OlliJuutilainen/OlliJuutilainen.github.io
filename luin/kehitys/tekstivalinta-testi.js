@@ -232,7 +232,7 @@ const ilmanViitteita = md => runko(md).map(k => k.replace(/\[\^[^\]]+\]/g, '')).
   await valitse('tv-teksti', 'fi');
   t = await tila();
   tulos('Raamattu 1933/38 tekstiksi: suomennos haettu, molemmat uskonkirjat.netistä, suomenkielinen otsikko, ei variantteja', haut.length === 2 && haut[1].u === M16_FI && !haut[1].evaste &&
-    t.otsikko === 'Markus 16' && kentta(t.md, 'sivusto') === 'Raamattu.uskonkirjat.net' && kentta(t.md, 'lähde') === M16_FI + '&mod2=TR' && !kentta(t.md, 'rinnakkaisteksti') &&
+    t.otsikko === 'Evankeliumi Markuksen mukaan, luku 16' && kentta(t.md, 'sivusto') === 'Raamattu.uskonkirjat.net' && kentta(t.md, 'lähde') === M16_FI + '&mod2=TR' && !kentta(t.md, 'rinnakkaisteksti') &&
     t.variantit === '' && lainauksia(t.md) === 20 && kentta(t.md, 'oikeudet') === 'Raamattu 1933/38: vapaassa käytössä; Textus Receptus: vapaassa käytössä',
     haut.map(h => h.u.replace(UK, '')).join(', ') + ' / ' + t.otsikko + ' / ' + kentta(t.md, 'lähde').replace(UK, '') + ' / ' + kentta(t.md, 'oikeudet'));
 
@@ -244,8 +244,8 @@ const ilmanViitteita = md => runko(md).map(k => k.replace(/\[\^[^\]]+\]/g, '')).
   tulos('uskonkirjat: samat neljä tekstiä, sivun valinta', t.tekstit === 'SBL | bysanttilainen | Textus Receptus | Raamattu 1933/38*' &&
     t.rinnalla === 'ei rinnakkaista | SBL | bysanttilainen | Textus Receptus*' && t.variantit === '', t.tekstit + ' / ' + t.rinnalla);
   const vL11 = vertailu(L11);
-  tulos('uskonkirjat: oletus sama kuin pesukoneen leike, ei hakuja, suomennoksen otsikko sivuston', vL11 && ilmanPaivaa(t.md) === ilmanPaivaa(vL11) && haut.length === 0 && lainauksia(t.md) === 54 &&
-    t.otsikko === 'Luukas 11', t.otsikko + ', ' + jakeet(t.md) + ' jaetta, ' + lainauksia(t.md) + ' lainausta');
+  tulos('uskonkirjat: oletus sama kuin pesukoneen leike, ei hakuja, suomennoksen otsikko kirkkoraamatun', vL11 && ilmanPaivaa(t.md) === ilmanPaivaa(vL11) && haut.length === 0 && lainauksia(t.md) === 54 &&
+    t.otsikko === 'Evankeliumi Luukkaan mukaan, luku 11', t.otsikko + ', ' + jakeet(t.md) + ' jaetta, ' + lainauksia(t.md) + ' lainausta');
   await valitse('tv-teksti', 'tr');
   t = await tila();
   tulos('Textus Receptus tekstiksi: suomi rinnalle, sivulta ilman hakua, otsikko kreikaksi', /Raamattu 1933\/38\*/.test(t.rinnalla) && kentta(t.md, 'teos') === 'Textus Receptus ja Raamattu 1933/38' &&
