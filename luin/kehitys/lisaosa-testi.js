@@ -583,6 +583,9 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
 
   const wf = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'luin-worker-')), 'index.mjs');
   fs.writeFileSync(wf, fs.readFileSync(path.join(JUURI, 'worker/src/index.js')));
+  // index.js tuo vahdin (./vahti.js); package.json tekee siitäkin ES-moduulin.
+  fs.copyFileSync(path.join(JUURI, 'worker/src/vahti.js'), path.join(path.dirname(wf), 'vahti.js'));
+  fs.writeFileSync(path.join(path.dirname(wf), 'package.json'), '{"type":"module"}');
   const worker = (await import(wf)).default, KV = new Map();
   const env = { ALLOWED_ORIGINS: PAIKALLINEN.replace(/\/$/, ''), LOCATIONS: {
     async put(k, v, o) { KV.set(k, { v: String(v), meta: o && o.metadata }); }, async get(k) { return KV.has(k) ? KV.get(k).v : null; },
