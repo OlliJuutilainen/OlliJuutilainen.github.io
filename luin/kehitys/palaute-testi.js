@@ -16,6 +16,9 @@ function tulos(nimi, ok, tieto) { if (!ok) virheita++; console.log((ok ? 'OK   '
 (async () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'luin-worker-')), 'index.mjs');
   fs.writeFileSync(f, fs.readFileSync(path.join(JUURI, 'worker/src/index.js')));
+  // index.js tuo vahdin (./vahti.js); package.json tekee siitäkin ES-moduulin.
+  fs.copyFileSync(path.join(JUURI, 'worker/src/vahti.js'), path.join(path.dirname(f), 'vahti.js'));
+  fs.writeFileSync(path.join(path.dirname(f), 'package.json'), '{"type":"module"}');
   const worker = (await import(f)).default;
   const m = new Map();
   const KV = { async put(k, v, o) { m.set(k, { v: String(v), meta: o && o.metadata }); }, async get(k) { return m.has(k) ? m.get(k).v : null; },

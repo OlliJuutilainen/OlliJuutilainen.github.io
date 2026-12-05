@@ -44,10 +44,38 @@
     font-weight: 380 700; font-style: normal; font-display: swap; unicode-range: U+1F00-1FFF; }
   @font-face { font-family: Literata; src: url(fontit/literata-kreikka-laaja-kursiivi.woff2) format("woff2");
     font-weight: 380 700; font-style: italic; font-display: swap; unicode-range: U+1F00-1FFF; }
+  /* Latinan laajennus (liettua, tšekki, makronit, IAST, vietnam) ja kyrillinen samasta Literata 3.103:sta kuin kreikka,
+     ladataan vain niitä näytettäessä. IPA:n merkit, joita Literatassa ei ole, ovat Charis SIL 6.200:n osajoukko omana
+     perheenään LuinIPA heti Literatan jälkeen kirjasinpinossa (lisenssi fontit/OFL-LuinIPA.txt): se piirtää myös rypään,
+     jonka diakriittiä Literatassa ei ole (n̩, d̪), ja latautuu vasta silloin. Säännöt ja tiedostot: luin/kehitys/kirjasimet.py. */
+  @font-face { font-family: Literata; src: url(fontit/literata-latina.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kyrilli.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-latina-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kyrilli-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa.woff2) format("woff2");
+    font-weight: 380 549; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-kursiivi.woff2) format("woff2");
+    font-weight: 380 549; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-lihava.woff2) format("woff2");
+    font-weight: 550 700; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-lihava-kursiivi.woff2) format("woff2");
+    font-weight: 550 700; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
   :root {
     --paperi: #faf5ea; --muste: #231c14; --harmaa: #67553f; --viiva: #cbb99c;
     --ruoste: #8c5426; --okra: #b07a16; --huomio: #74624a;
-    --antiikva: Literata, Georgia, "Noto Serif", "Droid Serif", serif;
+    --antiikva: Literata, LuinIPA, Georgia, "Noto Serif", "Droid Serif", serif;
   }
   :root[data-teema="tumma"] {
     --paperi: #120e0b; --muste: #ebdfca; --harmaa: #b09b7e; --viiva: #4b3e2f;

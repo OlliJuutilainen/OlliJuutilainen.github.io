@@ -562,12 +562,15 @@
   // sisällössä ei ole välilyöntejä eikä muuta HTML:ää kuin linkki tai kursiivi (*n*); linkki leikkeen omaan sivuun (#fn1) jää pelkäksi tekstiksi.
   // Reunojen välilyönnit eivät estä muuntoa (SEP: 7</a>] </sup>); välilyönti jää merkin ulkopuolelle, jos sen perässä ei
   // ole välilyöntiä. Sisällön omat hakasulut suojataan, koska ^[ aloittaa iA Writerissä alaviitteen (SEP: [7]).
+  // Merkinnän luokka ei estä muuntoa (Cambridge: <sup class="sup">*</sup>), ja kapiteeli on tekstiä kuten taulukossa
+  // (Glossa: V<sup><span class="small-caps">hi</span></sup>).
   function siivoaRivi(l, oma, tehty) {
     l = l.replace(/(^|[^\\!])\[\](\([^)\s]*\)|\[[^\]\s]*\])/g, function (k, a) { tehty.tyhja++; return a; });
-    return l.replace(/<(sup|sub)>(.*?)<\/\1>/gi, function (k, t, s, kohta, koko) {
+    return l.replace(/<(sup|sub)(?:\s[^>]*)?>(.*?)<\/\1>/gi, function (k, t, s, kohta, koko) {
       var ennen = /^\s*/.exec(s)[0], jalkeen = /\s*$/.exec(s)[0];
       // Kaavan kursiivi muuttuja yläindeksissä *n*:ksi (β<sup><em>n</em></sup> → β^*n*^; muuten raaka HTML näkyisi lukimessa).
-      s = s.trim().replace(/[\[\]]/g, '\\$&').replace(/<a\s+href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, function (k2, u, x) {
+      s = s.trim().replace(/<span\s+class="(?:sc|smallcaps|small-caps)"\s*>([^<]*)<\/span>/gi, '$1')
+        .replace(/[\[\]]/g, '\\$&').replace(/<a\s+href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, function (k2, u, x) {
         return oma && u.split('#')[0].replace(/\/$/, '') === oma ? x : '[' + x + '](' + u + ')';
       }).replace(/<(em|i)>([^<\s*_]+)<\/\1>/gi, '*$2*');
       if (!s || /[<\s]/.test(s)) return k;

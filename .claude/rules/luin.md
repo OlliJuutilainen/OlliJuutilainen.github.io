@@ -779,7 +779,12 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Ohjelman kuoressa ei ole kreikkaa (käyttäjän päätös; marginaali on *mikro, meso, makro*), paitsi sanaselityksessä
   (käyttäjän päätös: lingua francat vuodelta 0 ja 2026): merkkien lambda ja linssi-epsilon sekä otsikot ΛΟΓΟΣ ja ΕΤΥΜΟΝ.
   Kreikka tulee erillisistä osajoukoista `literata-kreikka*.woff2` (U+0370–03FF) ja
-  `literata-kreikka-laaja*.woff2` (polytoninen U+1F00–1FFF), koska päätiedostoissa ei ole kreikkaa.
+  `literata-kreikka-laaja*.woff2` (polytoninen U+1F00–1FFF), koska päätiedostoissa ei ole kreikkaa. Samoin latinan laajennus
+  (`literata-latina*`) ja kyrillinen (`literata-kyrilli*`) Literata-perheen unicode-range-sääntöinä. IPA:n merkit, joita Literatassa
+  ei ole, ovat Charis SIL:n osajoukko **omana perheenään `LuinIPA`** heti Literatan jälkeen `--antiikva`ssa, ei Literata-perheen sääntö:
+  selain piirtää rypään (n̩, d̪) yhdellä kirjasimella, ja perheen säännön unicode-rangeen olisi pitänyt ottaa perusmerkit, jolloin
+  tiedosto latautuisi jokaiselle sivulle. OFL:n varattu nimi ei saa jäädä (siksi *Luin IPA*). Säännöt, tiedostot ja nimeäminen:
+  `luin/kehitys/kirjasimet.py`; kun muutat niitä, kopioi säännöt kaikille sivuille, joilla on kreikan säännöt.
 - **Suljettu lukuympäristö ilman häiriötekijöitä**: verkkolinkit ovat oletuksena pois (`aset.verkkolinkit`), myös
   kirjallisuusluettelon DOI-linkit. Kuvat näkyvät linkkeinä, koska lukija ei hae mitään kolmannelta osapuolelta.
 - **Sanat ovat käyttäjän**: *kirjaus* (alleviivaukseen liitetty muistiinpano; käyttöliittymässä aina tämä sana),

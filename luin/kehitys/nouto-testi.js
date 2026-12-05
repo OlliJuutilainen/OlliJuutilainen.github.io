@@ -61,6 +61,9 @@ globalThis.fetch = async (u, o) => {
 (async () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'luin-worker-')), 'index.mjs');
   fs.writeFileSync(f, fs.readFileSync(path.join(JUURI, 'worker/src/index.js')));
+  // index.js tuo vahdin (./vahti.js); package.json tekee siitäkin ES-moduulin.
+  fs.copyFileSync(path.join(JUURI, 'worker/src/vahti.js'), path.join(path.dirname(f), 'vahti.js'));
+  fs.writeFileSync(path.join(path.dirname(f), 'package.json'), '{"type":"module"}');
   const worker = (await import(f)).default;
   const ALKU = 'https://ollijuutilainen.github.io';
   const kutsu = (u, o = {}) => worker.fetch(new Request(API + 'nouto', { method: o.method || 'POST', body: o.method === 'GET' ? undefined : u,
