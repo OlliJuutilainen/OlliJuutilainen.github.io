@@ -3093,7 +3093,9 @@
     ['celt.ucc.ie', ['historia', 'kirjallisuus']],
     ['rousseauonline.ch', ['filosofia', 'yhteiskunta']],
     ['hamann-ausgabe.de', ['filosofia', 'uskonto']],
-    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']]
+    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']],
+    ['jewishencyclopedia.com', ['uskonto', 'historia']],
+    ['franciscanos.org', ['uskonto', 'historia']]
   ].map(function (x) {
     return [new RegExp('(^|\\.)(' + x[0].split(' ').map(function (h) { return h.replace(/\./g, '\\.'); }).join('|') + ')$'), x[1]];
   });
