@@ -276,9 +276,15 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös), ja *Paavalin aidot kirjeet*
   (`#aidot-kirjeet`) ovat tutkijoiden yksimielisesti Paavalin itsensä kirjoittamina pitämät seitsemän (käyttäjän päätös). Rajaus ikkunan valinnoista
   (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
-  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
-  `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
-  (`--sarja pr` ennallaan).
+  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Jakeet ovat kappaleita numero yläindeksinä ja etukentässä `kohdat: yläindeksit`
+  (`rbJakeet()`), kuten uskonkirjat.netin Raamattu 1933/38 (sama teksti; `ukRunko()`): muuta yhdessä. Runebergin Raamattu ei ole
+  hakemistossa (käyttäjän päätös: sama teksti on uskonkirjat.netissä kirjoittain ja ryhmittäin; tusina-radan runeberg-keräin ohittaa
+  `raamattu/`). Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu` (`--sarja pr` ennallaan).
+  **Uskonkirjat.netin kirjat ja ryhmät** (`uskonkirjat()`, `ukKoonti()`): samat valitsimet ja #-avaimet kuin Runebergin Raamatussa
+  (`RB_UT`, `RB_UT_RYHMAT`, `rbUtRisu()`), joten luvun sivulta kootaan kirja, ryhmä tai koko UT luku kerrallaan (`UT_LUKUJA`, kuusi
+  kerrallaan `utLuku()`lla) ja rinnakkaisteksti kunkin luvun mukaan. Ilman valintaa ja #-osaa leike on luku kuten ennen. Hakemiston
+  merkinnät (tusina-radan keräin `uskonkirjat`: 27 kirjaa ja ryhmät, osoite ensimmäinen luku ja #-avain) käyttävät samoja avaimia:
+  muuta yhdessä.
   **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `utLuku()`, jota `laparola()` ja `uskonkirjat()` kutsuvat): molemmilla
   sivustoilla samat neljä tekstiä (`UT_TEKSTIT`), kukin parhaasta lähteestään (käyttäjän päätös): SBL kappaleineen ja
   tekstivariantteineen sekä aksentoitu bysanttilainen teksti laparolasta, Textus Receptus ja Raamattu 1933/38 uskonkirjat.netistä.
@@ -469,7 +475,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `hakemisto/julkaise.js`:n tuotteita, eivät käsin muokattavia: aja se uudelleen, kun hakemisto pestään tai listan nimiä muutetaan
   (otsake on sivuston nimi täsmälleen kuten listassa). Ei Faded Pagea eikä PROPYLÄENiä. Sivu lataa ytimen vasta ensimmäisellä
   otsikkohaulla ja Gutenbergin, pohjoismaiset ja oikeuskäytännön sen jälkeen yksi kerrallaan (`LISAT`; haku toimii jo niitä odottaessa); `robots.txt` kieltää kansion.
-  Merkinnän osoitteessa voi olla #-osa, jonka sovite lukee (Runebergin Raamatun kirjat ja ryhmät); nouto välittää sen leikkurille. Osumia voi olla
+  Merkinnän osoitteessa voi olla #-osa, jonka sovite lukee (Raamattu.uskonkirjat.netin kirjat ja ryhmät); nouto välittää sen leikkurille. Osumia voi olla
   kymmeniätuhansia: korien luvut lasketaan yhdellä läpikäynnillä (`laskeOtsikot()`) ja järjestys lokeroimalla, ei korikohtaisesti.
   Korit rajaavat osumia (merkinnän omat aihekorit ja kieli, muuten sivuston), ja korin luku on otsikkohaun aikana otsikko-osumien määrä.
   Osumat ovat sivustoittain (käyttäjän päätös): yksi rivi sivustoa kohden (nimi ja osumien määrä), napautus avaa ja sulkee. Haku-rivi
@@ -498,6 +504,15 @@ lisäosan tietosuojasivu jää muodolliseksi.
   harvennetut versaalit ilman alleviivausta, ei nappia; hajurako on välilyönnin `word-spacing` (`.lk-vali`), ei marginaali, jotta
   rivittynyt linkki ei sisenny. Latomon *Verkkosivulta*-kenttä (`hae()`, käyttäjän pyyntö) käyttää samaa noutoa (`leikkaaSivu()`), mutta
   leike jää tekstikenttään eikä mene suoraan lukimeen; virheestä syy, linkki sivulle ja kehotus poimia lisäosalla. Testi `nouto-testi.js`.
+  **Valintalaatikko** (käyttäjän päätös: aukeaa noudossa ja Verkkosivulta-kentässä kuten lisäosan ikkunassa; `luin/valinnat.js`,
+  `LuinValinnat`, `?v=` kuten nouto.js:n): kun leike palauttaa `ps`-, `tv`- tai `lajit`-tuloksen, Latomo piirtää samat valitsimet kuin
+  `ponnahdus.js` (logiikka on sen kopio: muuta yhdessä; muisti localStoragen `luin-valinnat`issa). Valinnat kulkevat nouto.js:lle
+  (`leikkaa(u, { valinnat })`), joka asettaa leikkurin muuttujat kuten ikkuna ja pitää sivun ja leikkurin muistin (`SIVUT`,
+  `__lukimeenMuisti`), joten muutos ei hae samaa uudelleen. Toisen sivuston sivut (`tv.haettavat`) haetaan välityspalvelimen kautta yksi
+  kerrallaan (`HAETUT`). Lukimen kehyksessä Latomo kertoo `{ valinnat: true }` ja korkeutensa (`{ korkeus }`), luin näyttää kehyksen
+  laatikkona (`.nouto-tausta`, `iframe.nouto-kehys`; kehystä ei siirretä toiseen elementtiin, koska se latautuisi uudelleen), *Lukimeen*
+  vie, *älä!*, Esc ja ulkopuolinen napautus (niellään) peruvat (`{ peru: true }`); aikaraja ei koske valitsemista. Valinnaton leike
+  menee suoraan kuten ennen. Testi `nouto-valinnat-testi.js`.
   Gutenbergin kirja haetaan PGLAF:n peilistä (`gutenberg.pglaf.org/cache/epub/<n>/`, nouto.js `peili()`; julkaise.js:n `PEILIT` vie sen
   palvelinlistaan), koska Gutenbergin ohje ohjaa automaattisen haun peileille; leikkurin lähteeksi jää kirjan sivu. Robottitarkistus
   (Anubis, Cloudflare, AWS WAF) tunnistetaan otsakkeista (worker, `challenge` 502) tai sivun omista merkeistä (nouto.js `TARKISTUKSET`;
@@ -541,7 +556,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   otsikon, sivun nimen ja nappinimen alussa (*Luin.*, *Pinoon*, *Latomon ohje*), napin tai kentän nimen lainauksessa
   (`span.ui`: *Postihuilu*, *Arvo*, *Merkinnät*) ja englanninkielisessä tekstissä. Ei koske koodin kommentteja eikä kehittäjän opasta.
 - **Perusmuoto on aina *luin*; sanaa *lukin* ei ole** (käyttäjän päätös): se ei ole taivutusten muunnelma vaan yksiselitteisesti
-  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*). *Luin–lukimen* on
+  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä luin näyttää*). *Luin–lukimen* on
   säännönmukainen kuten *soitin–soittimen*: perusmuoto heikossa asteessa. Koukku `.claude/hooks/ei-vaaraa-perusmuotoa.py` hylkää
   sanan Bash-, Edit- ja Write-kutsuista (tämä tiedosto on poikkeus); älä ohita sitä.
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,

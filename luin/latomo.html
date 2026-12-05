@@ -132,6 +132,13 @@
   .hae .otsake { margin-top: 0; }
   .hae button { flex: 0 0 auto; }
   .pinosta { margin: 30px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--viiva); }
+  .valinnat { margin: 12px 0 0; }
+  /* Valintaikkuna: lukimen kehyksessä avautuva noudon valintalaatikko (nouda()). Näkyvissä vain noudon osa. */
+  html.valintaikkuna body > *:not(main), html.valintaikkuna main > *:not(#nouto) { display: none !important; }
+  html.valintaikkuna main { padding: 16px 16px 14px; }
+  html.valintaikkuna #nouto { margin: 0; padding: 0; border: 0; }
+  html.valintaikkuna .valinnat .lv-osa:last-child { margin-bottom: 0; }
+  #nouto-napit { margin-top: 10px; }
   .pinosta .otsake { margin: 0 0 4px; }
   .pinosta-nimi { margin: 0; font-style: italic; font-size: 1.06rem; line-height: 1.35; overflow-wrap: anywhere; }
   textarea[readonly] { border-color: var(--viiva); color: var(--harmaa); }
@@ -307,6 +314,7 @@
     <label class="otsake" for="hae-osoite">Verkkosivulta</label>
     <div class="syote"><input id="hae-osoite" type="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://… (artikkelin osoite)"><button type="button" id="hae">Hae</button></div>
     <p class="pieni" id="hae-tila" aria-live="polite">Hakee ja leikkaa sivun kuten lisäosa. Toimii lukemiston otsikkohaun sivustoilla; muut sivut poimitaan lukimeen-lisäosalla.</p>
+    <div class="valinnat" id="hae-valinnat" hidden></div>
   </div>
   <!-- Pinosta (käyttäjän pyyntö 15.11.2026): Luinin pinovalikon Muuta metatietoja (#tiedot=<id>) ja Uusi laitos
        Latomossa (#laitos=<id>). Tekstit kirjoittaa pinoon(). -->
@@ -320,6 +328,11 @@
     <p class="otsake">Lukemistosta</p>
     <p class="pinosta-nimi" id="nouto-nimi"></p>
     <p class="pieni" id="nouto-tila" aria-live="polite"></p>
+    <div class="rivi" id="nouto-napit" hidden>
+      <button type="button" class="paa" id="nouto-vie">Lukimeen</button>
+      <button type="button" class="ala" id="nouto-peru">älä!</button>
+    </div>
+    <div class="valinnat" id="nouto-valinnat" hidden></div>
   </section>
   <h2 class="alaots" id="md-otsikko">Tai lisää teksti suoraan alla olevaan tekstikenttään</h2>
   <textarea id="md" aria-labelledby="md-otsikko" spellcheck="false" placeholder="# Otsikko&#10;&#10;*Alaotsikko*&#10;&#10;Tekijä&#10;&#10;## 1. Johdanto&#10;&#10;Tekstiä.[^Alaviite.]&#10;&#10;Pelkkä teksti käy myös: otsikon ja muut tiedot voi antaa alla."></textarea>
@@ -1839,22 +1852,38 @@
      #sarjaan kuten lisäosan Poimi lukimeen, ja teksti viedään lukimeen (vieLukimeen). Kehyksessä tulos kerrotaan lukimelle
      viestinä { luinNouto: { ok, syy, u } }; näkyvänä epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
   var noutoLadattu = null;
+  // nouto.js ja valintalaatikko (valinnat.js) ladataan vasta, kun sivua haetaan.
   function lataaNouto() {
-    if (window.LuinNouto) return Promise.resolve();
+    if (window.LuinNouto && window.LuinValinnat) return Promise.resolve();
     if (noutoLadattu) return noutoLadattu;
-    noutoLadattu = new Promise(function (ok, ei) {
-      var sk = document.createElement('script');
-      sk.src = 'nouto.js?v=c4f6941d'; sk.onload = ok; sk.onerror = function () { noutoLadattu = null; sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
-      document.head.appendChild(sk);
-    });
+    var yksi = function (src) {
+      return new Promise(function (ok, ei) {
+        var sk = document.createElement('script');
+        sk.src = src; sk.onload = ok; sk.onerror = function () { sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
+        document.head.appendChild(sk);
+      });
+    };
+    noutoLadattu = Promise.all([yksi('nouto.js?v=a072a62e'), yksi('valinnat.js?v=c12255ed')]);
+    noutoLadattu.catch(function () { noutoLadattu = null; });
     return noutoLadattu;
   }
-  // Hakee ja leikkaa sivun; palauttaa leikkurin tuloksen tai heittää syyn.
-  function leikkaaSivu(u) {
-    return lataaNouto().then(function () { return LuinNouto.leikkaa(u); }).then(function (r) {
+  // Hakee ja leikkaa sivun; palauttaa leikkurin tuloksen tai heittää syyn. valinnat: valintalaatikon valinnat (ilman: muistista
+  // kuten lisäosan ikkunan ensimmäinen ajo).
+  function leikkaaSivu(u, valinnat) {
+    return lataaNouto().then(function () { return LuinNouto.leikkaa(u, { valinnat: valinnat || LuinValinnat.alku() }); }).then(function (r) {
       if (!r || !r.koko) throw new Error('sivulta ei löytynyt leikattavaa tekstiä');
       return r;
     });
+  }
+  /* Valintalaatikko (käyttäjän päätös): kun leike tarjoaa valintoja (Perseuksen kielet ja kirjat, Raamatun kirjat ja ryhmät,
+     Uuden testamentin tekstit, alaviitteiden lajit), noudon ja Verkkosivulta-haun alle tulee sama laatikko kuin lisäosan ikkunassa.
+     Muutos leikkaa sivun uudelleen valinnoin (nouto.js pitää sivun muistissa). */
+  function laatikko(el, o) {
+    var lv = LuinValinnat.luo(el, {
+      aja: function (v) { return leikkaaSivu(o.u(), v).catch(function () { return null; }); },
+      tila: o.tila, tulos: o.tulos
+    });
+    return lv;
   }
   function sarjaan(r) {
     if (r.sarja && r.sarja.length > 1) {
@@ -1870,6 +1899,8 @@
     t.appendChild(a);
     t.appendChild(document.createTextNode(' itse (uudessa välilehdessä) ja poimi se lukimeen-lisäosalla, tai kopioi teksti alla olevaan kenttään.'));
   }
+  /* Valintaikkunana (kehyksessä, kun leike tarjoaa valintoja) lukimelle kerrotaan { valinnat: true } ja noudon osan korkeus
+     ({ korkeus }); luin näyttää kehyksen laatikkona. Lukimeen vie valitun, älä! (ja Esc) kertoo { peru: true }. */
   function nouda() {
     var m = /^#nouda=(.+)$/.exec(location.hash);
     if (!m) return;
@@ -1883,13 +1914,44 @@
     $('#nouto').hidden = false;
     $('#nouto-nimi').textContent = nayta;
     $('#nouto-tila').textContent = 'Haetaan ja leikataan…';
-    leikkaaSivu(u).then(function (r) {
+    var vie = function (r) {
       $('#nouto-tila').textContent = 'Leikattu. Viedään lukimeen…';
       md.value = r.koko;
       md.dispatchEvent(new Event('input', { bubbles: true }));
+      if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
       sarjaan(r);
       if (kehys) vieLukimeen(function () { kerro({ ok: true, u: u }); }, function (syy) { kerro({ ok: false, syy: syy, u: u }); });
       else vieLukimeen();
+    };
+    leikkaaSivu(u).then(function (r) {
+      if (!LuinValinnat.onValintoja(r)) return vie(r);
+      var nyt = r, OHJE = 'Valitse, mitä viedään lukimeen.';
+      var lv = laatikko($('#nouto-valinnat'), {
+        u: function () { return u; },
+        tila: function (kesken, tyhja) {
+          $('#nouto-vie').disabled = kesken || tyhja;
+          $('#nouto-tila').textContent = kesken ? 'Leikataan valintojen mukaan…' : tyhja ? 'Valitse ainakin yksi kirja.' : OHJE;
+        },
+        tulos: function (uusi) { nyt = uusi; $('#nouto-nimi').textContent = uusi.otsikko || nayta; if (!kehys) { md.value = uusi.koko; md.dispatchEvent(new Event('input', { bubbles: true })); } }
+      });
+      $('#nouto-napit').hidden = false;
+      $('#nouto-nimi').textContent = r.otsikko || nayta;
+      $('#nouto-peru').hidden = !kehys;
+      $('#nouto-vie').onclick = function () { $('#nouto-napit').hidden = true; $('#nouto-valinnat').hidden = true; vie(nyt); };
+      if (kehys) {
+        document.documentElement.classList.add('valintaikkuna');
+        $('#nouto-peru').onclick = function () { kerro({ peru: true }); };
+        addEventListener('keydown', function (e) { if (e.key === 'Escape') kerro({ peru: true }); });
+        var main = document.querySelector('main'), korkeus = function () { kerro({ korkeus: Math.ceil(main.getBoundingClientRect().height) }); };
+        if (window.ResizeObserver) new ResizeObserver(korkeus).observe(main);
+        kerro({ valinnat: true, u: u });
+        korkeus();
+      } else {
+        naytaLatomo();
+        md.value = r.koko;
+        md.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      lv.aseta(r);
     }).catch(function (e) {
       if (kehys) { kerro({ ok: false, syy: e && e.message || 'tuntematon virhe', u: u }); return; }
       eiOnnistunut($('#nouto-tila'), e, u);
@@ -1897,7 +1959,19 @@
   }
 
   // Verkkosivulta (Hae): leike tekstikenttään kuten tiedosto (korvaa kentän), ei suoraan lukimeen: latomossa ollaan tarkistamassa.
-  var HAE_OHJE = $('#hae-tila').textContent;
+  // Valintoja tarjoava leike saa alleen valintalaatikon; muutos leikkaa uudelleen ja korvaa kentän.
+  var HAE_OHJE = $('#hae-tila').textContent, haeU = '', haeLaatikko = null;
+  function haeKenttaan(r) {
+    pinostaPois();
+    alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
+    md.value = r.koko; osoite.value = '';
+    $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
+    md.dispatchEvent(new Event('input', { bubbles: true }));
+    if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
+    sarjaan(r);
+    var n = r.sarja && r.sarja.length > 1 ? r.sarja.length : 0;
+    $('#hae-tila').textContent = 'Leikattu tekstikenttään' + (n ? ' (' + n + ' tekstiä)' : '') + '. Tarkista ja avaa lukimessa.';
+  }
   function hae() {
     var t = $('#hae-tila'), nappi = $('#hae'), raaka = $('#hae-osoite').value.trim(), u = '';
     if (!raaka) { t.textContent = HAE_OHJE; $('#hae-osoite').focus(); return; }
@@ -1905,17 +1979,21 @@
     try { u = new URL(raaka).href; } catch (e) { u = ''; }
     if (!/^https?:/.test(u)) { t.textContent = 'Osoite ei kelpaa: anna verkkosivun osoite (https://…).'; return; }
     nappi.disabled = true;
+    $('#hae-valinnat').hidden = true;
     t.textContent = 'Haetaan ja leikataan…';
     leikkaaSivu(u).then(function (r) {
-      pinostaPois();
-      alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
-      md.value = r.koko; osoite.value = '';
-      $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
-      md.dispatchEvent(new Event('input', { bubbles: true }));
-      if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
-      sarjaan(r);
-      var n = r.sarja && r.sarja.length > 1 ? r.sarja.length : 0;
-      t.textContent = 'Leikattu tekstikenttään' + (n ? ' (' + n + ' tekstiä)' : '') + '. Tarkista ja avaa lukimessa.';
+      haeU = u;
+      haeKenttaan(r);
+      if (!LuinValinnat.onValintoja(r)) return;
+      if (!haeLaatikko) haeLaatikko = laatikko($('#hae-valinnat'), {
+        u: function () { return haeU; },
+        tila: function (kesken, tyhja) {
+          if (kesken) $('#hae-tila').textContent = 'Leikataan valintojen mukaan…';
+          else if (tyhja) $('#hae-tila').textContent = 'Valitse ainakin yksi kirja.';
+        },
+        tulos: haeKenttaan
+      });
+      haeLaatikko.aseta(r);
     }).catch(function (e) {
       eiOnnistunut(t, e, u);
     }).then(function () { nappi.disabled = false; });

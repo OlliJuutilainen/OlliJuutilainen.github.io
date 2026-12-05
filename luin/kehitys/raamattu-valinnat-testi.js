@@ -175,9 +175,11 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   await luin.waitForSelector('#lukija:not([hidden]) h1', { timeout: 60000 });
   const L = await luin.evaluate(() => ({ auki: document.querySelector('#lukija h1').textContent, lista: JSON.parse(localStorage.getItem('luin-lista') || '[]').map(e => e.title),
     luvut: [...document.querySelectorAll('#lukija h2, #lukija h3, #lukija h4')].filter(h => /^Luku \d+$/.test(h.textContent.trim())).length,
-    jakeita: document.querySelectorAll('#lukija ol > li').length }));
-  tulos('erikseen: pinoon neljä evankeliumia, Matteus auki', L.lista.length === 4 && L.lista[0] === 'Evankeliumi Matteuksen mukaan' && /Evankeliumi Matteuksen mukaan/.test(L.auki) && L.luvut === 28 && L.jakeita > 1000,
-    L.auki + ' / ' + L.lista.join(' | ') + ' / ' + L.luvut + ' lukua, ' + L.jakeita + ' jaetta');
+    // Jaenumerot harmaina kohtamerkkeinä (kohdat: yläindeksit), kuten uskonkirjat.netin Raamattu 1933/38.
+    jakeita: document.querySelectorAll('#lukija sup.kohta').length,
+    harmaa: (s => s && getComputedStyle(s).color !== getComputedStyle(s.parentElement).color)(document.querySelector('#lukija sup.kohta')) }));
+  tulos('erikseen: pinoon neljä evankeliumia, Matteus auki', L.lista.length === 4 && L.lista[0] === 'Evankeliumi Matteuksen mukaan' && /Evankeliumi Matteuksen mukaan/.test(L.auki) && L.luvut === 28 && L.jakeita > 1000 && L.harmaa,
+    L.auki + ' / ' + L.lista.join(' | ') + ' / ' + L.luvut + ' lukua, ' + L.jakeita + ' jaetta' + (L.harmaa ? '' : ', numerot eivät harmaita'));
   await ikkuna.click('input[name="laajuus"][value="yhteen"]').catch(() => {});
 
   // 4. Luvun sivu: oletus tämä luku, sitten tämä kirja ja takaisin; kirjanappi tämä luku -valinnasta. Uusi sivu, uusi muisti.
@@ -188,7 +190,7 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
     t.kirjat === painettu([]) + ' | kaikki' && !t.laajuusNakyy, t.ryhmat.split(' | ').slice(0, 3).join(' | ') + ' / ' + t.kirjat.slice(0, 20));
   const vluku = vertailu(RB + '42_1.html');
   tulos('luvun sivu: luku, sama kuin pesukoneen', t.otsikko === 'Evankeliumi Luukkaan mukaan, luku 1' && vluku && ilmanPaivaa(t.md) === ilmanPaivaa(vluku) && lahde(t.md) === RB + '42_1.html' &&
-    /^1\. {2}Koska monet/m.test(t.md) && /^80\. {2}/m.test(t.md), t.otsikko + ', ' + t.sanoja + ' sanaa');
+    /^<sup>1<\/sup> Koska monet/m.test(t.md) && /^<sup>80<\/sup> /m.test(t.md) && /^kohdat: yläindeksit$/m.test(t.md), t.otsikko + ', ' + t.sanoja + ' sanaa');
   if (KUVAT) await ikkuna.screenshot({ path: path.join(KUVAT, 'rt-luku.png'), fullPage: true });
   await ryhma('kirja');
   t = await tila();
@@ -207,7 +209,7 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   await avaa(RB + '57.html');
   t = await tila();
   tulos('yksilukuinen kirja: tämä kirja valittuna, ei lukuotsikoita', /^tämä kirja \(Paavalin kirje Filemonille\)\* \| evankeliumit/.test(t.ryhmat) && t.otsikko === 'Paavalin kirje Filemonille' &&
-    !h2(t.md).length && lahde(t.md) === RB + '#flm' && /^25\. {2}/m.test(t.md), t.otsikko + ' / ' + t.ryhmat.split(' | ')[0]);
+    !h2(t.md).length && lahde(t.md) === RB + '#flm' && /^<sup>25<\/sup> /m.test(t.md), t.otsikko + ' / ' + t.ryhmat.split(' | ')[0]);
   // Matteuksen luvun osoite on sisällyksessä nollalla täytetty (40_01.html).
   await avaa(RB + '40_01.html');
   t = await tila();

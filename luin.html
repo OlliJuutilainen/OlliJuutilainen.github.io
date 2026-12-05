@@ -518,6 +518,11 @@
   h2.ots .ots-o svg.orengas { position: absolute; left: 0; bottom: -.1839em; width: 1.0144em; height: 1.4859em; overflow: visible; fill: currentColor; stroke: none; }
   .kysy-ohje a { color: var(--ruoste); text-underline-offset: 3px; }
   .viesti { margin: 14px 0 0; padding: 9px 12px; border-left: 2px solid var(--ruoste); font-size: .88rem; line-height: 1.45; }
+  /* Noudon valintalaatikko: Latomon kehys sivun päällä (nouda()). Kehyksen korkeus Latomon kertomana, enintään ruudun verran. */
+  .nouto-tausta { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .28); }
+  iframe.nouto-kehys { position: fixed; z-index: 61; top: max(16px, 8vh); left: 50%; transform: translateX(-50%);
+    width: min(36rem, calc(100% - 24px)); height: 240px; max-height: calc(100dvh - max(16px, 8vh) - 16px);
+    border: 1px solid var(--viiva); background: var(--paperi); }
   .foot { margin: auto 0 0; padding-top: 44px; text-align: center; color: var(--harmaa); font-size: .64rem;
     letter-spacing: .16em; }
   /* ©: suora salmiakki, jonka sisällä Literatan oman ©-merkin C fonttiyksikköinä (käyttäjän pyyntö 29.10.2026);
@@ -2491,9 +2496,14 @@
      ilmoituksin, ja Latomo ladotaan näkymättömään kehykseen (latomo.html#nouda=): se hakee sivun workerin kautta, leikkaa sen
      lisäosan leikkurilla (luin/nouto.js), latoo ja jättää tekstin siirtoon, ja kertoo tuloksen viestillä. Onnistunut tuodaan
      kuten #tuo; virheestä ilmoitus ja linkki sivulle. NOUTO_MS: koottava kirja voi olla satoja sivuja. */
-  var noutoKehys = null, noutoAjastin = 0, NOUTO_MS = 240000;
+  var noutoKehys = null, noutoAjastin = 0, NOUTO_MS = 240000, noutoIkkuna = null, noutoNiele = false;
   function noutoNimi(u) { return String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
-  function noutoPois() { clearTimeout(noutoAjastin); if (noutoKehys) noutoKehys.remove(); noutoKehys = null; }
+  function noutoPois() {
+    clearTimeout(noutoAjastin);
+    if (noutoKehys) noutoKehys.remove();
+    if (noutoIkkuna) noutoIkkuna.remove();
+    noutoKehys = null; noutoIkkuna = null;
+  }
   function noutoVirhe(syy, u) {
     var v = $('#viesti'), a = document.createElement('a');
     v.textContent = 'Tekstiä ei saatu lukimeen: ' + syy + '. ';
@@ -2515,9 +2525,37 @@
     noutoKehys = k;
     noutoAjastin = setTimeout(function () { noutoPois(); noutoVirhe('haku ei valmistunut', u); }, NOUTO_MS);
   }
+  /* Valintalaatikko (käyttäjän päätös: aukeaa noudossa kuten lisäosan ikkunassa): kun leike tarjoaa valintoja, Latomo kertoo
+     { valinnat: true } ja kehys näytetään laatikkona sivun päällä (korkeus Latomon kertomana). Aikaraja ei koske valitsemista.
+     Peru, Esc ja napautus laatikon ulkopuolelle sulkevat; sulkeva napautus niellään (Ponnahdukset). */
+  function noutoValinnat(u) {
+    clearTimeout(noutoAjastin);
+    viesti('Valitse, mitä viedään lukimeen: ' + noutoNimi(u) + '.');
+    // Tausta on oma elementtinsä: kehyksen siirto toisen elementin sisään lataisi sen uudelleen.
+    var ik = document.createElement('div');
+    ik.className = 'nouto-tausta';
+    document.body.insertBefore(ik, noutoKehys);
+    noutoIkkuna = ik;
+    var k = noutoKehys;
+    k.className = 'nouto-kehys';
+    k.hidden = false; k.removeAttribute('aria-hidden'); k.tabIndex = 0; k.title = 'Valinnat: ' + noutoNimi(u);
+    try { k.contentWindow.focus(); } catch (e) { /* ennallaan */ }
+  }
+  function noutoPeru() { noutoPois(); viesti(''); }
+  document.addEventListener('pointerdown', function (e) {
+    noutoNiele = false;
+    if (noutoIkkuna && e.target === noutoIkkuna) { noutoPeru(); noutoNiele = true; }
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (noutoNiele) { e.preventDefault(); e.stopPropagation(); noutoNiele = false; }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && noutoIkkuna) noutoPeru(); });
   window.addEventListener('message', function (e) {
     var d = e.data && e.data.luinNouto;
     if (!d || e.origin !== location.origin || !noutoKehys || e.source !== noutoKehys.contentWindow) return;
+    if (d.valinnat) return noutoValinnat(d.u);
+    if ('korkeus' in d) { if (d.korkeus > 0) noutoKehys.style.height = d.korkeus + 'px'; return; }
+    if (d.peru) return noutoPeru();
     noutoPois();
     if (!d.ok) return noutoVirhe(d.syy || 'tuntematon virhe', d.u);
     viesti('');
