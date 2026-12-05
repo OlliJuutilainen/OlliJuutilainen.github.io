@@ -1116,6 +1116,8 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
 - **Raskas teksti** (`sovellaTaiLykkaa()`, opas 4.5): kun `tila.asetteluMs` > `RASKAS_MS`, `ASETTELU`-asetukset
   asetellaan kerran Asetusten sulkiessa, ja paneelin ylälaidassa on ilmoitus (`#raskas-tieto`, käyttäjän päätös; sanoissa ei *latoa* eikä *ladonta*, ettei sekoitu Latomoon). Odotuksen aikana
   ei saa asettaa `--koko`a eikä kielten luokkaa tai kutsua `asettele()`a. Uusi asetusnappi kulkee `sovellaTaiLykkaa()`n kautta. Testi `raskas-testi.js`.
+  Avatun tekstin ensimmäinen asettelu ei kerro raskautta (`tila.kylma`, `avaaNyt()`): se on kylmä ja kestää toistuvaa selvästi kauemmin,
+  joten mitta on toistuva asettelu kuten asetuksen napautus (sama tekstin uudelleenpiirto tavutusta vaihtaessa ei ole kylmä).
 - `tavutaPitkat()` mittaa ensin kaikki ja kirjoittaa vasta lopuksi, ja `sovellaAsetukset()` asettelee vain
   `ASETTELU`-listan asetuksilla. Älä lomita kirjoituksia mittausten väliin: sivutettuna jokainen asetuksen napautus
   kestäisi pitkällä tekstillä sekunteja.

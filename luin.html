@@ -6719,6 +6719,7 @@
       ladattuEnnen = new WeakSet();
       document.fonts.forEach(function (f) { if (f.status === 'loaded') ladattuEnnen.add(f); });
     }
+    tila.kylma = true;
     try { avaaTeksti(e, md, doc, v); } catch (err) {
       if (window.console) console.error(err);
       nyt = null;
@@ -7326,7 +7327,10 @@
     sovitaHuomiot();
     mene(k || { b: 0, o: 0 });
     sijoitaLaatikot();
-    tila.asetteluMs = performance.now() - asT0;
+    // Tekstin ensimmäinen asettelu on kylmä (selaimen kirjasinten muotoilu ja mittaukset ensi kertaa) ja kestää toistuvaa
+    // selvästi kauemmin, joten raskaus (raskas()) luetaan toistuvasta asettelusta kuten asetuksen napautuksesta.
+    tila.asetteluMs = tila.kylma ? 0 : performance.now() - asT0;
+    tila.kylma = false;
   }
 
   // yla: vierityksessä kohdan rivin paikka, jos se ei ole YLA (hyppy mobiilin palkkien ollessa auki).
