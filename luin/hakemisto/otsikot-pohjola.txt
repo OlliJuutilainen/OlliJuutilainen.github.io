@@ -1,5 +1,5 @@
 !korit	filosofia|kirjallisuus|uskonto|historia|psykologia|yhteiskunta|luonnontieteet|antiikki|kulttuuri|tiedonhallinta|Lääkäri & Juristi|yleiset|fennomania|kansanperinne
-!aiheet	Barnlitteratur|Finlandssvenskt|Biografika|Dramawebben|Periodical|Humor|Folktryck|Historiska romaner|Litteraturhistoria|Religion|Skillingtryck|Flickböcker|Sapmi|Genealogi|Music|Historia|Nykterhet|Kärlek|SvenskaAkademien|Juridik|Pedagogik|Teatervetenskap|Deckare|Sagabiblioteket|ABC-böcker|Folkliv|Rösträtt|ProjektBiografika2025UUB|Brott|Filosofi|Krig|LB-presentation|Arbetare|OrdenPrövas|Julen|GustafIII|Dialekter|Folktro|Metrik|sentpajorden|Pojkböcker|LB-författarpresentation|Kvinnofrågor|LB-antologi|Runor|Silhuetter|Bibliografika|Dagboksromaner|Fantastik|Brevromaner|Konstvetenskap|Minneslitteratur|Sagalitteratur|Folksagor|Fornlämningar|Språkvetenskap|StridenGamlaNyaSkolan|Estetik|Images|Arkeologi|Ockultism|Översättning|Judar|Konstsagor|Textilier|Topografi|Dystopier|Kollektivromaner|Konst|Politik|Satir
+!aiheet	Barnlitteratur|Finlandssvenskt|Biografika|Dramawebben|Periodical|Humor|Folktryck|Historiska romaner|Litteraturhistoria|Religion|Skillingtryck|Flickböcker|Sapmi|Genealogi|Music|Historia|Nykterhet|Kärlek|SvenskaAkademien|Juridik|Pedagogik|Teatervetenskap|Deckare|Sagabiblioteket|ABC-böcker|Folkliv|Rösträtt|ProjektBiografika2025UUB|Brott|Filosofi|Krig|LB-presentation|Arbetare|OrdenPrövas|Raamattu|Uusi testamentti|Julen|GustafIII|Dialekter|Folktro|Metrik|sentpajorden|Pojkböcker|LB-författarpresentation|Kvinnofrågor|LB-antologi|Runor|Silhuetter|Bibliografika|Dagboksromaner|Fantastik|Brevromaner|Konstvetenskap|Minneslitteratur|Sagalitteratur|Folksagor|Fornlämningar|Språkvetenskap|StridenGamlaNyaSkolan|Estetik|Images|Arkeologi|Ockultism|Översättning|Judar|Konstsagor|Luukkaan kaksoisteos|Textilier|Topografi|Dystopier|Kollektivromaner|Konst|Politik|Satir
 #Litteraturbanken	https://litteraturbanken.se/författare/	
 Rallarliv	Aarnseth, Fredrik	0AarnsethF/titlar/Rallarliv/sida/3/faksimil	b	sv		
 Kontakter	Abenius, Margit	1beniusM/titlar/Kontakter/sida/5/faksimil	bd	sv	8	
@@ -111,7 +111,7 @@ Nordanfrån [1898]	"	I1898/sida/1/etext	b	sv
 Norrlandsgubbar och norrlandsgummor	"	BrlandsgubbarOchNorrlandsgummor/sida/8/faksimil	b	sv		
 Norrlandshumör	"	Hhumör/sida/I/faksimil	b	sv		
 På landsbygden	"	?PåLandsbygden/sida/-4/etext	b	sv		
-Räddad	"	?Räddad/sida/I/faksimil	b	sv	3,16	
+Räddad	"	?Räddad/sida/I/faksimil	b	sv	3,18	
 Småstadslif	"	?Småstadslif/sida/V/faksimil	b	sv	3	
 Vår!	"	?Vår/sida/V/faksimil	b	sv	3	
 Frihet och fakticitet	Agrell, Beata	6B/titlar/FrihetOchFakticitet/sida/4/faksimil	bd	sv	8	
@@ -272,16 +272,16 @@ Våra vänner från i fjor	"	@VåraVännerFrånIFjor/sida/I/faksimil	b	sv	0,b
 Åtta kusiner	"	@ÅttaKusiner/sida/1/faksimil	b	sv	0,b	
 Två förslagna brottslingar	Aldow, C.	2dowC/titlar/TvåFörslagnaBrottslingar/sida/1/faksimil	b	sv	m	
 General Pechlin som sockenherre	Aldén, Gustaf Alfred	3énGA/titlar/GeneralPechlin/sida/6/faksimil	b	sv		
-Grekisk metrik	Alexanderson, Aron Martin	2exandersonAM/titlar/GrekiskMetrik/sida/7/faksimil	b		12	
+Grekisk metrik	Alexanderson, Aron Martin	2exandersonAM/titlar/GrekiskMetrik/sida/7/faksimil	b		14	
 Backspegel mot gryningen	Alfons, Sven	2fonsS/titlar/BackspegelMotGryningen/sida/1/faksimil	b	sv		
 Ensamhets himmelshuva	"	?EnsamhetsHimmelshuva/sida/I/faksimil	b	sv		
 Sommaren och döden	"	?SommarenOchDöden/sida/I/faksimil	b	sv		
 Ängelens bild	"	?ÄngelensBild/sida/I/faksimil	b	sv		
-Då i vårt mörka hus … Skrock och skräck i jultider		3redsonC/titlar/DåIVårtMörkaHus/sida/I/etext	b	sv	17	
-Göteborgspoesi		BGöteborgspoesi/sida/1/etext	b	sv	17	
-In my solitude och andra noveller		BInMySolitude/sida/1/etext	b	sv	17	
-Vampyrernas natt och andra rysligheter		BVampyrernasNatt/sida/I/etext	bn	sv	11,17	
-Vanlig vänlighet		DnligVänlighet/sida/1/etext	b	sv	17	
+Då i vårt mörka hus … Skrock och skräck i jultider		3redsonC/titlar/DåIVårtMörkaHus/sida/I/etext	b	sv	19	
+Göteborgspoesi		BGöteborgspoesi/sida/1/etext	b	sv	19	
+In my solitude och andra noveller		BInMySolitude/sida/1/etext	b	sv	19	
+Vampyrernas natt och andra rysligheter		BVampyrernasNatt/sida/I/etext	bn	sv	13,19	
+Vanlig vänlighet		DnligVänlighet/sida/1/etext	b	sv	19	
 Skuggan. Koncentrerade berättelser	Alfthan, Georg Edvard von	3thanGE/titlar/Skuggan/sida/4/faksimil	b	sv	1	
 Bilder	Alfthan, Ingeborg von	7I/titlar/Bilder/sida/5/faksimil	b	sv		
 Vindar	"	@Vindar/sida/5/faksimil	b	sv	1	
@@ -322,7 +322,7 @@ Svensk genealogisk litteratur	Almquist, Johan Axel	CvenskGenealogiskLitteratur/s
 Läsebok för småskolan I	Almquist, Sofi	8LS/titlar/Läsebok1/sida/1/faksimil	bf	sv	0,k	
 Läsebok för småskolan II	"	I2/sida/5/faksimil	bf	sv	0,k	
 Det lyckliga landet	Almquist, Viktor	8V/titlar/DetLyckligaLandet/sida/5/faksimil	b	sv		
-Kvinnoöden	"	AKvinnoöden/sida/1/faksimil	bf	sv	16,g	
+Kvinnoöden	"	AKvinnoöden/sida/1/faksimil	bf	sv	18,g	
 Målerier	"	AMålerier/sida/1/faksimil	b	sv		
 Rimlek och Färgspel	"	ARimlekOchFärgspel/sida/5/faksimil	b	sv		
 Vågsvall	"	AVågsvall/sida/5/faksimil	b	sv		
@@ -389,7 +389,7 @@ Samlade verk II:1. Journalistik 1829–mars 1841	"	NII-1/sida/III/faksimil	b	sv
 Samlade Verk III:1. Otryckta verk 1806–1817	"	PI-1/sida/III/faksimil	b	sv		
 Samlade Verk III:2. Karmola	"	R2/sida/III/faksimil	b	sv		
 Samlade Verk III:3. Murnis	"	R3/sida/III/faksimil	b	sv		
-Samlade Verk III:7. Om Svenska Rim. Bok 1–5	"	R7/sida/III/faksimil	b	sv	12	
+Samlade Verk III:7. Om Svenska Rim. Bok 1–5	"	R7/sida/III/faksimil	b	sv	14	
 Det går an. Varför reser du? [modern stavning]	"	DkrifterDetGårAn/sida/3/etext	b	sv		
 Det går an. Varför reser du? [modern stavning]	"	X/3/faksimil	b	sv		
 Skällnora qvarn	"	EällnoraQvarn/sida/1/faksimil	b	sv	s	
@@ -508,7 +508,7 @@ Från bokhyllan III		N3/sida/3/faksimil	bf	sv	k,0
 Från bokhyllan IV		N4/sida/3/faksimil	b	sv		
 Från bokhyllan V		N5/sida/3/faksimil	b	sv		
 Grekiska sagor	Anderson, Hedda	AGrekiskaSagor/sida/5/faksimil	b	sv		
-Ur moster Lottas brefsamling	"	AMosterLottasBrefsamling/sida/5/faksimil	b	sv	0,1d	
+Ur moster Lottas brefsamling	"	AMosterLottasBrefsamling/sida/5/faksimil	b	sv	0,1f	
 Nordiska sagor I	"	ANordiskaSagor1/sida/i/faksimil	b	sv		
 Nordiska sagor II	"	N2/sida/i/faksimil	b	sv		
 Norska konungasagor	"	DskaKonungasagor/sida/i/faksimil	b	sv		
@@ -550,7 +550,7 @@ Testamente från Stupstocken – Dödsfången Djos Per Anderssons (Dal-Pelle) le
 Brev från Elis Andersson och Hjalmar Gullberg till Anna Greta Wide 1941 [ms]	Andersson, Elis; Gullberg, Hjalmar	9E/titlar/WideBrevAnderssonGullbergMS/sida/1/faksimil	b	sv		
 Dikter. Ny följd	Andersson, Erik Johan	:J/titlar/DikterNyFöljd/sida/5/faksimil	b	sv		
 Vilhelmina	"	CVilhelmina/sida/3/faksimil	b	sv		
-Vad är en översättning?	Andersson, Erik	:rik/titlar/VadArEnOversattning/sida/1/etext	b	sv	v,1p	
+Vad är en översättning?	Andersson, Erik	:rik/titlar/VadArEnOversattning/sida/1/etext	b	sv	v,1r	
 Ättlingen från Mecklenburg	"	EÄttlingenFrånMecklenburg/sida/3/etext	b	sv		
 En dräng	Andersson, Frans	9F/titlar/EnDräng/sida/5/faksimil	b	sv		
 Till ett gevär	Andersson, F. A.	:A/titlar/TillEttGevär/sida/3/faksimil	b	sv		
@@ -691,7 +691,7 @@ Barnens Hwilostunder	"	EHwilostunder/sida/1/faksimil	b	sv	0
 Barnens Julklapp	"	EJulklapp/sida/1/faksimil	b	sv	0	
 Barnkrubban	"	Bkrubban/sida/3/faksimil	b	sv		
 Baronen och hotellfröken	"	AonenOchHotellfröken/sida/1/faksimil	b	sv		
-Baron Örnstjerts kärlekssaga	"	CÖrnstjert/sida/1/faksimil	b	sv	y	
+Baron Örnstjerts kärlekssaga	"	CÖrnstjert/sida/1/faksimil	b	sv	10	
 Basil eller Redbarhet och flit	"	@silEllerRedbarhet/sida/3/faksimil	b	sv	0	
 Belial et Christus	"	?elialEtChristus/sida/I/faksimil	b	sv	3	
 Belöning För Otidig Swartsjuka	"	AöningFörOtidigSwartsjuka/sida/3/faksimil	b	sv		
@@ -700,7 +700,7 @@ Beovulf [Wickberg, 1889]	"	@ovulf1889/sida/III/faksimil	b	sv
 Beowulf [Collinder, 1988]	"	Awulf/sida/iii/faksimil	b	sv		
 Beowulf [Wickberg, 1914]	"	E1914/sida/III/faksimil	b	sv		
 Berättelse jemte Wisa om Mördaren John Owen	"	@rättelseJemteWisaOmMördarenJohnOwen/sida/3/faksimil	b	sv	6,a	
-Berättelse, I Anledning af [...] begångne grymma mordgerning	"	HMordgerning/sida/I/faksimil	bk	sv	j,z	
+Berättelse, I Anledning af [...] begångne grymma mordgerning	"	HMordgerning/sida/I/faksimil	bk	sv	j,11	
 Kort och Sann Berättelse/ Om Den Tappre och lycklige…	"	HOmDenTappre/sida/1/faksimil	b	sv		
 Berättelse om Trollwäsendet år 1677	"	JTrollwäsendet/sida/I/faksimil	bc	sv	9	
 Berättelser från Småland	"	HrFrånSmåland/sida/1/faksimil	b	sv		
@@ -809,7 +809,7 @@ Den 20 Augusti 1790	"	A20Augusti1790/sida/1/faksimil	b	sv
 Den 30 november 1868	"	A30November1868/sida/5/faksimil	b	sv		
 Den 3 Junii 1826	"	BJunii1826/sida/1/faksimil	b	sv		
 Prologue til den 6 november 1795	"	A6November1795/sida/1/faksimil	b	sv		
-Den Artiga och Lustiga Jul-Bocken	"	AArtigaOchLustigaJulbocken/sida/1/faksimil	b	sv	a,y	
+Den Artiga och Lustiga Jul-Bocken	"	AArtigaOchLustigaJulbocken/sida/1/faksimil	b	sv	a,10	
 Den blodiga striden om Kalmar slott	"	ABlodigaStriden/sida/5/faksimil	b	sv	6	
 Den Eleganta Kjolen	"	AElegantaKjolen/sida/1/faksimil	b	sv		
 Den faderlöse	"	AFaderlöse/sida/1/faksimil	b	sv		
@@ -848,7 +848,7 @@ Den oskyldigt dödsdömda grefvinnan Genovevas underbara räddning	"	BskyldigtD�
 En sann berättelse […] om den osynlige Katten	"	CynligeKatten/sida/1/faksimil	b	sv	0	
 Läsning för tjenare 6. Den pligttrogna systern, eller Qvinnans inflytande i hemmet	"	APlikttrognaSystern/sida/3/faksimil	b	sv		
 Den poetiska Eddan	"	BoetiskaEddan/sida/I/faksimil	b	sv		
-Den röda kammaren. Bretagnisk Spökhistoria.	"	ARödaKammaren/sida/3/faksimil	bn	sv	11,6	
+Den röda kammaren. Bretagnisk Spökhistoria.	"	ARödaKammaren/sida/3/faksimil	bn	sv	13,6	
 Den sista National-Affischen	"	ASistaNationalaffischen/sida/1/faksimil	b	sv		
 Den Sofwande Sköna i Skogen	"	BofwandeSköna/sida/1/faksimil	b	sv	6,0	
 Den stedsewarande gudeliga Hus-Klockan	"	Btedsewarande/sida/1/faksimil	b	sv	6	
@@ -1011,7 +1011,7 @@ Ett krångligt brudpar	"	AKrångligtBrudpar/sida/5/faksimil	b	sv
 Ett Lapp-Frieri	"	ALappfrieri/sida/5/faksimil	b	sv	6,c	
 Ett nattligt spöke	"	ANattligtSpöke/sida/1/faksimil	b	sv		
 1 och 2 blir 3	"	AOchTvåBlirTre/sida/1/faksimil	b	sv	0	
-”Ett original söder ifrån” eller Universalarfvingen och julbocken	"	BriginalSöderIfrån/sida/1/faksimil	b	sv	y	
+”Ett original söder ifrån” eller Universalarfvingen och julbocken	"	BriginalSöderIfrån/sida/1/faksimil	b	sv	10	
 Ett Samhällets Olycksbarn	"	ASamhälletsOlycksbarn/sida/1/faksimil	bk	sv	6,j	
 Ett tacksamhetsoffer åt Öfver-Direktören Herr Samuel Norberg	"	ATacksamhetsoffer/sida/1/faksimil	b	sv		
 Saga, Angående Ett Trållens Gästabud	"	BrållensGästabud/sida/3/faksimil	b	sv		
@@ -1159,7 +1159,7 @@ Gull-Hönan Som wärper Gull-Ägg	"	AlhönanSomWärper/sida/3/faksimil	b	sv	a,6
 Gustaf Adolfs och Ebba Brahes kärlekshandel	"	@stafAdolfsOchEbba/sida/5/faksimil	b	sv	6	
 Gustaf den III […] Sophia Magdalena […] i den Nya Nationelle Klädedrägten	"	DDenIIIAfbildad/sida/1/faksimil	b	sv	6	
 Gustaf II Adolfs frieri till Maria Eleonora	"	DIIAdolfsFrieri/sida/5/faksimil	b	sv	6	
-Historia om Konung Gustaf III:s mord på Maskeraden i Stockholm	"	FIMordPåMaskeraden/sida/I/faksimil	bk	sv	j,6,z	
+Historia om Konung Gustaf III:s mord på Maskeraden i Stockholm	"	FIMordPåMaskeraden/sida/I/faksimil	bk	sv	j,6,11	
 Gustaf III. Sweriges, Göthes och Wendes Konung	"	GSwerigesKonung/sida/1/faksimil	b	sv	6	
 Gustaf III:s mord	"	GsMord/sida/5/faksimil	b	sv		
 Gustaf III:s revolution 1772	"	HRevolution/sida/5/faksimil	b	sv		
@@ -1180,9 +1180,9 @@ Half-Trollet, eller De Tre Swärden [1855]	"	Xen1855/sida/1/faksimil	b	sv	6
 Handbok för Föräldrar	"	AdbokFörFöräldrar/sida/1/faksimil	bf	sv	o,k	
 Försök till handbok i krigsspel	"	EIKrigsspel/sida/I/faksimil	b	sv		
 Hans dotter	"	AsDotter/sida/2/faksimil	b	sv		
-Hans Ersas Klago-Wisa [1792a]	"	BErsasKlagowisaA/sida/1/faksimil	b	sv	a,6,z	
-Hans Ersas Klago-Wisa [1792b]	"	PB/sida/1/faksimil	b	sv	a,6,z	
-Hans Ersas Klago-Wisa [1792c]	"	PC/sida/1/faksimil	b	sv	a,6,z	
+Hans Ersas Klago-Wisa [1792a]	"	BErsasKlagowisaA/sida/1/faksimil	b	sv	a,6,11	
+Hans Ersas Klago-Wisa [1792b]	"	PB/sida/1/faksimil	b	sv	a,6,11	
+Hans Ersas Klago-Wisa [1792c]	"	PC/sida/1/faksimil	b	sv	a,6,11	
 Seignieur Hans Hanßons drömmar	"	BHanßonsDrömmar/sida/1/faksimil	b			
 Harald Stephansson eller »Om skalkar locka dig så följ icke»	"	@raldStephansson/sida/1/faksimil	bf	sv	g	
 Harlekin på maskeraden samt En ungkarls aftonnöje	"	AlekinPåMaskeraden/sida/1/faksimil	b	sv		
@@ -1204,7 +1204,7 @@ Hertig Fredrik af Normandie	"	AtigFredrik1822/sida/1/faksimil	b	sv
 Hertig Fredrik av Normandie	"	KAvNormandie/sida/III/faksimil	b	sv		
 Hervarar Saga På Gammal Götska	"	AvararSaga1672/sida/vii/faksimil	b	sv		
 Hervor. Fosterländsk kalender		Bor/sida/5/faksimil	b	sv		
-Hextornet i Seeburg	Anonym	@xtornetISeeburg/sida/1/faksimil	bn	sv	6,11	
+Hextornet i Seeburg	Anonym	@xtornetISeeburg/sida/1/faksimil	bn	sv	6,13	
 Himmel och underjord	"	?immelOchUnderjord/sida/1/faksimil	b	sv		
 Historia om Riksmarskalken Axel von Fersens mord, utanför Rådhuset i Stockholm	"	@storiaOmvonFersensMord/sida/1/faksimil	bd	sv	s,6,f	
 Historien om guldhönan	"	EenOmGuldhönan/sida/1/faksimil	b	sv	0	
@@ -1256,12 +1256,12 @@ Jeppe på Berget	"	@ppePåBerget1875/sida/1/faksimil	b	sv
 Jern-Buren; Julklapp till Napoleon	"	@rnBurenJulklappTillNapoleon/sida/5/faksimil	b	sv		
 Jernvägssmällar	"	Bvägssmällar/sida/2/faksimil	b	sv		
 Den berättande Jernwägs-Olle	"	BwägsOlle/sida/1/faksimil	b	sv		
-Jerusalems Skomakare	"	AusalemsSkomakare/sida/1/faksimil	b	sv	19	
+Jerusalems Skomakare	"	AusalemsSkomakare/sida/1/faksimil	b	sv	1b	
 Jesu barndoms-bok	"	@suBarndomsbok/sida/5/faksimil	b	sv		
 Förtekning På Joh. H. Nissens Boksamling	"	?ohNissensBoksamling/sida/1/faksimil	b	sv		
 Johan Gyllenstjerna, eller Wittgens röfvarslott	"	AanGyllenstjerna/sida/5/faksimil	b	sv		
 John Hall. Född millionär – död utfattig	"	AnHall/sida/3/faksimil	b	sv		
-Jomswikinga-Sagan, eller Historia om Kämparne från Jomsborg	"	@mswikingasagan/sida/5/faksimil	b	sv	1g	
+Jomswikinga-Sagan, eller Historia om Kämparne från Jomsborg	"	@mswikingasagan/sida/5/faksimil	b	sv	1i	
 Jonæ Prophetens Wisa	"	@naeProphetensWisa/sida/I/faksimil	bc	sv	9	
 Lefwernes-Beskrifning Öfwer… Jonathan Swift	"	BthanSwift/sida/1/faksimil	bd	sv	2	
 Joujoux		@ujoux/sida/1/faksimil	b	sv	5	
@@ -1274,7 +1274,7 @@ Julgåfva åt snälla barn	"	AgåfvaÅtSnällaBarn/sida/1/faksimil	b	sv	0
 Julias oskuld	"	AiasOskuld/sida/1/faksimil	b	sv		
 Julius och Wilhelmina eller Kärlek och Tacksamhet	"	BusOchWilhelmina/sida/3/faksimil	b	sv		
 Julklapp Til Friaren	"	AklappTilFriaren/sida/1/faksimil	b	sv	h	
-Julklappslådan	"	Fslådan/sida/1/faksimil	b	sv	y,0	
+Julklappslådan	"	Fslådan/sida/1/faksimil	b	sv	10,0	
 Jätten i Skinnarviksbergen	"	?ättenISkinnarviksbergen/sida/1/faksimil	b	sv		
 Jätten Periferigerilerimini i swarta Skogen [1824]	"	DPeriferigerileriminiISwartaSkogen1824/sida/1/faksimil	b	sv	6	
 Jätten Periferigerilerimini i swarta Skogen [1841]	"	XISwartaSkogen1841/sida/1/faksimil	b	sv	6	
@@ -1325,12 +1325,12 @@ Konung Erik XIV afdagatages på sin broder Johans befallning	"	DErikXIV/sida/5/f
 Konung Gustaf II Adolf den store	"	DGustafIIAdolf/sida/5/faksimil	b	sv		
 Konung GUSTAF den I:s Ärestod	"	KsÄrestod/sida/1/faksimil	b	sv	6	
 Konung Oscar I	"	DOscarI/sida/1/faksimil	bd	sv	2,6	
-Konung Thidereks af Bern	"	DThidereksAfBern/sida/1/faksimil	b	sv	1g	
+Konung Thidereks af Bern	"	DThidereksAfBern/sida/1/faksimil	b	sv	1i	
 Konungamördaren	"	Damördaren/sida/7/faksimil	bd	sv	7	
 Till Hans Majestät Konungen	"	DensÅterkomst/sida/1/faksimil	b	sv		
 Konungsmannens son	"	DsmannensSon/sida/1/faksimil	bc	sv	0,9	
 Kort Erinran till en god Barn-Uppfostran	"	@rtErinranTillEnGodBarn/sida/1/faksimil	b	sv		
-Krinolin-boken	"	?rinolinboken/sida/I.I/faksimil	b	sv	1s	
+Krinolin-boken	"	?rinolinboken/sida/I.I/faksimil	b	sv	1v	
 Kristna lärans införande i Swerige	"	AstnaLärans/sida/5/faksimil	b	sv		
 Kristoffers landslag [ms, 1550]	"	CoffersLandslagMS/sida/9/faksimil	b	sv		
 J anledning, af H. K. Höghet Kron-Prinsens Födelse	"	@onprinsensFödelse/sida/1/faksimil	b	sv		
@@ -1338,7 +1338,7 @@ Tankar på … Gustaf Adolphs ellofte födelse-dag	"	Qdag/sida/1/faksimil	b	sv
 Krönings-Wisor [...] Konung OSCAR Den I:stes och Drottning JOSEPHINA [...] 1844	"	@öningsWisor/sida/1/faksimil	b	sv	6,a	
 Kukeliku! En liten skrattkalender	"	?ukeliku1853/sida/3/faksimil	b	sv	5	
 Kukeliku!	"	H99/sida/1/faksimil	b	sv	0	
-Kongl. Maj:ts Nådiga Kungörelse, Angående Lugnets bibehållande den 22 Martii 1792	"	@ngörelse22Martii1792/sida/I/faksimil	bk	sv	j,z	
+Kongl. Maj:ts Nådiga Kungörelse, Angående Lugnets bibehållande den 22 Martii 1792	"	@ngörelse22Martii1792/sida/I/faksimil	bk	sv	j,11	
 Kunskap för alla I		AskapFörAlla1/sida/III/faksimil	b	sv		
 Kunskap för alla II		L2/sida/3/faksimil	b	sv		
 Kunskap för alla III		L3/sida/3/faksimil	b	sv		
@@ -1359,7 +1359,7 @@ Kärleks-Förklaringen, jemte Svar. Ett Conversations-Spel	"	DsFörklaringen/sid
 Kärleksbok	"	Ebok/sida/3/faksimil	b	sv		
 Kärleks-katekes för flickor och gossar [1883]	"	Ekatekes1883/sida/3/faksimil	b	sv	h	
 Kärleks-katekes för flickor och gossar [1890]	"	N90/sida/3/faksimil	b	sv	h	
-Kärleks-katekes för gossar	"	O1/sida/1/faksimil	b	sv	14	
+Kärleks-katekes för gossar	"	O1/sida/1/faksimil	b	sv	16	
 Kärleks-Katekes för Flickor och Gossar [1891]	"	Pb/sida/5/faksimil	b	sv	h	
 Kärleks-katekes för flickor	"	LFörFlickor1891/sida/1/faksimil	b	sv	h	
 Landsvägsriddaren och hans son	"	>Landsvägsriddaren/sida/1/faksimil	bf	sv	g	
@@ -1398,7 +1398,7 @@ Läse-Bok för Barn	"	EFörBarn1814/sida/I/faksimil	b	sv	0
 Läsebok för folkskolan	"	HFolkskolan/sida/5/faksimil	bf	sv	k	
 Läsebok för folkskolan [1868]	"	R1868/sida/I/faksimil	b	sv		
 Läsning för wåre Wänner I	"	AningFörWåreWänner1/sida/1/faksimil	b	sv		
-Läsning under Julen		EUnderJulen/sida/3/faksimil	b	sv	6,y	
+Läsning under Julen		EUnderJulen/sida/3/faksimil	b	sv	6,10	
 ”Lätta fruar” eller Skuggsidor ur storstadslifvet	Anonym	@ttaFruar/sida/1/faksimil	b	sv		
 En Resandes Löjliga Beskrifning	"	?öjligaBeskrifning/sida/1/faksimil	b	sv		
 Löjliga Spel Kort med Scener utur Fredmans epistlar	"	ESpelKortMedScener/sida/I/faksimil	b	sv		
@@ -1425,7 +1425,7 @@ Mennisko-Hjertats Historia	"	EohjertatsHistoria/sida/3/faksimil	b	sv
 Mensklighetens Röst	"	AsklighetensRöst/sida/1/faksimil	bk	sv	j	
 Mickel Räf	"	?ickelRäfSagaPåVers/sida/1/faksimil	b	sv	0	
 Midsommar	"	@dsommar/sida/1/faksimil	b	sv		
-Militärisk Bilderbok för Gossar	"	@litäriskBilderbok/sida/I/faksimil	b	sv	0,14	
+Militärisk Bilderbok för Gossar	"	@litäriskBilderbok/sida/I/faksimil	b	sv	0,16	
 Min första utflykt	"	@nFörstaUtflykt/sida/1/faksimil	b	sv		
 Min saliga hustrus lefnad och hädanfärd	"	ASaligaHustrus/sida/1/etext	b	sv	6,a	
 Min saliga hustrus lefnad och hädanfärd	"	Vfaksimil	b	sv	6,a	
@@ -1440,7 +1440,7 @@ Minnen från föreningen Concordia	"	DFrånConcordia/sida/5/faksimil	b	sv
 Minnesblommor från barnverlden	"	Csblommor1839/sida/3/faksimil	b	sv	0	
 Minnesblommor [1847]	"	K_1847/sida/1/faksimil	b	sv		
 Minnesblommor [1857]	"	N57/sida/1/faksimil	b	sv		
-Minnet af den 29 mars 1792	"	CtAfDen29Mars/sida/1/faksimil	b	sv	z	
+Minnet af den 29 mars 1792	"	CtAfDen29Mars/sida/1/faksimil	b	sv	11	
 Minnet Af Den 3 April 1789	"	I3April/sida/1/faksimil	b	sv		
 Minne, öfver … herr Israël Höijer	"	CÖfverRectorn/sida/1/faksimil	b	sv		
 Minne, öfver … herr Jonas Schenström	"	HSchenström/sida/1/faksimil	b	sv		
@@ -1484,7 +1484,7 @@ Nordiska harptoner		?ordiskaHarptoner/sida/3/faksimil	b	sv
 Nordstjernan 1845–1848		Bstjernan/sida/7/faksimil	b	sv		
 Nordstjernan 1844		J1844/sida/5/faksimil	b	sv		
 Nordstjernan 1859		L59/sida/5/faksimil	b	sv		
-Norna-Gests saga	Anonym	AnaGestsSaga/sida/5/faksimil	b	sv	1g	
+Norna-Gests saga	Anonym	AnaGestsSaga/sida/5/faksimil	b	sv	1i	
 Norrlands Stora Fogel-Handel, I Stockholm År 1773	"	ArlandsStoraFogel1773/sida/1/faksimil	b	sv	a,6	
 Notisjägaren	"	@tisjägaren/sida/4/faksimil	b	sv		
 Nu få vi skratta igen!	"	?uFåViSkrattaIgen/sida/1/faksimil	b	sv	5	
@@ -1535,7 +1535,7 @@ Utvald och nöjsam läsning	"	@jsamLäsning/sida/5/faksimil	b	sv
 Nöjsamma Förvandlingsbilder	"	DmaFörvandlingsbilder/sida/3/faksimil	b	sv	0	
 Också ett litet grand till de nödlidande i Småland	"	>OcksåEttLitetGrandTillDeNödlidandeSmåland/sida/1/faksimil	b	sv		
 Ode til fäderneslandet år 1789	"	?deTilFäderneslandet1789/sida/1/faksimil	b	sv		
-Ode Öfwer Den 16 Martii 1792	"	AÖfwerDen16Martii/sida/1/faksimil	b	sv	z	
+Ode Öfwer Den 16 Martii 1792	"	AÖfwerDen16Martii/sida/1/faksimil	b	sv	11	
 Ode öfwer liuset	"	FLiuset/sida/3/faksimil	b	sv		
 Ohjelpligt förloradt	"	?hjelpligtFörloradt/sida/1/faksimil	b	sv		
 Olydnadens följder	"	?lydnadensFöljder/sida/1/faksimil	b	sv	0	
@@ -1575,7 +1575,7 @@ Pilgrimen. En samling sånger	"	@lgrimen1869/sida/1/faksimil	b	sv
 Pilgrimsfärder till Jerusalem	"	Esfärder/sida/5/faksimil	bc	sv	6,9	
 Piller mot dåligt lynne	"	AlerMotDåligtLynne/sida/1/faksimil	b	sv	5	
 Poetiska försök af en arbetslös	"	?oetiskaFörsökAfEnArbetslös/sida/3/faksimil	b	sv		
-Poetiska julklappar	"	FJulklappar/sida/5/faksimil	b	sv	y	
+Poetiska julklappar	"	FJulklappar/sida/5/faksimil	b	sv	10	
 Poetiskt alfabet	"	EtAlfabet/sida/3/faksimil	b	sv		
 Prat. Strömstad den 10 augusti 1888	"	?rat/sida/4/faksimil	b	sv		
 Preciosa	"	@eciosa/sida/3/faksimil	b	sv		
@@ -1589,8 +1589,8 @@ Prinsessan uppå Glasberget	"	HUppåGlasberget/sida/1/faksimil	b	sv	6
 Profetisk almanach för år 1834	"	@ofetiskAlmanach/sida/1/faksimil	b	sv		
 Prophetia Sibyllæ	"	AphetiaSibyllae/sida/1/faksimil	b	sv		
 Miscellanee in prosa italiana I	"	AsaItaliana1/sida/1/faksimil	b	it		
-Kongl. Maj:ts och Rikets Swea Hof-Rätts Protocoller... rörande det, å Gustaf III:dje föröfwade mord	"	AtocollerCarlscrona/sida/1/faksimil	bk	sv	j,z	
-Protocoller, Hållne uti Högste Domstol, rörande å Gustaf den III:dje föröfwade mord	"	IHögsteDomstol/sida/1/faksimil	bk	sv	z,j	
+Kongl. Maj:ts och Rikets Swea Hof-Rätts Protocoller... rörande det, å Gustaf III:dje föröfwade mord	"	AtocollerCarlscrona/sida/1/faksimil	bk	sv	j,11	
+Protocoller, Hållne uti Högste Domstol, rörande å Gustaf den III:dje föröfwade mord	"	IHögsteDomstol/sida/1/faksimil	bk	sv	11,j	
 Pröfningar	"	@öfningar/sida/6/faksimil	b	sv		
 Psalm-Kirje	"	?salmkirje1876/sida/3/faksimil	b		c	
 En Spritt Ny och öfwermåttan putslustig Pålsk Lång-Dans	"	?utslustigPålskLångDans/sida/1/faksimil	b	sv	a,6	
@@ -1609,7 +1609,7 @@ Reskamraten	"	Akamraten/sida/1/faksimil	b	sv	6
 Riddaren med Jernhanden	"	?iddarenMedJernhanden/sida/1/faksimil	bd	sv	7	
 Rikedomen och hedern	"	@kedomenOchHedern/sida/3/faksimil	b	sv		
 Rikskansleren Axel Oxenstjerna	"	AskanslerenAxel/sida/5/faksimil	b	sv	6,a	
-Rim-Tusse	"	@mTusse/sida/III/faksimil	b	sv	y	
+Rim-Tusse	"	@mTusse/sida/III/faksimil	b	sv	10	
 Rivalerna	"	@valerna/sida/1/faksimil	b	sv		
 Roliga Samtal och Spits-fundiga Jnfällen	"	?oligaSamtal/sida/3/faksimil	b	sv	5	
 Rosa. Vittert album		@sa/sida/5/faksimil	b	sv		
@@ -1657,7 +1657,7 @@ Sanningens Granskning Så öfwer Flickors Ostadighet, Som emot det deröfwer gif
 Sanningens testamente til svenska folket	"	HTestamente/sida/3/faksimil	b	sv		
 Sannsagor från Apamea	"	BsagorFrånApamea/sida/1/faksimil	b	sv		
 Satanalier	"	@tanalier/sida/I/faksimil	b	sv		
-Kort Berättelse om Satans grufweliga grasserande uti en mans hus	"	CsGrufweliga/sida/1/faksimil	bn	sv	11,6	
+Kort Berättelse om Satans grufweliga grasserande uti en mans hus	"	CsGrufweliga/sida/1/faksimil	bn	sv	13,6	
 Satans jämmerliga graserande wid Tyskbagarsbergen	"	DJämmerliga/sida/3/faksimil	b	sv		
 Schaktaren Petterssons Sägner	"	?chaktarenPettersson/sida/3/faksimil	b	sv		
 Schambridias strandning eller En bild ur människans lif och öden	"	BmbridiasStrandning/sida/1/faksimil	b	sv		
@@ -1721,7 +1721,7 @@ Små djurbilder	"	Bjurbilder/sida/3/faksimil	b	sv	0
 Små julhistorier berättade för syskon och kusiner	"	AJulhistorier/sida/1/faksimil	b	sv		
 Små poetiska utflykter i naturens rike	"	APoetiskaUtflykter/sida/3/faksimil	b	sv		
 Små vitterhetsprof på vers och prosa	"	AVitterhetsprof/sida/V/faksimil	b	sv		
-Små-Barnens bästa julklapp	"	AbarnensBästaJulklapp/sida/3/faksimil	b	sv	y,0	
+Små-Barnens bästa julklapp	"	AbarnensBästaJulklapp/sida/3/faksimil	b	sv	10,0	
 Småflickornas lekar	"	AflickornasLekar/sida/1/faksimil	b	sv	0	
 Småländska bondhöfdingar	"	AländskaBondhöfdingar/sida/1/faksimil	bd	sv	7	
 Småstycken i bunden och obunden form I		Astycken1/sida/7/faksimil	b	sv		
@@ -1922,7 +1922,7 @@ Tusende och En Afton-Stund 8	"	T8/sida/1/faksimil	b	sv
 Tvenne onklar	"	?venneOnklar/sida/5/faksimil	b	sv		
 Läsning för tjenare 2. Tvänne hem	"	@änneHem/sida/3/faksimil	b	sv		
 Tvärs öfver gatan	"	ArsÖfverGatan/sida/1/faksimil	b	sv		
-Två Berättelser	"	@åBerättelser1904/sida/1/faksimil	bf	sv	g,y	
+Två Berättelser	"	@åBerättelser1904/sida/1/faksimil	bf	sv	g,10	
 Två dikter af Rudolf	"	ADikter1909/sida/3/faksimil	bf	sv	g	
 Två nya och tidsenliga Visor … En svensk valsång … ”Billigt pris”	"	ANyaOchTidsenligaVisor/sida/1/etext	b	sv	6,a	
 Två nya och tidsenliga Visor … En svensk valsång … ”Billigt pris”	"	Xida/1/faksimil	b	sv	6,a	
@@ -1947,7 +1947,7 @@ Läsning för tjenare 4. Tänker du att gifta dig?	"	?änkerDuAttGiftaDig/sida/3
 Utförlig och sanfärdig Berättelse… Tå Schlippenbach 1701…	"	?åSchlippenbach/sida/1/faksimil	b	sv		
 Då mademoiselle Ullerica Christina Hulthin afled	"	>UllericaChristinaHulthin/sida/1/faksimil	b	sv		
 Twenne helt Undersamma Berättelser	"	?ndersammaBerättelser/sida/1/faksimil	b	sv	a	
-Kongl. Maj:ts och Rikets Swea Hof-Rätts Protocoller... rörande det, å Gustaf III:dje föröfwade mord	"	Dökningsmålet/sida/1/faksimil	bk	sv	z,j	
+Kongl. Maj:ts och Rikets Swea Hof-Rätts Protocoller... rörande det, å Gustaf III:dje föröfwade mord	"	Dökningsmålet/sida/1/faksimil	bk	sv	11,j	
 Underwisning För ett Ungt Fruentimmer	"	CwisningFörEttUngt/sida/1/faksimil	b	sv		
 Unga Karls hästar	"	@gaKarlsHästar/sida/1/faksimil	b	sv	0	
 Ungdoms-Landet [1853]	"	AdomsLandet1853/sida/1/faksimil	b	sv	6	
@@ -1963,7 +1963,7 @@ Ur Skämtportföljen	"	@Skämtportföljen/sida/1/faksimil	b	sv	5
 Ur Wägen! Ur Wägen! Alt Pillerpack!	"	@WägenUrWägenAlt/sida/1/faksimil	b	sv		
 Ut i verlden	"	?tIVerlden/sida/1/faksimil	b	sv		
 Utdrags-Visa	"	@dragsvisa/sida/1/faksimil	b	sv		
-Kongl. Maj:ts och Rikets Swea Hof-Rätts Utslag Öfver Capitainen Jacob Johan Anckarström	"	@slagÖfverAnckarström/sida/1/faksimil	bk	sv	j,z	
+Kongl. Maj:ts och Rikets Swea Hof-Rätts Utslag Öfver Capitainen Jacob Johan Anckarström	"	@slagÖfverAnckarström/sida/1/faksimil	bk	sv	j,11	
 Vackra Ida	"	>VackraIda/sida/1/faksimil	b	sv		
 ”Vackra Margit”	"	DMargit/sida/1/faksimil	bf	sv	g	
 Vackra taflor för snälla barn	"	DTaflorFörSnälla/sida/5/faksimil	b	sv	0	
@@ -2037,7 +2037,7 @@ Wittert Allahanda		@ttertAllahanda/sida/5/faksimil	b	sv
 Wow! Wow! Berättelser	Anonym	?owWow/sida/1/faksimil	b	sv	0	
 Ypomnema Parmense in adventv Gvstavi III	"	>YpomnemaParmense/sida/I/faksimil	b	la		
 Ytterligare svar på skriften kallad Tankar om Flickors Ostadighet	"	?tterligareSvarPåSkriften/sida/1/faksimil	b	sv		
-Kongl. Maj:ts och Rikets Swea Hof-Rätts Ytterligare Utslag... angående det, å Gustaf III:dje…	"	IUtslag/sida/1/faksimil	bk	sv	j,z	
+Kongl. Maj:ts och Rikets Swea Hof-Rätts Ytterligare Utslag... angående det, å Gustaf III:dje…	"	IUtslag/sida/1/faksimil	bk	sv	j,11	
 Ädel sång		>ÄdelSång/sida/1/faksimil	b	sv		
 Ädelmodiga Gärningar	Anonym	BmodigaGärningar/sida/5/faksimil	b	sv		
 Äldre Västgötalagen och dess bilagor. Del 1	"	?ldreVästgötalagenI/sida/3/faksimil	b	sv		
@@ -2063,8 +2063,8 @@ Dikter	Appelberg, Henrik Adolf	9HA/titlar/Dikter/sida/3/faksimil	b	sv	1
 Ludvigs Sånger i urval	Appelberg, John	9J/titlar/LudvigsSånger/sida/1/faksimil	b	sv		
 Underdånigt Fägnads-Tal	Appelroht, Christian Peter	5rohtCP/titlar/UnderdånigtFägnadstal/sida/5/faksimil	bd	sv	u	
 Mönstergård	Arbman, Eva	1rbmanE/titlar/Mönstergård/sida/1/faksimil	b	sv		
-Litte för ro skull [1911]	Arbman, Rosa	6R/titlar/LitteFörRoSkull/sida/1/faksimil	ab	sv	10	
-Litte för ro skull [1891]	"	N1891/sida/1/faksimil	ab	sv	10	
+Litte för ro skull [1911]	Arbman, Rosa	6R/titlar/LitteFörRoSkull/sida/1/faksimil	ab	sv	12	
+Litte för ro skull [1891]	"	N1891/sida/1/faksimil	ab	sv	12	
 Troll-Anna i Bäckmon [1905]	"	?TrollAnna/sida/5/faksimil	b	sv		
 Troll-Anna i Bäckmon [1902]	"	H1902/sida/3/faksimil	b	sv		
 Bihang Af En Wäns Swar Utur Stockholm	Arckenholtz, Johan	2ckenholtzJ/titlar/BihangAfEnVänsSvar/sida/1/faksimil	b	sv		
@@ -2118,8 +2118,8 @@ Den anspråksfulla blygsamheten. Auktoritet och genus i 1830-talets svenska roma
 Fjell-blommor	Arrhén von Kapfelman, Erik Jakob	2rhénvonKapfelmanEJ/titlar/Fjellblommor/sida/1/faksimil	b	sv		
 Skandinawisk Folksång	"	LSkandinawiskFolksång/sida/1/faksimil	b	sv	6	
 Västkuststäder	Arsenius, Sam	2seniusS/titlar/Västkuststäder/sida/3/faksimil	b	sv		
-Manuductio Ad Poesin Svecanam [1996]	Arvidi, Andreas	2vidiA/titlar/Manuductio/sida/III/faksimil	bd	sv	8,12	
-Manuductio Ad Poesin Svecanam [1651]	"	IAdPoesinSvecanam1651/sida/5/faksimil	bd	sv	8,12	
+Manuductio Ad Poesin Svecanam [1996]	Arvidi, Andreas	2vidiA/titlar/Manuductio/sida/III/faksimil	bd	sv	8,14	
+Manuductio Ad Poesin Svecanam [1651]	"	IAdPoesinSvecanam1651/sida/5/faksimil	bd	sv	8,14	
 Någre sköne lustige och Liuflige Wijsor	"	?SköneLustigeWijsor/sida/I/faksimil	b	sv		
 En tur till Mullsjö	Arvidson, Bernt	5sonB/titlar/EnTurTillMullsjö/sida/1/faksimil	b	sv		
 I förbifarten	"	AIFörbifarten/sida/1/faksimil	b	sv		
@@ -2295,7 +2295,7 @@ Hälleberget och kavaljeren	"	@HällebergetOchKavaljeren/sida/I/faksimil	b	sv	1
 Under Häxböles sol	"	@UnderHäxbölesSol/sida/I/faksimil	b	sv	1	
 Vindspel	"	@Vindspel/sida/I/faksimil	b	sv	1	
 Ålandsjungfrun	"	@Ålandsjungfrun/sida/I/faksimil	b	sv	1	
-Från det okändas värld	Backman, Torsten Alfred	7TA/titlar/FrånDetOkändasVärld/sida/V/faksimil	b	sv	1o	
+Från det okändas värld	Backman, Torsten Alfred	7TA/titlar/FrånDetOkändasVärld/sida/V/faksimil	b	sv	1q	
 Badins dagbok [ms]	Badin, Adolf Ludvig Gustaf Fredric Albert Couschi	2dinG/titlar/BadinsDagbok/sida/1/faksimil	b	sv		
 Gösta Bagges minnesanteckningar 1	Bagge, Gösta	2ggeG/titlar/Minnesanteckningar1/sida/i/faksimil	b	sv		
 Gösta Bagges minnesanteckningar 2	"	P2/sida/V/faksimil	bd	sv	f	
@@ -2351,7 +2351,7 @@ Götheborgs grädde, förr och nu I	Beckman, Edvard	8dvard/titlar/GötheborgsGr�
 Götheborgs grädde, förr och nu II	"	U2/sida/3/faksimil	b	sv		
 Utan namn	"	EUtanNamn/sida/9/faksimil	b	sv		
 Minnen af Lediga Stunder	Beckman, Johan Wilhelm	7JW/titlar/MinnenAfLedigaStunder/sida/I/faksimil	bd	sv	r,2	
-Grunddragen af den svenska versläran	Beckman, Natanael	7N/titlar/GrunddragenAfVersläran/sida/7/faksimil	b	sv	12	
+Grunddragen af den svenska versläran	Beckman, Natanael	7N/titlar/GrunddragenAfVersläran/sida/7/faksimil	b	sv	14	
 Studier i outgivna fornsvenska handskrifter		@OutgivnaFornsvenskaHandskrifter/sida/I/faksimil	b	sv		
 Kärlek	Beckman, Susen	7S/titlar/Kärlek/sida/1/faksimil	b	sv		
 Blida stämningsstunder	Beer, Octavio	2erO/titlar/BlidaStämningsstunder/sida/2/faksimil	b	sv		
@@ -2580,8 +2580,8 @@ Labans barn	"	BsBarn/sida/I/faksimil	b	sv
 Storhamns-prästen	"	=Storhamnsprästen/sida/3/faksimil	b	sv		
 Uleskär	"	=UleskärRoman/sida/I/faksimil	b	sv		
 Vägen tillbaka	"	=VägenTillbaka/sida/I/faksimil	b	sv		
-Julklappsverser och grötrim	Berg, Erik	4Erik/titlar/Julklappsverser/sida/1/faksimil	b	sv	y	
-Silfverhvit och Lillvacker	Berg, Fridtjuv	4F/titlar/SilfverhvitOchLillvacker/sida/1/faksimil	bn	sv	0,1h	
+Julklappsverser och grötrim	Berg, Erik	4Erik/titlar/Julklappsverser/sida/1/faksimil	b	sv	10	
+Silfverhvit och Lillvacker	Berg, Fridtjuv	4F/titlar/SilfverhvitOchLillvacker/sida/1/faksimil	bn	sv	0,1j	
 Svenska folksagor 1 [Sagabiblioteket, 1899]		>venskaFolksagor1_1899/sida/I/etext	b	sv	0,n	
 Svenska folksagor 1 [Sagabiblioteket, 1899]		X/V/faksimil	b	sv	0,n	
 Svenska folksagor 1 [Sagabiblioteket, 1944]		P944/sida/1/etext	b	sv	0,n	
@@ -2613,9 +2613,9 @@ Märkliga svenska stenar från forntid och nutid	"	>MärkligaSvenskaStenar/sida/
 Märkligheter ur kärleks- och äktenskapslifvet i Sverige	"	EheterUrKärleks/sida/I/faksimil	b	sv		
 Skildringar ur svenska prestmäns lif		>SkildringarUrSvenskaPrestmänsLif/sida/VII/faksimil	bd	sv	2,d	
 Stockholms blodbestänkta jord	Berg, Per Gustaf	?tockholmsBlodbestänktaJord/sida/v/faksimil	bk	sv	j	
-Svensk mystik	"	?venskMystik/sida/I/etext	bn	sv	11	
+Svensk mystik	"	?venskMystik/sida/I/etext	bn	sv	13	
 Svenska adelsmäns öden		DaAdelsmänsÖden/sida/7/faksimil	bd	sv	2,d	
-Svenska folkets seder		EFolketsSeder/sida/I/faksimil	bn	sv	p,11	
+Svenska folkets seder		EFolketsSeder/sida/I/faksimil	bn	sv	p,13	
 Svenska minnen på utländska orter	Berg, Per Gustaf	EMinnenPåUtländska/sida/I/faksimil	b	sv		
 Skildringar ur svenska mäns ungdomslif samt Skolhistorier		FänsUngdomslif/sida/VII/faksimil	bd	sv	2	
 Svenskt konversationslexikon 1		DtKonversationslexikon1/sida/VII/faksimil	b	sv		
@@ -2705,14 +2705,14 @@ Indianiske Bref	Bergeström, Hans	5strömH/titlar/IndianiskeBref/sida/7/faksimil
 Bibliografi över Victoria Benedictsson	Bergfasth, Cecilia	4fasthC/titlar/Bibliografi/sida/1/faksimil	b	sv		
 Fadermördaren	Berggren, August	4grenA/titlar/Fadermördaren/sida/1/faksimil	b	sv		
 Göken. Ett och annat rim-försök	Berggren, August J.	9J/titlar/Göken/sida/1/faksimil	b	sv		
-Robotarnas gud	Berggren, Elfred	8El/titlar/RobotarnasGud/sida/3/etext	b	sv	1c	
-Robotarnas gud	"	UV/faksimil	b	sv	1c	
+Robotarnas gud	Berggren, Elfred	8El/titlar/RobotarnasGud/sida/3/etext	b	sv	1e	
+Robotarnas gud	"	UV/faksimil	b	sv	1e	
 Fru Pukelin och hennes man	Berggren, Hilma	8H/titlar/FruPukelinOchHennesMan/sida/1/faksimil	b	sv	3	
 Från lumppapper till ZIP-diskett	Berggren, Maria	8Maria/titlar/FrånLumppapperTillZIP/sida/3/faksimil	bd	sv	8	
 Efter ofreden	Bergh, John	4hJ/titlar/EfterOfreden/sida/3/faksimil	b	sv	1	
 Olof Grehn	"	>OlofGrehn/sida/5/faksimil	b	sv	1	
 Santa Rosita	"	>SantaRosita/sida/5/faksimil	b	sv	1	
-Om konst och annat	Bergh, Richard	5R/titlar/OmKonstOchAnnat/sida/I/faksimil	b	sv	1e	
+Om konst och annat	Bergh, Richard	5R/titlar/OmKonstOchAnnat/sida/I/faksimil	b	sv	1g	
 Dikter	Berghman, Nils	5manN/titlar/Dikter/sida/3/faksimil	b	sv		
 Skrift-Samling. Första Flocken. Innehållande Fägne-Dickter, Brölops- Begrafnings- Och andra…	Berghult, Anders	5ultA/titlar/SkriftSamling/sida/1/faksimil	bc	sv	9	
 Tal, Om Läckerheter I	Bergius, Bengt	4iusB/titlar/TalOmLäckerheter1/sida/I/faksimil	b	sv		
@@ -2729,7 +2729,7 @@ Framåt! Nykterhetspoem af Erik B.	Berglund, Erik Wilhelm	8EW/titlar/Framåt/sid
 ”En älskvärd uppenbarelse!” Om receptionen av moster Lisen i Alfhild Agrells Dömd		8K/titlar/EnÄlskvärdUppenbarelse/sida/I/faksimil	bi	sv	3,l	
 ”Männen hafva vissa privilegier – och de flesta bruka dem”. Om dubbelmoralen i Alfhild Agrells…		AMännenHafvaVissaPrivilegier/sida/I/faksimil	bi	sv	3,l	
 Vilken roll spelar könet? Om iscensättningen av genusidentiteter i Frida Stéenhoffs pjäs Lejonets…		AVilkenRollSpelarKönet/sida/I/faksimil	bi	sv	3,l	
-Populär verslära	Berglund, Per Olof	8PO/titlar/PopularVerslära/sida/5/faksimil	b	sv	12	
+Populär verslära	Berglund, Per Olof	8PO/titlar/PopularVerslära/sida/5/faksimil	b	sv	14	
 ”Pruthuset” i Norrby	"	CruthusetINorrby/sida/3/faksimil	b	sv		
 Två gesäller	"	BTvåGesäller/sida/1/faksimil	b	sv		
 Den unge brukspatronen	Berglund, Victoria	8V/titlar/DenUnge/sida/5/faksimil	b	sv		
@@ -2785,7 +2785,7 @@ Till tant och fosterlandet	"	@TillTant/sida/I/faksimil	b	sv	5
 Unga Petterssons	"	@UngaPetterssons/sida/1/faksimil	b	sv	5	
 Ursäkta, att jag stör	"	ArsäktaAttJagStör/sida/3/faksimil	b	sv	5	
 Se här äro de!	Bergman, Daniel Fredrik	8F/titlar/SeHär/sida/5/faksimil	b	sv		
-Tal, Då Högstsalig Konung Gustaf III:s Döds-Beredelse …	Bergman, Gustaf	7G/titlar/GustafIIIsDödsberedelse/sida/1/faksimil	b	sv	z	
+Tal, Då Högstsalig Konung Gustaf III:s Döds-Beredelse …	Bergman, Gustaf	7G/titlar/GustafIIIsDödsberedelse/sida/1/faksimil	b	sv	11	
 Amourer	Bergman, Hjalmar	7Hj/titlar/Amourer/sida/3/etext	b	sv		
 Blå blommor	"	ABlåBlommor/sida/I/etext	b	sv		
 Chefen fru Ingeborg	"	AChefenfruIngeborg/sida/3/etext	b	sv		
@@ -2847,7 +2847,7 @@ Tal, Då Konungens Tro-Man …	"	9rik/titlar/Guldbröllop/sida/3/faksimil	b	sv
 Tillfällighetsdikter	Bergsten, Richard	8R/titlar/Tillfällighetsdikter/sida/4/faksimil	b	sv		
 Utländska pjäser spelade på Stockholms teatrar och sända i radio och TV 1863–1999	Bergstrand, Erik	6randE/titlar/UtländskaPjäser/sida/1/faksimil	bi	sv	l	
 Ebba Stenbock	Bergstrand, Per Emanuel	:PE/titlar/EbbaStenbock/sida/1/faksimil	b	sv		
-Grunderna för vers-skrifning	"	DGrundernaFörVersskrifning/sida/II/faksimil	b	sv	12	
+Grunderna för vers-skrifning	"	DGrundernaFörVersskrifning/sida/II/faksimil	b	sv	14	
 Magdeburgs hämnare	"	DMagdeburgsHämnare/sida/4/faksimil	bd	sv	7	
 Odowalsky. Skildring från tretiåra krigets slut	"	DOdowalsky/sida/1/faksimil	b	sv		
 Olle Smed	"	ElleSmed/sida/1/faksimil	b	sv		
@@ -2945,7 +2945,7 @@ Det hände en gång	"	AtHändeEnGång/sida/1/faksimil	b	sv	0
 Duktiga Annika	"	@uktigaAnnika/sida/1/faksimil	b	sv	0	
 Farbror Blås nya båt	"	?FarbrorBlåsNyaBåt/sida/1/faksimil	b	sv	0	
 Farmor och Fjunlätt och andra sagor	"	BmorOchFjunlätt/sida/1/faksimil	b	sv	0	
-Farmors lapptäcke	"	EsLapptäcke/sida/1/faksimil	b	sv	0,19	
+Farmors lapptäcke	"	EsLapptäcke/sida/1/faksimil	b	sv	0,1b	
 Görans bok	"	?GöransBok/sida/1/faksimil	b	sv	0	
 Hattstugan	"	?Hattstugan/sida/1/faksimil	b	sv	0	
 Herr Peter	"	@errPeter/sida/1/faksimil	b	sv	0	
@@ -3050,7 +3050,7 @@ Uppenbarelser [ms, cirka 1500]	"	ObMS/sida/1r/faksimil	bc	sv	9
 Den heliga Birgittas uppenbarelser		MIUrval/sida/I/faksimil	b	sv		
 Storm och stiltje	Bièrke, Nils Svensson	2èrkeNS/titlar/StormOchStiltje/sida/1/faksimil	b	sv		
 Öga för öga	"	@ÖgaFörÖga/sida/3/faksimil	b	sv		
-Sagan om Frithiof den fräcke eller modige		2örnerEJ/titlar/FrithiofDenFräcke/sida/5/faksimil	b	sv	1g	
+Sagan om Frithiof den fräcke eller modige		2örnerEJ/titlar/FrithiofDenFräcke/sida/5/faksimil	b	sv	1i	
 Inledning Til de Yfwerborna Göters Gamla Häfder	Biörner, Eric Julius	AInledningTilDeYfwerbornaGöters/sida/I/faksimil	b	la		
 Nordisk Hjälta Prydnad	"	ANordiskHjältaPrydnad/sida/I/faksimil	b	sv		
 Nordiska Kämpa Dater	"	HaKämpaDater/sida/I.1/faksimil	b			
@@ -3302,8 +3302,8 @@ Grefve Filip Königsmark eller Svartsjuka och hämnd	"	BrefveFilipKönigsmark/si
 Gunstlingarne	"	Bunstlingarne/sida/5/faksimil	bd	sv	7	
 Israeliten	"	AIsraeliten/sida/5/faksimil	b	sv		
 Johan Gyllenstjerna eller Kärlek och politik	"	AJohanGyllenstjerna/sida/5/faksimil	bd	sv	7	
-Julklapp till lilla Helga	"	Bulklapp/sida/1/faksimil	b	sv	0,b,y	
-Julklapp till lille Gustaf	"	IGustaf/sida/1/faksimil	b	sv	14	
+Julklapp till lilla Helga	"	Bulklapp/sida/1/faksimil	b	sv	0,b,10	
+Julklapp till lille Gustaf	"	IGustaf/sida/1/faksimil	b	sv	16	
 Några små äktenskaps-skizzer I	"	ANågraSmå1/sida/5/faksimil	b	sv		
 Samlade noveller och skizzer	"	ASamladeNoveller/sida/7/faksimil	b	sv		
 Trolldomstecknet	"	ATrolldomstecknet/sida/5/faksimil	b	sv		
@@ -3334,7 +3334,7 @@ Skollärare John Chronschoughs memoarer	"	Xughsmemoarer/sida/VI/faksimil	b	sv
 Skollärare John Chronschoughs memoarer. Ny följd	"	XughsmemoarerNyfoljd/sida/iii/etext	b	sv		
 Smålandsknekten	"	Bmålandsknekten/sida/4/faksimil	b	sv		
 Svenska folksagor från skilda landskap	"	BvenskaFolksagor/sida/5/faksimil	b	sv		
-Visor på Ätradalens bygdemål	"	AVisor/sida/5/faksimil	ab	sv	10	
+Visor på Ätradalens bygdemål	"	AVisor/sida/5/faksimil	ab	sv	12	
 Bergtagen. Noveller	Bondestam, Anna	6tamA/titlar/Bergtagen/sida/3/etext	b	sv	1	
 Enskilt område	"	BEnskiltOmråde/sida/3/etext	b	sv	1	
 Fröken Elna Johansson. Roman	"	BFrökenElnaJohansson/sida/I/faksimil	b	sv	1	
@@ -3426,7 +3426,7 @@ För trädets skull	"	@TrädetsSkull/sida/3/etext	b	sv
 Gömda land	"	=GömdaLand/sida/3/etext	b	sv		
 Härdarna	"	=Härdarna/sida/3/etext	b	sv		
 Härdarna	"	KIII/faksimil	b	sv		
-Kallocain	"	=Kallocain/sida/3/etext	b	sv	1b,1u,1c	
+Kallocain	"	=Kallocain/sida/3/etext	b	sv	1d,1x,1e	
 Kris	"	>ris/sida/3/etext	b	sv		
 Merit vaknar	"	=MeritVaknar/sida/3/etext	b	sv		
 Moln	"	>oln/sida/3/etext	b	sv		
@@ -3460,15 +3460,15 @@ Biskop Hans Brasks registratur	Brask, Hans	3skH/titlar/BiskopHansBrasksRegistrat
 Calendarium Œconomicum	"	>CalendariumŒconomicum/sida/I/faksimil	b	sv		
 Filius Prodigus, Seu Imperitus Peregrinans	Brask, Samuel	5S/titlar/FiliusProdigus/sida/1/etext	b	sv	3	
 Filius Prodigus, Seu Imperitus Peregrinans	"	Tfaksimil	b	sv	3	
-Fornnordisk metrik	Brate, Erik	3teE/titlar/FornnordiskMetrik/sida/5/faksimil	b	sv	12	
+Fornnordisk metrik	Brate, Erik	3teE/titlar/FornnordiskMetrik/sida/5/faksimil	b	sv	14	
 Södermanlands runinskrifter		>SödermanlandsRuninskrifter/sida/-20/faksimil	b	sv		
 Östergötlands runinskrifter		>ÖstergötlandsRuninskrifter/sida/-6/faksimil	b	sv		
 Dikter	Bratt, Carl Arnold	4tCA/titlar/Dikter/sida/3/faksimil	b	sv		
-Rim och spökerier utgifna till julen	Bratt, Erland Axel	5EA/titlar/RimOchSpökerier/sida/4/faksimil	b	sv	y	
+Rim och spökerier utgifna till julen	Bratt, Erland Axel	5EA/titlar/RimOchSpökerier/sida/4/faksimil	b	sv	10	
 Nytt land. Dikter	Bratt, Iwan	5I/titlar/NyttLandDikter/sida/I/faksimil	b	sv		
 Runornas son	Bratt, John	5J/titlar/RunornasSon/sida/1/faksimil	b	sv		
 Slafvinnor	"	>Slafvinnor/sida/3/faksimil	b	sv		
-Spökhistorier	"	?pökhistorier/sida/I/faksimil	b	sv	1o	
+Spökhistorier	"	?pökhistorier/sida/I/faksimil	b	sv	1q	
 Mina hundra bekymmer	Brattström, Anders	5strömA/titlar/MinaHundraBekymmer/sida/3/faksimil	b	sv		
 Allra nyaste teater-bilderbok med rörliga figurer	Braun, Isabella	3unI/titlar/AllraNyasteTeaterbilderbok/sida/2/faksimil	b	sv	0	
 Berättelser och utkast	Braun, Wilhelm von	5Wvon/titlar/BerättelserOchUtkast/sida/5/faksimil	b	sv		
@@ -3535,7 +3535,7 @@ Famillen H*** [2000]	"	?FamillenH/sida/III/etext	b	sv
 Famillen H*** [1830]	"	Hxxx/sida/78/faksimil	b	sv		
 Famillen H***. Fortsättning	"	KFortsattning/sida/10/faksimil	b			
 Fyrväplingen. Vers och prosa	Bremer, Fredrika; Knös, Thekla; Müller, Louise;…	@yrväplingen/sida/I/faksimil	b	sv		
-Grannarne	Bremer, Fredrika	?Grannarne/sida/III/etext	b	sv	1d	
+Grannarne	Bremer, Fredrika	?Grannarne/sida/III/etext	b	sv	1f	
 Hemmen i den nya verlden I	"	?HemmenIDenNyaVerlden1/sida/v/faksimil	b	sv		
 Hemmen i den nya verlden II	"	S2/sida/I/faksimil	b	sv		
 Hemmen i den nya verlden III	"	S3/sida/I/faksimil	b	sv		
@@ -3561,7 +3561,7 @@ Nya teckningar utur hvardagslifvet 1. Presidentens döttrar I	"	M_1/sida/1/faksi
 Nya teckningar utur hvardagslifvet 1. Presidentens döttrar II	"	N2/sida/241/faksimil	b	sv		
 Nya teckningar utur hvardagslifvet 2. Nina I	"	L2/sida/I/faksimil	b	sv		
 Nya teckningar utur hvardagslifvet 2. Nina II	"	M_2/sida/I/faksimil	b	sv		
-Nya teckningar utur hvardagslifvet 3. Grannarne	"	L3/sida/I.I/faksimil	b	sv	1d	
+Nya teckningar utur hvardagslifvet 3. Grannarne	"	L3/sida/I.I/faksimil	b	sv	1f	
 Nya teckningar utur hvardagslifvet 4. Hemmet I–II	"	L4/sida/3/faksimil	b	sv		
 Nya teckningar utur hvardagslifvet 4. Hemmet III–IV	"	M2/sida/3/faksimil	b	sv		
 Nya teckningar utur hvardagslifvet 5. Strid och frid	"	L5/sida/1/etext	b	sv		
@@ -3600,10 +3600,10 @@ Tal af Akademiens Præses	"	BTalAfAkademiensPræses/sida/1/faksimil	b	sv	i
 Tankebilder	"	Dnkebilder/sida/3/faksimil	b	sv		
 Vitterhets-försök I	"	BVitterhetsförsök1/sida/11/faksimil	b	en		
 Vitterhets-försök II	"	R2/sida/3/faksimil	b	sv		
-Den brokiga pelargången	Brising, Harald	3singH/titlar/DenBrokigaPelargången/sida/VII/faksimil	b	sv	1e	
-Svensk bok-katalog för åren 1866–1875	Broberg, Carl Johan; Vasenius, Valfrid	2obergCJ/titlar/SvenskBokkatalog1866/sida/VI/faksimil	b	sv	1a	
-Svensk bok-katalog för åren 1876–1885	Broberg, Carl Johan; Vasenius, Valfrid; Bagge,…	S76/sida/VI/faksimil	b	sv	1a	
-Svensk bok-katalog för åren 1896–1900	Broberg, Carl Johan; Gödel, Vilhelm; Löfving,…	S96/sida/VI/faksimil	b	sv	1a	
+Den brokiga pelargången	Brising, Harald	3singH/titlar/DenBrokigaPelargången/sida/VII/faksimil	b	sv	1g	
+Svensk bok-katalog för åren 1866–1875	Broberg, Carl Johan; Vasenius, Valfrid	2obergCJ/titlar/SvenskBokkatalog1866/sida/VI/faksimil	b	sv	1c	
+Svensk bok-katalog för åren 1876–1885	Broberg, Carl Johan; Vasenius, Valfrid; Bagge,…	S76/sida/VI/faksimil	b	sv	1c	
+Svensk bok-katalog för åren 1896–1900	Broberg, Carl Johan; Gödel, Vilhelm; Löfving,…	S96/sida/VI/faksimil	b	sv	1c	
 Broder Lustig		7FA/titlar/BroderLustig/sida/1/faksimil	b	sv	5	
 Repertoar för Stockholms teatrar	Broberg, Frans August; Säfström, August	ARepertoar/sida/1/faksimil	b	sv		
 Homo sapiens L. Studier i Carl von Linnés naturuppfattning och människolära	Broberg, Gunnar	7G/titlar/HomoSapiensL/sida/I/faksimil	b	sv		
@@ -3669,8 +3669,8 @@ Stockholms-Interiörer I	"	BStockholmsinteriörer1/sida/2/faksimil	b	sv
 Stockholms-Interiörer II	"	V2/sida/2/faksimil	b	sv		
 Stockholms-Interiörer III	"	V3/sida/2/faksimil	b	sv		
 Allmogelifwet i Ingelstads härad i Skåne	Bruzelius, Nils G.	9NG/titlar/AllmogelifwetIIngelstadsHärad/sida/VII/faksimil	b	sv	p	
-Svenska fornlemningar I. Skåne	"	CSvenskaFornlemningar1/sida/VII/faksimil	b	sv	1i	
-Svenska fornlemningar II. Skåne, Småland, Öland och Gottland	"	W2/sida/VII/faksimil	b	sv	1i	
+Svenska fornlemningar I. Skåne	"	CSvenskaFornlemningar1/sida/VII/faksimil	b	sv	1k	
+Svenska fornlemningar II. Skåne, Småland, Öland och Gottland	"	W2/sida/VII/faksimil	b	sv	1k	
 För nöjes skull	Bruzelius, Viktor	9V/titlar/FörNöjesSkull/sida/2/faksimil	b	sv		
 Ur luntan	"	BUrLuntan/sida/2/faksimil	b	sv		
 ”Caja”	Bråkenhielm, Malvina	2åkenhielmM/titlar/Caja/sida/I/faksimil	b	sv		
@@ -3689,26 +3689,26 @@ Zigenarblod	"	DZigenarblod/sida/3/faksimil	b	sv
 Där svenskt och finskt mötas	Bucht, Henning	1uchtH/titlar/DärSvensktOchFinsktMötas/sida/5/faksimil	b	sv	p	
 Femtio års kamp för kvinnorösträtten	Bugge Wicksell, Anna	2ggeWicksellA/titlar/FemtioÅrsKamp/sida/1/faksimil	bf	sv	q	
 Eugene Aram	Lytton, Edward Bulwer Lytton	2lwerLytton/titlar/EugeneAram/sida/9/faksimil	b	sv		
-Julberättelser för stora och små	Bungener, Félix	2ngenerF/titlar/Julberättelser/sida/5/faksimil	b	sv	y,0	
+Julberättelser för stora och små	Bungener, Félix	2ngenerF/titlar/Julberättelser/sida/5/faksimil	b	sv	10,0	
 Den Wackra Aftonen, eller De Giftsjuka Fruntimren	Bunth, Christopher Daniel	3thCD/titlar/DenWackraAftonen/sida/1/faksimil	b	sv		
 Det Höga Spanmåls-Priset, eller Den Dumma Egennyttan	"	AtHögaSpanmålspriset/sida/1/faksimil	b	sv		
 Smaken öker Begäret, eller Brännwins Förbudet	"	?SmakenÖkerBegäret/sida/1/faksimil	b	sv		
 Christens Resa I	Bunyan, John	3yanJ/titlar/ChristensResa1/sida/III/faksimil	bc	sv	9	
 Christens Resa II	"	L2/sida/1/faksimil	bc	sv	9	
-Adul-runa redi-viva [ms, cirka 1642]	Bureus, Johannes	2reusJ/titlar/Adulruna/sida/1/faksimil	b	la	18	
+Adul-runa redi-viva [ms, cirka 1642]	Bureus, Johannes	2reusJ/titlar/Adulruna/sida/1/faksimil	b	la	1a	
 Antiqitates Scanzianæ [ms]	"	@ntiqitatesScanzianae/sida/i/faksimil	b	la		
-Burerunor. En kladd, om ett nytt Rune-språk [ms]	"	?Burerunor/sida/1/faksimil	b	la	18	
+Burerunor. En kladd, om ett nytt Rune-språk [ms]	"	?Burerunor/sida/1/faksimil	b	la	1a	
 Characteristica. Strödda anteckningar [ms, cirka 1625]	"	?Characteristica/sida/1/faksimil	b	sv		
 Collectanea runographica et historica [ms]	Bureus, Johannes; Celsius, Olof, d. ä.	@ollectaneaRunographica/sida/1/faksimil	b	sv		
-Den svenska runeskriften [ms]	Bureus, Johannes	?DenSvenskaRuneskriften/sida/1/faksimil	b	sv	18	
+Den svenska runeskriften [ms]	Bureus, Johannes	?DenSvenskaRuneskriften/sida/1/faksimil	b	sv	1a	
 Diverse runologica [ms]	"	@iverseRunologica/sida/1/faksimil	b	sv		
 En nyttigh Bok/ om Konnunga Styrilse och Höfdinga	"	?EnNyttighBok/sida/III/faksimil	b	sv		
 Monumenta Helsingica a Throne in Angedal	"	?MonumentaHelsingica/sida/I/faksimil	b	sv		
-Monumenta Sveo-Gothica hactenus exsculpta	"	HSveoGothica/sida/III/faksimil	b	la	18	
+Monumenta Sveo-Gothica hactenus exsculpta	"	HSveoGothica/sida/III/faksimil	b	la	1a	
 Nord Landa Lejonsens Rytande	"	?NordLandaLejonsensRytande/sida/VII/faksimil	bc	sv	9	
 Nymäre Wijsor. Anno Christi, 1637	"	@ymäreWijsor/sida/I/faksimil	b	sv		
-Om runornas uppkomst [ms]	"	?OmRunornasUppkomst/sida/1/faksimil	b	la	18	
-Runa Redvx	"	?RunaRedvx/sida/1/faksimil	b	la	18	
+Om runornas uppkomst [ms]	"	?OmRunornasUppkomst/sida/1/faksimil	b	la	1a	
+Runa Redvx	"	?RunaRedvx/sida/1/faksimil	b	la	1a	
 Runakenslanes läraspån	"	CkenslanesLäraspån/sida/I/faksimil	b	sv		
 RVNA ABC Boken		@vnaAbcBoken/sida/1/faksimil	bcf		o,k,9	
 Smaragdina Tabvla	Bureus, Johannes	?SmaragdinaTabvla/sida/1/faksimil	b	sv		
@@ -3903,7 +3903,7 @@ Dikter	Callerström, Selma Olivia	6strömSO/titlar/Dikter/sida/1/faksimil	b	en
 Pingstliljor	Campbell, Egron	2mpbellE/titlar/Pingstliljor/sida/I/faksimil	b	sv		
 Prästgårdens visor och sagor	Canell, Ellen	2nellE/titlar/PrästgårdensVisor/sida/5/faksimil	b	sv		
 Sylvi [ms]	Canth, Minna	3thM/titlar/Sylvi/sida/2/faksimil	b	sv	3,1	
-Kivikja-snack, paschanter, historjer	Cappelin, Ola	2ppelinO/titlar/Kivikjasnack/sida/1/faksimil	ab	sv	10	
+Kivikja-snack, paschanter, historjer	Cappelin, Ola	2ppelinO/titlar/Kivikjasnack/sida/1/faksimil	ab	sv	12	
 Dikter och berättelser	Cardon, O. B.	2rdonOB/titlar/DikterOchBerättelser/sida/5/faksimil	b	sv		
 Hönsgummans Wisa [1793]	Carelius, Olaus Petri	3eliusOP/titlar/HönsgummansWisa1793/sida/1/faksimil	b	sv	a,6	
 Höns-Gummans Wisa [1796]	"	T6/sida/3/faksimil	b	sv	a,6	
@@ -4071,7 +4071,7 @@ Ehrensvärd, skaldesång	"	AEhrensvärd/sida/1/faksimil	b	sv	1
 Om Könets Domsrätt Öfver Det Sköna	"	AOmKönetsDomsrätt/sida/3/faksimil	b	sv	1	
 Samlade skaldestycken	"	ASamladeSkaldestycken/sida/I/faksimil	b	sv	1	
 Tal den 29 november 1799	"	ATal1799/sida/5/faksimil	b	sv	1	
-Med den starkares rätt	Christianson, Edwin	2ristiansonE/titlar/MedDenStarkaresRätt/sida/7/faksimil	bd	sv	u,1c	
+Med den starkares rätt	Christianson, Edwin	2ristiansonE/titlar/MedDenStarkaresRätt/sida/7/faksimil	bd	sv	u,1e	
 Försök till en Alfvarsam och Hufvudsakelig Granskning af den Kantiska Philosophien	Christiernin, Pehr Niclas	7erninPN/titlar/GranskningAfDenKantiska/sida/I.I/faksimil	b	sv		
 Granadas dotter	Christiernsson, Henrik	:ssonH/titlar/GranadasDotter/sida/4/faksimil	b	sv		
 Per Svinaherde	"	GPerSvinaherde/sida/4/faksimil	b	sv		
@@ -4141,7 +4141,7 @@ Trollsländan som backfisch	"	@TrollsländanSomBackfisch/sida/1/faksimil	b	sv	0,
 Trollsländan som förlovad	"	OFörlovad/sida/1/faksimil	b	sv	0,b	
 Vildkatten	"	@Vildkatten/sida/1/faksimil	b	sv	0,b	
 Den Christna Kyrkan	Cnattingius, Anders Jacob	1nattingiusAJ/titlar/DenChristnaKyrkan/sida/3/faksimil	b	sv		
-Hjertelig Tacksäjelse-Låf- och Glädje-Sång	Cneiff, Johan David	2eiffJD/titlar/HjerteligTacksäjelselåf/sida/1/faksimil	bc	sv	9,z	
+Hjertelig Tacksäjelse-Låf- och Glädje-Sång	Cneiff, Johan David	2eiffJD/titlar/HjerteligTacksäjelselåf/sida/1/faksimil	bc	sv	9,11	
 Stundens barn	Colliander, Harald	1ollianderH/titlar/StundensBarn/sida/5/faksimil	b	sv		
 Korståget	Colliander, Tito	:T/titlar/Korståget/sida/3/etext	b	sv	1	
 Acta et processus canonizacionis Beate Birgitte		5jnI/titlar/ActaEtProcessusCanon/sida/iii/faksimil	bcd	la	2,9	
@@ -4176,7 +4176,7 @@ Katy i hemmet	Coolidge, Susan	3lidgeS/titlar/KatyIHemmet/sida/5/faksimil	b	sv	0,
 Katy i skolan	"	FSkolan/sida/1/faksimil	b	sv	0,b	
 Djur-Kabinett	Cornelius, Henrik Magnus	2rneliusHM/titlar/DjurKabinett/sida/1/faksimil	b	sv	0	
 Spelmannen	Corrodi, August	3rodiA/titlar/Spelmannen/sida/1/faksimil	b	sv	0	
-Berättelser om Troll-Hornet och Troll-Pipan	Coyet, Wilhelm Julius	2yetWJ/titlar/BerättelserOmTrollHornet/sida/1/faksimil	bn	sv	6,11	
+Berättelser om Troll-Hornet och Troll-Pipan	Coyet, Wilhelm Julius	2yetWJ/titlar/BerättelserOmTrollHornet/sida/1/faksimil	bn	sv	6,13	
 Fältväbeln J. J. Crafoords anteckningar 1702–1722	Crafoord, Jakob Johan	1rafoordJJ/titlar/KarolinskaKrigare3/Dagbok3/sida/101/faksimil	b	sv		
 Brottslingarne, dram i fyra akter	Cramær, Mauritz; Flygare-Carlén, Emilie	3mærM/titlar/Brottslingarne/sida/I/etext	b	sv	3	
 Brottslingarne, dram i fyra akter	"	Ufaksimil	b	sv	3	
@@ -4278,12 +4278,12 @@ Dagsverser 1950–52	"	K5/sida/3/faksimil	b	sv
 Dagsverser 1953–54	"	K6/sida/3/faksimil	b	sv		
 De dömdas ö	"	BeDömdasÖ/sida/3/etext	b	sv		
 De dömdas ö	"	PII/faksimil	b	sv		
-De röda vagnarna. Noveller och prosafragment	"	CRödaVagnarna/sida/1/etext	b	sv	17	
+De röda vagnarna. Noveller och prosafragment	"	CRödaVagnarna/sida/1/etext	b	sv	19	
 Den yttersta dagen	"	CnYtterstaDagen/sida/1/etext	b	sv		
 Den yttersta dagen	"	WI/faksimil	b	sv		
 Dramer om dömda	"	BramerOmDömda/sida/3/etext	b	sv		
 Dramer om dömda	"	TV/faksimil	b	sv		
-Hemlighet. Dikter och prosadikter	"	AHemlighet/sida/1/etext	b	sv	17	
+Hemlighet. Dikter och prosadikter	"	AHemlighet/sida/1/etext	b	sv	19	
 Judasdramer	"	AJudasdramer/sida/3/etext	b	sv		
 Judasdramer	"	RI/faksimil	b	sv		
 Nattens lekar. Noveller	"	ANattensLekar/sida/3/etext	b	sv		
@@ -4348,7 +4348,7 @@ Erke-biskopen m. m. Johan Olof Wallins afskeds-helsning	"	CrkebiskopenJohanOlofW
 Freja. Poetisk kalender I	"	BFreja1/sida/III/faksimil	b	sv		
 Freja. Poetisk kalender II	"	G2/sida/III/faksimil	b	sv		
 Freja. Poetisk kalender III	"	G3/sida/III/faksimil	b	sv		
-Julklappar åt Argus	"	BJulklapparÅtArgus/sida/1/faksimil	b	sv	y	
+Julklappar åt Argus	"	BJulklapparÅtArgus/sida/1/faksimil	b	sv	10	
 Jungfrun i det gröna	"	DngfrunIDetGröna/sida/I/faksimil	b	sv		
 Jägare-Sång	"	Cägaresång/sida/3/faksimil	b	sv		
 Lindvurms Sömnlösa Nätter. Profblad	"	BLindvurmsSömnlösaNätter/sida/I/faksimil	b	sv		
@@ -4377,7 +4377,7 @@ Anteckningar om Stockholms Theatrar		8FA/titlar/AnteckningarOmStockholmsTheatrar
 Glossarium öfver föråldrade eller ovanliga ord och talesätt		BGlossarium/sida/I/faksimil	b	sv		
 Konung Erik XIV:s krönika		BKonungErikXIVKrönika/sida/III/faksimil	b	sv		
 Skrifter till läsning för klosterfolk		BLäsningFörKlosterfolk/sida/iii/faksimil	b	sv		
-Viser på varmlanske tongmåle	Dahlgren, Fredrik August	BViserPåVarmlanske/sida/5/faksimil	ab	sv	10	
+Viser på varmlanske tongmåle	Dahlgren, Fredrik August	BViserPåVarmlanske/sida/5/faksimil	ab	sv	12	
 Wermlänningarne. Sorglustigt tal- sång och dansspel	"	BWermlänningarne/sida/1/etext	b	sv	3	
 Wermlänningarne. Sorglustigt tal- sång och dansspel	"	X/faksimil	b	sv	3	
 Hök och dufva eller ”Efter femtio år”	Dahlgren, Johan Henrik	8JH/titlar/HökOchDufvaEllerEfterFemtioÅr/sida/3/faksimil	b	sv		
@@ -4401,7 +4401,7 @@ Nordlands-Ljud	Dahlström, Johan Albert	9JA/titlar/Nordlandsljud/sida/1/faksimil
 lcgrblc. Digitala textspöken	Dahlström, Mats	9M/titlar/DigitalaTextspöken/sida/3/faksimil	bd	sv	8	
 Antiquitates Sveo-Gothicæ, Eller Swenske och Göthiske Gamle Handlingar	Dal, Nils Hufwedsson	2lNH/titlar/AntiquitatesSveoGothicæ/sida/1/faksimil	b	sv		
 April-Wärk Om Wår härliga TJD	Dalin, Olof von	3inOvon/titlar/Aprilwärk/sida/5/faksimil	b	sv		
-Beskrifning om en Runsten wid Drotningholm	"	ABeskrifningOmEnRunsten/sida/1/faksimil	b	sv	18	
+Beskrifning om en Runsten wid Drotningholm	"	ABeskrifningOmEnRunsten/sida/1/faksimil	b	sv	1a	
 Christeliga Tankar [1790]	"	AChristeligaTankar1790/sida/1/faksimil	b	sv	a,6	
 Christeliga Tankar [1791-1806]	"	U1/sida/1/faksimil	b	sv	a,6	
 Den Afwundsiuke	"	ADenAfwundsiuke/sida/1/faksimil	b	sv	3	
@@ -4470,7 +4470,7 @@ Den hemlöse, ”En annan gång” och Lyktan	Danielsson, K. E.	:KE/titlar/DenHe
 Dagboksanteckningar. [I], 1873–1876	Dardel, Fritz von	2rdelF/titlar/Dagboksanteckningar1/sida/III/faksimil	b	sv		
 Dagboksanteckningar. [II], 1877–1880	"	R2/sida/III/faksimil	b	sv		
 Dagboksanteckningar. [III], 1881–1885	"	R3/sida/I/faksimil	b	sv		
-En familj från landet på besök i hufvudstaden	"	?EnFamiljFrånLandet/sida/7/faksimil	bi	sv	1w	
+En familj från landet på besök i hufvudstaden	"	?EnFamiljFrånLandet/sida/7/faksimil	bi	sv	1z	
 Ur Fritz von Dardels album	"	?UrFritzVonDardelsAlbum/sida/i/faksimil	b	sv		
 Några Osammanhängande dock korta Historiska Minnen	Darelli, Isak af	3elliI/titlar/NågraOsammanhängande/sida/1/faksimil	b	sv		
 Socken-Apothek Och någre Hus-Curer	Darelli, Johan af	7J/titlar/SockenApothek/sida/1/faksimil	b	sv		
@@ -4485,21 +4485,21 @@ Hjertklappningen på Dalvik	"	?HjertklappningenPåDalvik/sida/5/faksimil	b	sv
 S. H. T	"	?SHT/sida/5/faksimil	b	sv		
 Valda skrifter I	"	?ValdaSkrifter1/sida/5/faksimil	b	sv		
 Valda skrifter II	"	L2/sida/5/faksimil	b	sv		
-Branden	De Geer, Louis F. G.	7FG/titlar/Branden/sida/I/faksimil	b	sv	0,14	
-Den nye läraren på Singleton	"	ADenNyeLärarenPåSingleton/sida/I/faksimil	b	sv	0,14	
+Branden	De Geer, Louis F. G.	7FG/titlar/Branden/sida/I/faksimil	b	sv	0,16	
+Den nye läraren på Singleton	"	ADenNyeLärarenPåSingleton/sida/I/faksimil	b	sv	0,16	
 Den stora fejden på Björklinge	"	DStoraFejdenPåBjörklinge/sida/I/faksimil	b	sv	0	
 Det hände på Norrsätra	"	CtHändePåNorrsätra/sida/I/faksimil	b	sv	0	
 Efter branden	"	AEfterBranden/sida/I/faksimil	b	sv	0	
 En minnesdag	"	BnMinnesdag/sida/I/faksimil	b	sv		
-Ett elddop på Singleton	"	BttElddopPåSingleton/sida/I/faksimil	b	sv	0,14	
-Farväl Norrsätra	"	AFarvälNorrsätra/sida/I/faksimil	b	sv	0,14	
+Ett elddop på Singleton	"	BttElddopPåSingleton/sida/I/faksimil	b	sv	0,16	
+Farväl Norrsätra	"	AFarvälNorrsätra/sida/I/faksimil	b	sv	0,16	
 Grådasken på Singleton	"	AGrådaskenPåSingleton/sida/I/faksimil	b	sv	0	
-Norrsätra	"	ANorrsätra/sida/I/faksimil	b	sv	0,14	
-Singleton	"	ASingleton/sida/I/faksimil	b	sv	0,14	
-Singleton efter kriget	"	JEfterKriget/sida/III/faksimil	b	sv	0,14	
+Norrsätra	"	ANorrsätra/sida/I/faksimil	b	sv	0,16	
+Singleton	"	ASingleton/sida/I/faksimil	b	sv	0,16	
+Singleton efter kriget	"	JEfterKriget/sida/III/faksimil	b	sv	0,16	
 Singleton och kriget	"	JOchKriget/sida/I/faksimil	b	sv	0	
-Slutet på branden	"	BlutetPåBranden/sida/I/faksimil	b	sv	0,14	
-Stora händelser på Singleton	"	BtoraHändelser/sida/I/faksimil	b	sv	0,14	
+Slutet på branden	"	BlutetPåBranden/sida/I/faksimil	b	sv	0,16	
+Stora händelser på Singleton	"	BtoraHändelser/sida/I/faksimil	b	sv	0,16	
 Storm i ett vattenglas	"	EmIEttVattenglas/sida/V/faksimil	b	sv		
 Noblesse Oblige	De Geer, Mary	6M/titlar/NoblesseOblige/sida/135/faksimil	b	sv	3	
 Een Militarisch Exercitiæ Book/ Eller Regementz Spegel…	De la Chapelle, Julius Richart	2LaChapelleJR/titlar/EenMilitarischExercitiae/sida/I/faksimil	b	sv		
@@ -4583,7 +4583,7 @@ Kväden tillhörande Deux ex machina	Dillberg, J. P.	8JP/titlar/Kväden/sida/1/f
 Tal, till minne af Konung Carl XII	Dillner, Johan	4nerJ/titlar/TalÖfverCarlXII/sida/1/faksimil	b	sv		
 Lifvet i Kinds härad	Djurklou, Nils Gabriel	1jurklouNG/titlar/LifvetIKindsHärad/sida/V/faksimil	b	sv	p	
 Om Göran Månssons till Bolmsnäs jordebok	"	BOmGöranMånssonsJordebok/sida/1/faksimil	bd	sv	2,d	
-Sagor och äfventyr	"	BSagorOchÄfventyr/sida/5/faksimil	ab	sv	10	
+Sagor och äfventyr	"	BSagorOchÄfventyr/sida/5/faksimil	ab	sv	12	
 Skämte- och Fägnespel	"	CkämteOchFägnespel/sida/5/faksimil	b	sv		
 Ord vid Pro- och Epilogerne	Djurström, Erik Wilhelm	4strömEW/titlar/OrdVidProOchEpilogerne/sida/1/faksimil	b	sv		
 Helsning till Carlskrona	Djurström, H.	9H/titlar/Helsning/sida/1/faksimil	b	sv		
@@ -4636,11 +4636,11 @@ Marie; en liten gåfwa i Bref	"	@Marie/sida/1/faksimil	b	sv
 Pensions-vännerna	"	@Pensionsvännerna/sida/7/faksimil	b	sv		
 Saknad och Hopp	"	@SaknadOchHopp/sida/1/faksimil	b	sv		
 Två systrar i Östergötland	"	@TvåSystrarIÖstergötland/sida/5/faksimil	b	sv		
-Wilhelms Brefwexling med sina Wänner	"	@WilhelmsBrefwexling/sida/1/faksimil	b	sv	1d	
+Wilhelms Brefwexling med sina Wänner	"	@WilhelmsBrefwexling/sida/1/faksimil	b	sv	1f	
 Kambyses’ seger	Durling, Maria	2rlingM/titlar/KambysesSeger/sida/1/faksimil	b	sv		
 Martall och andra berättelser	"	@Martall/sida/5/faksimil	b	sv		
 Bland pingviner och sälar	Duse, Samuel August	2seSA/titlar/BlandPingvinerOchSälar/sida/V/faksimil	b	sv		
-Doktor Smirnos dagbok	"	>DoktorSmirnosDagbok/sida/-4/etext	b	sv	1b,m	
+Doktor Smirnos dagbok	"	>DoktorSmirnosDagbok/sida/-4/etext	b	sv	1d,m	
 Min vän Grundens historier	"	>MinVänGrunden/sida/I/faksimil	b	sv		
 Skeppsbrott	"	>Skeppsbrott/sida/1/faksimil	b	sv		
 ”Åttonde budet”	"	>ÅttondeBudet/sida/I/faksimil	b	sv		
@@ -4857,31 +4857,31 @@ Sömnens sånger	Ekelöf, Anna	4öfA/titlar/SömnensSånger/sida/5/faksimil	b	sv
 Ödevägar	"	?Ödevägar/sida/3/faksimil	b	sv		
 Ode vid Gustaf III:s Död	Ekelöf, Carl Ulric	6CU/titlar/OdeVidGustafIIIsDöd/sida/I/faksimil	b	sv		
 Tal, Hållit På Konungens Födelse-Dag	"	@TalHållitPåKonungens/sida/1/faksimil	b	sv		
-Brev till Gunnel Bergström [ms, 1931]	Ekelöf, Gunnar	6G/titlar/BrevBergström1MS/sida/I/faksimil	b	sv	13	
-Brev till Gunnel Bergström [ms, 1932]	"	L2MS/sida/I/faksimil	b	sv	13	
-Dedikationer och ändringar i nitton exemplar av sent på jorden [ms]	"	?DedikationerMS/sida/I/faksimil	b	sv	13	
+Brev till Gunnel Bergström [ms, 1931]	Ekelöf, Gunnar	6G/titlar/BrevBergström1MS/sida/I/faksimil	b	sv	15	
+Brev till Gunnel Bergström [ms, 1932]	"	L2MS/sida/I/faksimil	b	sv	15	
+Dedikationer och ändringar i nitton exemplar av sent på jorden [ms]	"	?DedikationerMS/sida/I/faksimil	b	sv	15	
 Gunnar Ekelöf och Evert Taube. En brevbetraktelse	Ekelöf, Gunnar; Taube, Evert	?EkelöfTaubeBrev/sida/1/faksimil	b	sv		
 Färjesång	Ekelöf, Gunnar	?Färjesång/sida/5/etext	b	sv		
 Färjesång	"	NV/faksimil	b	sv		
 Färjesång [ms, Uppsala]	"	HMS/sida/1/faksimil	b	sv		
 Färjesång, korrektur 1 [ms]	"	?KorrFärjesång1/sida/1/faksimil	b	sv		
 Färjesång, korrektur 2 [ms]	"	L2/sida/1/faksimil	b	sv		
-Manuskript och utkast till de tryckta utgåvorna av sent på jorden (1932–1962) [ms]	"	?ManuskriptSentPåJordenMS/sida/1/faksimil	b	sv	13	
-sent på jorden [1932]	"	?SentPåJorden1932/sida/1/etext	b	sv	13	
-sent på jorden [1932]	"	UI/faksimil	b	sv	13	
-sent på jorden [1949]	"	M49/sida/3/etext	b	sv	13	
-Sent på jorden [1952]	"	M52/sida/1/etext	b	sv	13	
-sent på jorden med Appendix 1962 och En natt vid horisonten [1962]	"	M62/sida/5/etext	b	sv	13	
-sent på jorden med Appendix 1962 och En natt vid horisonten [1962]	"	Ui/faksimil	b	sv	13	
-Abstrakta varianter ur ”sent på jorden” [ur BLM, 1949]	"	?UrBLM1949/sida/i/faksimil	b	sv	13	
-Studier och varianter [ur BLM, 1951]	"	F51/sida/i/faksimil	b	sv	13	
-Dikter och kommentar [ur ”Diktaren om dikten”, 1952]	"	ADiktarenOmDikten/sida/33/faksimil	b	sv	13	
-Abstrakta variationer [ur ”Om hösten. Dikter”, 1951]	"	AOmHösten/sida/32/faksimil	b	sv	13	
-Ur självmordsboken [ur ”Opus incertum”, 1959]	"	BpusIncertum/sida/63/faksimil	b	sv	13	
-Oktoberspegel [ur Spektrum, 1931]	"	ASpektrum1931/sida/i/faksimil	b	sv	13	
-Fem dikter [ur Spektrum, 1932]	"	L2/sida/i/faksimil	b	sv	13	
-Surrealismen och surrealisterna [ur SvD, 1933]	"	BvD1933/sida/i/faksimil	b	sv	13	
-En outsiders väg [ur ”Vintergatan”, 1941]	"	AVintergatan1941/sida/18/faksimil	b	sv	13	
+Manuskript och utkast till de tryckta utgåvorna av sent på jorden (1932–1962) [ms]	"	?ManuskriptSentPåJordenMS/sida/1/faksimil	b	sv	15	
+sent på jorden [1932]	"	?SentPåJorden1932/sida/1/etext	b	sv	15	
+sent på jorden [1932]	"	UI/faksimil	b	sv	15	
+sent på jorden [1949]	"	M49/sida/3/etext	b	sv	15	
+Sent på jorden [1952]	"	M52/sida/1/etext	b	sv	15	
+sent på jorden med Appendix 1962 och En natt vid horisonten [1962]	"	M62/sida/5/etext	b	sv	15	
+sent på jorden med Appendix 1962 och En natt vid horisonten [1962]	"	Ui/faksimil	b	sv	15	
+Abstrakta varianter ur ”sent på jorden” [ur BLM, 1949]	"	?UrBLM1949/sida/i/faksimil	b	sv	15	
+Studier och varianter [ur BLM, 1951]	"	F51/sida/i/faksimil	b	sv	15	
+Dikter och kommentar [ur ”Diktaren om dikten”, 1952]	"	ADiktarenOmDikten/sida/33/faksimil	b	sv	15	
+Abstrakta variationer [ur ”Om hösten. Dikter”, 1951]	"	AOmHösten/sida/32/faksimil	b	sv	15	
+Ur självmordsboken [ur ”Opus incertum”, 1959]	"	BpusIncertum/sida/63/faksimil	b	sv	15	
+Oktoberspegel [ur Spektrum, 1931]	"	ASpektrum1931/sida/i/faksimil	b	sv	15	
+Fem dikter [ur Spektrum, 1932]	"	L2/sida/i/faksimil	b	sv	15	
+Surrealismen och surrealisterna [ur SvD, 1933]	"	BvD1933/sida/i/faksimil	b	sv	15	
+En outsiders väg [ur ”Vintergatan”, 1941]	"	AVintergatan1941/sida/18/faksimil	b	sv	15	
 Dygdens belöning och kärlekens seger	Ekenmark, Gustaf	3nmarkG/titlar/DygdensBelöning/sida/4/faksimil	b	sv		
 Läsebok till svenska literaturhistorien		3rmannA/titlar/Läsebok/sida/1/faksimil	b	sv		
 Briggen ”Vikingabruden”	Ekerot, Hjalmar	4otHj/titlar/BriggenVikingabruden/sida/5/faksimil	b	sv		
@@ -4941,9 +4941,9 @@ Julgåfvan. Läsning för barn	"	J1844/sida/1/faksimil	b	sv	0
 Skildringar ur barn- och ungdomslifvet	"	ASkildringar/sida/5/faksimil	b	sv	0	
 Taflor ur lifvet	"	ATaflorUrLifvet/sida/1/faksimil	b	sv	0	
 Vandringens väg	Ekwall, Knut	2wallK/titlar/VandringensVäg/sida/7/faksimil	b	sv		
-Agnes von Krusenstjerna	Elam, Ingrid	1lamI/titlar/AgnesVonKrusenstjerna/sida/1/etext	bd	sv	v,15,8	
+Agnes von Krusenstjerna	Elam, Ingrid	1lamI/titlar/AgnesVonKrusenstjerna/sida/1/etext	bd	sv	v,17,8	
 Min obetydliga beundran	"	=MinObetydligaBeundran/sida/3/faksimil	b	sv		
-Sven Edvin Salje (1914–1998)	"	=SvenEdvinSalje/sida/1/etext	bd	sv	v,15,8	
+Sven Edvin Salje (1914–1998)	"	=SvenEdvinSalje/sida/1/etext	bd	sv	v,17,8	
 Myrthen Och Cypresser	Eldh, Carl	2dhC/titlar/MyrthenOchCypresser/sida/V/faksimil	b	sv		
 Glada qväden	Elers, Johan	2ersJ/titlar/GladaQväden/sida/5/faksimil	b	sv		
 Skämt och allvar	Elfving, Lars	2fvingL/titlar/SkämtOchAllvar/sida/1/faksimil	b	sv		
@@ -4959,7 +4959,7 @@ Den introducerade svenska adelns ättartavlor VIII. Stålarm–Voltemat		P8/sida
 Den introducerade svenska adelns ättartavlor IX. Wrangel–Östner		P9/sida/7/faksimil	bd	sv	2,d	
 En fantasiens ljuft doftande blomsterkvast	Elgström, Ossian	3strömO/titlar/EnFantasiensBlomsterkvast/sida/5/faksimil	b	sv	5	
 Fantastiska noveller	"	AFantastiskaNoveller/sida/5/faksimil	b	sv		
-Hur man för krig med tennsoldater	"	AHurManFörKrigMedTennsoldater/sida/1/faksimil	b	sv	0,14	
+Hur man för krig med tennsoldater	"	AHurManFörKrigMedTennsoldater/sida/1/faksimil	b	sv	0,16	
 Hyperboreer	"	Byperboreer/sida/5/faksimil	b	sv	c	
 Karesuandolapparna	"	AKaresuandolapparna/sida/1/faksimil	b	sv	c	
 På luffen från Hornstull till Malmö	"	APåLuffen/sida/5/faksimil	b	sv		
@@ -4980,12 +4980,12 @@ Rika flickor	"	>RikaFlickor/sida/1/etext	b	sv
 Rika flickor	"	Qfaksimil	b	sv		
 Skiftande stämningar	"	>SkiftandeStämningar/sida/I/etext	b	sv		
 Säfve, Kurt & Co	"	?äfveKurtOCo/sida/I/etext	b	sv		
-Anders Olssons lyrik	Ellerström, Jonas	2lerströmJ/titlar/AndersOlsson/sida/1/etext	bd	sv	v,15,8	
-Bo Bergman (1869–1967)	"	CBoBergman/sida/1/etext	bd	sv	v,15,8	
-Folke Isaksson (1927–2013)	"	CFolkeIsaksson/sida/1/etext	bd	sv	v,15,8	
-Frans G. Bengtsson (1894–1954)	"	DransGBengtsson/sida/1/etext	bd	sv	v,15,8	
-Tom Hedlund	"	CTomHedlund/sida/1/etext	b	sv	v,15	
-Verskonsten. En dialog i sju avsnitt	Ellerström, Jonas; Nilsson, Isabella	CVerskonsten/sida/1/etext	bd	sv	v,8,12	
+Anders Olssons lyrik	Ellerström, Jonas	2lerströmJ/titlar/AndersOlsson/sida/1/etext	bd	sv	v,17,8	
+Bo Bergman (1869–1967)	"	CBoBergman/sida/1/etext	bd	sv	v,17,8	
+Folke Isaksson (1927–2013)	"	CFolkeIsaksson/sida/1/etext	bd	sv	v,17,8	
+Frans G. Bengtsson (1894–1954)	"	DransGBengtsson/sida/1/etext	bd	sv	v,17,8	
+Tom Hedlund	"	CTomHedlund/sida/1/etext	b	sv	v,17	
+Verskonsten. En dialog i sju avsnitt	Ellerström, Jonas; Nilsson, Isabella	CVerskonsten/sida/1/etext	bd	sv	v,8,14	
 Dikter	Ellerth, Emil Herman	5thEH/titlar/Dikter/sida/3/faksimil	b	sv		
 Tvenne små berättelser	Elliot, Hilda Maria	3iotHM/titlar/TvenneSmåBerättelser/sida/3/faksimil	b	sv	0	
 Dikter	Ellmin, Johannes	3minJ/titlar/Dikter/sida/5/faksimil	b	sv		
@@ -5083,7 +5083,7 @@ Värdshuset vid Haga eller Genom vexlande öden II	"	S2/sida/3/faksimil	b	sv
 Värdshuset vid Haga eller Genom vexlande öden III	"	S3/sida/3/faksimil	b	sv		
 Sjöröfwaren på Mälaren	Engelbrecht, Fredrik Gustaf	6rechtFG/titlar/SjöröfvarenPåMälaren/sida/3/faksimil	b	sv		
 Fru patronessan	Engelke, Jenny	5keJ/titlar/FruPatronessan/sida/5/faksimil	b	sv		
-Landtprästens sockenkrönika	"	@Landtprästen/sida/5/faksimil	b	sv	1d	
+Landtprästens sockenkrönika	"	@Landtprästen/sida/5/faksimil	b	sv	1f	
 ”Lyckans tempel”	"	AyckansTempel/sida/5/faksimil	b	sv		
 Prosten Ranks Ättlingar	"	@ProstenRanksÄttlingar/sida/5/faksimil	b	sv		
 Prästgårdslif på trettiotalet	"	Bästgårdslif/sida/5/faksimil	b	sv		
@@ -5132,7 +5132,7 @@ Fyra Visor	"	BFyraVisor/sida/3/faksimil	b	sv
 Sömn och uppvaknande	Engström, Thekla	8T/titlar/SömnOchUppvaknande/sida/5/faksimil	b	sv		
 Tal och skålar vid högtidligheten i Fahlun	Engzell, Gustaf	3zellG/titlar/HögtidlighetenIFahlun/sida/1/faksimil	b	sv		
 Nyare Arbeten	"	@NyareArbeten/sida/3/faksimil	b	sv		
-Ode Öfwer Konungens Död	"	@OdeÖfwerKonungensDöd/sida/1/faksimil	b	sv	z	
+Ode Öfwer Konungens Död	"	@OdeÖfwerKonungensDöd/sida/1/faksimil	b	sv	11	
 Skalde-Bref Til Odödligsökare	"	@Skaldebref/sida/3/faksimil	b	sv		
 Biografiska Minnen af Konung Carl XII:s Krigare I	Ennes, Barthold Anders	2nesBA/titlar/BiografiskaMinnen1/sida/I/faksimil	bd	sv	2	
 Biografiska Minnen af Konung Carl XII:s Krigare II	"	P2/sida/I/faksimil	b	sv		
@@ -5262,7 +5262,7 @@ Framtidsbilder	Falck, Alberta	6lberta/titlar/Framtidsbilder/sida/1/faksimil	b	sv
 Krigzmans Wijsa	Falk, Ericus Johannis	3kEJ/titlar/KrigzmansWijsa1626/sida/3/faksimil	b	sv	a,6	
 Flickorna på Kåreholm	Falk, Hugo	4H/titlar/FlickornaPåKåreholm/sida/1/faksimil	b	sv		
 Gossar blå	"	=GossarBlå/sida/2/faksimil	b	sv		
-Gösta Svärdfält och båtsman Våghals	"	>östaSvärdfält/sida/1/faksimil	b	sv	14	
+Gösta Svärdfält och båtsman Våghals	"	>östaSvärdfält/sida/1/faksimil	b	sv	16	
 Krigarlif i sommartid	"	=KrigarlifISommartid/sida/1/faksimil	b	sv		
 Kråkspark	"	?åkspark/sida/3/faksimil	b	sv		
 Klubben ”Mörksens Gärningar”	"	=MörksensGärningar/sida/5/faksimil	b	sv		
@@ -5296,7 +5296,7 @@ En Flickas Förswar Emot Tanckar Om Flickors Ostadighet	Fant, Johan Michael	5M/t
 Swea Folks Billiga och Wärdiga Tårar	"	>SweaFolksWärdigaTårar/sida/3/faksimil	bc	sv	9	
 Raton och Rosette, eller Den segrande kärleken	Favart, Charles Simon	2vartCS/titlar/RatonOchRosette/sida/3/faksimil	b	sv		
 Handlingar rörande firandet af den 4 Julii 1817	Faxe, Vilhelm	2xeV/titlar/FirandetAfDen4Julii/sida/3/faksimil	b	sv		
-Fornlemningar af Tycho Brahes Stjerneborg och Uranienborg	"	>ornlemningarAfStjerneborg/sida/1/faksimil	bd	sv	1n	
+Fornlemningar af Tycho Brahes Stjerneborg och Uranienborg	"	>ornlemningarAfStjerneborg/sida/1/faksimil	bd	sv	1p	
 Evighetsblommor		1ehrF/titlar/Evighetsblommor/sida/III/faksimil	bc	sv	9	
 Lyrik	Fehr, Fredrik; Melin, Karl Alfred; Fehr, Isak	=Lyrik/sida/1/faksimil	b	sv		
 Diktaren och de skapande ögonblicken	Fehrman, Carl	4manC/titlar/DiktarenOchDeSkapande/sida/3/faksimil	b	sv		
@@ -5332,7 +5332,7 @@ Med många kulörta lyktor	"	@edMångaKulörtaLyktor/sida/3/etext	b	sv
 Stockholms stad I. A–Lifgardet	Ferlin, Pål Roland	6PR/titlar/StockholmsStad1/sida/xi/faksimil	b	sv		
 Stockholms stad II. Lifgardet–Ö	"	N2/sida/VII/faksimil	b	sv		
 Vildfågelssånger	Ferne, Gustav	3neG/titlar/Vildfågelssånger/sida/I/faksimil	b	sv		
-Beskrifning öfver Värmland	Fernow, Erik; Norstedt, Hugo Oskar	4owE/titlar/BeskrifningÖfverVärmland/sida/1/faksimil	bd	sv	f,1t	
+Beskrifning öfver Värmland	Fernow, Erik; Norstedt, Hugo Oskar	4owE/titlar/BeskrifningÖfverVärmland/sida/1/faksimil	bd	sv	f,1w	
 Inträdestal (5 april 1786)	Fersen, Axel von d.ä.	3senAvon/titlar/Inträdestal1786/sida/55/etext	b	sv	i	
 Axel von Fersens dagbok I	Fersen, Axel von d.y.	:dy/titlar/AxelVonFersensDagbok1/sida/I/faksimil	bd	sv	2	
 Axel von Fersens dagbok II	"	X2/sida/I/faksimil	bd	sv	2	
@@ -5497,8 +5497,8 @@ jag är nyansernas älskare	"	>JagÄrNyansernasÄlskare/sida/3/etext	b	sv
 mossa	"	>Mossa/sida/1/etext	b	sv		
 portalen	"	>Portalen/sida/1/etext	b	sv		
 rannsakan	"	>Rannsakan/sida/3/etext	b	sv		
-Skomakarstan	"	>Skomakarstan/sida/3/etext	bd	sv	2,1f	
-Skomakarstan	"	PI/faksimil	bd	sv	2,1f	
+Skomakarstan	"	>Skomakarstan/sida/3/etext	bd	sv	2,1h	
+Skomakarstan	"	PI/faksimil	bd	sv	2,1h	
 trött pupill	"	>TröttPupill/sida/3/etext	b	sv		
 violetta skuggor	"	>ViolettaSkuggor/sida/1/etext	b	sv		
 Crural françaisen N:o 3	Forssberg, Edvard August	5bergEA/titlar/CruralFrancaisen/sida/3/faksimil	b	sv		
@@ -5655,7 +5655,7 @@ Bidrag till en lefnadsteckning öfver Carl von Linné IV	"	N4/sida/I/faksimil	bd
 Bidrag till en lefnadsteckning öfver Carl von Linné V	"	N5/sida/I/faksimil	bd	sv	r,2	
 Bidrag till en lefnadsteckning öfver Carl von Linné VI	"	N6/sida/I/faksimil	bd	sv	r,2	
 Bidrag till en lefnadsteckning öfver Carl von Linné VII	"	N7/sida/I/faksimil	bd	sv	r,2	
-Rökstenen	Friesen, Otto von	5enO/titlar/Rökstenen/sida/vii/faksimil	bd	sv	1n,18	
+Rökstenen	Friesen, Otto von	5enO/titlar/Rökstenen/sida/vii/faksimil	bd	sv	1p,1a	
 ABC Samegiel ja Darogiel Abes	Friis, Jens Andreas	3isJA/titlar/ABC/sida/3/faksimil	b	no	c	
 Fideikommissariens frieri	Friman, Jeanette Charlotta	3manJC/titlar/FideikommissariensFrieri/sida/3/faksimil	b	sv		
 Förslaget i P.–	"	AörslagetIP/sida/5/faksimil	b	sv		
@@ -5684,7 +5684,7 @@ Stugornas vän II	"	Xn2/sida/1/faksimil	b	sv	0,1
 Stugornas vän III	"	Xn3/sida/1/faksimil	b	sv	0,1	
 Stugornas vän IV	"	Xn4/sida/1/faksimil	b	sv	0,1	
 Stugornas vän V	"	Xn5/sida/1/faksimil	b	sv	0,1	
-Bref rörande Nya skolans historia		2unckG/titlar/BrefRörandeNyaSkolansHistoria/sida/I/faksimil	b	sv	1k	
+Bref rörande Nya skolans historia		2unckG/titlar/BrefRörandeNyaSkolansHistoria/sida/I/faksimil	b	sv	1m	
 Strödda träsnitt	Frykholm, Maria Barbara	2ykholmMB/titlar/StröddaTräsnitt/sida/5/faksimil	b	sv		
 Lyckans hägringar	Frykholm, Sunny	8S/titlar/LyckansHägringar/sida/6/faksimil	b	sv		
 Bidrag till Sveriges litteratur-historia. Sjunde häftet. Striden mellan Uppsala-ultraismen och…	Fryxell, Anders	3xellA/titlar/Bidrag7/sida/IX/faksimil	bd	sv	8	
@@ -5718,8 +5718,8 @@ Grillfängerier. I. Heidenstam	"	BillfängerierI/sida/1/etext	b	sv
 Grillfängerier II	"	OI/sida/1/etext	b	sv		
 Guitarr och dragharmonika	"	AuitarrOchDragharmonika/sida/3/etext	b	sv		
 Guitarr och dragharmonika. Andra upplagan [1893]	"	W1893/sida/3/etext	b	sv		
-Klipp av Hans Sax	"	@KlippAvHansSax/sida/3/etext	ab	sv	10,5	
-Klipp av Hans Sax	"	TI/faksimil	ab	sv	10,5	
+Klipp av Hans Sax	"	@KlippAvHansSax/sida/3/etext	ab	sv	12,5	
+Klipp av Hans Sax	"	TI/faksimil	ab	sv	12,5	
 Morgondröm. Gustaf Frödings Kärleksdikt	"	@Morgondröm/sida/I/faksimil	b	sv		
 Nya dikter	"	@NyaDikter/sida/-2/etext	b			
 Nytt och gammalt	"	BttOchGammalt/sida/3/etext	b	sv		
@@ -6128,7 +6128,7 @@ Spanjorskan	"	Dpanjorskan/sida/3/faksimil	b	sv
 Tvänne systrar	"	CTvänneSystrar/sida/6/faksimil	b	sv		
 Upptäckten	"	CUpptäckten/sida/5/faksimil	b	sv		
 Skaldestycken	Gravander, Lars Fredric	5nderLF/titlar/Skaldestycken/sida/5/faksimil	b	sv		
-Jul-kusen eller Mågarne	Grawallius, Carl Olof	3walliusCO/titlar/Julkusen/sida/1/faksimil	b	sv	y	
+Jul-kusen eller Mågarne	Grawallius, Carl Olof	3walliusCO/titlar/Julkusen/sida/1/faksimil	b	sv	10	
 Dig som uppfyller hela min tillvaro med Din sinnena retande närvaro …	Grebst, William A:son	2ebstWA/titlar/Dig/sida/5/faksimil	b	sv		
 Dödsfärden. Romantiserad skildring af ”Titanics” undergång	"	Aödsfärden/sida/5/faksimil	b	sv		
 Ett år på min farm	"	@EttÅrPåMinFarm/sida/3/faksimil	b	sv		
@@ -6143,7 +6143,7 @@ Rödluvan	"	>Rödluvan/sida/III/faksimil	b	sv
 Om den förträfflige Kyske Josephs [1690]	Grimmelshausen, Hans Jakob Christoffel von	5elshausenHJC/titlar/OmDenFörträffligeKyske1690/sida/1/faksimil	b	sv		
 Om den förträfflige Kyske Josephs [1696]	"	XgeKyske1696/sida/1/faksimil	b	sv		
 Skuttunge- ock björklingemål		3pE/titlar/SkuttungeOckBjörklingemål/sida/5/faksimil	b	sv	p	
-Några bidrag till kännedom om svenskt allmogeliv	Grip, Elias	>vensktAllmogeliv/sida/3/faksimil	bdn	sv	p,11,8	
+Några bidrag till kännedom om svenskt allmogeliv	Grip, Elias	>vensktAllmogeliv/sida/3/faksimil	bdn	sv	p,13,8	
 Uppländska folksägner	"	=UppländskaFolksägner/sida/VII/faksimil	b	sv	0,p	
 Berättelser af Ringa	Gripenberg, Alexandra	4enbergA/titlar/Berättelser/sida/5/faksimil	b	sv	1	
 I tätnande led	"	CITätnandeLed/sida/6/faksimil	b	sv	1	
@@ -6295,7 +6295,7 @@ Sagan om Olof Tryggvesson	"	ASaganOmOlof/sida/5/faksimil	b	sv
 Sagan om Sigrid den fagra	"	HSigrid/sida/5/faksimil	b	sv		
 Sånger och berättelser II:2. Alboin	"	BångerOchBerättelser2_1/sida/3/faksimil	b	sv		
 Katalog öfver Upsala universitets biblioteks fornisländska och fornnorska handskrifter	Gödel, Vilhelm	4lV/titlar/KatalogHandskrifter/sida/vi/faksimil	b	sv		
-Svensk bok-katalog för åren 1901–1905	Gödel, Vilhelm; Thelin, Arvid	>SvenskBokkatalog1901/sida/VI/faksimil	b	sv	1a	
+Svensk bok-katalog för åren 1901–1905	Gödel, Vilhelm; Thelin, Arvid	>SvenskBokkatalog1901/sida/VI/faksimil	b	sv	1c	
 Sveriges medeltidslitteratur. Proveniens	Gödel, Vilhelm	ArigesMedeltidslitteratur/sida/VII/faksimil	bd	sv	8	
 Gertrud Grips kärlekssaga	Göransson, Johan	2ranssonJohan/titlar/GertrudGrip/sida/I/faksimil	b	sv		
 Sälla jaktmarker	Göransson, Lars	9L/titlar/SällaJaktmarker/sida/I/faksimil	b	sv		
@@ -6330,16 +6330,16 @@ Vår- och Höstsånger	"	AVårOchHöstsånger/sida/1/faksimil	b	sv
 Mitt försvar	Hadjetlaché, Mohammed Beck	2djetlacheMB/titlar/MittFörsvar/sida/I/faksimil	bk	sv	j	
 Biärköa rätten		3orphJ/titlar/BiärköaRätten/sida/5/faksimil	bk	sv	j	
 Dahle laghen		@DahleLaghen/sida/1/faksimil	b	sv		
-Färentuna häradz runestenar	Hadorph, Johan	@FärentunaHäradzRunestenar/sida/I/faksimil	b	sv	18	
+Färentuna häradz runestenar	Hadorph, Johan	@FärentunaHäradzRunestenar/sida/I/faksimil	b	sv	1a	
 Gothlandz-Laghen		@GothlandzLaghen/sida/1/faksimil	bk	sv	j	
 Then Gambla Skåne Lagh		@ThenGamblaSkåneLagh/sida/1/faksimil	b	sv		
 Then Gambla Wijsby Siö-Rätt		JWijsbySiörätt/sida/1/faksimil	bk	sv	j	
 Wisby Stadz Lag på Gotland		@WisbyStadzLag/sida/1/faksimil	b	sv		
 Ett borgarhus på Köpmangatan	Hagberg, Carl August	2gbergCA/titlar/EttBorgarhusPåKöpmangatan/sida/11/faksimil	b	sv		
-Papilloterna	Hagberg, Fredrik Theodor	7FT/titlar/Papilloterna/sida/5/faksimil	b	sv	y	
+Papilloterna	Hagberg, Fredrik Theodor	7FT/titlar/Papilloterna/sida/5/faksimil	b	sv	10	
 Sånger om hjertats och lifvets ungdom	"	ASångerOmHjertatsOchLifvetsUngdom/sida/3/faksimil	b	sv		
 Två Nya Sånger	Hagberg, J. A.	7JA/titlar/TvåNyaSånger/sida/1/faksimil	b	sv		
-När döden gästar. Svenska folkseder och svensk folktro	Hagberg, Louise	7L/titlar/NärDödenGästar/sida/i/faksimil	bn	sv	11	
+När döden gästar. Svenska folkseder och svensk folktro	Hagberg, Louise	7L/titlar/NärDödenGästar/sida/i/faksimil	bn	sv	13	
 Svärmeri	Hagberg, Marianne	7M/titlar/Svärmeri/sida/3/faksimil	b	sv		
 Karl den elfte	Hagberg, Theodor	7T/titlar/KarlDenElfte/sida/1/faksimil	b	sv		
 Karl den tolfte	"	GTolfte/sida/5/faksimil	b	sv		
@@ -6401,7 +6401,7 @@ Svensk litteraturhistorisk bibliografi intill år 1900	Hagström, Tore	8T/titlar
 Den engelska lorden och de ädle röfvarne	Hagströmer, Johan	8erJ/titlar/DenEngelskaLorden/sida/2/faksimil	b	sv	5	
 Från mina vandringsår eller Resan till Ruhla anno 1879	"	CFrånMinaVandringsår/sida/2/faksimil	b	sv		
 Gullvifva	Hahn, C. von	2hnC/titlar/Gullvifva/sida/6/faksimil	b	sv		
-Konst och konstnärer vid Magnus Gabriel de la Gardies hof	Hahr, August	3rA/titlar/KonstOchKonstnärer/sida/VII/faksimil	b	sv	1e	
+Konst och konstnärer vid Magnus Gabriel de la Gardies hof	Hahr, August	3rA/titlar/KonstOchKonstnärer/sida/VII/faksimil	b	sv	1g	
 Nordiska borgar från medeltid och renässans	"	=NordiskaBorgar/sida/VII/faksimil	b	sv		
 Friskt Humör	Hall, Wilhelm	2llW/titlar/FrisktHumör/sida/1/faksimil	b	sv		
 Muntra småbitar på värs	"	=MuntraSmåbitar/sida/1/faksimil	b	sv		
@@ -6413,7 +6413,7 @@ Studier i Harry Martinsons språk	"	EHarryMartinsonsSpråk/sida/1/faksimil	bd	sv
 Natursymboler i svensk lyrik I	"	ENatursymboler1/sida/I/faksimil	bd	sv	8	
 Natursymboler i svensk lyrik II	"	R2/sida/I/faksimil	bd	sv	8	
 Natursymboler i svensk lyrik III	"	R3/sida/I/faksimil	bd	sv	8	
-Cantilena Glossaria, Eller Rimwis författad Latinsk och Swensk Orda-Bok	Hallborg, Brynolph	5orgB/titlar/CantilenaGlossaria/sida/5/faksimil	bf	sv	k,1j	
+Cantilena Glossaria, Eller Rimwis författad Latinsk och Swensk Orda-Bok	Hallborg, Brynolph	5orgB/titlar/CantilenaGlossaria/sida/5/faksimil	bf	sv	k,1l	
 I anledning af Hennes Majestät Drottning … Lovisas dödliga frånfälle	Hallbäck, Henric	5äckH/titlar/DrottningLovisasFrånfälle/sida/3/faksimil	b	sv		
 Minnen från Södern	"	AMinnenFrånSödern/sida/2/faksimil	b	sv		
 Vid universitetets minnesfest öfver Carl von Linné	"	Fsfest/sida/1/faksimil	bd	sv	r,2	
@@ -6459,14 +6459,14 @@ Nya Skildringar ur våra Svenska Sångfåglars Lif	Hammargren, Tullius	6grenT/ti
 Carlstads Stifts Herdaminne I	Hammarin, Johan	6inJ/titlar/CarlstadsStiftsHerdaminne1/sida/7/faksimil	bd	sv	2,d	
 Carlstads Stifts Herdaminne II	"	Xne2/sida/7/faksimil	bd	sv	2,d	
 Carlstads Stifts Herdaminne III	"	Xne3/sida/7/faksimil	bd	sv	2,d	
-Svenskt rimlexikon I: Enkelrim	Hammarlöw, Anton	6löwA/titlar/SvensktRimlexikon1/sida/7/faksimil	b	sv	12	
-Svenskt rimlexikon II: Dubbelrim	"	S2/sida/7/faksimil	b	sv	12	
-Gyllene Sagoboken I–II		6sköldC/titlar/GylleneSagoboken/sida/1/faksimil	bn	sv	1h,0	
+Svenskt rimlexikon I: Enkelrim	Hammarlöw, Anton	6löwA/titlar/SvensktRimlexikon1/sida/7/faksimil	b	sv	14	
+Svenskt rimlexikon II: Dubbelrim	"	S2/sida/7/faksimil	b	sv	14	
+Gyllene Sagoboken I–II		6sköldC/titlar/GylleneSagoboken/sida/1/faksimil	bn	sv	1j,0	
 Sagan om sanningens källa	Hammarsköld, Carin	DSanningensKälla/sida/3/faksimil	b	sv		
 Beskrifning öfver Kongl. Lustslottet Rosersberg	Hammarsköld, Lorenzo	;L/titlar/BeskrifningRosersberg/sida/I/faksimil	b	sv		
 Bref från en Stockholmsbo... angående Romansen Axel	"	ErefFrånEnStockholmsbo/sida/I/faksimil	b	sv		
 Försök till en Kritik öfver Friedrich Schiller	"	DEnKritikÖfverSchiller/sida/1/faksimil	b	sv		
-Berättelse om Konung Gustaf III:s Ärestod	"	DGustafIIIsÄrestod/sida/1/faksimil	bk	sv	z,j	
+Berättelse om Konung Gustaf III:s Ärestod	"	DGustafIIIsÄrestod/sida/1/faksimil	bk	sv	11,j	
 Kärleks-qväden	"	DKärleksqväden/sida/1/faksimil	b	sv		
 Lyceum		DLyceum/sida/V/faksimil	b	sv		
 Markalls sömnlösa nätter. Första natten	Hammarsköld, Lorenzo; Dahlgren, Carl Fredric;…	DMarkallsSömnlösaNätterI/sida/1/faksimil	b	sv		
@@ -6474,7 +6474,7 @@ Markalls sömnlösa nätter. Andra natten	"	XerII/sida/I/faksimil	b	sv
 Poetiska studier	Hammarsköld, Lorenzo	DPoetiskaStudier/sida/I/faksimil	b	sv		
 Förtekning på De i Sverige, från äldre, till närvarande Tider, utkomna Schole- och…	"	DScholeOchUndervisning/sida/I/faksimil	b	sv		
 Sju Timmar på Fitja. En liten samling af Noveller	"	EjuTimmarPåFitja/sida/v/faksimil	b	sv		
-Svenska Folksagor		EvenskaFolksagor/sida/-6/faksimil	bn	sv	1h	
+Svenska Folksagor		EvenskaFolksagor/sida/-6/faksimil	bn	sv	1j	
 Svenska Vitterheten	Hammarsköld, Lorenzo; Sondén, Per Adolf	KVitterheten/sida/I/faksimil	b	sv		
 Valda humoristiska och poetiska skrifter	Hammarsköld, Lorenzo	DValdaSkrifter/sida/vii/faksimil	b	sv		
 Öfversättningar och Imitationer efter Äldre och Nyare Skalder	"	DÖfversättningarOchImitationer/sida/1/faksimil	b	sv		
@@ -6532,7 +6532,7 @@ Samlade skrifter 11. Det unga Skandinavien	"	@SamladeSkrifter11/sida/VI/faksimil
 Sensitiva amorosa	"	AensitivaAmorosa/sida/1/etext	b	sv		
 Tidens kvinnor	"	@TidensKvinnor/sida/3/etext	b	sv		
 Vägen till lifvet	"	@VägenTillLifvet/sida/I/etext	b	sv		
-”Afsatt på swensko”. 1600-talets tryckta översättningslitteratur	Hansson, Stina	7S/titlar/AfsattPåSwensko/sida/i/faksimil	b	sv	1p	
+”Afsatt på swensko”. 1600-talets tryckta översättningslitteratur	Hansson, Stina	7S/titlar/AfsattPåSwensko/sida/i/faksimil	b	sv	1r	
 ”Bröllopslägrets skald och bårens”	"	@BröllopslägretsSkaldOchBårens/sida/1/faksimil	bd	sv	8	
 Ett språk för själen	"	@EttSpråkFörSjälen/sida/1/faksimil	bd	sv	8	
 Från Hercules till Swea. Den litterära textens förändringar	"	@FrånHerculesTillSwea/sida/1/faksimil	bd	sv	8	
@@ -6748,7 +6748,7 @@ Från pol till pol I	"	>FrånPolTillPol1/sida/1/faksimil	b	sv
 Från pol till pol II	"	L2/sida/1/faksimil	b	sv		
 Genom Khorasan och Turkestan	"	>GenomKhorasanOchTurkestan/sida/7/faksimil	b	sv		
 Genom Persien, Mesopotamien och Kaukasien	"	CPersien/sida/5/faksimil	b	sv		
-Scoutliv i Tibet	"	>ScoutlivITibet/sida/7/faksimil	b	sv	14	
+Scoutliv i Tibet	"	>ScoutlivITibet/sida/7/faksimil	b	sv	16	
 Sverige och den stora östern	"	?verigeOchDenStoraÖstern/sida/7/faksimil	b	sv		
 Transhimalaya I	"	>Transhimalaya1/sida/11/faksimil	b	sv		
 Transhimalaya II	"	K2/sida/11/faksimil	b	sv		
@@ -6766,7 +6766,7 @@ Lasse Stolts saga	"	ALasseStolts/sida/5/faksimil	b	sv
 Att förstå lyrik	Hedlund, Tom	7T/titlar/AttFörståLyrik/sida/V/faksimil	bd	sv	8	
 Den obönhörliga verkligheten	"	@DenObönhörligaVerkligheten/sida/III/faksimil	b	sv		
 Dikten som liv	"	AiktenSomLiv/sida/III/faksimil	bd	sv	8	
-Elmer Diktonius (1896-1961)	"	@ElmerDiktonius/sida/1/etext	bd	sv	1,v,15,8	
+Elmer Diktonius (1896-1961)	"	@ElmerDiktonius/sida/1/etext	bd	sv	1,v,17,8	
 Förvandlingens dag	"	@FörvandlingensDag/sida/3/etext	b	sv		
 Förvandlingens dag	"	WV/faksimil	b	sv		
 Kaptens resa och andra dikter	"	@KaptensResa/sida/3/etext	b	sv		
@@ -6845,11 +6845,11 @@ Utan vapen	Heinricius, Sigrid	4riciusS/titlar/UtanVapen/sida/1/faksimil	b	sv	1
 Barnsyn och barndomsgestaltning – nedslag i den tidiga barndramatiken		2landerK/titlar/BarnsynOchBarndomsgestaltning/sida/I/faksimil	bi	sv	3,l	
 Sagospelstraditionen och Anna Maria Roos Arabia Land		ASagospelstraditionenOchArabiaLand/sida/200/faksimil	bi	sv	3,l	
 Morsus Diaboli Eller Then skarpa och bittra Sanningen	Heldvad, Niels	3dvadN/titlar/MorsusDiaboli/sida/I/faksimil	bc	sv	9	
-Julklappsboken		3gesonP/titlar/Julklappsboken/sida/I/etext	b	sv	17	
-Min hand är längtan. 50 dikter om kärlek		AMinHand/sida/1/etext	b	sv	17	
-Roligt nästan jämt		ARoligtNästanJämt/sida/I/etext	b	sv	5,17	
-Smultronställen. En sommarantologi		ASmultronställen/sida/I/etext	b	sv	17	
-Små vansinniga tomtar. En samling julkåserier		CåVansinnigaTomtar/sida/I/etext	b	sv	5,y,17	
+Julklappsboken		3gesonP/titlar/Julklappsboken/sida/I/etext	b	sv	19	
+Min hand är längtan. 50 dikter om kärlek		AMinHand/sida/1/etext	b	sv	19	
+Roligt nästan jämt		ARoligtNästanJämt/sida/I/etext	b	sv	5,19	
+Smultronställen. En sommarantologi		ASmultronställen/sida/I/etext	b	sv	19	
+Små vansinniga tomtar. En samling julkåserier		CåVansinnigaTomtar/sida/I/etext	b	sv	5,10,19	
 Vikingarnas sång	Helgesson, Anders	6sonA/titlar/VikingarnasSång/sida/1/faksimil	b	sv		
 Gömda blad	Hellander, Adolf	3landerA/titlar/GömdaBlad/sida/5/faksimil	b	sv	5	
 Sånger och dikter	Hellberg, Johan	4bergJ/titlar/SångerOchDikter/sida/1/faksimil	bf	sv	g	
@@ -6948,8 +6948,8 @@ Antidotvm. Thet är: En saligh Läkedom och Tröst…	Hemmingsen, Niels	4ingsenN
 Tvänne Sånger	Hemström, Reinhold	3strömR/titlar/TvänneSånger/sida/3/faksimil	b	sv		
 Mitt porträtt	Henricsson, John August Wilhelm	2nricssonJAW/titlar/MittPorträtt/sida/1/faksimil	b	sv		
 Åkerknarren	"	EÅkerknarren/sida/5/faksimil	b	sv		
-Verskonstens ABC	Henrikson, Alf; Berg, Björn	5ksonA/titlar/VerskonstensABC/sida/3/etext	b	sv	12	
-Verskonstens ABC	"	WI/faksimil	b	sv	12	
+Verskonstens ABC	Henrikson, Alf; Berg, Björn	5ksonA/titlar/VerskonstensABC/sida/3/etext	b	sv	14	
+Verskonstens ABC	"	WI/faksimil	b	sv	14	
 ”En gigantisk Journal” – om utgivningen av Phosphoros	Henrikson, Paula	9P/titlar/EnGigantiskJournal/sida/VII/faksimil	b	sv		
 Föreskrift och eftertanke	"	BFöreskriftOchEftertanke/sida/3/faksimil	bd	sv	8	
 Textkritisk utgivning. Råd och riktlinjer	"	BTextkritiskUtg/sida/3/faksimil	b	sv		
@@ -6993,16 +6993,16 @@ Högsommar	"	HHögsommar/sida/3/faksimil	b	sv
 Konsulns döttrar	"	HKonsulnsDöttrar/sida/3/faksimil	b	sv		
 Hialmars Dröm och Resa Til Wallhall	Hesselius, Andreas	2sseliusA/titlar/HialmarsDrömOchResa/sida/1/faksimil	b	sv		
 Canton	Hessling, Carl Fredrik	4lingCF/titlar/Canton/sida/1/faksimil	b	sv		
-Djurskrock	Heurgren, Paul	2urgrenP/titlar/Djurskrock/sida/5/faksimil	bn	sv	11	
-Husdjuren i nordisk folktro	"	AHusdjurenINordiskFolktro/sida/VII/faksimil	bn	sv	11	
+Djurskrock	Heurgren, Paul	2urgrenP/titlar/Djurskrock/sida/5/faksimil	bn	sv	13	
+Husdjuren i nordisk folktro	"	AHusdjurenINordiskFolktro/sida/VII/faksimil	bn	sv	13	
 Charlotte Corday	Heüman, Johannes	2ümanJ/titlar/CharlotteCorday/sida/5/faksimil	b	sv		
 L. J. Hjerta. Biografiska anteckningar	Hierta, Lars Johan	1iertaLJ/titlar/BiografiskaAnteckningar/sida/1/faksimil	bd	sv	2	
 Psyche. Poetisk kalender år 1830		@Psyche/sida/7/faksimil	b	sv		
 Svenska kyrkans psalmbokskomitéer och psalmboksförslag …	Hildebrand, Albin	2ldebrandA/titlar/Psalmbokskomiteer/sida/I/faksimil	bcd	sv	8,9	
-Svenskt porträttgalleri. Författare		CSvensktPorträttgalleri15/sida/VII/faksimil	bd	sv	1a,2	
+Svenskt porträttgalleri. Författare		CSvensktPorträttgalleri15/sida/VII/faksimil	bd	sv	1c,2	
 Stockholms stads tänkeböcker, 2:1. 1474–1483		:E/titlar/StockholmsTänkeböcker1474/sida/I/faksimil	b	sv		
-Folkens tro om sina döda	Hildebrand, Hans	:H/titlar/FolkensTroOmSinaDöda/sida/2/faksimil	bn	sv	11	
-Indiansommar	Hildén, Henrik	4énH/titlar/Indiansommar/sida/I/faksimil	b	sv	1b,1	
+Folkens tro om sina döda	Hildebrand, Hans	:H/titlar/FolkensTroOmSinaDöda/sida/2/faksimil	bn	sv	13	
+Indiansommar	Hildén, Henrik	4énH/titlar/Indiansommar/sida/I/faksimil	b	sv	1d,1	
 Trollfolk	"	?Trollfolk/sida/V/faksimil	b	sv	1	
 Dikter och författarskap på några språk. Nagug [ms]	Hill, Carl Fredrik	3lCF/titlar/DikterNagugHS/sida/1/faksimil	b	sv		
 Sånger av Joe Hill	Hill, Joe	4J/titlar/SångerAvJoeHill/sida/1/etext	b	sv		
@@ -7053,7 +7053,7 @@ Korrt Anwisning huru Föräldrar af Allmogen Rätt böra upföda sina Barn	Hjort
 Christina Charlotta Hjärne, född Rudbeck	Hjärne, Christina Charlotta	2ärneCC/titlar/CCHjärne/sida/i/faksimil	bd	sv	2	
 Tawastehus Slott	Hjärne, Gustafva Sophia	6GS/titlar/TawastehusSlott/sida/5/faksimil	b	sv		
 Alexis	Hjärne, Rudolf	6R/titlar/Alexis/sida/5/faksimil	b	sv		
-Dagen före drabbningen; eller Nya skolan och dess män	"	?DagenFöreDrabbningen/sida/-6/faksimil	b	sv	1k	
+Dagen före drabbningen; eller Nya skolan och dess män	"	?DagenFöreDrabbningen/sida/-6/faksimil	b	sv	1m	
 Dikt och verklighet	"	@iktOchVerklighet/sida/6/faksimil	b	sv		
 Från det förflutna och det närvarande I. Upsala Akademi	"	?FrånDetFörflutna/sida/vii/faksimil	bd	sv	2	
 Rutger Fredrik Hochschilds Memoarer I	Hochschild, Rutger Fredrik	1ochschildRF/titlar/Memoarer1/sida/vii/faksimil	bd	sv	f	
@@ -7086,14 +7086,14 @@ Visor och kupletter	"	?VisorOchKupletter/sida/5/faksimil	b	sv
 Dialectvs Vestrogothica	Hof, Sven	2fS/titlar/DialectvsVestrogothica/sida/5/faksimil	b	la		
 Kort och Trogen Underrättelse/ För en Ung Student	"	<UnderrättelseFörEnUngStudent/sida/7/faksimil	b	sv		
 Genom Sveriges bygder	Hofberg, Herman	3bergH/titlar/GenomSverigesBygder/sida/7/faksimil	b	sv		
-Nerikes gamla minnen, sådana de ännu qvarlefva i fornlemningar	"	@NerikesGamlaMinnen/sida/iii/faksimil	b	sv	1i	
+Nerikes gamla minnen, sådana de ännu qvarlefva i fornlemningar	"	@NerikesGamlaMinnen/sida/iii/faksimil	b	sv	1k	
 Skildringar ur svenska folklifvet		@SkildringarUrSvenskaFolklifvet/sida/7/faksimil	b	sv	p	
-Några drag ur det forna skogsbyggarlifvet i Halland	Hofberg, Herman	BogsbyggarlifvetIHalland/sida/5/faksimil	ab	sv	10,p	
+Några drag ur det forna skogsbyggarlifvet i Halland	Hofberg, Herman	BogsbyggarlifvetIHalland/sida/5/faksimil	ab	sv	12,p	
 Svenska folksägner [1882]		AvenskaFolksägner1892/sida/1/faksimil	b	sv		
-Svenska folksägner [1893]		T3/sida/1/faksimil	bn	sv	p,1h	
+Svenska folksägner [1893]		T3/sida/1/faksimil	bn	sv	p,1j	
 Svenskt biografiskt handlexikon. Förra delen A–K	Hofberg, Herman	FtBiografisktHandlexikon1/sida/i/faksimil	b	sv		
 Svenskt biografiskt handlexikon. Senare delen L–Ö	"	Xxikon2/sida/i/faksimil	b	sv		
-Westmanlands fornlemningar och minnesmärken	"	@WestmanlandsFornlemningar/sida/3/faksimil	b	sv	1i	
+Westmanlands fornlemningar och minnesmärken	"	@WestmanlandsFornlemningar/sida/3/faksimil	b	sv	1k	
 Samlade skrifter	Hoff, Johan Otto	3fJO/titlar/SamladeSkrifter/sida/1/faksimil	b	sv		
 Djur-Rikets Pragt, Uti ett Skalde-Tal	Hoffberg, Carl Fredrik	4bergCF/titlar/DjurRiketsPragt/sida/1/faksimil	b	sv		
 [Porträtt av Eric Brahe]	Hoffbro, Peter Lorens	5roPL/titlar/PorträttAvEricBrahe/sida/1/faksimil	b	sv	6	
@@ -7138,7 +7138,7 @@ Vitterhets-försök	"	CVitterhetsförsök/sida/7/faksimil	b	sv
 Biltog	Hollender, Sigurd	4enderS/titlar/Biltog/sida/5/faksimil	b	sv		
 Min skrifbok	Hollertz, Johan Peter	5rtzJP/titlar/MinSkrifbok/sida/5/faksimil	b	sv		
 Foglarnes språk	Hollgren, Carl Axel	4grenCA/titlar/FoglarnesSpråk/sida/I/faksimil	b	sv		
-Victoria Benedictsson	Holm, Birgitta	3mB/titlar/VictoriaBenedictsson/sida/1/etext	bd	sv	v,15,8	
+Victoria Benedictsson	Holm, Birgitta	3mB/titlar/VictoriaBenedictsson/sida/1/etext	bd	sv	v,17,8	
 Victoria Benedictsson. Bibliografi	"	QBibliografi/sida/1/etext	bd	sv	8	
 Victoria Benedictsson. Bibliografi	"	Xrafi/sida/1/faksimil	bd	sv	8	
 En helt ny Lof-Sång Eller Wisa	Holm, Margareta Ericsdotter	4ME/titlar/EnHeltNyLofsång/sida/1/faksimil	b	sv	a,6	
@@ -7193,7 +7193,7 @@ Underdånig Parentation Öfwer… Konung Carl den XI	Holmström, Israel	9I/titla
 Samlade dikter I	"	BSamladeDikter1/sida/3/faksimil	b	sv		
 Samlade dikter II	"	O2/sida/3/faksimil	b	sv		
 Underdånig Parentation Öfwer… Ulrica Eleonora	"	BÖfwerUlricaEleonora/sida/1/faksimil	b	sv		
-Jul-witzar		9JA/titlar/Julwitzar/sida/I/faksimil	b	sv	5,y	
+Jul-witzar		9JA/titlar/Julwitzar/sida/I/faksimil	b	sv	5,10	
 I. Samling Af Gamla Djupsinniga Sagor		4énB/titlar/GamlaDjupsinnigaSagorD1/sida/1/faksimil	b	sv		
 II. Samling Af Curieuse Samtal/ Politiske Anecdoter		U2/sida/1/faksimil	b	sv		
 III. Samling Af Politiske Anecdoter		U3/sida/1/faksimil	b	sv		
@@ -7259,7 +7259,7 @@ Morgonstjärnan	"	Jtjärnan/sida/1/faksimil	b	sv
 Sanningsstrålar	"	CSanningsstrålar/sida/5/faksimil	b	sv		
 Solidariska sybariter	Hultman, Eric	4manE/titlar/SolidariskaSybariter/sida/5/faksimil	b	sv		
 Svarta diamanter	"	AvartaDiamanter/sida/5/faksimil	b	sv		
-Vampyr-folket	"	@Vampyrfolket/sida/5/faksimil	b	sv	1o	
+Vampyr-folket	"	@Vampyrfolket/sida/5/faksimil	b	sv	1q	
 Öknens hemlighet	"	@ÖknensHemlighet/sida/5/faksimil	b	sv		
 Tal, i anledning af Jubel-Festen	Humble, Christopher Olofsson	2mbleCO/titlar/Jubelfesten/sida/1/faksimil	b	sv		
 Vår tids ungdomsläsning	Humble, Julius	6J/titlar/VårTidsUngdomsläsning/sida/I/faksimil	b	sv		
@@ -7310,7 +7310,7 @@ Berättelse om ängelska skeppets Grosvenors Strandning	Hynes, John	2nesJ/titlar
 Snöklockor, plockade af Kristanja	Hyvönen, Kristina	2vönenK/titlar/Snöklockor/sida/2/faksimil	b	sv	1	
 Om den moraliska känslan och driften såsom förnuftiga	Hägerström, Axel	1ägerströmA/titlar/OmDenMoraliskaKänslan/sida/I/etext	b	sv		
 Om filosofiens betydelse för människan	"	EFilosofiensBetydelse/sida/1/etext	b	sv		
-Beskrifning öfver Upsala kyrkogård	Hägg, Sven Anders	3gSA/titlar/UpsalaKyrkogård/sida/VII/faksimil	bd	sv	2,1t	
+Beskrifning öfver Upsala kyrkogård	Hägg, Sven Anders	3gSA/titlar/UpsalaKyrkogård/sida/VII/faksimil	bd	sv	2,1w	
 Vad Abraham Hülphers berättar om 1700-talets Umeå	Häggström, Nils; Hülphers, Abraham Abrahamsson	4strömN/titlar/VadAbrahamHülphers/sida/1/faksimil	b	sv		
 Den Glade Skarpskytten	Hällgren, Andreas Gustaf	2llgrenAG/titlar/DenGladeSkarpskytten/sida/1/faksimil	b	sv		
 Den stora bålen	"	EStoraBålen/sida/1/faksimil	b	sv		
@@ -7472,7 +7472,7 @@ Zodiaken	"	BZodiaken/sida/1/faksimil	b	sv
 Årstiderna, föreställande ålderdomens nöjen	"	L4/sida/1/faksimil	b	sv		
 Åsknatten	"	Csknatten/sida/1/faksimil	b	sv		
 Stancer	Ingman, Alexander	3manA/titlar/Stancer/sida/1/faksimil	b	sv	1	
-Sagonystanet	Ingman, Febe	6F/titlar/Sagonystanet/sida/1/faksimil	b	sv	1,0,1r	
+Sagonystanet	Ingman, Febe	6F/titlar/Sagonystanet/sida/1/faksimil	b	sv	1,0,1t	
 Tal, hållet för Grinstads Menighet	Ingman-Manderfelt, Carl	6ManderfeltC/titlar/FörGrinstadsMenighet/sida/1/faksimil	b	sv		
 Vårbrodd	Ingvall, Aron	3vallA/titlar/Vårbrodd/sida/5/faksimil	b	sv		
 Articuli abbreuiati	Innocentius	2nocentiusVIII/titlar/ArticuliAbbreviati/sida/1/faksimil	bc	sv	9	
@@ -7572,8 +7572,8 @@ Abyssiniens perla I	James, D.	2mesD/titlar/AbyssiniensPerla1/sida/1/faksimil	bd	
 Abyssiniens perla II	"	N2/sida/1/faksimil	bd	sv	7	
 Abyssiniens perla III	"	N3/sida/1/faksimil	bd	sv	7	
 Roderick Hudson	James, Henry	5H/titlar/RoderickHudson/sida/1/faksimil	b	sv		
-Lottas bref. Första delen	James, William	5William/titlar/LottasBref1/sida/VII/faksimil	b	sv	1d	
-Lottas bref. Andra delen	"	N2/sida/VII/faksimil	b	sv	1d	
+Lottas bref. Första delen	James, William	5William/titlar/LottasBref1/sida/VII/faksimil	b	sv	1f	
+Lottas bref. Andra delen	"	N2/sida/VII/faksimil	b	sv	1f	
 Gudeliga Syner och Uppenbarelser	Jansdotter, Inga Elisabeth	2nsdotterIE/titlar/GudeligaSyner/sida/1/faksimil	bc	sv	9	
 Elnas skatt	Janson, Betty	4onB/titlar/ElnasSkatt/sida/5/faksimil	b	sv		
 En gammal adelsgård	"	@nGammalAdelsgård/sida/5/faksimil	b	sv		
@@ -7607,10 +7607,10 @@ Pelle. En idyll	"	@elle/sida/2/faksimil	b	sv
 Pompejis undergång	"	@ompejisUndergång/sida/1/faksimil	b	sv		
 Ön	"	?Ön/sida/5/faksimil	b	sv		
 Nyqvarns-sånger	Jansson, August; Kronberg, Carl	4sonA/titlar/Nyqvarnssånger/sida/3/faksimil	b	sv		
-Klago-Wisa, Öfwer Högstsalig Konung Gustaf den Tredjes Högstbeklageliga Dödsfall	Jansson, Georgen	7G/titlar/Klagowisa/sida/1/faksimil	b	sv	a,z	
+Klago-Wisa, Öfwer Högstsalig Konung Gustaf den Tredjes Högstbeklageliga Dödsfall	Jansson, Georgen	7G/titlar/Klagowisa/sida/1/faksimil	b	sv	a,11	
 En liten samling från Nordliga Halland	Jansson, Lorens Edvard	7LE/titlar/EnLitenSamling/sida/5/faksimil	b	sv		
 Den siste barden	Jansson, Mats	7M/titlar/DenSisteBarden/sida/3/faksimil	bd	sv	8	
-Folke Dahlbergs landskapsböcker	"	@FolkeDahlberg/sida/1/etext	b	sv	v,15	
+Folke Dahlbergs landskapsböcker	"	@FolkeDahlberg/sida/1/etext	b	sv	v,17	
 Kritisk tidsspegel	"	@KritiskTidsspegel/sida/3/faksimil	bd	sv	8	
 Tradition och förnyelse	"	@TraditionOchFörnyelse/sida/1/faksimil	b	sv		
 Den forngermanska och fornisländska litteraturen	Jansson, Sven B.F.	7SBF/titlar/DenForngermanska/sida/11/faksimil	bd	sv	8	
@@ -7898,7 +7898,7 @@ Vårblommor	Karlgren, Martin	4grenM/titlar/Vårblommor/sida/3/faksimil	b	sv
 I Selma Lagerlöfs värld		4ssonM/titlar/ISelmaLagerlöfsVärld/sida/3/faksimil	b	sv		
 Amerikafarare	Karlsson-Ramsdahl, Erik	8RamsdahlE/titlar/Amerikafarare/sida/3/faksimil	b	sv	1	
 Rannö	"	IRannö/sida/1/faksimil	b	sv	1	
-Allvardsord och Raljeri	Karlstam, Jakob	5tamJ/titlar/Allvardsord/sida/1/faksimil	ab	sv	10	
+Allvardsord och Raljeri	Karlstam, Jakob	5tamJ/titlar/Allvardsord/sida/1/faksimil	ab	sv	12	
 Fyra Nya Krigs-Wisor	Karman, Eric	3manE/titlar/FyraNyaKrigswisor/sida/3/faksimil	b	sv		
 En ny och wacker Krigs-Wisa	"	?WackerKrigswisa/sida/1/faksimil	b	sv	6,a	
 Jag anklagar!	Kaselli, John	2selliJ/titlar/JagAnklagar/sida/1/faksimil	b	sv	w	
@@ -8046,9 +8046,9 @@ Ernst Ahlgren	"	<ErnstAhlgren/sida/1/etext	b	sv
 Folkbildningsarbetet	"	<Folkbildningsarbetet/sida/I/etext	b	sv		
 Fredstanken	"	=redstanken/sida/1/etext	b	sv		
 Från människosläktets barndom	"	>ånMänniskosläktetsBarndom/sida/1/etext	b	sv		
-Kvinno-psykologi och kvinnlig logik	"	<KvinnopsykologiOch/sida/I/etext	b	sv	16	
+Kvinno-psykologi och kvinnlig logik	"	<KvinnopsykologiOch/sida/I/etext	b	sv	18	
 Kvinnorörelsen	"	Brörelsen/sida/iii/faksimil	b	sv		
-”Missbrukad kvinnokraft” och ”Naturenliga arbetsområden för Kvinnan”	"	<MissbrukadKvinno/sida/1/etext	b	sv	16	
+”Missbrukad kvinnokraft” och ”Naturenliga arbetsområden för Kvinnan”	"	<MissbrukadKvinno/sida/1/etext	b	sv	18	
 Människor	"	=änniskor/sida/v/etext	b	sv		
 Om eganderätt och myndighet för den gifta kvinnan	"	<OmEganderättOchMyndighet/sida/1/etext	b	sv		
 Om läsning	"	>Lasning/sida/1/etext	b	sv		
@@ -8086,7 +8086,7 @@ Alvina. En slägtsägen	"	Llvina/sida/5/faksimil	b	sv
 De begge limporna	"	KDeBegge/sida/1/faksimil	b	sv		
 Den blifvande konungen	"	MnBlifvandeKonungen/sida/5/faksimil	bd	sv	7	
 En bonde och en soldat	"	KEnBonde/sida/5/faksimil	b	sv		
-En liten cateches för gossar	"	MLitenCateches/sida/5/faksimil	b	sv	14	
+En liten cateches för gossar	"	MLitenCateches/sida/5/faksimil	b	sv	16	
 En röst ur ruinerna af en gammal frimurare	"	MRöst/sida/5/faksimil	b	sv		
 En skräddares krigsäfventyr	"	MSkräddaresKrigsäfventyr/sida/2/faksimil	b	sv		
 Filurus	"	KFilurus/sida/5/faksimil	b	sv		
@@ -8129,7 +8129,7 @@ Djungelboken [I–II]	Kipling, Rudyard	2plingR/titlar/Djungelboken1896/sida/v/fa
 Just så-historier för små barn	"	@JustSåHistorierFörSmåBarn/sida/I/faksimil	b	sv	0	
 Kim. Hela världens lilla vän	"	@Kim/sida/v/faksimil	b	sv		
 På sju hav	"	@PåSjuHav/sida/III/faksimil	b	sv		
-Stalky & Co	"	@StalkyCo/sida/IV/faksimil	b	sv	0,14	
+Stalky & Co	"	@StalkyCo/sida/IV/faksimil	b	sv	0,16	
 Beskrifning Om en Resa, genom Asia, Africa [...]	Kiöping, Nils Matsson	2öpingNM/titlar/BeskrifningOmEnResa/sida/I/faksimil	b	sv		
 Een kort Beskriffning Vppå Trenne Resor [1667]	"	AEenKortBeskriffning1667/sida/I/faksimil	b	sv		
 Een kort Beskriffning Vppå Trenne Resor [1674]	"	V74/sida/I/faksimil	b	sv		
@@ -8306,7 +8306,7 @@ Herr Tutings lustresa till stormötet på Axvalla	"	>HerrTutingsLustresa/sida/1/
 Lifsbilder	"	>Lifsbilder/sida/5/faksimil	b	sv		
 Skogsflickans sagor	"	>SkogsflickansSagor/sida/1/faksimil	b	sv	0	
 Taflor ur arbetarens lif	"	>TaflorUrArbetarensLif/sida/5/faksimil	b	sv		
-Tiggarflickan eller En julafton i Blekinge	"	?iggarflickan/sida/1/faksimil	b	sv	y	
+Tiggarflickan eller En julafton i Blekinge	"	?iggarflickan/sida/1/faksimil	b	sv	10	
 Tro och otro	"	?roOchOtro/sida/7/faksimil	b	sv		
 Fosterländska minnen	Krook, Herman Salomon	5HS/titlar/FosterländskaMinnen/sida/1/faksimil	b	sv		
 Nemesis, eller Bidrag till Stockholms mysterier	"	?Nemesis/sida/5/faksimil	b	sv		
@@ -8343,8 +8343,8 @@ Helenas första kärlek	"	Xk/sida/VI/faksimil	b	sv
 Händelser på vägen	"	GändelserPåVägen/sida/3/etext	b	sv		
 Fröknarna von Pahlen III. Höstens skuggor	"	GöstensSkuggor/sida/5/etext	b	sv		
 Fröknarna von Pahlen II. Kvinnogatan	"	FKvinnogatan/sida/5/etext	b	sv		
-Ninas dagbok	"	FNinasDagbok/sida/3/etext	b	sv	1b,b	
-Ninas dagbok	"	WI/faksimil	b	sv	1b,b	
+Ninas dagbok	"	FNinasDagbok/sida/3/etext	b	sv	1d,b	
+Ninas dagbok	"	WI/faksimil	b	sv	1d,b	
 Fröknarna von Pahlen IV. Porten vid Johannes	"	FPortenVidJohannes/sida/5/etext	b	sv		
 Tony växer upp	"	FTonyVäxerUpp/sida/3/etext	b	sv		
 Tonys läroår	"	JsLäroår/sida/3/etext	b	sv		
@@ -8391,8 +8391,8 @@ Onsdagsklubben	"	SI/faksimil	b	sv	0,b
 Vi reder oss själva	"	?ViRederOssSjälva/sida/1/faksimil	b	sv	0,b	
 Blåkulle-Färderna… om Trolldoms-Väsendet i Dalarne	Kröningssvärd, Gustaf Carl	2öningssvärdCG/titlar/BlåkulleFärderna/sida/I.I/faksimil	b	sv		
 Glaset och lyran	"	GGlasetOchLyran/sida/1/faksimil	b	sv		
-Nordiskt sago-bibliothek III		GNordisktSagobibliothek3/sida/1/faksimil	b	sv	1g	
-Nordiskt sago-bibliothek IV		Xothek4/sida/1/faksimil	b	sv	1g	
+Nordiskt sago-bibliothek III		GNordisktSagobibliothek3/sida/1/faksimil	b	sv	1i	
+Nordiskt sago-bibliothek IV		Xothek4/sida/1/faksimil	b	sv	1i	
 Rolf Krake och hans kämpar	Kröningssvärd, Gustaf Carl	GRolfKrake/sida/1/faksimil	b	sv		
 Handlingar om Trulldoms-Wäsendet i Dalarne 1668–1673		GTrulldomsWäsendet/sida/III/faksimil	bck	sv	9,j	
 Ord till Begrafnings-Musiken	Kullberg, Anders Carlsson af	1ullbergAC/titlar/OrdTillBegrafningsmusiken/sida/3/faksimil	b	sv		
@@ -8515,12 +8515,12 @@ Segrare	"	>Segrare/sida/3/etext	b	sv
 Torpare	"	>Torpare/sida/3/etext	b	sv		
 Trälar	"	?rälar/sida/1/etext	b	sv		
 Vinddrivna	"	>Vinddrivna/sida/III/etext	b	sv		
-Marika Stiernstedt (1875–1954)	Kärnborg, Ulrika	2rnborgU/titlar/MarikaStiernstedt/sida/1/etext	bd	sv	v,15,8	
+Marika Stiernstedt (1875–1954)	Kärnborg, Ulrika	2rnborgU/titlar/MarikaStiernstedt/sida/1/etext	bd	sv	v,17,8	
 Bland yankees och indianer	Kärrström, E. J.	3rströmEJ/titlar/BlandYankeesOchIndianer/sida/2/faksimil	b	sv		
 Från ofärdsdagar	Kåhlman, Viktor	1åhlmanV/titlar/FrånOfärdsdagar/sida/5/faksimil	b	sv	1	
 Runor och låtar	"	@RunorOchLåtar/sida/5/faksimil	b	sv	1	
 Kärlekens gåfva	Köhler, Emmy	1öhlerE/titlar/KärlekensGåfva/sida/I/faksimil	b	sv	3	
-Tre julberättelser	"	?TreJulberättelser/sida/I/faksimil	b	sv	y	
+Tre julberättelser	"	?TreJulberättelser/sida/I/faksimil	b	sv	10	
 Tankar öfver Människlighetens Öde	Kölmark, Pehr	2lmarkP/titlar/Tankar/sida/3/faksimil	b	sv		
 Nordisk Offerröökelse	Königsmarck, Aurora von	2nigsmarckA/titlar/NordiskOfferröökelse/sida/3/faksimil	bc	sv	9	
 Prologue. Le theatre représente le Palais de l’histoire	"	DPrologueLeTheatre/sida/1/faksimil	b	fr		
@@ -8539,7 +8539,7 @@ Drömmen II	"	K2/sida/1/faksimil	b	sv
 Kärlekens seger	Lagerbielke, Lucie	DKärlekensSeger/sida/5/faksimil	b	sv		
 Kalender för alla. Mindre editionen		6ringG/titlar/KalenderMindre/sida/5/faksimil	b	sv		
 Kalender för alla. Större editionen		KStörre/sida/5/faksimil	b	sv		
-”Bakom ylle och spets finns djup och tyngd”. Utforskande av handarbete som spelbart tecken		5crantzMV/titlar/BakomYlleOchSpets/sida/143/faksimil	bi	sv	3,l,1s	
+”Bakom ylle och spets finns djup och tyngd”. Utforskande av handarbete som spelbart tecken		5crantzMV/titlar/BakomYlleOchSpets/sida/143/faksimil	bi	sv	3,l,1v	
 Agnes von Krusenstjerna	Lagercrantz, Olof	;O/titlar/AgnesVonKrusenstjerna/sida/I/faksimil	b	sv		
 August Strindberg	"	EugustStrindberg/sida/3/faksimil	b	sv		
 Dagbok	"	DDagbok/sida/3/etext	bd	sv	2	
@@ -8717,7 +8717,7 @@ Inledning Til Rhetoricam Eller Wältalighets-Konsten	"	DInledningTilRhetoricam/s
 En kort Jnledning På Swenska Til hela Slut-Konsten Och Sedo-Läran	"	DSlutkonstenOchSedoläran/sida/5/faksimil	b	sv		
 En kort och tydelig Svensk Chriologie	"	EvenskChriologie/sida/5/faksimil	b	sv		
 Sylvani och Doris kärleks-historia		EylvaniOchDorisKärlekshistoria/sida/5/faksimil	b	sv		
-Tankar Om Swenska Orthographien	Lallerstedt, Anders	DTankarOmSwenskaOrthographien/sida/3/faksimil	b	sv	1j	
+Tankar Om Swenska Orthographien	Lallerstedt, Anders	DTankarOmSwenskaOrthographien/sida/3/faksimil	b	sv	1l	
 Essayer	Lamb, Charles	2mbC/titlar/Essayer/sida/VII/faksimil	b	sv		
 Fem dikter	Lamberg, Adalbert	4ergA/titlar/FemDikter/sida/1/faksimil	b	sv		
 Efterlemnade dikter	Lamm, Gustaf M.	3mGM/titlar/EfterlemnadeDikter/sida/2/faksimil	b	sv		
@@ -8883,17 +8883,17 @@ Kantat utförd vid mottagningsfesten å Grand Hôtel Royal	"	EKantat/sida/1/faks
 Kvinnan inom svenska litteraturen intill år 1893. En bibliografi	Leijonhufvud, Sigrid; Brithelli, Sigrid	FvinnanInomSvenska/sida/I/faksimil	bd	sv	8	
 Anders Wollimhaus’ Dido	Leijonstedt, Anders	6stedtA/titlar/Dido/sida/3/faksimil	b	sv		
 Åbo stifts herdaminne 1554-1640	Leinberg, Karl Gabriel	3nbergKG/titlar/ÅboStiftsHerdaminne/sida/7/faksimil	bd	sv	2,d	
-Rabbin från Troyes	Leipziger, Harald	3pzigerH/titlar/RabbinFrånTroyes/sida/1/faksimil	b	sv	1q	
+Rabbin från Troyes	Leipziger, Harald	3pzigerH/titlar/RabbinFrånTroyes/sida/1/faksimil	b	sv	1s	
 Dikter	Leistenius, Jacob Gabriel	3steniusJG/titlar/Dikter/sida/5/faksimil	b	sv		
 Pojken. Småsaker på vers	"	DPojken/sida/5/faksimil	b	sv	1	
 Samlade dikter	"	DSamladeDikter/sida/6/faksimil	b	sv	1	
 Ynglingen	"	DYnglingen/sida/5/faksimil	b	sv	1	
-Svenskt Rimlexikon	Leksell, Lars Johan Zefyrinus	2ksellLJZ/titlar/SvensktRimlexikon/sida/7/faksimil	b	sv	12	
+Svenskt Rimlexikon	Leksell, Lars Johan Zefyrinus	2ksellLJZ/titlar/SvensktRimlexikon/sida/7/faksimil	b	sv	14	
 Visby stifts herdaminne. Supplementblad	Lemke, Otto	2mkeO/titlar/VisbyStiftsHerdaminneSuppl/sida/3/faksimil	bd	sv	2,d	
 Missmask, Eller Hwad man behagar		2ngblomC/titlar/Missmask/sida/1/faksimil	b	sv		
 Studentskor	Lengqvist, Johan August	4qvistJA/titlar/Studentskor/sida/1/faksimil	b	sv		
 Det blef ingen Julgröt Men ändå en Glad Julafton 1799	Lenngren, Anna Maria	3ngrenAM/titlar/DetBlefIngenJulgröt/sida/I/faksimil	b	sv		
-”Hänför min inbillning, elda min blod…”	"	BHänförMinInbillning/sida/3/etext	b	sv	17	
+”Hänför min inbillning, elda min blod…”	"	BHänförMinInbillning/sida/3/etext	b	sv	19	
 Öfver Hans Kongl. Höghets Kronprinsens Födelse	"	BKronprinsensFödelse/sida/I/faksimil	b	sv		
 Några ord til min k. Dotter, i fall jag hade någon	"	BNagraOrdTill/sida/I/etext	b	sv		
 Några ord til min k. Dotter, i fall jag hade någon	"	Vfaksimil	b	sv		
@@ -8993,7 +8993,7 @@ Poetiskt Hafsskum ifrån Sota-skären	"	?PoetisktHafsskum/sida/I/faksimil	b	sv
 Psaltare och lyra	"	@saltareOchLyra/sida/7/faksimil	b	sv		
 Runor från lifvets runestaf	"	?Runor/sida/5/faksimil	b	sv		
 Knoppar och hjärtblad	Levin, Per	5P/titlar/KnopparOchHjärtblad/sida/5/faksimil	b	sv		
-Lutfisk och sötgröt	Levisson, Carl Adolf	4ssonCA/titlar/LutfiskOchSötgröt/sida/II/faksimil	b	sv	y	
+Lutfisk och sötgröt	Levisson, Carl Adolf	4ssonCA/titlar/LutfiskOchSötgröt/sida/II/faksimil	b	sv	10	
 Anekdoter och karaktersdrag ur svenska regenternas lefnad	"	BUrSvenskaRegenternasLefnad/sida/VII/faksimil	bd	sv	f	
 Gorgona	Lewald, August	2waldA/titlar/Gorgona/sida/6/faksimil	b	sv		
 Karl XII:s officerare. Biografiska anteckningar	Lewenhaupt, Adam	3enhauptA/titlar/KarlXIIsOfficerare/sida/I/faksimil	bd	sv	2	
@@ -9013,7 +9013,7 @@ August Strindberg och den litterära Nittiotalsreklamen	"	ANittiotalsreklamen/si
 Utkast och silhuetter	"	AUtkastOchSilhuetter/sida/I/faksimil	b	sv		
 Bruden på Kinnekulle eller Carl XV:s skyddsling I	Lidholm, Alfred	3holmA/titlar/BrudenPåKinnekulle1/sida/2/faksimil	b	sv		
 En glad frökens kärleks-äfventyr	"	@EnGladFröken/sida/3/faksimil	b	sv		
-Ena lusti hixtoria om Olle i Kroken	"	BaLustiHixtoria/sida/1/faksimil	ab	sv	10	
+Ena lusti hixtoria om Olle i Kroken	"	BaLustiHixtoria/sida/1/faksimil	ab	sv	12	
 Hittebarnet	"	@Hittebarnet/sida/2/faksimil	b	sv		
 Konung Carl XV och Vallehärsbonden	"	@KonungCarlXV/sida/1/faksimil	b	sv		
 Göteborgs och Sveriges allmänna muntrationssång för sommaren 1886	"	@Muntrationssång/sida/4/faksimil	b	sv		
@@ -9209,7 +9209,7 @@ Den falska arftagerskan II	"	T2/sida/5/faksimil	b	sv
 I julbrådskan	Lindencrona, Agda	6cronaA/titlar/IJulbrådskan/sida/1/faksimil	b	sv		
 Känslans stunder	Linder, Fredrika Christina	5rFC/titlar/KänslansStunder/sida/5/faksimil	b	sv		
 En qvinna af vår tid	Linder, Marie	6M/titlar/EnQvinnaAfVårTid/sida/5/faksimil	b	sv		
-Svenska språket i modern diktkonst	Linder, Nils	6N/titlar/SvenskaSpråket/sida/1/etext	bd	sv	8,1j	
+Svenska språket i modern diktkonst	Linder, Nils	6N/titlar/SvenskaSpråket/sida/1/etext	bd	sv	8,1l	
 Ernst Ahlgren i hennes romaner	Linder, Sten	6Sten/titlar/ErnstAhlgren/sida/6/faksimil	bd	sv	8	
 Guld	Linder, Ulla	6U/titlar/Guld/sida/1/faksimil	b	sv		
 Gunnar och Granebobarnen	"	Annar/sida/1/faksimil	b	sv	0	
@@ -9221,7 +9221,7 @@ Röda trådar	"	?RödaTrådar/sida/3/faksimil	b	sv
 Sesia	"	?Sesia/sida/5/faksimil	b	sv		
 Villan vid hafvet	"	?VillanVidHafvet/sida/3/faksimil	b	sv		
 Vågsvall	"	@ågsvall/sida/I/faksimil	b	sv		
-De stora häxprocesserna i Sverige	Linderholm, Emanuel	6holmE/titlar/DeStoraHäxprocesserna/sida/i/faksimil	bn	sv	11	
+De stora häxprocesserna i Sverige	Linderholm, Emanuel	6holmE/titlar/DeStoraHäxprocesserna/sida/i/faksimil	bn	sv	13	
 Efter ett år	Linderman, Zenaida	6manZ/titlar/EfterEttÅr/sida/6/faksimil	b	sv	1	
 Två skuggbilder	"	BTvåSkuggbilder/sida/4/faksimil	b	sv	1	
 Familjen Vendel	Linders, Emil	6sE/titlar/FamiljenVendel/sida/3/faksimil	b	sv		
@@ -9235,7 +9235,7 @@ Före grupp 8 – mycket före	Lindgren, Astrid	4grenA/titlar/FöreGrupp8/sida/3
 Kati i Amerika	"	AKatiIAmerika/sida/3/etext	b	sv	0,b	
 Kati i Paris	"	FParis/sida/3/etext	b	sv	0,b	
 Kati på Kaptensgatan	"	EPåKaptensgatan/sida/3/etext	b	sv	0,b	
-Satser i svensk verslära	Lindgren, Adolf	9d/titlar/SatserISvenskVerslära/sida/5/faksimil	b	sv	12	
+Satser i svensk verslära	Lindgren, Adolf	9d/titlar/SatserISvenskVerslära/sida/5/faksimil	b	sv	14	
 Grafskrifter på Göteborgs begrafningsplatser	Lindgren, Anders	9nders/titlar/Grafskrifter/sida/v/faksimil	b	sv		
 Samlade anteckningar rörande Götheborg förr och nu	"	GötheborgFörrOchNu/sida/I/faksimil	b	sv		
 Ungdomens poesibok		8H/titlar/UngdomensPoesibok/sida/5/faksimil	b	sv	0	
@@ -9449,7 +9449,7 @@ Witterhets försök	Linnerhielm, Helena Maria	4erhielmHM/titlar/WitterhetsFörs�
 Bref under nya resor i Sverige	Linnerhielm, Jonas Carl	;JC/titlar/BrefNyaResor/sida/vii/faksimil	b	sv		
 Bref under senare resor i Sverige	"	ISenareResor/sida/I/faksimil	b	sv		
 Bref under resor i Sverige	"	IUnderResor/sida/xv/faksimil	b	sv		
-Svenskt boklexikon 1. A–L	Linnström, Hjalmar	4strömHj/titlar/SvensktBoklexikon1/sida/V/faksimil	b	sv	1a	
+Svenskt boklexikon 1. A–L	Linnström, Hjalmar	4strömHj/titlar/SvensktBoklexikon1/sida/V/faksimil	b	sv	1c	
 Svenskt boklexikon 2. M–Ö	Linnström, Hjalmar; Carlander, Carl Magnus	T2/sida/VII/faksimil	b	sv		
 Adolf Frideriks Naturalie Samling	Linné, Carl von	4éCvon/titlar/AdolfFrideriksNaturalieSamling/sida/6/faksimil	b	la		
 Anmärkningar om Öl	"	BnmärkningarOmÖl/sida/52/faksimil	b	sv		
@@ -9559,7 +9559,7 @@ Rúna-list eller konsten att läsa runor	Ljungström, Claës Johan	7römCJ/titla
 Teosofiska dikter	Ljungström, Georg	:G/titlar/TeosofiskaDikter/sida/1/faksimil	b	sv		
 Svenska allmogens plägseder	Lloyd, Llewellyn	1loydL/titlar/SvenskaAllmogensPlägseder/sida/V/faksimil	b	sv		
 Godnatt, jord	Lo-Johansson, Ivar	1o-JohanssonI/titlar/GodnattJord/sida/3/etext	b	sv		
-Kungsgatan	"	EKungsgatan/sida/3/etext	b	sv	w,1v	
+Kungsgatan	"	EKungsgatan/sida/3/etext	b	sv	w,1y	
 Statarna I	"	EStatarnaI/sida/3/etext	b	sv	w	
 Statarna II	"	NI/sida/3/etext	b	sv	w	
 Lockes Afhandling om underverk	Locke, John	2ckeJ/titlar/AfhandlingOmUnderverk/sida/1/faksimil	bc	sv	9	
@@ -9605,7 +9605,7 @@ En skepparehistoria	"	DSkepparehistoria/sida/1/faksimil	b	sv
 Huru Jonas blef nykter	"	BHuruJonasBlefNykter/sida/4/faksimil	b	sv		
 ”Hushållslådan”	"	Dshållslådan/sida/1/faksimil	bf	sv	g	
 Svenska Klubbens Missgerningsbalk	Lundberg, C. O.	8CO/titlar/Missgerningsbalk/sida/1/faksimil	b	sv	5	
-Frihetsvännerna	Lundberg, Emilie	8E/titlar/Frihetsvännerna/sida/V/faksimil	b	sv	3,z	
+Frihetsvännerna	Lundberg, Emilie	8E/titlar/Frihetsvännerna/sida/V/faksimil	b	sv	3,11	
 Förlåt mig	"	BörlåtMig/sida/I/faksimil	b	sv	3	
 Ur tvenne verldar	"	AUrTvenneVerldar/sida/5/faksimil	b	sv		
 Väninnor [ms]	"	AVäninnor/sida/1/faksimil	b	sv	3	
@@ -9868,7 +9868,7 @@ Erik Lindegrens imaginära universum	"	CLindegrensImaginära/sida/-6/faksimil	bd
 Wladimir den store	"	?WladimirDenStore/sida/I/faksimil	bd	sv	8	
 Sånger, Till Hans Kongl. Höghets Kronprinsens ära	Lyth, Henrik	2thH/titlar/TillKronprinsensÄra/sida/5/faksimil	b	sv		
 Selma Lagerlöfs Antikrists mirakler	Lyth, Per Gustaf	4PG/titlar/AntikristsMirakler/sida/1/faksimil	b	sv		
-Ordskatt och ljudförråd i svenska språket	Lyttkens, Ivar Adolf; Wulff, Fredrik	3tkensIA/titlar/OrdskattOchLjudförråd/sida/7/faksimil	b	sv	1j	
+Ordskatt och ljudförråd i svenska språket	Lyttkens, Ivar Adolf; Wulff, Fredrik	3tkensIA/titlar/OrdskattOchLjudförråd/sida/7/faksimil	b	sv	1l	
 Några reform-dikter	Läffler, Frits	1äfflerF/titlar/NågraReformdikter/sida/1/faksimil	b	sv		
 Toner från Tyrolen	"	@TonerFrånTyrolen/sida/2/faksimil	b	sv		
 Två kväden i fornnordisk ton	"	AvåKväden/sida/1/faksimil	b	sv		
@@ -9905,7 +9905,7 @@ Den Seende Svennen och Den Blinde Svennen	Löfving, Concordia	3vingC/titlar/DenS
 Nordiska skymningssagor	"	@NordiskaSkymningssagor/sida/7/faksimil	b	sv		
 Sommarsagor för Vinterqvällarne	"	@Sommarsagor/sida/5/faksimil	b	sv	0	
 Så vann han stolts Jungfrun	"	AåVannHanStoltsJungfrun/sida/iii/faksimil	b	sv	0,3	
-Svensk bok-katalog för åren 1886–1895	Löfving, Isidor	7I/titlar/SvenskBokkatalog1886/sida/VI/faksimil	b	sv	1a	
+Svensk bok-katalog för åren 1886–1895	Löfving, Isidor	7I/titlar/SvenskBokkatalog1886/sida/VI/faksimil	b	sv	1c	
 Dikter	Löhman, Lars Vilhelm	2hmanLV/titlar/Dikter/sida/5/faksimil	b	sv		
 Dikter och dagboks-anteckningar	"	FOchDagboksanteckningar/sida/5/faksimil	b	sv		
 Ungdomsförsök i skaldekonst	Lönegren, Johan Georg	2negrenJG/titlar/Ungdomsförsök/sida/5/faksimil	b	sv		
@@ -10089,7 +10089,7 @@ Granit	"	Aranit/sida/V/faksimil	b	sv
 Slussvägen	"	@Slussvägen/sida/V/faksimil	b	sv		
 Syndens barn	"	AyndensBarn/sida/V/faksimil	b	sv		
 Vad kvinnan vill …	"	@VadKvinnanVill/sida/1/faksimil	b	sv		
-Aniara	Martinson, Harry	7onH/titlar/Aniara/sida/5/etext	b		1c	
+Aniara	Martinson, Harry	7onH/titlar/Aniara/sida/5/etext	b		1e	
 Verser för barn ur en privat samling [ms, u.å.]	"	BBarnverserUrSamlingMS/sida/I/faksimil	b	sv	x	
 Brev till Carl Anders Dymling [ms, 1932]	"	CrevCADymlingMS/sida/I/faksimil	b	sv	x	
 Tidiga diktmanuskript och brev till Olle Wedholm [ms]	"	FDikterMS/sida/I/faksimil	b	sv		
@@ -10100,7 +10100,7 @@ En dedikation till Axel Gauffin ur en privat samling [ms, 1939]	"	BDedikationUrS
 Diktmanuskript från Uppsala Universitetsbibliotek [ms]	"	CiktmanuskriptMS/sida/I/faksimil	b	sv		
 Elin Wägner. Inträdestal i Svenska Akademien	"	BElinWägner/sida/3/faksimil	b	sv		
 En grekisk tragedi [ms]	"	CnGrekiskTragediMS/sida/1/faksimil	b	sv		
-Glädjens art och sorgernas sortering	"	BGlädjensArtOchSorgernasSortering/sida/1/etext	b	sv	17	
+Glädjens art och sorgernas sortering	"	BGlädjensArtOchSorgernasSortering/sida/1/etext	b	sv	19	
 Tidiga handskrifter ur GHT:s arkiv [ms]	"	BHandskrifterGHTMS/sida/I/faksimil	b	sv	x	
 Tidiga handskrifter ur GUB:s arkiv [ms]	"	OUBMS/sida/I/faksimil	b	sv	x	
 Nio Mimaskärvor och en dedikation [ms]	"	BNioMimaskärvorMS/sida/I/faksimil	b	sv		
@@ -10159,7 +10159,7 @@ Talejten väntar i väst	"	@TalejtenVäntarIVäst/sida/3/etext	b	sv	0
 Tom och Tomasine	"	AomOchTomasine/sida/3/etext	b	sv	0	
 Trumman och örtkorgen	"	ArummanOchÖrtkorgen/sida/3/etext	b	sv	0	
 Trumman och örtkorgen	"	X/I/faksimil	b	sv	0	
-Ugglor i mossen	"	@UgglorIMossen/sida/I/faksimil	b	sv	0,14	
+Ugglor i mossen	"	@UgglorIMossen/sida/I/faksimil	b	sv	0,16	
 Veckan innan Algot rymde	"	@VeckanInnanAlgotRymde/sida/3/etext	b	sv	0	
 Maria Sandel. Bibliografi	Mattsson, Per-Olof	5sonPO/titlar/SandelBibliografi/sida/1/faksimil	b	sv		
 Den Räddade Ynglingen	Mattsson, Sven	8S/titlar/DenRäddadeYnglingen/sida/1/faksimil	b	sv		
@@ -10186,7 +10186,7 @@ Dramadialog i datorn		8MarttalaU/titlar/DramadialogIDatorn/sida/I/faksimil	bi	sv
 Män och kvinnor i dramadialog från två sekler		IMänOchKvinnorIDramadialog/sida/I/faksimil	bi	sv	3,l	
 En handfull vildblommor	Melander, Richard	8R/titlar/EnHandfullVildblommor/sida/6/faksimil	b	sv		
 Havets vägar	"	AHavetsVägar/sida/5/faksimil	b	sv		
-”Hårdt bidevind”	"	BårdtBidevind/sida/1/faksimil	b	sv	14	
+”Hårdt bidevind”	"	BårdtBidevind/sida/1/faksimil	b	sv	16	
 I frack och vadmal	"	AIFrackOchVadmal/sida/6/faksimil	b	sv		
 I kollett och spens	"	BKollettOchSpens/sida/2/faksimil	b	sv		
 I läger och bivack	"	BLägerOchBivack/sida/6/faksimil	b	sv		
@@ -10250,7 +10250,7 @@ Sigrid den fagra eller Brölloppet på Ulfåsa	"	AigridDenFagra/sida/1/faksimil	
 Skildringar af den skandinaviska Nordens folklif och natur II	"	Akildringar2/sida/5/faksimil	b	sv	c	
 Skildringar af den skandinaviska Nordens folklif och natur III	"	K3/sida/5/faksimil	b	sv		
 Skildringar af den skandinaviska Nordens folklif och natur IV	"	K4/sida/7/faksimil	b	sv		
-Sweriges Sista Strid. Fantastiskt Nattstycke	"	AwerigesSistaStrid/sida/I/etext	b	sv	1c	
+Sweriges Sista Strid. Fantastiskt Nattstycke	"	AwerigesSistaStrid/sida/I/etext	b	sv	1e	
 Tåget öfver Store Belt	"	@TågetÖfverStoreBelt/sida/5/faksimil	b	sv		
 Ulla Fersen	"	@UllaFersen/sida/3/faksimil	b	sv	1	
 Vinterblommor	"	@Vinterblommor/sida/5/faksimil	b	sv		
@@ -10363,8 +10363,8 @@ Försök til en Lärobok	"	?FörsökTilEnLärobok/sida/1/faksimil	bf	sv	k
 Lärobok N:o 2	"	?Lärobok/sida/3/faksimil	b	sv		
 Tal hållit af Soldaten Lars A. Modeer på Afrättsplatsen 1816	Modeer, Lars A.	6L/titlar/TalHållitAfSoldatenModeer/sida/I/faksimil	b	sv		
 Härjedalens ortnamn och bygdesägner	Modin, Erik	3inE/titlar/HärjedalensOrtnamn/sida/v/faksimil	b	sv	p	
-Sagoväsenden i ångermanländsk folktro	"	>Sagoväsenden/sida/III/faksimil	bn	sv	11	
-Växtnamn samt folkliga bruk och föreställningar rörande växter i Härjedalen	"	>Växtnamn/sida/5/faksimil	bn	sv	p,11	
+Sagoväsenden i ångermanländsk folktro	"	>Sagoväsenden/sida/III/faksimil	bn	sv	13	
+Växtnamn samt folkliga bruk och föreställningar rörande växter i Härjedalen	"	>Växtnamn/sida/5/faksimil	bn	sv	p,13	
 Svensk läsebok för elementarläroverken I	Modin, Johan Engelbrekt; Sundén, D. A.	5JE/titlar/SvenskLäsebokFörElementarläroverken1/sida/5/faksimil	bf	sv	k,0	
 Svensk läsebok för elementarläroverken II	"	Xläroverken2/sida/3/faksimil	bf	sv	k,0	
 Svensk läsebok för elementarläroverken III	"	Xläroverken3/sida/3/faksimil	bf	sv	k,0	
@@ -10480,7 +10480,7 @@ Kärlekens seger öfver Central-Förswaret	Möller, Andreas	7ndreas/titlar/Kärl
 Parentation Öfver De Nio	"	EParentationÖfverDeNio/sida/3/faksimil	b	sv		
 Patrioternas carnewal	"	GtrioternasCarnewal/sida/1/faksimil	b	sv		
 Res-Déjeunéen	"	EResDéjeunéen/sida/3/faksimil	b	sv		
-Riks-Soupern	"	FiksSoupern/sida/1/faksimil	b	sv	1y	
+Riks-Soupern	"	FiksSoupern/sida/1/faksimil	b	sv	21	
 Riks-Dinéen eller Gourmandernes national-convent	"	Idinéen/sida/3/faksimil	b	sv		
 Att läsa en handskriven tillfällesdikt från omkring år 1700	Möller, Daniel	6D/titlar/AttLasaEnHandskrivenTillfallesdikt/sida/1/etext	b	sv	v	
 Pekoralpastischen: en Dalinsk innovation	"	?PekoralpastischenEnDalinskInnovation/sida/3/faksimil	bd	sv	8	
@@ -10570,12 +10570,12 @@ Några blad lyrik	Neander, John	@NågraBladLyrik/sida/3/faksimil	b	sv
 Trollkarins son	"	@TrollkarinsSon/sida/2/faksimil	b	sv		
 I anledning af Deras Majestäters … höga närvaro i Upsala	Neikter, Jacob Fredrik; Tingstadius, Johan Adam	2ikterJF/titlar/KonungensOchDrottningens/sida/1/faksimil	b	sv		
 Underdånigste Tal, holdne i Upsala Academie	Neikter, Jacob Fredrik	AUnderdånigsteTal/sida/5/faksimil	b	sv		
-Svensk bok-katalog för åren 1906–1910	Nelson, Axel	2lsonA/titlar/SvenskBokkatalog1906/sida/VI/faksimil	b	sv	1a	
-Svensk bok-katalog för åren 1911–1915	"	Q11/sida/VI/faksimil	b	sv	1a	
+Svensk bok-katalog för åren 1906–1910	Nelson, Axel	2lsonA/titlar/SvenskBokkatalog1906/sida/VI/faksimil	b	sv	1c	
+Svensk bok-katalog för åren 1911–1915	"	Q11/sida/VI/faksimil	b	sv	1c	
 Det nya ansiktet	Nennes, Ester	2nnesE/titlar/DetNyaAnsiktet/sida/3/faksimil	b	sv		
 Barndomslif på 40-talet	Nerman, Charlotte	2rmanC/titlar/Barndomslif/sida/1/faksimil	b	sv	0	
 Småherrskap för femtio år sedan	"	?Småherrskap/sida/5/faksimil	b	sv	p	
-Stockholm 1950	Nerman, Gustaf	6G/titlar/Stockholm1950/sida/1/etext	b	sv	1c	
+Stockholm 1950	Nerman, Gustaf	6G/titlar/Stockholm1950/sida/1/etext	b	sv	1e	
 Allt var rött. Minne och redovisning	Nerman, Ture	6T/titlar/AlltVarRött/sida/I/faksimil	bd	sv	2	
 Allt var ungt. Minne och redovisning	"	FUngt/sida/I/faksimil	bd	sv	2	
 Crusenstolpes kravaller	"	?CrusenstolpesKravaller/sida/I/faksimil	b	sv		
@@ -10675,7 +10675,7 @@ Solens barn [1895]	"	I1895/sida/2/faksimil	b	sv
 De Förtrogna Systrarnas Skål	Nisser, Samuel Conradsson	5rSC/titlar/DeFörtrognaSystrarnasSkål/sida/5/faksimil	b	sv		
 Skål af Swenske Coopvaerdie-Farare	"	@Skål/sida/5/faksimil	b	sv		
 Lappland, eller beskrivning över den nordiska trakt, som lapparne bebo	Niurenius, Olaus Petri	2ureniusOP/titlar/Lappland/sida/5/faksimil	b	sv	c	
-Det förundrade ansiktet	Noailles, Anna Eliabeth de	1oaillesA/titlar/DetFörundradeAnsiktet/sida/II/faksimil	b	sv	1b	
+Det förundrade ansiktet	Noailles, Anna Eliabeth de	1oaillesA/titlar/DetFörundradeAnsiktet/sida/II/faksimil	b	sv	1d	
 De tvenne guldhjertan eller Guds öga vakar	Nonnen, Emily	2nnenE/titlar/DeTvenne/sida/1/faksimil	b	sv		
 Familjen på Örnaholm eller Lifvets skiften	"	?Familjen/sida/5/faksimil	b	sv		
 Flyktingarne eller Valspråket öfver dörren	"	@lyktingarne/sida/I/faksimil	b	sv		
@@ -10720,7 +10720,7 @@ Samlade skrifter II	"	U2/sida/III/faksimil	b	sv
 Samlade skrifter III:1	"	U3_1/sida/III/faksimil	b	sv		
 Samlade skrifter III:2	"	W2/sida/303/faksimil	b	sv		
 Skalde-Sång, På Wår Konungs Högsthugneliga Födelse-Dag	"	GkaldeSång/sida/I/faksimil	b	sv		
-Tankar Om Skaldekonstens Nytta I et wäl inrättadt Land	"	LkonstensNytta/sida/3/faksimil	b		1l	
+Tankar Om Skaldekonstens Nytta I et wäl inrättadt Land	"	LkonstensNytta/sida/3/faksimil	b		1n	
 Skrifter	"	Hrifter/sida/I/faksimil	b	sv		
 Skrifter	"	UII/etext	b	sv		
 Skuggor af En Förlorad Vän		HuggorAfEnFörloradVän/sida/3/faksimil	b	sv		
@@ -10743,8 +10743,8 @@ Vegas färd kring Asien och Europa 1	Nordenskiöld, Adolf Erik	6skiöldAE/titlar
 Vegas färd kring Asien och Europa 2	"	O2/sida/I/etext	b	sv		
 Oneiromantien, Eller Konsten at tyda Drömar, I	Nordenskiöld, Carl Fredrik	<CF/titlar/Oneiromantien1/sida/1/faksimil	b	sv		
 Oneiromantien, Eller Konsten at tyda Drömar, II	"	S2/sida/1/faksimil	b	sv		
-Ruiner af klippboningar i Mesa Verde’s cañons	Nordenskiöld, Gustaf	<G/titlar/RuinerAfKlippboningar/sida/5/faksimil	bd	sv	1n	
-Begynnelser. Litteraturforskningens pionjärkvinnor 1850-1930	Nordenstam, Anna	7tamA/titlar/Begynnelser/sida/I/faksimil	bd	sv	8,16	
+Ruiner af klippboningar i Mesa Verde’s cañons	Nordenskiöld, Gustaf	<G/titlar/RuinerAfKlippboningar/sida/5/faksimil	bd	sv	1p	
+Begynnelser. Litteraturforskningens pionjärkvinnor 1850-1930	Nordenstam, Anna	7tamA/titlar/Begynnelser/sida/I/faksimil	bd	sv	8,18	
 Befriaren	Nordensvan, Georg	7vanG/titlar/Befriaren/sida/1/faksimil	b	sv		
 Figge. En berättelse ur konstnärslifvet	"	CFigge/sida/6/faksimil	b	sv		
 Framtidsmän	"	Dramtidsmän/sida/5/faksimil	b	sv		
@@ -10777,7 +10777,7 @@ Novisen i Solberga kloster	Nordin, Albert	7AE/titlar/NovisenISolberga/sida/6/fak
 Severin Norby	"	ASeverinNorby/sida/6/faksimil	bd	sv	7	
 ”Förlåt jag blott citerar”. Om citatets historia	Nordin, Svante	6S/titlar/OmCitatetsHistoria/sida/3/faksimil	b	sv		
 Romantikens filosofi. Svensk idealism från Höijer till hegelianerna	"	?RomantikensFilosofi/sida/3/faksimil	b	sv		
-Sven Hedin (1865–1952)	"	?SvenHedin/sida/1/etext	bd	sv	v,15,8	
+Sven Hedin (1865–1952)	"	?SvenHedin/sida/1/etext	bd	sv	v,17,8	
 Figurer	Nordin, Vilhelm	6V/titlar/Figurer/sida/5/faksimil	b	sv		
 Irrbloss	"	?Irrbloss/sida/8/faksimil	b	sv		
 Maria i Vidfjäll	"	?MariaIVidfjäll/sida/3/faksimil	b	sv		
@@ -10872,7 +10872,7 @@ Dikter	"	@Dikter/sida/5/faksimil	b	sv
 Fönsterljuset	"	@Fönsterljuset/sida/7/faksimil	b	sv		
 I helgonets spår	"	@HelgonetsSpår/sida/VII/faksimil	b	sv		
 Inför krigets och fredens problem	"	@InförKrigetsOchFredensProblem/sida/7/faksimil	b	sv		
-Intermezzon och bagateller	"	Btermezzon/sida/VII/faksimil	b	sv	1e	
+Intermezzon och bagateller	"	Btermezzon/sida/VII/faksimil	b	sv	1g	
 Jag blev en eremit …	"	@JagBlevEnEremit/sida/VII/faksimil	bd	sv	2,8	
 Johan Fredrik Hell I	"	AohanFredrikHell1/sida/VII/faksimil	b	sv		
 Johan Fredrik Hell II	"	P2/sida/VII/faksimil	b	sv		
@@ -10881,8 +10881,8 @@ Uppgörelse	"	@Uppgörelse/sida/I/faksimil	b	sv
 Gamla bröllopsseder hos svenska allmogen	Norlind, Tobias	7T/titlar/GamlaBröllopsseder/sida/1/faksimil	b	sv	p	
 Skattesägner	"	@Skattesägner/sida/vii/faksimil	bd	sv	p,8	
 Studier i svensk folklore	"	AtudierISvenskFolklore/sida/I/faksimil	b	sv	p	
-Svenska allmogens lif i folksed, folktro och folkdiktning	"	AvenskaAllmogensLif/sida/I/faksimil	bn	sv	p,11	
-Nya skolan bedömd i litteraturhistorien	Norling, Börje	6gB/titlar/NyaSkolanBedömd/sida/III/faksimil	b	sv	1k	
+Svenska allmogens lif i folksed, folktro och folkdiktning	"	AvenskaAllmogensLif/sida/I/faksimil	bn	sv	p,13	
+Nya skolan bedömd i litteraturhistorien	Norling, Börje	6gB/titlar/NyaSkolanBedömd/sida/III/faksimil	b	sv	1m	
 Sonetter	"	@Sonetter/sida/2/faksimil	b	sv		
 Skizzer på vers	Norling, Carl Gustaf	7GC/titlar/SkizzerPåVers/sida/I/faksimil	b	sv		
 ”Over Evne”	Norléen, Wilhelm	4éenW/titlar/OverEvne/sida/4/faksimil	b	sv		
@@ -11023,10 +11023,10 @@ Vestkust	"	AVestkust/sida/2/faksimil	b	sv
 Vidd och vrå	"	BiddOchVrå/sida/5/faksimil	b	sv		
 Vildbygd	"	Cldbygd/sida/I/faksimil	b	sv		
 Byyrallor [I]	Nygren, Anders Johan	2grenAJ/titlar/Byyrallor1/sida/5/faksimil	b	sv	1,5	
-Byyrallor II	"	I2/sida/5/faksimil	ab	sv	10,1,p,19	
+Byyrallor II	"	I2/sida/5/faksimil	ab	sv	12,1,p,1b	
 Byyrallor III	"	I3/sida/5/faksimil	b	sv	1	
 Herreskick och bondfasoner	"	@HerreskickOchBondfasoner/sida/3/faksimil	b	sv	5,1	
-Österbottniska lifsbilder och skämthistorier [I]	"	@ÖsterbottniskaLifsbilder1/sida/5/faksimil	ab	sv	10,p,5,1,19	
+Österbottniska lifsbilder och skämthistorier [I]	"	@ÖsterbottniskaLifsbilder1/sida/5/faksimil	ab	sv	12,p,5,1,1b	
 Österbottniska lifsbilder och skämthistorier II	"	X2/sida/5/faksimil	b	sv	1,5	
 Familjen J* och jultiden i Sverige	Nygren, Julius August	6JA/titlar/FamiljenJ/sida/5/faksimil	b	sv		
 Femtionde födelsedagen	"	AemtiondeFödelsedagen/sida/1/faksimil	b	sv		
@@ -11047,7 +11047,7 @@ Sjöfolk II	Nylander, John	8J/titlar/Sjöfolk2/sida/5/faksimil	b	sv
 Sjöfolk III	"	H3/sida/5/faksimil	b	sv		
 Sjöfolk IV	"	H4/sida/5/faksimil	b	sv		
 Gubben Nylén	Nylén, Pehr Gustaf	3énPG/titlar/GubbenNylén/sida/7/faksimil	b	sv		
-”Neckens Polska”	Nyman, Fridolf Wilhelm	2manFW/titlar/NeckensPolska/sida/1/faksimil	bn	sv	1h	
+”Neckens Polska”	Nyman, Fridolf Wilhelm	2manFW/titlar/NeckensPolska/sida/1/faksimil	bn	sv	1j	
 Skuggor och dagrar	"	?SkuggorOchDagrar/sida/1/faksimil	b	sv		
 Charakters Skildringar och Minnen af Sig Sjelf, Föräldrar…	Nyrén, Carl	2rénC/titlar/CharaktersSkildringar/sida/I/faksimil	bd	sv	2	
 Mappa Geographica Scelestinæ	"	>GeographicaScelestiae/sida/I.1/faksimil	b	sv	5	
@@ -11168,12 +11168,12 @@ Själarnas ansikten	"	CSjälarnasAnsikten/sida/3/etext	b	sv	1
 Tidig dramatik	"	CTidigDramatik/sida/3/etext	b	sv	1	
 Tidiga fanfarer	"	HaFanfarer/sida/3/etext	b	sv	1	
 Den segrande flickaktigheten. Ellen Hartman – spelstil och utstrålning		7elene/titlar/DenSegrandeFlickaktigheten/sida/I/faksimil	bi	sv	3,l	
-Folkliv och folkdikt i Vättle härad under 1800-talet	Olsson, Helmer	9mer/titlar/FolklivOchFolkdikt/sida/I/faksimil	bn	sv	11	
+Folkliv och folkdikt i Vättle härad under 1800-talet	Olsson, Helmer	9mer/titlar/FolklivOchFolkdikt/sida/I/faksimil	bn	sv	13	
 Engelska mil	Olsson, Jan Olof	6JO/titlar/EngelskaMil/sida/5/etext	b	sv	5	
 Kungens Köpenhamn	"	@KungensKöpenhamn/sida/5/etext	b	sv	5	
 Lösnummer	"	@Lösnummer/sida/3/etext	b	sv	5	
 Bråna-smedens dikter	Olsson, Johannes	7ohannes/titlar/BrånasmedensDikter/sida/5/faksimil	b	sv		
-Elsa Beskow (1874–1953)	Olsson, Lotta	6L/titlar/ElsaBeskow/sida/1/etext	bd	sv	v,15,8	
+Elsa Beskow (1874–1953)	Olsson, Lotta	6L/titlar/ElsaBeskow/sida/1/etext	bd	sv	v,17,8	
 Bokhandelns historia i Stockholm	Olsson, Leif	7eif/titlar/BokhandelnsHistoria/sida/I/faksimil	b	sv		
 Svensk bokhandel 2025	"	BSvenskBokhandel2025/sida/1/faksimil	b	sv		
 Violen från Flen och andra bokhandelshistorier	"	BViolenFrånFlen/sida/3/faksimil	b	sv		
@@ -11238,7 +11238,7 @@ Solhult	"	Bolhult/sida/1/faksimil	b	sv	0
 Världen växer	"	AVärldenVäxer/sida/3/etext	b	sv		
 Vårdträdet	"	Bårdträdet/sida/3/etext	b	sv	0,b	
 Bortom sorlet	Ottelin, Odal	2telinO/titlar/BortomSorlet/sida/5/faksimil	b	sv		
-Jag skriver inte för andra, jag skriver för mig själv. Om Ingela Strandbergs lyrik	Otterberg Engdahl, Stina	4rbergEngdahlS/titlar/IngelaStrandberg/sida/1/etext	bd	sv	v,15,8	
+Jag skriver inte för andra, jag skriver för mig själv. Om Ingela Strandbergs lyrik	Otterberg Engdahl, Stina	4rbergEngdahlS/titlar/IngelaStrandberg/sida/1/etext	bd	sv	v,17,8	
 Klädd i sitt språk. Kritikern Olof Lagercrantz	"	IKläddISittSpråk/sida/3/faksimil	bd	sv	8	
 Har du sett kometen?	Otterström, Jakob	5strömJ/titlar/HarDuSettKometen/sida/1/faksimil	b	sv		
 Buster Brown, hans upptåg och berömvärda föresatser	Outcault, Richard Felton	1utcaultRF/titlar/BusterBrown/sida/i/faksimil	b	sv	0	
@@ -11273,7 +11273,7 @@ Ur folkets lif I	"	FUrFolketsLif1/sida/5/faksimil	b	sv
 Ur folkets lif II	"	R2/sida/3/faksimil	b	sv		
 Ur folkets lif III	"	R3/sida/2/faksimil	b	sv		
 Vikingarne på Röd	"	FVikingarnePåRöd/sida/2/faksimil	b	sv		
-Japanska sagor I–II	Ozaki, Yei Theodora	1zakiYT/titlar/JapanskaSagor/sida/5/faksimil	bn	sv	1h	
+Japanska sagor I–II	Ozaki, Yei Theodora	1zakiYT/titlar/JapanskaSagor/sida/5/faksimil	bn	sv	1j	
 Kometen. Illustrerad almanach för år 1859		0PabanAT/titlar/Kometen/sida/5/faksimil	b	sv		
 Konung Oscar i Ryssland eller Det olycksbringande famntaget	Paban, August Theodor	AnungOscar/sida/3/faksimil	b	sv		
 Visa om Calmar stad	"	?VisaOmCalmarStad/sida/1/faksimil	b	sv		
@@ -11362,7 +11362,7 @@ Titan. Första Delen	"	=TitanI/sida/1/faksimil	b	sv
 Titan. Andra Delen	"	CI/sida/I/faksimil	b	sv		
 Titan. Tredje Delen	"	DI/sida/5/faksimil	b	sv		
 Twänne Blomsterstycken	"	>wänneBlomsterstycken/sida/I/faksimil	b	sv		
-Konstnärslif och om konst	Pauli, Georg	4iG/titlar/Konstnärslif/sida/8/faksimil	b	sv	1e	
+Konstnärslif och om konst	Pauli, Georg	4iG/titlar/Konstnärslif/sida/8/faksimil	b	sv	1g	
 Fragment	Paulson, Johannes	4sonJ/titlar/Fragment/sida/1/faksimil	b	sv		
 Till Lund!	"	@TillLund/sida/4/faksimil	b	sv		
 Afton- och morgonland	Pauve, Gösta	3veG/titlar/AftonOchMorgonland/sida/3/faksimil	b	sv	w	
@@ -11380,8 +11380,8 @@ En målning ur lifvet i provinserna för 12 år sedan	Pereswetoff-Morath, Anders
 Ivan. Skildringar ur en svensk officers lefnad	Pereswetoff-Morath, Fredrik	AF/titlar/Ivan/sida/5/faksimil	b	sv		
 Kadettminnen från det gamla Carlberg	"	JKadettminnen/sida/6/faksimil	b	sv		
 Poetiska försök	"	JPoetiskaFörsök/sida/3/faksimil	b	sv		
-Monumenta Sveo-Gothorum. 9 [ms]	Peringskiöld, Johan	3ingskiöldJ/titlar/MonumentaSveoGothorumMs/sida/7/faksimil	bc	sv	1i,9,18	
-Monumenta Ullerakerensia	"	NUllerakerensia/MonumentaUllerakerensiaCu/sida/XVI/faksimil	bd	la	1n,2,1i,d,18	
+Monumenta Sveo-Gothorum. 9 [ms]	Peringskiöld, Johan	3ingskiöldJ/titlar/MonumentaSveoGothorumMs/sida/7/faksimil	bc	sv	1k,9,1a	
+Monumenta Ullerakerensia	"	NUllerakerensia/MonumentaUllerakerensiaCu/sida/XVI/faksimil	bd	la	1p,2,1k,d,1a	
 Monumentorum Sveo-Gothicorum	"	ESveoGothicorum/sida/III/faksimil	b	la		
 Charles Perraults Sagor	Perrault, Charles	3raultC/titlar/PerraultsSagor/sida/v/faksimil	b	sv	0	
 Wertherie I	Perrin, Pierre	4inP/titlar/Wertherie1/sida/VII/faksimil	b	sv		
@@ -11541,7 +11541,7 @@ Små berättelser och tidsbilder V	"	Xlder5/sida/3/faksimil	b	sv
 Grefve Carl Pipers dagbok	Piper, Carl	2perC/titlar/GrefveCarlPipersDagbok/sida/5/faksimil	b	sv		
 Guta lag och Guta saga jämte ordbok		3pingH/titlar/GutaLag/sida/i/faksimil	b	sv		
 Kväden med rim och reson	Pira, Nils Erik	2raNE/titlar/Kväden/sida/5/faksimil	b	sv		
-En nomad och hans liv	Pirak, Anta	4kA/titlar/EnNomadOchHansLiv/sida/V/faksimil	bd	sv	2,1f,c	
+En nomad och hans liv	Pirak, Anta	4kA/titlar/EnNomadOchHansLiv/sida/V/faksimil	bd	sv	2,1h,c	
 Ständig Års Räkning eller Almanach	Planberg, Peter	1lanbergP/titlar/StändigÅrsRäkning/sida/1/faksimil	b	sv		
 Genljud mot ytterligare svar på skriften, Tankar om Flickors Ostadighet	Plantin, Esaias Zachariae	4tinEZ/titlar/GenljudMotYtterligareSvar/sida/1/faksimil	b	sv		
 Evelina Reder. Också En tafla ur lifvet	Platen, Henrica Carolina von	3tenHCvon/titlar/EvelinaReder/sida/3/etext	b	sv		
@@ -11568,7 +11568,7 @@ Försök om menniskan [1765]	Pope, Alexander	2peA/titlar/FörsökOmMenniskan1765
 Försök om menniskan [1774]	"	P74/sida/1/faksimil	b	sv		
 Försök om menniskan [1799]	"	P99/sida/1/faksimil	b	sv		
 Palæstra svecana. Eller Den Adelige Fächtare-Konsten	Porat, Didrik von	2ratD/titlar/PalaestraSvecana/sida/3/faksimil	b	sv		
-Lill-systers dagbok	Portaeli, Caroline	3taeliC/titlar/LillsystersDagbok/sida/3/faksimil	b	sv	1b	
+Lill-systers dagbok	Portaeli, Caroline	3taeliC/titlar/LillsystersDagbok/sida/3/faksimil	b	sv	1d	
 Then Swenska Wälöfwade Jorde-Gummans Andra Deel	Portal, Paul	5lP/titlar/JordeGummansAndraDeel/sida/I/faksimil	b	sv		
 Pollyanna	Porter, Eleanor H.	4erE/titlar/Pollyanna/sida/I/faksimil	b	sv	0,b	
 Nöjsam Winning; Tå Carl Joh. Berg begrofs	Possieth, Johan	2ssiethJ/titlar/NöjsamWinningTåÄhreborne/sida/I/faksimil	bcd	sv	2,9	
@@ -11776,9 +11776,9 @@ Ungdoms-bilder. Dikter	"	DUngdomsbilder/sida/1/faksimil	b	sv
 Wildheim	"	DWildheim/sida/1/faksimil	b	sv		
 Textens ansikte i seklernas spegel	Ridderstad, Per	:P/titlar/TextensAnsikte/sida/1/faksimil	bd	sv	8	
 Svenskt dialekt-lexikon [I–II]	Rietz, Johan Ernst	2etzJE/titlar/Dialektlexikon/sida/v/faksimil	b	sv		
-Decktan uttå Olle i Grinn [1898a]	Rignell, Karl Alfred	2gnellKA/titlar/DecktanA/sida/1/faksimil	ab	sv	10	
-Decktan uttå Olle i Grinn [1898b]	"	HB/sida/1/faksimil	ab	sv	10	
-E’ dektan te uttå Olle i Grinn	"	AOlleIGrinn/sida/1/faksimil	ab	sv	10	
+Decktan uttå Olle i Grinn [1898a]	Rignell, Karl Alfred	2gnellKA/titlar/DecktanA/sida/1/faksimil	ab	sv	12	
+Decktan uttå Olle i Grinn [1898b]	"	HB/sida/1/faksimil	ab	sv	12	
+E’ dektan te uttå Olle i Grinn	"	AOlleIGrinn/sida/1/faksimil	ab	sv	12	
 Boken om Ansgar	Rimbert	2mbert/titlar/BokenOmAnsgar/sida/3/faksimil	b	sv		
 Svensk historia enligt samtida skildringar	Rimbert; Adam av Bremen	?SvenskHistoriaI/sida/I/faksimil	b	sv		
 Dikter	Ring, Herman Anakreon	2ngHA/titlar/Dikter/sida/6/faksimil	b	sv		
@@ -11788,10 +11788,10 @@ Inkräkterska	Ringertz, Gabrielle	4ertzG/titlar/Inkräkterska/sida/5/faksimil	b	
 Offer-eld	"	AOffereld/sida/5/faksimil	b	sv		
 Virgines	"	AVirgines/sida/5/faksimil	b	sv		
 Från ett kälkborgarnäste	Ripa, Ernst	2paE/titlar/FrånEttKälkborgarnäste/sida/6/faksimil	b	sv		
-Bockar i kanten	Risberg, Bernhard	2sbergB/titlar/BockarIKanten/sida/7/faksimil	b	sv	1j	
+Bockar i kanten	Risberg, Bernhard	2sbergB/titlar/BockarIKanten/sida/7/faksimil	b	sv	1l	
 Den osynliga kedjan	"	@DenOsynligaKedjan/sida/5/faksimil	b	sv		
-Den svenska versens teori I	"	CSvenskaVersensTeori1/sida/7/faksimil	b	sv	12,1j	
-Den svenska versens teori II	"	V2/sida/7/faksimil	b	sv	12	
+Den svenska versens teori I	"	CSvenskaVersensTeori1/sida/7/faksimil	b	sv	14,1l	
+Den svenska versens teori II	"	V2/sida/7/faksimil	b	sv	14	
 Dikter	"	Aikter/sida/I/faksimil	b	sv		
 Meleager	"	@Meleager/sida/1/faksimil	b	sv		
 På nyckelharpa och violin	"	@PåNyckelharpaOchViolin/sida/I/faksimil	b	sv		
@@ -11866,7 +11866,7 @@ Sju Kråkor och andra visor att sjungas af barn	"	?juKråkor/sida/i/faksimil	b	s
 Svante Stensson Sture I. Svante Sture och lybeckarna	"	?vanteStureOchLybeckarna/sida/70/faksimil	b	sv	0,3	
 Svante Stensson Sture III. Svante Sture och smålänningarna	"	LSmålänningarna/sida/87/faksimil	b	sv	0,3	
 Svipdag vinner Fröja	"	@ipdagVinnerFröja/sida/94/faksimil	b	sv	0,3	
-Svipdags saga	"	EsSaga/sida/I/faksimil	b	sv	0,1g	
+Svipdags saga	"	EsSaga/sida/I/faksimil	b	sv	0,1i	
 Svipdags övermod	"	FÖvermod/sida/107/faksimil	b	sv	0,3	
 Syster Dione och andra berättelser	"	?ysterDione/sida/I/faksimil	b	sv		
 Tors hammare	"	>TorsHammare/sida/63/faksimil	b	sv	0,3	
@@ -11938,7 +11938,7 @@ Svenska memoarer och bref IX	Rosenstein, Nils von; Staël von Holstein, Erik…	
 Tal Öfver Johan Gustaf Adolph Nordenheim 1801	Rosenstein, Samuel	:S/titlar/TalÖfverNordenheim/sida/1/faksimil	bd	sv	2	
 Några af mors verser	Rosman, Hilda Katrina Jakobina	3manHKJ/titlar/MorsVerser/sida/3/faksimil	b	sv		
 Tankar Om Dödeligas Förhållande	Ross, Isaac	3sI/titlar/DödeligasFörhållande/sida/1/faksimil	b	sv		
-Några tankar på en julafton	Rossander, Karl August	4anderKA/titlar/NågraTankar/sida/1/faksimil	b	sv	y	
+Några tankar på en julafton	Rossander, Karl August	4anderKA/titlar/NågraTankar/sida/1/faksimil	b	sv	10	
 En månad i staden A–e	Rosvaldt, A.V.	3valdtAV/titlar/EnMånadIStaden/sida/1/faksimil	b	sv	5	
 Bland sippor och blad	Rosén, Anna	3énA/titlar/BlandSipporOchBlad/sida/1/faksimil	b	sv	0	
 Agitation	Rosén, Emil	5E/titlar/Agitation/sida/5/faksimil	b	sv		
@@ -11979,7 +11979,7 @@ Emil eller Om uppfostran	"	BEmilEllerOmUppfostran/sida/V/faksimil	b	sv
 Julie’s bref	"	BJuliesBref/sida/I/faksimil	b	sv		
 J. J. Rousseaus Tankar uti åtskilliga ämnen	"	BRousseausTankarUti/sida/1/faksimil	b	sv		
 Diamantstölden	Rubenson, Olof	1ubensonO/titlar/Diamantstölden/sida/1/faksimil	b	sv	m	
-Nya och trefliga julklappsrim	"	AJulklappsrim/sida/1/faksimil	b	sv	y	
+Nya och trefliga julklappsrim	"	AJulklappsrim/sida/1/faksimil	b	sv	10	
 Lustiga historier om mig och dig	"	ALustigaHistorier/sida/1/faksimil	b	sv	5	
 När timmen slår	"	ANärTimmenSlår/sida/2/faksimil	b	sv		
 Sju dagar och nätter	"	ASjuDagarOchNätter/sida/1/faksimil	b	sv	m	
@@ -12036,8 +12036,8 @@ Under kärlekens vingspets	"	=UnderKärlekensVingspets/sida/V/faksimil	b	sv
 Den mångtydiga människan	Ruin, Hans	2inH/titlar/DenMångtydigaMänniskan/sida/I/faksimil	b	sv		
 Det sjunkna hornet	"	?tSjunknaHornet/sida/i/faksimil	b	sv		
 Det skönas förvandlingar	"	AkönasFörvandlingar/sida/3/etext	b	sv	1	
-I konstens brännspegel	"	=IKonstensBrännspegel/sida/3/etext	b	sv	1,1l	
-Poesiens mystik	"	=PoesiensMystik/sida/3/etext	b	sv	1,1l	
+I konstens brännspegel	"	=IKonstensBrännspegel/sida/3/etext	b	sv	1,1n	
+Poesiens mystik	"	=PoesiensMystik/sida/3/etext	b	sv	1,1n	
 Världen i min fickspegel	"	=VärldenIMinFickspegel/sida/3/etext	b	sv	1	
 En fadermördares anteckningar	Rundgren, John Henrik	2ndgrenJH/titlar/EnFadermördares/sida/2/faksimil	b	sv		
 Små diktförsök [1856]	Runeberg, Carolina	3ebergC/titlar/SmåDiktförsök/sida/5/faksimil	b	sv		
@@ -12115,10 +12115,10 @@ Samlade skrifter IV	"	N4/sida/-5/faksimil	b	sv
 Euphrosyne. En litteraturhistorisk studie	Runnqvist, Ernst	3nqvistE/titlar/EuphrosyneStudie/sida/1/faksimil	b	sv		
 Sammanringning	Runstedt, Axel Fredrik	3stedtAF/titlar/Sammanringning/sida/3/faksimil	b	sv		
 Blekings-minnen	Runstedt, Johan Ulrik	8JU/titlar/Blekingsminnen/sida/5/faksimil	b	sv		
-Den underbara spegeln	Russberg, Johan Albert	2ssbergJA/titlar/DenUnderbaraSpegeln/sida/1/faksimil	b	sv	19	
-Från Maskat till Mekka	"	BFrånMaskat/sida/1/faksimil	b	sv	19	
-Julnissens sagor	"	BJulnissensSagor/sida/2/faksimil	b	sv	19,y,0	
-Prins Solus, hans resor och underbara äfventyr	"	BPrinsSolus/sida/1/faksimil	b	sv	19	
+Den underbara spegeln	Russberg, Johan Albert	2ssbergJA/titlar/DenUnderbaraSpegeln/sida/1/faksimil	b	sv	1b	
+Från Maskat till Mekka	"	BFrånMaskat/sida/1/faksimil	b	sv	1b	
+Julnissens sagor	"	BJulnissensSagor/sida/2/faksimil	b	sv	1b,10,0	
+Prins Solus, hans resor och underbara äfventyr	"	BPrinsSolus/sida/1/faksimil	b	sv	1b	
 Skämt och allvar	"	BSkämtOchAllvar/sida/1/faksimil	b	sv		
 Ett sjömansöde	Russell, William Clark	4ellWC/titlar/EttSjömansöde/sida/5/faksimil	b	sv		
 Bilder och minnen I	Rusén, Lars Erik	3énLE/titlar/BilderOchMinnen1/sida/5/faksimil	b	sv		
@@ -12242,7 +12242,7 @@ Tankar på Julaftonen	"	>TankarPåJulaftonen/sida/III/faksimil	b	sv
 Från mina ”ton”-år	Sahlin, Anna	2hlinAnna/titlar/FrånMinaTonår/sida/1/faksimil	b	sv	0,b	
 Vi och kära släkten	"	BViOchKäraSläkten/sida/1/faksimil	b	sv	0,b	
 In Glossarium Svio-Gothicum […] Johanne Ihre, Editum, Observationes	Sahlstedt, Abraham	4stedtA/titlar/GlossariumSvioGothicum/sida/1/faksimil	b	sv		
-Runstafwen Förnyad, Samt des Beskrifning Och Bruk	"	BRunstafwenFörnyad/sida/1/faksimil	b	sv	18	
+Runstafwen Förnyad, Samt des Beskrifning Och Bruk	"	BRunstafwenFörnyad/sida/1/faksimil	b	sv	1a	
 Sinnebildskonsten med en Samling af Sinnebilder	"	BSinnebildskonsten/sida/iii/faksimil	b	sv		
 Om Tankar i Witterhets-Arbeten. Samtal	"	BTankarIWitterhetsarbeten/sida/1/faksimil	b	sv		
 Anmärkningar Öfwer Swenska Språket	"	BÖfwerSwenskaSpråket/sida/1/faksimil	b	sv		
@@ -12512,7 +12512,7 @@ Upsala Domkyrka med Dess Märkvärdigheter	Schröder, Johan Henrik	BUpsalaDomkyr
 Cambios seger öfver Lotto	Schröderheim, Elis	8heimE/titlar/CambiosSegerÖfverLotto/sida/5/faksimil	b	sv		
 Gustava Gök	"	EGustavaGök/sida/5/faksimil	b	sv		
 Inträdestal (5 april 1786)	"	EInträdestal1786/sida/68/etext	b	sv	i	
-Protocoll, Hållit På Stockholms Slott den 30 Martii 1792	"	ENärDetKonglLiketÖpnades/sida/I/faksimil	bk	sv	z,j	
+Protocoll, Hållit På Stockholms Slott den 30 Martii 1792	"	ENärDetKonglLiketÖpnades/sida/I/faksimil	bk	sv	11,j	
 Svenska memoarer och bref VI	"	ESvenskaMemoarer6/sida/III/faksimil	bd	sv	2	
 Elses bergtagning	Schultz, Adolf Fredrik Joelsson	3ultzAFJ/titlar/ElsesBergtagning/sida/1/faksimil	b	sv		
 Bruno	Schultz, Gustaf Christoffer	7GC/titlar/Bruno/sida/3/faksimil	b	sv		
@@ -12583,7 +12583,7 @@ Skildringar ur familjelifvet	"	BSkildringarUrFamiljelifvet/sida/5/faksimil	b	sv
 Skuld och oskuld	"	DuldOchOskuld/sida/5/faksimil	b	sv		
 Smärre historiska berättelser	Schwartz, Marie Sophie; Carlén, Octavia	CmärreHistoriskaBerättelser/sida/7/faksimil	b	sv		
 Sonsonen	Schwartz, Marie Sophie	Consonen/sida/5/faksimil	b	sv		
-Systrarna. Tre julaftnar	"	Cystrarna/sida/I/faksimil	b	sv	y	
+Systrarna. Tre julaftnar	"	Cystrarna/sida/I/faksimil	b	sv	10	
 Till sist	"	BTillSist/sida/5/faksimil	b	sv		
 Tre nya berättelser	"	CreNyaBerättelser/sida/5/faksimil	b	sv		
 Tvenne familjemödrar [1859]	"	CvenneFamiljemödrar1859/sida/1/faksimil	b	sv		
@@ -12697,13 +12697,13 @@ Berättelser	Segerstedt, Albrekt	5stedtA/titlar/Berättelser/sida/5/faksimil	b	s
 Den lille spelmannen från Vermland	"	CDenLilleSpelmannenFrånVermland/sida/1/faksimil	b	sv		
 För de unga	"	CFörDeUnga/sida/5/faksimil	b	sv		
 Nio sagor	"	CNioSagor/sida/1/faksimil	b	sv		
-Nôa sager å paschaser	"	DoaSagerÅPaschaser/sida/1/faksimil	ab	sv	10,p	
+Nôa sager å paschaser	"	DoaSagerÅPaschaser/sida/1/faksimil	ab	sv	12,p	
 Nya sagor	"	DyaSagor/sida/1/faksimil	b	sv	0	
 Näckrosorna	"	Däckrosorna/sida/1/faksimil	b	sv		
 Några små frön	"	DågraSmåFrön/sida/1/faksimil	b	sv		
 Sagor	"	CSagor/sida/5/faksimil	b	sv		
 Sagor. Ny samling	"	H2/sida/3/faksimil	b	sv	0	
-Slåtterölet och Bröderna	"	DlåtteröletOchBröderna/sida/1/faksimil	ab	sv	10,p	
+Slåtterölet och Bröderna	"	DlåtteröletOchBröderna/sida/1/faksimil	ab	sv	12,p	
 Småbilder ur lifvet	"	Dmåbilder/sida/1/faksimil	b	sv		
 Svenska folksagor och äfventyr	"	DvenskaFolksagor/sida/1/faksimil	b	sv		
 Taflor ur minnet	"	CTaflorUrMinnet/sida/6/faksimil	b	sv		
@@ -12717,7 +12717,7 @@ Allmogelif	Segerstéen, Gustaf	7éenG/titlar/Allmogelif/sida/4/faksimil	b	sv	p
 Synd. Några blad ur en familjehistoria	"	CSynd/sida/6/faksimil	b	sv		
 Vid aftonlampan	"	CVidAftonlampan/sida/2/faksimil	b	sv		
 Växlande Bilder	"	DäxlandeBilder/sida/1/faksimil	b	sv		
-Byxorna	Sehlstedt, Elias	2hlstedtE/titlar/Byxorna/sida/1/faksimil	b	sv	1r	
+Byxorna	Sehlstedt, Elias	2hlstedtE/titlar/Byxorna/sida/1/faksimil	b	sv	1t	
 Fiskmåsen. Poetisk vår-kalender för 1853	"	BFiskmåsen/sida/I/etext	b	sv		
 Fyrbåken. Poetisk kalender för år 1855	"	Cyrbåken/sida/1/etext	b	sv		
 Knäppar på lyran	"	BKnäpparPåLyran/sida/1/faksimil	b	sv		
@@ -12833,7 +12833,7 @@ Skaldebref til dem, som söka et odödligt namn	Silverstolpe, Axel Gabriel	3vers
 Skalde-stycken [I]	"	Lstycken1/sida/5/faksimil	b	sv		
 Skalde-stycken II	"	S2/sida/5/faksimil	b	la		
 Sällheten	Silverstolpe, Axel Gabriel; Vasenius, Valfrid	Gällheten/sida/3/faksimil	b	sv	1	
-En sierskas öden eller märkliga tilldragelser i madame Blavatskys lif	Sinnett, Alfred Percy	2nnettAP/titlar/EnSierskasÖden/sida/VII/faksimil	bd	sv	2,1o	
+En sierskas öden eller märkliga tilldragelser i madame Blavatskys lif	Sinnett, Alfred Percy	2nnettAP/titlar/EnSierskasÖden/sida/VII/faksimil	bd	sv	2,1q	
 Historisk Beskrifning Om Then grufweliga Pesten/ Diger-Döden	Sivers, Henric Jacob	2versHJ/titlar/Digerdöden/sida/1/faksimil	b	sv		
 Adolf Törneros. Försök till ett porträtt	Siwertz, Sigfrid	2wertzS/titlar/AdolfTörneros/sida/I/faksimil	bd	sv	2,8	
 En färd till Abessinien	"	@EnFärdTillAbessinien/sida/5/faksimil	b	sv		
@@ -13061,7 +13061,7 @@ Vallmoknoppar	"	CVallmoknoppar/sida/5/faksimil	b	sv
 Dikter I	Sondén, Per Adolf	2ndénPA/titlar/Dikter1/sida/1/faksimil	b	sv		
 Dikter II	"	F2/sida/1/faksimil	b	sv		
 Herrman och Clara	"	@HerrmanOchClara/sida/5/faksimil	b	sv		
-Sago-Brott	"	@Sagobrott/sida/5/faksimil	bn	sv	1h	
+Sago-Brott	"	@Sagobrott/sida/5/faksimil	bn	sv	1j	
 Linné i Lappland	Sorgenfrei, Simon	2rgenfreiS/titlar/LinnéILappland/sida/1/etext	b	sv	c	
 Begängelse-Act, då... Dalin och Klingenstierna...	Sotberg, Erik af	2tbergE/titlar/BegängelseAct/sida/i/faksimil	bd	sv	2	
 Bror Jonathan eller Oxhandlaren från Småland	Souvestre, Émile; Kaiser, Friedrich	2uvestreE/titlar/BrorJonathan/sida/1/faksimil	b	sv		
@@ -13189,7 +13189,7 @@ Reflexioner öfver Franska Revolutionen III	"	Xanska3/sida/I/faksimil	b	sv
 Friherrinnan Staëls Tioåriga Landsflykt	"	FStaëlsTioårigaLandsflykt/sida/I/faksimil	b	sv		
 Tankar om Sjelfmord	"	FTankarOmSjelfmord/sida/1/faksimil	b	sv		
 Morgonjubel	Staël von Holstein, Lage	5vonHolsteinL/titlar/Morgonjubel/sida/5/faksimil	b	sv		
-Isländsk och fornsvensk litteratur i urval		2effenR/titlar/IsländskOchFornsvensk/sida/1/faksimil	bf	sv	1g,k	
+Isländsk och fornsvensk litteratur i urval		2effenR/titlar/IsländskOchFornsvensk/sida/1/faksimil	bf	sv	1i,k	
 Svenska låtar jämte danska och norska former. I. Äldre strofer och strofkomplexer		@SvenskaLåtar1/sida/3/faksimil	b	sv		
 Svenska sagböcker 1. Gamla Maj-Lenas sagor		GSagböcker1/sida/I/faksimil	b	sv		
 Svenska sagböcker 2. Ur Mickels i Långhult sagbok		P2/sida/I/faksimil	b	sv		
@@ -13290,7 +13290,7 @@ Kring ett äktenskap	"	DKringEttÄktenskap/sida/3/etext	bd	sv	2
 Kring ett äktenskap	"	Xda/V/faksimil	bd	sv	2	
 Majestät	"	DMajestät/sida/V/faksimil	b	sv		
 Man glömmer ingenting	"	FnGlömmerIngenting/sida/V/faksimil	b	sv		
-Mest sanning	"	EestSanning/sida/V/faksimil	bd	sv	2,1f	
+Mest sanning	"	EestSanning/sida/V/faksimil	bd	sv	2,1h	
 Mitt och de mina	"	EittOchDeMina/sida/1/faksimil	bd	sv	2	
 Några	"	DNågra/sida/V/faksimil	b	sv		
 Marika Stiernstedt om Moa Martinson	"	DOmMoaMartinson/sida/V/faksimil	bd	sv	8	
@@ -13328,8 +13328,8 @@ Skuggspel	"	@Skuggspel/sida/7/faksimil	b	sv	5
 Skyddsänglar	"	Byddsänglar/sida/1/faksimil	b	sv		
 Sol och snö	"	AolOchSnö/sida/5/faksimil	b	sv		
 Sångerna om hemmet	"	AångernaOmHemmet/sida/5/faksimil	b	sv		
-Visor som tystna	"	@VisorSomTystna/sida/7/faksimil	ab	sv	10	
-Värmlandssånger	"	Aärmlandssånger/sida/5/faksimil	ab	sv	10	
+Visor som tystna	"	@VisorSomTystna/sida/7/faksimil	ab	sv	12	
+Värmlandssånger	"	Aärmlandssånger/sida/5/faksimil	ab	sv	12	
 Handbok för Resande till Gripsholms Slott	Stjerneld, Adolf Ludvig	7ldAL/titlar/GripsholmsSlott/sida/I/faksimil	b	sv		
 Buketten	Stjerngranat, August Wilhelm	6granatAW/titlar/Buketten/sida/5/faksimil	b	sv		
 Pandia. Witterhets-försök	"	FPandia/sida/5/faksimil	b	sv		
@@ -13896,7 +13896,7 @@ Samlade ax	"	HSamladeAx/sida/3/faksimil	b	sv
 Sexor-all	"	Iexorall/sida/5/faksimil	b	sv		
 Stormfoglarna	"	Itormfoglarna/sida/1.1/faksimil	b	sv		
 Stycken i små ramar	"	JyckenISmaRamar/sida/5/faksimil	b	sv		
-Te Deum!	"	HTeDeum/sida/1/faksimil	bf	sv	1x	
+Te Deum!	"	HTeDeum/sida/1/faksimil	bf	sv	20	
 Tre septemberdagar i Stockholm	"	IreSeptemberdagar/sida/5/faksimil	b	sv		
 Trollhätta-album	"	JollhättaAlbum/sida/vii/faksimil	b	sv		
 Ur Stockholmslifvet	"	HUrStockholmslifvet/sida/3/faksimil	b	sv	5	
@@ -14103,13 +14103,13 @@ Vid svenska indelningsverkets tvåhundra års fest	"	FSvenskaIndelningsverkets/s
 Dikter	Svedin, Gunnar	4inG/titlar/Dikter/sida/1/faksimil	b	sv		
 Almqvist – berättaren på bokmarknaden	Svedjedal, Johan	4jedalJ/titlar/AlmqvistBerättarenPåBokmarknaden/sida/3/faksimil	bd	sv	8	
 Almqvist på Internet	"	JPåInternet/sida/3/faksimil	bd	sv	8	
-Birger Sjöberg (1885–1929)	"	BBirgerSjöberg/sida/1/etext	bd	sv	v,15,8	
+Birger Sjöberg (1885–1929)	"	BBirgerSjöberg/sida/1/etext	bd	sv	v,17,8	
 Blyerts och löv. Kring Karin Boyes manuskript	"	ClyertsochlövSVS/sida/1/faksimil	b	sv		
 Bokens samhälle I	"	CokensSamhälle1/sida/3/faksimil	b	sv		
 Bokens samhälle II	"	P2/sida/427/faksimil	b	sv		
 Louis De Geers böcker om Singleton	"	BDeGeersSingleton/sida/1/etext	bd	sv	v,0,8	
 Författare och förläggare	"	BFörfattareOchFörläggare/sida/3/faksimil	b	sv		
-sent på jorden [ur ”Spektrum. Tidskrift och förlag i 1930-talets kultur”]	"	BSentPåJordenUtdrag/sida/197/faksimil	b	sv	13	
+sent på jorden [ur ”Spektrum. Tidskrift och förlag i 1930-talets kultur”]	"	BSentPåJordenUtdrag/sida/197/faksimil	b	sv	15	
 Spela spelet. Om Louis De Geers Singletonböcker	"	CpelaSpelet/sida/I/faksimil	bd	sv	8	
 Om Linné såsom mineralog [särtryck]	Svedmark, Eugène	4markE/titlar/OmLinné/sida/1/faksimil	bd	sv	r,2	
 Tantes Svaga Sida	Svedér, Johan Fredrik	4érJF/titlar/TantesSvagaSida/sida/7/faksimil	b	sv		
@@ -14257,7 +14257,7 @@ Om du tror	"	FOmDuTror/sida/5/faksimil	b	sv	0
 Sven Svensson Svenske jämte andra berättelser	"	FSvenSvenssonSvenske/sida/5/faksimil	b	sv		
 Äfwentyr på min twå-åriga resa	Svensson, Erik	5sonE/titlar/Äfwentyr/sida/1/faksimil	b	sv		
 Klara Johanson som kritiker	Svensson, Ingrid	8Ingrid/titlar/KlaraJohansonSomKritiker/sida/-3/faksimil	bd	sv	8	
-Lydia Wahlström (1869–1954)	"	FLydiaWahlström/sida/1/etext	bd	sv	v,15,8	
+Lydia Wahlström (1869–1954)	"	FLydiaWahlström/sida/1/etext	bd	sv	v,17,8	
 ”Himlaprinsen”. Samlade berättelser	Svensson, Jon	8J/titlar/Himlaprinsen/sida/1/faksimil	b	sv		
 Dikter från Ornäs	Svensson, Marie	8M/titlar/DikterFrånOrnäs/sida/1/faksimil	b	sv		
 Rabbinens dotter	Svensson, Nils	8N/titlar/RabbinensDotter/sida/1/faksimil	b	sv		
@@ -14375,7 +14375,7 @@ Den förvandlade messias. Jesus Barabbas II	"	EFörvandladeMess/sida/3/etext	bc	
 Den talangfulla draken	"	ETalangfulla/sida/3/etext	b	sv		
 Det mörknar öfver vägen	"	DtMörknar/sida/III/etext	b	sv		
 Dikter	"	Cikter/sida/3/faksimil	b	sv		
-Doktor Glas	"	CoktorGlas/sida/-2/etext	b	sv	s,1b	
+Doktor Glas	"	CoktorGlas/sida/-2/etext	b	sv	s,1d	
 Doktor Glas [ms]	"	LMS/sida/1/faksimil	b	sv		
 Dödsfiender. En saga [ms]	"	Cödsfiender/sida/I/faksimil	b	sv		
 Flodfart [ms]	"	BFlodfart/sida/1/faksimil	b	sv		
@@ -14476,7 +14476,7 @@ Arachne och Penelope	Söderström, Carl Emil August	5strömCEA/titlar/ArachneOch
 Vårsång	"	EVårsång/sida/1/faksimil	b	sv		
 Minne och dröm	Söderström, Erik Hjalmar	:EH/titlar/MinneOchDröm/sida/1/faksimil	b	sv		
 Strindberg och bildkonsten	Söderström, Göran	:G/titlar/StrindbergOchBildkonsten/sida/3/faksimil	bd	sv	8	
-Ax i julhalmen	Söderström, Wilhelmina	:W/titlar/AxIJulhalmen/sida/5/faksimil	b	sv	y	
+Ax i julhalmen	Söderström, Wilhelmina	:W/titlar/AxIJulhalmen/sida/5/faksimil	b	sv	10	
 Från höjd till djup	"	CFrånHöjdTillDjup/sida/1/faksimil	b	sv		
 Grimborgs saga	Södling, Carl Erik	3lingCE/titlar/GrimborgsSaga/sida/1/faksimil	b	sv		
 Min hustrus dagbok	Sörensen, Sophia	2rensenS/titlar/MinHustrusDagbok/sida/2/faksimil	b	sv		
@@ -14512,8 +14512,8 @@ Ballader i Bohuslän	Taube, Evert	5E/titlar/BalladerIBohuslän/sida/3/etext	b	sv
 Ballader i Bohuslän	"	UV/faksimil	b	sv		
 Berättelser under ett fikonträd	"	?erättelserUnderEttFikonträd/sida/5/etext	bd	sv	2	
 ”Den Gyldene Freden”. Ballader och visor	"	>DenGyldeneFreden/sida/iii/faksimil	b	sv		
-Jag kommer av ett brusand’ hav	"	>JagKommerAvEttBrusandHav/sida/3/etext	bd	sv	2,1f	
-Jag kommer av ett brusand’ hav	"	Xida/3/faksimil	bd	sv	2,1f	
+Jag kommer av ett brusand’ hav	"	>JagKommerAvEttBrusandHav/sida/3/etext	bd	sv	2,1h	
+Jag kommer av ett brusand’ hav	"	Xida/3/faksimil	bd	sv	2,1h	
 Vallfart till Trubadurien och Toscana	"	>Vallfart/sida/5/etext	b	sv		
 Vallfart till Trubadurien och Toscana	"	LV/faksimil	b	sv		
 Askungen	Tavaststjerna, Hilja	2vaststjernaH/titlar/Askungen/sida/49/faksimil	b	sv	0,3,1	
@@ -14544,7 +14544,7 @@ Parus Ater och Frans Österblom		1egengrenG/titlar/ParusAter/sida/I/faksimil	b	s
 Längtan och andra skisser	Tegengren, Karl Vilhelm	9KV/titlar/Längtan/sida/5/faksimil	b	sv	1	
 Småjäntorna och andra visor	Tegnér, Alice	3nérA/titlar/SmåjäntornaOchAndraVisor/sida/i/faksimil	b	sv		
 Unga röster. 168 sånger av klassiska och moderna tonsättare ordnade för skolbruk		?UngaRöster/sida/1/faksimil	b	sv		
-Trettio dikter	Tegnér, Esaias	6E/titlar/30Dikter/sida/I/etext	b	sv	17	
+Trettio dikter	Tegnér, Esaias	6E/titlar/30Dikter/sida/I/etext	b	sv	19	
 Axel, en romans [1822]	"	?Axel/sida/1/faksimil	b	sv		
 Axel. Romans [1891]	"	C1891/sida/I/faksimil	b	sv		
 Brevsamling. Breven till Tegnér I (ms)	"	?BrevenTillTegnérMS_1/sida/3/faksimil	b	sv		
@@ -14613,7 +14613,7 @@ Esaias Tegnérs brev. XI. Supplement och personregister	"	KI/sida/5/faksimil	b	s
 Textutdrag till Operan Fritiofs Saga	Tegnér, Esaias; Lagerlöf, Selma	AxtutdragTillOperan/sida/1/faksimil	b	sv		
 Tre Sånger utur Frithiofs Saga	Tegnér, Esaias	@reSånger/sida/3/faksimil	b	sv		
 Ur Esaias Tegnérs papper	"	?UrEsaiasTegnérsPapper/sida/2/faksimil	b	sv		
-Vid Leopolds graf	"	?VidLeopoldsGraf/sida/1/etext	b	sv	1k	
+Vid Leopolds graf	"	?VidLeopoldsGraf/sida/1/etext	b	sv	1m	
 Vid underrättelsen om [...] Corfitz L. Beckfriis’s timade död	"	BUnderrättelsen/sida/1/faksimil	b	sv		
 Från farfarsfars och farfars tid	Tegnér, Elof	7lof/titlar/FrånFarfarsfarsOchFarfarsTid/sida/VII/faksimil	bd	sv	2	
 Tal på Svenska Akademiens högtidsdag	Tegnér, Esaias, d. y.	7yngre/titlar/Tal1890/sida/3/faksimil	b	sv		
@@ -14624,7 +14624,7 @@ Minnen. Teckningar af A. T.	Tengberg, Alexis	2ngbergA/titlar/Minnen/sida/1/faksi
 I maj. Strödda ungdomsrim	Tengberg, John	8J/titlar/IMaj/sida/2/faksimil	b	sv		
 Några dikter	"	ANågraDikter/sida/4/faksimil	b	sv		
 Skizzförsök ur verkligheten	"	ASkizzförsök/sida/1/faksimil	b	sv		
-Till jul	"	ATillJul/sida/5/faksimil	b	sv	y	
+Till jul	"	ATillJul/sida/5/faksimil	b	sv	10	
 Poemer	Tenggren, Johan Fredrik	4grenJF/titlar/Poemer/sida/1/faksimil	b	sv		
 Margit. En saga för ungdom	Tengström, Anna	4strömA/titlar/Margit/sida/1/faksimil	b	sv	0	
 Tal, hållet å Kongl. academien i Åbo	Tengström, Jacob	9J/titlar/TalHålletÅKonglAcademien/sida/1/faksimil	b	sv		
@@ -14785,7 +14785,7 @@ Die Gelehrtenwelt I–II [ca 1800]	"	AieGelehrtenwelt1799/sida/I/faksimil	b	de
 Harmonien. Ägta Kärleks-Förening	"	@Harmonien/sida/1/faksimil	b	sv		
 Maximum seu Archimetria	"	@MaximumSeuArchimetria/sida/I/faksimil	ab	la	t	
 Mildheten	"	Aildheten/sida/1/faksimil	b	sv		
-Om Efterhärmning	"	@OmEfterhärming/sida/1/faksimil	b	sv	1l	
+Om Efterhärmning	"	@OmEfterhärming/sida/1/faksimil	b	sv	1n	
 Om qvinnokönets naturliga höghet	"	BQvinnokönets/sida/1/faksimil	b	sv		
 Handbok för omtänksama hushåld i Diäten	"	BtänksamaHushåldIDiäten/sida/1/faksimil	b	sv		
 Passionerna	"	@Passionerna/sida/3/faksimil	b	sv		
@@ -14935,7 +14935,7 @@ Vinterqvällar III:1	"	N3_1/sida/1/faksimil	bm	sv	1
 Vinterqvällar III:2	"	P2/sida/1/faksimil	bm	sv	1	
 Walters äfventyr	"	AWaltersÄfventyr/sida/I/faksimil	bm	sv	0,1	
 War god mot de fattiga	"	CrGodMotDeFattiga/sida/161/faksimil	bm	sv	0,3,1	
-Änglarnas julklapp	"	AÄnglarnasJulklapp/sida/I/faksimil	bm	sv	y,1,0	
+Änglarnas julklapp	"	AÄnglarnasJulklapp/sida/I/faksimil	bm	sv	10,1,0	
 Ett offer och andra berättelser	Torckell, Huldi	2rckellH/titlar/EttOffer/sida/I/faksimil	bf	sv	g,1	
 När far kom hem	"	ANärFarKomHem/sida/1/faksimil	b	sv	1	
 Kvinnor och andra berättelser	Torckell, Olga	8O/titlar/Kvinnor/sida/6/faksimil	b	sv	1	
@@ -15011,8 +15011,8 @@ Tal hållet för sälskapet Idka dygden	Tybelius, Gabriel	1ybeliusG/titlar/FörS
 Georgina eller Svenska familjescener från konung Gustaf den tredjes sista lefnadstid	Tärnström, Samuel Fredrik	1ärnströmSF/titlar/Georgina/sida/5/faksimil	bd	sv	7	
 Boktryckarekonstens Practiska Handbok för Nybegynnare	Täubel, Christian Gottlob	2ubelCG/titlar/Boktryckarekonstens/sida/III/faksimil	b	sv		
 Ett aprilskämt	Tång, Melita	1ångM/titlar/EttAprilskämt/sida/5/faksimil	b	sv	0,1,b	
-Lilla fröken Flirt	"	=LillaFrökenFlirt/sida/5/faksimil	b	sv	0,1d,1,b	
-Lita & Co	"	?taOchCo/sida/1/faksimil	b	sv	0,1b,1,b	
+Lilla fröken Flirt	"	=LillaFrökenFlirt/sida/5/faksimil	b	sv	0,1f,1,b	
+Lita & Co	"	?taOchCo/sida/1/faksimil	b	sv	0,1d,1,b	
 Herr Spindelbens märkvärdiga irrfärder	Töpffer, Rodolphe	1öpfferR/titlar/HerrSpindelbens/sida/I/faksimil	b	sv	5	
 Taggar och knoppar	Törnberg, Carl Ludvig	2rnbergCL/titlar/TaggarOchKnoppar/sida/I/faksimil	b	sv		
 Svenska lustgården med flera dikter	Törnblom, Arvid	5lomA/titlar/SvenskaLustgården/sida/5/faksimil	b	sv		
@@ -15053,7 +15053,7 @@ Försök till ett svenskt critiskt real-lexikon III	"	N3/sida/1/faksimil	b	sv
 Den löjliga Sage- och Spågumman I	"	CSageOchSpågumman1/sida/3/faksimil	b	sv		
 Den Löjliga Sage- och Spågumman II	"	S2/sida/3/faksimil	b	sv		
 Läsebok i modersmålet		9hR/titlar/LäsebokIModersmålet/sida/5/faksimil	bf	sv	k	
-Några anmärkningar i svensk verslära	Törnebladh, Ragnar	CSvenskVerslära/sida/7/faksimil	b	sv	12	
+Några anmärkningar i svensk verslära	Törnebladh, Ragnar	CSvenskVerslära/sida/7/faksimil	b	sv	14	
 Dikter	Törnegren, Carl Wilhelm	5grenCW/titlar/Dikter/sida/3/faksimil	b	sv		
 Underrättelse Om Swartkonst-Boken och Runorna	Törner, Johan Johansson	5rJJ/titlar/UnderrättelseOmSwartkonstboken/sida/1/faksimil	b	sv		
 Klok eller galen?	Tjörner, Olof	6O/titlar/KlokEllerGalen/sida/6/faksimil	b	sv		
@@ -15193,7 +15193,7 @@ Stora testamentet	Villon, François	2llonF/titlar/StoraTestamentet/sida/13/faksi
 Tal I Anledning Af Konung Gustaf IV Adolphs Anträde Til Regeringen	Vinberg, Gustaf	2nbergG/titlar/GustafIVAdolphsAnträde/sida/1/faksimil	b	sv		
 Ströftåg bland hvardagsmenniskor	Vinell, Sigrid	3ellS/titlar/Ströftåg/sida/6/faksimil	b	sv		
 Min ära kränkt	Vinge, Louise	3geL/titlar/MinÄraKränkt/sida/5/faksimil	b	sv		
-Morgonrodnadens stridsmän	"	?orgonrodnadensStridsmän/sida/I/faksimil	bd	sv	8,1k	
+Morgonrodnadens stridsmän	"	?orgonrodnadensStridsmän/sida/I/faksimil	bd	sv	8,1m	
 The Five Senses	"	>TheFiveSenses/sida/I.I/faksimil	bd	en	8	
 The Narcissus Theme in Western European Literature	"	ANarcissusTheme/sida/I.I/faksimil	bd	en	8	
 Symboler och motiv i Anna Greta Wides lyrik	"	>VingeSymbolerWidesLyrik/sida/145/faksimil	b	sv		
@@ -15260,10 +15260,10 @@ Ungar och andra	"	DarOchAndra/sida/VII/faksimil	b	sv
 Upproret	"	Bpproret/sida/7/faksimil	b	sv		
 Vandrare till intet	"	AVandrareTillIntet/sida/3/etext	b	sv		
 Vår väg mot framtiden. Skådespel	"	BårVägMotFramtiden/sida/VII/faksimil	b	sv		
-Förbannelsen i äktenskapet [1903]	Wachtmeister, Frances	0WachtmeisterF/titlar/FörbannelsenIÄktenskapet/sida/VII/faksimil	b	sv	16	
-Förbannelsen i äktenskapet [2023]	"	Xkapet2023/sida/I/faksimil	b	sv	16	
+Förbannelsen i äktenskapet [1903]	Wachtmeister, Frances	0WachtmeisterF/titlar/FörbannelsenIÄktenskapet/sida/VII/faksimil	b	sv	18	
+Förbannelsen i äktenskapet [2023]	"	Xkapet2023/sida/I/faksimil	b	sv	18	
 Nya och gamla reseminnen	Wachtmeister, Hans	<H/titlar/NyaOchGamlaReseminnen/sida/6/faksimil	b	sv		
-Fantasier af en konstälskande klosterbroder	Wackenroder, Wilhelm Heinrich; Tieck, Ludwig	3kenroderWH/titlar/Fantasier/sida/1/faksimil	b	sv	1l,1e	
+Fantasier af en konstälskande klosterbroder	Wackenroder, Wilhelm Heinrich; Tieck, Ludwig	3kenroderWH/titlar/Fantasier/sida/1/faksimil	b	sv	1n,1g	
 Hundrade minnen från Österbotten. Första delen	Wacklin, Sara	4linS/titlar/HundradeMinnen1/sida/I/faksimil	bd	sv	2,1	
 Hundrade minnen från Österbotten. Andra delen	"	N2/sida/1/faksimil	bd	sv	2,1	
 Hundrade minnen från Österbotten. Tredje delen	"	N3/sida/VII/faksimil	bd	sv	2,1	
@@ -15377,25 +15377,25 @@ Daniel Malmbrink	"	BDanielMalmbrink/sida/3/etext	b	sv
 Daniel Malmbrink	"	WV/faksimil	b	sv		
 De kristna inför världsläget	"	CeKristnaInförVärldsläget/sida/III/faksimil	b	sv		
 Den heliga Birgitta	"	DnHeligaBirgitta/sida/III/faksimil	bd	sv	2	
-Den svenska kvinnorörelsen [1904]	"	ESvenskaKvinnorörelsen1904/sida/III/faksimil	b	sv	16	
-Den svenska kvinnorörelsen [1933]	"	Xen1933/sida/V/faksimil	b	sv	16	
+Den svenska kvinnorörelsen [1904]	"	ESvenskaKvinnorörelsen1904/sida/III/faksimil	b	sv	18	
+Den svenska kvinnorörelsen [1933]	"	Xen1933/sida/V/faksimil	b	sv	18	
 Erik Gustaf Geijer	"	BErikGustafGeijer/sida/1/faksimil	bd	sv	2	
 Glada givare	"	BGladaGivare/sida/V/faksimil	bd	sv	2	
 Gustavianska studier	"	CustavianskaStudier/sida/I/faksimil	bd	sv	f	
-Högerkvinnorna och den nuvarande situationen	"	BHögerkvinnorna/sida/1/faksimil	b	sv	16	
+Högerkvinnorna och den nuvarande situationen	"	BHögerkvinnorna/sida/1/faksimil	b	sv	18	
 Katolskt och protestantiskt i medeltid och nutid	"	BKatolsktOchProtestantiskt/sida/1/faksimil	bc	sv	9	
 Kristen på egen hand	"	CristenPåEgenHand/sida/V/faksimil	bc	sv	9	
 Livsrummet och dödszonen i nazismens världsåskådning	"	BLivsrummet/sida/III/faksimil	b	sv		
-Lärdomar af den kvinliga rösträttsrörelsen	"	CärdomarAfRösträttsrörelsen/sida/1/faksimil	b	sv	16	
-Nutidsfrågor	"	BNutidsfrågor/sida/I/faksimil	b	sv	16	
-Nya nutidsfrågor	"	CyaNutidsfrågor/sida/V/faksimil	b	sv	16	
-Principerna för kvinnans rösträtt [1904]	"	BPrinciperna1904/sida/1/faksimil	b	sv	16	
-Principerna för kvinnans rösträtt [1907]	"	P7/sida/1/faksimil	bf	sv	16,q	
+Lärdomar af den kvinliga rösträttsrörelsen	"	CärdomarAfRösträttsrörelsen/sida/1/faksimil	b	sv	18	
+Nutidsfrågor	"	BNutidsfrågor/sida/I/faksimil	b	sv	18	
+Nya nutidsfrågor	"	CyaNutidsfrågor/sida/V/faksimil	b	sv	18	
+Principerna för kvinnans rösträtt [1904]	"	BPrinciperna1904/sida/1/faksimil	b	sv	18	
+Principerna för kvinnans rösträtt [1907]	"	P7/sida/1/faksimil	bf	sv	18,q	
 Revolution och religion	"	BRevolutionOchReligion/sida/V/faksimil	bd	sv	f	
 Sin fars dotter	"	BSinFarsDotter/sida/3/etext	b	sv		
 Sin fars dotter	"	UV/faksimil	b	sv		
 Själens hälsa	"	CjälensHälsa/sida/V/faksimil	b	sv		
-Statsintresset och kvinnans rösträtt	"	CtatsintressetOchKvinnansRösträtt/sida/III/faksimil	b	sv	16	
+Statsintresset och kvinnans rösträtt	"	CtatsintressetOchKvinnansRösträtt/sida/III/faksimil	b	sv	18	
 Svenskar från förra seklet 1. Benjamin Höijer – Hans Hjärta	"	CvenskarFrånFörraSeklet1/sida/v/faksimil	bd	sv	2	
 Svenskar från förra seklet 2. Erik Gustaf Geijer – Johan Gabriel Richert – Fredrika Bremer	"	Xt2/sida/v/faksimil	bd	sv	2	
 Sverges förhållande till Danmark 1788-89	"	ErgeDanmark/sida/v/faksimil	bd	sv	f	
@@ -15410,7 +15410,7 @@ Vingåkers-rosen	"	CVingåkersrosen/sida/6/faksimil	b	sv
 Bref till en vän under en Resa i Landsorterna	Wahlström, Pehr	9P/titlar/BrefTillEnVän/sida/1/etext	b	sv		
 Tre noveller	Walanger, Augusta	2langerA/titlar/TreNoveller/sida/3/faksimil	b	sv		
 Balen på Ekensberg	Walberg, Carl Gustaf	3bergCG/titlar/BalenPåEkensberg/sida/3/faksimil	b	sv		
-Birfilaren	"	Birfilaren/sida/5/faksimil	b	sv	1q	
+Birfilaren	"	Birfilaren/sida/5/faksimil	b	sv	1s	
 Blåkulla-Assembléen	"	BlåkullaAssembléen/sida/1/faksimil	b	sv		
 Carl XII:tes Skugga	"	ACarlXIItesSkugga/sida/5/faksimil	b	sv		
 Den Narrade Husvärden	"	ADenNarradeHusvärden/sida/3/faksimil	b	sv		
@@ -15444,7 +15444,7 @@ Storhetstidens litterära krigsbyten I	Walde, Otto	3deO/titlar/LitteräraKrigsby
 Storhetstidens litterära krigsbyten II	"	Q2/sida/5/faksimil	bd	sv	8	
 I Helsingeskogar	Waldenström, Erik	5nströmE/titlar/IHelsingeskogar/sida/5/faksimil	b	sv		
 Brukspatron Adamsson eller Hwar bor du?	Waldenström, Paul Peter	;PP/titlar/BrukspatronAdamsson/sida/5/faksimil	b	sv		
-Flickorna på Hjulsta	Wall, Annie	3lA/titlar/FlickornaPåHjulsta/sida/5/faksimil	bd	sv	0,2,b,1f	
+Flickorna på Hjulsta	Wall, Annie	3lA/titlar/FlickornaPåHjulsta/sida/5/faksimil	bd	sv	0,2,b,1h	
 Dikt eller verklighet	Wall, Gerda	4G/titlar/DiktEllerVerklighet/sida/5/faksimil	b	sv		
 Eva. Roman	"	=Eva/sida/5/faksimil	b	sv		
 Lyriska dikter	Wall, Wilhelm August	4WA/titlar/LyriskaDikter/sida/1/faksimil	b	sv		
@@ -15481,7 +15481,7 @@ Samlade skrifter 5	"	R5/sida/VII/faksimil	b	sv
 Wägh-Wijsare/ Genom Begge nampn-kunnige Dalarne	Wallenius, Anders	6iusA/titlar/WäghWijsareGenomDalarne/sida/1/faksimil	b	sv		
 Gustaf den tredjes Död [1792a]	Wallenius, Jacob	9J/titlar/GustafDenTredjesDödA/sida/1/faksimil	b	sv		
 Gustaf den tredjes Död [1792b]	"	UB/sida/3/faksimil	b	sv		
-Vidskepelser, vantro och huskurer i Danderyd och Lidingö i slutet af 1700-talet	Wallensteen, Johan Peter	6steenJP/titlar/Vidskepelser/sida/vii/faksimil	bn	sv	11	
+Vidskepelser, vantro och huskurer i Danderyd och Lidingö i slutet af 1700-talet	Wallensteen, Johan Peter	6steenJP/titlar/Vidskepelser/sida/vii/faksimil	bn	sv	13	
 Den nya guvernanten	Wallensteen, Nanna	;N/titlar/DenNyaGuvernanten/sida/1/faksimil	b	sv		
 En fasansfull natt	"	DEnFasansfullNatt/sida/1/faksimil	b	sv		
 En lycklig fridag	"	FLyckligFridag/sida/1/faksimil	b	sv		
@@ -15561,7 +15561,7 @@ Visor och kupletter I. [Musik]	"	AVisorOchKupletter1Musik/sida/6/faksimil	b	sv
 Visor och kupletter I. Ord	"	SOrd/sida/2/faksimil	b	sv		
 Visor och kupletter III. Musik	"	R3Musik/sida/6/faksimil	b	sv		
 Visor och kupletter IV. Musik	"	R4Musik/sida/6/faksimil	b	sv		
-Försök att upplysa publiken om föremålet och beskaffenheten af den elfvaåriga Tvisten inom vår…	Wallmark, Peter Adam	8PA/titlar/FörsökAttUpplysa/sida/-2/faksimil	b	sv	1k	
+Försök att upplysa publiken om föremålet och beskaffenheten af den elfvaåriga Tvisten inom vår…	Wallmark, Peter Adam	8PA/titlar/FörsökAttUpplysa/sida/-2/faksimil	b	sv	1m	
 Handen	"	BHanden/sida/5/faksimil	b	sv		
 Journal för Litteraturen och Theatern 1809		BJournalFörLitteraturen1809/sida/5/faksimil	b	sv		
 Journal för Litteraturen och Theatern 1810		X1810/sida/5/faksimil	b	sv		
@@ -15583,7 +15583,7 @@ Sång till Finska arméns ära	Wallmark, Peter Adam	CångTillFinska/sida/209/ete
 Sånger	"	Fer/sida/1/faksimil	b	sv		
 Löjtnant Rustan Stormfeldt	Wallmo, Uno	5oU/titlar/LöjtnantRustanStormfeldt/sida/2/faksimil	b	sv		
 Kolare Konsten Uti Swerige	Wallner, Magnus	4nerM/titlar/KolareKonstenUtiSwerige/sida/I/faksimil	b	sv		
-Berättelse Om Högstsalig Hans Kongl. Maj:ts Döds-Beredelse	Wallquist, Olof	4quistO/titlar/GustafIIIsDödsBeredelse/sida/1/faksimil	bc	sv	9,z	
+Berättelse Om Högstsalig Hans Kongl. Maj:ts Döds-Beredelse	Wallquist, Olof	4quistO/titlar/GustafIIIsDödsBeredelse/sida/1/faksimil	bc	sv	9,11	
 Efemerider	Wallén, Anders	4énA/titlar/Efemerider/sida/1/faksimil	b	sv		
 Det tillämnade bröllopet som genom ett fasaväckande uppträde blef för alltid instäldt	Wallén, Nils Jacob	6NJ/titlar/DetTillämnadeBröllopet/sida/1/faksimil	b	sv		
 Poetiska försök eller Verser [I]	"	@PoetiskaFörsök1/sida/1/faksimil	b	sv		
@@ -15611,7 +15611,7 @@ Beskrifning Om S. Olofs Kyrka i Lunds Stift	Wassberg, Carl Anton	3sbergCA/titlar
 Deklamationsbok		2vrinskyE/titlar/Deklamationsbok/sida/5/faksimil	b	sv		
 Den lille pagen	Wavrinsky, Edvard	DnLillePagen/sida/4/faksimil	bf	sv	g	
 Fantasier i skumrasket	"	BFantasier/sida/3/faksimil	b	sv		
-Verslära	"	BVerslära/sida/3/faksimil	b	sv	12	
+Verslära	"	BVerslära/sida/3/faksimil	b	sv	14	
 Darrande löf	Waxberg, Harald	2xbergH/titlar/DarrandeLöf/sida/6/faksimil	b	sv		
 Ett fjärdedels sekel	"	@EttFjärdedelsSekel/sida/4/faksimil	b	sv		
 Fideikommisset	Weber, Alarik	1eberA/titlar/Fideikommisset/sida/3/faksimil	b	sv		
@@ -15755,7 +15755,7 @@ Tidsmålningar	"	CTidsmålningar/sida/6/faksimil	bd	sv	7
 Den sköna Beatrice	Westerstrand, Adolf	6strandA/titlar/DenSkönaBeatrice/sida/3/faksimil	b	sv		
 Dikter	Westerstrand, Pehr	<P/titlar/Dikter/sida/1/faksimil	b	sv		
 Blommor på heden	Westholm, Erik	4holmE/titlar/BlommorPåHeden/sida/5/faksimil	b	sv		
-Familjen i dalen. Tove Janssons muminvärld	Westin, Boel	4inB/titlar/FamiljenIDalen/sida/II/faksimil	bd	sv	0,8,1,1e	
+Familjen i dalen. Tove Janssons muminvärld	Westin, Boel	4inB/titlar/FamiljenIDalen/sida/II/faksimil	bd	sv	0,8,1,1g	
 En modern demokrat	Westin, Carl Emanuel	6CE/titlar/EnModernDemokrat/sida/6/faksimil	b	sv		
 Borddansen	Westin, Otto	6O/titlar/Borddansen/sida/1/faksimil	b	sv		
 Svenska fornskriftsällskapet 1944–1993. Historik		4lundB/titlar/SFSHistorik150År/sida/3/faksimil	b	sv		
@@ -15886,7 +15886,7 @@ Tankar	"	CTankar/sida/2/faksimil	b	sv
 Brev till Solveig Nilsson [ms]	Wide, Anna Greta	2deAG/titlar/BrevTillSolveigNilsson/sida/1/faksimil	b	sv		
 Broar	"	@oar/sida/3/etext	b	sv		
 Den saliga osäkerheten	"	>DenSaligaOsäkerheten/sida/3/etext	b	sv		
-Det hungrande hjärtats hemkomst	"	@tHungrandeHjärtatsHemkomst/sida/I/etext	b	sv	17	
+Det hungrande hjärtats hemkomst	"	@tHungrandeHjärtatsHemkomst/sida/I/etext	b	sv	19	
 Dikter i juli	"	?ikterIJuli/sida/3/etext	b	sv		
 Kyrie	"	>Kyrie/sida/3/etext	b	sv		
 Nattmusik	"	>Nattmusik/sida/3/etext	b	sv		
@@ -15990,7 +15990,7 @@ En lycksökare	"	AEnLycksökare/sida/5/faksimil	b	sv
 Erik Malms julrosor	"	BrikMalmsJulrosor/sida/1/faksimil	b	sv		
 Folkdiktning [I]		AFolkdiktning1/sida/5/faksimil	b	sv	p	
 Folkdiktning II		M2/sida/5/faksimil	b	sv		
-Folktro och sägner	Wigström, Eva	EtroOchSägner/sida/VII/faksimil	bn	sv	11	
+Folktro och sägner	Wigström, Eva	EtroOchSägner/sida/VII/faksimil	bn	sv	13	
 Från herresäten och bondgårdar	"	BrånHerresäten/sida/5/faksimil	b	sv		
 Från slätt- och skogsbygd [I]	"	ESlättOchSkogsbygd1/sida/1/faksimil	b	sv		
 Från slätt- och skogsbygd II	"	V2/sida/1/faksimil	b	sv	p	
@@ -16052,7 +16052,7 @@ Allmogemans tankar VI	"	U6/sida/I/faksimil	b	sv	1
 Allmogemans tankar VII	"	U7/sida/I/faksimil	b	sv	1	
 Tankar vid sextio år VIII	"	U8/sida/I/faksimil	b	sv	1	
 Helge Pratare	Willasson, Helge	3lassonH/titlar/HelgePratare/sida/4/faksimil	b	sv		
-Ingenjören och älskaren	William-Olsson, Magnus	4iamOlssonM/titlar/IngenjorenOchAlskaren/sida/1/etext	b	sv	v,1p	
+Ingenjören och älskaren	William-Olsson, Magnus	4iamOlssonM/titlar/IngenjorenOchAlskaren/sida/1/etext	b	sv	v,1r	
 Bälgaspelet och andra Smålandshistorier	Williams, Karl	7sK/titlar/Bälgaspelet/sida/3/faksimil	b	sv		
 En kort beskrivning på en resa till Ostindien och Japan	Willman, Olof Eriksson	4manOE/titlar/EnKortBeskrivning/sida/3/faksimil	b	sv		
 Med penna och sax	Wilén, Fritz	3énF/titlar/MedPennaOchSax/sida/6/faksimil	b	sv	1	
@@ -16122,8 +16122,8 @@ Bebrevat i Närke	Wistrand, Helena	2strandH/titlar/BebrevatINärke/sida/3/faksim
 Svenska folkdräkter	Wistrand, Per Gustaf; Salin, Bernhard	8PG/titlar/SvenskaFolkdräkter/sida/9/faksimil	b	sv	p	
 Amerikas hämnd för Lusitania	Witt, Otto	2ttO/titlar/AmerikasHämnd/sida/7/faksimil	b	sv		
 Andefotografiet	"	>ndefotografiet/sida/3/faksimil	b	sv	m	
-De sista människorna	"	=DeSistaMänniskorna/sida/3/etext	b	sv	1c	
-De sista människorna	"	UV/faksimil	b	sv	1c	
+De sista människorna	"	=DeSistaMänniskorna/sida/3/etext	b	sv	1e	
+De sista människorna	"	UV/faksimil	b	sv	1e	
 Den hemlighetsfulla stjärnan	"	?nHemlighetsfullaStjärnan/sida/9/faksimil	b	sv		
 Den underbara spegeln	"	@UnderbaraSpegeln/sida/1/etext	b	sv		
 Det magnetiska luftskeppet	"	?tMagnetiskaLuftskeppet/sida/7/faksimil	b	sv		
@@ -16165,7 +16165,7 @@ Dundertöser och käringaskrällen	"	?Dundertöser/sida/4/faksimil	b	sv
 En ulf i fårakläder och andra skånska folklifsbilder [1890]	"	?EnUlfIFårakläder/sida/4/faksimil	b	sv		
 En ulf i fårakläder och andra berättelser från skånska stugor [1909]	"	O1909/sida/1/faksimil	b	sv		
 Flinebyttor och suringar	"	?FlinebyttorOchSuringar/sida/I/faksimil	b	sv		
-Gamlingar och grönskållingar	"	?Gamlingar/sida/4/faksimil	b	sv	p,19	
+Gamlingar och grönskållingar	"	?Gamlingar/sida/4/faksimil	b	sv	p,1b	
 Gullvifvor och grankottar	"	@ullvifvorOchGrankottar/sida/1/faksimil	b	sv		
 Gårafolk och husmän	"	@årafolkOchHusmän/sida/5/faksimil	b	sv		
 Helgdagsbilder och hvardagshistorier	"	?HelgdagsbilderOchHvardagshistorier/sida/2/faksimil	b	sv		
@@ -16178,18 +16178,18 @@ Muntergökar och dummerjönsar	"	?Muntergökar/sida/4/faksimil	b	sv
 Raringar och ragator	"	?RaringarOchRagator/sida/3/faksimil	b	sv		
 Sippor och smörblommor	"	?SipporOchSmörblommor/sida/I/faksimil	b	sv		
 Solglitter och strömoln	"	@olglitterOchStrömoln/sida/1/faksimil	b	sv		
-Storgubbar och stackare	"	@torgubbarOchStackare/sida/6/faksimil	b	sv	p,19	
+Storgubbar och stackare	"	@torgubbarOchStackare/sida/6/faksimil	b	sv	p,1b	
 Stuesnack och stätteslams	"	Auesnack/sida/5/faksimil	b	sv		
-Tösaknep och pojkahyss	"	?TösaknepOchPojkahyss/sida/6/faksimil	b	sv	19	
+Tösaknep och pojkahyss	"	?TösaknepOchPojkahyss/sida/6/faksimil	b	sv	1b	
 Det förklarade ögonblicket	Wretö, Tore	2etöT/titlar/DetFörklaradeÖgonblicket/sida/5/faksimil	bd	sv	8	
 Folkvisans upptäckare	"	>FolkvisansUpptäckare/sida/5/faksimil	bd	sv	8	
 Olof Sirma. Lappmarkspräst och samelyriker	"	>OlofSirma/sida/49/faksimil	bd	sv	8,c	
 Ydrekungen	"	>Ydrekungen/sida/1/faksimil	bd	sv	2,8	
 Gullbröst. Ett sommarminne ur dagboken	Wulff, Fredrik	1ulffF/titlar/Gullbröst/sida/2/faksimil	b	sv		
-Ett litet kapitel om konstnärlig översättning	"	>OmKonstnärligÖversättning/sida/2/faksimil	b	sv	1p	
-Om Värsbildning	"	@Värsbildning/sida/9/faksimil	b	sv	12	
+Ett litet kapitel om konstnärlig översättning	"	>OmKonstnärligÖversättning/sida/2/faksimil	b	sv	1r	
+Om Värsbildning	"	@Värsbildning/sida/9/faksimil	b	sv	14	
 Rytmer och rim	"	>RytmerOchRim/sida/7/faksimil	b	sv		
-Vid åttio år	"	>VidÅttioÅr/sida/7/faksimil	bd	sv	2,1f	
+Vid åttio år	"	>VidÅttioÅr/sida/7/faksimil	bd	sv	2,1h	
 Berättelser för hvarje af årets tolf månader	Wulff, Margarethe	5M/titlar/BerättelserFörHvarje/sida/1/faksimil	b	sv	0,b	
 Camillas äktenskap	Wägner, Elin	1ägnerE/titlar/CamillasÄktenskap/sida/3/faksimil	b	sv		
 De fem pärlorna	"	?DeFemPärlorna/sida/V/faksimil	b	sv		
@@ -16266,7 +16266,7 @@ Tal	"	G9/sida/7/etext	b	sv	i
 Tal vid överlämnandet av Svenska Akademiens nordiska pris 2005	"	DNordiska2005/sida/67/etext	b	sv	i	
 Tal inför överlämnandet av Svenska Akademiens nordiska pris 2010	"	N10/sida/89/etext	b	sv	i	
 Tillbaka i tid	"	BillbakaITid/sida/3/etext	b	sv		
-Från lusse till jul	Wästfelt, Augusta	4feltA/titlar/FrånLusseTillJul/sida/5/faksimil	b	sv	y	
+Från lusse till jul	Wästfelt, Augusta	4feltA/titlar/FrånLusseTillJul/sida/5/faksimil	b	sv	10	
 Gammal kärlek	"	AGammalKärlek/sida/1/faksimil	b	sv		
 I långa vinterkvällar	"	AILångaVinterkvällar/sida/5/faksimil	b	sv	0	
 En ovän härjar Sveriges land	Wågman, Frans Oskar	1ågmanFO/titlar/EnOvän/sida/1/faksimil	bf	sv	g	
@@ -16277,7 +16277,7 @@ Skoltal	Wåhlin, Carl Ludvig	6CL/titlar/Skoltal/sida/2/faksimil	b	sv
 Tal i anledning af konung Gustaf IV Adolphs anträde til svenska regeringen	Wåhlin, Lars Peter	6LP/titlar/GustafIVAdolphsAnträde/sida/1/faksimil	b	sv		
 Från Baden. Noveller	Wåhlstrand, Karin	4strandK/titlar/FrånBaden/sida/4/faksimil	b	sv		
 Brev te Nyman Wærnor af C. A. Tollén	Wærnér, Ninian	1ærnérN/titlar/BrevTeNymanWærnor/sida/2/faksimil	b	sv		
-C. A. Tolleens Jul- och Nyårskalender	"	?CATolleensJul/sida/5/faksimil	b	sv	y	
+C. A. Tolleens Jul- och Nyårskalender	"	?CATolleensJul/sida/5/faksimil	b	sv	10	
 I höst- och vinterkväll	"	?IHöstOchVinterkväll/sida/2/faksimil	b	sv		
 Mina hundår i Amerika	"	?MinaHundårIAmerika/sida/2/faksimil	b	sv		
 Pennstreck	"	?Pennstreck/sida/1/faksimil	b	sv	5	
@@ -16385,7 +16385,7 @@ Folket i Nya Sverige	"	>FolketINyaSverige/sida/I/faksimil	bd	sv	f
 Fångars elände. Karolinerna i Ryssland 1700–1723	"	?ångarsElände/sida/v/faksimil	bd	sv	f	
 Gustav Vasa 500 år 1496–1996	"	>GustavVasa/sida/I/faksimil	bd	en	2,f	
 Historiska gåtor	"	>HistoriskaGåtor/sida/III/faksimil	bd	sv	f	
-Häxorna	"	?äxorna/sida/I/faksimil	bdn	sv	f,11	
+Häxorna	"	?äxorna/sida/I/faksimil	bdn	sv	f,13	
 I karolinernas spår	"	>IKarolinernasSpår/sida/V/faksimil	bd	sv	f	
 I snapphanebygd	"	?Snapphanebygd/sida/I/faksimil	b	sv		
 Kampen om Skåne under försvenskningstiden	"	>KampenOmSkåne/sida/3/faksimil	bd	sv	f	
@@ -16403,7 +16403,7 @@ Rutger von Ascheberg	"	>RutgerVonAscheberg/sida/V/faksimil	bd	sv	f,2
 Indelningen av rytteriet i Skåne åren 1658-1700	"	?ytteriet/sida/1/faksimil	bd	sv	f	
 Snapphanarna	"	>Snapphanarna/sida/V/faksimil	bd	sv	f	
 Svenska fångar i Nordafrika	"	?venskaFångarNordafrika/sida/I/faksimil	bd	sv	f	
-Svenska historiska bilder	"	EHistoriskaBilder/sida/I/faksimil	b	sv	1e	
+Svenska historiska bilder	"	EHistoriskaBilder/sida/I/faksimil	b	sv	1g	
 Svenskarna under stjärnbaneret	"	ErnaUnderStjärnbaneret/sida/I/faksimil	bd	sv	2,f	
 Sveriges historia i fickformat	"	ArigesHistoriaFickformat/sida/I/faksimil	bd	sv	f	
 Tragedin på torget	"	>TragedinPåTorget/sida/3/faksimil	bd	sv	f	
@@ -16502,7 +16502,7 @@ Mellan tullarne	"	?MellanTullarne/sida/1/faksimil	b	sv
 Mingrelerflickan	"	@ingrelerflickan/sida/2/faksimil	b	sv		
 Mjölnarflickan vid Lützen	"	@jölnarflickan/sida/6/faksimil	b	sv		
 Modiga kvinnor	"	@odigaKvinnor/sida/1/faksimil	b	sv		
-Mormors sista Julklapp	"	ArmorsSistaJulklapp/sida/1/faksimil	b	sv	0,y	
+Mormors sista Julklapp	"	ArmorsSistaJulklapp/sida/1/faksimil	b	sv	0,10	
 Mälarens ros	"	@älarensRos/sida/4/faksimil	b	sv		
 Måns Lurifax	"	@ånsLurifax/sida/4/faksimil	b	sv		
 Mörarpspojken	"	@örarpspojken/sida/1/faksimil	b	sv		
@@ -16690,7 +16690,7 @@ Hvem af de tre?	"	@HvemAfDeTre/sida/3/faksimil	b	sv
 Hämnd	"	Aämnd/sida/1/faksimil	b	sv		
 Högsta vinsten I	"	AögstaVinsten1/sida/5/faksimil	b	sv		
 Irma. Berättelse	"	@Irma/sida/6/faksimil	b	sv		
-Judinnan	"	@Judinnan/sida/4/faksimil	b	sv	1q	
+Judinnan	"	@Judinnan/sida/4/faksimil	b	sv	1s	
 Kvinnotjusaren	"	@Kvinnotjusaren/sida/3/faksimil	b	sv		
 ”Lilla sessan” [1895]	"	@LillaSessan/sida/2/faksimil	b	sv		
 ”Lilla sessan” [1892]	"	K1892/sida/3/faksimil	b	sv		
@@ -16723,7 +16723,7 @@ Tal, På Kongl. Majestäts Höga Födelse-Dag	Öhman, Andr.	2manAndr/titlar/Maje
 Kvinnor och kvinnlighet i äldre litteratur	Öhrberg, Ann	2rbergA/titlar/KvinnorOchKvinnlighet/sida/1/etext	bd	sv	v,8	
 Julisons Resa genom Sverige	Öhrberg, Carl Anders	7CA/titlar/JulisonsResa/sida/1/faksimil	b	sv		
 Odödligheten	"	AOdödligheten/sida/1/faksimil	b	sv		
-Olle Mattson (1922-2012)	Öhrn, Magnus	3nM/titlar/OlleMattson/sida/1/etext	b	sv	v,15	
+Olle Mattson (1922-2012)	Öhrn, Magnus	3nM/titlar/OlleMattson/sida/1/etext	b	sv	v,17	
 En knippa humoresker	Öhrström, Frans Wilhelm	3strömFW/titlar/EnKnippaHumoresker/sida/5/faksimil	b	sv	5	
 Dolda krafter och andra berättelser	Ölander, Anna	1landerA/titlar/DoldaKrafter/sida/5/faksimil	b	sv		
 Vallfärdssånger	"	@Vallfärdssånger/sida/5/faksimil	bc	sv	9	
@@ -16784,7 +16784,7 @@ Selected poems	Aasen, Ivar	2seniva/	b	no
 Sloveniska ballader	Askerc, Anton	3lovball/	b	sv		
 Arvid Adrian Stjernecrantz. En Bellmanian	Lénström, Carl	3tjerne/	b	sv		
 Aftonbladet		1b/	b	sv	4	
-Andras barn. 32 målningar med text	Larsson, Carl	2arn/	i	sv	1m	
+Andras barn. 32 målningar med text	Larsson, Carl	2arn/	i	sv	1o	
 ABC-bok för hemmet	Rodhe, Bengt Carl	2chemmet/	b	sv		
 ABC eller Barnens första bok för skolan och hemmet	Hult, Anders	4ult/	b	sv		
 Åminnelse-tal öfver välborne Herr Carl von Linné	Bäck, Abraham	3linne/	b	sv		
@@ -17580,7 +17580,7 @@ Brantings på Norrtullsgatan	Kræmer, Vera von	5ings/	b	sv
 Bränvin och salt	Vallance, J. H.	4win/	b	sv		
 Samlade berättelser	Braun, Wilhelm von	3unber/	b	sv		
 Samlade dikter	"	5dik/	b	sv		
-Målningar av Hasse Bredenberg	Bredenberg, Hasse	2edberg/	i	sv	1m	
+Målningar av Hasse Bredenberg	Bredenberg, Hasse	2edberg/	i	sv	1o	
 Bref från Stockholm under Riksdagen 1847-48	Palmær, Henrik Bernhard	3fsthlm/	b	sv		
 Efterlämnade skrifter om konst och annat	Bergh, Richard	4ter/	b	sv		
 Brefwäxling		4wxling/	b	sv	4	
@@ -17743,7 +17743,7 @@ Sverige och England 1655-aug. 1657, P. J. Coyets, Krister Bondes, Georg Fleetwoo
 Tajfun	Conrad, Joseph	2/	b	da		
 Carl von Linné: hans lefnad berättad för svenska folket	Kastman, Carl	1klinne/	b	sv		
 Blik paa det verdenshistoriske Værk Clara Raphael og den dervid fremkaldte Damelitteratur	Dreier, Frederik	1lararapha/	b	da		
-Målningar av Carl Larsson	Larsson, Carl	4sson/	i	sv	1m	
+Målningar av Carl Larsson	Larsson, Carl	4sson/	i	sv	1o	
 Clas Livijns dramatiska författarskap	Mortensen, Johan	3slivijn/	b	sv		
 Clas Ohlson & C:o, Insjön		4ohlson/	b	sv	4	
 John Claudius' äventyr: en rapsodi	Berger, Henning	3udius/	b	sv		
@@ -19663,7 +19663,7 @@ Slaverna och världskriget. Reseminnen och intryck från Karpaterna till Balkan 
 Slavia. Kulturbilder. Från Volga till Donau	"	6ia1/	b	sv		
 Joseph Smiths Levnetslöb	Jenson, Andrew	3mithlev/	b	da		
 Tsardömet vid skiljovägen. Nutidsskildringar från Ryssland	Jensen, Alfred	2tsar/	b	sv		
-Målningar av John Bauer	Bauer, John	1bauer/	i	sv	1m	
+Målningar av John Bauer	Bauer, John	1bauer/	i	sv	1o	
 Europas Litteraturhistorie i det 19de Aarhundrede: Grundlinier og Hovedværker	Bing, Just	2eurlit/	b	no		
 Uddrag af Biskop Jens Bircherods historisk-biografiske Dagbøger for Aarene 1658-1708	Molbech, Christian	2ircherod/	b	da		
 Johnny Blossom	Zwilgmeyer, Dikken	2lossom/	b	en		
@@ -20118,7 +20118,7 @@ Krönikespelet om Sandviken		7val/	b	sv
 Om behandlingen av den kroniska polyartriten	Hedenius, Israel	4poly/	b	sv		
 Kroppsvård och själavård	Giertz, Knut Harald	3pposj/	b	sv		
 Krotkaja: fortælling	Dostojevskij, Fjodor	3tkaja/	b	no		
-Målningar av Johan Krouthén	Krouthén, Johan	3uthen/	i	sv	1m	
+Målningar av Johan Krouthén	Krouthén, Johan	3uthen/	i	sv	1o	
 Den gyllene krukan	Hoffmann, E. T. A.	2ukan/	b	sv		
 Unionen. Sådan den skapades och sådan den blifvit	Kjellén, Rudolf	3nionen/	b	sv		
 Kryss och landkänning	Engström, Albert	2yss/	b	sv		
@@ -21690,38 +21690,39 @@ Om medlen att förhöja qwinliga skönheten. Handbok för damer.		1winskon/	b	sv
 Tankar på sextiofemårsdagen 13/11 1913	Ridderstad, Anton	0ra65arsdag/	b	sv		
 Københavns Raadhus: opført 1893-1905	Beckett, Francis	2adhus/	b	da		
 Raamattu		0/	b	fi		
-Uusi testamentti 1938: Johanneksen ensimmäinen kirje		0raamattu/#1jh	c	fi		1. Johanneksen kirje|1 John
-Uusi testamentti 1938: Paavalin ensimmäinen kirje korinttolaisille		;kr	c	fi		1. Korinttilaiskirje|1 Corinthians
-Uusi testamentti 1938: Pietarin ensimmäinen kirje		;pt	c	fi		1. Pietarin kirje|1 Peter
-Uusi testamentti 1938: Paavalin ensimmäinen kirje Timoteukselle		;tm	c	fi		1. Timoteuksen kirje|1 Timothy
-Uusi testamentti 1938: Paavalin ensimmäinen kirje tessalonikalaisille		<s	c	fi		1. Tessalonikalaiskirje|1 Thessalonians
-Uusi testamentti 1938: Johanneksen toinen kirje		:2jh	c	fi		2. Johanneksen kirje|2 John
-Uusi testamentti 1938: Paavalin toinen kirje korinttolaisille		;kr	c	fi		2. Korinttilaiskirje|2 Corinthians
-Uusi testamentti 1938: Pietarin toinen kirje		;pt	c	fi		2. Pietarin kirje|2 Peter
-Uusi testamentti 1938: Paavalin toinen kirje Timoteukselle		;tm	c	fi		2. Timoteuksen kirje|2 Timothy
-Uusi testamentti 1938: Paavalin toinen kirje tessalonikalaisille		<s	c	fi		2. Tessalonikalaiskirje|2 Thessalonians
-Uusi testamentti 1938: Johanneksen kolmas kirje		:3jh	c	fi		3. Johanneksen kirje|3 John
-Uusi testamentti 1938: Apostolien teot		:apt	c	fi		Acts
-Uusi testamentti 1938: Paavalin kirje efesolaisille		:ef	c	fi		Efesolaiskirje|Ephesians
-Uusi testamentti 1938: evankeliumit		;vankeliumit	c	fi		Gospels
-Uusi testamentti 1938: Paavalin kirje filippiläisille		:fl	c	fi		Filippiläiskirje|Philippians
-Uusi testamentti 1938: Paavalin kirje Filemonille		<m	c	fi		Kirje Filemonille|Philemon
-Uusi testamentti 1938: Paavalin kirje galatalaisille		:gl	c	fi		Galatalaiskirje|Galatians
-Uusi testamentti 1938: Kirje hebrealaisille		:hb	c	fi		Heprealaiskirje|Hebrews
-Uusi testamentti 1938: Johanneksen ilmestys		:ilm	c	fi		Ilmestyskirja|Revelation
-Uusi testamentti 1938: Juudaan kirje		:jd	c	fi		Juudaksen kirje|Jude
-Uusi testamentti 1938: Evankeliumi Johanneksen mukaan		;h	c	fi		Johanneksen evankeliumi|John
-Uusi testamentti 1938: Jaakobin kirje		;k	c	fi		James
-Uusi testamentti 1938: kirjeet		:kirjeet	c	fi		Epistles
-Uusi testamentti 1938: Paavalin kirje kolossalaisille		;l	c	fi		Kolossalaiskirje|Colossians
-Uusi testamentti 1938: Evankeliumi Luukkaan mukaan		:lk	c	fi		Luukkaan evankeliumi|Luke
-Uusi testamentti 1938: Evankeliumi Markuksen mukaan		:mk	c	fi		Markuksen evankeliumi|Mark
-Uusi testamentti 1938: Evankeliumi Matteuksen mukaan		;t	c	fi		Matteuksen evankeliumi|Matthew
-Uusi testamentti 1938: muut kirjeet (Heprealaiskirjeestä Juudaksen kirjeeseen)		;uut-kirjeet	c	fi		
-Uusi testamentti 1938: Paavalin kirjeet		:paavalin-kirjeet	c	fi		Pauline epistles
-Uusi testamentti 1938: Paavalin kirje roomalaisille		:rm	c	fi		Roomalaiskirje|Romans
-Uusi testamentti 1938: Paavalin kirje Tiitukselle		:tt	c	fi		Kirje Titukselle|Titus
-Uusi testamentti 1938		:ut	c	fi		Raamattu: Uusi testamentti|New Testament
+Uusi testamentti 1938: Johanneksen ensimmäinen kirje		0raamattu/#1jh	c	fi	y,z	1. Johanneksen kirje|1 John
+Uusi testamentti 1938: Paavalin ensimmäinen kirje korinttolaisille		;kr	c	fi	y,z	1. Korinttilaiskirje|1 Corinthians
+Uusi testamentti 1938: Pietarin ensimmäinen kirje		;pt	c	fi	y,z	1. Pietarin kirje|1 Peter
+Uusi testamentti 1938: Paavalin ensimmäinen kirje Timoteukselle		;tm	c	fi	y,z	1. Timoteuksen kirje|1 Timothy
+Uusi testamentti 1938: Paavalin ensimmäinen kirje tessalonikalaisille		<s	c	fi	y,z	1. Tessalonikalaiskirje|1 Thessalonians
+Uusi testamentti 1938: Johanneksen toinen kirje		:2jh	c	fi	y,z	2. Johanneksen kirje|2 John
+Uusi testamentti 1938: Paavalin toinen kirje korinttolaisille		;kr	c	fi	y,z	2. Korinttilaiskirje|2 Corinthians
+Uusi testamentti 1938: Pietarin toinen kirje		;pt	c	fi	y,z	2. Pietarin kirje|2 Peter
+Uusi testamentti 1938: Paavalin toinen kirje Timoteukselle		;tm	c	fi	y,z	2. Timoteuksen kirje|2 Timothy
+Uusi testamentti 1938: Paavalin toinen kirje tessalonikalaisille		<s	c	fi	y,z	2. Tessalonikalaiskirje|2 Thessalonians
+Uusi testamentti 1938: Johanneksen kolmas kirje		:3jh	c	fi	y,z	3. Johanneksen kirje|3 John
+Uusi testamentti 1938: Apostolien teot		:apt	c	fi	y,z,1u	Acts
+Uusi testamentti 1938: Paavalin kirje efesolaisille		:ef	c	fi	y,z	Efesolaiskirje|Ephesians
+Uusi testamentti 1938: evankeliumit		;vankeliumit	c	fi	y,z	Gospels
+Uusi testamentti 1938: Paavalin kirje filippiläisille		:fl	c	fi	y,z	Filippiläiskirje|Philippians
+Uusi testamentti 1938: Paavalin kirje Filemonille		<m	c	fi	y,z	Kirje Filemonille|Philemon
+Uusi testamentti 1938: Paavalin kirje galatalaisille		:gl	c	fi	y,z	Galatalaiskirje|Galatians
+Uusi testamentti 1938: Kirje hebrealaisille		:hb	c	fi	y,z	Heprealaiskirje|Hebrews
+Uusi testamentti 1938: Johanneksen ilmestys		:ilm	c	fi	y,z	Ilmestyskirja|Revelation
+Uusi testamentti 1938: Juudaan kirje		:jd	c	fi	y,z	Juudaksen kirje|Jude
+Uusi testamentti 1938: Evankeliumi Johanneksen mukaan		;h	c	fi	y,z	Johanneksen evankeliumi|John
+Uusi testamentti 1938: Jaakobin kirje		;k	c	fi	y,z	James
+Uusi testamentti 1938: Paavalin kiistattomat kirjeet		:kiistattomat-kirjeet	c	fi	y,z	Undisputed Pauline epistles
+Uusi testamentti 1938: kirjeet		<rjeet	c	fi	y,z	Epistles
+Uusi testamentti 1938: Paavalin kirje kolossalaisille		;l	c	fi	y,z	Kolossalaiskirje|Colossians
+Uusi testamentti 1938: Evankeliumi Luukkaan mukaan		:lk	c	fi	y,z,1u	Luukkaan evankeliumi|Luke
+Uusi testamentti 1938: Evankeliumi Markuksen mukaan		:mk	c	fi	y,z	Markuksen evankeliumi|Mark
+Uusi testamentti 1938: Evankeliumi Matteuksen mukaan		;t	c	fi	y,z	Matteuksen evankeliumi|Matthew
+Uusi testamentti 1938: muut kirjeet (Heprealaiskirjeestä Juudaksen kirjeeseen)		;uut-kirjeet	c	fi	y,z	
+Uusi testamentti 1938: Paavalin kirjeet		:paavalin-kirjeet	c	fi	y,z	Pauline epistles
+Uusi testamentti 1938: Paavalin kirje roomalaisille		:rm	c	fi	y,z	Roomalaiskirje|Romans
+Uusi testamentti 1938: Paavalin kirje Tiitukselle		:tt	c	fi	y,z	Kirje Titukselle|Titus
+Uusi testamentti 1938		:ut	c	fi	y,z	Raamattu: Uusi testamentti|New Testament
 Täielik eesti raamatuturu kataloog		4kat/	b	et		
 Bakom fasaden. Femton små komedier	Ruhe, Algot	2bakom/	b	sv		
 Rabulisterna. Galla-Spektakel i Två Akter	Blanche, August	3ulister/	b	sv		
