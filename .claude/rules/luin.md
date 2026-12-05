@@ -295,6 +295,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   lainauksia (`lainausAlue`, käyttäjän päätös: proosa on esipuheen leipätekstiä, säkeet sen esimerkkejä), ja Alkulauseen `fw type=sub` on lainatun
   laulun otsikko, ei juokseva otsikko. md.js pudottaa otsikon lopun
   `[^x]`:n välilyönnin jälkeen, joten otsikon merkki liitetään ilman välilyöntiä. Testi `--sarja kal`.
+  **Laajuus ikkunassa** (käyttäjän päätös): runon sivulla *tämä runo*, kaikkialla *koko Kalevala* ja juonikaaret `AK_KAARET`
+  (Lemminkäinen 11–15 ja 26–30, Kullervo 31–36; rajat Avoimen Kalevalan kommentaareista). Vain selvärajaiset monen runon kaaret:
+  limittyviä (Sammon taonta ja ryöstö, kosinnat) ja yhden runon kaaria (Marjatta) ei tarjota. Valinnat kulkevat `__lukimeenPs`issä
+  kuten Raamatussa (`ps.kirjat` tyhjä: ei kirjanappeja); kaaren voi antaa myös runoluettelon osoitteen #-osana
+  (`runot.html#kullervo`), ja lähde on runoluettelo #-osineen. Ilman valintoja leike on tavulleen ennallaan; testi `kalevala-laajuus-testi.js`.
   Runojen kommentaarit (`div type=commentary`: folkloristiikka, kulttuurihistoria, kirjallisuus; satojen sanojen esseitä) ovat
   tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
   laji ja md.js:n ristiviittaus `[otsikko][]`, joka osuu ensimmäiseen samannimiseen otsikkoon: pidä otsikot yksilöllisinä (tarkenteet).

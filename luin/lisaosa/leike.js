@@ -15273,6 +15273,12 @@
      blockquoteen, ja niiden fw type=sub on lainatun laulun otsikko (1. Kreivin sylissä istunut.), muuten osan otsikko (Pränttivirheitä.). */
   const AK_NIMI = 'Avoin Kalevala';
   const AK_RUNOT = 50;
+  // Ikkunan laajuusvalinnat (käyttäjän päätös): koko Kalevala ja selvärajaiset juonikaaret Avoimen Kalevalan kommentaarien mukaan
+  // (ensimmäinen ja toinen Lemminkäis-jakso, runot 11–15 ja 26–30; Kullervo 31–36). Muut kaaret limittyvät (Sammon taonta
+  // ja ryöstö, kosinnat) tai ovat yksi runo (Marjatta 50), eikä niitä tarjota. [avain (#-osa), nimi ikkunassa, leikkeen otsikko, runot]
+  const AK_KAARET = [['koko', 'koko Kalevala', 'Kalevala', Array.from({ length: AK_RUNOT }, (_, i) => i + 1)],
+    ['lemminkainen', 'Lemminkäinen (runot 11–15 ja 26–30)', 'Kalevala: Lemminkäinen', [11, 12, 13, 14, 15, 26, 27, 28, 29, 30]],
+    ['kullervo', 'Kullervo (runot 31–36)', 'Kalevala: Kullervo', [31, 32, 33, 34, 35, 36]]];
   // Lähdeosion osasto kansiosta (sivun oma murupolku on ohjesivun polku).
   const AK_OSASTO = { runot: 'Runot', esipuheet: 'Esipuheet', artikkelit: 'Artikkelit', liitteet: 'Liitteet', nimiolehdet: 'Nimiölehdet' };
   const AK_MERKKI = /^\s*(?:[*←→↑↓+]|\d{1,3}[a-z]?)\s*$/;
@@ -15894,11 +15900,26 @@
     // Alaviitteiden lajit vain Kalevalassa (Kantelettaressa on vain Lönnrotin alaviitteet).
     const L = sov === 'kalevala' ? lajit('kalevala', AK_LAJIT) : null;
     const pd = document.querySelector('pb-document[path]');
-    if (sov === 'kalevala' && /\/runot\.html$/.test(location.pathname)) {
-      // Koko Kalevala runoluettelosta (ilman Kaukosen säeviitteitä).
-      const polut = [...new Set([...document.querySelectorAll('a[href*="/runot/runo_"]')].map(a => (/\/(runot\/runo_\d+\.xml)$/.exec(a.pathname) || [])[1]).filter(Boolean))]
-        .slice(0, AK_RUNOT);
-      if (polut.length < 2) return null;
+    const polku = pd ? pd.getAttribute('path') : (new RegExp('^' + juuri.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '/(.+\\.xml)$').exec(decodeURIComponent(location.pathname)) || [])[1];
+    // Laajuus (Kalevala): ikkunan valinnoista (PS_VALINNAT: luku = tämä runo, kirjat = runojen numerot) tai #-osasta (kaaren avain),
+    // muuten runoluettelosta koko Kalevala ja runon sivulta runo.
+    const luettelo = sov === 'kalevala' && /\/runot\.html$/.test(location.pathname);
+    const runoNyt = sov === 'kalevala' && +((/^runot\/runo_(\d+)\.xml$/.exec(polku || '') || [])[1] || 0);
+    const V = sov === 'kalevala' ? PS_VALINNAT || {} : {};
+    const kaariRisu = AK_KAARET.find(k => k[0] !== 'koko' && '#' + k[0] === location.hash.toLowerCase());
+    const valitut = V.luku && runoNyt ? null : Array.isArray(V.kirjat) && V.kirjat.length ? V.kirjat.map(Number).filter(n => n >= 1 && n <= AK_RUNOT).sort((a, b) => a - b)
+      : kaariRisu && (luettelo || runoNyt) ? kaariRisu[3] : null;
+    const akPs = (v, luku) => ({ kirjat: [], valitut: v.map(String), luku: !!luku, erikseen: false, kieli: '', kaannos: false, kielet: 'alku',
+      ryhmat: [...(runoNyt ? [{ avain: 'luku', nimi: 'tämä runo (' + runoNyt + ')', kirjat: [] }] : []),
+        ...AK_KAARET.map(k => ({ avain: k[0], nimi: k[1], kirjat: k[3].map(String) }))] });
+    if (sov === 'kalevala' && (luettelo && !V.luku || valitut && valitut.length)) {
+      // Koko Kalevala runoluettelosta (ilman Kaukosen säeviitteitä) tai valitut runot.
+      const polut = valitut && valitut.length ? valitut.map(n => 'runot/runo_' + String(n).padStart(2, '0') + '.xml')
+        : [...new Set([...document.querySelectorAll('a[href*="/runot/runo_"]')].map(a => (/\/(runot\/runo_\d+\.xml)$/.exec(a.pathname) || [])[1]).filter(Boolean))]
+          .slice(0, AK_RUNOT);
+      const nrot = polut.map(p => +/(\d+)\.xml$/.exec(p)[1]);
+      const kaari = AK_KAARET.find(k => k[3].length === nrot.length && k[3].every(n => nrot.includes(n)));
+      if (polut.length < (kaari ? 1 : 2)) return null;
       const el = document.createElement('div'), komm = akKomm();
       let vastuu = [], kohtia = 0;
       for (const p of polut) {
@@ -15909,11 +15930,16 @@
       }
       el.append(...akKommentaarit(komm, true));
       if (kkSanoja(el) < 100) return null;
-      return { html: irrota([el]).innerHTML, otsikko: 'Kalevala', tekija: 'Elias Lönnrot', tyyppi: 'kaunokirjallinen', julkaistu: '1849',
+      const koko = !kaari || kaari[0] === 'koko';
+      // Lähde toistaa rajauksen: koko Kalevala on runoluettelo, kaari sen #-osa.
+      const luetteloOsoite = luettelo ? osoite : location.origin + juuri + '/runot.html';
+      return { html: irrota([el]).innerHTML, otsikko: kaari ? kaari[2] : 'Kalevala: runot ' + nrot.join(', '), tekija: 'Elias Lönnrot', tyyppi: 'kaunokirjallinen',
+        julkaistu: '1849', ...(koko ? {} : { teos: 'Kalevala' }),
         toimittaja: kkLuettelo([...new Set(vastuu)]), sivusto: AK_NIMI, kustantaja: 'Suomalaisen Kirjallisuuden Seura', paikka: 'Helsinki',
-        kohdat: kohtia ? 'yläindeksit' : '', lahde: osoite, polku: 'Runot', maar, lajit: L.tulos(), naytto: AK_NIMI + ' (koko Kalevala, ' + polut.length + ' runoa)' };
+        kohdat: kohtia ? 'yläindeksit' : '', lahde: luetteloOsoite + (koko ? '' : '#' + (kaari ? kaari[0] : nrot.join(','))), polku: 'Runot', maar,
+        lajit: L.tulos(), ps: akPs(nrot.map(String), false),
+        naytto: AK_NIMI + ' (' + (koko ? 'koko Kalevala' : kaari ? kaari[2].replace(/^Kalevala: /, '') : 'valitut runot') + ', ' + polut.length + ' runoa)' };
     }
-    const polku = pd ? pd.getAttribute('path') : (new RegExp('^' + juuri.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '/(.+\\.xml)$').exec(decodeURIComponent(location.pathname)) || [])[1];
     if (!polku) return null;
     // Kommentaarit lukuun vain runoissa: esipuheen numeroidut kommentaarit (1., 2.) ovat proosan loppuviitteitä.
     const X = await psXml(api(polku)), komm = /^runot\//.test(polku) ? akKomm() : null;
@@ -15927,7 +15953,8 @@
       tekija: kkLuettelo(R.tekijat), tyyppi: R.artikkeli ? 'tieteellinen' : 'kaunokirjallinen', teos,
       julkaistu: runo ? '1849' : R.painovuosi, toimittaja: runo ? kkLuettelo(R.vastuu) : '', sivusto: nimi,
       kustantaja: R.kustantaja || 'Suomalaisen Kirjallisuuden Seura', paikka: R.paikka || 'Helsinki', kohdat: R.kohtia ? 'yläindeksit' : '',
-      lahde: osoite, polku: AK_OSASTO[polku.split('/')[0]] || '', eiPolkua: true, oikeus: R.oikeus, maar, lajit: L && L.tulos(), naytto: nimi };
+      lahde: osoite, polku: AK_OSASTO[polku.split('/')[0]] || '', eiPolkua: true, oikeus: R.oikeus, maar, lajit: L && L.tulos(), naytto: nimi,
+      ...(runoNyt ? { ps: akPs([], true) } : {}) };
   }
 
   /* Suomen Kansan Vanhat Runot (SKVR; SKS, aineistot.finlit.fi/exist/apps/skvr, CC BY 4.0): TEI Publisher kuten Avoin
