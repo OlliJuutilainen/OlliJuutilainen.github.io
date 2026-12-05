@@ -6545,6 +6545,299 @@
       maar, naytto: 'The Jung Page' };
   }
 
+  // Tekijän esittely kappaleeksi nimi lihavoituna (Noba, In-Mind): alussa oleva nimi (Jerry M. Burger is …, Dr. Martin Daumiller
+  // works …) lihavoidaan paikallaan, muuten nimi eteen.
+  function esittelyKappale(nimi, solmut) {
+    const p = document.createElement('p');
+    p.append(...solmut);
+    p.normalize();
+    const t = p.firstChild && p.firstChild.nodeType === 3 ? p.firstChild : null;
+    if (t) t.nodeValue = t.nodeValue.replace(/^\s+/, '');
+    if (!rivi(p.textContent)) return null;
+    if (!nimi) return p;
+    const b = document.createElement('strong');
+    b.textContent = nimi;
+    const i = t ? t.nodeValue.indexOf(nimi) : -1;
+    if (i >= 0 && i < 20) { const loppu = t.splitText(i); loppu.nodeValue = loppu.nodeValue.slice(nimi.length); loppu.before(b); }
+    else p.prepend(b, '. ');
+    return p;
+  }
+
+  /* Noba Project (nobaproject.com; Diener Education Fund): psykologian avoimen oppikirjasarjan moduulit (CC BY-NC-SA 4.0), Rails-sivu,
+     jonka palvelin renderöi (article.noba-chapter). Yleinen leikkaus sai otsikot, tekijän ja lisenssin, mutta tekijä–vuosi-viittaukset
+     olivat #reference-linkkejä APA-pilkkuineen, kirjallisuus luettelona (p.bib 0), sanasto termin ja selityksen erillisinä kappaleina,
+     Outside Resources ilman linkkejä ja videoita, Authors-osio tyhjä, tekijän nimen paikalla irrallinen By ja kuvatekstien perässä
+     kuvien tekijätiedot. Sovite kokoaa artikkelin osiot järjestyksessä: tiivistelmä (p.lead) ensimmäiseksi kappaleeksi, Learning
+     Objectives, sisältö (section.content: h1 luvuiksi, h2 ja h3 alemmiksi), Outside Resources (kuvaus ja rivinvaihdon jälkeen linkki,
+     upotetusta videosta katseluosoite), Discussion Questions, Vocabulary (**Termi**: selitys), References kappaleina ja Authors (nimi
+     lihavoituna esittelyssä). Tekstin sanastolinkit (#vocabulary-…) termin alaviitteiksi sanaston selityksin kuten Pressbooksin
+     ponnahdukset (linkin ja sanaston tunniste voivat erota välimerkeiltään); viittauslinkit (#reference-…) tekstiksi ja APA-pilkku pois
+     (oeApa), jotta md.js linkittää ne kirjallisuuteen. Lähteen kenoviivalla suojatut heittomerkit (Maher\'s) tavallisiksi. Pois:
+     jakopalkki, otsakkeen laitosrivi (laitos on tekijän esittelyssä), tunnisteet, lisenssiosio (oikeudet() lukee sen etukenttään),
+     viittausohje ja kuvien tekijätiedot ([Image: …, CC BY 2.0, https://goo.gl/…]). Viittausohjeen vuosi on kuluva vuosi eikä julkaisuvuosi, joten julkaistu jää tyhjäksi; ohjeesta kokoomateos,
+     toimittajat, paikka ja kustantaja. Murupolku on pelkkä Browse Content (ei polkua). Ei mainoksia eikä lahjoituspyyntöä (vain Google
+     Analytics; säätiö kiittää tukijaansa About-sivulla), joten ei RAHOITUSta. */
+  const NOBA_NIMI = 'Noba Project';
+  // Upotetun videon katseluosoite (YouTube, Vimeo), muuten upotuksen osoite.
+  function nobaKatselu(u) {
+    let m = /^(?:https?:)?\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/i.exec(u);
+    if (m) return 'https://www.youtube.com/watch?v=' + m[1];
+    m = /^(?:https?:)?\/\/player\.vimeo\.com\/video\/(\d+)/i.exec(u);
+    if (m) return 'https://vimeo.com/' + m[1];
+    try { return new URL(u, osoite).href; } catch (e) { return u; }
+  }
+  // Kuvatekstin lopun tekijätieto hakasulkeissa pois; sulkeva hakasulku voi olla linkin tekstissä (https://goo.gl/Toc0ZF]).
+  function nobaKuvaTekija(fc) {
+    const t = fc.textContent, i = t.lastIndexOf('[');
+    if (i < 0 || !/\]\s*$/.test(t) || !/\b(image|photo|cc0?|cc by|public domain)\b|https?:\/\//i.test(t.slice(i))) return;
+    const w = document.createTreeWalker(fc, NodeFilter.SHOW_TEXT);
+    let n, alku = 0;
+    while ((n = w.nextNode()) && alku + n.nodeValue.length <= i) alku += n.nodeValue.length;
+    if (!n) return;
+    const r = document.createRange();
+    r.setStart(n, i - alku); r.setEnd(fc, fc.childNodes.length); r.deleteContents();
+  }
+  function noba() {
+    if (!/(^|\.)nobaproject\.com$/i.test(location.hostname)) return null;
+    const art = document.querySelector('article.noba-chapter');
+    if (!art || !art.querySelector('section.content')) return null;
+    const el = document.createElement('div'), maar = [];
+    const vrt = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const dd = dt => dt.nextElementSibling && dt.nextElementSibling.tagName === 'DD' ? dt.nextElementSibling : null;
+    // Sanasto: tunniste ilman välimerkkejä → nimi ja selitys (#vocabulary-moodcongruent-memory ↔ vocabulary-mood-congruent-memory).
+    const sanasto = new Map();
+    art.querySelectorAll('dl.noba-chapter-vocabulary > dt[id]').forEach(dt => {
+      if (rivi(dt.textContent) && dd(dt)) sanasto.set(vrt(dt.id.replace(/^vocabulary-/, '')), { nimi: rivi(dt.textContent), selitys: dd(dt) });
+    });
+    const tunnukset = new Map();
+    const kasittele = k => {
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) if (/\\['"]/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/\\(['"])/g, '$1');
+      k.querySelectorAll('a[href^="#vocabulary-"]').forEach(a => {
+        const s = sanasto.get(vrt(a.getAttribute('href').slice(12)));
+        if (!s || a.closest(OTSIKOT)) { a.replaceWith(...a.childNodes); return; }
+        if (!tunnukset.has(s)) {
+          tunnukset.set(s, 'nb' + (tunnukset.size + 1));
+          maar.push(maaritelma(tunnukset.get(s), '*' + s.nimi + ':* ' + muunna(s.selitys.innerHTML, 'inlined').trim()));
+        }
+        a.replaceWith(...a.childNodes, merkki(tunnukset.get(s)));
+      });
+      k.querySelectorAll('a[href^="#"]').forEach(a => a.replaceWith(...a.childNodes));
+      k.querySelectorAll('script, style, noscript, button, form, nav').forEach(x => x.remove());
+      k.normalize();
+      oeApa(k);
+    };
+    for (const s of art.children) {
+      if (s.tagName !== 'SECTION' || s.id === 'tags') continue;
+      const h = s.querySelector(':scope > h2[id]'), id = h ? h.id : '';
+      if (id === 'license' || id === 'apa') continue;
+      const k = s.cloneNode(true);
+      if (s.classList.contains('content')) {
+        k.querySelectorAll(OTSIKOT).forEach(x => { if (!rivi(x.textContent)) x.remove(); });
+        kkSiirra(k, 1);
+        k.querySelectorAll('figcaption').forEach(nobaKuvaTekija);
+        k.querySelectorAll('figure br').forEach(b => { if (!b.closest('figcaption')) b.remove(); });
+        // Lainauksen alun ja lopun rivinvaihdot (<blockquote><br>“Do you think we should?”<br>…).
+        k.querySelectorAll('blockquote').forEach(q => {
+          const tyhja = x => x && (x.nodeName === 'BR' || x.nodeType === 3 && !rivi(x.nodeValue));
+          while (tyhja(q.firstChild)) q.firstChild.remove();
+          while (tyhja(q.lastChild)) q.lastChild.remove();
+        });
+      } else if (id === 'outside-resources') {
+        k.querySelectorAll('dl').forEach(dl => dl.replaceWith(...[...dl.querySelectorAll(':scope > dt')].map(dt => {
+          const p = document.createElement('p'), d = dd(dt);
+          p.append(...dt.childNodes);
+          if (d) {
+            d.querySelectorAll('iframe[src]').forEach(f => {
+              const a = document.createElement('a'); a.href = a.textContent = nobaKatselu(f.getAttribute('src')); f.replaceWith(a);
+            });
+            d.querySelectorAll('div').forEach(x => x.replaceWith(...x.childNodes));
+            if (rivi(d.textContent)) p.append(document.createElement('br'), ...d.childNodes);
+          }
+          return p;
+        }).filter(p => rivi(p.textContent))));
+      } else if (id === 'vocabulary') {
+        k.querySelectorAll('dl').forEach(dl => dl.replaceWith(...[...dl.querySelectorAll(':scope > dt')].map(dt => {
+          const p = document.createElement('p'), b = document.createElement('strong'), d = dd(dt);
+          b.textContent = rivi(dt.textContent); p.append(b);
+          if (d) p.append(': ', ...d.childNodes);
+          return p;
+        }).filter(p => rivi(p.textContent))));
+      } else if (id === 'references') {
+        // Kirjallisuus kappaleiksi (p.bib syntyy vain kappaleista).
+        k.querySelectorAll('ul, ol').forEach(l => l.replaceWith(...[...l.children].filter(li => li.tagName === 'LI' && rivi(li.textContent)).map(li => {
+          const p = document.createElement('p'); p.append(...li.childNodes); return p;
+        })));
+      } else if (id === 'authors') {
+        k.querySelectorAll('ul.media-list').forEach(l => l.replaceWith(...[...l.querySelectorAll('li.media')].map(li => {
+          const n = li.querySelector('.media-heading'), nimi = rivi(n && n.textContent), runko = li.querySelector('.media-body');
+          if (n) n.remove();
+          return runko ? esittelyKappale(nimi, [...runko.childNodes]) : null;
+        }).filter(Boolean)));
+      }
+      kasittele(k);
+      el.append(...k.childNodes);
+    }
+    el.querySelectorAll('img').forEach(x => { if (!x.closest('figure')) x.remove(); });
+    if (kkSanoja(el) < 100) return null;
+    const otsake = art.querySelector('header#abstract');
+    const tekijat = otsake ? [...otsake.querySelectorAll('a[rel~="author"]')].map(a => rivi(a.textContent)).filter(Boolean) : [];
+    const otsikko = rivi((otsake && otsake.querySelector('h1') || {}).textContent) || rivi(document.title).replace(/\s*\|\s*Noba\s*$/i, '');
+    // Viittausohjeesta kokoomateos: … In R. Biswas-Diener & E. Diener (Eds), <i>Noba textbook series: Psychology.</i> Champaign, IL:
+    // DEF publishers. Retrieved from …
+    const apa = art.querySelector('h2#apa'), ohje = apa && apa.parentElement, teosEl = ohje && ohje.querySelector('i, em');
+    let teos = '', toimittaja = '', paikka = '', kustantaja = '';
+    if (teosEl) {
+      teos = rivi(teosEl.textContent).replace(/\.$/, '');
+      const t = /\bIn\s+(.+?)\s+\(Eds?\.?\)/.exec(rivi(ohje.textContent));
+      if (t) toimittaja = t[1];
+      let perä = '';
+      for (let x = teosEl.nextSibling; x; x = x.nextSibling) perä += x.textContent;
+      const m = /^\s*\.?\s*([^:.]+?):\s*([^.]+?)\.\s*Retrieved\b/.exec(perä);
+      if (m) { paikka = rivi(m[1]); kustantaja = rivi(m[2]); }
+    }
+    return { html: irrota([el]).innerHTML, otsikko, tekija: kkLuettelo(tekijat), teos, toimittaja, paikka, kustantaja, sivusto: NOBA_NIMI,
+      yllapitaja: 'Diener Education Fund', eiPolkua: true, lahde: osoite, maar, naytto: NOBA_NIMI };
+  }
+
+  /* In-Mind Magazine (in-mind.org ja kieliversiot de., fr., it. ja nl.; Stichting In-Mind Foundation, Alankomaat): tutkijoiden
+     yleistajuiset sosiaalipsykologian artikkelit, blogikirjoitukset ja kirja-arviot, Drupal 11. Yleinen leikkaus sai tekstin, mutta
+     tekijät ja toimittajat tulivat luetteloina (written by, edited by), päiväys ja numero puuttuivat, kirjallisuus oli otsikoton (p.bib 0),
+     sanaston ponnahdukset linkkeinä ja kuvien tekijätiedot tekstissä. Sovite: ingressi (.node__lead) ensimmäiseksi kappaleeksi, runko
+     .field--name-body (kansikuva pois; uusissa artikkeleissa väliotsikko on kappaleen alun lihavointi ennen rivinvaihtoa: omaksi
+     otsikokseen kuten EJP:ssä), sanaston ponnahdukset (a.glossify-tooltip-link[data-tooltip]) termin alaviitteiksi kuten Pressbooksissa,
+     kieliversion huomautus (field-further-information) tekstin loppuun, sitten artikkelin oma sanasto (field-glossary), kirjallisuus
+     (field-references, kappaleet rivinvaihdoista; lopun nimiö ilman kohtia pois) ja tekijöiden esittelyt sivupalkista, kukin sivun omalla
+     nimiöllä (References, Quellen, Article Author(s) …). Hollannin Literatuur ei ole md.js:n kirjallisuusotsikoissa. Tekstin viittauksista
+     APA-pilkku pois (oeApa). Pois: jakonapit, toimittajat, kuvien tekijätiedot (field-picture-credits), viittausohje (tiedot etukentässä)
+     ja avainsanat. Etukenttään tekijät (written by; varalla citation_author), artikkelille teos ja vuosikerta:numero (citation_journal_title,
+     citation_volume, citation_issue) ilman sivustoa kuten EJP:ssä (viite toistaisi lehden nimen), blogikirjoitukselle sivusto ja päivä
+     (citation_publication_date 2026/4/4), ylläpitäjä ja oikeudet: tekstit ovat CC BY-SA 4.0 (Imprint, saksaksi Impressum; muiden
+     kieliversioiden ehdot todentamatta). Ei mainoksia eikä lahjoituspyyntöä (Imprintin mukaan säätiön tulot ovat lahjoituksia, mutta
+     sivustolla ei ole lahjoitusnappia eikä -osoitetta), joten ei RAHOITUSta. */
+  function inMind() {
+    if (!/(^|\.)in-mind\.org$/i.test(location.hostname)) return null;
+    const art = document.querySelector('article.node--view-mode-full');
+    const runko = art && art.querySelector('.field--name-body');
+    if (!runko) return null;
+    const meta = n => [...document.querySelectorAll('meta[name="' + n + '"]')].map(m => rivi(m.content)).filter(Boolean);
+    const el = document.createElement('div'), maar = [];
+    const lead = art.querySelector('.node__lead');
+    if (lead) el.append(...lead.cloneNode(true).childNodes);
+    const k = runko.cloneNode(true);
+    k.querySelectorAll('script, style, noscript, iframe, button').forEach(x => x.remove());
+    k.querySelectorAll('img').forEach(x => { if (!x.closest('figure')) x.remove(); });
+    k.querySelectorAll('b, strong, em, i').forEach(x => { if (!rivi(x.textContent) && !x.querySelector('img')) x.replaceWith(...x.childNodes); });
+    k.querySelectorAll('p').forEach(p => { if (!rivi(p.textContent) && !p.querySelector('img')) p.remove(); });
+    // Wordista liitetyssä tekstissä kappaleraja on rivinvaihto (<p>…<br>…</p>): proosassa erilliset kappaleet, muuten md.js latoisi
+    // kappaleen riveinä.
+    k.querySelectorAll('p').forEach(p => {
+      if (p.closest('li, blockquote, figure') || !p.querySelector(':scope > br')) return;
+      const osat = [[]], teksti = o => rivi(o.map(y => y.textContent).join(''));
+      for (const x of [...p.childNodes]) if (x.nodeName === 'BR') osat.push([]); else osat[osat.length - 1].push(x);
+      if (!osat.some(o => teksti(o).length >= 150)) return;
+      osat.filter(o => teksti(o)).forEach(o => { const u = document.createElement('p'); u.append(...o); p.before(u); });
+      p.remove();
+    });
+    // Lihavoitu tai numeroalkuinen kursivoitu väliotsikko kappaleen alussa ennen rivinvaihtoa omaksi kappaleekseen (kuten EJP:
+    // <strong>Otsikko</strong><br><em>1. Alaotsikko</em>, <em>2. Alaotsikko</em><br>Teksti …).
+    const LIHAVA = /^(B|STRONG)$/, KURSIIVI = /^(EM|I)$/, NUMERO = /^\d+[.)]\s/;
+    k.querySelectorAll('p').forEach(p => {
+      const alku = [];
+      let x = p.firstChild, laji = null;
+      for (; x && x.nodeName !== 'BR'; x = x.nextSibling) {
+        if (x.nodeType === 3 && !rivi(x.nodeValue)) { alku.push(x); continue; }
+        laji = laji || (LIHAVA.test(x.nodeName) ? LIHAVA : KURSIIVI.test(x.nodeName) ? KURSIIVI : null);
+        if (!laji || !laji.test(x.nodeName)) return;
+        alku.push(x);
+      }
+      const t = rivi(alku.map(y => y.textContent).join(''));
+      if (!x || !t || laji === KURSIIVI && !NUMERO.test(t)) return;
+      for (; x && (x.nodeName === 'BR' || x.nodeType === 3 && !rivi(x.nodeValue)); x = x.nextSibling) alku.push(x);
+      if (!x) return;
+      const ots = document.createElement('p');
+      alku.forEach(y => y.nodeName === 'BR' ? y.remove() : ots.appendChild(y));
+      p.before(ots);
+    });
+    // Kokonaan lihavoitu lyhyt kappale on väliotsikko ja numeroalkuinen kursivoitu sen alaotsikko; sivun omien h2-otsikoiden
+    // rinnalla taso alempana.
+    const ylin = k.querySelector('h2') ? 3 : 2;
+    const koko = (p, sel) => rivi([...p.querySelectorAll(sel)].filter(b => !b.parentElement.closest(sel)).map(b => b.textContent).join('')).replace(/\s/g, '');
+    k.querySelectorAll('p').forEach(p => {
+      const t = rivi(p.textContent);
+      if (!t || t.length > 150 || /:$/.test(t) || p.querySelector('img') || p.closest('li, blockquote, figure')) return;
+      const taso = koko(p, 'strong, b') === t.replace(/\s/g, '') ? ylin : NUMERO.test(t) && koko(p, 'em, i') === t.replace(/\s/g, '') ? ylin + 1 : 0;
+      if (!taso) return;
+      const h = document.createElement('h' + taso); h.textContent = t; p.replaceWith(h);
+    });
+    kkTasoita(k);
+    // Sanaston ponnahdus termin alaviitteeksi; sama sanastosivu samaan alaviitteeseen. Otsikossa pelkkä termi.
+    const tunnukset = new Map();
+    k.querySelectorAll('a.glossify-tooltip-link').forEach(a => {
+      const t = rivi(a.getAttribute('data-tooltip'));
+      if (!t || a.closest(OTSIKOT)) { a.replaceWith(...a.childNodes); return; }
+      const avain = a.getAttribute('href') || t;
+      if (!tunnukset.has(avain)) {
+        tunnukset.set(avain, 'im' + (tunnukset.size + 1));
+        const s = document.createElement('span'); s.textContent = t;
+        maar.push(maaritelma(tunnukset.get(avain), '*' + rivi(a.textContent) + ':* ' + muunna(s.innerHTML, 'inlined').trim()));
+      }
+      a.replaceWith(...a.childNodes, merkki(tunnukset.get(avain)));
+    });
+    // Sivun sisäiset viittauslinkit (<a href="#Mur">Murray and colleagues</a>) tekstiksi.
+    k.querySelectorAll('a[href^="#"]').forEach(a => a.replaceWith(...a.childNodes));
+    k.normalize();
+    oeApa(k);
+    el.append(...k.childNodes);
+    const kentta = n => art.querySelector('.field--name-field-' + n);
+    const nimio = (f, vara) => rivi((f && f.querySelector('.field__label') || {}).textContent) || vara;
+    const lisatieto = kentta('further-information');
+    if (lisatieto) lisatieto.querySelectorAll('p').forEach(p => { if (rivi(p.textContent)) el.appendChild(p.cloneNode(true)); });
+    const osio = (otsikko, kpl) => {
+      if (!kpl.length) return;
+      const h = document.createElement('h2'); h.textContent = otsikko; el.append(h, ...kpl);
+    };
+    const sanasto = kentta('glossary');
+    if (sanasto) osio(nimio(sanasto, 'Glossary'), [...sanasto.querySelectorAll('.field__item p')].filter(p => rivi(p.textContent)).map(p => p.cloneNode(true)));
+    // Kirjallisuus: kohdat kappaleina tai rivinvaihdoin samassa kappaleessa. Lyhyt numeroton nimiö (Figures) jää väliotsikoksi, jos
+    // sen jälkeen on kohtia, muuten pois.
+    const lahteet = kentta('references');
+    if (lahteet) {
+      const kpl = [];
+      lahteet.querySelectorAll('.field__item p').forEach(p => {
+        let nyk = document.createElement('p');
+        for (const x of [...p.cloneNode(true).childNodes]) {
+          if (x.nodeName === 'BR') { if (rivi(nyk.textContent)) kpl.push(nyk); nyk = document.createElement('p'); }
+          else nyk.appendChild(x);
+        }
+        if (rivi(nyk.textContent)) kpl.push(nyk);
+      });
+      kpl.forEach(p => { const a = p.firstChild; if (a && a.nodeType === 3) a.nodeValue = a.nodeValue.replace(/^\s+/, ''); });
+      const nimioksi = p => !/\d/.test(p.textContent) && rivi(p.textContent).split(' ').length <= 3;
+      while (kpl.length && nimioksi(kpl[kpl.length - 1])) kpl.pop();
+      osio(nimio(lahteet, 'References'), kpl.map(p => {
+        if (!nimioksi(p)) return p;
+        const h = document.createElement('h3'); h.textContent = rivi(p.textContent); return h;
+      }));
+    }
+    const tekBlokki = document.querySelector('[id*="im-tax-author-block"]');
+    if (tekBlokki) osio(rivi((tekBlokki.querySelector('h2') || {}).textContent) || 'Authors', [...tekBlokki.querySelectorAll('.views-row')].map(r => {
+      const bio = r.querySelector('.ec-content');
+      return bio ? esittelyKappale(rivi((r.querySelector('.author-name') || {}).textContent), [...bio.cloneNode(true).childNodes]) : null;
+    }).filter(Boolean));
+    if (kkSanoja(el) < 100) return null;
+    const otsikko = rivi((document.querySelector('h1.page-title') || {}).textContent) || meta('citation_title')[0] || rivi(document.title);
+    let tekijat = [...art.querySelectorAll('.field--name-field-tax-author .field__item a')].map(a => rivi(a.textContent)).filter(Boolean);
+    if (!tekijat.length) tekijat = meta('citation_author').map(s => s.replace(/^([^,]+),\s*(.+)$/, '$2 $1'));
+    const lehti = meta('citation_journal_title')[0] || 'In-Mind', vk = meta('citation_volume')[0] || '', nro = meta('citation_issue')[0] || '';
+    const pv = /^(\d{4})(?:[/-](\d{1,2})[/-](\d{1,2}))?/.exec(meta('citation_publication_date')[0] || '');
+    const julkaistu = pv ? pv[1] + (pv[2] ? '-' + pv[2].padStart(2, '0') + '-' + pv[3].padStart(2, '0') : '') : '';
+    const cc = /^((www|de)\.)?in-mind\.org$/i.test(location.hostname) ? { teksti: 'CC BY-SA 4.0', lahde: 'https://creativecommons.org/licenses/by-sa/4.0/' } : null;
+    return { html: irrota([el]).innerHTML, otsikko, tekija: kkLuettelo(tekijat), julkaistu,
+      teos: nro ? lehti : '', numero: nro ? (vk ? vk + ':' : '') + nro : '', sivusto: nro ? '' : lehti,
+      yllapitaja: 'In-Mind Foundation', oikeus: cc, lahde: osoite, maar, naytto: lehti };
+  }
+
   /* GRETIL (Göttingen Register of Electronic Texts in Indian Languages; käyttäjän pyyntö 20.11.2026, mietintämyssyn kärki 2:
      Nāgārjuna). Sanskritkorpuksen TEI-tiedostojen HTML-muunnokset (/gretil/corpustei/transformations/html/sa_….htm), kaikki samalla
      pohjalla: h1 Tekijä: Teos, otsakeosa (Data entry, Source, Licence, Notes) ja h2 Text, jonka jälkeen teksti div[xml:lang]:ssa.
@@ -22074,7 +22367,7 @@
       naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
   }
 
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, simmel, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, simmel, noba, inMind, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }
