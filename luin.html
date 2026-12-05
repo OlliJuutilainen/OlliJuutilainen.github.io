@@ -386,6 +386,16 @@
   .lisaa a.sk-rivi { text-decoration: none; }
   .lisaa a.sk-rivi .sk-sana { text-decoration: underline; word-spacing: .2em; }
   .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: 0; }
+  /* Latomo-rivi kuten Sanaselitys-rivi: yksi linkki, alleviivaus tekstin ja levennetyn sitovan sanavälin alla, ei merkin.
+     Levennys vain välilyönnille (.la-vali), jotta tekstin sanavälit pysyvät. Latomomerkki (luonnos *Kehys*, sama kuin Latomon
+     otsikossa) musteella: musteen korkeus 1,2 × versaalikorkeus ja keskikohta versaalien pystykeskellä (svg .78 em ja 1 px:n
+     viiva viewBoxin ulkopuolelle). */
+  .lisaa a.la-rivi { text-decoration: none; }
+  .lisaa a.la-rivi .la-sana { text-decoration: underline; }
+  .lisaa a.la-rivi .la-vali { word-spacing: .2em; }
+  .lisaa svg.latomom { width: .78em; height: .78em; vertical-align: -.036em; overflow: visible; color: var(--muste); }
+  .lisaa svg.latomom .k { fill: none; stroke: currentColor; stroke-width: 1px; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  .lisaa svg.latomom .y { fill: currentColor; }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */
@@ -1834,7 +1844,7 @@
     <a href="luin/sivustot.html">LUKIMESSA LUETTAVAA</a><br>
     <!-- Sanaselityksen merkki kuten IK_SANASTO (lambda ja linssi). -->
     <a class="sk-rivi" href="luin/sanaselitys.html"><span class="sk-sana">Sanaselitys&nbsp;</span><svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="var(--ruoste)"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg></a></p>
-  <p class="lisaa uusi"><a href="luin/latomo.html">Uusi teksti LATOMOSSA</a></p>
+  <p class="lisaa uusi"><a class="la-rivi" href="luin/latomo.html"><span class="la-sana">Uusi teksti LATOMOSSA<span class="la-vali">&nbsp;</span></span><svg class="latomom" viewBox="4.5 6.5 15 15" aria-hidden="true"><path class="k" d="M4.5 21.5V6.5H19.5V21.5ZM4.5 9.25H16.75M16.75 6.5V18.75M7.25 18.75H19.5M7.25 9.25V21.5"/><path class="y" d="M9.4 16.6V11.4H14.6V16.6Z"/></svg></a></p>
   </div>
   <!-- Alarivi: vasemmalla paluu (kellarista pinoon, ö-mapista kellarin veivihyllystöön), oikealla ö-mappiin. -->
   <div class="ala-linkit">

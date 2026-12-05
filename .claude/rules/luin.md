@@ -65,6 +65,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   raskas (noin 350 kt), siksi se on oletuksena pois. Köln torjuu otsattoman Chromiumin tunnisteen (403/429): testaa tallenteilla, älä kierrä.
 - `luin/latomo.html` (*Latomo*): tarkistaa md:n, täydentää etukentän, siirtää tekstin Luiniin tekstikannan siirrolla (`asetaSiirto()`)
   tai antaa .md:n ladattavaksi. Ohje kirjoittajalle: `luin/latomo-ohje.html`.
+  **Latomomerkki** (käyttäjän valinta, luonnos *Kehys*: lukittu forme) on Latomon otsikon perässä ja pinon *Uusi teksti LATOMOSSA*
+  -rivillä (rivi yhtenä linkkinä kuten Sanaselitys); sama polku molemmissa, muuta yhdessä.
 - `luin/docx/docx.js` (`LuinDocx.muunna(puskuri)`, opas 7.9): Word (.docx, .dotx) Markdowniksi Latomon tekstikenttään (`lueWord()`).
   Ladataan vasta Word-tiedostosta, `?v=` on SHA-1:n alku (md-testi tarkistaa). mammoth.js versio nimessä (`LISENSSIT.md`), Turndown
   lisäosan kirjastoista leikkurin asetuksin. Ei .doc-muotoa. Käyttäjän oikeita Word-tiedostoja (kurssimateriaali, yliopiston
