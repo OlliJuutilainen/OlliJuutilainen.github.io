@@ -140,35 +140,78 @@
     return { DOMParser: Jasennin, Readability: Lukija };
   }
 
-  // Hakee sivun ja leikkaa sen. Palauttaa leikkurin tuloksen; virhe kertoo syyn (http-tila, ei tuettu, verkko).
-  function leikkaa(u, asetukset) {
-    var a = asetukset || {};
-    var ohi = window.AbortController ? new AbortController() : null, ajastin = ohi && setTimeout(function () { ohi.abort(); }, a.aikaraja || 30000);
-    return Promise.all([
-      lataa(),
-      valityksella(peili(u), ohi ? ohi.signal : undefined).then(function (r) {
-        if (!r.ok) {
-          return r.json().catch(function () { return {}; }).then(function (j) {
-            var e = new Error(SYY[j.error] ? SYY[j.error](j) : 'välityspalvelin vastasi ' + r.status);
-            e.tila = j.error === 'upstream' ? j.status : r.status; e.syy = j.error || ''; throw e;
-          });
-        }
-        var lopullinen = r.headers.get('X-Luin-Osoite') || u, tyyppi = r.headers.get('Content-Type') || '';
-        return r.arrayBuffer().then(function (b) {
-          var teksti = pura(b, tyyppi), tark = tarkistussivu(teksti);
-          if (tark) { var e = new Error(SYY.challenge({ tarkistus: tark })); e.tila = r.status; e.syy = 'challenge'; throw e; }
-          return { u: lopullinen, tyyppi: tyyppi, teksti: teksti };
+  /* Valinnat (luin/valinnat.js): leikkuri lukee ne muuttujista kuten lisäosan ikkunan ajossa (__lukimeenPs, __lukimeenLajit,
+     __lukimeenTv, __lukimeenHaetut). Leikkuri ajetaan tässä sivun omassa globaalissa (globalThis ei ole varjostettu), joten sen
+     muisti (__lukimeenMuisti, __lukimeenPsXml) säilyy ajosta toiseen, eikä valinnan muutos hae samaa uudelleen. Sivu pidetään
+     muistissa samasta syystä (SIVUT: osoite → lupaus sivusta; epäonnistunut poistuu).
+     Toisen sivuston sivut (tulos.tv.haettavat: uskonkirjat.netin sivun rinnakkaistekstit laparolasta ja päinvastoin) haetaan
+     välityspalvelimen kautta kuten lisäosan ikkuna ne hakee, yksi kerrallaan (kokonaisen kirjan rinnakkaisteksti on kymmeniä
+     lukuja), ja leikkuri ajetaan uudelleen. Haetut pysyvät sivun auki ollessa (osoite → HTML, tyhjä: haku epäonnistui). */
+  var SIVUT = new Map(), HAETUT = new Map(), HAKU_VALI = 300;
+  function sivu(u, ohi) {
+    var avain = peili(u).split('#')[0];
+    if (SIVUT.has(avain)) return SIVUT.get(avain);
+    var lupaus = valityksella(avain, ohi ? ohi.signal : undefined).then(function (r) {
+      if (!r.ok) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          var e = new Error(SYY[j.error] ? SYY[j.error](j) : 'välityspalvelin vastasi ' + r.status);
+          e.tila = j.error === 'upstream' ? j.status : r.status; e.syy = j.error || ''; throw e;
         });
-      })
-    ]).then(function (r) {
+      }
+      var lopullinen = r.headers.get('X-Luin-Osoite') || u, tyyppi = r.headers.get('Content-Type') || '';
+      return r.arrayBuffer().then(function (b) {
+        var teksti = pura(b, tyyppi), tark = tarkistussivu(teksti);
+        if (tark) { var e = new Error(SYY.challenge({ tarkistus: tark })); e.tila = r.status; e.syy = 'challenge'; throw e; }
+        return { u: lopullinen.split('#')[0], tyyppi: tyyppi, teksti: teksti };
+      });
+    });
+    SIVUT.set(avain, lupaus);
+    lupaus.catch(function () { SIVUT.delete(avain); });
+    return lupaus;
+  }
+  function vieras(u, signal) {
+    return valityksella(u, signal).then(function (r) {
+      return r.ok ? r.arrayBuffer().then(function (b) { return pura(b, r.headers.get('Content-Type') || ''); }) : '';
+    }).catch(function () { return ''; });
+  }
+  function haeVieraat(lista, signal) {
+    return lista.reduce(function (p, u, i) {
+      return p.then(function () {
+        if (signal && signal.aborted) return;
+        return new Promise(function (ok) { setTimeout(ok, i ? HAKU_VALI : 0); })
+          .then(function () { return vieras(u, signal); })
+          .then(function (t) { HAETUT.set(u, t); });
+      });
+    }, Promise.resolve());
+  }
+  function objektiksi(m) { var o = {}; m.forEach(function (v, k) { o[k] = v; }); return o; }
+
+  // Hakee sivun ja leikkaa sen. Palauttaa leikkurin tuloksen; virhe kertoo syyn (http-tila, ei tuettu, verkko).
+  // asetukset.valinnat: { ps, lajit, tv } (LuinValinnat), asetukset.aikaraja: sivun haun aikaraja.
+  function leikkaa(u, asetukset) {
+    var a = asetukset || {}, v = a.valinnat || {};
+    var ohi = window.AbortController ? new AbortController() : null, ajastin = ohi && setTimeout(function () { ohi.abort(); }, a.aikaraja || 30000);
+    return Promise.all([lataa(), sivu(u, ohi)]).then(function (r) {
       clearTimeout(ajastin);
-      var leikkuri = r[0], s = r[1], sijainti = new URL(s.u), d = asiakirja(s.teksti, s.tyyppi, s.u);
-      // #-osa ei kulje palvelimelle, mutta osa sovitteista lukee sen (HUDOC, Henry Parlands Skrifter); selain pitää sen
-      // uudelleenohjauksessa samoin.
+      var leikkuri = r[0], s = r[1], sijainti = new URL(s.u);
+      // #-osa ei kulje palvelimelle, mutta osa sovitteista lukee sen (HUDOC, Henry Parlands Skrifter, Raamatun kirjat); selain
+      // pitää sen uudelleenohjauksessa samoin.
       var risu = /#.*$/.exec(u);
       if (risu && !sijainti.hash) sijainti.hash = risu[0];
       var ikkuna = { getSelection: function () { return null; } }, j = jasentimet(sijainti.href);
-      return leikkuri(d, sijainti, ikkuna, haku(s.u), j.DOMParser, j.Readability);
+      // Asiakirja jäsennetään joka ajolla uudelleen: leikkuri muuttaa sitä.
+      var ajo = function () {
+        globalThis.__lukimeenPs = v.ps || null; globalThis.__lukimeenLajit = v.lajit || {};
+        globalThis.__lukimeenTv = v.tv || {}; globalThis.__lukimeenHaetut = objektiksi(HAETUT);
+        return leikkuri(asiakirja(s.teksti, s.tyyppi, s.u), sijainti, ikkuna, haku(s.u), j.DOMParser, j.Readability);
+      };
+      return ajo().then(function (tulos) {
+        var uudet = tulos && tulos.tv && Array.isArray(tulos.tv.haettavat)
+          ? tulos.tv.haettavat.filter(function (x) { return typeof x === 'string' && !HAETUT.has(x); }) : [];
+        if (!uudet.length) return tulos;
+        var ohi2 = window.AbortController ? new AbortController() : null, aika = ohi2 && setTimeout(function () { ohi2.abort(); }, 120000);
+        return haeVieraat(uudet, ohi2 && ohi2.signal).then(function () { clearTimeout(aika); return ajo(); });
+      });
     }, function (e) {
       clearTimeout(ajastin);
       if (e && e.name === 'AbortError') { var x = new Error('sivusto ei vastannut'); x.tila = 0; throw x; }

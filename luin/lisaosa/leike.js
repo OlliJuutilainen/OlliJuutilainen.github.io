@@ -8597,7 +8597,7 @@
       const kirjaa = () => {
         const kohta = A.loppu.get(jae);
         if (kohta && lukemat.length) {
-          const tunnus = 'lp' + (maar.length + 1);
+          const tunnus = (ut.maarAlku || 'lp') + (maar.length + 1);
           kohta.solmu.after(merkki(tunnus));
           maar.push(maaritelma(tunnus, lukemat.join(' \\\n')));
         }
@@ -8659,6 +8659,62 @@
       uk: { pohja: UT_KIRJAT[i] && o.luku ? UT_UK + '/servlet/biblesite.Bible?ref=' + UT_KIRJAT[i][2].split(' ').map(encodeURIComponent).join('+') + '+' + o.luku + '&ctx=-1' : '', sarakkeet: null, alku: UT_UK },
       nimi: o.otsikko });
   }
+  /* Uskonkirjat.netin kirjat ja ryhmät (käyttäjän päätös: Raamattu kokonaisena uskonkirjat.netistä, ei Projekt Runebergista).
+     Sivusto näyttää luvun kerrallaan (koko kirjan viite antaa ensimmäisen luvun), joten kirja kootaan luvuista: jokainen luku
+     tehdään utLuku():lla samoin valinnoin kuin yksittäinen luku, kuusi kerrallaan (sivun muisti: valinnan muutos ei hae samaa
+     uudelleen). Toisen sivuston luvut (laparolan SBL ja bysanttilainen) ikkuna tai nouto hakee kaikki ennen toista ajoa
+     (tv.haettavat). Kirjat ja ryhmät ovat Runebergin Raamatun (RB_UT, RB_UT_RYHMAT; vuoden 1938 järjestys ja nimet), ja
+     rajauksen voi antaa myös osoitteen #-osana (#lk, #evankeliumit), jota hakemiston merkinnät käyttävät. Ilman valintaa ja
+     #-osaa leike on sivun luku kuten ennen. */
+  // UT:n lukujen määrät RB_UT:n numeroittain (sama jako uskonkirjat.netissä ja laparolassa; yhteensä 260).
+  const UT_LUKUJA = { 40: 28, 41: 16, 42: 24, 43: 21, 44: 28, 45: 16, 46: 16, 47: 13, 48: 6, 49: 6, 50: 4, 51: 4, 52: 5, 53: 3, 54: 6,
+    55: 4, 56: 3, 57: 1, 58: 13, 59: 5, 60: 3, 61: 5, 62: 1, 63: 1, 64: 5, 65: 1, 66: 22 };
+  const ukIndeksi = n => UT_KIRJAT.findIndex(k => k[2] === (RB_UT.find(x => x[0] === n) || [])[3]);
+  // Valitut kirjat (RB_UT:n numerot) yhdeksi tulokseksi. luku(i, luku): yhden luvun utLuku()-olio (i: UT_KIRJAT-indeksi).
+  async function ukKoonti(valitut, luku) {
+    const luvut = valitut.flatMap(n => Array.from({ length: UT_LUKUJA[n] || 0 }, (_, j) => ({ n, i: ukIndeksi(n), luku: String(j + 1) })));
+    const tulokset = [];
+    for (let a = 0; a < luvut.length; a += 6) tulokset.push(...await Promise.all(luvut.slice(a, a + 6).map(l => utLuku(luku(l.i, l.luku)).catch(() => null))));
+    const eka = tulokset.find(Boolean);
+    if (!eka) return null;
+    const kreikka = !utTieto(eka.tv.teksti).suomi, monta = valitut.length > 1;
+    const el = document.createElement('div'), maar = [], haettavat = new Set();
+    const otsikko = (t, taso) => { const h = document.createElement('h' + taso); h.textContent = t; el.appendChild(h); };
+    let lukuja = 0, puuttuu = 0;
+    luvut.forEach((l, j) => {
+      const t = tulokset[j], kirja = RB_UT.find(k => k[0] === l.n);
+      if (monta && l.luku === '1') otsikko(kreikka ? UT_KIRJAT[l.i][0] : kirja[2], 2);
+      if (UT_LUKUJA[l.n] > 1) otsikko(kreikka ? psKirja(l.luku, 'kreikka') : 'Luku ' + l.luku, monta ? 3 : 2);
+      if (!t) {
+        const p = document.createElement('p');
+        p.textContent = '[Teksti puuttuu: luvun haku lähteestä epäonnistui.]';
+        el.appendChild(p);
+        puuttuu++;
+        return;
+      }
+      (t.tv.haettavat || []).forEach(u => haettavat.add(u));
+      const d = document.createElement('div');
+      d.innerHTML = t.html;
+      el.append(...d.childNodes);
+      maar.push(...t.maar);
+      lukuja++;
+    });
+    const ryhma = RB_UT_RYHMAT.find(r => { const k = rbUtRyhma(r); return k.length === valitut.length && k.every(n => valitut.includes(n)); });
+    const yksi = !monta && RB_UT.find(k => k[0] === valitut[0]);
+    const koko = ryhma && ryhma[0] === 'ut';
+    const nimi = yksi ? (kreikka ? UT_KIRJAT[ukIndeksi(yksi[0])][0] : yksi[2]) : ryhma ? ryhma[2]
+      : 'Uusi testamentti: ' + valitut.map(n => RB_UT.find(k => k[0] === n)[3]).join(', ');
+    const risu = '#' + (koko ? 'ut' : yksi ? rbUtAvain(yksi) : ryhma ? ryhma[0] : valitut.map(n => rbUtAvain(RB_UT.find(k => k[0] === n))).join(','));
+    const naytto = eka.naytto + ', ' + (monta ? valitut.length + ' kirjaa, ' : '') + lukuja + (lukuja === 1 ? ' luku' : ' lukua') +
+      (puuttuu ? ', ' + puuttuu + ' puuttuu' : '');
+    // Lähde on aina uskonkirjat.netin ensimmäinen luku ja rajaus (#-osa): siitä nouto kokoaa saman. Laparolan teksti
+    // (SBL, bysanttilainen) jää rinnakkaistekstin osoitteeksi.
+    const ukLahde = (eka.lahde.startsWith(UT_UK) ? eka.lahde : luku(luvut[0].i, luvut[0].luku).uk.pohja).replace(/#.*$/, '');
+    const lpLahde = !eka.lahde.startsWith(UT_UK) ? eka.lahde : eka.rinnakkaisteksti;
+    return Object.assign({}, eka, { html: el.innerHTML, otsikko: nimi, lahde: ukLahde + risu,
+      rinnakkaisteksti: lpLahde || '', maar, naytto,
+      tv: Object.assign({}, eka.tv, { haettavat: [...haettavat] }) });
+  }
   async function uskonkirjat() {
     if (!/(^|\.)raamattu\.uskonkirjat\.net$/i.test(location.hostname) || !/\/biblesite\.Bible$/i.test(location.pathname)) return null;
     const S = ukSarakkeet(document), refK = document.querySelector('input[name="ref"]');
@@ -8666,10 +8722,42 @@
     if (!/\s\d+$/.test(S.nimi) || !/\s\d+$/.test(ref)) return null;
     const i = utKirja(ref.replace(/\s*\d+$/, ''), 2), luku = ref.replace(/^.*\s/, '');
     const sivulla = S.modit.map(m => UK_MODIT[m]).filter(Boolean);
-    return utLuku({ tunnus: 'uskonkirjat', sivu: 'uk', i, luku, V: TV_VALINNAT.uskonkirjat, oletus: [sivulla[0] || 'sbl', sivulla[1] || ''], varat: ['tr', 'fi'], variantit: false,
-      lp: { pohja: UT_KIRJAT[i] ? UT_LP + '/greco/index.php?rif1=' + (47 + i) + '&rif2=' + luku : '', osat: null },
-      uk: { pohja: location.origin + '/servlet/biblesite.Bible?ref=' + ref.split(' ').map(encodeURIComponent).join('+') + '&ctx=-1', sarakkeet: S, alku: location.origin },
-      nimi: S.nimi });
+    // Luvun utLuku()-olio; sivun oma luku käyttää sivun sarakkeita.
+    const ut = (ki, kl) => {
+      const lyh = UT_KIRJAT[ki] ? UT_KIRJAT[ki][2] : ref.replace(/\s*\d+$/, ''), oma = ki === i && kl === luku;
+      return { tunnus: 'uskonkirjat', sivu: 'uk', i: ki, luku: kl, V: TV_VALINNAT.uskonkirjat, oletus: [sivulla[0] || 'sbl', sivulla[1] || ''], varat: ['tr', 'fi'], variantit: false,
+        lp: { pohja: UT_KIRJAT[ki] ? UT_LP + '/greco/index.php?rif1=' + (47 + ki) + '&rif2=' + kl : '', osat: null },
+        uk: { pohja: location.origin + '/servlet/biblesite.Bible?ref=' + (lyh + ' ' + kl).split(' ').map(encodeURIComponent).join('+') + '&ctx=-1', sarakkeet: oma ? S : null, alku: location.origin },
+        nimi: oma ? S.nimi : '', maarAlku: oma ? 'lp' : 'lp' + ki + 'l' + kl + 'v' };
+    };
+    // Kirjojen ja ryhmien valitsimet ikkunaan kuten Runebergin Raamatussa (rbRaamattu()); luvun sivulla ensin tämä luku ja tämä kirja.
+    const kaikki = RB_UT.map(k => k[0]), nyt = RB_UT.find(k => UT_KIRJAT[i] && k[3] === UT_KIRJAT[i][2]);
+    const ps = (v, erikseen) => ({ kirjat: kaikki, nimet: Object.fromEntries(RB_UT.map(k => [k[0], k[3]])),
+      kuvaukset: Object.fromEntries(RB_UT.map(k => [k[0], k[2]])),
+      ryhmat: [...(nyt ? [{ avain: 'luku', nimi: 'tämä luku (' + nyt[3] + ' ' + luku + ')', kirjat: [] }, { avain: 'kirja', nimi: 'tämä kirja (' + nyt[2] + ')', kirjat: [nyt[0]] }] : []),
+        ...RB_UT_RYHMAT.map(r => ({ avain: r[0], nimi: r[1], kirjat: rbUtRyhma(r) }))],
+      valitut: v, luku: !v.length, erikseen: !!erikseen, kieli: '', kaannos: false, kielet: 'alku' });
+    const V = PS_VALINNAT || {};
+    let valitut = null;
+    if (!V.luku && Array.isArray(V.kirjat) && V.kirjat.length) valitut = kaikki.filter(n => V.kirjat.includes(n));
+    else if (!V.luku && rbUtRisu(location.hash).length) valitut = rbUtRisu(location.hash);
+    if (!nyt || !valitut) {
+      const r = await utLuku(ut(i, luku));
+      if (r && nyt) r.ps = ps([]);
+      return r;
+    }
+    if (V.erikseen && valitut.length > 1) {
+      const sarja = [];
+      for (const n of valitut) { const o = await ukKoonti([n], ut); if (o) sarja.push(o); }
+      if (sarja.length > 1) {
+        const lukuja = valitut.reduce((m, n) => m + (UT_LUKUJA[n] || 0), 0), haettavat = [...new Set(sarja.flatMap(o => o.tv.haettavat))];
+        sarja.forEach(o => { o.tv = Object.assign({}, o.tv, { haettavat }); });
+        return Object.assign(sarja[0], { sarja, ps: ps(valitut, true), naytto: sarja[0].naytto.replace(/, \d+ lukua?$/, '') + ', ' + sarja.length + ' kirjaa, ' + lukuja + ' lukua' });
+      }
+    }
+    const r = await ukKoonti(valitut, ut);
+    if (r) r.ps = ps(valitut);
+    return r;
   }
   /* Emergence Magazine (emergencemagazine.org; käyttäjän pyyntö 16.11.2026, pahvin B7: mittaa ensin kuten Noema). Mitattu:
      nostolainaukset (.m-pull-quote) toistuivat tekstissä (2/3), kuvatekstien ja kuvaajien rivit (AI Chair 1.0, Kay Roxby /
