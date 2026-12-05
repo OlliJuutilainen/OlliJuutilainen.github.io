@@ -794,7 +794,8 @@ async function handlePalaute(req, env) {
 // jotta se ei jää pyyntölokeihin; tätä reittiä ei lokiteta. Vain luettelon palvelimet (NOUTO_LISTA, luettelon julkaisun
 // tuote) ja vain tekstiä: tämä ei ole avoin välityspalvelin. Uudelleenohjauksen kohdekin tarkistetaan. Vastaus on sivun tavut
 // sellaisinaan alkuperäisellä Content-Typellä (merkistö), ja X-Luin-Osoite kertoo lopullisen osoitteen. Virheet JSONina:
-// not_listed 403, upstream 502 (kentässä status), too_large 413, not_text 415. Palvelin www.-etuliitteellä ja ilman on sama
+// not_listed 403, upstream 502 (kentässä status), challenge 502 (robottitarkistus otsakkeista, kentissä status ja tarkistus; sitä ei
+// kierretä), too_large 413, not_text 415. Palvelin www.-etuliitteellä ja ilman on sama
 // (www.accesstoinsight.org ohjaa paljaaseen). Ohjausketjun aikana asetetut evästeet lähetetään ketjun seuraaville pyynnöille
 // kuten selain (OJS asettaa kielievästeen ja ohjaa samaan osoitteeseen); niitä ei säilytetä pyyntöjen välillä.
 const NOUTO_LISTA = "https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt";
@@ -832,6 +833,14 @@ function noutoEvasteet(res, purkki) {
   }
 }
 
+// Robottitarkistus vastauksen otsakkeista: Cloudflare (cf-mitigated: challenge) ja AWS WAF (x-amzn-waf-action). Sivun sisällöstä
+// tunnistaa luin/nouto.js (Anubis vastaa 200:lla).
+function noutoTarkistus(res) {
+  if ((res.headers.get("cf-mitigated") || "").toLowerCase() === "challenge") return "Cloudflare";
+  if (/^(challenge|captcha)$/i.test(res.headers.get("x-amzn-waf-action") || "")) return "AWS WAF";
+  return "";
+}
+
 function noutoOsoite(s) {
   let u;
   try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
@@ -865,6 +874,8 @@ async function handleNouto(req) {
     res = null;
   }
   if (!res) return errorResponse("redirects", 502);
+  const tarkistus = noutoTarkistus(res);
+  if (tarkistus) return jsonResponse({ error: "challenge", status: res.status, tarkistus }, { status: 502, headers: { "Cache-Control": "no-store" } });
   if (!res.ok) return jsonResponse({ error: "upstream", status: res.status }, { status: 502, headers: { "Cache-Control": "no-store" } });
   const tyyppi = res.headers.get("content-type") || "";
   if (tyyppi && !NOUTO_TEKSTI.test(tyyppi)) return errorResponse("not_text", 415);

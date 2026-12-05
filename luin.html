@@ -328,6 +328,17 @@
   .jarj-linkit { margin: -2px 0 6px; font-size: .74rem; line-height: 1.6; color: var(--harmaa); letter-spacing: .02em; }
   #sanasto-osa[hidden] + #kortit-osa .erotin { display: none; }
   #lista:not(.arkisto) .kk-napit, #lista:not(.arkisto) .jarj-linkit { display: none; }
+  /* Käänteinen järjestys: lajittelunuoli toisin päin. */
+  .kk-napit .kk-jarj.kaant svg { transform: scaleY(-1); }
+  /* Aikajana ajoituksen mukaan (piirraKkJana()): harmaa kuten välikortit, valitun vuosisadan salmiakit ja nimi musteella. */
+  .kk-jana { margin: 0 0 8px; }
+  .kk-jana[hidden], #lista:not(.arkisto) .kk-jana { display: none; }
+  .kk-jana svg { display: block; width: 100%; height: 34px; overflow: visible; }
+  .kk-jana .kj-alue { fill: transparent; cursor: pointer; }
+  .kk-jana .kj-viiva { fill: none; stroke: var(--viiva); stroke-width: 1; }
+  .kk-jana .kj-s { fill: var(--harmaa); }
+  .kk-jana .kj-ots { fill: var(--harmaa); font-size: 10px; letter-spacing: .04em; }
+  .kk-jana .on .kj-s, .kk-jana .on .kj-ots { fill: var(--muste); }
   .jarj-linkit button { color: var(--ruoste); padding: 6px 0; text-decoration: underline; text-decoration-color: var(--viiva); text-underline-offset: 3px; }
   li.valiots { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 26px 0 3px;
     font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--harmaa); font-variant-numeric: lining-nums; }
@@ -1823,6 +1834,7 @@
   <div class="kk-napit" id="jarj-rivi" hidden><button type="button" class="laatikko kk-jarj" id="jarj" aria-haspopup="true" title="Järjestys"><svg viewBox="0 0 14 11" aria-hidden="true"><path class="l-viiva" d="M.5 1.5H8.5M.5 5.5H6.5M.5 9.5H4.5M11.5 .5V10M9.5 8L11.5 10L13.5 8"/></svg><span class="kk-arvo" id="jarj-arvo"></span></button></div>
   <!-- Sanasto (kun asiasanoja on) ja kaikki kortit (välikortin suodatuksessa) pieninä linkkeinä nappien alla. -->
   <p class="jarj-linkit" id="jarj-linkit" hidden><span id="sanasto-osa" hidden><button type="button" id="sanasto" aria-haspopup="true">sanasto</button></span><span id="kortit-osa" hidden><span class="erotin"> · </span><button type="button" id="kortit">kaikki kortit</button></span></p>
+  <div class="kk-jana" id="kk-jana" hidden></div>
   <ul class="nimikkeet" id="nimikkeet"></ul>
   <p class="tyhja" id="tyhja" hidden>Pino on tyhjä. Tekstit tulevat tänne latomosta tai
     linkistä, joka avaa tekstin lukimessa.</p>
@@ -2058,8 +2070,8 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=404c974b"></script>
-<script src="luin/posti.js?v=5dcd9dcd"></script>
+<script src="luin/md.js?v=5640358a"></script>
+<script src="luin/posti.js?v=5db356d0"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
 <script src="luin/sanaselitys.js?v=4ea3cea5"></script>
@@ -2169,7 +2181,7 @@
     sivutus: 'vieritys', sivunapit: 1, sivuReuna: 1, sivuPyyhka: 1, sivuLaite: 1, sisallys: 1, kmTekstissa: 1, alTekstissa: 1, auto: 0, verkkolinkit: 0, janaTasot: [1, 2, 3], kmJanalla: 1,
     vieAl: 1, vieKm: 0, vieKi: 1, vieEd: 0, kmKiinni: 0, alKiinni: 0, hakuViit: 1, viiteLisa: 0,
     maalaus: 'luin', kopioViite: 'ei', sanakirja: 1, kaannos: 0, sukSana: 1, kokoruutu: 0, lomitus: 'molemmat',
-    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
+    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0, kellariKaant: 0,
     imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfAl: 0, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
   // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a4 (oletus) | sp (sähköpapyros, 10,3″; A5 poistettu, käyttäjän päätös), pdfKoko leipäteksti pisteinä
@@ -2402,7 +2414,16 @@
     }
   });
   // Tekstien sisältö on IndexedDB:ssä (luin/tekstit.js, käyttäjän pyyntö 19.11.2026); pino, asetukset ja merkinnät localStoragessa.
-  var TX = window.LuinTekstit;
+  // Kirjoitus vanhentaa nimikkeen kielen ja pituuden (kpTaydenna()), jotka lasketaan tekstistä kellarin järjestyksiin. Pino
+  // tallennetaan heti, koska kirjoittaja (lkKirjoita()) on voinut tallentaa sen jo ennen kirjoitusta.
+  var TX = Object.assign({}, window.LuinTekstit, {
+    kirjoita: function (id, md) {
+      var vanha = lista.filter(function (e) { return e.id === id && e.kp; });
+      vanha.forEach(function (e) { delete e.kp; });
+      if (vanha.length) tallennaLista();
+      return window.LuinTekstit.kirjoita(id, md);
+    }
+  });
   /* Tusina (käyttäjän päätös 19.11.2026): pinossa on enintään TUSINA tekstiä. Kun pinoon tulee teksti (latomo, linkki,
      postihuilu, Poimi pinoon) ja niitä on enemmän, se, johon on koskettu pisimpään sitten (tullut pinoon
      tai avattu), laskeutuu kellarin veivihyllystöön. Tulleet laskeutuvat vasta viimeisinä. Laskeutunut saa e.luettu-ajan
@@ -2892,17 +2913,23 @@
      uusi versio (Postihuilu, Latomon Avaa lukimessa) ei pyyhi niitä, kuten ei merkintöjäkään. Muuta metatietoja ja korvaava
      laitos ovat poikkeus (tosi): Latomo näki ne, joten puuttuva avain on poisto. Käsikirjasto on lukijan oma tila eikä mene
      etukenttään. Pino pysyy pinona: luokittelu näkyy ja järjestää vain kellarin veivihyllystössä. */
-  var LK_V = 1;
+  var LK_V = 2;
   // Luokittelu muuttui tällä laitteella: aika merkintäpostia varten (P.luokittelu) ja teksti lähetettäväksi, kun lähetys on päällä.
   function lkMuuttui(e) { e.lkT = Date.now(); if (postiValinnat(e.id).on) postiLikainen(e.id); }
   function lkMdsta(e, d, tosi) {
-    var m = d.meta || {}, r = d.raaka || {}, ennen = JSON.stringify([e.asiasanat || [], e.ajoitus || '']);
+    var m = d.meta || {}, r = d.raaka || {}, ennen = JSON.stringify([e.asiasanat || [], e.ajoitus || '', e.signum || '']);
     var as = m.asiasanat != null ? LuinMD.asiasanat(m.asiasanat) : [];
     if (as.length) e.asiasanat = as; else if (tosi) delete e.asiasanat;
     var aj = String(m.ajoitus || '').trim();
     if (aj) e.ajoitus = aj; else if (tosi) delete e.ajoitus;
+    var sg = lkSignum(m.signum);
+    if (sg) e.signum = sg; else if (tosi) delete e.signum;
+    // Lähteen omat avainsanat (lisäosan leike) ovat vain ehdotuksia (lkEhdotukset()): ne ovat runsaita ja kirjavia, joten
+    // asiasanoina ne täyttäisivät sanaston vierailla sanoilla. Ne ovat tekstin ominaisuus, joten etukenttä on aina totuus.
+    var ls = m['lähteen-avainsanat'] != null ? LuinMD.asiasanat(m['lähteen-avainsanat']).slice(0, 20) : [];
+    if (ls.length) e.lahdeSanat = ls; else delete e.lahdeSanat;
     // Muuta metatietoja ja korvaava laitos ovat lukijan muutoksia (tosi); tuonnin etukenttä ei ole.
-    if (tosi && e.lk && JSON.stringify([e.asiasanat || [], e.ajoitus || '']) !== ennen) lkMuuttui(e);
+    if (tosi && e.lk && JSON.stringify([e.asiasanat || [], e.ajoitus || '', e.signum || '']) !== ennen) lkMuuttui(e);
     e.tyyppi = (d.tiedot && d.tiedot.tyyppi) || LuinMD.tyyppiAvain(m.tyyppi);
     var jp = LuinMD.pvm(m.julkaistu);
     if (jp) e.jvuosi = jp.y; else delete e.jvuosi;
@@ -2932,6 +2959,43 @@
       if (!$('#lista').hidden && tila.arkisto) piirraNimikkeet();
     });
   }
+  /* Kieli ja pituus (kellarin järjestykset): tekstin ominaisuuksia, jotka lasketaan tekstistä taustalla vasta, kun järjestys
+     niitä tarvitsee (kpTaydenna(), kerralla ja yhdellä piirrolla). Tekstin kirjoitus (TX.kirjoita) vanhentaa ne. Kieli
+     kirjaimistosta (kyrillinen, kreikka) tai latinalaisella kirjaimistolla samoista sanalistoista kuin käännöksen lähdekieli
+     (kieliPisteet()); epävarma jää tunnistamatta. Pituus on sanoja leipätekstissä ilman etukenttää, osoitteita ja tageja. */
+  var KP_V = 1, kpTyossa = false, kpOhi = {};
+  function kieliJaPituus(md) {
+    var b = String(LuinMD.etukentta(md).body).replace(/<[^>\n]{0,500}>/g, ' ').replace(/\]\([^)\s]*\)/g, ']')
+      .replace(/https?:\/\/\S+/g, ' ').replace(/\[\^[^\]\s]{1,40}\]/g, ' ');
+    var re = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu, n = 0;
+    while (re.exec(b)) n++;
+    var t = b.slice(0, 40000), lkm = function (r) { return (t.match(r) || []).length; };
+    var lat = lkm(/[A-Za-z\u00C0-\u024F]/g), kyr = lkm(/[\u0400-\u04FF]/g), kr = lkm(/[\u0370-\u03FF\u1F00-\u1FFF]/g), kieli = '';
+    if (kyr > lat && kyr >= kr) { var ru = lkm(/[ыэЫЭ]/g), uk = lkm(/[їєґЇЄҐ]/g); kieli = ru && ru >= uk ? 'ru' : uk ? 'uk' : 'kyr'; }
+    // Muinaiskreikan henkäysmerkit (U+1F00–1FFF) puuttuvat nykykreikasta.
+    else if (kr > lat) kieli = lkm(/[\u1F00-\u1FFF]/g) > kr * .05 ? 'grc' : 'el';
+    else { var k = kieliPisteet(t, true); kieli = k.p >= 5 ? k.k : ''; }
+    return { kieli: kieli, sanat: n };
+  }
+  function kpTaydenna() {
+    var es = lista.filter(function (e) { return e.kp !== KP_V && !kpOhi[e.id] && TX.on(e.id); }), i = 0, muuttui = false;
+    if (kpTyossa || !es.length) return;
+    kpTyossa = true;
+    (function seuraava() {
+      if (i >= es.length) {
+        kpTyossa = false;
+        if (!muuttui) return;
+        tallennaLista();
+        if (!$('#lista').hidden && tila.arkisto) piirraNimikkeet();
+        return;
+      }
+      var e = es[i++];
+      TX.lue(e.id).then(function (md) {
+        if (md == null) kpOhi[e.id] = 1;
+        else { var r = kieliJaPituus(String(md)); e.kieli = r.kieli; e.sanat = r.sanat; e.kp = KP_V; muuttui = true; }
+      }, function () { kpOhi[e.id] = 1; }).then(function () { setTimeout(seuraava, 0); });
+    })();
+  }
   // Etukentän avain (aliaksineen ja jatkoriveineen) uuteen arvoon; tyhjä arvo poistaa, ja tyhjäksi jäänyt etukenttä poistuu.
   // Kuten asetaOsoite(); leipäteksti ei muutu, joten merkinnät pysyvät kohdallaan.
   function asetaAvain(md, avain, arvo) {
@@ -2955,11 +3019,13 @@
   function lkKirjoita(e) {
     return TX.lue(e.id).then(function (md) {
       if (md == null) return true;
-      var m = LuinMD.etukentta(String(md).slice(0, 20000)).meta, as = (e.asiasanat || []).join(', '), aj = e.ajoitus || '';
-      if (LuinMD.asiasanat(m.asiasanat).join(', ') === as && String(m.ajoitus || '').trim() === aj) return true;
-      return TX.kirjoita(e.id, asetaAvain(asetaAvain(md, 'asiasanat', as), 'ajoitus', aj));
+      var m = LuinMD.etukentta(String(md).slice(0, 20000)).meta, as = (e.asiasanat || []).join(', '), aj = e.ajoitus || '', sg = e.signum || '';
+      if (LuinMD.asiasanat(m.asiasanat).join(', ') === as && String(m.ajoitus || '').trim() === aj && lkSignum(m.signum) === sg) return true;
+      return TX.kirjoita(e.id, asetaAvain(asetaAvain(asetaAvain(md, 'asiasanat', as), 'ajoitus', aj), 'signum', sg));
     });
   }
+  // Signum (selkämerkki): lukijan vapaa järjestysavain, esim. RAA 1 Septuaginta tai 17.1 HEG. Yksi rivi, enintään 80 merkkiä.
+  function lkSignum(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 80); }
   function lkOn(e, s) { var k = s.toLowerCase(); return (e.asiasanat || []).some(function (x) { return x.toLowerCase() === k; }); }
   // Kaikkien tekstien (pino ja kellarin veivihyllystö) asiasanat aakkosjärjestyksessä: sama sanasto kaikkialla ehkäisee
   // rinnakkaismuotoja (filo / filosofia).
@@ -2981,13 +3047,13 @@
     ['fabula.org fadedpage.com folger.edu projekt-gutenberg.org magazines.gorky.media standardebooks.org', ['kirjallisuus']],
     ['textgridrep.org', ['kirjallisuus', 'filosofia']],
     ['classical-inquiries.chs.harvard.edu chs.harvard.edu thelatinlibrary.com perseus.tufts.edu scaife.perseus.org', ['antiikki', 'kirjallisuus']],
-    ['eur-lex.europa.eu caselaw.nationalarchives.gov.uk hudoc.echr.coe.int finlex.fi pubmed.ncbi.nlm.nih.gov duodecimlehti.fi', ['Lääkäri & Juristi']],
+    ['eur-lex.europa.eu caselaw.nationalarchives.gov.uk hudoc.echr.coe.int finlex.fi decisions.scc-csc.ca pubmed.ncbi.nlm.nih.gov duodecimlehti.fi', ['Lääkäri & Juristi']],
     ['wvh-briefe.bbaw.de', ['kirjallisuus', 'historia']],
     ['isidore.co religion-online.org augustinus.it schleiermacher-digital.de', ['uskonto', 'filosofia']],
     ['digital.library.upenn.edu philological.cal.bham.ac.uk goethe-biographica.de', ['kirjallisuus', 'historia']],
-    ['journal-psychoanalysis.eu lacanonline.com psychopen.eu', ['psykologia']],
+    ['journal-psychoanalysis.eu lacanonline.com psychopen.eu nobaproject.com', ['psykologia']],
     ['psychclassics.yorku.ca psychclassics.asu.edu', ['psykologia', 'historia']],
-    ['journal-fuer-psychologie.de atheneadigital.net quadernsdepsicologia.cat', ['psykologia', 'yhteiskunta']],
+    ['journal-fuer-psychologie.de atheneadigital.net quadernsdepsicologia.cat in-mind.org', ['psykologia', 'yhteiskunta']],
     ['westermarck.sls.fi vonwright.sls.fi', ['kirjallisuus', 'yhteiskunta', 'filosofia']],
     ['topelius.sls.fi', ['kirjallisuus', 'fennomania']],
     ['parland.sls.fi ibsen.uio.no bokselskap.no holbergsskrifter.no holbergsskrifter.dk kalliope.org', ['kirjallisuus']],
@@ -3003,6 +3069,7 @@
     ['andymatuschak.org', ['tiedonhallinta', 'psykologia']],
     ['bombmagazine.org', ['kulttuuri', 'kirjallisuus']],
     ['bmcr.brynmawr.edu', ['antiikki']],
+    ['droitromain.univ-grenoble-alpes.fr', ['antiikki', 'Lääkäri & Juristi']],
     ['cdli.earth', ['antiikki', 'historia']],
     ['doppiozero.com', ['kulttuuri', 'kirjallisuus', 'yhteiskunta']],
     ['emergencemagazine.org', ['kulttuuri', 'uskonto']],
@@ -3012,6 +3079,7 @@
     ['lareviewofbooks.org', ['kirjallisuus', 'kulttuuri']],
     ['marxists.org', ['yhteiskunta', 'filosofia', 'historia']],
     ['politicalconcepts.org', ['yhteiskunta', 'filosofia']],
+    ['socio.ch', ['yhteiskunta', 'filosofia']],
     ['projectvox.org', ['filosofia', 'historia']],
     ['tekster.kb.dk', ['filosofia', 'uskonto', 'kirjallisuus']],
     ['snellman.kootutteokset.fi', ['filosofia', 'fennomania', 'yhteiskunta', 'historia']],
@@ -3029,12 +3097,15 @@
     ['celt.ucc.ie', ['historia', 'kirjallisuus']],
     ['rousseauonline.ch', ['filosofia', 'yhteiskunta']],
     ['hamann-ausgabe.de', ['filosofia', 'uskonto']],
-    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']]
+    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']],
+    ['jewishencyclopedia.com', ['uskonto', 'historia']],
+    ['franciscanos.org', ['uskonto', 'historia']]
   ].map(function (x) {
     return [new RegExp('(^|\\.)(' + x[0].split(' ').map(function (h) { return h.replace(/\./g, '\\.'); }).join('|') + ')$'), x[1]];
   });
   function lkEhdotukset(es) {
-    var paino = {}, muoto = {};
+    var paino = {}, muoto = {}, sanastossa = {};
+    lkSanasto().forEach(function (x) { sanastossa[x.s.toLowerCase()] = x.s; });
     function lisaa(s, p) { var k = s.toLowerCase(); paino[k] = (paino[k] || 0) + p; if (!muoto[k]) muoto[k] = s; }
     es.forEach(function (e) {
       LK_EHDOTUS.forEach(function (x) { if (x[0].test(e.host || '')) x[1].forEach(function (k, i) { lisaa(k, i ? 2 : 3); }); });
@@ -3043,6 +3114,9 @@
         if ((e.author && o.author === e.author) || (e.host && o.host === e.host) || (e.sivusto && o.sivusto === e.sivusto))
           o.asiasanat.forEach(function (s) { lisaa(s, 1); });
       });
+      // Lähteen avainsana: sanastossa jo oleva painaa kuin saman tekijän asiasana (lukijan oma sana), vieras vähemmän, jotta
+      // sivuston korit ja lukijan sanat menevät sen edelle.
+      (e.lahdeSanat || []).forEach(function (s) { lisaa(sanastossa[s.toLowerCase()] || s, sanastossa[s.toLowerCase()] ? 1 : .5); });
     });
     return Object.keys(paino).filter(function (k) { return !es.every(function (e) { return lkOn(e, k); }); })
       .sort(function (a, b) { return paino[b] - paino[a] || a.localeCompare(b, 'fi'); }).slice(0, 5).map(function (k) { return muoto[k]; });
@@ -3061,7 +3135,7 @@
      Kentän kirjoitus suodattaa sanastoa; Enter tai Valmis. lisää uuden. */
   function luokittele(es, rect) {
     lkTaydenna();
-    var n = es.length, ajKoskettu = false, kkSiirtyi = {};
+    var n = es.length, ajKoskettu = false, sgKoskettu = false, kkSiirtyi = {};
     function tilaS(s) { var k = es.filter(function (e) { return lkOn(e, s); }).length; return k === 0 ? 'false' : k === n ? 'true' : 'mixed'; }
     function nappi(s, ehd) {
       return '<button type="button" class="lk-sana' + (ehd ? ' ehd' : '') + '" data-k="as" data-s="' + esc(s) + '" aria-pressed="' + tilaS(s) + '">' +
@@ -3076,6 +3150,7 @@
     }
     var aj = es.map(function (e) { return e.ajoitus || ''; }), ajSama = aj.every(function (x) { return x === aj[0]; });
     var vuosi = n === 1 && !es[0].ajoitus && lkJulkaistu(es[0]) ? 'oletus: julkaisuvuosi ' + lkJulkaistu(es[0]) : 'esim. 1807, 250 eaa. tai 1770–1831';
+    var sg = es.map(function (e) { return e.signum || ''; }), sgSama = sg.every(function (x) { return x === sg[0]; });
     var kk = es.filter(function (e) { return e.kasikirja; }).length;
     naytaPop(rect, '<div class="esi">' + (n === 1 ? esc(es[0].title) : n + ' tekstiä valittu') + '</div>' +
       '<div class="lk"><div class="lk-lista">' + sanat() + '</div>' +
@@ -3083,6 +3158,9 @@
       '<div class="lk-ots">ajoitus</div>' +
       '<div class="kentta"><input type="text" class="lk-aj" spellcheck="false" autocomplete="off" value="' + esc(ajSama ? aj[0] : '') + '" placeholder="' +
         esc(ajSama ? vuosi : 'eri ajoituksia') + '" aria-label="Ajoitus"></div>' +
+      '<div class="lk-ots">signum</div>' +
+      '<div class="kentta"><input type="text" class="lk-sg" spellcheck="false" autocomplete="off" maxlength="80" value="' + esc(sgSama ? sg[0] : '') + '" placeholder="' +
+        esc(sgSama ? 'oma järjestysavain, esim. RAA 1' : 'eri signumeja') + '" aria-label="Signum"></div>' +
       '<button type="button" class="vk" data-k="kk" aria-pressed="' + (kk === 0 ? 'false' : kk === n ? 'true' : 'mixed') + '">' + VALITSE +
         '<span>käsikirjasto<span class="lk-selite">teksti, johon palataan aina uudelleen</span></span></button>' +
       '<div class="tila" hidden></div></div>' +
@@ -3111,7 +3189,7 @@
       }
       if (k === 'ok') return valmis() ? undefined : true;
     }, 'oikea');
-    var uusi = $('input.lk-uusi', pop), ajKentta = $('input.lk-aj', pop), tilaEl = $('.tila', pop);
+    var uusi = $('input.lk-uusi', pop), ajKentta = $('input.lk-aj', pop), sgKentta = $('input.lk-sg', pop), tilaEl = $('.tila', pop);
     function kerro(t) { tilaEl.textContent = t; tilaEl.hidden = !t; sijoitaPop(); }
     function tallenna() { es.forEach(lkKirjoita); es.forEach(lkMuuttui); tallennaLista(); if (!$('#lista').hidden) piirraNimikkeet(); }
     function lisaaUusi() {
@@ -3129,6 +3207,8 @@
       var v = ajKentta.value.trim(), a = v ? LuinMD.ajoitus(v) : null;
       if (v && !a) { kerro('Ajoitus on vuosiluku, väli tai vuosisata, esimerkiksi 1807, 250 eaa., 1770–1831 tai 1800-luku.'); ajKentta.focus(); return false; }
       if (ajKoskettu) { es.forEach(function (e) { if (a) e.ajoitus = a.t; else delete e.ajoitus; }); tallenna(); }
+      var g = lkSignum(sgKentta.value);
+      if (sgKoskettu) { es.forEach(function (e) { if (g) e.signum = g; else delete e.signum; }); tallenna(); }
       var nimi = n === 1 ? '”' + es[0].title + '”' : n + ' tekstiä';
       var as = n === 1 ? (es[0].asiasanat || []).join(', ') : '';
       var siirtyi = Object.keys(kkSiirtyi).length;
@@ -3144,14 +3224,17 @@
     });
     uusi.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); lisaaUusi(); } });
     ajKentta.addEventListener('input', function () { ajKoskettu = true; kerro(''); });
-    ajKentta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('button[data-k="ok"]', pop).click(); } });
+    [ajKentta, sgKentta].forEach(function (k) {
+      k.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('button[data-k="ok"]', pop).click(); } });
+    });
+    sgKentta.addEventListener('input', function () { sgKoskettu = true; });
   }
 
   /* Kellarin veivihyllystön järjestykset (käyttäjän pyyntö 17.11.2026). Pino pysyy pinona: sen järjestys on aina se, missä
      tekstit tulivat. Ryhmät ovat kortiston välikortteja (li.valiots); asiasanoittain sama teksti voi olla useassa ryhmässä. */
   var JARJ = [['luettu', 'luetuksi merkitsemisen mukaan'], ['tekija', 'tekijän mukaan'], ['kirjoittaja', 'kirjoittajan mukaan'], ['ajoitus', 'ajoituksen mukaan'],
-    ['laji', 'lajin mukaan'], ['asiasana', 'asiasanojen mukaan'], ['alkupera', 'alkuperän mukaan'],
-    ['merkinnat', 'merkintöjen määrän mukaan'], ['edistyminen', 'edistymisen mukaan']];
+    ['laji', 'lajin mukaan'], ['asiasana', 'asiasanojen mukaan'], ['signum', 'signumin mukaan'], ['kieli', 'kielen mukaan'], ['pituus', 'pituuden mukaan'],
+    ['alkupera', 'alkuperän mukaan'], ['merkinnat', 'merkintöjen määrän mukaan'], ['edistyminen', 'edistymisen mukaan']];
   function jarjNyt() { return JARJ.some(function (j) { return j[0] === aset.kellariJarj; }) ? aset.kellariJarj : 'luettu'; }
   function aakkos(a, b) { return String(a).localeCompare(String(b), 'fi', { sensitivity: 'base' }); }
   // Tekijä (käyttäjän pyyntö 17.11.2026): verkkojulkaisun (blogi, lehti, hakuteos) tekijä on julkaisu, kuten pinon lisätiedossa
@@ -3181,7 +3264,26 @@
     if (muut.length === 1 && !muut[0].ots) muut = muut[0].es.length ? [{ ots: 'Luetut', es: muut[0].es }] : [];
     return [{ ots: 'Käsikirjasto', es: kk }].concat(muut);
   }
+  // Käänteinen järjestys (aset.kellariKaant): kortit ja niiden tekstit toisin päin. Kiinteät ryhmät (laji, alkuperä, pinon
+  // tilat) pysyvät paikallaan, ja kokoava kortti (Ilman …) on aina viimeisenä.
+  var JARJ_KIINTEA = { luettu: 1, laji: 1, alkupera: 1 };
+  var JARJ_LOPPUUN = { 'Ilman kirjoittajaa': 1, 'Ajoittamattomat': 1, 'Ilman asiasanaa': 1, 'Ilman signumia': 1, 'Kieli tunnistamatta': 1, 'Pituus tuntematon': 1 };
   function jarjestaMuut(nak) {
+    var r = jarjestaMuut0(nak);
+    if (!aset.kellariKaant) return r;
+    r.forEach(function (g) { g.es = g.es.slice().reverse(); });
+    if (JARJ_KIINTEA[jarjNyt()]) return r;
+    var loppu = r.filter(function (g) { return JARJ_LOPPUUN[g.ots]; });
+    return r.filter(function (g) { return !JARJ_LOPPUUN[g.ots]; }).reverse().concat(loppu);
+  }
+  // Signumit luonnollisessa järjestyksessä (RAA 2 ennen RAA 10). Kortti on signumin ensimmäinen sana, joten saman alkusanan
+  // tekstit ovat yhdessä omassa järjestyksessään (kokoelma, rakennekortti).
+  function signumVertaa(a, b) { return String(a).localeCompare(String(b), 'fi', { numeric: true, sensitivity: 'base' }); }
+  var KIELI_NIMI = { fi: 'Suomi', en: 'Englanti', de: 'Saksa', fr: 'Ranska', sv: 'Ruotsi', lt: 'Liettua', la: 'Latina', ru: 'Venäjä', uk: 'Ukraina',
+    kyr: 'Muu kyrillinen', el: 'Kreikka', grc: 'Muinaiskreikka' };
+  var PITUUS = [[2000, 'Lyhyet (alle 2 000 sanaa)'], [10000, 'Keskipitkät (2 000–10 000 sanaa)'], [50000, 'Pitkät (10 000–50 000 sanaa)'],
+    [Infinity, 'Kirjan mittaiset (yli 50 000 sanaa)']];
+  function jarjestaMuut0(nak) {
     var j = jarjNyt(), luettuEnsin = function (x, y) { return (y.luettu || 0) - (x.luettu || 0); };
     if (j === 'luettu') {
       if (!aset.kellariPino) return [{ es: nak }];
@@ -3233,6 +3335,27 @@
         return k.length ? k.filter(function (x, i) { return k.indexOf(x) === i; }) : '\u0000';
       }, function (k) { return k === '\u0000' ? 'Ilman asiasanaa' : sanat[k]; }, nimet.concat(['\u0000']));
     }
+    if (j === 'signum') {
+      a.sort(function (x, y) { return (!x.signum) - (!y.signum) || signumVertaa(x.signum || '', y.signum || '') || aakkos(x.title, y.title); });
+      var sgOts = {}, sgJarj = [], sgKortti = function (e) { return e.signum ? e.signum.split(' ')[0] : ''; };
+      a.forEach(function (e) { var w = sgKortti(e), k = w.toLowerCase(); if (w && !sgOts[k]) { sgOts[k] = w; sgJarj.push(k); } });
+      return ryhmita(a, function (e) { return sgKortti(e).toLowerCase() || '\u0000'; },
+        function (k) { return k === '\u0000' ? 'Ilman signumia' : sgOts[k]; }, sgJarj.concat(['\u0000']));
+    }
+    if (j === 'kieli') {
+      a.sort(luettuEnsin);
+      var kn = function (e) { return e.kp ? KIELI_NIMI[e.kieli] || '' : ''; }, kielet = [];
+      a.forEach(function (e) { var k = kn(e); if (k && kielet.indexOf(k) < 0) kielet.push(k); });
+      kielet.sort(aakkos);
+      return ryhmita(a, function (e) { return kn(e) || '\u0000'; }, function (k) { return k === '\u0000' ? 'Kieli tunnistamatta' : k; }, kielet.concat(['\u0000']));
+    }
+    if (j === 'pituus') {
+      a.sort(function (x, y) { return (!x.kp) - (!y.kp) || (x.sanat || 0) - (y.sanat || 0) || aakkos(x.title, y.title); });
+      return ryhmita(a, function (e) {
+        if (!e.kp) return 'x';
+        for (var i = 0; ; i++) if ((e.sanat || 0) < PITUUS[i][0]) return i;
+      }, function (k) { return k === 'x' ? 'Pituus tuntematon' : PITUUS[k][1]; }, [0, 1, 2, 3, 'x']);
+    }
     if (j === 'alkupera') {
       var lahde = function (e) { return e.sivusto || e.host || ''; };
       a.sort(function (x, y) { return aakkos(lahde(x), lahde(y)) || luettuEnsin(x, y); });
@@ -3251,6 +3374,57 @@
     return ryhmita(a, function (e) { var p = e.pct || 0; return p >= 95 ? 'a' : p >= 50 ? 'b' : p > 0 ? 'c' : 'd'; },
       function (k) { return { a: 'Luettu loppuun', b: 'Yli puolet', c: 'Alle puolet', d: 'Avaamatta' }[k]; }, ['a', 'b', 'c', 'd']);
   }
+  /* Aikajana (ajoituksen mukaan): vuosisadat, joilla on tekstejä, yhtä leveinä jaksoina aikajärjestyksessä (myös käänteisessä),
+     ja tekstit salmiakkeina ajoituksensa kohdalla, kuten lukijan aikajanalla. Jakso on vuosisadan välikortin suodatin: napautus
+     näyttää vain sen kortin, toinen napautus kaikki. Ei-peräkkäisten vuosisatojen välissä viiva katkeaa. Käsikirjasto ja
+     ajoittamattomat eivät ole janalla. */
+  var kkJanaRyhmat = null;
+  function kkVuosisata(v) {
+    var c = Math.floor(Math.abs(v) / 100) * 100;
+    return v < 0 ? { s: -(c + 99), nimi: (c || 99) + ' eaa.' } : { s: c, nimi: c ? String(c) : '1 jaa.' };
+  }
+  function piirraKkJana() {
+    var el = $('#kk-jana'), r = kkJanaRyhmat, jaksot = [];
+    (r || []).forEach(function (g) {
+      if (!g.ots || g.ots === 'Käsikirjasto' || g.ots === 'Ajoittamattomat') return;
+      var vv = g.es.map(lkVuosi).filter(function (v) { return v != null; });
+      if (vv.length) jaksot.push({ ots: g.ots, n: g.es.length, vs: kkVuosisata(vv[0]), vv: vv });
+    });
+    jaksot.sort(function (a, b) { return a.vs.s - b.vs.s; });
+    el.hidden = jaksot.length < 1 || $('#jarj-rivi').hidden;
+    var W = el.hidden ? 0 : el.clientWidth;
+    if (!W) { el.innerHTML = ''; return; }
+    var PAD = 6, VALI = 12, Y = 11, katkot = 0;
+    jaksot.forEach(function (j, i) { if (i && j.vs.s - jaksot[i - 1].vs.s > 100) katkot++; });
+    var w = (W - 2 * PAD - katkot * VALI) / jaksot.length, x = PAD, f = function (n) { return Math.round(n * 100) / 100; }, svg = '';
+    jaksot.forEach(function (j, i) {
+      if (i && j.vs.s - jaksot[i - 1].vs.s > 100) x += VALI;
+      var on = tila.kortti === j.ots, nahty = {}, ss = '';
+      j.vv.forEach(function (v) {
+        var sx = f(x + w * Math.min(.97, Math.max(.03, (v - j.vs.s + .5) / 100)));
+        if (!nahty[sx]) { nahty[sx] = 1; ss += '<path class="kj-s" d="' + sal(sx, Y, 3.38, 4.51) + '"/>'; }
+      });
+      svg += '<g class="kj-jakso' + (on ? ' on' : '') + '" data-ots="' + esc(j.ots) + '"><title>' + esc(j.ots) + ' (' + j.n + ')</title>' +
+        '<rect class="kj-alue" x="' + f(x - PAD / 2) + '" y="0" width="' + f(w + PAD) + '" height="34"/>' +
+        '<path class="kj-viiva" d="M' + f(x) + ' ' + Y + 'H' + f(x + w) + 'M' + f(x) + ' ' + (Y - 4) + 'V' + (Y + 4) + '"/>' + ss +
+        '<text class="kj-ots" x="' + f(x) + '" y="30">' + esc(j.vs.nimi) + '</text></g>';
+      x += w;
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' 34" role="group" aria-label="Aikajana">' + svg + '</svg>';
+    // Päällekkäiset vuosisatojen nimet: vain ensimmäinen, joka mahtuu.
+    var oikea = -Infinity;
+    $$('text.kj-ots', el).forEach(function (t) {
+      var b = t.getBBox();
+      if (b.x < oikea + 6) t.style.display = 'none'; else oikea = b.x + b.width;
+    });
+  }
+  $('#kk-jana').addEventListener('click', function (ev) {
+    var g = ev.target.closest('g.kj-jakso');
+    if (g) suodataKortti(g.dataset.ots);
+  });
+  window.addEventListener('resize', function () { if (!$('#kk-jana').hidden) piirraKkJana(); });
+  // Tuhannet sitovalla välilyönnillä (12 400), kuten suomessa; ei toLocaleStringiä, jonka erotin vaihtelee selaimittain.
+  function lukuSanoin(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   // Kellarin veivihyllystön tietorivin lisät järjestyksen mukaan.
   function jarjTieto(e) {
     var j = jarjNyt(), t = [];
@@ -3260,6 +3434,8 @@
       t.push(m.al ? m.al + (m.al === 1 ? ' alleviivaus' : ' alleviivausta') + (m.ki ? ', ' + m.ki + (m.ki === 1 ? ' kirjaus' : ' kirjausta') : '') : 'ei merkintöjä');
     }
     if (j === 'alkupera' && e.host && e.host !== e.sivusto) t.push(e.host);
+    if (j === 'signum' && e.signum) t.push(e.signum);
+    if (j === 'pituus' && e.kp) t.push(lukuSanoin(e.sanat || 0) + (e.sanat === 1 ? ' sana' : ' sanaa'));
     return t;
   }
   $('#jarj').addEventListener('click', function () {
@@ -3268,8 +3444,15 @@
       JARJ.map(function (j) {
         return '<button type="button" class="vk" data-k="j-' + j[0] + '" aria-pressed="' + (jarjNyt() === j[0]) + '">' + VALITSE + '<span>' + j[1] + '</span></button>';
       }).join('') +
-      '<button type="button" class="vk erotin" data-k="pino" aria-pressed="' + !!aset.kellariPino + '">' + VALITSE + '<span>mukana myös pinon tekstit</span></button>',
+      '<button type="button" class="vk erotin" data-k="kaant" aria-pressed="' + !!aset.kellariKaant + '">' + VALITSE + '<span>käänteinen järjestys</span></button>' +
+      '<button type="button" class="vk" data-k="pino" aria-pressed="' + !!aset.kellariPino + '">' + VALITSE + '<span>mukana myös pinon tekstit</span></button>',
       'jarj', function (k, nappi) {
+        if (k === 'kaant') {
+          aset.kellariKaant = aset.kellariKaant ? 0 : 1; tallennaAset();
+          nappi.setAttribute('aria-pressed', String(!!aset.kellariKaant));
+          piirraNimikkeet();
+          return true;
+        }
         if (k === 'pino') {
           aset.kellariPino = aset.kellariPino ? 0 : 1; tallennaAset();
           nappi.setAttribute('aria-pressed', String(!!aset.kellariPino));
@@ -3440,10 +3623,12 @@
   function piirraNimikkeet() {
     var ark = tila.arkisto, nak = naytettavat(ark), ul = $('#nimikkeet');
     if (ark) lkTaydenna();
-    var ryhmat = ark && !tila.omappi ? jarjesta(nak) : [{ es: nak }];
+    if (ark && !tila.omappi && (jarjNyt() === 'kieli' || jarjNyt() === 'pituus')) kpTaydenna();
+    var ryhmat = ark && !tila.omappi ? jarjesta(nak) : [{ es: nak }], kaikki = ryhmat;
     // Välikortin suodatus: vain valittu ryhmä; jos sitä ei enää ole (järjestys vaihtui, ryhmä tyhjeni), kaikki.
     var kortti = tila.kortti && ryhmat.filter(function (r) { return r.ots === tila.kortti; })[0];
     if (kortti) ryhmat = [kortti]; else tila.kortti = null;
+    kkJanaRyhmat = ark && !tila.omappi && jarjNyt() === 'ajoitus' ? kaikki : null;
     tila.korttiEs = kortti ? kortti.es : null;
     var nyky = {};
     nakyvat().forEach(function (e) { if (valitut[e.id]) nyky[e.id] = 1; });
@@ -3464,10 +3649,12 @@
     $('#jarj-rivi').hidden = !ark || tila.omappi || nak.length < 2 && !aset.kellariPino;
     var jarjArvo = JARJ.filter(function (j) { return j[0] === jarjNyt(); })[0][1];
     $('#jarj-arvo').textContent = jarjArvo;
-    $('#jarj').setAttribute('aria-label', 'Järjestys: ' + jarjArvo);
+    $('#jarj').setAttribute('aria-label', 'Järjestys: ' + jarjArvo + (aset.kellariKaant ? ', käänteinen' : ''));
+    $('#jarj').classList.toggle('kaant', !!aset.kellariKaant);
     $('#sanasto-osa').hidden = !lista.some(function (e) { return e.asiasanat && e.asiasanat.length; });
     $('#kortit-osa').hidden = !kortti;
     $('#jarj-linkit').hidden = $('#jarj-rivi').hidden || $('#sanasto-osa').hidden && $('#kortit-osa').hidden;
+    piirraKkJana();
     paivitaValinta();
   }
   function valitutEt() { return nakyvat().filter(function (e) { return valitut[e.id]; }); }
@@ -5737,7 +5924,19 @@
     // Kulman raksilaatikko (.sulje-ik) ulottuu valikon yli ylös ja oikealle: se pysyy ruudulla kuten valikko.
     var k = pop.querySelector('.sulje-ik') ? KULMA_YLI : 0;
     pop.style.left = clamp(x, 8, vw - w - 8 - k) + 'px';
-    pop.style.top = clamp(y, yla + 8 + k, ala - h - 8) + 'px';
+    pop.style.top = (y = clamp(y, yla + 8 + k, ala - h - 8)) + 'px';
+    // Raksin napautusalue (36 px, valikon yläkulmasta ylös ja oikealle) ei saa olla kahvan otteen päällä: valikko on kahvojen
+    // päällä, ja kosketuksen kohdistus vei otteen reunaan osuneen kosketuksen raksille, joten kahvan veto sulki valinnan
+    // (valinta ruudun oikeassa laidassa, valikko sen alla). Silloin valikko siirtyy otteen alle tai, jos tila ei riitä, valinnan yläpuolelle.
+    if (k && y >= rect.bottom && kahvatEl && !kahvatEl.hidden) {
+      var rk = pop.querySelector('.sulje-ik').getBoundingClientRect(), yli = 0;
+      $$('.k-ote', kahvatEl).forEach(function (o) {
+        var r = o.getBoundingClientRect();
+        if (r.width && r.right > rk.left && r.left < rk.right && r.bottom > rk.top && r.top < rk.bottom) yli = Math.max(yli, Math.ceil(r.bottom - rk.top));
+      });
+      if (yli && y + yli <= ala - h - 8) pop.style.top = (y + yli) + 'px';
+      else if (yli && rect.top - h - 8 >= yla + 8 + k) pop.style.top = (rect.top - h - 8) + 'px';
+    }
   }
   // Raksilaatikon (20 px, keskipiste valikon reunaviivan sisäkulmassa) ylitys valikon reunasta.
   var KULMA_YLI = 9;
@@ -6488,7 +6687,55 @@
   // v: valmis teksti pinosta avattaessa (null: ei valmista, tallennetaan); undefined muilla reiteillä (ei käytetä eikä tallenneta).
   // Avauksen kaatuminen (jäsennys tai asettelu) ei jätä tyhjää tai puolivalmista lukijaa: pinoon ja ilmoitus. Osoitteen #-osa
   // tyhjennetään, jotta saman nimikkeen napautus pinossa avaa sen uudelleen (sama #id= ei laukaisisi hashchangea).
+  /* Tekstin käyttämät kirjasimet ladataan ennen ensimmäistä asettelua, enintään FONTTI_MS: Literata, kursiivi ja niiden
+     osajoukot (kreikka, latinan laajennus, kyrillinen) sekä Luin IPA, jos tekstissä on merkki, jota Literatassa ei ole.
+     Muuten lataus asettelee koko tekstin toiseen kertaan (loadingdone), raskaassa tekstissä sekunteja. Jo ladatut eivät
+     viivytä avausta. Lihava Luin IPA ei ole mukana (harvinainen); se ja aikarajan ylittävä lataus asettelevat kuten ennen. */
+  var FONTTI_MS = 400, avausNro = 0, ladattuEnnen = null;
+  // Literatan yhdistyvät diakriitit (luin/fontit/*.woff2:n merkistö): muut diakriitit piirtää Luin IPA rypäänä.
+  var LITERATAN_DIAKRIITIT = /[\u0300-\u0304\u0306-\u030C\u030F\u0311\u0312\u031B\u0323\u0324\u0326-\u0328\u032E\u0331]/;
+  function unicodeAlueet(r) {
+    return String(r || '').replace(/\s/g, '').split(',').map(function (osa) {
+      var m = /^U\+([0-9A-F?]+)(?:-([0-9A-F]+))?$/i.exec(osa);
+      return m ? [parseInt(m[1].replace(/\?/g, '0'), 16), m[2] ? parseInt(m[2], 16) : parseInt(m[1].replace(/\?/g, 'F'), 16)] : [0, 0x10FFFF];
+    });
+  }
+  function fonttiLataukset(md) {
+    if (md == null || !document.fonts || !document.fonts.load || !document.fonts.check) return null;
+    var nahty = {}, merkit = 'a', ipa = '', ipaAlueet = [];
+    for (var i = 0; i < md.length; i++) {
+      var c = md.charCodeAt(i), m;
+      if (c < 0x100) continue;
+      m = c >= 0xD800 && c < 0xDC00 ? md.substr(i++, 2) : md.charAt(i);
+      if (!nahty[m]) { nahty[m] = 1; merkit += m; }
+    }
+    document.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '') === 'LuinIPA' && !ipaAlueet.length) ipaAlueet = unicodeAlueet(f.unicodeRange); });
+    // Luin IPA vain merkeille, joita Literatassa ei ole: sen alueen perusmerkit (latinan kirjaimet, β θ χ) piirtää Literata.
+    Object.keys(nahty).forEach(function (m) {
+      var c = m.codePointAt(0);
+      if (c < 0x250 && !(c >= 0x1C0 && c <= 0x1C3) || c === 0x3B2 || c === 0x3B8 || c === 0x3C7 || LITERATAN_DIAKRIITIT.test(m)) return;
+      if (ipaAlueet.some(function (a) { return c >= a[0] && c <= a[1]; })) ipa += m;
+    });
+    var tarve = [['1em Literata', merkit], ['italic 1em Literata', merkit]];
+    if (ipa) tarve.push(['1em LuinIPA', ipa], ['italic 1em LuinIPA', ipa]);
+    tarve = tarve.filter(function (t) { try { return !document.fonts.check(t[0], t[1]); } catch (err) { return false; } });
+    return tarve.length ? tarve.map(function (t) { return document.fonts.load(t[0], t[1]); }) : null;
+  }
   function avaa(e, md, doc, v) {
+    var n = ++avausNro, h = location.hash, lataukset = fonttiLataukset(md), tehty = false;
+    if (!lataukset) return avaaNyt(e, md, doc, v);
+    // Toinen avaus tai siirtymä ehti odotuksen aikana: tätä ei avata.
+    var aja = function () { if (tehty) return; tehty = true; if (n === avausNro && location.hash === h) avaaNyt(e, md, doc, v); };
+    Promise.all(lataukset).then(aja, aja);
+    setTimeout(aja, FONTTI_MS);
+  }
+  function avaaNyt(e, md, doc, v) {
+    // Asettelua ennen ladatut kirjasimet ovat jo tässä asettelussa: niiden myöhäinen loadingdone ei asettele uudelleen.
+    if (window.WeakSet && document.fonts && document.fonts.forEach) {
+      ladattuEnnen = new WeakSet();
+      document.fonts.forEach(function (f) { if (f.status === 'loaded') ladattuEnnen.add(f); });
+    }
+    tila.kylma = true;
     try { avaaTeksti(e, md, doc, v); } catch (err) {
       if (window.console) console.error(err);
       nyt = null;
@@ -6765,7 +7012,7 @@
       var cs = getComputedStyle(el), tila_ = cs.display === 'none' ? 0 : el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (tila_ <= 0) return false;
       return suojatutSolmut(el).some(function (n) {
-        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g, m;
+        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+|[\u0400-\u04FF]+/g, m;
         while ((m = re.exec(v))) {
           r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
           if (r.getClientRects().length > 1 || r.getBoundingClientRect().width > tila_ + 0.5) return true;
@@ -6788,11 +7035,11 @@
       var cs = getComputedStyle(el), tila_ = cs.display === 'none' ? 0 : el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (tila_ <= 0) return;
       suojatutSolmut(el).forEach(function (n) {
-        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g, m, orig = [];
+        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+|[\u0400-\u04FF]+/g, m, orig = [];
         while ((m = re.exec(v))) {
           var r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
           if (r.getBoundingClientRect().width <= tila_ + 0.5) continue;
-          var h = LuinMD.tavuta(m[0], 'tihea');
+          var h = /^[\u0400-\u04FF]/.test(m[0]) ? LuinMD.tavutaRu(m[0], 'tihea') : LuinMD.tavuta(m[0], 'tihea');
           for (var i = 0, j = 0; i < h.length; i++) { if (h.charCodeAt(i) === 0xAD) orig.push(m.index + j); else j++; }
         }
         if (orig.length) lisaa.push({ n: n, orig: orig });
@@ -7101,7 +7348,10 @@
     sovitaHuomiot();
     mene(k || { b: 0, o: 0 });
     sijoitaLaatikot();
-    tila.asetteluMs = performance.now() - asT0;
+    // Tekstin ensimmäinen asettelu on kylmä (selaimen kirjasinten muotoilu ja mittaukset ensi kertaa) ja kestää toistuvaa
+    // selvästi kauemmin, joten raskaus (raskas()) luetaan toistuvasta asettelusta kuten asetuksen napautuksesta.
+    tila.asetteluMs = tila.kylma ? 0 : performance.now() - asT0;
+    tila.kylma = false;
   }
 
   // yla: vierityksessä kohdan rivin paikka, jos se ei ole YLA (hyppy mobiilin palkkien ollessa auki).
@@ -7303,7 +7553,8 @@
     };
     document.fonts.addEventListener('loadingdone', function (e) {
       if (!nyt) return;
-      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(fonttiKaytossa)) return;
+      // Asettelua ennen ladattu kirjasin (avaaNyt()) on jo asettelussa.
+      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(function (f) { return !(ladattuEnnen && ladattuEnnen.has(f)) && fonttiKaytossa(f); })) return;
       if (!pop.hidden) { asetteluOdottaa = true; return; }
       asettele(tila.ankkuri);
     });
@@ -9096,7 +9347,8 @@
     // pääluvun otsikkoon nauha oli liian kiinni). Sivun yläreunassa (ei edellistä riviä) nauhan yläpuolelle
     // jätetään mieluiten NAUHA_KATTO, ettei nauha nuole kattoa; ahtaassa välissä väli jaetaan tasan.
     var vali = nousu - raja, tilaa = vali - NAUHA_K;
-    if (tilaa < 4) return reunus;
+    // Ahdas (otsikon alla ei 4 px:n väliä): nauha reunukseen ensimmäisen rivin kohdalle. Merkintä testille (testi.js).
+    if (tilaa < 4) { reunus.ahdas = true; return reunus; }
     var g = /^H[1-6]$/.test(el.tagName) ? Math.max(4, 0.45 * m.fs) : 4, ala = Math.min(g, tilaa / 2);
     if (sivut && raja === yla) ala = Math.max(Math.min(ala, tilaa - NAUHA_KATTO), Math.min(2, tilaa / 2));
     return { left: r.left, top: nousu - NAUHA_K - ala };
@@ -9180,6 +9432,7 @@
       if (sivut && Math.floor((r.left - al + 2) / tila.stride) !== tila.sivu) return;
       var n = document.createElement('span'), q = nauhanPaikka(k, r, sr, vasen, sivut);
       n.className = 'km luin-ui'; n.dataset.k = k.id; n.innerHTML = NAUHA;
+      if (q.ahdas) n.dataset.ahdas = '';
       n.setAttribute('role', 'button'); n.setAttribute('aria-label', 'Kirjanmerkki');
       if (sivut) n.style.position = 'fixed';
       n.style.left = (sivut ? q.left : q.left - sr.left) + 'px';
@@ -10757,7 +11010,7 @@
 
   // Testejä ja kehitystä varten (ks. kehittäjän opas, tusina-rata: oppaat/luin-kehittajan-opas.md, "Testaus").
   window.__luin = { raskasRaja: function (ms) { RASKAS_MS = ms; }, pdfAineisto: function (e, md) { return pdfAineisto(e, md); },
-    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
+    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, sivulle: function (p) { sivulle(p); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
     // Sanaselitys tekstin kohdasta (b, s, e) ja selitettävän ympäristö (sanaselitys-testi.js).
     selitys: function (b, s, e) { sanaselitys([{ b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }], nyt.blocks[b].getBoundingClientRect()); },
     selitysYmparisto: function (b, s, e) { var sg = { b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }, y = skYmparisto(sg); y.kieli = skKieli(sg, y); return y; },

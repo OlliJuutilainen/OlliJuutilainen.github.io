@@ -535,6 +535,19 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
   sama('liettuan kirjallisuusotsikot luetteloksi', lkm(bib, /<p class="bib/g), 2);
 })();
 
+// Venäjä: kyrillisen sanan tavusäännöt (ь, ъ ja й edellisen tavun loppuun, konsonanttiryhmästä viimeinen seuraavaan).
+(() => {
+  const tavut = (w, t) => M.tavutaRu(w, t).replace(/­/g, '-');
+  const T = { L: 2, R: 2, min: 5, c: true }, V = { L: 3, R: 3, min: 8, c: false };
+  [['государство', 'го-су-дарст-во'], ['большой', 'боль-шой'], ['подъезд', 'подъ-езд'], ['район', 'рай-он'], ['сестра', 'сест-ра'],
+    ['Достоевский', 'Дос-то-евс-кий'], ['семья', 'семья'], ['радио', 'ра-дио'], ['философия', 'фи-ло-со-фия'], ['касса', 'кас-са'],
+    ['русский', 'рус-ский'], ['українська', 'ук-ра-їнсь-ка']]
+    .forEach(([w, o]) => sama('venäjän tavutus innokkaana: ' + w, tavut(w, T), o));
+  sama('venäjän tavutus maltillisena: konsonanttiryhmä, ei yksinäisen konsonantin rajaa', tavut('мировоззрение', V), 'мировоз-зрение');
+  sama('venäjän tavutus maltillisena: lyhyt sana ennallaan', tavut('сестра', V), 'сестра');
+  sama('venäjän tavutus: latinan kirjain jättää sanan rauhaan', tavut('Leninград', T), 'Leninград');
+})();
+
 // Lomitettu käännös (16.11.2026, Perseus): etukentän ladonta tekee lainauksista käännöksiä; lähderivi ei ole lähde.
 (() => {
   const runko = '# Valtio\n\n^327a^ κατέβην χθὲς εἰς Πειραιᾶ.\n\n> I went down yesterday to the Peiraeus.\\\n> – Sokrates\n\n^327b^ προσευξάμενοι δὲ.\n\n> After we had said our prayers.\n';
