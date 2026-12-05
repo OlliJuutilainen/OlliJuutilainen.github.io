@@ -183,8 +183,8 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   t('tilarivi: osumat ja sivustot', new RegExp('^' + kantKaikki + ' osumaa \\d+ sivustolla').test(await page.textContent('#o-tila')), await page.textContent('#o-tila'));
   await nappi('kieli', 'suomi'); await odota();
   const kantFi = await ryhmat(), kantFiN = kantFi.reduce((n, r) => n + r.n, 0);
-  // Finlex mukana: suomenkieliset asiasanat alkavat kant- (kantaja, kantelu).
-  t('kant + suomi: vain suomenkielisiä sivustoja', kantFiN > 0 && kantFiN < kantKaikki && kantFi.every(x => /Ensyklopedia Logos|Snellman|SLS|Project Gutenberg|Finlex/.test(x.s)), kantFi.map(x => x.s + ' ' + x.n).join(' | '));
+  // Finlex mukana: suomenkieliset asiasanat alkavat kant- (kantaja, kantelu). Wikisourcen suomenkieliset runot (kantele, kantamaan).
+  t('kant + suomi: vain suomenkielisiä sivustoja', kantFiN > 0 && kantFiN < kantKaikki && kantFi.every(x => /Ensyklopedia Logos|Snellman|SLS|Project Gutenberg|Finlex|Wikisource/.test(x.s)), kantFi.map(x => x.s + ' ' + x.n).join(' | '));
   t('korin luku seuraa otsikko-osumia', Number(await page.textContent('button.kori[data-f="kieli"][data-v="suomi"] .n')) === kantFiN);
   await page.click('#s-tyhjenna');
   await page.fill('#s-haku', 'kant'); await page.click('button.salmiakki'); await odota();
