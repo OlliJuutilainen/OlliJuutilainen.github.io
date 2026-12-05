@@ -2121,8 +2121,8 @@
      Politologijassa ja Kalbotyrassa. Problemos: ei mainoksia eikä lahjoituspyyntöä, CC BY 4.0. */
   const OJS_ABSTRAKTI = /^(santrauka|anotacija|abstract|summary|résumé|resume|zusammenfassung|tiivistelmä|resumen|resumo|resum|riassunto|аннотация|резюме)$/i;
   const OJS_AVAINSANAT = /^(pagrindiniai žodžiai|reikšminiai žodžiai|raktiniai žodžiai|raktažodžiai|esminiai žodžiai|keywords|key words|schlüsselwörter|mots-clés|palabras clave|palavras-chave|paraules clau|parole chiave|avainsanat|asiasanat|ключевые слова)$/i;
-  const OJS_LUETTELO = /^(literatūra|literatūros sąrašas|naudota literatūra|cituota literatūra|šaltiniai|šaltinių sąrašas|šaltiniai ir literatūra|literatūra ir šaltiniai|bibliografija|references|reference list|bibliography|literature|sources|works cited|kirjallisuus|lähteet|literatur|bibliographie|referencias( bibliográficas)?|referências( bibliográficas)?|referències|bibliografía|bibliografia)$/i;
-  const OJS_TEKIJAT = /^(der autor|die autorin|die autor(inn)?en|die autor\*innen|zu den autor\*?innen|about the authors?|notes on contributors|sobre (el|la|los|las) autor(a|es|as)?|sobre (o|a|os|as) autor(a|es|as)?)$/i;
+  const OJS_LUETTELO = /^(literatūra|literatūros sąrašas|naudota literatūra|cituota literatūra|šaltiniai|šaltinių sąrašas|šaltiniai ir literatūra|literatūra ir šaltiniai|bibliografija|references|reference list|bibliography|literature|sources|works cited|kirjallisuus|lähteet|literatur|bibliographie|referencias( bibliográficas)?|referências( bibliográficas)?|referències|bibliografía|bibliografia|referanser|referencer|referenser|litteraturliste|litteraturlista|litteraturförteckning|kilder|källor|kasutatud kirjandus)$/i;
+  const OJS_TEKIJAT = /^(der autor|die autorin|die autor(inn)?en|die autor\*innen|zu den autor\*?innen|about the authors?|notes on contributors|sobre (el|la|los|las) autor(a|es|as)?|sobre (o|a|os|as) autor(a|es|as)?|author biograph(y|ies)|forfatterbiografi(er)?|författarbiografi(er)?)$/i;
   const OJS_KUVATEKSTI = /^(\d+\s*(lentelė|pav\.|paveikslas|schema|diagrama|grafikas)|(table|figure|fig\.|chart|diagram)\s*\d+)/i;
   const OJS_OIKEUS = /copyright\s*©|creative commons|open access article/i;
   // OJS:n vika (revistas.ucm.es 89492): tekijänä PHP:n taulukon tyyppinimi Array Array; tyhjäksi.
@@ -2182,8 +2182,8 @@
   function ojsTiivistelma(L) {
     const kieli = m => m.getAttribute('xml:lang') || m.getAttribute('lang') || '';
     // Pelkistä tyhjistä (&nbsp;) koostuva tiivistelmä ei ole tiivistelmä (Filosofija. Sociologija: numeron nimiö- ja sisällyssivu
-    // Titulinis ja Turinys ovat pdf-artikkeleita).
-    const metat = n => [...L.querySelectorAll('meta[name="' + n + '"]')].filter(m => ojsArvo(m));
+    // Titulinis ja Turinys ovat pdf-artikkeleita), eikä pelkkä välimerkki (Finnisch-Ugrische Forschungenin vanhat arviot: ».«).
+    const metat = n => [...L.querySelectorAll('meta[name="' + n + '"]')].filter(m => /[\p{L}\p{N}]/u.test(ojsArvo(m)));
     const alt = metat('DC.Title.Alternative'), tiiv = metat('DC.Description').length ? metat('DC.Description') : metat('citation_abstract');
     // Ilman tiivistelmää vain pdf-linkki ja metatiedot (numeron nimiösivu), ei tyhjiä Santrauka- ja Abstract-kappaleita.
     if (!tiiv.length && !ojsMeta(L, 'citation_pdf_url')[0]) return null;
@@ -2242,6 +2242,53 @@
       doi: ojsMeta(L, 'citation_doi')[0] || '', lahde: ojsMeta(L, 'citation_abstract_html_url')[0] || osoite,
       oikeus: cc ? { teksti: r.filter(x => x !== u).concat('CC ' + cc[1].toUpperCase() + ' ' + cc[2]).join('. '), lahde: u } : null };
   }
+  /* Cappelen Damm Forskningin (NOASP) lehdet: Nordic Studies in Education, Nordisk tidsskrift for pedagogikk og kritikk,
+     Nordisk barnehageforskning ja muut noasp-teeman OJS-lehdet. Raaka galleria on article: header.article_header (lehden
+     tiedot, otsikko, tekijät ja laitokset, tiivistelmät, avainsanat, oikeuskappale, viittausohje), div.article_content
+     (vanhoissa suoraan sectionit) ja div.backmatter (kiitokset, tekijäesittelyt, kirjallisuus ul.references, alaviitteet
+     ul.footnotes). Muutetaan ojs():n yleiseen muotoon: otsikko ja oikeuskappale (ojs() poistaa nimiön sen kohdalle asti),
+     sitten tiivistelmät otsakkeineen ja avainsanat, viiva ja leipäteksti. Tiivistelmät eivät mene nimiöön, koska niissä on
+     usein monta kappaletta (nimiön tiivistelmä on yksi kappale); toisen kielen otsikko (p.Abstract-title2) kursiivina
+     otsakkeen perään. Lähdeviitteiden linkit (a.literature_reference: Greene, <a>2009</a>) tekstiksi, jotta APA-pilkku
+     lähtee; kirjallisuus kappaleiksi (p.bib), alaviitteiden otsikko pois (samanSivunViitteet). Muuttaa haettua asiakirjaa. */
+  function noasp(G) {
+    const art = G.querySelector('article'), hd = art.querySelector('header.article_header');
+    const c = G.createElement('div'), h1 = G.createElement('h1');
+    h1.textContent = rivi(hd.querySelector('h1').textContent);
+    c.append(h1);
+    const lis = hd.querySelector('p.article_license, p.license');
+    if (lis) c.append(lis);
+    const nimi = h => { const t = rivi(h && h.textContent).replace(/\s*[.:]$/, ''); return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
+    const tiiv = [];
+    hd.querySelectorAll('div.article_abstract, p.keyword').forEach(d => {
+      if (d.matches('p.keyword')) {
+        const n = nimi(d.querySelector('.label')), sanat = rivi((d.querySelector('.value') || {}).textContent);
+        if (!n || !sanat) return;
+        const p = G.createElement('p'), st = G.createElement('strong'); st.textContent = n + ':';
+        p.append(st, ' ' + sanat);
+        return tiiv.push(p);
+      }
+      const n = nimi(d.querySelector('h2, h3')), ots = d.querySelector('p[class^="Abstract-title"]');
+      [...d.querySelectorAll('p')].filter(p => p !== ots && rivi(p.textContent)).forEach((x, i) => {
+        const p = G.createElement('p');
+        if (!i && n) {
+          const st = G.createElement('strong'); st.textContent = n + '.';
+          p.append(st, ' ');
+          if (ots && rivi(ots.textContent)) { const em = G.createElement('em'), t = rivi(ots.textContent); em.textContent = /[.?!…]$/.test(t) ? t : t + '.'; p.append(em, ' '); }
+        }
+        p.append(...x.childNodes);
+        tiiv.push(p);
+      });
+    });
+    if (tiiv.length) c.append(...tiiv, G.createElement('hr'));
+    [...art.children].filter(x => x !== hd).forEach(x => c.append(x));
+    c.querySelectorAll('section.article_footnotes > h2, section.article_footnotes > h3').forEach(h => h.remove());
+    c.querySelectorAll('a.literature_reference').forEach(a => a.replaceWith(...a.childNodes));
+    c.querySelectorAll('ul.references > li').forEach(li => { const p = G.createElement('p'); p.append(...li.childNodes); li.replaceWith(p); });
+    c.querySelectorAll('ul.references, section, div.article_content, div.backmatter').forEach(x => x.replaceWith(...x.childNodes));
+    c.normalize();
+    art.replaceWith(c);
+  }
   async function ojs() {
     // Artikkelin ja gallerian tunnus voi olla numeron sijaan polkunimi (OJS:n urlPath; Journal für Psychologie
     // 0942-2285-2026-1-31/html, Athenea Digital ja Quaderns de Psicologia v26-n3-…/3481): ilman tätä leike oli tiivistelmäsivu tai tyhjä kehys.
@@ -2266,6 +2313,16 @@
       const k = G && ojsKehys(G);
       if (k) { gOs = new URL(k.getAttribute('src'), gOs).href; G = await hae(gOs); }
       if (!G) return null;
+    }
+    // Cappelen Damm Forskningin lehdet (NOASP): gallerian sivulla ei ole kehystä, vaan sivun skripti hakee HTML:n
+    // #htmlContainer-lohkoon (download/…?inline=1). Haetaan se itse myös avatulla sivulla, jotta leike on sama skriptin
+    // kanssa ja ilman.
+    if (G.querySelector('#htmlContainer') && !ojsKehys(G)) {
+      const a = G.querySelector('#htmlContainer a[href*="/article/download/"]');
+      const m = /^(.*\/article\/)view\/([^/]+)\/([^/?#]+)\/?$/.exec(new URL(gOs, location.href).pathname);
+      const u = a ? new URL(a.getAttribute('href'), gOs).href : m ? location.origin + m[1] + 'download/' + m[2] + '/' + m[3] + '?inline=1' : '';
+      const R = u && await hae(u);
+      if (R && R !== document && R.querySelector('article header.article_header h1')) { G = R; gOs = u; noasp(G); }
     }
     const h1 = [...G.querySelectorAll('h1')].find(h => rivi(h.textContent));
     const el = document.importNode(h1 ? h1.parentElement : G.body, true);
@@ -6474,6 +6531,86 @@
     const otsikko = (rivi((document.querySelector('h1') || {}).textContent) || rivi((document.querySelector('meta[property="og:title"]') || {}).content)).replace(/\u2011/g, '-');
     return { html: irrota([el]).innerHTML, otsikko, tekija: kkLuettelo(tekijat), julkaistu: aika ? (aika.getAttribute('content') || aika.getAttribute('datetime') || '').slice(0, 10) : '',
       doi, sivusto: 'The Conversation', lahde: osoite, maar: [], naytto: 'The Conversation' };
+  }
+
+  /* Kotimaisten kielten keskuksen WordPress-sivustot: Kielikello (kielikello.fi, kielenhuollon lehti vuodesta 1968) ja
+     Kielitoimiston ohjepankki (kielitoimistonohjepankki.fi). Sama teema: article#content, otsikko h1, ulkoisissa linkeissä
+     ruudunlukijan teksti (avautuu uuteen ikkunaan, siirryt toiseen palveluun) ja kuvake. Readability toisti Kielikellon
+     artikkelin loppupuolen Lisätietoa-luettelon perään ja jätti ingressin, tekijän ja julkaisutiedot pois; ohjepankista
+     jäi tyhjä Lisätietoa toisessa ohjeessa -otsikko (linkit kuvakkeineen putosivat). Kielikello: runko .post-content
+     (artikkelin pääkuva .post-header__image pois, kuvat kuvateksteineen jäävät), ingressi (.post-header__lead) tavallisena
+     ensimmäisenä kappaleena (kursiivina md.js lukisi sen alaotsikoksi), tekijät .post-header__author-namesta, kirjoittajan
+     esittely loppuun viivan jälkeen. Painetun lehden artikkelilla julkaisutietona on numero (1/1995): teos Kielikello ja
+     numero, vuosi numerosta (article:published_time on verkkoon siirron aika); verkkoartikkelilla päiväys (1.12.2026).
+     Ohjepankki: runko otsikon ja Asiasanat-otsikon välissä, muut ohjeet (.other-instructions) linkkiluetteloksi otsikkonsa
+     alle; asiasanat, palautelinkki ja jakonapit pois; julkaistu on dateModified (ohjetta päivitetään), tekijää ei ole
+     (WordPressin käyttäjänimi ei ole tekijä). Ohjepankki on CC BY-NC-ND 4.0 (alatunniste); Kielikellon käyttöehdot sallivat
+     lainaamisen lähde mainiten. Ei mainoksia eikä lahjoituspyyntöä. Mitattu 5.12.2026. */
+  const KOTUS = 'Kotimaisten kielten keskus';
+  function kotus() {
+    const kk = /(^|\.)kielikello\.fi$/.test(location.hostname), op = /(^|\.)kielitoimistonohjepankki\.fi$/.test(location.hostname);
+    if (!kk && !op) return null;
+    const art = document.querySelector('article#content');
+    const h1 = art && art.querySelector('h1');
+    if (!h1) return null;
+    const el = document.createElement('div');
+    let tekijat = [];
+    const bio = [];
+    if (kk) {
+      const runko = art.querySelector('.post-content');
+      if (!runko) return null;
+      const lead = art.querySelector('.post-header__lead');
+      if (lead && rivi(lead.textContent)) {
+        const p = document.createElement('p');
+        p.append(...[...(lead.querySelector('p') || lead).childNodes].map(n => n.cloneNode(true)));
+        el.append(p);
+      }
+      el.append(...[...runko.childNodes].map(n => n.cloneNode(true)));
+      el.querySelectorAll('.post-header__image').forEach(x => x.remove());
+      art.querySelectorAll('.post-header__author').forEach(a => {
+        const n = rivi((a.querySelector('.post-header__author-name') || {}).textContent);
+        if (!n) return;
+        tekijat.push(n);
+        const d = rivi((a.querySelector('.post-header__author-description') || {}).textContent);
+        if (d) { const p = document.createElement('p'); p.textContent = d; bio.push(p); }
+      });
+    } else {
+      // Otsikon jälkeen Asiasanat-otsikkoon (tai palautelinkkiin) asti.
+      const alku = h1.closest('header') || h1;
+      const loppu = [...art.querySelectorAll('h2, h3')].find(h => /^asiasanat$/i.test(rivi(h.textContent))) || art.querySelector('.post-header__share');
+      for (let n = alku.nextSibling; n && n !== loppu && !(loppu && n.nodeType === 1 && n.contains(loppu)); n = n.nextSibling) el.append(n.cloneNode(true));
+      el.querySelectorAll('.other-instructions').forEach(d => {
+        const ul = document.createElement('ul');
+        d.querySelectorAll('a[href]').forEach(a => {
+          const t = rivi(a.textContent);
+          if (!t) return;
+          const li = document.createElement('li'), b = document.createElement('a');
+          b.href = a.href; b.textContent = t; li.append(b); ul.append(li);
+        });
+        ul.children.length ? d.replaceWith(ul) : d.remove();
+      });
+    }
+    el.querySelectorAll('script, style, noscript, svg, button, .screen-reader-text, .post-header__share, .sb-divider').forEach(x => x.remove());
+    el.querySelectorAll('p').forEach(p => { if (!rivi(p.textContent) && !p.querySelector('img')) p.remove(); });
+    if (bio.length) el.append(document.createElement('hr'), ...bio);
+    el.querySelectorAll('div').forEach(d => d.replaceWith(...d.childNodes));
+    el.normalize();
+    if (!rivi(el.textContent)) return null;
+    const meta = n => rivi((document.querySelector('meta[property="' + n + '"]') || {}).content);
+    let julkaistu = '', numero = '';
+    if (kk) {
+      const nro = [...art.querySelectorAll('.post-header__dates a[href*="/numero/"]')].map(a => rivi(a.textContent)).find(t => /^\d+(?:[–-]\d+)?\/\d{4}$/.test(t));
+      const pv = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(rivi((art.querySelector('.post-header__dates span') || {}).textContent));
+      if (nro) { numero = nro; julkaistu = nro.split('/')[1]; }
+      else if (pv) julkaistu = pv[3] + '-' + pv[2].padStart(2, '0') + '-' + pv[1].padStart(2, '0');
+      else julkaistu = meta('article:published_time').slice(0, 10);
+    } else julkaistu = (meta('article:modified_time') || meta('article:published_time')).slice(0, 10);
+    const tiedot = kk
+      ? { teos: 'Kielikello', numero, tekija: tekijat.length > 2 ? tekijat.slice(0, -1).join(', ') + ' & ' + tekijat[tekijat.length - 1] : tekijat.join(' & '),
+        oikeus: { teksti: '© ' + KOTUS + ' ja kirjoittaja', lahde: location.origin + '/kielikellon-kayttoehdot/' }, naytto: 'Kielikello' }
+      : { sivusto: 'Kielitoimiston ohjepankki', oikeus: { teksti: '© ' + KOTUS + '. CC BY-NC-ND 4.0', lahde: 'https://creativecommons.org/licenses/by-nc-nd/4.0/' } };
+    return Object.assign(tiedot, { html: irrota([el]).innerHTML, otsikko: rivi(h1.textContent), julkaistu, yllapitaja: KOTUS,
+      lahde: osoite.split('?')[0], maar: [] });
   }
 
   /* Lääketieteellinen Aikakauskirja Duodecim (duodecimlehti.fi; mietintämyssy 22.11.2026, sivustoehdokkaat-4: Kun jatketaan 2):
@@ -23130,7 +23267,7 @@
       naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
   }
 
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, jewishEncyclopedia, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, rll, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, directorioFranciscano, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, scc, chp, simmel, noba, inMind, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, jewishEncyclopedia, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, rll, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, directorioFranciscano, gretil, theConversation, duodecim, kotus, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, scc, chp, simmel, noba, inMind, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }

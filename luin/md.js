@@ -473,7 +473,10 @@
     // tanska, ruotsi, viro ja kreikka (17.11.2026: Wikipedia-sovitteen kielet)
     'bibliografi', 'litteratur', 'litteratur på dansk', 'källor', 'vidare läsning', 'kirjandus', '(προτεινόμενη )?βιβλιογραφία',
     // hollanti (In-Mind-sovitteen nl-laitos)
-    'literatuur', 'literatuurlijst', 'bronnen', 'referenties'
+    'literatuur', 'literatuurlijst', 'bronnen', 'referenties',
+    // norja, tanska, ruotsi ja viro (Cappelen Damm Forskningin lehdet, OJS)
+    'referanser', 'referencer', 'referenser', 'litteraturliste', 'litteraturlista', 'litteraturförteckning', 'kilder', 'kildeliste',
+    'kasutatud kirjandus'
   ].join('|') + ')$', 'iu');
 
   /* ---------- Sivuseikkojen pääluvut ----------

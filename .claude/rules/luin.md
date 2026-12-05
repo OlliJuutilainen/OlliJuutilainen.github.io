@@ -219,6 +219,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Cambridge Core (`cambridge()`): `pmcNumeroviitteet()` vain, kun kirjallisuus on numeroitu (tekijä–vuosi-linkin teksti on pelkkä vuosi,
   joka näyttäisi sille numerolta); testi `--sarja cambridge`.
   OJS:n artikkelin ja gallerian tunnus voi olla polkunimi (`[^/]+`: Journal für Psychologie, Athenea Digital, Quaderns de Psicologia); testi `--sarja ojs4`.
+  Cappelen Damm Forskningin (NOASP) gallerian sivu täyttää `#htmlContainer`in skriptillä; `ojs()` hakee raa'an HTML:n itse
+  (`download/…?inline=1`), jotta leike on sama skriptin kanssa ja ilman, ja `noasp()` muuttaa sen yleiseen muotoon; testi `--sarja noasp`.
+  Kielikello ja Kielitoimiston ohjepankki (`kotus()`): Kielikellon painetun lehden artikkelin vuosi tulee numerosta (1/1995), ei
+  `article:published_time`sta (verkkoon siirron aika); testi `--sarja kotus`.
   Classics in the History of Psychology (`chp()`, opas 7.5) kokoaa kirjan hakemistosivun (`index.htm`) linkeistä myös luvun sivulta
   (enintään `KK_RAJA`). Sivut ovat windows-1252:ta vain sivun metassa, joten pesukone antaa tavut sellaisinaan kuten avesta.orgin.
   Sitovien välilyöntien lausekkeessa ei saa olla `(?:\u00a0|\s)`-vaihtoehtoa kvanttorin sisällä (`\s` sisältää sen; jumittaa välilehden). Testi `--sarja chp`.
