@@ -271,8 +271,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös), ja *Paavalin aidot kirjeet*
   (`#aidot-kirjeet`) ovat tutkijoiden yksimielisesti Paavalin itsensä kirjoittamina pitämät seitsemän (käyttäjän päätös). Rajaus ikkunan valinnoista
   (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
-  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
-  `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
+  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Jakeet ovat kappaleita numero yläindeksinä ja etukentässä `kohdat: yläindeksit`
+  (`rbJakeet()`), kuten uskonkirjat.netin Raamattu 1933/38 (sama teksti; `ukRunko()`): muuta yhdessä. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
+  `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Uskonkirjat.netin kirjat (Raamattu 1933/38, ensimmäinen luku) ovat hakemistossa
+  keräimestä `uskonkirjat`, jonka uskonkirjat.netin lyhenteet ovat samat kuin `UT_KIRJAT`in. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`
   (`--sarja pr` ennallaan).
   **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `utLuku()`, jota `laparola()` ja `uskonkirjat()` kutsuvat): molemmilla
   sivustoilla samat neljä tekstiä (`UT_TEKSTIT`), kukin parhaasta lähteestään (käyttäjän päätös): SBL kappaleineen ja

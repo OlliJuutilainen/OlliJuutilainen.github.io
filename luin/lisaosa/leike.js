@@ -3924,6 +3924,23 @@
     ['aidot-kirjeet', 'Paavalin aidot kirjeet', 'Paavalin aidot kirjeet', [45, 46, 47, 48, 50, 52, 57]],
     ['muut-kirjeet', 'muut kirjeet', 'Muut kirjeet', 58, 65], ['ilm', 'Ilmestyskirja', 'Johanneksen ilmestys', 66, 66],
     ['ut', 'koko Uusi testamentti', 'Uusi testamentti', 40, 66]];
+  // Jakeet (rbPre: numeroitu luettelo) kappaleiksi, numero yläindeksiksi kuten uskonkirjat.netin Raamattu 1933/38 (ukRunko):
+  // etukentän kohdat: yläindeksit tekee niistä Luinissa jaemerkit ja aikajanan kohdat. Palauttaa jakeiden määrän.
+  function rbJakeet(el) {
+    let n = 0;
+    el.querySelectorAll('ol').forEach(ol => {
+      let nro = +(ol.getAttribute('start') || 1);
+      const ps = [...ol.children].filter(li => li.tagName === 'LI').map(li => {
+        const p = document.createElement('p'), sup = document.createElement('sup');
+        sup.textContent = nro++;
+        p.append(sup, ' ', ...li.childNodes);
+        n++;
+        return p;
+      });
+      ol.replaceWith(...ps);
+    });
+    return n;
+  }
   const rbUtRyhma = r => RB_UT.filter(k => Array.isArray(r[3]) ? r[3].includes(+k[0]) : +k[0] >= r[3] && +k[0] <= r[4]).map(k => k[0]);
   // #-osan rajaus kirjojen numeroiksi lähteen järjestyksessä; tuntemattomat avaimet ohitetaan.
   function rbUtRisu(h) {
@@ -3953,7 +3970,7 @@
     }
     const el = document.createElement('div'), monta = valitut.length > 1;
     const otsikko = (t, taso) => { const h = document.createElement('h' + taso); h.textContent = t; el.appendChild(h); };
-    let i = 0, lukuja = 0, puuttuu = 0;
+    let i = 0, lukuja = 0, puuttuu = 0, jakeita = 0;
     for (const n of valitut) {
       const kirja = RB_UT.find(k => k[0] === n);
       if (monta) otsikko(kirja[2], 2);
@@ -3969,6 +3986,7 @@
           continue;
         }
         a.querySelectorAll(OTSIKOT).forEach(h => h.remove());
+        jakeita += rbJakeet(a);
         el.append(...a.childNodes);
         lukuja++;
       }
@@ -3982,7 +4000,7 @@
     const otsikkoTeksti = yksi ? yksi[2] : ryhma ? ryhma[2] : 'Uusi testamentti: ' + valitut.map(n => RB_UT.find(k => k[0] === n)[3]).join(', ');
     const risu = koko ? '' : '#' + (yksi ? rbUtAvain(yksi) : ryhma ? ryhma[0] : valitut.map(n => rbUtAvain(RB_UT.find(k => k[0] === n))).join(','));
     return { ...perus, html: el.innerHTML, otsikko: otsikkoTeksti, teos: koko ? 'Raamattu' : 'Raamattu / Uusi testamentti', julkaistu: '1938',
-      lahde: location.origin + '/raamattu/' + risu, maar: [],
+      kohdat: jakeita > 2 ? 'yläindeksit' : '', lahde: location.origin + '/raamattu/' + risu, maar: [],
       naytto: RB_NIMI + ' (' + (monta ? valitut.length + ' kirjaa, ' : '') + lukuja + (lukuja === 1 ? ' luku' : ' lukua') +
         (puuttuu ? ', ' + puuttuu + ' puuttuu' : '') + ')' };
   }
@@ -4008,8 +4026,9 @@
       const el = rbArtikkeli(document);
       if (kkSanoja(el) < 3) return null;
       el.querySelectorAll(OTSIKOT).forEach(h => h.remove());
+      const jakeita = rbJakeet(el);
       return { ...perus, html: el.innerHTML, otsikko: nyt[2] + ', luku ' + lukuNyt, teos: 'Raamattu / Uusi testamentti', julkaistu: '1938',
-        lahde: osoite, naytto: RB_NIMI, ps: ps([]) };
+        kohdat: jakeita > 2 ? 'yläindeksit' : '', lahde: osoite, naytto: RB_NIMI, ps: ps([]) };
     }
     const idx = kirjaNyt ? await muistiTeksti(location.origin + '/raamattu/', 8000).then(t => t ? jasenna(t) : null) : document;
     const luvut = idx ? rbUtLuvut(idx) : {};
