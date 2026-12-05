@@ -3,9 +3,12 @@
 // on vähintään OSUUS täynnä. Ilmaistasolla raja ei laskuta vaan katkaisee toiminnon UTC-vuorokauden loppuun, joten tehtävä
 // on ennakkovaroitus. Avoin vahtitehtävä päivitetään eikä uutta tehdä. Salaisuudet hallintapaneelissa (ei repoon):
 // VAHTI_CF_TOKEN (API-token, oikeus Account Analytics: Read), VAHTI_TILI (tilin tunnus) ja VAHTI_TODOIST (Todoistin API-token).
+// Ensimmäinen onnistunut ajo kirjaa kerran kuittaustehtävän, koska tavallisena päivänä vahti on hiljaa eikä hiljaisuudesta
+// erota puuttuvaa salaisuutta. Kuittaus muistetaan KV-avaimella KUITATTU (yksi luenta ajoa kohden, yksi kirjoitus kerran).
 
 export const OSUUS = 0.5;
 export const TUNNUS = "Cloudflare-vahti";
+export const KUITATTU = "vahti:kuitattu";
 
 // Ilmaistason päivärajat (Cloudflaren hinnoittelusivut). Postihuilun laatikon haku tekee kaksi KV-listausta.
 export const RAJAT = [
@@ -124,10 +127,21 @@ export async function vahti(env, nyt = Date.now()) {
   }
   const { yli, teksti } = arvioi(l);
   console.log(`[vahti] ${pv} ${JSON.stringify(l)}`);
-  if (!yli.length) return { tila: "ok", luvut: l };
+  const kv = env.LOCATIONS;
+  const kuittaamatta = kv && !(await kv.get(KUITATTU));
+  if (!yli.length) {
+    if (!kuittaamatta) return { tila: "ok", luvut: l };
+    const tapa = await kirjaa(env, `${TUNNUS} toimii (${suomeksi(pv)})`,
+      `Vahti sai käyttöluvut ja yhteyden Todoistiin. Tästä eteenpäin se kirjaa tehtävän vain, kun jokin ilmaistason ` +
+        `päiväraja on vähintään ${Math.round(OSUUS * 100)} % täynnä. Tämän tehtävän voi kuitata.\n\n` +
+        `Edellisen UTC-vuorokauden (${suomeksi(pv)}) käyttö koko Cloudflare-tilillä:\n\n${teksti}`);
+    await kv.put(KUITATTU, new Date(nyt).toISOString());
+    return { tila: "kuitattu", tapa, luvut: l };
+  }
   const tapa = await kirjaa(env,
     `${TUNNUS}: ${yli.map((r) => `${r.nimi} ${pros(r.n, r.raja)}`).join(", ")} ilmaisrajasta (${suomeksi(pv)})`,
     `Edellisen UTC-vuorokauden (${suomeksi(pv)}) käyttö koko Cloudflare-tilillä, ilmaistason päivärajat:\n\n${teksti}\n\n` +
       `Ilmaistasolla rajan ylitys katkaisee kyseisen toiminnon UTC-vuorokauden loppuun; maksullinen Workers-taso poistaa päivärajat.`);
+  if (kuittaamatta) await kv.put(KUITATTU, new Date(nyt).toISOString());
   return { tila: "yli", tapa, luvut: l };
 }
