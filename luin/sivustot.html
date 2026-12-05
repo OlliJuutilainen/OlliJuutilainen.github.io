@@ -908,10 +908,10 @@
   var hae = function (t) { return fetch('hakemisto/' + t).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
   // Sivustot, joilta nouto ei saa tekstiä: osumassa ei ole lukimeen-linkkiä. Finlexin teksti syntyy vasta sivun omasta
   // skriptistä; muut torjuvat välityspalvelimen pyynnöt (mitattu workerin kautta: Logos ja Girardian Lectionary katkaisevat
-  // yhteyden, EJP 502, Standard Ebooks 403, Gutenberg 503, Patreon 403). Tunnistetta ei naamioida selaimeksi; jos sivusto
-  // alkaa päästää noudon läpi, poista se tästä.
+  // yhteyden, EJP 502, Standard Ebooks 403, Gutenberg 503, Patreon 403, Open Library of Humanities -lehdet Anubis-tarkistussivu).
+  // Tunnistetta ei naamioida selaimeksi; jos sivusto alkaa päästää noudon läpi, poista se tästä.
   var EI_NOUTOA = { 'Finlex: oikeuskäytäntö': 1, 'Ensyklopedia Logos': 1, 'Girardian Lectionary': 1, 'European Journal of Psychoanalysis': 1,
-    'Standard Ebooks': 1, 'Project Gutenberg': 1 };
+    'Standard Ebooks': 1, 'Project Gutenberg': 1, 'Open Library of Humanities': 1 };
   var EI_NOUTOA_OSOITE = /^https?:\/\/(www\.)?patreon\.com\//;
   var LISAT = [['otsikot-gutenberg.txt', 'Gutenberg latautuu'], ['otsikot-pohjola.txt', 'Runeberg ja Litteraturbanken latautuvat'],
     ['otsikot-oikeus.txt', 'Finlexin ennakkopäätökset latautuvat']];
