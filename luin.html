@@ -1020,6 +1020,9 @@
   /* Kohtanumerot (327a; etukentän kohdat: yläindeksit, sup.kohta piirraTeksti()ssä) harmaina kuten painetun laitoksen
      reunanumerot: viitekoneistoa, ei leipätekstiä (käyttäjän pyyntö 19.11.2026). Ei okra (merkinnät) eikä ruoste (napautettava). */
   #teksti sup.kohta { color: var(--harmaa); }
+  /* Numeron perässä on kapea sitova välilyönti (piirraTeksti2()), jota tasaus ei venytä. Literatassa sitä ei ole, joten se
+     piirtyy puolikkaana välilyöntinä (0,1 em); reunus täydentää välin tavallisen välilyönnin levyiseksi (0,2 em; sup .72em). */
+  #teksti sup.kohta.sidottu { margin-right: .14em; }
   /* Osanvaihto (md.js p.vali: –––, * * *, ⁂; kohdat (i), (ii) … ilman otsikkoa, käyttäjän pyyntö 21.11.2026) keskelle kuten
      painetussa; sen jälkeinen kappale ilman sisennystä kuten jakson ensimmäinen. */
   #teksti p.vali, #teksti.sisennys p.vali, #teksti.sisennys p + p.vali { text-align: center; text-indent: 0; margin: .9em 0; break-after: avoid; }
@@ -6899,6 +6902,11 @@
       if (!tn) return;
       ykKaytetyt.push(sup);
       sup.classList.add('kohta');
+      // Numeron ja kohdan tekstin väli (¹ Ἐπειδήπερ) on näkymässä kapea sitova välilyönti (U+202F): tasaus venytti tavallista
+      // sanaväliksi, jolloin kappale näytti alkavan sisennettynä, ja numero saattoi jäädä rivin loppuun. Merkkien määrä on sama,
+      // ja nyt.txt (merkinnät, haku, valikon kopio) on jo luettu, joten siinä väli pysyy tavallisena.
+      var jalk = sup.nextSibling;
+      if (jalk && jalk.nodeType === 3 && jalk.nodeValue.charAt(0) === ' ') { jalk.nodeValue = '\u202f' + jalk.nodeValue.slice(1); sup.classList.add('sidottu'); }
       var kk = { b: y.b, o: lohkoon(el, tn, 0) };
       // Osio (Stephanus-sivu) samaan paikkaan kuin sen ensimmäinen kohta.
       if (y.osio) nyt.kohdat.push({ k: kk, nimi: y.osio, lvl: 2 });
