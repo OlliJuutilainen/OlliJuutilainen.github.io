@@ -975,7 +975,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Valinnan ja alleviivauksen valikon raksi** (käyttäjän päätös): pieni laatikko valikon oikean yläkulman päällä, ei rivin nappi
   (rivissä se sekoittui poistoikonin raksiin ja vei kapealla ruudulla tilaa). Raksi pysyy, koska reunanapautus ja pitkä alleviivaus
   vievät ne alueet, joiden napautus vain sulkisi valikon. Napautusalue jatkuu laatikosta ulospäin, ja `sijoitaPop()` pitää laatikon
-  ruudulla (`KULMA_YLI`).
+  ruudulla (`KULMA_YLI`). Napautusalue ei saa olla kahvan otteen päällä (valikko on kahvojen päällä, ja kosketuksen kohdistus vie
+  otteen reunan kosketuksen raksille, jolloin kahvan veto sulkee valinnan): valinnan alla oleva valikko siirtyy otteen alle tai yläpuolelle.
 - **Maalauskone** (käyttäjän päätös, pilotti, opas 4.3): Luinin oma maalaus (`aset.maalaus`, oletus) ottaa selaimen valinnan
   pois tekstistä tarkoituksella (`html.oma-maalaus`, käyttäjä: "lukurauhan astia, ei joka paikan höylä"); kopiointi
   on valikon napissa. Älä palauta valintaa "korjauksena". Sanaraja on `sanassa()`, jota käyttävät myös

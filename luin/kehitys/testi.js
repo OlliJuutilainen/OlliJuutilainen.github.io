@@ -1041,7 +1041,7 @@ palvelin.listen(0, async () => {
     el.scrollIntoView({ block: 'center' });
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = []; let t;
     while ((t = tw.nextNode())) { if (t.parentElement.closest('.sidenote, .fnref')) continue; const re = /[\p{L}]{6,}/gu; let m;
-      while ((m = re.exec(t.data))) { const q = document.createRange(); q.setStart(t, m.index + 2); q.setEnd(t, m.index + 3); const r = q.getClientRects()[0]; if (r) out.push({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); } }
+      while ((m = re.exec(t.data))) { const q = document.createRange(); q.setStart(t, m.index + 2); q.setEnd(t, m.index + 3); const r = q.getClientRects()[0]; if (r) out.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: m[0] }); } }
     return { b: +el.dataset.b, s: out };
   });
   const mtila = () => mp.evaluate(() => {
@@ -1266,7 +1266,10 @@ palvelin.listen(0, async () => {
   // takaisin ei pääse (käyttäjän linjaus 5.11.2026: Luin ei ole selain), lisää vie sanan Wikisanakirjan sivulle.
   sw = await sanat();
   const nEnnen = (await mtila()).n;
-  await mp.mouse.dblclick(sw.s[4].x, sw.s[4].y); await mp.waitForTimeout(350);
+  // Pienellä alkava sana: isolla alkavasta sanaselitys hakee myös pienellä kirjoitetun (Germany, germany), ja tekosanakirja
+  // vastaa kaikkeen, jolloin osumia olisi kaksi.
+  const skSana = sw.s.find((x, i) => i >= 4 && /^\p{Ll}/u.test(x.w)) || sw.s[4];
+  await mp.mouse.dblclick(skSana.x, skSana.y); await mp.waitForTimeout(350);
   const sk1 = await mp.evaluate(() => ({ luokka: document.querySelector('#pop').className, teksti: document.querySelector('#pop').innerText, linkit: [...document.querySelectorAll('#pop button.sk-sana')].map(x => x.dataset.sana),
     takaisin: !!document.querySelector('#pop .sk-takaisin'), lisaa: (document.querySelector('#pop a.sk-lisa') || {}).href || '' }));
   const sk1t = await mtila();

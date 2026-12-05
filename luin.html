@@ -5924,7 +5924,19 @@
     // Kulman raksilaatikko (.sulje-ik) ulottuu valikon yli ylös ja oikealle: se pysyy ruudulla kuten valikko.
     var k = pop.querySelector('.sulje-ik') ? KULMA_YLI : 0;
     pop.style.left = clamp(x, 8, vw - w - 8 - k) + 'px';
-    pop.style.top = clamp(y, yla + 8 + k, ala - h - 8) + 'px';
+    pop.style.top = (y = clamp(y, yla + 8 + k, ala - h - 8)) + 'px';
+    // Raksin napautusalue (36 px, valikon yläkulmasta ylös ja oikealle) ei saa olla kahvan otteen päällä: valikko on kahvojen
+    // päällä, ja kosketuksen kohdistus vei otteen reunaan osuneen kosketuksen raksille, joten kahvan veto sulki valinnan
+    // (valinta ruudun oikeassa laidassa, valikko sen alla). Silloin valikko siirtyy otteen alle tai, jos tila ei riitä, valinnan yläpuolelle.
+    if (k && y >= rect.bottom && kahvatEl && !kahvatEl.hidden) {
+      var rk = pop.querySelector('.sulje-ik').getBoundingClientRect(), yli = 0;
+      $$('.k-ote', kahvatEl).forEach(function (o) {
+        var r = o.getBoundingClientRect();
+        if (r.width && r.right > rk.left && r.left < rk.right && r.bottom > rk.top && r.top < rk.bottom) yli = Math.max(yli, Math.ceil(r.bottom - rk.top));
+      });
+      if (yli && y + yli <= ala - h - 8) pop.style.top = (y + yli) + 'px';
+      else if (yli && rect.top - h - 8 >= yla + 8 + k) pop.style.top = (rect.top - h - 8) + 'px';
+    }
   }
   // Raksilaatikon (20 px, keskipiste valikon reunaviivan sisäkulmassa) ylitys valikon reunasta.
   var KULMA_YLI = 9;
