@@ -110,7 +110,7 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   // 1. Etusivu: koko Uusi testamentti, kaikki kirjat ja ryhmä koko Uusi testamentti valittuina.
   await avaa(RB);
   let t = await tila();
-  tulos('etusivu: ryhmät näkyvät, koko UT valittuna', t.ryhmat === 'evankeliumit | Apostolien teot | kaikki kirjeet | Paavalin kirjeet | Paavalin kiistattomat kirjeet | muut kirjeet | Ilmestyskirja | koko Uusi testamentti*', t.ryhmat);
+  tulos('etusivu: ryhmät näkyvät, koko UT valittuna', t.ryhmat === 'evankeliumit | Apostolien teot | kaikki kirjeet | Paavalin kirjeet | Paavalin aidot kirjeet | muut kirjeet | Ilmestyskirja | koko Uusi testamentti*', t.ryhmat);
   tulos('etusivu: kirjat lyhenteinä, kaikki valittuina, ei kielivalintaa', t.kirjat === painettu(KAIKKI.split('|')) + ' | kaikki*' && t.nakyy && !t.kieletNakyy && t.nimi === 'Evankeliumi Luukkaan mukaan', t.kirjat + ' / ' + t.nimi);
   const v0 = vertailu(RB);
   tulos('etusivu: sama leike kuin pesukoneen', v0 && ilmanPaivaa(t.md) === ilmanPaivaa(v0), t.otsikko + ', ' + t.sanoja + ' sanaa');
@@ -130,10 +130,10 @@ const lahde = md => (/^lähde: (.*)$/m.exec(md || '') || [])[1] || '';
   t = await tila();
   tulos('Paavalin kirjeet: 13 kirjettä, Heprealaiskirje ei', t.otsikko === 'Paavalin kirjeet' && h2(t.md).length === 13 && h2(t.md)[12] === 'Paavalin kirje Filemonille' && !h2(t.md).includes('Kirje hebrealaisille') &&
     lahde(t.md) === RB + '#paavalin-kirjeet', t.otsikko + ': ' + h2(t.md).length);
-  await ryhma('kiistattomat-kirjeet');
+  await ryhma('aidot-kirjeet');
   t = await tila();
-  tulos('Paavalin kiistattomat kirjeet: seitsemän kirjettä', t.otsikko === 'Paavalin kiistattomat kirjeet' && h2(t.md).join(' | ') === 'Paavalin kirje roomalaisille | Paavalin ensimmäinen kirje korinttolaisille | Paavalin toinen kirje korinttolaisille | Paavalin kirje galatalaisille | Paavalin kirje filippiläisille | Paavalin ensimmäinen kirje tessalonikalaisille | Paavalin kirje Filemonille' &&
-    lahde(t.md) === RB + '#kiistattomat-kirjeet' && /Paavalin kiistattomat kirjeet\*/.test(t.ryhmat) && t.kirjat === painettu(['Room.', '1. Kor.', '2. Kor.', 'Gal.', 'Fil.', '1. Tess.', 'Filem.']) + ' | kaikki',
+  tulos('Paavalin aidot kirjeet: seitsemän kirjettä', t.otsikko === 'Paavalin aidot kirjeet' && h2(t.md).join(' | ') === 'Paavalin kirje roomalaisille | Paavalin ensimmäinen kirje korinttolaisille | Paavalin toinen kirje korinttolaisille | Paavalin kirje galatalaisille | Paavalin kirje filippiläisille | Paavalin ensimmäinen kirje tessalonikalaisille | Paavalin kirje Filemonille' &&
+    lahde(t.md) === RB + '#aidot-kirjeet' && /Paavalin aidot kirjeet\*/.test(t.ryhmat) && t.kirjat === painettu(['Room.', '1. Kor.', '2. Kor.', 'Gal.', 'Fil.', '1. Tess.', 'Filem.']) + ' | kaikki',
     t.otsikko + ': ' + h2(t.md).join(' | ') + ' / ' + lahde(t.md));
   await ryhma('muut-kirjeet');
   t = await tila();

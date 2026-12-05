@@ -21701,7 +21701,8 @@ Uusi testamentti 1938: Pietarin toinen kirje		;pt	c	fi	y,z	2. Pietarin kirje|2 P
 Uusi testamentti 1938: Paavalin toinen kirje Timoteukselle		;tm	c	fi	y,z	2. Timoteuksen kirje|2 Timothy
 Uusi testamentti 1938: Paavalin toinen kirje tessalonikalaisille		<s	c	fi	y,z	2. Tessalonikalaiskirje|2 Thessalonians
 Uusi testamentti 1938: Johanneksen kolmas kirje		:3jh	c	fi	y,z	3. Johanneksen kirje|3 John
-Uusi testamentti 1938: Apostolien teot		:apt	c	fi	y,z,1u	Acts
+Uusi testamentti 1938: Paavalin aidot kirjeet		:aidot-kirjeet	c	fi	y,z	Undisputed Pauline epistles
+Uusi testamentti 1938: Apostolien teot		;pt	c	fi	y,z,1u	Acts
 Uusi testamentti 1938: Paavalin kirje efesolaisille		:ef	c	fi	y,z	Efesolaiskirje|Ephesians
 Uusi testamentti 1938: evankeliumit		;vankeliumit	c	fi	y,z	Gospels
 Uusi testamentti 1938: Paavalin kirje filippiläisille		:fl	c	fi	y,z	Filippiläiskirje|Philippians
@@ -21712,8 +21713,7 @@ Uusi testamentti 1938: Johanneksen ilmestys		:ilm	c	fi	y,z	Ilmestyskirja|Revelat
 Uusi testamentti 1938: Juudaan kirje		:jd	c	fi	y,z	Juudaksen kirje|Jude
 Uusi testamentti 1938: Evankeliumi Johanneksen mukaan		;h	c	fi	y,z	Johanneksen evankeliumi|John
 Uusi testamentti 1938: Jaakobin kirje		;k	c	fi	y,z	James
-Uusi testamentti 1938: Paavalin kiistattomat kirjeet		:kiistattomat-kirjeet	c	fi	y,z	Undisputed Pauline epistles
-Uusi testamentti 1938: kirjeet		<rjeet	c	fi	y,z	Epistles
+Uusi testamentti 1938: kirjeet		:kirjeet	c	fi	y,z	Epistles
 Uusi testamentti 1938: Paavalin kirje kolossalaisille		;l	c	fi	y,z	Kolossalaiskirje|Colossians
 Uusi testamentti 1938: Evankeliumi Luukkaan mukaan		:lk	c	fi	y,z,1u	Luukkaan evankeliumi|Luke
 Uusi testamentti 1938: Evankeliumi Markuksen mukaan		:mk	c	fi	y,z	Markuksen evankeliumi|Mark

@@ -250,8 +250,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Raamattu (`rbRaamattu()`): etusivu ja Uuden testamentin 1938 e-tekstin luvut kootaan omana tapauksenaan, koska sisällyksen
   faksimiliniteet (vt1933/, ut1938/) estävät yleisen kokoajan. Kirjat `RB_UT` (vuoden 1938 nimet ja järjestys; näkyvät lyhenteet kirkkoraamatun, *Luuk.*, *1. Kor.*, käyttäjän päätös:
   Runebergin omat *Lk*, *1Kr* ovat vain #-avaimia) ja ryhmät
-  `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös), ja *Paavalin kiistattomat kirjeet*
-  (`#kiistattomat-kirjeet`) ovat tutkijoiden yksimielisesti Paavalin itsensä kirjoittamina pitämät seitsemän (käyttäjän päätös). Rajaus ikkunan valinnoista
+  `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös), ja *Paavalin aidot kirjeet*
+  (`#aidot-kirjeet`) ovat tutkijoiden yksimielisesti Paavalin itsensä kirjoittamina pitämät seitsemän (käyttäjän päätös). Rajaus ikkunan valinnoista
   (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
   UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Hakemiston kirja- ja ryhmämerkinnät tulevat tusina-radan keräimestä
   `runeberg-raamattu` samoilla avaimilla: muuta yhdessä. Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu`

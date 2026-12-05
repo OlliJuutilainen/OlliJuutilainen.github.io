@@ -3729,7 +3729,7 @@
      yksilukuisessa kirjassa ei lukuotsikkoa) ja jakeet numeroiduiksi luetteloiksi kuten luvun sivulla. Yhden kirjan leikkeessä
      kirja on otsikko ja luvut ylimpänä tasona. Vanhaa testamenttia ei ole e-tekstinä (vain koneluettu faksimili).
      Rajaus ponnahdusikkunan valinnoista (PS_VALINNAT: kirjat, luku, erikseen), muuten osoitteen #-osasta (hakemiston merkinnät,
-     nouto): pilkuin erotellut kirjojen avaimet (lk, 1kr) ja ryhmät (evankeliumit, kirjeet, paavalin-kirjeet, kiistattomat-kirjeet, muut-kirjeet, ut).
+     nouto): pilkuin erotellut kirjojen avaimet (lk, 1kr) ja ryhmät (evankeliumit, kirjeet, paavalin-kirjeet, aidot-kirjeet, muut-kirjeet, ut).
      Ilman rajausta etusivu antaa koko Uuden testamentin ja luvun sivu luvun. Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin
      kirjeisiin (käyttäjän päätös). Kirjat lähteen järjestyksessä (vuoden 1938 laitos: Jaakobin kirje Johanneksen kirjeiden
      jälkeen). Lähde-kentän osoite toistaa rajauksen, joten nouto saa siitä saman leikkeen. Luvut haetaan kuuden erissä sivun
@@ -3751,11 +3751,11 @@
     ['66', 'Ilm', 'Johanneksen ilmestys', 'Ilm.']];
   const rbUtAvain = k => k[1].toLowerCase().replace(/\./g, '');
   // Ryhmät: [avain (#-osa; Apostolien teot ja Ilmestyskirja ovat kirjan avaimia), nimi ikkunassa, leikkeen otsikko, ensimmäinen ja
-  // viimeinen kirja tai kirjojen luettelo]. Kiistattomat kirjeet ovat ne seitsemän, jotka tutkijat yksimielisesti pitävät Paavalin
+  // viimeinen kirja tai kirjojen luettelo]. Aidot kirjeet ovat ne seitsemän, jotka tutkijat yksimielisesti pitävät Paavalin
   // itsensä kirjoittamina (Room., 1. ja 2. Kor., Gal., Fil., 1. Tess., Filem.; käyttäjän päätös).
   const RB_UT_RYHMAT = [['evankeliumit', 'evankeliumit', 'Evankeliumit', 40, 43], ['apt', 'Apostolien teot', 'Apostolien teot', 44, 44],
     ['kirjeet', 'kaikki kirjeet', 'Kirjeet', 45, 65], ['paavalin-kirjeet', 'Paavalin kirjeet', 'Paavalin kirjeet', 45, 57],
-    ['kiistattomat-kirjeet', 'Paavalin kiistattomat kirjeet', 'Paavalin kiistattomat kirjeet', [45, 46, 47, 48, 50, 52, 57]],
+    ['aidot-kirjeet', 'Paavalin aidot kirjeet', 'Paavalin aidot kirjeet', [45, 46, 47, 48, 50, 52, 57]],
     ['muut-kirjeet', 'muut kirjeet', 'Muut kirjeet', 58, 65], ['ilm', 'Ilmestyskirja', 'Johanneksen ilmestys', 66, 66],
     ['ut', 'koko Uusi testamentti', 'Uusi testamentti', 40, 66]];
   const rbUtRyhma = r => RB_UT.filter(k => Array.isArray(r[3]) ? r[3].includes(+k[0]) : +k[0] >= r[3] && +k[0] <= r[4]).map(k => k[0]);
