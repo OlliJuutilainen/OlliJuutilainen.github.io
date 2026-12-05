@@ -12,7 +12,7 @@
      (worker: luinm:<laatikko>:<avain>). Lähettäjä hakee ensin laatikon version, yhdistää sen omiinsa ja lähettää
      yhdistetyn, joten kumpikaan laite ei kadota toisen merkintöjä. Poistot kulkevat poistomerkintöinä (del), jotta
      poistettu ei palaa toisesta laitteesta; kirjauksen uusin muokkaus (nt) voittaa; lukukohdista uusin (posT).
-   - Luokittelu (mietintämyssy 22.11.2026): nimikkeen asiasanat, ajoitus ja käsikirjasto kulkevat paketissa (lk), kun
+   - Luokittelu (mietintämyssy 22.11.2026): nimikkeen asiasanat, ajoitus, signum ja käsikirjasto kulkevat paketissa (lk), kun
      tekstiä on luokiteltu tällä laitteella (e.lkT, muutoksen aika); uusin muutos voittaa kokonaisuutena. Ilman sitä luokittelu
      siirtyisi toiselle laitteelle vain tekstin etukentän mukana. Lajivalintaa sillä ei ole: se kulkee aina merkintöjen mukana. */
 (function (g) {
@@ -95,7 +95,7 @@
   }
 
   function luokittelu(e) {
-    return e && e.lkT ? { as: (e.asiasanat || []).slice(), aj: e.ajoitus || '', kk: e.kasikirja ? 1 : 0, t: e.lkT } : null;
+    return e && e.lkT ? { as: (e.asiasanat || []).slice(), aj: e.ajoitus || '', sg: e.signum || '', kk: e.kasikirja ? 1 : 0, t: e.lkT } : null;
   }
   // Laatikon luokittelu nimikkeeseen, jos se on uudempi kuin oma. Käsikirja ei ole ö-mappien mapissa ö. Palauttaa, muuttuiko.
   function yhdistaLk(e, p) {
@@ -104,6 +104,8 @@
     var as = (Array.isArray(l.as) ? l.as : []).filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 100);
     if (as.length) e.asiasanat = as; else delete e.asiasanat;
     if (typeof l.aj === 'string' && l.aj.trim()) e.ajoitus = l.aj.trim(); else delete e.ajoitus;
+    // Signum vain uudemmalta lähettäjältä (vanha paketti ilman sg:tä ei pyyhi sitä).
+    if (typeof l.sg === 'string') { var sg = l.sg.replace(/\s+/g, ' ').trim().slice(0, 80); if (sg) e.signum = sg; else delete e.signum; }
     if (l.kk) { e.kasikirja = 1; delete e.omappi; delete e.merkLuettu; } else delete e.kasikirja;
     e.lkT = l.t;
     return true;

@@ -21404,6 +21404,38 @@
     return otsikko;
   }
 
+  /* Lähteen omat avainsanat etukentän avaimeen `lähteen-avainsanat:` (ei `asiasanat`/`keywords`, jotka md.js lukee lukijan
+     asiasanoiksi): lukimen Luokittele näyttää ne vain ehdotuksina, koska ne ovat runsaita ja kirjavia. Artikkelin metatiedot
+     (citation_keywords, article:tag, DC.subject, JSON-LD:n keywords), Wikipedian näkyvät luokat ilman vuosilukuja ja blogien tunnisteet
+     (rel="tag"). Tavallinen `keywords`-meta vain, jos muuta ei ole: se on usein koko sivuston hakukonesanoja (*scholarly journal*,
+     *free ebooks*). Enintään 12; pilkku ja puolipiste avainsanan sisällä välilyönniksi, koska ne erottavat avainsanat. */
+  function lahteenAvainsanat() {
+    const out = [], nahty = new Set();
+    const lisaa = t => {
+      t = rivi(String(t || '')).replace(/[,;]/g, ' ').replace(/\s+/g, ' ').replace(/^[#\[\s]+|[\]\s]+$/g, '').trim();
+      const k = t.toLowerCase();
+      if (out.length >= 12 || t.length < 2 || t.length > 60 || /^\d+$/.test(t) || /:\/\/|^www\./i.test(t) || nahty.has(k)) return;
+      nahty.add(k); out.push(t);
+    };
+    const meta = sel => [...document.querySelectorAll(sel)].map(m => m.getAttribute('content') || '');
+    meta('meta[name="citation_keywords" i]').forEach(c => c.split(/\s*;\s*/).forEach(lisaa));
+    meta('meta[name="dc.subject" i]').forEach(c => c.split(/\s*;\s*/).forEach(lisaa));
+    meta('meta[property="article:tag" i]').forEach(lisaa);
+    for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+      let j = null;
+      try { j = JSON.parse(s.textContent); } catch (e) { continue; }
+      for (const o of [].concat(j && j['@graph'] || j || [])) {
+        const kw = o && o.keywords;
+        if (typeof kw === 'string') kw.split(/\s*[,;]\s*/).forEach(lisaa); else if (Array.isArray(kw)) kw.forEach(x => typeof x === 'string' && lisaa(x));
+      }
+    }
+    // Wikipedian vuosiluokat (Vuonna 1724 syntyneet, 1804 deaths) eivät ole aiheita.
+    if (/(^|\.)wikipedia\.org$/.test(location.hostname)) document.querySelectorAll('#mw-normal-catlinks li a').forEach(a => { if (!/\d{3}/.test(a.textContent)) lisaa(a.textContent); });
+    document.querySelectorAll('a[rel~="tag" i]').forEach(a => lisaa(a.textContent));
+    if (!out.length) meta('meta[name="keywords" i]').forEach(c => c.split(/\s*[,;]\s*/).forEach(lisaa));
+    return out;
+  }
+
   /* Tekijänoikeusmerkintä (käyttäjän pyyntö 10.11.2026): etukenttään `oikeudet:` merkintä sellaisena kuin lähde sen
      ilmaisee ja `oikeudet-lähde:` sivu, jolla se on. Vain kun tieto löytyy kohtalaisen varmasti: SEP:n artikkelin
      ©-rivi, Ensyklopedia Logoksen tekijänoikeussivun artikkeleita koskeva ehto, Wikipedian alatunnisteen lisenssi tai
@@ -21747,6 +21779,9 @@
     // Toisen sivuston rinnakkaisteksti (laparola, uskonkirjat; md.js lahdeOsio()).
     kentta('rinnakkaisteksti', blogi && blogi.rinnakkaisteksti);
     kentta('lähdepainos', blogi && blogi.lahdepainos);
+    let avainsanat = [];
+    try { avainsanat = lahteenAvainsanat(); } catch (e) { avainsanat = []; }
+    kentta('lähteen-avainsanat', avainsanat.join(', '));
     let oikeus = null;
     try { oikeus = blogi && blogi.oikeus || oikeudet(); } catch (e) { oikeus = null; }
     if (oikeus) { kentta('oikeudet', oikeus.teksti); kentta('oikeudet-lähde', oikeus.lahde); }

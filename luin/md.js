@@ -3123,6 +3123,48 @@
   }
   var SANA_LT = /\p{L}+/gu;
 
+  /* Venäjä (ja ukraina): kyrillinen sana ei voi olla suomea eikä liettuaa, joten se tavutetaan näillä säännöillä kappaleen
+     kielestä riippumatta. Tavussa on yksi vokaali (а е ё и о у ы э ю я, ukrainan і ї є), konsonanttiryhmästä viimeinen
+     aloittaa seuraavan tavun (сест-ра; venäjän oikeinkirjoitus sallii ryhmän jaon muutenkin), ь, ъ ja й jäävät edellisen
+     tavun loppuun (боль-шой, подъ-езд, семь-я, рай-он) eivätkä aloita riviä, kaksoiskonsonantti jaetaan (кас-са, рус-ский,
+     мировоз-зрение; juuren ja johtimen rajaa, класс-ный, säännöt eivät tunne), vokaalien välissä raja (ра-ди-о). Rajojen
+     tyypit ja asetukset kuten suomessa; yksi kirjain ei jää rivin alkuun eikä loppuun (L ja R vähintään 2). Etuliitteen
+     saumaa (под-ход, ei по-дход) säännöt eivät tunne, joten 'c'-tyypin raja on vain innokkaassa. */
+  var VOK_RU = 'аеёиоуыэюяіїє', JAA_RU = 'ьъй';
+  function tavurajatRu(w) {
+    var out = [], ed = -1;
+    for (var k = 0; k < w.length; k++) {
+      if (VOK_RU.indexOf(w[k]) < 0) continue;
+      if (ed >= 0) {
+        var n = k - ed - 1;
+        if (n === 0) out.push({ k: k, t: 'v' });
+        else {
+          var r = JAA_RU.indexOf(w[k - 1]) >= 0 ? k : k - 1;
+          for (var i = ed + 1; i < k - 1; i++) if (w[i] === w[i + 1]) { r = i + 1; break; }
+          out.push({ k: r, t: n >= 2 ? 'cc' : 'c' });
+        }
+      }
+      ed = k;
+    }
+    return out;
+  }
+  var VENAJA = /^[а-яёіїєґ]+$/;
+  function tavutaRu(word, tila) {
+    var o = typeof tila === 'string' ? TILAT[tila] : tila;
+    if (!o || word.length < o.min) return word;
+    var w = word.toLowerCase();
+    if (!VENAJA.test(w)) return word;
+    var out = '', last = 0;
+    tavurajatRu(w).forEach(function (r) {
+      if (r.k < Math.max(2, o.L) || word.length - r.k < Math.max(2, o.R) || r.k <= last) return;
+      if (r.t === 'c' && !o.c) return;
+      out += word.slice(last, r.k) + '­';
+      last = r.k;
+    });
+    return out + word.slice(last);
+  }
+  var KYRILLI = /[Ѐ-ӿ]/;
+
   var SANA = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
   // Otsikot, alaotsikko, tietorivit, sisällysluettelo (.luin-ui) ja lihavoinnit eivät saa pehmeitä tavuviivoja.
   // Jos yksittäinen sana ei mahdu edes yksin riville, lukija tavuttaa sen erikseen (luin.html, tavutaPitkat()).
@@ -3148,6 +3190,7 @@
       }
       var nv = lt ? v.replace(SANA_LT, function (w) { var h = tavutaLt(w, o); if (h !== w) count++; return h; })
         : v.replace(SANA, function (w) { var h = tavuta(w, o); if (h !== w) count++; return h; });
+      if (KYRILLI.test(nv)) nv = nv.replace(SANA_LT, function (w) { var h = tavutaRu(w, o); if (h !== w) count++; return h; });
       if (nv !== v) t.nodeValue = nv;
     });
     return count;
@@ -3155,5 +3198,5 @@
 
   root.LuinMD = { parse: parse, tunnus: tunnus, luuranko: luuranko, etukentta: etukentta, arvaaViite: arvaaViite, kokoaViite: kokoaViite, lisatieto: lisatieto, KENTAT: KENTAT,
     tyyppiAvain: tyyppiAvain, tietorivi: tietorivi, avain: avain, pvm: pvm, pvmMuoto: pvmMuoto, pvmIso: pvmIso, tekijat: tekijat, nimet: nimet, asiasanat: asiasanat, ajoitus: ajoitus,
-    iaAlaviitteet: iaAlaviitteet, lahteetLainaukseen: lahteetLainaukseen, plain: plain, slug: slug, tekstiTunnus: tekstiTunnus, sarjanTunnukset: sarjanTunnukset, OHEIS: OHEIS, tavurajat: tavurajat, tavuta: tavuta, tavutaLt: tavutaLt, tavutaDOM: tavutaDOM, esc: esc };
+    iaAlaviitteet: iaAlaviitteet, lahteetLainaukseen: lahteetLainaukseen, plain: plain, slug: slug, tekstiTunnus: tekstiTunnus, sarjanTunnukset: sarjanTunnukset, OHEIS: OHEIS, tavurajat: tavurajat, tavuta: tavuta, tavutaLt: tavutaLt, tavutaRu: tavutaRu, tavutaDOM: tavutaDOM, esc: esc };
 })(typeof window !== 'undefined' ? window : globalThis);

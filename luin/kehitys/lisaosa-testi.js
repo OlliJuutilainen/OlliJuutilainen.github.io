@@ -1180,7 +1180,7 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('OJS: kokotekstin sivulta sama leike kuin artikkelisivulta', ojg.md === oj.md, ojg.md.split('\n').slice(0, 12).join(' | '));
   const ojp = await leikeLuin(OJS_PDF);
   tulos('OJS pdf-artikkeli: tiivistelmät metatiedoista kielen otsakkein (artikkelin kieli ensin), avainsanat, pdf:n osoite, etukenttä',
-    /^---\ntyyppi: tieteellinen\ntekijä: Cee Vanha\nteos: Koe\nnumero: 92\nsivut: 7–22\njulkaistu: 2017-10-27\nlähde: https:\/\/www\.journals\.vu\.lt\/koe\/article\/view\/103\noikeudet: CC BY 4\.0\n/.test(ojp.md) &&
+    /^---\ntyyppi: tieteellinen\ntekijä: Cee Vanha\nteos: Koe\nnumero: 92\nsivut: 7–22\njulkaistu: 2017-10-27\nlähde: https:\/\/www\.journals\.vu\.lt\/koe\/article\/view\/103\nlähteen-avainsanat: clipping, kirpimas\noikeudet: CC BY 4\.0\n/.test(ojp.md) &&
     /^# Senas straipsnis\n\n\*\*Santrauka\.\*\* Senas straipsnis apie kirpimą\.\n\n\*\*Pagrindiniai žodžiai:\*\* kirpimas\n\n\*\*Abstract\.\*\* \*An old article\.\* The old article is about clipping\.\n\n\*\*Keywords:\*\* clipping\n\nPDF: /m.test(ojp.md),
     ojp.md.replace(/\n/g, ' | ').slice(0, 900));
   // 23. LacusCurtius (16.11.2026): kaksisivuinen kirja ensimmäiseltä sivulta, Loebin ja Thayerin viitteet, kääntäjä etusivulta.
