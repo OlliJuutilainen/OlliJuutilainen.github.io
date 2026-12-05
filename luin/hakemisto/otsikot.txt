@@ -73308,13 +73308,20 @@ All My Thoughts After 40 Hours in the Vision Pro	"	14/02/vision-pro	g	en
 Tales from Toddlerhood	"	15/10/toddler	g	en		
 The sights and sounds of Bhutan	"	41/bhutan	g	en		
 #Wikisource	https://	
-Älä itke, äitini	Juteini, Jaakko	0fi.wikisource.org/wiki/%C3%84l%C3%A4_itke,_%C3%A4itini	m	fi		
+Äiti ja poika	Canth, Minna	0fi.wikisource.org/wiki/%C3%84iti_ja_poika	b	fi		
+Äiti ja poika (1878)	"	Xa_(1878)	b	fi		
+Älä itke, äitini	Juteini, Jaakko	Ml%C3%A4_itke,_%C3%A4itini	m	fi		
 Émile Zola	Aspelin-Haapkylä, Eliel	L9mile_Zola_(Aspelin)	m	fi		
-”Henki armollinen”	Runeberg, Johan Ludvig	HE2%80%9DHenki_armollinen%E2%80%9D	m	fi		
-”Lepää säretty sydän”	"	PLep%C3%A4%C3%A4_s%C3%A4retty_syd%C3%A4n%E2%80%9D	m	fi		
-”O Herra, maamme suojele!”	"	PO_Herra,_maamme_suojele!%E2%80%9D	m	fi		
+”Epäilijästä” muutama sana meidänkin puolelta	Canth, Minna	HE2%80%9DEp%C3%A4ilij%C3%A4st%C3%A4%E2%80%9D_muutama_sana_meid%C3%A4nkin_puolelta	b	fi		
+”Finland” ja suomalainen kirjallisuus	"	PFinland%E2%80%9D_ja_suomalainen_kirjallisuus	b	fi		
+”Henki armollinen”	Runeberg, Johan Ludvig	PHenki_armollinen%E2%80%9D	m	fi		
+”Into ja velvollisuus”	Canth, Minna	PInto_ja_velvollisuus%E2%80%9D	b	fi		
+”Lepää säretty sydän”	Runeberg, Johan Ludvig	PLep%C3%A4%C3%A4_s%C3%A4retty_syd%C3%A4n%E2%80%9D	m	fi		
+”Mikä on oikea ohjelma suomalaisuuden asiassa?”	Canth, Minna	PMik%C3%A4_on_oikea_ohjelma_suomalaisuuden_asiassa%3F%E2%80%9D	b	fi		
+”O Herra, maamme suojele!”	Runeberg, Johan Ludvig	PO_Herra,_maamme_suojele!%E2%80%9D	m	fi		
 ”Riemuni on ristin puussa”	"	PRiemuni_on_ristin_puussa%E2%80%9D	m	fi		
 ”Vähän aikaa”	Topelius, Zacharias	PV%C3%A4h%C3%A4n_aikaa%E2%80%9D	m	fi		
+”Vanha piika”	Canth, Minna	Qanha_piika%E2%80%9D	b	fi		
 19 Davidin Psalmi	Runeberg, Johan Ludvig	G19_Davidin_Psalmi	m	fi		
 204. Rikkaasta miehestä ja köyhästä	"	G204._Rikkaasta_miehest%C3%A4_ja_k%C3%B6yh%C3%A4st%C3%A4	m	fi		
 21 Laulu ”Runebergin Runoelmista”	"	H1_Laulu_%E2%80%9DRunebergin_Runoelmista%E2%80%9D	m	fi		
@@ -73326,23 +73333,27 @@ A. Ahlqwistin matkoilta	Ahlqvist, August	GA._Ahlqwistin_matkoilta	m	fi
 A. Ahlqwistin matkoilta II	"	Xkoilta_II	m	fi		
 A. Ahlqwistin matkoilta III	"	Xkoilta_III	m	fi		
 Aamu-virsi N:o 352 (Runebergiltä)	Runeberg, Johan Ludvig	Hamu-virsi_N:o_352_(Runebergilt%C3%A4)	m	fi		
-Aamu	"	K_(1867)	m	fi		
-Aamu	"	O73)	m	fi		
-Aamu	"	MAvellan)	m	fi		
-Aamu	"	MForsman)	m	fi		
+Aamu (1867)	"	K_(1867)	m	fi		
+Aamu (1873)	"	O73)	m	fi		
+Aamu (Avellan)	"	MAvellan)	m	fi		
+Aamu (Forsman)	"	MForsman)	m	fi		
 Aamulaulu	Topelius, Zacharias	Klaulu	m	fi		
 Aaprahami Poppiusen Runoelmat	Krohn, Julius	Iprahami_Poppiusen_Runoelmat	m	fi		
-Aatos	Runeberg, Johan Ludvig	Itos_(Avellan)	m	fi		
-Aatos	"	NForsman)	m	fi		
-Aikyn	Runeberg, Fredrika	Hikyn_(Ilta)	m	fi		
-Aikyn	"	NKoskela)	m	fi		
+Aatos (Avellan)	Runeberg, Johan Ludvig	Itos_(Avellan)	m	fi		
+Aatos (Forsman)	"	NForsman)	m	fi		
+Agnes	Canth, Minna	Hgnes	b	fi		
+Aikyn (Ilta)	Runeberg, Fredrika	Hikyn_(Ilta)	m	fi		
+Aikyn (Koskela)	"	NKoskela)	m	fi		
 Ainoa hetki	Runeberg, Johan Ludvig	Inoa_hetki	m	fi		
-Ali-Agan rouva	"	Hli-Agan_rouva	m	fi		
+Ajatuksia	Canth, Minna	Hjatuksia_(Canth)	b	fi		
+Ali-Agan rouva	Runeberg, Johan Ludvig	Hli-Agan_rouva	m	fi		
 Alku-lause’	Warelius, Antero	Iku-lause%E2%80%99	m	fi		
 Anakreonin laulun tapaan	Lönnrot, Elias	Hnakreonin_laulun_tapaan	m	fi		
 Andromachen varotus Hektorille	"	Idromachen_varotus_Hektorille	m	fi		
+Anna Liisa	Canth, Minna	Ina_Liisa	b	fi		
 Antti Törneroos	Runeberg, Johan Ludvig	Itti_T%C3%B6rneroos	m	fi		
-Avio-puolisoille	"	Hvio-puolisoille	m	fi		
+Arvostelu Neiti Ellen Keyn viime lausunnoista naisasiassa	Canth, Minna	Hrvostelu_Neiti_Ellen_Keyn_viime_lausunnoista_naisasiassa	b	fi		
+Avio-puolisoille	Runeberg, Johan Ludvig	Hvio-puolisoille	m	fi		
 Döbeln Juuttaassa	"	GD%C3%B6beln_Juuttaassa	m	fi		
 Davidin 10 Psalmi	"	Havidin_10_Psalmi	m	fi		
 Davidin 46:s Psalmi	"	O46:s_Psalmi	m	fi		
@@ -73353,8 +73364,8 @@ Eero Salmelainen	"	Hero_Salmelainen	m	fi
 Elämä	Juteini, Jaakko	Hl%C3%A4m%C3%A4_(Juteini)	m	fi		
 Elämän Juoksu	"	Vn_Juoksu	m	fi		
 Elämän muoto ja toivo	"	Xmuoto_ja_toivo	m	fi		
-Elämäni	Runeberg, Johan Ludvig	Wi_(1846)	m	fi		
-Elämäni	"	X_(Avellan)	m	fi		
+Elämäni (1846)	Runeberg, Johan Ludvig	Wi_(1846)	m	fi		
+Elämäni (Avellan)	"	X_(Avellan)	m	fi		
 Elan kysymyksiä	Runeberg, Fredrika	Ian_kysymyksi%C3%A4	m	fi		
 Elias Lönnrotin juhlassa Viipurissa	Topelius, Zacharias	Iias_L%C3%B6nnrotin_juhlassa_Viipurissa	m	fi		
 Elo ja Kuolo	Runeberg, Johan Ludvig	Io_ja_Kuolo	m	fi		
@@ -73366,46 +73377,62 @@ En mä enää kysellytkään	Runeberg, Johan Ludvig	Jm%C3%A4_en%C3%A4%C3%A4_kyse
 Ennen vaan	"	Inen_vaan	m	fi		
 Ensi kerran suudellessa	"	Isi_kerran_suudellessa	m	fi		
 Ensi lemmelle	"	Llemmelle	m	fi		
-Epäilevä	"	Hp%C3%A4ilev%C3%A4	m	fi		
+Ensimmäiset markkinat	Canth, Minna	Kmm%C3%A4iset_markkinat	b	fi		
+Ensimmäiset markkinat (1878)	"	Xmarkkinat_(1878)	b	fi		
+Epäilevä	Runeberg, Johan Ludvig	Hp%C3%A4ilev%C3%A4	m	fi		
 Epäilijä	Ahlqvist, August	Qij%C3%A4_(Ahlqvist)	m	fi		
 Epäilijä	Runeberg, Johan Ludvig	X4_(Forsman)	m	fi		
-Eriika	Kivi, Aleksis	Hriika	m	fi		
+Epäluulo	Canth, Minna	Oluulo	b	fi		
+Eräänä sunnuntaina	"	Hr%C3%A4%C3%A4n%C3%A4_sunnuntaina	b	fi		
+Eräs Puijolla käynti	"	Os_Puijolla_k%C3%A4ynti	b	fi		
+Eriika	Kivi, Aleksis	Iiika	m	fi		
+Esimerkin vuoksi	Aho, Juhani	Hsimerkin_vuoksi	b	fi		
+Esitelmä	Canth, Minna	Jtelm%C3%A4	b	fi		
 Etelälle	Ahlqvist, August	Htel%C3%A4lle	m	fi		
 Fänrik Ståls Sägner	"	GF%C3%A4nrik_St%C3%A5ls_S%C3%A4gner	m	fi		
 Fanny Friman	Topelius, Zacharias	Hanny_Friman	m	fi		
 Feeniläiset	Krohn, Julius	Heenil%C3%A4iset	m	fi		
 Feniläiset	"	Inil%C3%A4iset	m	fi		
-Franzén’ille	Runeberg, Johan Ludvig	Hranz%C3%A9n%E2%80%99ille_(Avellan)	m	fi		
-Franzén’ille	"	X0%99ille_(Forsman)	m	fi		
+Franzén’ille (Avellan)	Runeberg, Johan Ludvig	Hranz%C3%A9n%E2%80%99ille_(Avellan)	m	fi		
+Franzén’ille (Forsman)	"	X0%99ille_(Forsman)	m	fi		
 Franzén’in muistopäivänä	Ahlqvist, August	X0%99in_muistop%C3%A4iv%C3%A4n%C3%A4	m	fi		
 Franzenille	Nervander, Johan Jakob	Lenille	m	fi		
 Ne seitsemänkymmentä Demminillä	Cygnaeus, Fredrik	Iedrik_Cygn%C3%A6us	m	fi		
-Friggalle	Runeberg, Johan Ludvig	Iiggalle_(Avellan)	m	fi		
-Friggalle	"	RForsman)	m	fi		
+Friggalle (Avellan)	Runeberg, Johan Ludvig	Iiggalle_(Avellan)	m	fi		
+Friggalle (Forsman)	"	RForsman)	m	fi		
 Gustaf Lönnbeck	"	GGustaf_L%C3%B6nnbeck	m	fi		
 Gustaf Reinhold Blomqvist	"	NReinhold_Blomqvist	m	fi		
 Hää-virsi	"	GH%C3%A4%C3%A4-virsi	m	fi		
+Hän on Sysmästä	Canth, Minna	Nn_on_Sysm%C3%A4st%C3%A4	b	fi		
 Härkä ja poika	Topelius, Zacharias	Nrk%C3%A4_ja_poika	m	fi		
 Haikeudelle	Runeberg, Johan Ludvig	Haikeudelle	m	fi		
 Hakkaaja	"	Ikkaaja	m	fi		
-Haudalla	"	Iudalla_(Runeberg)	m	fi		
+Hanna	Canth, Minna	Inna	b	fi		
+Haudalla	Runeberg, Johan Ludvig	Iudalla_(Runeberg)	m	fi		
 Hauta Perhossa	"	Jta_Perhossa	m	fi		
-Hauta Perhossa	"	U_(T%C3%B6rneroos)	m	fi		
+Hauta Perhossa (Törneroos)	"	U_(T%C3%B6rneroos)	m	fi		
 Hautajais-virsi	"	Ljais-virsi	m	fi		
 Hautaus-virsi	Yrjö-Koskinen, Yrjö Sakari	Lus-virsi_(Koskinen)	m	fi		
-Hautaus	Runeberg, Johan Ludvig	N_(Avellan)	m	fi		
-Hautaus	"	PForsman)	m	fi		
-Hautaus	"	PL%C3%B6nnrot)	m	fi		
-Hautaus	"	PRuneberg)	m	fi		
+Hautaus (Avellan)	Runeberg, Johan Ludvig	N_(Avellan)	m	fi		
+Hautaus (Forsman)	"	PForsman)	m	fi		
+Hautaus (Lönnrot)	"	PL%C3%B6nnrot)	m	fi		Hautaus
+Hautaus (Runeberg)	"	PRuneberg)	m	fi		
 Hektorin jäähyväiset	Hannikainen, Pietari	Hektorin_j%C3%A4%C3%A4hyv%C3%A4iset	m	fi		
 Hektorin vastaus Andromachelle	Lönnrot, Elias	Pvastaus_Andromachelle	m	fi		
-Herra luutnantti	Krohn, Julius	Irra_luutnantti	m	fi		
+Hellmannin herra	Aho, Juhani	Illmannin_herra	b	fi		
+Helsinkiin	"	Jsinkiin	b	fi		
+Hemmo	Canth, Minna	Immo	b	fi		
+Hemmo (1877)	"	L_(1877)	b	fi		
+Heräämiseni	"	Ir%C3%A4%C3%A4miseni_(Canth)	b	fi		
+Herra luutnantti	Krohn, Julius	Jra_luutnantti	m	fi		
 Herran Rukous	Juteini, Jaakko	Ln_Rukous	m	fi		
 Herran Tohtorin Lönnrotin tuldua Viipuriin 27 päivänä Toukokuuta 1841	"	NTohtorin_L%C3%B6nnrotin_tuldua_Viipuriin_27_p%C3%A4iv%C3%A4n%C3%A4_Toukokuuta_1841	m	fi		
 Hevonen ei tahdo juoda	Runeberg, Johan Ludvig	Ivonen_ei_tahdo_juoda	m	fi		
 Hiiden joulu	Topelius, Zacharias	Hiiden_joulu	m	fi		
 Hildred	Runeberg, Fredrika	Ildred	m	fi		
 Hirvenajajat	Runeberg, Johan Ludvig	Irvenajajat	m	fi		
+Hiukan vastinetta Uudelle Suomettarelle	Canth, Minna	Iukan_vastinetta_Uudelle_Suomettarelle	b	fi		
+Hiukkanen Kalevalan runollisuudesta	Aho, Juhani	Kkanen_Kalevalan_runollisuudesta	b	fi		
 Hopia-häissä	Juteini, Jaakko	Hopia-h%C3%A4iss%C3%A4	m	fi		
 Hra Kasimir Leinolle	Meurman, Agathon	Hra_Kasimir_Leinolle	m	fi		
 Huokaus	Juteini, Jaakko	Huokaus_(Juteini)	m	fi		
@@ -73413,12 +73440,13 @@ Huokaus	Runeberg, Johan Ludvig	PRuneberg)	m	fi
 Huokaus työtä aljettaessa	Ahlqvist, August	Oty%C3%B6t%C3%A4_aljettaessa	m	fi		
 Huolestunut	Runeberg, Johan Ludvig	Jlestunut	m	fi		
 Husaari	Krohn, Julius	Isaari	m	fi		
-Husaari	"	N_(1881)	m	fi		
+Husaari (1881)	"	N_(1881)	m	fi		
 Hyljätty äiti	"	Hylj%C3%A4tty_%C3%A4iti	m	fi		
 Hyljätty	Runeberg, Johan Ludvig	U(Runeberg)	m	fi		
 Hyljätty tyttö	"	Utytt%C3%B6	m	fi		
 Hymyily	"	Imyily	m	fi		
-Ihaeleva	"	GIhaeleva	m	fi		
+Hyvä päivä – kirvesvarsi	Aho, Juhani	Iv%C3%A4_p%C3%A4iv%C3%A4_%E2%80%93_kirvesvarsi	b	fi		
+Ihaeleva	Runeberg, Johan Ludvig	GIhaeleva	m	fi		
 Ihmeellinen lintu	"	Imeellinen_lintu	m	fi		
 Ihmisen lankeemus	"	Jisen_lankeemus	m	fi		
 Ijäkkäälle	"	Hj%C3%A4kk%C3%A4%C3%A4lle	m	fi		
@@ -73426,58 +73454,70 @@ Ijälliselle	"	Olliselle	m	fi
 Ikävöinnälle	"	Hk%C3%A4v%C3%B6inn%C3%A4lle	m	fi		
 Ilmarista tarvis	Ahlqvist, August	Hlmarista_tarvis	m	fi		
 Ilolintu	Warelius, Antero	Iolintu	m	fi		
-Iltatähdelle	Runeberg, Johan Ludvig	Itat%C3%A4hdelle_(Avellan)	m	fi		
-Iltatähdelle	"	X_(Forsman)	m	fi		
+Iltatähdelle (Avellan)	Runeberg, Johan Ludvig	Itat%C3%A4hdelle_(Avellan)	m	fi		
+Iltatähdelle (Forsman)	"	X_(Forsman)	m	fi		
 Imatra	Nervander, Johan Jakob	Hmatra_(Nervander)	m	fi		
 Immi Hellén	Topelius, Zacharias	Imi_Hell%C3%A9n	m	fi		
 Ingalle	Tikkanen, Paavo	Hngalle	m	fi		
 Intiaanin nainen	Runeberg, Fredrika	Itiaanin_nainen	m	fi		
-Jalouden voitto	Runeberg, Johan Ludvig	GJalouden_voitto_(Avellan)	m	fi		
-Jalouden voitto	"	XForsman)	m	fi		
+Jalouden voitto (Avellan)	Runeberg, Johan Ludvig	GJalouden_voitto_(Avellan)	m	fi		
+Jalouden voitto (Forsman)	"	XForsman)	m	fi		
 Jenny	"	Henny	m	fi		
 Johan Bäckwall	"	Hohan_B%C3%A4ckwall	m	fi		
 Jos oisit	Ahlqvist, August	Is_oisit	m	fi		
 Jouhten	Runeberg, Johan Ludvig	Iuhten	m	fi		
-Joulu-aatto	"	Jlu-aatto_(Avellan)	m	fi		
-Joulu-aatto	"	TKiljander)	m	fi		
+Joulu-aatto (Avellan)	"	Jlu-aatto_(Avellan)	m	fi		
+Joulu-aatto (Kiljander)	"	TKiljander)	m	fi		
 Joulu-ilta	"	Milta	m	fi		
 Jouluilta	"	Lilta	m	fi		
 Joulukuusi	Topelius, Zacharias	Lkuusi_(Topelius)	m	fi		
 Joulun aatto	Runeberg, Johan Ludvig	Ln_aatto	m	fi		
-Joutsen	"	Jtsen_(1844)	m	fi		
-Joutsen	"	R64)	m	fi		
-Joutsen	"	PAvellan)	m	fi		
-Joutsen	"	PBlomqvist)	m	fi		
-Joutsen	"	PForsman)	m	fi		
-Joutsen	"	PJuva)	m	fi		
-Joutsen	"	PL%C3%B6nnrot)	m	fi		
-Joutsen	"	PWeijola)	m	fi		
+Joutsen (1844)	"	Jtsen_(1844)	m	fi		
+Joutsen (1864)	"	R64)	m	fi		
+Joutsen (Avellan)	"	PAvellan)	m	fi		
+Joutsen (Blomqvist)	"	PBlomqvist)	m	fi		
+Joutsen (Forsman)	"	PForsman)	m	fi		
+Joutsen (Juva)	"	PJuva)	m	fi		
+Joutsen (Lönnrot)	"	PL%C3%B6nnrot)	m	fi		
+Joutsen (Weijola)	"	PWeijola)	m	fi		
 Juhana Vilhelm Snellman	Snellman, Johan Vilhelm	Huhana_Vilhelm_Snellman	m	fi		
 Julkasematoin rakkaus	Runeberg, Johan Ludvig	Ilkasematoin_rakkaus	m	fi		
 Julkinen Jumalan Kiitos	Juteini, Jaakko	Kinen_Jumalan_Kiitos	m	fi		
 Julkinen Jumalan kiitos	"	Xkiitos	m	fi		
 Jumalan huoneesta	Runeberg, Johan Ludvig	Imalan_huoneesta	m	fi		
 Jumalan sana	"	Osana	m	fi		
-Käsitteiden selvittämiseksi	Aspelin-Haapkylä, Eliel	GK%C3%A4sitteiden_selvitt%C3%A4miseksi	m	fi		
-Köynnöskasvi	Runeberg, Fredrika	LB6ynn%C3%B6skasvi	m	fi		
+Jyväskylässä 24 p. tammikuuta	Canth, Minna	Hyv%C3%A4skyl%C3%A4ss%C3%A4_24_p._tammikuuta	b	fi		
+Jyväskylästä (12.6.1875)	"	XA4st%C3%A4_(12.6.1875)	b	fi		
+Jyväskylästä (18.2.1876)	"	XA4st%C3%A4_(18.2.1876)	b	fi		
+Jyväskylästä (19.3.1875)	"	XA4st%C3%A4_(19.3.1875)	b	fi		
+Jyväskylästä (4.9.1875)	"	XA4st%C3%A4_(4.9.1875)	b	fi		
+Kärsivä kukka	"	GK%C3%A4rsiv%C3%A4_kukka_(Canth)	b	fi		
+Käsitteiden selvittämiseksi	Aspelin-Haapkylä, Eliel	Nsitteiden_selvitt%C3%A4miseksi	m	fi		
+Köyhää kansaa	Canth, Minna	LB6yh%C3%A4%C3%A4_kansaa	b	fi		
+Köynnöskasvi	Runeberg, Fredrika	Onn%C3%B6skasvi	m	fi		
 K. A. Castrénin hautajaiset	Aspelin-Haapkylä, Eliel	H._A._Castr%C3%A9nin_hautajaiset	m	fi		
 K. Kiljander	Runeberg, Johan Ludvig	JKiljander	m	fi		
 Kaarlo Forsman	"	Haarlo_Forsman	m	fi		
 Kaarlo Kramsun	Snellman, Johan Vilhelm	NKramsu	m	fi		
-Kaikki on niin kuin sen ottaa	Runeberg, Fredrika	Iikki_on_niin_kuin_sen_ottaa	m	fi		
-Kaipaus	Runeberg, Johan Ludvig	Jpaus_(Forsman)	m	fi		
-Kaipaus	"	PRuneberg)	m	fi		
-Kaksi	"	Iksi_(Avellan)	m	fi		
-Kaksi	"	NForsman)	m	fi		
-Kalevala	Lönnrot, Elias	Ilevala	m	fi		
+Kahtalainen onni	Canth, Minna	Ihtalainen_onni	b	fi		
+Kaikenlaista	"	Iikenlaista	b	fi		
+Kaikki on niin kuin sen ottaa	Runeberg, Fredrika	Kki_on_niin_kuin_sen_ottaa	m	fi		
+Kaipaus (Forsman)	Runeberg, Johan Ludvig	Jpaus_(Forsman)	m	fi		
+Kaipaus (Runeberg)	"	PRuneberg)	m	fi		
+Kaksi (Avellan)	"	Iksi_(Avellan)	m	fi		
+Kaksi (Forsman)	"	NForsman)	m	fi		
+Kalastaja	Aho, Juhani	Ilastaja_(Aho)	b	fi		
+Kalevala	Lönnrot, Elias	Jevala	m	fi		
 Kamtshatkalaisen vaimo	Runeberg, Fredrika	Imtshatkalaisen_vaimo	m	fi		
 Kansakunnan virsi	Runeberg, Johan Ludvig	Insakunnan_virsi	m	fi		
 Kansallisen kirjallisuuden arvo	Hannikainen, Pietari	Lllisen_kirjallisuuden_arvo	m	fi		
 Kansan Laulu Venäjästä	Warelius, Antero	Ln_Laulu_Ven%C3%A4j%C3%A4st%C3%A4	m	fi		
 Kapyys	Topelius, Zacharias	Ipyys	m	fi		
-Karkuri	Krohn, Julius	Irkuri	m	fi		
+Karkea työ ja oppi	Canth, Minna	Irkea_ty%C3%B6_ja_oppi	b	fi		
+Karkuri	Krohn, Julius	Kuri	m	fi		
 Karta silloin jumalaista!	Runeberg, Johan Ludvig	Jta_silloin_jumalaista!	m	fi		
 Kaste	"	Iste	m	fi		
+Kasvinkumppanit	Canth, Minna	Jvinkumppanit	b	fi		
 Katoolinen Pyhäkertomus	Ahlqvist, August	Itoolinen_Pyh%C3%A4kertomus	m	fi		
 Katuva	Runeberg, Johan Ludvig	Juva	m	fi		
 Katuvainen	"	Minen	m	fi		
@@ -73487,9 +73527,12 @@ Kaunis-kirjallisuuden tilaisuus Suomessa	Hannikainen, Pietari	Jnis-kirjallisuude
 Kaunis maa, synnyttäjäni!	Krohn, Julius	M_maa,_synnytt%C3%A4j%C3%A4ni!	m	fi		
 Kaunokainen	Runeberg, Johan Ludvig	Kokainen	m	fi		
 Kaunotar	"	Ltar	m	fi		
+Kauppa-Lopo	Canth, Minna	Jppa-Lopo	b	fi		
+Kauppias Roller	"	Lias_Roller	b	fi		
+Kaupungissa	"	Kungissa	b	fi		
 Kehoitus tupakkaa polttamaan	Juteini, Jaakko	Hehoitus_tupakkaa_polttamaan	m	fi		
 Keinu	Kivi, Aleksis	Iinu	m	fi		
-Keinu	"	L_(1939)	m	fi		
+Keinu (1939)	"	L_(1939)	m	fi		
 Keisari Aleksanteri II:n 25:nä hallitus-vuosipäivänä	Krohn, Julius	Jsari_Aleksanteri_II:n_25:n%C3%A4_hallitus-vuosip%C3%A4iv%C3%A4n%C3%A4	m	fi		
 Kemiallisia Tiedesanoja	"	Imiallisia_Tiedesanoja	m	fi		
 Ken johti tänne ties?	Runeberg, Johan Ludvig	In_johti_t%C3%A4nne_ties%3F	m	fi		
@@ -73497,39 +73540,60 @@ Ken tänne ohjas ties?	"	Kt%C3%A4nne_ohjas_ties%3F	m	fi
 Kerju-Poika	Juteini, Jaakko	Irju-Poika	m	fi		
 Kertomus Hämeenkyrön pitäjästä	Yrjö-Koskinen, Yrjö Sakari	Jtomus_H%C3%A4meenkyr%C3%B6n_pit%C3%A4j%C3%A4st%C3%A4	m	fi		
 Kesää ikävä	Ahlqvist, August	Is%C3%A4%C3%A4_ik%C3%A4v%C3%A4	m	fi		
-Kesä-yö	Runeberg, Johan Ludvig	P-y%C3%B6_(Forsman)	m	fi		
-Kesä-yö	"	X_(Runeberg)	m	fi		
+Kesä-yö (Forsman)	Runeberg, Johan Ludvig	P-y%C3%B6_(Forsman)	m	fi		
+Kesä-yö (Runeberg)	"	X_(Runeberg)	m	fi		
 Kesäpäivä Kangasalla	Topelius, Zacharias	Pp%C3%A4iv%C3%A4_Kangasalla	m	fi		
+Keski-Suomen suuri puute	Canth, Minna	Jki-Suomen_suuri_puute	b	fi		
 Kettu ja korppi	Ahlqvist, August	Ittu_ja_korppi	m	fi		
 Keväällä	Runeberg, Johan Ludvig	Iv%C3%A4%C3%A4ll%C3%A4_(Runeberg)	m	fi		
-Kevät-aamu	"	Pt-aamu_(Avellan)	m	fi		
-Kevät-aamu	"	XForsman)	m	fi		
+Kevät-aamu (Avellan)	"	Pt-aamu_(Avellan)	m	fi		
+Kevät-aamu (Forsman)	"	XForsman)	m	fi		
 Kevät Laulu	"	Q_Laulu	m	fi		
-Kevätlaulu	"	Qlaulu_(Avellan)	m	fi		
-Kevätlaulu	"	XForsman)	m	fi		
+Kevätlaulu (Avellan)	"	Qlaulu_(Avellan)	m	fi		
+Kevätlaulu (Forsman)	"	XForsman)	m	fi		
 Kevätlaulu	Hannikainen, Pietari	XHannikainen)	m	fi		
-Kevätlaulu	Runeberg, Johan Ludvig	XRuneberg)	m	fi		
+Kevätlaulu (Runeberg)	Runeberg, Johan Ludvig	XRuneberg)	m	fi		
 Khrysanthos	"	Hhrysanthos	m	fi		
 Kielo	Runeberg, Fredrika	Hielo_(Runeberg)	m	fi		
 Kiiltomato	Lönnrot, Elias	Iiltomato	m	fi		
-Kirje Kuopiosta	Meurman, Agathon	Irje_Kuopiosta_(26.1.1881)	m	fi		
+Kirje Jyväskylästä (11.6.1878)	Canth, Minna	Irje_Jyv%C3%A4skyl%C3%A4st%C3%A4_(11.6.1878)	b	fi		
+Kirje Jyväskylästä (12.3.1878)	"	Xyl%C3%A4st%C3%A4_(12.3.1878)	b	fi		
+Kirje Jyväskylästä (15.1.1878)	"	Xyl%C3%A4st%C3%A4_(15.1.1878)	b	fi		
+Kirje Jyväskylästä (16.7.1878)	"	Xyl%C3%A4st%C3%A4_(16.7.1878)	b	fi		
+Kirje Jyväskylästä (18.6.1878)	"	Xyl%C3%A4st%C3%A4_(18.6.1878)	b	fi		
+Kirje Jyväskylästä (18.9.1875)	"	Xyl%C3%A4st%C3%A4_(18.9.1875)	b	fi		
+Kirje Jyväskylästä (26.2.1878)	"	Xyl%C3%A4st%C3%A4_(26.2.1878)	b	fi		
+Kirje Jyväskylästä (3.9.1878)	"	Xyl%C3%A4st%C3%A4_(3.9.1878)	b	fi		
+Kirje Jyväskylästä (30.4.1878)	"	Xyl%C3%A4st%C3%A4_(30.4.1878)	b	fi		
+Kirje Jyväskylästä (31.10.1874)	"	Xyl%C3%A4st%C3%A4_(31.10.1874)	b	fi		
+Kirje Jyväskylästä (4.1.1878)	"	Xyl%C3%A4st%C3%A4_(4.1.1878)	b	fi		
+Kirje Jyväskylästä (5.2.1878)	"	Xyl%C3%A4st%C3%A4_(5.2.1878)	b	fi		
+Kirje Jyväskylästä (6.6.1874)	"	Xyl%C3%A4st%C3%A4_(6.6.1874)	b	fi		
+Kirje Jyväskylästä (8.1.1878)	"	Xyl%C3%A4st%C3%A4_(8.1.1878)	b	fi		
+Kirje Kuopiosta	"	MKuopiosta	b	fi		
+Kirje Kuopiosta (19.2.1881)	"	V_(19.2.1881)	b	fi		
+Kirje Kuopiosta	Meurman, Agathon	X26.1.1881)	m	fi		Kirje Kuopiosta (26.1.1881)
+Kirje Kuopiosta (5.1.1881)	Canth, Minna	X5.1.1881)	b	fi		
+Kirje vanhalta palvelus-neideltä tovereilleen	"	Mvanhalta_palvelus-neidelt%C3%A4_tovereilleen	b	fi		
+Kirjeitä Kuopiosta	"	Lit%C3%A4_Kuopiosta	b	fi		
 Kirkastus	Cygnaeus, Fredrik	Jkastus	m	fi		
 Kirkko	Runeberg, Johan Ludvig	Kko	m	fi		
 Kirkko-Tarha	Juteini, Jaakko	M-Tarha	m	fi		
 Kirkon Rakennus Helsingin Kaupungissa	"	Kon_Rakennus_Helsingin_Kaupungissa	m	fi		
 Kivi-piirros Suomen Kirkolle Viipurissa 1831	"	Ivi-piirros_Suomen_Kirkolle_Viipurissa_1831	m	fi		
 Klaus Kemelli	Runeberg, Johan Ludvig	Hlaus_Kemelli	m	fi		
-Kohtaus	"	Hohtaus	m	fi		
+Kodista pois	Canth, Minna	Hodista_pois	b	fi		
+Kohtaus	Runeberg, Johan Ludvig	Ihtaus	m	fi		
 Kohtaus	Ahlqvist, August	N_(Ahlqvist)	m	fi		
-Kohtaus	Runeberg, Johan Ludvig	Qvellan)	m	fi		
-Kohtaus	"	PForsman)	m	fi		
+Kohtaus (Avellan)	Runeberg, Johan Ludvig	Qvellan)	m	fi		
+Kohtaus (Forsman)	"	PForsman)	m	fi		
 Koivu ja tähti	Topelius, Zacharias	Iivu_ja_t%C3%A4hti	m	fi		
 Kommunismin kehto	"	Immunismin_kehto	m	fi		
 Konstantin Schröder	Runeberg, Johan Ludvig	Instantin_Schr%C3%B6der	m	fi		
 Koskenlaskian morsiamet	Ahlqvist, August	Iskenlaskian_morsiamet	m	fi		
-Kosto	Runeberg, Johan Ludvig	Jto_(1869)	m	fi		
-Kosto	"	NAvellan)	m	fi		
-Kosto	"	NForsman)	m	fi		
+Kosto (1869)	Runeberg, Johan Ludvig	Jto_(1869)	m	fi		
+Kosto (Avellan)	"	NAvellan)	m	fi		
+Kosto (Forsman)	"	NForsman)	m	fi		
 Koston päivä	Ahlqvist, August	Ln_p%C3%A4iv%C3%A4	m	fi		
 Koti	Runeberg, Johan Ludvig	Iti	m	fi		
 Kotiin-tuleva	"	Kin-tuleva	m	fi		
@@ -73538,14 +73602,18 @@ Kotilaisilleni!	Tikkanen, Paavo	Klaisilleni!	m	fi
 Kotimaista kirjallisuutta	Schildt, Wolmar	Kmaista_kirjallisuutta	m	fi		
 Kotka ja pöllö	Runeberg, Johan Ludvig	Jka_ja_p%C3%B6ll%C3%B6	m	fi		
 Koto ja kahleet	Kivi, Aleksis	Jo_ja_kahleet	m	fi		
+Kotoa pois	Canth, Minna	Ka_pois	b	fi		
+Kotoinen kylyni	Aho, Juhani	Kinen_kylyni	b	fi		
 Koulujuhlia	Krohn, Julius	Iulujuhlia	m	fi		
-Krouvi	"	Hrouvi	m	fi		
-Kukan kohtalo	Runeberg, Johan Ludvig	Hukan_kohtalo_(Avellan)	m	fi		
-Kukan kohtalo	"	VForsman)	m	fi		
-Kukka	"	Jka_(Forsman)	m	fi		
-Kukka	"	NRuneberg)	m	fi		
-Kukkaselle	"	Lselle_(Avellan)	m	fi		
-Kukkaselle	"	SForsman)	m	fi		
+Kovan onnen lapsia	Canth, Minna	Ivan_onnen_lapsia	b	fi		
+Krouvi	Krohn, Julius	Hrouvi	m	fi		
+Kuinka meistä tuli kirjailijoita	Canth, Minna	Huinka_meist%C3%A4_tuli_kirjailijoita_(Canth)	b	fi		
+Kukan kohtalo (Avellan)	Runeberg, Johan Ludvig	Ikan_kohtalo_(Avellan)	m	fi		
+Kukan kohtalo (Forsman)	"	VForsman)	m	fi		
+Kukka (Forsman)	"	Jka_(Forsman)	m	fi		
+Kukka (Runeberg)	"	NRuneberg)	m	fi		
+Kukkaselle (Avellan)	"	Lselle_(Avellan)	m	fi		
+Kukkaselle (Forsman)	"	SForsman)	m	fi		
 Kukkasen kohtalo	"	Nn_kohtalo	m	fi		
 Kukko ja hanhi	Krohn, Julius	Ko_ja_hanhi	m	fi		
 Kulnev	Runeberg, Johan Ludvig	Ilnev	m	fi		
@@ -73555,33 +73623,41 @@ Kuningas Davidin 19 Psalmi	Runeberg, Johan Ludvig	Jingas_Davidin_19_Psalmi	m	fi
 Kuninkaan-alut	Aspelin-Haapkylä, Eliel	Lkaan-alut	m	fi		
 Kunnian Osotus Väinämöisen Kuvalle Vanhassa Viipurissa vuonna 1831	Juteini, Jaakko	Jnian_Osotus_V%C3%A4in%C3%A4m%C3%B6isen_Kuvalle_Vanhassa_Viipurissa_vuonna_1831	m	fi		
 Kuolettaminen ja eläväksi-teko	Ahlqvist, August	Iolettaminen_ja_el%C3%A4v%C3%A4ksi-teko	m	fi		
-Kuoleva	Runeberg, Johan Ludvig	Lva_(Avellan)	m	fi		
-Kuoleva	"	PForsman)	m	fi		
+Kuoleva (Avellan)	Runeberg, Johan Ludvig	Lva_(Avellan)	m	fi		
+Kuoleva (Forsman)	"	PForsman)	m	fi		
+Kuoleva Lapsi	Canth, Minna	OLapsi	b	fi		
+Kuoleva lapsi	"	Olapsi	b	fi		
 Kuoleva taistelija	Cygnaeus, Fredrik	Otaistelija	m	fi		
 Kuormamies	Runeberg, Johan Ludvig	Jrmamies	m	fi		
-Kysymys	Juteini, Jaakko	Hysymys	m	fi		
-Lääkitykset	"	GL%C3%A4%C3%A4kitykset	m	fi		
+Kyläkertomuksia	Canth, Minna	Hyl%C3%A4kertomuksia	b	fi		
+Kysymys	Juteini, Jaakko	Isymys	m	fi		
+Lääkäri	Canth, Minna	GL%C3%A4%C3%A4k%C3%A4ri_(Canth)	b	fi		
+Lääkitykset	Juteini, Jaakko	Uitykset	m	fi		
 Lähde	Runeberg, Johan Ludvig	Nhde_(Runeberg)	m	fi		
 Lähde keväillä	Nervander, Johan Jakob	Rkev%C3%A4ill%C3%A4	m	fi		
 Lähetys-Kirja	Lönnrot, Elias	Oetys-Kirja	m	fi		
-Lähteellä	Runeberg, Johan Ludvig	Oteell%C3%A4_(Avellan)	m	fi		
-Lähteellä	"	XA4_(B%C3%A4ckwall)	m	fi		
-Lähteellä	"	XA4_(Forsman)	m	fi		
-Lähteellä	"	XA4_(L%C3%B6nnrot)	m	fi		
+Lähteellä (Avellan)	Runeberg, Johan Ludvig	Oteell%C3%A4_(Avellan)	m	fi		
+Lähteellä (Bäckwall)	"	XA4_(B%C3%A4ckwall)	m	fi		
+Lähteellä (Forsman)	"	XA4_(Forsman)	m	fi		
+Lähteellä (Lönnrot)	"	XA4_(L%C3%B6nnrot)	m	fi		Lähteellä
 Lönnrotin haudalla	Ahlqvist, August	LB6nnrotin_haudalla	m	fi		
 Löytö-Lapsi	Juteini, Jaakko	Nyt%C3%B6-Lapsi	m	fi		
-Laineet	Runeberg, Johan Ludvig	Haineet	m	fi		
+Lain mukaan	Canth, Minna	Hain_mukaan	b	fi		
+Laineet	Runeberg, Johan Ludvig	Keet	m	fi		
 Lappalaislaulu	Ahlqvist, August	Ippalaislaulu	m	fi		
-Lapsen haudalla	Runeberg, Johan Ludvig	Jsen_haudalla_(Avellan)	m	fi		
-Lapsen haudalla	"	XForsman)	m	fi		
+Lapsen haudalla (Avellan)	Runeberg, Johan Ludvig	Jsen_haudalla_(Avellan)	m	fi		
+Lapsen haudalla (Forsman)	"	XForsman)	m	fi		
 Lapsen laulu leskelle	Juteini, Jaakko	Nlaulu_leskelle	m	fi		
 Lapsen virsi	Runeberg, Johan Ludvig	Nvirsi_(Runeberg)	m	fi		
-Lapsuuden muistit	"	Kuuden_muistit	m	fi		
-Lapsuuden muistoja	"	Voja_(Avellan)	m	fi		
-Lapsuuden muistoja	"	Xa_(Forsman)	m	fi		
+Lapsenpiika	Canth, Minna	Mpiika	b	fi		
+Lapsenpiika (1887)	"	R_(1887)	b	fi		
+Lapsuuden muistit	Runeberg, Johan Ludvig	Kuuden_muistit	m	fi		
+Lapsuuden muistoja (Avellan)	"	Voja_(Avellan)	m	fi		
+Lapsuuden muistoja (Forsman)	"	Xa_(Forsman)	m	fi		
 Lasten nousuaika	Krohn, Julius	Isten_nousuaika	m	fi		
 Lastenlaulu	Topelius, Zacharias	Mlaulu	m	fi		
-Laulaja	Runeberg, Johan Ludvig	Iulaja_(Forsman)	m	fi		
+Laulaja	Canth, Minna	Iulaja_(Canth)	b	fi		
+Laulaja	Runeberg, Johan Ludvig	PForsman)	m	fi		
 Laulu Anakreonin tapaan	Lönnrot, Elias	Ku_Anakreonin_tapaan_(L%C3%B6nnrot)	m	fi		
 Laulu Anakreonin tapaan	Ahlqvist, August	Xtapaan_(Stagnelius)	m	fi		
 Laulu Rakkaudesta	Juteini, Jaakko	MRakkaudesta	m	fi		
@@ -73592,56 +73668,59 @@ Laulu on monta laatua	Ahlqvist, August	Mon_monta_laatua	m	fi
 Laulu oravasta	Kivi, Aleksis	Nravasta	m	fi		
 Laulu tanssijaisista	Runeberg, Johan Ludvig	Mtanssijaisista	m	fi		
 Laulun synty	Hannikainen, Pietari	Ln_synty	m	fi		
-Laulurastas	Runeberg, Johan Ludvig	Lrastas_(Avellan)	m	fi		
-Laulurastas	"	TForsman)	m	fi		
+Laulurastas (Avellan)	Runeberg, Johan Ludvig	Lrastas_(Avellan)	m	fi		
+Laulurastas (Forsman)	"	TForsman)	m	fi		
 Lausuisiko joskus Luoja mulle	Krohn, Julius	Jsuisiko_joskus_Luoja_mulle	m	fi		
-Lausuisiko joskus Luoja mulle	"	X_Luoja_mulle_(1881)	m	fi		
-Leivo	Runeberg, Johan Ludvig	Heivo_(Forsman)	m	fi		
+Lausuisiko joskus Luoja mulle (1881)	"	X_Luoja_mulle_(1881)	m	fi		
+Lehtori Hellmanin vaimo	Canth, Minna	Hehtori_Hellmanin_vaimo	b	fi		
+Leivo	Runeberg, Johan Ludvig	Iivo_(Forsman)	m	fi		
 Leivolle	Ahlqvist, August	Llle_(Ahlqvist)	m	fi		
 Leivonen	Runeberg, Johan Ludvig	Lnen_(Runeberg)	m	fi		
 Lemmensoitin	Cygnaeus, Fredrik	Immensoitin	m	fi		
+Lempeni loppu	Aho, Juhani	Jpeni_loppu	b	fi		
 Leo ja Liina	Kivi, Aleksis	Io_ja_Liina	m	fi		
 Lepokammio Perhossa	Runeberg, Johan Ludvig	Ipokammio_Perhossa	m	fi		
 Liika voima	Krohn, Julius	Hiika_voima	m	fi		
 Lindberg’in soittoa kuullessa	"	Indberg%E2%80%99in_soittoa_kuullessa	m	fi		
 Linnulle	Runeberg, Johan Ludvig	Jnulle	m	fi		
 Linnunpesä Maantien-varrella	"	Lnpes%C3%A4_Maantien-varrella	m	fi		
-Linnunpesä maantien varrella	"	Wmaantien_varrella_(Avellan)	m	fi		
-Linnunpesä maantien varrella	"	Xaantien_varrella_(Forsman)	m	fi		
+Linnunpesä maantien varrella (Avellan)	"	Wmaantien_varrella_(Avellan)	m	fi		
+Linnunpesä maantien varrella (Forsman)	"	Xaantien_varrella_(Forsman)	m	fi		
 Linnunrata	Topelius, Zacharias	Mrata	m	fi		
 Linnustaja-poika	Runeberg, Johan Ludvig	Lstaja-poika	m	fi		
-Linnustaja	"	Q_(Avellan)	m	fi		
-Linnustaja	"	SForsman)	m	fi		
-Linnustaja	"	SL%C3%B6nnrot)	m	fi		
+Linnustaja (Avellan)	"	Q_(Avellan)	m	fi		
+Linnustaja (Forsman)	"	SForsman)	m	fi		
+Linnustaja (Lönnrot)	"	SL%C3%B6nnrot)	m	fi		Linnustaja
 Lintu	"	Jtu_(Runeberg)	m	fi		
 Lintukoto	Kivi, Aleksis	Lkoto	m	fi		
 Lintunen	Runeberg, Johan Ludvig	Lnen	m	fi		
-Lintuselle	"	Lselle_(Avellan)	m	fi		
-Lintuselle	"	SForsman)	m	fi		
-Lintuselle	"	SL%C3%B6nnrot)	m	fi		
-Lintusen laulu	Topelius, Zacharias	Nn_laulu_(1877)	m	fi		
-Lintusen laulu	"	WFriman)	m	fi		
-Lohdutus	Runeberg, Johan Ludvig	Hohdutus_(Forsman)	m	fi		
-Lohdutus	"	QRuneberg)	m	fi		
+Lintuselle (Avellan)	"	Lselle_(Avellan)	m	fi		
+Lintuselle (Forsman)	"	SForsman)	m	fi		
+Lintuselle (Lönnrot)	"	SL%C3%B6nnrot)	m	fi		Lintuselle
+Lintusen laulu (1877)	Topelius, Zacharias	Nn_laulu_(1877)	m	fi		
+Lintusen laulu (Friman)	"	WFriman)	m	fi		
+Lohdutus (Forsman)	Runeberg, Johan Ludvig	Hohdutus_(Forsman)	m	fi		
+Lohdutus (Runeberg)	"	QRuneberg)	m	fi		
 Lohdutus haudalla	Lönnrot, Elias	Phaudalla_(L%C3%B6nnrot)	m	fi		
 Luettuani »Säkenien» toisen parven	Krohn, Julius	Huettuani_%C2%BBS%C3%A4kenien%C2%BB_toisen_parven	m	fi		
 Lumihiuteet	Topelius, Zacharias	Imihiuteet	m	fi		
 Luonnonkirja	"	Ionnonkirja	m	fi		
 Lyyrillisiä runoelmia 1	Runeberg, Johan Ludvig	Hyyrillisi%C3%A4_runoelmia_1	m	fi		
 Mäen lasku	Hannikainen, Pietari	GM%C3%A4en_lasku	m	fi		
-Mökin poika	Runeberg, Johan Ludvig	LB6kin_poika_(Forsman)	m	fi		
-Mökin poika	"	X(Salmelainen)	m	fi		
-Maalari	"	Haalari_(Avellan)	m	fi		
-Maalari	"	PForsman)	m	fi		
+Mökin poika (Forsman)	Runeberg, Johan Ludvig	LB6kin_poika_(Forsman)	m	fi		
+Mökin poika (Salmelainen)	"	X(Salmelainen)	m	fi		
+Maailman murjoma	Aho, Juhani	Haailman_murjoma	b	fi		
+Maalari (Avellan)	Runeberg, Johan Ludvig	Jlari_(Avellan)	m	fi		
+Maalari (Forsman)	"	PForsman)	m	fi		
 Maamiehen Ystävän	Snellman, Johan Vilhelm	Jmiehen_Yst%C3%A4v%C3%A4	m	fi		
 Maamme	Runeberg, Johan Ludvig	Kme	m	fi		
-Maamme	"	M_(1857)	m	fi		
-Maamme	"	OAvellan)	m	fi		
-Maamme	"	OKiljander)	m	fi		
+Maamme (1857)	"	M_(1857)	m	fi		
+Maamme (Avellan)	"	OAvellan)	m	fi		
+Maamme (Kiljander)	"	OKiljander)	m	fi		
 Maamme‎	"	OSchr%C3%B6der)	m	fi		
 Maamme kirjasta	"	Nkirja	m	fi		Maamme kirja
 Suomen erämaita	"	S:_29._Suomen_er%C3%A4maita	m	fi		
-Joutsen	"	U39._Joutsen	m	fi		
+Maamme kirja: 39. Joutsen	"	U39._Joutsen	m	fi		
 Maasi	Topelius, Zacharias	Jsi	m	fi		
 Maljan Juomingi	Juteini, Jaakko	Iljan_Juomingi	m	fi		
 Manalan neito	Runeberg, Fredrika	Inalan_neito	m	fi		
@@ -73649,12 +73728,12 @@ Marian murhe	Ahlqvist, August	Irian_murhe	m	fi
 Martta	Hahnsson, Theodolinda	Jtta	m	fi		
 Martti Korpilahti	Topelius, Zacharias	Li_Korpilahti	m	fi		
 Martti Luther	Runeberg, Johan Ludvig	NLuther	m	fi		
-Matka Turusta	"	Itka_Turusta_(Avellan)	m	fi		
-Matka Turusta	"	VForsman)	m	fi		
+Matka Turusta (Avellan)	"	Itka_Turusta_(Avellan)	m	fi		
+Matka Turusta (Forsman)	"	VForsman)	m	fi		
 Menestys Suomessa	Juteini, Jaakko	Henestys_Suomessa	m	fi		
 Mer’ ompi noussut!	Krohn, Julius	Ir%E2%80%99_ompi_noussut!	m	fi		
-Merimiehen morsian	Runeberg, Johan Ludvig	Jimiehen_morsian_(Avellan)	m	fi		
-Merimiehen morsian	"	Xn_(Forsman)	m	fi		
+Merimiehen morsian (Avellan)	Runeberg, Johan Ludvig	Jimiehen_morsian_(Avellan)	m	fi		
+Merimiehen morsian (Forsman)	"	Xn_(Forsman)	m	fi		
 Merimiehen morsio	"	Wo	m	fi		
 Mesi-Lintu	Lönnrot, Elias	Isi-Lintu	m	fi		
 Metsälintu	Ahlqvist, August	Its%C3%A4lintu	m	fi		
@@ -73662,38 +73741,54 @@ Metsästäjä	Runeberg, Johan Ludvig	Qst%C3%A4j%C3%A4	m	fi
 Miehen Arvo	Juteini, Jaakko	Hiehen_Arvo	m	fi		
 Mielelle levottomalle	Runeberg, Johan Ludvig	Jlelle_levottomalle	m	fi		
 Mies	Juteini, Jaakko	Js	m	fi		
-Mietteitä	Tikkanen, Paavo	Jtteit%C3%A4_(Tikkanen)	m	fi		
+Mietteitä (Tikkanen)	Tikkanen, Paavo	Jtteit%C3%A4_(Tikkanen)	m	fi		
 Mietteitä suomalaisesta kaunokirjallisuudesta	Aspelin-Haapkylä, Eliel	Vsuomalaisesta_kaunokirjallisuudesta	m	fi		
+Mikä on naisasian lopullinen ohjelma?	Canth, Minna	Ik%C3%A4_on_naisasian_lopullinen_ohjelma%3F	b	fi		
 Milloin Pohjolan nähdä saan?	Yrjö-Koskinen, Yrjö Sakari	Illoin_Pohjolan_n%C3%A4hd%C3%A4_saan%3F	m	fi		
-Minun äitini	Krohn, Julius	Inun_%C3%A4itini	m	fi		
+Minkätähden?	Canth, Minna	Ink%C3%A4t%C3%A4hden%3F	b	fi		
+Minna Canth	"	Jna_Canth_(omael%C3%A4m%C3%A4kerta)	b	fi		
+Minna Canthin kirje Elis Bergrothille 27.9.1886	"	Rin_kirje_Elis_Bergrothille_27.9.1886	b	fi		
+Minna Canthin kirje Elis Bergrothille 4.3.1888	"	Xje_Elis_Bergrothille_4.3.1888	b	fi		
+Minna Canthin kirje Hilda Aspille 18.6.1887	"	Xje_Hilda_Aspille_18.6.1887	b	fi		
+Minna Canthin kirje Juhani Aholle 23.3.1887	"	Xje_Juhani_Aholle_23.3.1887	b	fi		
+Minna Canthin kirje Kaarlo Bergbomille alkuvuodesta 1886	"	Xje_Kaarlo_Bergbomille_alkuvuodesta_1886	b	fi		
+Minun äitini	Krohn, Julius	Jun_%C3%A4itini	m	fi		
 Minun päiväni	Runeberg, Johan Ludvig	Mp%C3%A4iv%C3%A4ni	m	fi		
 Missä on kotoinen romaani- ja novelli-kirjallisuus löytävä aineensa?	Hannikainen, Pietari	Iss%C3%A4_on_kotoinen_romaani-_ja_novelli-kirjallisuus_l%C3%B6yt%C3%A4v%C3%A4_aineensa%3F	m	fi		
-Mitä tahdon?	Runeberg, Johan Ludvig	It%C3%A4_tahdon%3F	m	fi		
+Missä onni?	Canth, Minna	Tni%3F	b	fi		
+Mitä on ajateltava suomalaisesta puolueesta tätä nykyä?	"	It%C3%A4_on_ajateltava_suomalaisesta_puolueesta_t%C3%A4t%C3%A4_nyky%C3%A4%3F	b	fi		
+Mitä tahdon?	Runeberg, Johan Ludvig	Qtahdon%3F	m	fi		
 Mitäpä vanhus?	Runeberg, Fredrika	Pp%C3%A4_vanhus%3F	m	fi		
 Miten tulin kirjailijaksi	Hahnsson, Theodolinda	Jen_tulin_kirjailijaksi	m	fi		
 Morsiamen unennäkö	Runeberg, Johan Ludvig	Horsiamen_unenn%C3%A4k%C3%B6	m	fi		
-Morsian	"	Mn_(Forsman)	m	fi		
-Morsian	"	W,_2)	m	fi		
-Morsian	"	PRuneberg)	m	fi		
-Morsian	"	X,_2)	m	fi		
+Morsian (Forsman)	"	Mn_(Forsman)	m	fi		
+Morsian (Forsman, 2)	"	W,_2)	m	fi		
+Morsian (Runeberg)	"	PRuneberg)	m	fi		
+Morsian (Runeberg, 2)	"	X,_2)	m	fi		
 Morsius-parillen avioon vihittäessä	"	Lus-parillen_avioon_vihitt%C3%A4ess%C3%A4	m	fi		
 Muinais-aikain muistoja	Warelius, Antero	Huinais-aikain_muistoja	m	fi		
 Muisku	Runeberg, Johan Ludvig	Jsku_(Runeberg)	m	fi		
 Muiskun toivo	"	Mn_toivo	m	fi		
-Muisto	"	Kto_(Avellan)	m	fi		
-Muisto	"	OForsman)	m	fi		
+Muisto (Avellan)	"	Kto_(Avellan)	m	fi		
+Muisto (Forsman)	"	OForsman)	m	fi		
 Mukailema Ruottin kielästä	Lönnrot, Elias	Ikailema_Ruottin_kiel%C3%A4st%C3%A4	m	fi		
 Mun pupu jänöni pienoinen	Krohn, Julius	In_pupu_j%C3%A4n%C3%B6ni_pienoinen	m	fi		
+Murtovarkaus	Canth, Minna	Irtovarkaus	b	fi		
 Musta kaarti	Topelius, Zacharias	Ista_kaarti	m	fi		
 Mustalainen	Runeberg, Johan Ludvig	Llainen_(Runeberg)	m	fi		
-Muutto-linnut	"	Iutto-linnut	m	fi		
-Muuttolinnut	"	Mlinnut_(Avellan)	m	fi		
-Muuttolinnut	"	UForsman)	m	fi		
+Mutta mitäs tapahtui	Canth, Minna	Itta_mit%C3%A4s_tapahtui	b	fi		
+Muutama sana kansallispuvuista	"	Iutama_sana_kansallispuvuista	b	fi		
+Muutto-linnut	Runeberg, Johan Ludvig	Kto-linnut	m	fi		
+Muuttolinnut (Avellan)	"	Mlinnut_(Avellan)	m	fi		
+Muuttolinnut (Forsman)	"	UForsman)	m	fi		
 Muuttunut	"	Lunut	m	fi		
 Näytelmistö 3:s osa	Ahlqvist, August	GN%C3%A4ytelmist%C3%B6_3:s_osa	m	fi		
 Nælæn hædæssæ	Runeberg, Johan Ludvig	M6l%C3%A6n_h%C3%A6d%C3%A6ss%C3%A6	m	fi		
-Naisille	"	Haisille_(Avellan)	m	fi		
-Naisille	"	QForsman)	m	fi		
+Naisille (Avellan)	"	Haisille_(Avellan)	m	fi		
+Naisille (Forsman)	"	QForsman)	m	fi		
+Naiskysymyksestä	Canth, Minna	Kkysymyksest%C3%A4	b	fi		
+Naiskysymyksestä vielä sananen	"	X3%A4_viel%C3%A4_sananen	b	fi		
+Naisten etuja koskevat kysymykset viime valtiopäivillä	"	Kten_etuja_koskevat_kysymykset_viime_valtiop%C3%A4ivill%C3%A4	b	fi		
 Ne suomalaiset suku-nimet joita Wîtasâren emæ-pitæjæn miehiset yksilöt omasiwat vuonna 1834	Schildt, Wolmar	He_suomalaiset_suku-nimet_joita_W%C3%AEtas%C3%A2ren_em%C3%A6-pit%C3%A6j%C3%A6n_miehiset_yksil%C3%B6t_omasiwat_vuonna_1834	m	fi		
 Neien vali	Runeberg, Johan Ludvig	Iien_vali	m	fi		
 Neijon laulu	Lönnrot, Elias	Jjon_laulu	m	fi		
@@ -73703,22 +73798,22 @@ Neuvot	Runeberg, Johan Ludvig	Iuvot	m	fi
 Niin mä myöskin kuljeskelen	"	Hiin_m%C3%A4_my%C3%B6skin_kuljeskelen	m	fi		
 Niityllä illalla	Topelius, Zacharias	Jtyll%C3%A4_illalla	m	fi		
 No 232 Runebergin virsikirjassa	Runeberg, Johan Ludvig	Ho_232_Runebergin_virsikirjassa	m	fi		
-Nukkuvan lapsen ylitse	"	Hukkuvan_lapsen_ylitse_(Avellan)	m	fi		
-Nukkuvan lapsen ylitse	"	Xlitse_(Forsman)	m	fi		
+Nukkuvan lapsen ylitse (Avellan)	"	Hukkuvan_lapsen_ylitse_(Avellan)	m	fi		
+Nukkuvan lapsen ylitse (Forsman)	"	Xlitse_(Forsman)	m	fi		
 Nuorelle naiselle	Yrjö-Koskinen, Yrjö Sakari	Iorelle_naiselle	m	fi		
-Nuoren tytön muistikirjaan	Runeberg, Johan Ludvig	Ln_tyt%C3%B6n_muistikirjaan_(Avellan)	m	fi		
-Nuoren tytön muistikirjaan	"	X_muistikirjaan_(Forsman)	m	fi		
-Nuorukainen	"	Kukainen_(Avellan)	m	fi		
-Nuorukainen	"	TForsman)	m	fi		
-Nuorukainen	"	TKemelli)	m	fi		
-Nuoruus	"	Lus_(Avellan)	m	fi		
-Nuoruus	"	PForsman)	m	fi		
+Nuoren tytön muistikirjaan (Avellan)	Runeberg, Johan Ludvig	Ln_tyt%C3%B6n_muistikirjaan_(Avellan)	m	fi		
+Nuoren tytön muistikirjaan (Forsman)	"	X_muistikirjaan_(Forsman)	m	fi		
+Nuorukainen (Avellan)	"	Kukainen_(Avellan)	m	fi		
+Nuorukainen (Forsman)	"	TForsman)	m	fi		
+Nuorukainen (Kemelli)	"	TKemelli)	m	fi		
+Nuoruus (Avellan)	"	Lus_(Avellan)	m	fi		
+Nuoruus (Forsman)	"	PForsman)	m	fi		
 Nuuskasta	Juteini, Jaakko	Iuskasta	m	fi		
 Odaliski	Runeberg, Fredrika	GOdaliski	m	fi		
 Odotettu	Runeberg, Johan Ludvig	Iotettu	m	fi		
 Odottava	"	Ktava	m	fi		
-Odottava	"	O_(Avellan)	m	fi		
-Odottava	"	QForsman)	m	fi		
+Odottava (Avellan)	"	O_(Avellan)	m	fi		
+Odottava (Forsman)	"	QForsman)	m	fi		
 Ohoh kultaista kotia	Krohn, Julius	Hhoh_kultaista_kotia	m	fi		
 Oi autuuttani!	Runeberg, Johan Ludvig	Hi_autuuttani!	m	fi		
 Oi kunpa näkisimme taas pian toisemme!	Runeberg, Fredrika	Jkunpa_n%C3%A4kisimme_taas_pian_toisemme!	m	fi		
@@ -73726,45 +73821,62 @@ Ojalan Paavo	Runeberg, Johan Ludvig	Hjalan_Paavo	m	fi
 Ojan-Paavo	"	Jn-Paavo	m	fi		
 Ojan Paavo	"	K_Paavo	m	fi		
 Omani olet	"	Hmani_olet	m	fi		
-Onnelle	"	Hnnelle_(Avellan)	m	fi		
-Onnelle	"	PForsman)	m	fi		
+Ompelija	Canth, Minna	Ipelija	b	fi		
+Onko naiskysymys oikealla tolalla?	"	Hnko_naiskysymys_oikealla_tolalla%3F	b	fi		
+Onnelle (Avellan)	Runeberg, Johan Ludvig	Inelle_(Avellan)	m	fi		
+Onnelle (Forsman)	"	PForsman)	m	fi		
 Onneton	Krohn, Julius	Kton_(Krohn)	m	fi		
 Oon onnekas	Runeberg, Johan Ludvig	Hon_onnekas	m	fi		
 Opistolais-lauluja	Yrjö-Koskinen, Yrjö Sakari	Hpistolais-lauluja	m	fi		
 Pää pystyyn!	Krohn, Julius	GP%C3%A4%C3%A4_pystyyn!	m	fi		
-Päiväni	Runeberg, Johan Ludvig	Niv%C3%A4ni	m	fi		
+Päivä koittaa	Canth, Minna	Niv%C3%A4_koittaa	b	fi		
+Päivä koittaa!	"	Xoittaa!	b	fi		
+Päiväni	Runeberg, Johan Ludvig	Vni	m	fi		
 Paavo	"	Haavo	m	fi		
 Paavo Cajander	"	L_Cajander	m	fi		
 Pahin	Runeberg, Fredrika	Ihin	m	fi		
-Paimenpoika	Runeberg, Johan Ludvig	Iimenpoika_(Avellan)	m	fi		
-Paimenpoika	"	TForsman)	m	fi		
+Paimenpoika (Avellan)	Runeberg, Johan Ludvig	Iimenpoika_(Avellan)	m	fi		
+Paimenpoika (Forsman)	"	TForsman)	m	fi		
 Palkollisen laulu	Juteini, Jaakko	Ilkollisen_laulu	m	fi		
 Palveleva Neito	Runeberg, Johan Ludvig	Jveleva_Neito	m	fi		
-Palvelustyttö	"	Mustytt%C3%B6_(Avellan)	m	fi		
-Palvelustyttö	"	X6_(Forsman)	m	fi		
-Peippo Pohjolassa	"	Heippo_Pohjolassa	m	fi		
+Palvelustyttö (Avellan)	"	Mustytt%C3%B6_(Avellan)	m	fi		
+Palvelustyttö (Forsman)	"	X6_(Forsman)	m	fi		
+Papin perhe	Canth, Minna	Ipin_perhe	b	fi		
+Papin rouva	Aho, Juhani	Mrouva	b	fi		
+Papin tytär	"	Mtyt%C3%A4r	b	fi		
+Peippo Pohjolassa	Runeberg, Johan Ludvig	Heippo_Pohjolassa	m	fi		
 Pekka lukee	Krohn, Julius	Ikka_lukee	m	fi		
-Perho ja ruusu	Runeberg, Johan Ludvig	Irho_ja_ruusu_(Avellan)	m	fi		
-Perho ja ruusu	"	WForsman)	m	fi		
+Pellervoinen	Canth, Minna	Illervoinen	b	fi		
+Pellervoinen (1879)	"	S_(1879)	b	fi		
+Perho ja ruusu (Avellan)	Runeberg, Johan Ludvig	Irho_ja_ruusu_(Avellan)	m	fi		
+Perho ja ruusu (Forsman)	"	WForsman)	m	fi		
 Perhonen ja ruusu	"	Lnen_ja_ruusu	m	fi		
 Pieksämäkeläisestä	Lönnrot, Elias	Hieks%C3%A4m%C3%A4kel%C3%A4isest%C3%A4	m	fi		
 Pienen poikasen kuoltua	Krohn, Julius	Jnen_poikasen_kuoltua	m	fi		
-Pienen poikasen kuoltua	"	Xuoltua_(1889)	m	fi		
+Pienen poikasen kuoltua (1889)	"	Xuoltua_(1889)	m	fi		
+Pieni kevät-kävelys	Canth, Minna	Ki_kev%C3%A4t-k%C3%A4velys	b	fi		
+Pieni kirjeen pätkä	"	Nirjeen_p%C3%A4tk%C3%A4	b	fi		
 Pikakuva naisen elämästä	Runeberg, Fredrika	Ikakuva_naisen_el%C3%A4m%C3%A4st%C3%A4	m	fi		
-Pikku Julius vainaa	Krohn, Julius	Jku_Julius_vainaa	m	fi		
+Pikku Heikin merkillinen matka	Canth, Minna	Jku_Heikin_merkillinen_matka	b	fi		
+Pikku Heikin merkillinen matka (1879)	"	Xillinen_matka_(1879)	b	fi		
+Pikku Julius vainaa	Krohn, Julius	MJulius_vainaa	m	fi		
+Pikkukaupungin Elämää	Canth, Minna	Lkaupungin_El%C3%A4m%C3%A4%C3%A4	b	fi		
 Pohja	Runeberg, Johan Ludvig	Hohja	m	fi		
 Pohjalainen	Warelius, Antero	Llainen	m	fi		
 Pohjatuuli	Kivi, Aleksis	Ltuuli	m	fi		
-Pohjolan valkeneminen	Krohn, Julius	Kolan_valkeneminen	m	fi		
+Pohjoismaiden kansanopistosta ja niiden perustamisesta Suomeen	Canth, Minna	Koismaiden_kansanopistosta_ja_niiden_perustamisesta_Suomeen	b	fi		
+Pohjolan valkeneminen	Krohn, Julius	Llan_valkeneminen	m	fi		
 Poika ja Jättiläinen	Lönnrot, Elias	Iika_ja_J%C3%A4ttil%C3%A4inen	m	fi		
 Poika ja Lähde	Runeberg, Johan Ludvig	PL%C3%A4hde	m	fi		
 Poika ja lähde	"	Pl%C3%A4hde	m	fi		
 Porrassalmen marssi	Ahlqvist, August	Irrassalmen_marssi	m	fi		
 Porthanin kuvapatsaan paljastettua	"	Jthanin_kuvapatsaan_paljastettua	m	fi		
 Professori Julius Krohn’in sepittämä juhlaruno Brahe-patsaan paljastukseen	Krohn, Julius	Hrofessori_Julius_Krohn%E2%80%99in_sepitt%C3%A4m%C3%A4_juhlaruno_Brahe-patsaan_paljastukseen	m	fi		
-Pursi lainehilla	Topelius, Zacharias	Hursi_lainehilla	m	fi		
-Pyhäleikkuu	Runeberg, Johan Ludvig	Hyh%C3%A4leikkuu_(Avellan)	m	fi		
-Pyhäleikkuu	"	X(Forsman)	m	fi		
+Puhe, pidetty Kuopion R:seuran tee-illassa t. k. 18 p:nä	Canth, Minna	Huhe,_pidetty_Kuopion_R:seuran_tee-illassa_t._k._18_p:n%C3%A4	b	fi		
+Puhe, pidetty t. k. 11 p:nä Kunnallishuoneella	"	Ut._k._11_p:n%C3%A4_Kunnallishuoneella	b	fi		
+Pursi lainehilla	Topelius, Zacharias	Irsi_lainehilla	m	fi		
+Pyhäleikkuu (Avellan)	Runeberg, Johan Ludvig	Hyh%C3%A4leikkuu_(Avellan)	m	fi		
+Pyhäleikkuu (Forsman)	"	X(Forsman)	m	fi		
 Pytagoran Kultaiset Sanat	Warelius, Antero	Itagoran_Kultaiset_Sanat	m	fi		
 Pyy maailman lopulla	Yrjö-Koskinen, Yrjö Sakari	Iy_maailman_lopulla	m	fi		
 Qventin Durward	Krohn, Julius	GQventin_Durward	m	fi		
@@ -73783,20 +73895,24 @@ Rauha	Yrjö-Koskinen, Yrjö Sakari	Iuha_(Geijer)	m	fi
 Rauha	Runeberg, Johan Ludvig	NRuneberg)	m	fi		
 Rauhattomuudelle	"	Lttomuudelle	m	fi		
 Raukat Naiset rahattomat, Raha Naiset naitteleepi	Lönnrot, Elias	Jkat_Naiset_rahattomat,_Raha_Naiset_naitteleepi	m	fi		
+Rautatie	Aho, Juhani	Jtatie	b	fi		
+Realistisen kirjallisuuden johdosta	Canth, Minna	Healistisen_kirjallisuuden_johdosta	b	fi		
+Realistisesta kirjallisuudesta sananen	Aho, Juhani	Qsta_kirjallisuudesta_sananen	b	fi		
 Rikas köyhänäkin	Hahnsson, Theodolinda	Hikas_k%C3%B6yh%C3%A4n%C3%A4kin	m	fi		
 Ringin draappa	Ahlqvist, August	Ingin_draappa	m	fi		
-Romansi	Topelius, Zacharias	Homansi_(Topelius)	m	fi		
+Roinilan talossa	Canth, Minna	Hoinilan_talossa	b	fi		
+Romansi	Topelius, Zacharias	Imansi_(Topelius)	m	fi		
 Rouva Katarina Boije ja hänen tyttärensä	Runeberg, Fredrika	Iuva_Katarina_Boije_ja_h%C3%A4nen_tytt%C3%A4rens%C3%A4	m	fi		
 Rukous-virsi	Runeberg, Johan Ludvig	Hukous-virsi	m	fi		
-Rukous	"	M_(Forsman)	m	fi		
-Rukous	"	OL%C3%B6nnrot)	m	fi		
+Rukous (Forsman)	"	M_(Forsman)	m	fi		
+Rukous (Lönnrot)	"	OL%C3%B6nnrot)	m	fi		Rukous
 Rukous riemun puolesta	Cygnaeus, Fredrik	Nriemun_puolesta	m	fi		
 Runebergin Elgskyttarista	Runeberg, Johan Ludvig	Inebergin_Elgskyttarista	m	fi		
 Runebergin Idyll och Epigram, 21	"	RIdyll_och_Epigram,_21	m	fi		
 Runebergin Runoelmista 4:ns laulu	"	RRunoelmista_4:ns_laulu	m	fi		
 Runebergin kuvapatsasta paljastaessa	Krohn, Julius	Rkuvapatsasta_paljastaessa	m	fi		
 Runebergin muistoksi	Ahlqvist, August	Rmuistoksi	m	fi		
-Runebergin muistoksi	"	Xksi_(1880)	m	fi		
+Runebergin muistoksi (1880)	"	Xksi_(1880)	m	fi		
 Runo	Runeberg, Johan Ludvig	Jo_(Runeberg)	m	fi		
 Runo Ruoti-Vaivasesta, Kirkkoherran Hevosesta	Lönnrot, Elias	LRuoti-Vaivasesta,_Kirkkoherran_Hevosesta	m	fi		
 Runoelmia	Runeberg, Johan Ludvig	Kelmia_(Runeberg)	m	fi		
@@ -73804,55 +73920,72 @@ Runoni	Krohn, Julius	Kni	m	fi
 Runoniekka	Runeberg, Johan Ludvig	Mekka	m	fi		
 Ruotsalaisille	Ahlqvist, August	Iotsalaisille	m	fi		
 Ruusu kankaalla	Krohn, Julius	Iusu_kankaalla	m	fi		
-Ruusulle	Runeberg, Johan Ludvig	Llle_(Avellan)	m	fi		
-Ruusulle	"	QForsman)	m	fi		
+Ruusulle (Avellan)	Runeberg, Johan Ludvig	Llle_(Avellan)	m	fi		
+Ruusulle (Forsman)	"	QForsman)	m	fi		
 Säkenet	Ahlqvist, August	GS%C3%A4kenet	m	fi		
 Särmiä naisen elämästä	Runeberg, Fredrika	Nrmi%C3%A4_naisen_el%C3%A4m%C3%A4st%C3%A4	m	fi		
 Saarijärven Martti	Runeberg, Johan Ludvig	Haarij%C3%A4rven_Martti	m	fi		
 Saarijärven Paavo	"	XPaavo	m	fi		
-Saarijärven Paavo	"	XPaavo_(Cajander)	m	fi		
+Saarijärven Paavo (Cajander)	"	XPaavo_(Cajander)	m	fi		
 Saima	Snellman, Johan Vilhelm	Iima	m	fi		
 Saiman Höyry-Laivalle Ilmariselle	Warelius, Antero	Ln_H%C3%B6yry-Laivalle_Ilmariselle	m	fi		
-Salik Sardar Khaanin puoliso	Runeberg, Fredrika	Ilik_Sardar_Khaanin_puoliso	m	fi		
-Samuel Roos	Runeberg, Johan Ludvig	Imuel_Roos	m	fi		
+Salakari	Canth, Minna	Ilakari	b	fi		
+Salik Sardar Khaanin puoliso	Runeberg, Fredrika	Jik_Sardar_Khaanin_puoliso	m	fi		
+Samalla lailla kai kävisi meilläkin	Aho, Juhani	Imalla_lailla_kai_k%C3%A4visi_meill%C3%A4kin	b	fi		
+Samuel Roos	Runeberg, Johan Ludvig	Juel_Roos	m	fi		
 Sanan Valo	Juteini, Jaakko	Inan_Valo	m	fi		
-Sananen Suomen kielen ulko-muodosta ja venytys-merkistä	Schildt, Wolmar	Len_Suomen_kielen_ulko-muodosta_ja_venytys-merkist%C3%A4	m	fi		
+Sananen ”Savon” lukijakunnalle	Canth, Minna	Len_%E2%80%9DSavon%E2%80%9D_lukijakunnalle	b	fi		
+Sananen Suomen kielen ulko-muodosta ja venytys-merkistä	Schildt, Wolmar	OSuomen_kielen_ulko-muodosta_ja_venytys-merkist%C3%A4	m	fi		
+Sananen viljatullista	Canth, Minna	Oviljatullista	b	fi		
 Sataa	Krohn, Julius	Itaa	m	fi		
 1	Ahlqvist, August	Ivolaisen_laulu	m	fi		
 2	"	W_(Collan)	m	fi		
 Se oli ennen	Runeberg, Johan Ludvig	He_oli_ennen	m	fi		
 Seitsemän veljestä	Kivi, Aleksis	Iitsem%C3%A4n_veljest%C3%A4	m	fi		
-Seitsemäntoistavuotias	Runeberg, Johan Ludvig	Utoistavuotias_(1845)	m	fi		
-Seitsemäntoistavuotias	"	Xstavuotias_(1880)	m	fi		
-Seitsemäntoistavuotias	"	Xstavuotias_(L%C3%B6nnrot)	m	fi		
+Seitsemäntoistavuotias (1845)	Runeberg, Johan Ludvig	Utoistavuotias_(1845)	m	fi		
+Seitsemäntoistavuotias (1880)	"	Xstavuotias_(1880)	m	fi		
+Seitsemäntoistavuotias (Lönnrot)	"	Xstavuotias_(L%C3%B6nnrot)	m	fi		Seitsemäntoistavuotias
 Seitsemæistoista vuotinen	"	S6istoista_vuotinen	m	fi		
 Seitsentoista-vuotias	"	Mntoista-vuotias	m	fi		
 Seitsentoista-vuotias tyttö	"	Xtias_tytt%C3%B6	m	fi		
-Serenaadi	"	Irenaadi_(1869)	m	fi		
-Serenaadi	"	RAvellan)	m	fi		
-Serenaadi	"	RForsman)	m	fi		
+Serenaadi (1869)	"	Irenaadi_(1869)	m	fi		
+Serenaadi (Avellan)	"	RAvellan)	m	fi		
+Serenaadi (Forsman)	"	RForsman)	m	fi		
 Servialainen laulu	Ahlqvist, August	Jvialainen_laulu	m	fi		
 Silmänkääntäjä	Hannikainen, Pietari	Hilm%C3%A4nk%C3%A4%C3%A4nt%C3%A4j%C3%A4	m	fi		
 Simrit	Runeberg, Fredrika	Imrit	m	fi		
 Simrith	"	Mh	m	fi		
 Sinun maasi	Topelius, Zacharias	Inun_maasi	m	fi		
 Sionin muisto-virsi	Runeberg, Johan Ludvig	Ionin_muisto-virsi	m	fi		
+Siveellisyys-asia	Canth, Minna	Iveellisyys-asia	b	fi		
 Sodasta näin unta	Krohn, Julius	Hodasta_n%C3%A4in_unta	m	fi		
-Sodasta näin unta	"	X_unta_(1881)	m	fi		
+Sodasta näin unta (1881)	"	X_unta_(1881)	m	fi		
 Sokia	Runeberg, Johan Ludvig	Ikia	m	fi		
 Sorsaparvi	Krohn, Julius	Irsaparvi	m	fi		
 Sota-Renki	Runeberg, Johan Ludvig	Ita-Renki	m	fi		
 Sotamarssi	Ahlqvist, August	Kmarssi	m	fi		
 Sotamiehen-Laulu 30-vuotisessa sodassa	Topelius, Zacharias	Liehen-Laulu_30-vuotisessa_sodassa	m	fi		
 Sotilaspoika	Runeberg, Johan Ludvig	Jilaspoika	m	fi		
-Soutaja	"	Iutaja_(Avellan)	m	fi		
-Soutaja	"	PForsman)	m	fi		
+Soutaja (Avellan)	"	Iutaja_(Avellan)	m	fi		
+Soutaja (Forsman)	"	PForsman)	m	fi		
+Spiritistinen istunto	Canth, Minna	Hpiritistinen_istunto	b	fi		
 Suksimiehen laulu	Krohn, Julius	Huksimiehen_laulu	m	fi		
 Suojala	Warelius, Antero	Iojala	m	fi		
-Suomalaisen ratsuväen marssi 30-vuotisessa sodassa	Topelius, Zacharias	Jmalaisen_ratsuv%C3%A4en_marssi_30-vuotisessa_sodassa	m	fi		
+Suomalainen teateri (1.10.1878)	Canth, Minna	Jmalainen_teateri_(1.10.1878)	b	fi		
+Suomalainen teateri (18.10.1878)	"	Xri_(18.10.1878)	b	fi		
+Suomalainen teateri (22.10.1878)	"	Xri_(22.10.1878)	b	fi		
+Suomalainen teateriseura	"	Xriseura	b	fi		
+Suomalaisen ratsuväen marssi 30-vuotisessa sodassa	Topelius, Zacharias	Osen_ratsuv%C3%A4en_marssi_30-vuotisessa_sodassa	m	fi		
+Suomalaisessa teaterissa (1.11.1878)	Canth, Minna	Qssa_teaterissa_(1.11.1878)	b	fi		
+Suomalaisessa teaterissa (25.10.1878)	"	Xterissa_(25.10.1878)	b	fi		
+Suomalaisessa teaterissa (29.10.1878)	"	Xterissa_(29.10.1878)	b	fi		
+Suomalaisessa teaterissa (5.11.1878)	"	Xterissa_(5.11.1878)	b	fi		
+Suomalaisessa teaterissa (8.10.1878)	"	Xterissa_(8.10.1878)	b	fi		
+Suomalaisesta Naislyseosta	"	Rta_Naislyseosta	b	fi		
 Suomalaisten Laulu Suurelle-Ruhtinaallensa	Juteini, Jaakko	Pten_Laulu_Suurelle-Ruhtinaallensa	m	fi		
 Suomalaisten suku-nimistä	Ahlqvist, August	Tsuku-nimist%C3%A4	m	fi		
-Suomen ratsuväen marssi kolmikymmenvuotisessa sodassa	Topelius, Zacharias	Ken_ratsuv%C3%A4en_marssi_kolmikymmenvuotisessa_sodassa	m	fi		
+Suomen lippu	Aho, Juhani	Ken_lippu_(Aho)	b	fi		
+Suomen ratsuväen marssi kolmikymmenvuotisessa sodassa	Topelius, Zacharias	Nratsuv%C3%A4en_marssi_kolmikymmenvuotisessa_sodassa	m	fi		
 Suomen salossa	Yrjö-Koskinen, Yrjö Sakari	Nsalossa	m	fi		
 Suomen synty	Lönnrot, Elias	Oynty	m	fi		
 Suomen valta	Ahlqvist, August	Nvalta	m	fi		
@@ -73860,24 +73993,26 @@ Suomen varjelus-väen laulu	Krohn, Julius	Prjelus-v%C3%A4en_laulu	m	fi
 Suomenkielen vallallensa pääsemisestä	Warelius, Antero	Mkielen_vallallensa_p%C3%A4%C3%A4semisest%C3%A4	m	fi		
 Suomenmaa	Kivi, Aleksis	Mmaa_(Kivi)	m	fi		
 Suomivaimo Saimaanniemellä	Runeberg, Fredrika	Kivaimo_Saimaanniemell%C3%A4	m	fi		
-Suudelma	Runeberg, Johan Ludvig	Iudelma_(Avellan)	m	fi		
-Suudelma	"	QForsman)	m	fi		
-Sven Tuuva	"	Hven_Tuuva	m	fi		
-Sydämen aamu	"	Hyd%C3%A4men_aamu_(Avellan)	m	fi		
-Sydämen aamu	"	X_(Forsman)	m	fi		
+Suudelma (Avellan)	Runeberg, Johan Ludvig	Iudelma_(Avellan)	m	fi		
+Suudelma (Forsman)	"	QForsman)	m	fi		
+Suurin totuus	Aho, Juhani	Jrin_totuus	b	fi		
+Sven Tuuva	Runeberg, Johan Ludvig	Hven_Tuuva	m	fi		
+Sydämen aamu (Avellan)	"	Hyd%C3%A4men_aamu_(Avellan)	m	fi		
+Sydämen aamu (Forsman)	"	X_(Forsman)	m	fi		
 Syksy-ilta	"	Iksy-ilta	m	fi		
 Syksyllä	Lönnrot, Elias	Lll%C3%A4_(L%C3%B6nnrot)	m	fi		
 Syksytoiveita	Ahlqvist, August	Ltoiveita	m	fi		
-Sylvian joululaulu	Topelius, Zacharias	Ilvian_joululaulu	m	fi		
-Sylvian joululaulu	"	Xu_(Hell%C3%A9n)	m	fi		
+Sylvi	Canth, Minna	Ilvi	b	fi		
+Sylvian joululaulu	Topelius, Zacharias	Lan_joululaulu	m	fi		
+Sylvian joululaulu (Hellén)	"	Xu_(Hell%C3%A9n)	m	fi		
 Syys-ilta	Runeberg, Johan Ludvig	Iys-ilta_(Runeberg)	m	fi		
 Syys-iltana	"	Pna	m	fi		
 Syys	Ahlqvist, August	K_(Stagnelius)	m	fi		
 Syysilta	Runeberg, Johan Ludvig	Kilta	m	fi		
-Syysilta	"	O_(Forsman)	m	fi		
+Syysilta (Forsman)	"	O_(Forsman)	m	fi		
 Syysiltana	"	Ona	m	fi		
-Syyslaulu	"	Klaulu_(Avellan)	m	fi		
-Syyslaulu	"	RForsman)	m	fi		
+Syyslaulu (Avellan)	"	Klaulu_(Avellan)	m	fi		
+Syyslaulu (Forsman)	"	RForsman)	m	fi		
 Tähtitaivas	Topelius, Zacharias	GT%C3%A4htitaivas	m	fi		
 Taavetin 127:s psalmi	Krohn, Julius	Haavetin_127:s_psalmi	m	fi		
 Taavetin 137:s psalmi	Runeberg, Johan Ludvig	Q37:s_psalmi	m	fi		
@@ -73887,8 +74022,11 @@ Talonpoikainen	Runeberg, Johan Ludvig	Lpoikainen	m	fi
 Tampereen kaupungin satavuotiseksi juhlaksi	Krohn, Julius	Impereen_kaupungin_satavuotiseksi_juhlaksi	m	fi		
 Tanssi-laulu	Juteini, Jaakko	Inssi-laulu	m	fi		
 Taudista toipuvalle	Runeberg, Johan Ludvig	Iudista_toipuvalle	m	fi		
-Teeskenteleminen	"	Heeskenteleminen_(1880)	m	fi		
-Teeskenteleminen	"	X(Avellan)	m	fi		
+Teaterin merkitys kansallisessa sivistystyössä	Canth, Minna	Heaterin_merkitys_kansallisessa_sivistysty%C3%B6ss%C3%A4	b	fi		
+Teaterissa (11.10.1878)	"	Nssa_(11.10.1878)	b	fi		
+Teaterissa (15.10.1878)	"	T5.10.1878)	b	fi		
+Teeskenteleminen (1880)	Runeberg, Johan Ludvig	Ieskenteleminen_(1880)	m	fi		
+Teeskenteleminen (Avellan)	"	X(Avellan)	m	fi		
 Teeskentely	"	Qy	m	fi		
 Tervehdys	"	Irvehdys_(Forsman)	m	fi		
 Terveiset	"	Liset	m	fi		
@@ -73911,23 +74049,26 @@ Turmiollisesta kirjallisuudesta	Meurman, Agathon	Jmiollisesta_kirjallisuudesta	m
 Turun marsi	Topelius, Zacharias	Jun_marsi	m	fi		
 Turvaton	Krohn, Julius	Jvaton	m	fi		
 Tuulahdusten leikki	Runeberg, Fredrika	Iulahdusten_leikki	m	fi		
-Tuutulaulu sydämelleni	Runeberg, Johan Ludvig	Jtulaulu_syd%C3%A4melleni_(Avellan)	m	fi		
-Tuutulaulu sydämelleni	"	X%A4melleni_(Forsman)	m	fi		
-Tytölle	"	Hyt%C3%B6lle	m	fi		
-Tytön kulennat	"	Pn_kulennat_(Ahlqvist)	m	fi		
-Tytön kulennat	"	Xat_(L%C3%B6nnrot)	m	fi		
-Tytön kylmyys	Tikkanen, Paavo	Sylmyys_(1844)	m	fi		
-Tytön kylmyys	"	Xs_(1845)	m	fi		
-Tytön valitus	Runeberg, Johan Ludvig	Rvalitus_(Avellan)	m	fi		
-Tytön valitus	"	Xs_(Forsman)	m	fi		
-Tytön valitus	"	Xs_(L%C3%B6nnbeck)	m	fi		
-Tyttö, lemmen voim’ on suuri	"	Jt%C3%B6,_lemmen_voim%E2%80%99_on_suuri	m	fi		
+Tuutulaulu sydämelleni (Avellan)	Runeberg, Johan Ludvig	Jtulaulu_syd%C3%A4melleni_(Avellan)	m	fi		
+Tuutulaulu sydämelleni (Forsman)	"	X%A4melleni_(Forsman)	m	fi		
+Työmiehen vaimo	Canth, Minna	Hy%C3%B6miehen_vaimo	b	fi		
+Tytölle	Runeberg, Johan Ludvig	It%C3%B6lle	m	fi		
+Tytön kirkossa käynti	Aho, Juhani	Pn_kirkossa_k%C3%A4ynti	b	fi		
+Tytön kulennat (Ahlqvist)	Runeberg, Johan Ludvig	Sulennat_(Ahlqvist)	m	fi		Tytön kulennat
+Tytön kulennat (Lönnrot)	"	Xat_(L%C3%B6nnrot)	m	fi		Tytön kulennat
+Tytön kylmyys (1844)	Tikkanen, Paavo	Sylmyys_(1844)	m	fi		
+Tytön kylmyys (1845)	"	Xs_(1845)	m	fi		
+Tytön valitus (Avellan)	Runeberg, Johan Ludvig	Rvalitus_(Avellan)	m	fi		
+Tytön valitus (Forsman)	"	Xs_(Forsman)	m	fi		
+Tytön valitus (Lönnbeck)	"	Xs_(L%C3%B6nnbeck)	m	fi		
+Tyttäriemme kasvatus	Canth, Minna	Jt%C3%A4riemme_kasvatus	b	fi		
+Tyttö, lemmen voim’ on suuri	Runeberg, Johan Ludvig	OB6,_lemmen_voim%E2%80%99_on_suuri	m	fi		
 Tyttö, voimakas on lempi	"	Svoimakas_on_lempi	m	fi		
 Tyttöselle	"	Qselle	m	fi		
 Uhri Luojalle	Juteini, Jaakko	GUhri_Luojalle	m	fi		
 Uimalaulu	Warelius, Antero	Himalaulu	m	fi		
 Unkarin kansa	Krohn, Julius	Hnkarin_kansa	m	fi		
-Unkarin kansa	"	T_(1881)	m	fi		
+Unkarin kansa (1881)	"	T_(1881)	m	fi		
 Unto Koskela	Runeberg, Fredrika	Ito_Koskela	m	fi		
 Usko Jumalaan	Juteini, Jaakko	Hsko_Jumalaan	m	fi		
 Uuden vuoden virsi	Runeberg, Johan Ludvig	Huden_vuoden_virsi	m	fi		
@@ -73949,23 +74090,25 @@ Vanha-Junkkari	Lönnrot, Elias	Jha-Junkkari	m	fi
 Vanha Virsi, N:o 92	Runeberg, Johan Ludvig	L_Virsi,_N:o_92	m	fi		
 Vanha ystävä kaukaa ystävälle	Juteini, Jaakko	Myst%C3%A4v%C3%A4_kaukaa_yst%C3%A4v%C3%A4lle	m	fi		
 Vanhan Aaron kaupunginmatka	Runeberg, Johan Ludvig	Ln_Aaron_kaupunginmatka	m	fi		
-Vanhuksen kotiintulo	"	Kuksen_kotiintulo_(Avellan)	m	fi		
-Vanhuksen kotiintulo	"	Xulo_(Forsman)	m	fi		
-Vanhus	"	Ls_(Forsman)	m	fi		
-Vanhus	"	ORuneberg)	m	fi		
+Vanhuksen kotiintulo (Avellan)	"	Kuksen_kotiintulo_(Avellan)	m	fi		
+Vanhuksen kotiintulo (Forsman)	"	Xulo_(Forsman)	m	fi		
+Vanhus (Forsman)	"	Ls_(Forsman)	m	fi		
+Vanhus (Runeberg)	"	ORuneberg)	m	fi		
 Varjo	Topelius, Zacharias	Irjo	m	fi		
 Varo, läsn’ on jumalainen	Runeberg, Johan Ludvig	Jo,_l%C3%A4sn%E2%80%99_on_jumalainen	m	fi		
 Varpunen	Krohn, Julius	Jpunen	m	fi		
 Varpunen jouluaamuna	Topelius, Zacharias	O_jouluaamuna	m	fi		
-Varpuselleni	Runeberg, Johan Ludvig	Lselleni_(Avellan)	m	fi		
-Varpuselleni	"	UForsman)	m	fi		
-Varpuselleni	"	UVirtanen)	m	fi		
+Varpuselleni (Avellan)	Runeberg, Johan Ludvig	Lselleni_(Avellan)	m	fi		
+Varpuselleni (Forsman)	"	UForsman)	m	fi		
+Varpuselleni (Virtanen)	"	UVirtanen)	m	fi		
 Vartian yö-huuto kellon lyötyä	Juteini, Jaakko	Jtian_y%C3%B6-huuto_kellon_ly%C3%B6ty%C3%A4	m	fi		
 Vauva nukkuu!	Yrjö-Koskinen, Yrjö Sakari	Iuva_nukkuu!	m	fi		
 Viapori	Runeberg, Johan Ludvig	Hiapori	m	fi		
-Vienan rannalla	Warelius, Antero	Ienan_rannalla	m	fi		
+Vielä vähän kansakoulu opettajain kokouksesta itäisellä Uudellamaalla	Canth, Minna	Iel%C3%A4_v%C3%A4h%C3%A4n_kansakoulu_opettajain_kokouksesta_it%C3%A4isell%C3%A4_Uudellamaalla	b	fi		
+Vienan rannalla	Warelius, Antero	Jnan_rannalla	m	fi		
 Vieras lippu	Krohn, Julius	Jras_lippu	m	fi		
 Viesti	Ahlqvist, August	Jsti_(Ahlqvist)	m	fi		
+Viinakysymys	Canth, Minna	Iinakysymys	b	fi		
 Vilu-Taudista	Juteini, Jaakko	Ilu-Taudista	m	fi		
 Virsi ijankaikkisesta autuudesta	Krohn, Julius	Irsi_ijankaikkisesta_autuudesta	m	fi		
 Virsi isänmaalle	"	Ns%C3%A4nmaalle	m	fi		
@@ -73974,11 +74117,13 @@ Vuoden ajat	Topelius, Zacharias	Huoden_ajat	m	fi
 Vuodenajat	"	Majat	m	fi		
 Vuoripeikot	Kivi, Aleksis	Jripeikot	m	fi		
 Yhteinen Siunaus	Juteini, Jaakko	GYhteinen_Siunaus	m	fi		
+Yksin	Aho, Juhani	Hksin	b	fi		
 Ylistys-virsi haudatessa	Yrjö-Koskinen, Yrjö Sakari	Hlistys-virsi_haudatessa	m	fi		
 Yrjö Weijola	Runeberg, Johan Ludvig	Hrj%C3%B6_Weijola	m	fi		
 Ystävän kuollessa	"	Hst%C3%A4v%C3%A4n_kuollessa	m	fi		
 Ystävän kuoltua	"	X_kuoltua	m	fi		
 Ystävätön	Hannikainen, Pietari	Wt%C3%B6n	m	fi		
+Ystävykset	Canth, Minna	Qykset	b	fi		
 Bevara, Gud, vårt fosterland	Runeberg, Johan Ludvig	0sv.wikisource.org/wiki/Bevara,_Gud,_v%C3%A5rt_fosterland	m	sv		
 Björken och stjärnan	Topelius, Zacharias	Hj%C3%B6rken_och_stj%C3%A4rnan	m	sv		
 Björneborgarnas marsch (kommentar, Topelius)	"	Pneborgarnas_marsch_(kommentar,_Topelius)	m	sv		
