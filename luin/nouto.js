@@ -23,8 +23,31 @@
     not_text: function () { return 'osoitteessa ei ole tekstiä'; },
     bad_url: function () { return 'osoite ei kelpaa'; },
     redirects: function () { return 'sivusto ohjasi liian monta kertaa'; },
-    no_list: function () { return 'luettelo ei ole saatavilla'; }
+    no_list: function () { return 'luettelo ei ole saatavilla'; },
+    challenge: function (j) { return 'sivusto näytti robottitarkistuksen (' + (j.tarkistus || 'tuntematon') + '), jota nouto ei läpäise'; }
   };
+  /* Project Gutenbergin kirja haetaan PGLAF:n peilistä (gutenberg.pglaf.org/cache/epub/<n>/), ei gutenberg.org:sta: Gutenbergin
+     ohjeen mukaan sivusto on ihmisille ja automaattinen haku kuuluu peileille (käyttäjän päätös). Leikkurin lähde on silti kirjan
+     sivu /ebooks/<n> (leike.js gutenberg()). Peili on palvelinlistassa (hakemisto/julkaise.js PEILIT). */
+  var PG_KIRJA = /^https?:\/\/(?:www\.)?gutenberg\.org\/(?:ebooks\/(\d+)(?:[.\/][^?#]*)?|cache\/epub\/(\d+)\/[^?#]*|files\/(\d+)\/[^?#]*)(?:[?#].*)?$/i;
+  function peili(u) {
+    var m = PG_KIRJA.exec(u), n = m && (m[1] || m[2] || m[3]);
+    return n ? 'https://gutenberg.pglaf.org/cache/epub/' + n + '/pg' + n + '-images.html' : u;
+  }
+  /* Robottitarkistuksen sivu (Anubis, Cloudflare, AWS WAF) tavallisella 200-vastauksella: syy kerrotaan, eikä tarkistussivu
+     mene pinoon tekstinä. Tunnisteina vain tarkistussivun omat merkit: Cloudflaren /cdn-cgi/challenge-platform/ on myös
+     tavallisilla sivuilla (taustatunnistus), joten sitä ei käytetä. Workerin vastaus kertoo otsakkeista tunnistetut (cf-mitigated,
+     x-amzn-waf-action). Tarkistusta ei kierretä. */
+  var TARKISTUKSET = [
+    ['Anubis', /id=["']anubis_challenge["']|\/\.within\.website\/x\/cmd\/anubis\//i],
+    ['Cloudflare', /window\._cf_chl_opt\b|<title>\s*(Just a moment\.\.\.|Attention Required! \| Cloudflare)\s*<\/title>/i],
+    ['AWS WAF', /\bAwsWafIntegration\b|\.awswaf\.com\/[^"'\s]*challenge\.js/i]
+  ];
+  function tarkistussivu(teksti) {
+    var alku = teksti.length > 300000 ? teksti.slice(0, 300000) : teksti;
+    for (var i = 0; i < TARKISTUKSET.length; i++) if (TARKISTUKSET[i][1].test(alku)) return TARKISTUKSET[i][0];
+    return '';
+  }
   function osoite(polku) { return new URL(polku, POHJA).href; }
   function skripti(u) {
     return new Promise(function (ok, ei) {
@@ -123,7 +146,7 @@
     var ohi = window.AbortController ? new AbortController() : null, ajastin = ohi && setTimeout(function () { ohi.abort(); }, a.aikaraja || 30000);
     return Promise.all([
       lataa(),
-      valityksella(u, ohi ? ohi.signal : undefined).then(function (r) {
+      valityksella(peili(u), ohi ? ohi.signal : undefined).then(function (r) {
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             var e = new Error(SYY[j.error] ? SYY[j.error](j) : 'välityspalvelin vastasi ' + r.status);
@@ -131,7 +154,11 @@
           });
         }
         var lopullinen = r.headers.get('X-Luin-Osoite') || u, tyyppi = r.headers.get('Content-Type') || '';
-        return r.arrayBuffer().then(function (b) { return { u: lopullinen, tyyppi: tyyppi, teksti: pura(b, tyyppi) }; });
+        return r.arrayBuffer().then(function (b) {
+          var teksti = pura(b, tyyppi), tark = tarkistussivu(teksti);
+          if (tark) { var e = new Error(SYY.challenge({ tarkistus: tark })); e.tila = r.status; e.syy = 'challenge'; throw e; }
+          return { u: lopullinen, tyyppi: tyyppi, teksti: teksti };
+        });
       })
     ]).then(function (r) {
       clearTimeout(ajastin);
@@ -149,5 +176,5 @@
     });
   }
 
-  window.LuinNouto = { leikkaa: leikkaa, VALITYS: VALITYS, _asiakirja: asiakirja, _pura: pura };
+  window.LuinNouto = { leikkaa: leikkaa, VALITYS: VALITYS, _asiakirja: asiakirja, _pura: pura, _peili: peili, _tarkistussivu: tarkistussivu };
 })();

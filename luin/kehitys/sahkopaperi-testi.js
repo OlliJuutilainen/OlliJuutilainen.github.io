@@ -144,7 +144,8 @@ async function aja(selain, U, kosketus) {
   }, MUUTTUJAT);
   tulos(`${laji}: vaaleassa muuttuu vain paperi ja muste`, vertaa.vaalea === '--paperi=#ffffff --muste=#000000', vertaa.vaalea);
   tulos(`${laji}: Sysin paletti`, vertaa.tumma === '--paperi=#000000 --muste=#c9b592 --harmaa=#7b694e --viiva=#392e22 --ruoste=#8a5f33 --okra=#a67c20 --huomio=#726046 --sitaatti=#8b775a --hius=#211a13 --valo=#31281e', vertaa.tumma);
-  tulos(`${laji}: ei muita kontrastisääntöjä`, vertaa.saannot === ':root.kontrasti:not([data-teema="tumma"]) | :root.kontrasti[data-teema="tumma"]', vertaa.saannot);
+  // Paletin lisäksi vain rahoitushuomautuksen oma sävy tummassa kontrastissa (luin.html, #teksti p.rahoitus).
+  tulos(`${laji}: ei muita kontrastisääntöjä`, vertaa.saannot === ':root.kontrasti:not([data-teema="tumma"]) | :root.kontrasti[data-teema="tumma"] | :root.kontrasti[data-teema="tumma"] #teksti p.rahoitus', vertaa.saannot);
 
   // 4. TCF-vihje.
   const vihje = () => page.evaluate(() => { const v = document.getElementById('tcf-vihje'); return v.hidden ? '' : v.querySelector('p').textContent; });

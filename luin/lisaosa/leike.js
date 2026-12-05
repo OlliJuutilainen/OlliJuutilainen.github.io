@@ -2842,7 +2842,8 @@
     const suomentaja = !kaantajat.length ? '' : kieli === 'fi' ? pgLuettelo(kaantajat).replace(/ & ([^&]*)$/, ' ja $1')
       : (kaantajat.length > 1 ? 'Kääntäneet ' : 'Kääntänyt ') + pgLuettelo(kaantajat).replace(/ & ([^&]*)$/, ' ja $1');
     const nro = /(?:\/ebooks\/|\/cache\/epub\/|\/files\/)(\d+)/.exec(location.pathname + ' ' + (meta('dcterms.source')[0] || '')) ;
-    const lahde = nro && /(^|\.)gutenberg\.org$/.test(location.hostname) ? 'https://www.gutenberg.org/ebooks/' + nro[1] : osoite;
+    // Peilin (gutenberg.pglaf.org, aleph.gutenberg.org; nouto hakee peilistä) kirjan lähde on sekin kirjan sivu gutenberg.org:ssa.
+    const lahde = nro && /(^|\.)(gutenberg\.org|gutenberg\.pglaf\.org)$/.test(location.hostname) ? 'https://www.gutenberg.org/ebooks/' + nro[1] : osoite;
     const oik = meta('dc.rights')[0];
     return { html: irrota([el]).innerHTML, otsikko, tekija: pgLuettelo(tekijat.map(pgNimi).filter(Boolean)), suomentaja,
       sivusto: PG_NIMI, lahde, maar, oikeus: oik ? { teksti: oik, lahde: 'https://www.gutenberg.org/policy/license.html' } : null };

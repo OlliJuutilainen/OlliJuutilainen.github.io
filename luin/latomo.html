@@ -1834,7 +1834,7 @@
     if (noutoLadattu) return noutoLadattu;
     noutoLadattu = new Promise(function (ok, ei) {
       var sk = document.createElement('script');
-      sk.src = 'nouto.js?v=5a413743'; sk.onload = ok; sk.onerror = function () { noutoLadattu = null; sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
+      sk.src = 'nouto.js?v=c4f6941d'; sk.onload = ok; sk.onerror = function () { noutoLadattu = null; sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
       document.head.appendChild(sk);
     });
     return noutoLadattu;

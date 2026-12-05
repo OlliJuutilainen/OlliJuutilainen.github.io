@@ -6485,7 +6485,54 @@
   // v: valmis teksti pinosta avattaessa (null: ei valmista, tallennetaan); undefined muilla reiteillä (ei käytetä eikä tallenneta).
   // Avauksen kaatuminen (jäsennys tai asettelu) ei jätä tyhjää tai puolivalmista lukijaa: pinoon ja ilmoitus. Osoitteen #-osa
   // tyhjennetään, jotta saman nimikkeen napautus pinossa avaa sen uudelleen (sama #id= ei laukaisisi hashchangea).
+  /* Tekstin käyttämät kirjasimet ladataan ennen ensimmäistä asettelua, enintään FONTTI_MS: Literata, kursiivi ja niiden
+     osajoukot (kreikka, latinan laajennus, kyrillinen) sekä Luin IPA, jos tekstissä on merkki, jota Literatassa ei ole.
+     Muuten lataus asettelee koko tekstin toiseen kertaan (loadingdone), raskaassa tekstissä sekunteja. Jo ladatut eivät
+     viivytä avausta. Lihava Luin IPA ei ole mukana (harvinainen); se ja aikarajan ylittävä lataus asettelevat kuten ennen. */
+  var FONTTI_MS = 400, avausNro = 0, ladattuEnnen = null;
+  // Literatan yhdistyvät diakriitit (luin/fontit/*.woff2:n merkistö): muut diakriitit piirtää Luin IPA rypäänä.
+  var LITERATAN_DIAKRIITIT = /[\u0300-\u0304\u0306-\u030C\u030F\u0311\u0312\u031B\u0323\u0324\u0326-\u0328\u032E\u0331]/;
+  function unicodeAlueet(r) {
+    return String(r || '').replace(/\s/g, '').split(',').map(function (osa) {
+      var m = /^U\+([0-9A-F?]+)(?:-([0-9A-F]+))?$/i.exec(osa);
+      return m ? [parseInt(m[1].replace(/\?/g, '0'), 16), m[2] ? parseInt(m[2], 16) : parseInt(m[1].replace(/\?/g, 'F'), 16)] : [0, 0x10FFFF];
+    });
+  }
+  function fonttiLataukset(md) {
+    if (md == null || !document.fonts || !document.fonts.load || !document.fonts.check) return null;
+    var nahty = {}, merkit = 'a', ipa = '', ipaAlueet = [];
+    for (var i = 0; i < md.length; i++) {
+      var c = md.charCodeAt(i), m;
+      if (c < 0x100) continue;
+      m = c >= 0xD800 && c < 0xDC00 ? md.substr(i++, 2) : md.charAt(i);
+      if (!nahty[m]) { nahty[m] = 1; merkit += m; }
+    }
+    document.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '') === 'LuinIPA' && !ipaAlueet.length) ipaAlueet = unicodeAlueet(f.unicodeRange); });
+    // Luin IPA vain merkeille, joita Literatassa ei ole: sen alueen perusmerkit (latinan kirjaimet, β θ χ) piirtää Literata.
+    Object.keys(nahty).forEach(function (m) {
+      var c = m.codePointAt(0);
+      if (c < 0x250 && !(c >= 0x1C0 && c <= 0x1C3) || c === 0x3B2 || c === 0x3B8 || c === 0x3C7 || LITERATAN_DIAKRIITIT.test(m)) return;
+      if (ipaAlueet.some(function (a) { return c >= a[0] && c <= a[1]; })) ipa += m;
+    });
+    var tarve = [['1em Literata', merkit], ['italic 1em Literata', merkit]];
+    if (ipa) tarve.push(['1em LuinIPA', ipa], ['italic 1em LuinIPA', ipa]);
+    tarve = tarve.filter(function (t) { try { return !document.fonts.check(t[0], t[1]); } catch (err) { return false; } });
+    return tarve.length ? tarve.map(function (t) { return document.fonts.load(t[0], t[1]); }) : null;
+  }
   function avaa(e, md, doc, v) {
+    var n = ++avausNro, h = location.hash, lataukset = fonttiLataukset(md), tehty = false;
+    if (!lataukset) return avaaNyt(e, md, doc, v);
+    // Toinen avaus tai siirtymä ehti odotuksen aikana: tätä ei avata.
+    var aja = function () { if (tehty) return; tehty = true; if (n === avausNro && location.hash === h) avaaNyt(e, md, doc, v); };
+    Promise.all(lataukset).then(aja, aja);
+    setTimeout(aja, FONTTI_MS);
+  }
+  function avaaNyt(e, md, doc, v) {
+    // Asettelua ennen ladatut kirjasimet ovat jo tässä asettelussa: niiden myöhäinen loadingdone ei asettele uudelleen.
+    if (window.WeakSet && document.fonts && document.fonts.forEach) {
+      ladattuEnnen = new WeakSet();
+      document.fonts.forEach(function (f) { if (f.status === 'loaded') ladattuEnnen.add(f); });
+    }
     try { avaaTeksti(e, md, doc, v); } catch (err) {
       if (window.console) console.error(err);
       nyt = null;
@@ -7295,7 +7342,8 @@
     };
     document.fonts.addEventListener('loadingdone', function (e) {
       if (!nyt) return;
-      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(fonttiKaytossa)) return;
+      // Asettelua ennen ladattu kirjasin (avaaNyt()) on jo asettelussa.
+      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(function (f) { return !(ladattuEnnen && ladattuEnnen.has(f)) && fonttiKaytossa(f); })) return;
       if (!pop.hidden) { asetteluOdottaa = true; return; }
       asettele(tila.ankkuri);
     });
@@ -9088,7 +9136,8 @@
     // pääluvun otsikkoon nauha oli liian kiinni). Sivun yläreunassa (ei edellistä riviä) nauhan yläpuolelle
     // jätetään mieluiten NAUHA_KATTO, ettei nauha nuole kattoa; ahtaassa välissä väli jaetaan tasan.
     var vali = nousu - raja, tilaa = vali - NAUHA_K;
-    if (tilaa < 4) return reunus;
+    // Ahdas (otsikon alla ei 4 px:n väliä): nauha reunukseen ensimmäisen rivin kohdalle. Merkintä testille (testi.js).
+    if (tilaa < 4) { reunus.ahdas = true; return reunus; }
     var g = /^H[1-6]$/.test(el.tagName) ? Math.max(4, 0.45 * m.fs) : 4, ala = Math.min(g, tilaa / 2);
     if (sivut && raja === yla) ala = Math.max(Math.min(ala, tilaa - NAUHA_KATTO), Math.min(2, tilaa / 2));
     return { left: r.left, top: nousu - NAUHA_K - ala };
@@ -9172,6 +9221,7 @@
       if (sivut && Math.floor((r.left - al + 2) / tila.stride) !== tila.sivu) return;
       var n = document.createElement('span'), q = nauhanPaikka(k, r, sr, vasen, sivut);
       n.className = 'km luin-ui'; n.dataset.k = k.id; n.innerHTML = NAUHA;
+      if (q.ahdas) n.dataset.ahdas = '';
       n.setAttribute('role', 'button'); n.setAttribute('aria-label', 'Kirjanmerkki');
       if (sivut) n.style.position = 'fixed';
       n.style.left = (sivut ? q.left : q.left - sr.left) + 'px';
@@ -10749,7 +10799,7 @@
 
   // Testejä ja kehitystä varten (ks. kehittäjän opas, tusina-rata: oppaat/luin-kehittajan-opas.md, "Testaus").
   window.__luin = { raskasRaja: function (ms) { RASKAS_MS = ms; }, pdfAineisto: function (e, md) { return pdfAineisto(e, md); },
-    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
+    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, sivulle: function (p) { sivulle(p); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
     // Sanaselitys tekstin kohdasta (b, s, e) ja selitettävän ympäristö (sanaselitys-testi.js).
     selitys: function (b, s, e) { sanaselitys([{ b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }], nyt.blocks[b].getBoundingClientRect()); },
     selitysYmparisto: function (b, s, e) { var sg = { b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }, y = skYmparisto(sg); y.kieli = skKieli(sg, y); return y; },
