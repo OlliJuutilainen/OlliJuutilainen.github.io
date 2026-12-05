@@ -8166,6 +8166,145 @@
       tekija, kohdat: kohtia > 2 ? 'yläindeksit' : '', sivusto: 'The Latin Library', lahde: osoite, maar: [], naytto: 'The Latin Library' };
   }
 
+  /* The Roman Law Library (droitromain.univ-grenoble-alpes.fr, Yves Lassardin ja Alexandr Koptevin kokoelma; sivustoehdokkaat-7):
+     roomalaisen oikeuden lähteet latinaksi (Corpus iuris civilis: Digesta, Institutiones, Codex, Novellae; Gaius, Codex
+     Theodosianus ym.). Kehyssivusto (index.htm: sisällys left.htm, teksti main-kehyksessä); sivut ovat Dreamweaverin taulukoita,
+     kokonaan lihavoituja, ja merkistö on vain sivun metassa (iso-8859-1, windows-1250 tai utf-8). Viitekohdat ovat ankkureita:
+     titteli (18.1: 18.1.0. De contrahenda emptione …; Institutionesissa TIT. 1, Novellissa CAPUT I.), lex omana kappaleenaan
+     (18.1.1) ennen inskriptiota (Paulus libro 33 ad edictum), kohdat pr. ja 1. kappaleen alussa, Institutionesissa ja Novelleissa
+     kappaleen keskellä tai rivinvaihdon jälkeen (1.1.1), Gaiuksella pykälä (1; rubriikki hakasulkeissa samassa ankkurissa).
+     Yleinen leikkaus otti nimiötaulukon ja sisällysluettelon, jätti Institutionesin ja Gaiuksen taulukot raa'aksi HTML:ksi,
+     kaiken lihavoiduksi eikä tehnyt otsikoita; kehyssivulta se ei saanut mitään. Sovite: tekstikehys (eniten viiteankkureita),
+     alku viimeiseen viivaan ennen ensimmäistä viitekohtaa pois (nimiö, painoksen ja oikolukijan maininnat, sisällysluettelo),
+     kappaleet lohkoista ja rivinvaihdoista, tittelit ja rubriikit otsikoiksi, viitekohdat yläindekseiksi ankkurin nimestä
+     (lex 18.1.1 inskription alkuun, kohta 18.1.1.pr ja 18.1.1.1) ja etukenttään kohdat: yläindeksit (md.js tekee kohdiksi
+     enintään kolmitasoiset: lex, Institutionesin ja Novellan kohta, Gaiuksen pykälä); lihavointi pois, kursiivi (inskriptio,
+     Gaiuksen täydennykset) jää. Otsikko <title>:stä, painoksen toimittajat sen sulkeista (Mommsen & Krueger), tekijä tunnetuille
+     teoksille (Iustinianus, Gaius), Novellan nimi (DE HEREDIBUS ET FALCIDIA. (AD 535)) alaotsikoksi, käännöspainikkeet pois.
+     Ei mainoksia eikä lahjoituspyyntöä. */
+  const RLL_VIITE = /^\d+(?:\.(?:\d+[a-e]?|pr|praefatio|epilogus))*\.?$/i;
+  function rll() {
+    if (!/(^|\.)droitromain\.(univ-grenoble-alpes|upmf-grenoble)\.fr$/i.test(location.hostname)) return null;
+    // Kehykset: kaikki saman alkuperän asiakirjat; teksti on siinä, jossa on eniten tekstillisiä viiteankkureita.
+    const docs = [];
+    const keraa = d => { docs.push(d); d.querySelectorAll('frame, iframe').forEach(f => { try { if (f.contentDocument && f.contentDocument.body) keraa(f.contentDocument); } catch (e) { /* toinen alkuperä */ } }); };
+    keraa(document);
+    const viitteet = x => [...x.querySelectorAll('a[name]')].filter(a => RLL_VIITE.test(a.getAttribute('name')) && rivi(a.textContent));
+    const paras = docs.filter(d => d.body).map(d => ({ d, n: viitteet(d).length })).sort((a, b) => b.n - a.n)[0];
+    if (!paras || paras.n < 3) return null;
+    const d = paras.d;
+    // Novellan nimi nimiöstä (~ NOV. I ~ DE HEREDIBUS ET FALCIDIA. ( AD 535 )).
+    const NOV = /^~\s*NOV\.\s*[IVXLC\d]+\s*~\s*/;
+    const nimio = [...d.querySelectorAll('td, div, p')].find(x => NOV.test(rivi(x.textContent)) && rivi(x.textContent).length < 200);
+    const alaotsikko = nimio ? rivi(rivi(nimio.textContent).replace(NOV, '')).replace(/\(\s*(.*?)\s*\)/g, '($1)') : '';
+    const runko = document.importNode(d.body, true);
+    runko.querySelectorAll('script, style, img, noscript').forEach(x => x.remove());
+    // Alku pois viimeiseen viivaan ennen ensimmäistä viitekohtaa.
+    const ens = viitteet(runko)[0];
+    const raja = [...runko.querySelectorAll('hr')].filter(h => h.compareDocumentPosition(ens) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    if (raja) { const rg = document.createRange(); rg.setStart(runko, 0); rg.setEndAfter(raja); rg.deleteContents(); }
+    runko.querySelectorAll('font, strong, b, span, u, big, small, a[href], a:not([name])').forEach(x => x.replaceWith(...x.childNodes));
+    // Kappaleet lohkoista ja rivinvaihdoista (Novellien kohdat ovat <br>:n erottamia); rivinvaihdon sisältävä tekstielementti
+    // (<a name="1.2">TIT. 2<br></a>, <i>) jaetaan ja sen kuori toistetaan jokaisessa palassa.
+    const BLOKKI = 'p, div, td, th, tr, table, tbody, thead, ul, ol, li, h1, h2, h3, h4, h5, h6, blockquote, center, hr, dl, dt, dd, form';
+    const kappaleet = [];
+    let nyt = null;
+    const kulje = (solmu, kaari) => {
+      for (const c of [...solmu.childNodes]) {
+        if (c.nodeType === 1 && c.tagName === 'BR') { nyt = null; continue; }
+        if (c.nodeType === 1 && c.matches(BLOKKI)) { nyt = null; kulje(c, []); nyt = null; continue; }
+        if (c.nodeType === 1 && c.querySelector('br, ' + BLOKKI)) { kulje(c, kaari.concat(c)); continue; }
+        if (c.nodeType !== 1 && c.nodeType !== 3) continue;
+        let n = c.cloneNode(true);
+        for (let i = kaari.length - 1; i >= 0; i--) { const k = kaari[i].cloneNode(false); k.appendChild(n); n = k; }
+        if (!nyt) { nyt = document.createElement('p'); kappaleet.push(nyt); }
+        nyt.appendChild(n);
+      }
+    };
+    kulje(runko, []);
+    const el = document.createElement('div');
+    const nimi = a => a.getAttribute('name').replace(/\.$/, '');
+    const yla = t => { const s = document.createElement('sup'); s.textContent = t; return s; };
+    const otsikko2 = t => { const h = document.createElement('h2'); h.textContent = t; el.appendChild(h); };
+    const KOHTA = /^\d{1,4}(?:\.\d{1,4}){0,2}[a-e]?$/;
+    let lex = [], kohtia = 0;
+    const ehj = kappaleet.filter(p => rivi(p.textContent));
+    for (let i = 0; i < ehj.length; i++) {
+      const p = ehj[i], t = rivi(p.textContent);
+      const ank = [...p.querySelectorAll('a[name]')].filter(a => RLL_VIITE.test(a.getAttribute('name')) && rivi(a.textContent));
+      // Titteli: 18.1.0. De … (Digesta, Codex), TIT. 1 ja rivinvaihdon jälkeen nimi (Institutiones), CAPUT I. (Novellae).
+      if (t.length <= 300 && (/^\d+\.\d+\.0\.?\s/.test(t) || /^(TIT|TITULUS|CAPUT)\.?\s*[\dIVXLC]+\.?$/i.test(t) || t.length <= 120 && ank.some(a => /^\d+\.\d+$/.test(nimi(a))))) {
+        let ot = t;
+        const seur = ehj[i + 1], st = seur ? rivi(seur.textContent) : '';
+        if (/^(TIT|TITULUS)\.?\s*\d+\.?$/i.test(t) && seur && st.length <= 150 && !/\p{Ll}/u.test(st) && !seur.querySelector('a[name]')) { ot = t.replace(/\.?$/, '. ') + st; i++; }
+        otsikko2(ot);
+        lex = [];
+        continue;
+      }
+      // Lex omana kappaleenaan (18.1.1, 4.2.4.): yläindeksiksi seuraavan kappaleen (inskriptio) alkuun; tekstittömät
+      // peräkkäiset (Codex 4.20.6–4.20.11) samaan.
+      const yksin = ank.find(a => rivi(a.textContent) === t.replace(/\.$/, '') && /^\d+(\.\d+){2}$/.test(nimi(a)));
+      if (yksin) { lex.push(nimi(yksin)); continue; }
+      p.querySelectorAll('a[name]').forEach(a => {
+        const at = rivi(a.textContent), n = nimi(a);
+        if (!at) { a.remove(); return; }
+        // Gaius: rubriikki ankkurissa ennen pykälän numeroa ([I. De iure ciuili et naturali.] 1.) otsikoksi.
+        const rub = /^(\[.+\])\s*(\d+[a-e]?)\.?$/.exec(at);
+        if (rub) {
+          // Kappaleen keskellä: edeltävät pykälät omaksi kappaleekseen ennen otsikkoa.
+          const edella = [];
+          for (let x = p.firstChild; x && x !== a && !x.contains(a); x = x.nextSibling) edella.push(x);
+          if (edella.some(x => rivi(x.textContent))) {
+            const p0 = document.createElement('p');
+            p0.append(...edella);
+            lex.reverse().forEach(n => { p0.prepend(yla(n), ' '); if (KOHTA.test(n)) kohtia++; });
+            lex = [];
+            el.appendChild(p0);
+          }
+          otsikko2(rub[1]);
+        }
+        // Numero (1., pr.) tai koko viite (lex, jonka teksti puuttuu: 4.20.21 ……) yläindeksiksi, muu teksti (<Praefatio>) jää.
+        if (!rub && !/^(\d+[a-e]?|pr)\.?$/i.test(at) && at.replace(/\.$/, '') !== n) { a.replaceWith(...a.childNodes); return; }
+        const s = yla(n);
+        a.replaceWith(s);
+        if (KOHTA.test(n)) kohtia++;
+        // Numeron piste ankkurin perässä (<a name="1.1.1">1</a>., Codex: 1</a> <i>. </i>) pois.
+        let pera = s.nextSibling;
+        while (!/\.$/.test(at) && pera && pera.nodeType === 3 && !rivi(pera.data)) pera = pera.nextSibling;
+        if (!/\.$/.test(at) && pera && pera.nodeType === 3) pera.data = pera.data.replace(/^\s*\.(?=\s|$)/, '');
+        else if (!/\.$/.test(at) && pera && pera.nodeType === 1 && rivi(pera.textContent) === '.') pera.remove();
+        s.after(' ');
+      });
+      lex.reverse().forEach(n => { p.prepend(yla(n), ' '); if (KOHTA.test(n)) kohtia++; });
+      lex = [];
+      el.appendChild(p);
+    }
+    el.normalize();
+    // Välilyöntijonot yhdeksi myös solmujen yli (yläindeksin perään lisätty väli ja <em>&nbsp;Omnes).
+    el.querySelectorAll('p, h2').forEach(p => {
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let vali = true;
+      while (w.nextNode()) {
+        const c = w.currentNode;
+        c.data = c.data.replace(/►/g, '').replace(/\s+/g, ' ');
+        if (vali) c.data = c.data.replace(/^ /, '');
+        if (c.data) vali = / $/.test(c.data);
+      }
+      if (!rivi(p.textContent)) p.remove();
+    });
+    if (kkSanoja(el) < 50) return null;
+    // <title>: Digesta Iustiniani : Liber 18 ( Mommsen & Krueger ); sulkeissa painoksen toimittajat.
+    const ts = /^(.*?)\s*\(\s*([^()]+?)\s*\)\s*$/.exec(rivi(d.title));
+    const otsikko = (ts ? ts[1] : rivi(d.title)).replace(/\s+:\s+/g, ': ');
+    const toim = ts && !/\d/.test(ts[2]) ? ts[2].split(/\s*(?:&|\band\b|,)\s*/).filter(Boolean) : [];
+    const tekija = /^(Digesta|Institutiones|Codex)\s+Iustinian|^Novella constitutio/i.test(otsikko) ? 'Iustinianus' : /^Gai\b/.test(otsikko) ? 'Gaius' : '';
+    const lahde = (d.location && /^https?:/.test(d.location.href) ? d.location.href : osoite).split('#')[0];
+    // Tittelien numerointi on lähteen (18.1.0., 18.2.0. …), joten ladonta: asiakirja (md.js ei huomauta numeroinnista).
+    const numeroitu = [...el.querySelectorAll('h2')].some(h => /^\d+\.\d+\.0\./.test(h.textContent));
+    return { html: irrota([el]).innerHTML, otsikko, tekija, toimittaja: kkLuettelo(toim), alaotsikko, ladonta: numeroitu ? 'asiakirja' : '',
+      kohdat: kohtia > 2 ? 'yläindeksit' : '', sivusto: 'The Roman Law Library', yllapitaja: 'Yves Lassard & Alexandr Koptev', lahde, maar: [], naytto: 'The Roman Law Library' };
+  }
+
   /* Nova Vulgata (vatican.va/archive/bible/nova_vulgata; käyttäjän pyyntö 20.11.2026, sivustoehdokkaat-3 kärki 11): Raamatun
      moderni kriittinen latinannos (1979, 2. p. 1986), kirja yhdellä sivulla. Vanhaa HTML:ää: luku on <p>, jonka alussa
      ankkuri (a[name=1], Psalmeissa a[name="PSALMUS 1"], kirjojen jako a[name="LIBER I (Psalmi 1-41)"] keskitetyssä kappaleessa),
@@ -11475,6 +11614,182 @@
     if (kkSanoja(tulos) < 50) return null;
     return { html: irrota([tulos]).innerHTML, otsikko: otsikko || rivi(document.title).split('|')[0], alaotsikko: asiasanat, laji, numero,
       julkaistu, sivusto: FX_NIMI, lahde: osoite };
+  }
+
+  /* Supreme Court of Canada (decisions.scc-csc.ca, Lexumin Norma; sivustoehdokkaat-7): korkeimman oikeuden päätökset englanniksi
+     ja ranskaksi. Sivu on kuori, ja päätös on saman sivuston kehyksessä (#decisia-iframe, …/index.do?iframe=true): yleinen
+     leikkaus sai kuoren alatunnisteen, ja kehyksen osoitteesta otsikot jäivät kappaleiksi, kappalenumerot tekstiksi, kansilehden
+     taulukot raa'aksi HTML:ksi ja alaviitteet linkeiksi. Kehyksen asiakirja luetaan suoraan; noudossa ja kun kehykseen ei pääse,
+     se haetaan (hae()). Asiakirja on Wordista muunnettua HTML:ää kolmessa sukupolvessa: nykymuodossa luokat (ParaNoNdepar ja
+     a.paragAnchor, Title1–6, Citation ja BlockQuote, JudgeJuge), 2000-luvun alussa numero ja Wordin luettelon välilyöntispan,
+     1980–90-luvuilla N. riippuvalla sisennyksellä. Kappalenumero yläindeksiksi kuten Find Case Law'ssa ja HUDOCissa. Luokattomassa
+     muodossa numeroksi kelpaa vain juokseva sarja 1, 2, 3 … niissä kappaleissa, joilla on sama luokka ja vasen reunus kuin
+     sarjan muilla, koska lainatut säännökset alkavat samoin (Oakes: 3. (1) Except as authorized …). Otsikot luokista, muuten
+     lyhyistä kappaleista: kokonaan lihavoitu tai alleviivattu (Cases Cited, Facts) tai luettelotunnuksella alkava otsikkomuotoinen
+     rivi (I. Section 7 of the Charter, (1) Rational Connection); pelkkä roomalainen numero yhdistyy seuraavaan riviin. Taso
+     tunnuksesta (I. → ##, A. → ###, syvemmät ####, sitä syvemmät korostetuiksi kappaleiksi) ilman hyppyjä; perustelujen vaihto
+     (The reasons of … were delivered by) on ##-otsikko kirjoittajineen, ja se ja pelkkä kirjoittajarivi aloittavat tasot alusta. Luokaton kappale, jonka vasen reunus on vähintään
+     50 pt, on lainaus. Kansilehti (SUPREME COURT OF CANADA, Citation, Coram, taulukot) pois, koska samat tiedot ovat raportin
+     otsakkeessa ja etukentässä; raportin otsake (viite, asianosaiset, Indexed as, File No., päivät, Present, on appeal from …)
+     yhdeksi kappaleeksi rivinvaihdoin. Wordin alaviitteet (#_ftnN) alaviitteiksi, lakilinkit (qweri.lexum.com) tekstiksi.
+     Etukenttään metatietotaulukosta otsikko, päivä, laji (tuomioistuin, neutraali viite ja raporttiviite), numero ja kokoelma
+     sivustoksi, polku murupolusta; lähteeksi pysyvä osoite (link rel=canonical). Ei mainoksia eikä lahjoituspyyntöä. */
+  function sccPt(tyyli, nimi) {
+    const m = new RegExp('(?:^|;)\\s*' + nimi + '\\s*:\\s*(-?[\\d.]+)(pt|in|cm|mm|px)?', 'i').exec(tyyli || '');
+    return m ? parseFloat(m[1]) * ({ in: 72, cm: 28.35, mm: 2.835, px: 0.75 }[(m[2] || 'pt').toLowerCase()] || 1) : 0;
+  }
+  async function scc() {
+    if (!/(^|\.)(scc-csc\.ca|scc-csc\.lexum\.com)$/i.test(location.hostname)) return null;
+    let d = document.getElementById('document-content') ? document : null;
+    const kehys = !d && document.querySelector('iframe#decisia-iframe, iframe[src*="iframe=true"]');
+    if (kehys) {
+      try { const k = kehys.contentDocument; if (k && k.getElementById('document-content')) d = k; } catch (e) {}
+      if (!d && kehys.getAttribute('src')) d = await hae(new URL(kehys.getAttribute('src'), location.href).href);
+    }
+    const sisus = d && d.getElementById('document-content');
+    if (!sisus) return null;
+    const ranska = /\/fr\//.test(location.pathname) || /^fr/i.test(d.documentElement.getAttribute('lang') || '');
+    const meta = {};
+    d.querySelectorAll('.metadata tr').forEach(tr => {
+      const l = tr.querySelector('td.label'), v = tr.querySelector('td.metadata');
+      if (l && v) meta[rivi(l.textContent)] = rivi(v.textContent);
+    });
+    const arvo = (...nimet) => nimet.map(n => meta[n]).find(Boolean) || '';
+    const otsikko = rivi((d.querySelector('.metadata h3.title') || {}).textContent) || rivi(d.title).replace(/\s+-\s+(SCC Cases|Décisions de la CSC)\s*$/i, '');
+    const el = document.importNode(sisus, true);
+    el.querySelectorAll('script, style, img, link, meta, noscript').forEach(x => x.remove());
+    // Raportin juokseva otsake (canada v. vavilov kapiteeleina) toistaa otsikon.
+    el.querySelectorAll('p [class*="RunningHead"]').forEach(x => { const p = x.closest('p'); if (p) p.remove(); });
+    // Wordin luettelon välilyönti (span font:7.0pt) numeron ja tekstin välissä yhdeksi välilyönniksi.
+    el.querySelectorAll('span[style*="7.0pt"]').forEach(s => { if (!s.textContent.replace(/\s/g, '')) s.replaceWith(' '); });
+    el.querySelectorAll('a.paragAnchor').forEach(a => { const p = a.closest('p'); if (p && !p.dataset.kpl) p.dataset.kpl = rivi(a.textContent); a.replaceWith(...a.childNodes); });
+    const maar = samanSivunViitteet(el, 'scc');
+    const teksti = p => rivi(p.textContent);
+    const kpl = () => [...el.querySelectorAll('p')].filter(p => !p.closest('table'));
+    // Kappalenumero: a.paragAnchor, muuten juokseva sarja saman luokan ja reunuksen kappaleissa (2 puuttuvaa sallitaan).
+    const NRO = /^\s*\[?(\d{1,4})\]?\.?(?=\s)/;
+    if (!el.querySelector('p[data-kpl]')) {
+      // Luokka riittää, kun se on oma (Chaoulli: luokka 1 myös sisennettynä); MsoNormalissa ratkaisee vasen reunus.
+      const allek = p => p.className && p.className !== 'MsoNormal' ? p.className : (p.className || '-') + '|' + Math.round(sccPt(p.getAttribute('style'), 'margin-left'));
+      const ehd = kpl().map(p => { const m = NRO.exec(p.textContent); return m ? { p, n: +m[1], a: allek(p) } : null; }).filter(Boolean);
+      const sarja = a => { const v = []; let odot = 1; ehd.forEach(e => { if (e.a === a && e.n >= odot && e.n <= odot + 2) { v.push(e); odot = e.n + 1; } }); return v; };
+      const paras = [...new Set(ehd.map(e => e.a))].map(sarja).sort((x, y) => y.length - x.length)[0];
+      if (paras && paras.length >= 3) paras.forEach(e => { e.p.dataset.kpl = e.n; });
+    }
+    el.querySelectorAll('p[data-kpl]').forEach(p => {
+      const m = NRO.exec(p.textContent);
+      if (!m || m[1] !== p.dataset.kpl) return;
+      hdPoistaAlku(p, m[0].replace(/\s/g, ''));
+      const sup = document.createElement('sup'); sup.textContent = p.dataset.kpl;
+      p.prepend(sup, ' ');
+    });
+    // Kansilehti pois: ensimmäinen kappale SUPREME COURT OF CANADA, ja kansilehden taulukot ovat ennen asiasanoja. Raportti alkaa
+    // viimeisen taulukon jälkeen otsikolla (R. v. Jordan, 2016 SCC 27 …) tai ensimmäisellä kappaleella (Note: …, IN THE MATTER OF …).
+    let kaikki = kpl();
+    const ens = kaikki.find(teksti);
+    const asiasanat = kaikki.find(p => (teksti(p).match(/\s(—|‑‑|--)\s?/g) || []).length >= 2);
+    const taulut = [...el.querySelectorAll('table')].filter(t => !asiasanat || t.compareDocumentPosition(asiasanat) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (ens && /^(SUPREME COURT OF CANADA|COUR SUPRÊME DU CANADA)$/i.test(teksti(ens)) && taulut.length) {
+      const viim = taulut[taulut.length - 1], alku = otsikko.slice(0, 12).toLowerCase();
+      const ehd = kaikki.filter(p => teksti(p) && viim.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING && (!asiasanat || p === asiasanat || p.compareDocumentPosition(asiasanat) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const r = alku && ehd.find(p => teksti(p).toLowerCase().startsWith(alku)) || ehd[0];
+      if (r && r !== asiasanat) { const rg = document.createRange(); rg.setStart(el, 0); rg.setEndBefore(r); rg.deleteContents(); kaikki = kpl(); }
+    }
+    // Raportin otsake: alusta alemman oikeuden riviin (on appeal from …, reference by …) tai asiasanoja edeltävään riviin.
+    const runko = kaikki.findIndex(p => p.dataset.kpl || /Title\d/.test(p.className));
+    const ennen = runko < 0 ? kaikki : kaikki.slice(0, runko);
+    let loppu = ennen.findIndex(p => /SCCLowerCourtName/.test(p.className) || /^(on appeal from|on appeal|en appel d|reference by|renvoi|motion|requête)\b/i.test(teksti(p)));
+    if (loppu < 0) loppu = ennen.findIndex(p => (teksti(p).match(/\s(—|‑‑|--)\s?/g) || []).length >= 2) - 1;
+    if (loppu > 0) {
+      const rivit = ennen.slice(0, loppu + 1).map(teksti).filter(Boolean);
+      const k = document.createElement('p');
+      rivit.forEach((r, j) => { if (j) k.appendChild(document.createElement('br')); k.append(r); });
+      ennen[0].before(k);
+      ennen.slice(0, loppu + 1).forEach(p => p.remove());
+      kaikki = kpl();
+    }
+    // Otsikot ja lainaukset.
+    const TUNNUS = /^(?:([IVXLC]+)\.\s+|([A-Z])\.\s+|(\d{1,2})\.\s+|\((\d{1,2})\)\s*|\(([ivx]{1,4})\)\s*|\(([a-z])\)\s*)(?=\S)/;
+    const korostettu = (p, ohita = 0) => {
+      const t = p.textContent.replace(/\s/g, '').length - ohita;
+      const k = [...p.querySelectorAll('b, strong, u')].filter(x => !x.parentElement.closest('b, strong, u')).reduce((n, x) => n + x.textContent.replace(/\s/g, '').length, 0);
+      return t > 0 && k >= t * 0.9;
+    };
+    const otsikkomainen = t => { const s = t.match(/\p{L}{4,}/gu) || []; return s.length > 0 && s.filter(w => /^\p{Lu}/u.test(w)).length >= s.length * 0.6; };
+    // Perustelujen kirjoittaja (JudgeJuge; vanhoissa Binnie and LeBel JJ. (dissenting) —) aloittaa otsikkotasot alusta.
+    const KIRJOITTAJA = /^((?:.{2,100}?\b(?:J|JJ|C\.J|C\.J\.C)\.(?:\s*\([^)]{3,40}\))?)|(?:(?:Les?|La) juges?\b.{2,100}?)|The Court|La Cour)\s*(?:—|‑‑|--)$/;
+    // Perustelujen vaihto (The reasons of … were delivered by, English version of …, Version française … rendus par) otsikoksi, ja jos kirjoittaja on
+    // omalla rivillään, se liitetään perään: jokainen mielipide alkaa otsikolla, vaikka kirjoittaja olisi kappaleen 1 alussa.
+    const ANTAJA = /^((English version of )?The (judgment|reasons|following)\b.*\bdelivered by|(Version française (du jugement|des motifs)|Le jugement|Les motifs)\b.*\brendus? par)$/i;
+    const pino = [];
+    let lainaus = null, edKirjain = '';
+    kaikki.forEach((p, i) => {
+      if (!el.contains(p) || p.closest('blockquote')) return;
+      const t = teksti(p);
+      if (!t) { p.remove(); return; }
+      const luokka = p.className || '';
+      let taso = 0, otsTeksti = t;
+      const lt = /Title(\d)Level/.exec(luokka), kirj = !p.dataset.kpl && KIRJOITTAJA.exec(t);
+      const sisennetty = !/^(ParaNoNdepar|ContinuePara|SCC|JudgeJuge)/.test(luokka) && sccPt(p.getAttribute('style'), 'margin-left') >= 50;
+      if (!p.dataset.kpl && t.length <= 300 && ANTAJA.test(t)) {
+        pino.length = 0; taso = 1;
+        const seur = kaikki.slice(i + 1).find(x => el.contains(x) && teksti(x)), st = seur ? teksti(seur) : '', k = KIRJOITTAJA.exec(st);
+        const pieni = x => x.replace(/^(The|Les?|La) /, y => y.toLowerCase());
+        if (seur && !seur.dataset.kpl && (/JudgeJuge/.test(seur.className) || k && st.length <= 120)) {
+          otsTeksti = t + ' ' + pieni(k ? k[1] : st.replace(/\s*(—|‑‑|--)$/, ''));
+          seur.remove();
+        } else if (seur && seur.dataset.kpl) {
+          // Kirjoittaja kappaleen 1 alussa (The Chief Justice‑‑This appeal …, Abella and Karakatsanis JJ. — Forty years …) jää paikalleen.
+          const s1 = /^(The Chief Justice|.{2,120}?\b(?:J|JJ|C\.J|C\.J\.C)\.(?:\s*\([^)]{3,40}\))?|(?:Les?|La) juges?\b.{2,100}?|La juge en chef\b.{0,100}?)\s*(?:—|‑‑|--)/.exec(st.replace(/^\d+\s+/, ''));
+          if (s1) otsTeksti = t + ' ' + pieni(s1[1]);
+        }
+      } else if (/JudgeJuge/.test(luokka) || kirj && t.length <= 120) { pino.length = 0; taso = 1; otsTeksti = kirj ? kirj[1] : t.replace(/\s*(—|‑‑|--)$/, ''); }
+      // Otsikkotyyliin kirjoitettu säännöksen kohta (Vavilov: (i) a foreign diplomatic …, government accredited …,) on lainausta.
+      else if (lt) taso = /^(\([ivx]+\)|\([a-z]\)|\(\d+\))?\s*\p{Ll}/u.test(t) || /[,;]$/.test(t) ? 0 : +lt[1];
+      else if (/^TitleTitre/.test(luokka)) taso = 1;
+      else if (!p.dataset.kpl && !/^(Citation|BlockQuote|paragraph|subsection)/.test(luokka) && t.length <= 160 && !/[.;:,]$/.test(t) && /\p{L}/u.test(t)) {
+        const m = TUNNUS.exec(t);
+        const seur = kaikki.slice(i + 1).find(x => el.contains(x) && teksti(x));
+        // Yksikirjaiminen tunnus (C., I., V.) on kirjain, kun edellinen kirjainotsikko on sitä edeltävä kirjain (B. → C.).
+        const kirjain = m && (m[2] || m[1] && m[1].length === 1 && edKirjain && edKirjain.charCodeAt(0) + 1 === m[1].charCodeAt(0) && m[1]);
+        if (/^[IVXLC]+\.?$/.test(t) && seur && teksti(seur).length <= 160 && !seur.dataset.kpl) { taso = 1; otsTeksti = t + ' ' + teksti(seur); seur.remove(); }
+        // Sisennetty (lainattu säännös) vain otsikkomuotoisena: (2) Every person who violates … ei ole otsikko.
+        else if (m) { const loput = t.slice(m[0].length); if (otsikkomainen(loput) || !sisennetty && korostettu(p, m[0].replace(/\s/g, '').length)) taso = kirjain ? 2 : m[1] ? 1 : m[3] || m[4] ? 3 : m[5] ? 5 : 4; }
+        else if (t.length <= 120 && !sisennetty && korostettu(p)) taso = 1;
+        if (taso) edKirjain = taso === 2 ? kirjain : taso === 1 ? '' : edKirjain;
+      }
+      if (taso) {
+        while (pino.length && pino[pino.length - 1].raaka >= taso) pino.pop();
+        const ulos = pino.length ? pino[pino.length - 1].ulos + 1 : 2;
+        pino.push({ raaka: taso, ulos });
+        const h = document.createElement(ulos <= 4 ? 'h' + ulos : 'p');
+        otsTeksti = otsTeksti.replace(/^(\((?:\d{1,2}|[ivx]{1,4}|[a-z])\))(?=\S)/, '$1 ');
+        if (ulos <= 4) h.textContent = otsTeksti; else { const b = document.createElement('strong'); b.textContent = otsTeksti; h.appendChild(b); }
+        p.replaceWith(h);
+        lainaus = null;
+        return;
+      }
+      const lainattu = /^(Citation|BlockQuote|paragraph|subsection)/.test(luokka) || !p.dataset.kpl && sisennetty;
+      if (!lainattu) { lainaus = null; return; }
+      if (!lainaus || lainaus.nextElementSibling !== p && !(lainaus.nextSibling === p)) { lainaus = document.createElement('blockquote'); p.before(lainaus); }
+      lainaus.appendChild(p);
+    });
+    el.querySelectorAll('blockquote + blockquote').forEach(q => { const e = q.previousElementSibling; if (e && e.tagName === 'BLOCKQUOTE') { e.append(...q.childNodes); q.remove(); } });
+    el.querySelectorAll('table, hr').forEach(x => x.remove());
+    el.querySelectorAll('br').forEach(b => { if (!b.closest('p') || !b.nextSibling) b.remove(); });
+    kkLinkit(el, /^https?:/i);
+    el.normalize();
+    // Wordin sisennysvälilyönnit pois kappaleiden alusta ja välilyöntijonot yhdeksi.
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/[\s ]{2,}/g, ' ');
+    el.querySelectorAll('p, h2, h3, h4').forEach(p => { hdPoistaAlku(p, ''); if (!rivi(p.textContent) && !p.querySelector('br')) p.remove(); });
+    if (kkSanoja(el) < 100) return null;
+    const viite = arvo('Neutral citation', 'Référence neutre'), raportti = arvo('Report', 'Recueil'), pvm = arvo('Date');
+    const polku = [...d.querySelectorAll('#decisia-breadcrumbs-data a.breadcrumb-link, .decisia-navigation-breadcrumbs a.breadcrumb-link')].map(a => rivi(a.textContent));
+    const kanoninen = (d.querySelector('link[rel="canonical"]') || document.querySelector('link[rel="canonical"]') || { getAttribute: () => '' }).getAttribute('href');
+    return { html: irrota([el]).innerHTML, otsikko: otsikko || viite, laji: [ranska ? 'Cour suprême du Canada' : 'Supreme Court of Canada', viite, raportti].filter(Boolean).join(', '),
+      numero: viite || raportti, julkaistu: /^\d{4}-\d{2}-\d{2}$/.test(pvm) ? pvm : '', sivusto: arvo('Collection') || (ranska ? 'Jugements de la Cour suprême' : 'Supreme Court Judgments'),
+      polku: [...new Set(polku)].join(' › '), lahde: /^https:\/\/[^/]*scc-csc\.ca\//.test(kanoninen) ? kanoninen : osoite.replace(/[?&]iframe=true/, ''), maar };
   }
 
   /* Classics in the History of Psychology (psychclassics.yorku.ca ja peili psychclassics.asu.edu; Christopher D. Greenin kokoelma
@@ -22815,7 +23130,7 @@
       naytto: PDP_NIMI + (sivuja > 1 ? ' (' + sivuja + ' sivua)' : '') };
   }
 
-  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, jewishEncyclopedia, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, directorioFranciscano, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, chp, simmel, noba, inMind, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
+  if (!sep) for (const f of [logos, wikipedia, oecs, encyclopediaCom, saet, gutenberg, newadvent, jewishEncyclopedia, ccel, gutenbergDe, projektRuneberg, litteraturbanken, avoinKalevala, ibsen, parland, bokselskap, holberg, kalliope, bookOfConcord, novaVulgata, laparola, uskonkirjat, eoa, newton, latinLibrary, rll, sls, snellman, schleiermacher, wvh, textgrid, schellingNachlass, religionOnline, aquinas, philological, augustinus, directorioFranciscano, gretil, theConversation, duodecim, lacanOnline, phenomenologyOnline, girardianLectionary, jungPage, kbTeksti, korpora, propylaen, hkb, hume, perseus, cts, celt, dhammatalks, wisdomlib, livius, avesta, standardEbooks, rousseauOnline, accesstoinsight, penseesPascal, augustana, lacuscurtius, tertullian, aeonPsyche, ejp, psychopen, ojs, vle, iredLeike, iep, ndpr, bmcr, themelios, wibilex, oyc, iltascabile, doppiozero, noema, emergence, matuschak, zettelkasten, fivebooks, paulgraham, pressbooks, openedition, hypotheses, manifold, forummagnum, janeway, scielo, obp, fadedpage, archiveTeksti, folger, gwern, larb, tri16, eurlex, findcaselaw, hudoc, finlex, scc, chp, simmel, noba, inMind, pubmed, pmc, springerNature, plos, frontiers, cambridge, ubiquity, spip, politicalconcepts, projectvox, embryo, cdli, zhurnal, fabula, popups, persee, folktexts, womenwriters, chs, zeithistorische, bomb, substack, marxists, waitbutwhy, blogger]) {
     try { blogi = await f(); } catch (e) { blogi = null; }
     if (blogi) { sovitin = f.name; break; }
   }
