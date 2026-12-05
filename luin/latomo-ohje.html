@@ -93,7 +93,7 @@
 
   <h2>Kolme askelta</h2>
   <ol>
-    <li>Valitse tai pudota <code>.md</code>- tai <code>.txt</code>-tiedosto tekstikenttään, tai liitä teksti siihen.</li>
+    <li>Valitse tai pudota <code>.md</code>-, <code>.txt</code>- tai <a href="#word">Word-tiedosto</a> tekstikenttään, tai liitä teksti siihen.</li>
     <li>Katso rakenne, huomautukset ja ehdotukset. Täydennä tiedot, jos haluat; otsikko riittää.</li>
     <li><span class="ui">Avaa lukimessa</span> tallentaa tekstin tämän selaimen pinoon.
       <span class="ui">Lataa .md</span> antaa tekstin tiedostona, jonka voi jakaa tai viedä verkkoon.
@@ -258,6 +258,16 @@
   <p><a href="https://github.com/OlliJuutilainen/hegel">hegel</a>-työkalun <code>pdf_to_markdown.py</code> kirjoittaa
     etukentän valmiiksi: se etsii pdf:n alkusivuilta DOI-tunnuksen ja hakee teoksen tiedot Crossrefista
     (<code>--no-lookup</code> jättää haun pois). JSTOR-artikkelin tiedot luetaan kansilehdeltä.</p>
+
+  <h2 id="word">Word-tiedosto</h2>
+  <p>Latomo muuntaa Word-tiedoston (<code>.docx</code>, mallipohja <code>.dotx</code>) Markdowniksi tekstikenttään, ja
+    sen jälkeen tarkistus ja ehdotukset koskevat sitä kuten muutakin tekstiä. Mukaan tulevat otsikot ja niiden numerot,
+    luettelot, lihavointi ja kursiivi, linkit, alaviitteet, taulukot, lainaukset ja kuvatekstit. Asiakirjan otsikosta
+    tulee tekstin otsikko, sen alla olevasta keskitetystä rivistä alaotsikko ja kansilehden riveistä tietorivit.
+    Sisällysluettelo jää pois, samoin kuvat (paikalle jää maininta), kaavat ja tekstilaatikot.</p>
+  <p>Otsikot tunnistetaan Wordin otsikkotyyleistä. Jos niitä ei ole käytetty, otsikoiksi päätellään lyhyet, kokonaan
+    lihavoidut rivit ja tasot fonttikoosta ja numeroinnista; tarkista ne. Vanhaa <code>.doc</code>-muotoa ei voi lukea:
+    tallenna tiedosto Wordissa <code>.docx</code>-muotoon.</p>
 
   <h2>Julkinen osoite</h2>
   <p>Jos <code>.md</code>-tiedosto on verkossa, kirjoita sen osoite <span class="ui">Julkinen osoite</span> -kenttään. Silloin

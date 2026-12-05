@@ -308,8 +308,8 @@
   <h2 class="alaots" id="md-otsikko">Tai lisää teksti suoraan alla olevaan tekstikenttään</h2>
   <textarea id="md" aria-labelledby="md-otsikko" spellcheck="false" placeholder="# Otsikko&#10;&#10;*Alaotsikko*&#10;&#10;Tekijä&#10;&#10;## 1. Johdanto&#10;&#10;Tekstiä.[^Alaviite.]&#10;&#10;Pelkkä teksti käy myös: otsikon ja muut tiedot voi antaa alla."></textarea>
   <div class="rivi">
-    <label class="nappi">Valitse tiedosto<input id="tiedosto" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
-    <span class="pieni" id="tiedostonimi" style="margin:0">tai pudota .md- tai .txt-tiedosto kenttään</span>
+    <label class="nappi">Valitse tiedosto<input id="tiedosto" type="file" accept=".md,.markdown,.txt,.docx,.dotx,text/markdown,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.template" hidden></label>
+    <span class="pieni" id="tiedostonimi" style="margin:0">tai pudota .md-, .txt- tai Word-tiedosto kenttään</span>
     <button type="button" class="pieni-nappi" id="tyhjenna" hidden>Tyhjennä kentät</button>
   </div>
   <div class="varmistus" id="varmistus" role="alertdialog" aria-labelledby="varmistus-kysymys" hidden>
@@ -1408,7 +1408,7 @@
     alusta(); nimi = ''; merkittyPois(); paate = '';
     ann = false;
     md.value = ''; osoite.value = ''; $('#viite').value = ''; $('#tiedosto').value = '';
-    $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+    $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
     $('#lisaa-valikko').hidden = true; $('#lisaa').setAttribute('aria-expanded', 'false');
     $('#varmistus').hidden = true;
     paivita();
@@ -1427,8 +1427,38 @@
     var runko = e.body.split('\n').filter(function (l) { return !/^ {0,3}\[[^\]]+\]:\s*\S*#(?:ref|fnref)[-_]?\d+\s*$/i.test(l); }).join('\n').trim();
     return vanha.replace(/\s*$/, '') + '\n\n' + runko + '\n';
   }
+  // Word-tiedosto (.docx, .dotx) Markdowniksi: docx/docx.js ladataan vasta tarvittaessa (opas 7.9). Tulos tulee kenttään
+  // kuten .md-tiedosto, joten Latomon tarkistukset ja ehdotukset koskevat sitä samoin. Vanhaa .doc-muotoa ei voi lukea.
+  var docxLadattu = null;
+  function lataaDocx() {
+    if (window.LuinDocx) return Promise.resolve();
+    if (docxLadattu) return docxLadattu;
+    docxLadattu = new Promise(function (ok, ei) {
+      var sk = document.createElement('script');
+      sk.src = 'docx/docx.js?v=234da5c7'; sk.onload = ok; sk.onerror = function () { docxLadattu = null; sk.remove(); ei(new Error('muunninta ei saatu ladattua')); };
+      document.head.appendChild(sk);
+    });
+    return docxLadattu;
+  }
+  function lueWord(f) {
+    var t = $('#tiedostonimi');
+    if (/\.doc$/i.test(f.name)) { t.textContent = f.name + ': vanhaa .doc-muotoa ei voi lukea. Tallenna se Wordissa .docx-muotoon.'; return; }
+    t.textContent = 'Muunnetaan ' + f.name + '…';
+    lataaDocx().then(function () { return f.arrayBuffer(); }).then(function (b) { return LuinDocx.muunna(b); }).then(function (teksti) {
+      pinostaPois(); alusta(); merkittyPois();
+      ann = false; md.value = teksti; nimi = f.name.replace(/\.[^.]+$/, ''); paate = 'md';
+      t.textContent = f.name; osoite.value = '';
+      paivita();
+    }).catch(function (e) {
+      var syy = e && e.message || 'tuntematon virhe';
+      // mammoth (JSZip) ei löydä zip-rakennetta: tiedosto ei ole .docx, vaikka pääte on.
+      if (/zip|central directory|corrupted/i.test(syy)) syy = 'tiedosto ei ole Word-tiedosto tai se on vioittunut';
+      t.textContent = f.name + ': ei onnistunut (' + syy + ').';
+    });
+  }
   function lueTiedosto(f) {
     if (!f) return;
+    if (/\.(docx|dotx|doc)$/i.test(f.name)) { lueWord(f); return; }
     var r = new FileReader();
     r.onload = function () {
       pinostaPois();
@@ -1750,7 +1780,7 @@
     alusta(); ann = false;
     md.value = teksti; nimi = e.title || ''; osoite.value = '';
     md.readOnly = pino.tila === 'tiedot';
-    $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+    $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
     $('#pinosta-nimi').textContent = e.title || 'Nimetön';
     if (pino.tila === 'tiedot') {
       $('#pinosta-lappu').textContent = 'Pinosta · tietojen säätö';
@@ -1859,7 +1889,7 @@
       pinostaPois();
       alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
       md.value = r.koko; osoite.value = '';
-      $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+      $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
       md.dispatchEvent(new Event('input', { bubbles: true }));
       if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
       sarjaan(r);
