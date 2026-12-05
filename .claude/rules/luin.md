@@ -227,6 +227,15 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sitovin välilyönnein sisennetystä rivistä (lähdekoodin tavalliset välilyönnit eivät näy selaimessa, joten ne eivät sisennä),
   porro-ketjua seurataan vain saman tiedostoetuliitteen sivuille ja hakemiston linkkiteksti on luvun otsikko; testi `--sarja ba`.
   Access to Insight (`accesstoinsight()`) lukee tiedot sivun ATIDoc-kommentista; testi `--sarja ati`.
+  Georg Simmel Online (`simmel()`), Directorio Franciscano (`directorioFranciscano()`) ja The Roman Law Library (`rll()`) kertovat
+  merkistön vain sivun metassa tai eivät lainkaan, joten pesukone antaa niiden tavut sellaisinaan kuten avesta.orgin. Simmelin sivumerkit
+  `(-> 33)` ovat vakiosivuja (`vakiosivut:`), ja ekskurssin paikalle jää Luinin huomautus, koska lisäosa ei hae muita sivuja. Directorio
+  kokoaa kirjan hakemistosta (enintään `KK_RAJA`; yksikin epäonnistunut haku: vain avattu sivu). RLL on kehyssivusto: teksti on kehyksessä,
+  jossa on eniten viiteankkureita, ja Digestassa ja Codexissa `ladonta: asiakirja`, koska tittelinumerot (18.1.0.) eivät jatka
+  numerointia. Supreme Court of Canadan (`scc()`) päätös on saman sivuston kehyksessä (`?iframe=true`); sivuston DataDome torjuu tiheät
+  haut, joten pesukone hakee sitä curlin omalla tunnisteella kahden sekunnin välein: älä kierrä tarkistusta. Noba Project (`noba()`) ja
+  In-Mind (`inMind()`) jakavat tekijän esittelyn `esittelyKappale()`n; Jewish Encyclopedian (`jewishEncyclopedia()`) vuodet ovat
+  niteittäin `JE_VUODET`issa. Testit `--sarja simmel`, `noba`, `inmind`, `je`, `dirfran`, `scc`, `rll`.
   Pensées de Blaise Pascal (`penseesPascal()`, penseesdepascal.fr, opas 7.5): Wordin HTML:ää; yksisarakkeinen taulukko on tekstilaatikko,
   ja sen rivi taustalla `#8294AC` on Pascalin pystyviivalla yliviivaama kohta (`~~…~~` ja Luinin huomautus avertissementin paikalle).
   Fragmentin alun tietorivit ovat yksi rivikappale (erillisinä md.js jakaa ne otsikkolohkoon ja leipätekstiin). Nipun sivulta

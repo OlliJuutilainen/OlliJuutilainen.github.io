@@ -471,7 +471,9 @@
     // espanja, portugali ja ranska (17.11.2026: Lukimeen-lisäosan SciELO- ja OpenEdition-sovitteet)
     'referencias( bibliográficas)?', 'bibliografía', 'obras citadas', 'referências( bibliográficas)?', 'références( bibliographiques)?',
     // tanska, ruotsi, viro ja kreikka (17.11.2026: Wikipedia-sovitteen kielet)
-    'bibliografi', 'litteratur', 'litteratur på dansk', 'källor', 'vidare läsning', 'kirjandus', '(προτεινόμενη )?βιβλιογραφία'
+    'bibliografi', 'litteratur', 'litteratur på dansk', 'källor', 'vidare läsning', 'kirjandus', '(προτεινόμενη )?βιβλιογραφία',
+    // hollanti (In-Mind-sovitteen nl-laitos)
+    'literatuur', 'literatuurlijst', 'bronnen', 'referenties'
   ].join('|') + ')$', 'iu');
 
   /* ---------- Sivuseikkojen pääluvut ----------
