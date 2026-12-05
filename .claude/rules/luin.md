@@ -65,6 +65,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   raskas (noin 350 kt), siksi se on oletuksena pois. Köln torjuu otsattoman Chromiumin tunnisteen (403/429): testaa tallenteilla, älä kierrä.
 - `luin/latomo.html` (*Latomo*): tarkistaa md:n, täydentää etukentän, siirtää tekstin Luiniin tekstikannan siirrolla (`asetaSiirto()`)
   tai antaa .md:n ladattavaksi. Ohje kirjoittajalle: `luin/latomo-ohje.html`.
+- `luin/docx/docx.js` (`LuinDocx.muunna(puskuri)`, opas 7.9): Word (.docx, .dotx) Markdowniksi Latomon tekstikenttään (`lueWord()`).
+  Ladataan vasta Word-tiedostosta, `?v=` on SHA-1:n alku (md-testi tarkistaa). mammoth.js versio nimessä (`LISENSSIT.md`), Turndown
+  lisäosan kirjastoista leikkurin asetuksin. Ei .doc-muotoa. Käyttäjän oikeita Word-tiedostoja (kurssimateriaali, yliopiston
+  mallipohja) ei viedä julkiseen repoon: testiaineisto on synteettinen (`luin/kehitys/docx-aineisto.py`), oikeat annetaan testille polkuina.
 - `luin/mika-on-markdown.md`: *Mikä on Markdown* -teksti, avautuu lukimeen uuteen välilehteen
   Latomon johdannon alta (`luin.html#u=luin/mika-on-markdown.md`; ei ponnahdusta, Latomoa ei sotketa). Sisältö ja sävy ovat
   käyttäjän (myös iA Writerin, MarkTextin, Typoran ja Obsidianin esittely; poikkeus Latomon ohjeen iA Writer -linjaan).
@@ -1186,6 +1190,8 @@ Aja repon juuressa:
 
 - `node luin/kehitys/md-testi.js`: jäsennin ilman selainta (myös `md.js?v=`).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/latomo-testi.js [kuvakansio]`: Latomo selaimessa.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/docx-testi.js [--kirjoita] [muu.docx …]`: Word-muunnin Latomossa synteettisillä
+  tiedostoilla (`python3 luin/kehitys/docx-aineisto.py` kirjoittaa ne); `--kirjoita` päivittää odotetut .md:t, muut polut ajetaan vertailutta.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/testi.js teksti.md [kuvakansio]`: lukija selaimessa (esim. tutkielmalla).
   Sivun testikoukku on `window.__luin`.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/lisaosa-testi.js [kuvakansio]`: lisäosa Chromiumissa artikkelista

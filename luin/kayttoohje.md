@@ -744,7 +744,9 @@ Latomon alussa ovat linkit sen pitkään ohjeeseen ja tekstiin *Mikä on Markdow
 
 ### 10.2 Teksti kenttään
 
-Liitä teksti kenttään, valitse tiedosto tai pudota .md- tai .txt-tiedosto kenttään. Mitään vaatimusta ei ole, että teksti olisi jäsennelty Markdownin mukaan: pelkkä teksti käy. Merkinnät kuitenkin palkitaan, sillä otsikot, kursiivit, lainaukset ja alaviitteet latoutuvat lukimessa kauniisti (luku 11).
+Liitä teksti kenttään, valitse tiedosto tai pudota .md-, .txt- tai Word-tiedosto (.docx) kenttään. Mitään vaatimusta ei ole, että teksti olisi jäsennelty Markdownin mukaan: pelkkä teksti käy. Merkinnät kuitenkin palkitaan, sillä otsikot, kursiivit, lainaukset ja alaviitteet latoutuvat lukimessa kauniisti (luku 11).
+
+Word-tiedosto muunnetaan Markdowniksi: otsikot, luettelot, alaviitteet ja taulukot säilyvät, ja asiakirjan otsikosta tulee tekstin otsikko. Sisällysluettelo, kuvat ja kaavat jäävät pois. Vanhaa .doc-muotoa ei voi lukea; tallenna se Wordissa .docx-muotoon.
 
 Jos tekstissä on iA Writerin tekijyysmerkinnät, latomo tarjoaa niiden piilottamista. Jos tiedostossa on lukimen merkintöjä, latomo tarjoaa sen tuontia merkintöineen (luku 10.10).
 
