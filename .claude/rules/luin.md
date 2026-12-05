@@ -1113,7 +1113,7 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Pino hakee laatikon enintään minuutin välein ja tyhjän haun jälkeen kerran uudelleen (`haePinoon()`): KV:n listaus näyttää
   edellisen minuutin sisällä luetun tilan. Myös tyhjä *Soita postihuilua* ajastaa uusinnan, ja pakotetun haun siirtämään minuuttirajaan
   osuva uusinta siirtyy eikä putoa (`ajastaUusinta()`; muuten painallus viiveen aikana nieli pinon uusinnan). Testi `laatikko-uusinta-testi.js`. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
-  että `tusinasaa-worker` on julkaistu tämän repon koodilla (`npx -y wrangler@3.114.17 deploy` repon juuressa).
+  että `tusinasaa-worker` on julkaistu tämän repon koodilla (julkaisu `main`ista itsestään, CLAUDE.md).
 - **Postihuilun kuvio** (käyttäjän päätös): `luin/huilu.js` (`?v=` kuten md.js:n), piirto `piirraHuilu()`. Testi `postihuilu-testi.js`.
   Muokkaa pienin askelin, älä rakenna uudelleen (`SYLI`, testi mittaa).
   - **Yksikään huilu ei ole vaakatasossa**: aina 64° (`HUILUKULMA`), nokka ylhäällä oikealla. Kaistassa huilu kiertyy suunsa ympäri, joten viuhka ei muutu; siksakin 22° ja nuottien kallistus pysyvät 68°:n mukaisina.

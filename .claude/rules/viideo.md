@@ -66,7 +66,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   poistaisi alusta minkä tahansa luvun. Alikansion nimeä ei laiteta sulkuihin. Raja 44 tiedostoa ja yksi alikansiotaso pysyvät.
 - `/api/drive-file?…&dl=1` palauttaa tiedoston liitteenä (Driven oma `Content-Disposition`, muuten `video.mp4`). Ilman
   `dl`:ää vastaus on ennallaan.
-- Julkaisu: `npx -y wrangler@3.114.17 deploy` repon juuressa.
+- Julkaisu: `tusinasaa-worker` julkaistaan itsestään `main`ista (CLAUDE.md).
 
 ### Sivu
 
