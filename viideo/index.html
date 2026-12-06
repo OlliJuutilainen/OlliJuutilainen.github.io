@@ -2213,6 +2213,11 @@
       if (S.kk >= 0) setCursor(S.kk, true);
       else if (S.cur >= 0) setCursor(S.cur, true);
       else if (S.last >= 0 && S.last < S.files.length && $("strip").querySelector('.tape[data-i="' + S.last + '"]')) setCursor(S.last, true);
+      // Muuten aktivointi valitsee kronologisesti ensimmäisen näkyvän pätkän (käyttäjän päätös).
+      else {
+        var t0 = Array.prototype.slice.call($("strip").querySelectorAll(".tape")).filter(shown)[0];
+        if (t0) setCursor(+t0.dataset.i, true);
+      }
     }
     else if (TAGS[S.sec]) tagInView(S.sec);
   }
@@ -2232,6 +2237,7 @@
     if (sec === "aika") {
       if (S.away && S.away.classList.contains("tick")) { if (S.away.dataset.back) closeYear(); else openYear(+S.away.dataset.y); }
       else if (S.kk >= 0) act(S.kk);
+      else secIn(); // Escillä tyhjennetty aikajana: Enter valitsee taas ensimmäisen pätkän
     } else if (sec === "yla") { var y = ylaBtns()[S.yk]; if (y) y.click(); }
     else if (TAGS[sec]) toggleTag(sec, S.tk[sec]);
   }

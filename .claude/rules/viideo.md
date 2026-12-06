@@ -165,7 +165,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa**
   (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai
   soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
-  palaa siihen. Esc aikajanalla unohtaa senkin.
+  palaa siihen. Esc aikajanalla unohtaa senkin. Kun muistettua paikkaa ei ole, aikajanan aktivointi (Enter) valitsee
+  kronologisesti ensimmäisen näkyvän pätkän (käyttäjän päätös); pelkkä valinta ei valitse pätkää.
   Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
   aloituksen koodi-ikkunasta ▲ neliöihin (◀▶, Enter, ▼ takaisin) ja missä tahansa kirjoituskentän ulkopuolella 1
   (kaukosäädin) tai 2 (hiiri); 1 toimii myös hiiritilassa. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
