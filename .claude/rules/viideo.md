@@ -257,9 +257,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on aivan vasemmassa yläkulmassa: sama marginaali vasemmalle ja ylös (5 u), ja vasemman
   yläkulman pyöristys (29 u) on samankeskinen renkaan kanssa; oikea yläkulma on suora (käyttäjän päätös). Sen oikealla
-  puolella samalla rivillä logo ja `TUSINASOFT` (ei ©:tä eikä vuosilukua; käyttäjän päätös), välissä 22 u. VideoKoti on 32 u; kun ohjain näkyy (≥ 880 px, ei TV),
-  logon ja TUSINASOFTin alareuna on nappien alareunan tasalla eikä REC-lieriön (käyttäjän päätös; `top: 5.2px`, palkin
-  korkeus ei muutu), muuten mustan lieriön pinnan alareunassa; TUSINASOFT pysyy 13,1 px:nä (TV-tilassa 9,8) palkin pienentyessä (käyttäjän päätös:
+  puolella samalla rivillä logo ja `TUSINASOFT` (ei ©:tä eikä vuosilukua; käyttäjän päätös), välissä 22 u. VideoKoti on 32 u;
+  logon, TUSINASOFTin ja ohjeen nappien alareuna on mustan lieriön pinnan alareunassa (`#keys { align-self: flex-end }`); TUSINASOFT pysyy 13,1 px:nä (TV-tilassa 9,8) palkin pienentyessä (käyttäjän päätös:
   kaikki muu reippaasti pienemmäksi).
   Perusviiva sama kuin logon alareuna
   (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
@@ -273,10 +272,10 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 400 (ei ohut; käyttäjän päätös), ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
-  ohjain kameran painatusten tapaan, **symboleina eikä sanoina** (käyttäjän linjaus): valintasarja TAB ◀▲▼▶ ⏎ ESC
-  yhtenä ohuesti kehystettynä ryhmänä ilman selitteitä (nuolet+Enter+Esc on yksi kokonaisuus; hiiritilassa piilossa),
-  sitten napit P, R, F ja K tässä järjestyksessä (toisto ennen kelausta): kehyksessä painettava näppäin, yläpuolella
-  pienenä painatuksena merkitys ▶‖, «, » ja koko ruutu (neliön kulmat CSS:llä) (käyttäjän päätös).
+  ohjain yhtenä rivinä, rauhallisesti eikä sarjatulena (käyttäjän päätös): jokaisessa kohdassa kehystetty näppäin ja
+  sen oikealla puolella merkitys, ei mitään päällekkäin: ⏎ MENE, ESC POISTU, ▲▼ OTTO, ◀▶ «» (kelaus), P ▶‖ ja K koko
+  ruutu (neljä erillistä kulmaa, väleissä aukko; ei koko neliötä). Hiiritilassa vain P ja K (`.kn` piiloon). R, F ja
+  Tab toimivat, mutta ohjeessa niitä ei ole (käyttäjän päätös).
   Napit ovat 18 px:n neliökehyksiä (`#888888`, logo `#9d9d9d`) ja **pelkkiä painatuksia** (käyttäjän päätös: alapalkkiin
   ei pääse kirveelläkään): `span`eja, ei fokusta, `pointer-events: none` ja `user-select: none` koko palkille. Ohjeen oikea reuna on 30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä.
   Alle 880 px leveydellä ohjainta ei ole.
