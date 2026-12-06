@@ -110,9 +110,11 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   Cache API:a hyllyä ei ole.
 - **Tiedostoselainta ei ole** (käyttäjän päätös): ei pätkälistaa, ei rivikohtaisia eikä koko kansion latauslinkkejä.
   Pätkät valitaan aikajanalta. Yksittäisen pätkän tallennukselle laitteen tiedostoihin ei vielä ole korvaajaa.
-- **Kuvaruutu**: koodilomake, haku ja virheet ovat sinisellä ruudulla (`.tk`: valkea kenttä, siniset merkit). Kun kansio on
-  auki eikä mitään ole valittu, ruutu on musta ja keskellä kansion otsikko (`.tk.card`, `card()`). Testikuvaa ei
-  toistaiseksi ole (käyttäjän päätös). Kun kohdistin on
+- **Kuvaruutu**: aloituksen koodilomake, haku ja koodin virheet ovat sinisellä ruudulla (`.tk`: valkea kenttä, siniset
+  merkit); kansion ollessa auki toistovirhe on mustalla. Kun kansio on auki eikä mitään ole valittu, ruudussa on
+  **virityskuva** (`#card`, `.vk`, `card()`; käyttäjän päätös), kunnes kohdistin siirretään pätkään. Esc aikajanalla
+  (TV:ssä takaisin) poistaa valinnan (`deselect`: pätkä pois soittimesta, kohdistin pois), jolloin virityskuva palaa ja
+  ihmiset ja paikat näyttävät taas kaikki nimet. Kun kohdistin on
   pätkässä eikä mikään soi, ruutu näyttää sen: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
   irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehote *⏎ LATAA* (TV:ssä
   *OK LATAA*, hiiritilassa *▶ LATAA*; napsautus lataa). Soiton aikana toinen pätkä näkyy vain kapeana rivinä kuvaruudun
@@ -147,7 +149,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   aikajana, ihmiset, paikat ja alapalkin napit. Tab ja Shift+Tab vaihtavat osiota; nuolet ja Enter toimivat osion
   sisällä (aikajanalla lähin kasetti siihen suuntaan ja ▼ vuosiluvulle, ihmisissä ja paikoissa ▲▼ ja ◀▶ toiseen listaan,
   napeissa ◀▶). Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
-  Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta) ja nousee sitten osion valintaan (lohkon reuna
+  Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta, pätkän valinta) ja nousee sitten osion valintaan (lohkon reuna
   vaalea): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
   ole soittimessa), R ja F kelaus, K koko ruutu. Enter ja välilyönti käsitellään aina osion mukaan (ei valitun napin omaa
   napsautusta).
@@ -189,7 +191,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   `MediaFastForward`, `MediaRewind`, `MediaTrackNext`, `MediaTrackPrevious`; hyppynäppäimet kelauksena; `ChannelUp` on
   seuraava pätkä kuten kanavanumero). Selatessa ▶ tekee kohdistimen pätkälle saman kuin OK, samoin ▶‖, kun mikään ei soi
   (soivan ▶‖ pysäyttää); kokoruudussa ▶‖, ▶ ja ‖ ovat toisto ja tauko ja ■ pysäyttää ja palaa selaukseen (`tvMedia`).
-- **Takaisin on Esc ja peruu yhden askeleen**: latauksen, kokoruudusta selaukseen soivalle pätkälle, kuukausista vuosiin, napin,
+- **Takaisin on Esc ja peruu yhden askeleen**: latauksen, kokoruudusta selaukseen soivalle pätkälle, pätkän valinnan
+  (virityskuva palaa; ks. *Kuvaruutu*), kuukausista vuosiin, napin,
   nimen tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (eject ei unohda koodia
   TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
   jotain; muuten sovellus menee taustalle. Älä nappaa Esciä ehdoitta, tai takaisin ei koskaan vie sovelluksesta pois.
@@ -253,15 +256,20 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   3 px). **Tekstiin ei koskaan reunusta eikä varjoa** (käyttäjän sääntö); kuvaruutunäytön teksti on pelkkä valkoinen.
   Koodikentän selaimen teksti on näkymätön; sama teksti näkyy
   pikselikirjasimella ja lopussa umpinainen kohdistin. Varsinainen teksti on näkymättömänä ruudunlukijoille.
-- **Värit**: mustavalkoharmaa. Sähkönsininen `#1f3cff` valkoisella tekstillä vain virheisiin ja muihin poikkeuskohtiin
-  (asetukset, varmistukset), ei perusnäkymään; siellä valinnan korostus on keltainen `#f2e205`. Ei oranssia.
+- **Värit**: mustavalkoharmaa ja sininen `#1f3cff` valitulle ikkunalle (alla). Ei keltaista eikä oranssia.
 - **Kasetti** 36 × 22 px: ontto 3 px:n kehys, sisällä kaksi kahdeksankulmaista kahden pikselin paksuista kelalenkkiä,
   joiden alareunat yhdistää nauha (2 px:n pikselit, box-shadow-kuvio).
-- **Sininen ruutu** (koodi, haku, virheet): umpisininen `--blue` valkoisin tekstein kuten nauhurin sininen ruutu,
-  koodikenttä valkoinen ja koodi sinisin merkein (käyttäjän päätös). Testikuvasta on toistaiseksi luovuttu (käyttäjän
-  päätös); se on gitin historiassa.
+- **Sininen on vain valitun ikkunan väri** (käyttäjän päätös: muu sinisen käyttö hämmentää): valittu osio
+  (`.sec-on .blk`) ja aloituksen koodi-ikkuna, joka on silloin ainoa ikkuna. Kun aikajana on valittuna, myös kuvaruudun
+  pinnat (kohdistimen pätkä, lataus; ei video) ovat sinisiä (`.main.aika-on`), koska kuvaruutu näyttää aikajanan
+  kohdistinta. Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
+  kasetin kohdistin (käyttäjän päätös). Muita korostusvärejä ei ole; virheet ovat mustalla tai aloituksessa sinisellä.
+- **Virityskuva** (`.vk`): harmaa ruudukko, väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`,
+  harmaaporras, musta kenttä, jonka keskellä koko korkeuden jakolinja: vasemmalla `VIDEO`, oikealla `KOTI`
+  (pikselikirjasin), sen alla taajuuspalkit ja alaraita (pinkki, valkoinen, violetti, musta). Kovareunaisia värialueita;
+  `linear-gradient` vain ruudukkoon ja taajuuspalkkeihin.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
-  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta); liukuvärit vain virityskuvan kovareunaisina viivoina. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
   *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).
