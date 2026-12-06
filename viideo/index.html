@@ -2182,6 +2182,8 @@
     if (sec === "aika") moveCursor(dir);
     else if (sec === "yla") {
       if (dir === "l" || dir === "r") { S.yk = Math.max(0, Math.min(ylaBtns().length - 1, S.yk + (dir === "l" ? -1 : 1))); secPaint(); }
+      // Yläpalkkiin tullaan nuolilla eikä sitä aktivoida, joten ▼ vie alla olevaan ikkunaan (valituksi).
+      else if (dir === "d") ringGo("d");
     } else if (TAGS[sec]) {
       // ▲▼ listassa kiertäen; sivuille ei mitään. Aktiivisesta ikkunasta poistutaan vain Escillä (käyttäjän päätös).
       if (dir === "u" || dir === "d") tagStep(sec, dir === "u" ? -1 : 1);
