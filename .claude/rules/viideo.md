@@ -292,13 +292,13 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   kohdistinta. Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
   kasetin kohdistin (käyttäjän päätös). Muita korostusvärejä ei ole; virheet ovat mustalla tai aloituksessa sinisellä.
 - **Virityskuva** (`canvas#card.vk`, `drawCard`; käyttäjän päätös): käyttäjän oman mallitestikuvan sommittelu ja värit
-  **tarkasti**, vain pikseleinä, ei omia tulkintoja (yleisen PM5544-tyylin tulkinta hylätty). 192 × 144 peruspikseliä
-  kaksinkertaisella kankaalla (384 × 288), piirretään kerran ja suurennetaan kovin pikselein (`image-rendering:
-  pixelated`). Tummanharmaa `#3e3e3e` ruudukko valkein viivoin; iso valkoinen ympyrä puolikkain pikselein (käyttäjän
-  valinta: hieno); väripalkit harmaa–keltainen–syaani–vihreä–magenta–punainen–sininen–musta; harmaaporras; valkoinen
-  keskikaista ja musta nimikenttä jakolinjalla (vasemmalla tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun
-  pikselikirjasin, ei kursiivia); taajuusraidat ja okra; musta kiila; punainen ja violetti liuku mustaan portaina;
-  harmaa lohko.
+  **tarkasti**, vain pikseleinä, ei omia tulkintoja (yleisen PM5544-tyylin tulkinta hylätty). Koko kuva kankaan omin
+  pikselein 384 × 288 (käyttäjän päätös: hieno, sama pikselikoko kaikkialla), suurennetaan kovin pikselein
+  (`image-rendering: pixelated`). Mallin sommittelu kaksinkertaisena; viivat, raidat ja ympyrä yhden pikselin levyisiä.
+  Tummanharmaa `#3e3e3e` ruudukko valkein viivoin; iso valkoinen ympyrä; väripalkit harmaa–keltainen–syaani–vihreä–
+  magenta–punainen–sininen–musta; harmaaporras; valkoinen keskikaista ja musta nimikenttä jakolinjalla (vasemmalla
+  tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun pikselikirjasin Scale2x-pehmennettynä, ei kursiivia);
+  taajuusraidat ja okra; musta kiila; punainen ja violetti liuku mustaan kahtenatoista portaana; harmaa lohko.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
   (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
