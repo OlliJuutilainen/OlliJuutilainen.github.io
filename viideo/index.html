@@ -82,9 +82,18 @@
   /* Ohjaustapa: neliöt 1 nuolinäppäimet (kaukosäädin) ja 2 hiiren osoitin; toinen ei silloin toimi lainkaan.
      Valittu negatiivina. */
   .mode { display: flex; gap: 6px; }
-  .mode .mo { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0;
-    border: 2px solid var(--os-ink); border-radius: 0; background: none; cursor: pointer; --u: 2px; }
-  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { background: var(--os-ink); color: var(--os); }
+  .mode .mo { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+    border: 2px solid var(--os-ink); border-radius: 0; background: none; color: var(--os-ink); cursor: pointer; --fill: #fff; }
+  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { background: var(--os-ink); color: var(--os); --fill: var(--os-ink); }
+  /* Neliöiden kuvat pikseleinä (1 px; kovat varjot kuten kasetissa): neljä erillistä nuolinäppäintä ja hiiren osoitin
+     (ääriviiva currentColor, täyttö --fill; valittuna negatiivi). */
+  .ic { position: relative; flex: none; display: block; }
+  .ic::before { content: ""; position: absolute; left: -1px; top: -1px; width: 1px; height: 1px; }
+  .ic-m { margin: 0 0 0 3px; }
+  .ic-k { width: 31px; height: 20px; }
+  .ic-k::before { box-shadow: 13px 1px 0 currentColor, 14px 1px 0 currentColor, 15px 1px 0 currentColor, 16px 1px 0 currentColor, 17px 1px 0 currentColor, 18px 1px 0 currentColor, 19px 1px 0 currentColor, 12px 2px 0 currentColor, 20px 2px 0 currentColor, 12px 3px 0 currentColor, 20px 3px 0 currentColor, 12px 4px 0 currentColor, 16px 4px 0 currentColor, 20px 4px 0 currentColor, 12px 5px 0 currentColor, 15px 5px 0 currentColor, 16px 5px 0 currentColor, 17px 5px 0 currentColor, 20px 5px 0 currentColor, 12px 6px 0 currentColor, 14px 6px 0 currentColor, 15px 6px 0 currentColor, 16px 6px 0 currentColor, 17px 6px 0 currentColor, 18px 6px 0 currentColor, 20px 6px 0 currentColor, 12px 7px 0 currentColor, 20px 7px 0 currentColor, 12px 8px 0 currentColor, 20px 8px 0 currentColor, 13px 9px 0 currentColor, 14px 9px 0 currentColor, 15px 9px 0 currentColor, 16px 9px 0 currentColor, 17px 9px 0 currentColor, 18px 9px 0 currentColor, 19px 9px 0 currentColor, 2px 12px 0 currentColor, 3px 12px 0 currentColor, 4px 12px 0 currentColor, 5px 12px 0 currentColor, 6px 12px 0 currentColor, 7px 12px 0 currentColor, 8px 12px 0 currentColor, 13px 12px 0 currentColor, 14px 12px 0 currentColor, 15px 12px 0 currentColor, 16px 12px 0 currentColor, 17px 12px 0 currentColor, 18px 12px 0 currentColor, 19px 12px 0 currentColor, 24px 12px 0 currentColor, 25px 12px 0 currentColor, 26px 12px 0 currentColor, 27px 12px 0 currentColor, 28px 12px 0 currentColor, 29px 12px 0 currentColor, 30px 12px 0 currentColor, 1px 13px 0 currentColor, 9px 13px 0 currentColor, 12px 13px 0 currentColor, 20px 13px 0 currentColor, 23px 13px 0 currentColor, 31px 13px 0 currentColor, 1px 14px 0 currentColor, 6px 14px 0 currentColor, 9px 14px 0 currentColor, 12px 14px 0 currentColor, 20px 14px 0 currentColor, 23px 14px 0 currentColor, 26px 14px 0 currentColor, 31px 14px 0 currentColor, 1px 15px 0 currentColor, 5px 15px 0 currentColor, 6px 15px 0 currentColor, 9px 15px 0 currentColor, 12px 15px 0 currentColor, 14px 15px 0 currentColor, 15px 15px 0 currentColor, 16px 15px 0 currentColor, 17px 15px 0 currentColor, 18px 15px 0 currentColor, 20px 15px 0 currentColor, 23px 15px 0 currentColor, 26px 15px 0 currentColor, 27px 15px 0 currentColor, 31px 15px 0 currentColor, 1px 16px 0 currentColor, 4px 16px 0 currentColor, 5px 16px 0 currentColor, 6px 16px 0 currentColor, 9px 16px 0 currentColor, 12px 16px 0 currentColor, 15px 16px 0 currentColor, 16px 16px 0 currentColor, 17px 16px 0 currentColor, 20px 16px 0 currentColor, 23px 16px 0 currentColor, 26px 16px 0 currentColor, 27px 16px 0 currentColor, 28px 16px 0 currentColor, 31px 16px 0 currentColor, 1px 17px 0 currentColor, 5px 17px 0 currentColor, 6px 17px 0 currentColor, 9px 17px 0 currentColor, 12px 17px 0 currentColor, 16px 17px 0 currentColor, 20px 17px 0 currentColor, 23px 17px 0 currentColor, 26px 17px 0 currentColor, 27px 17px 0 currentColor, 31px 17px 0 currentColor, 1px 18px 0 currentColor, 6px 18px 0 currentColor, 9px 18px 0 currentColor, 12px 18px 0 currentColor, 20px 18px 0 currentColor, 23px 18px 0 currentColor, 26px 18px 0 currentColor, 31px 18px 0 currentColor, 1px 19px 0 currentColor, 9px 19px 0 currentColor, 12px 19px 0 currentColor, 20px 19px 0 currentColor, 23px 19px 0 currentColor, 31px 19px 0 currentColor, 2px 20px 0 currentColor, 3px 20px 0 currentColor, 4px 20px 0 currentColor, 5px 20px 0 currentColor, 6px 20px 0 currentColor, 7px 20px 0 currentColor, 8px 20px 0 currentColor, 13px 20px 0 currentColor, 14px 20px 0 currentColor, 15px 20px 0 currentColor, 16px 20px 0 currentColor, 17px 20px 0 currentColor, 18px 20px 0 currentColor, 19px 20px 0 currentColor, 24px 20px 0 currentColor, 25px 20px 0 currentColor, 26px 20px 0 currentColor, 27px 20px 0 currentColor, 28px 20px 0 currentColor, 29px 20px 0 currentColor, 30px 20px 0 currentColor; }
+  .ic-m { width: 12px; height: 19px; }
+  .ic-m::before { box-shadow: 1px 1px 0 currentColor, 1px 2px 0 currentColor, 2px 2px 0 currentColor, 1px 3px 0 currentColor, 2px 3px 0 var(--fill), 3px 3px 0 currentColor, 1px 4px 0 currentColor, 2px 4px 0 var(--fill), 3px 4px 0 var(--fill), 4px 4px 0 currentColor, 1px 5px 0 currentColor, 2px 5px 0 var(--fill), 3px 5px 0 var(--fill), 4px 5px 0 var(--fill), 5px 5px 0 currentColor, 1px 6px 0 currentColor, 2px 6px 0 var(--fill), 3px 6px 0 var(--fill), 4px 6px 0 var(--fill), 5px 6px 0 var(--fill), 6px 6px 0 currentColor, 1px 7px 0 currentColor, 2px 7px 0 var(--fill), 3px 7px 0 var(--fill), 4px 7px 0 var(--fill), 5px 7px 0 var(--fill), 6px 7px 0 var(--fill), 7px 7px 0 currentColor, 1px 8px 0 currentColor, 2px 8px 0 var(--fill), 3px 8px 0 var(--fill), 4px 8px 0 var(--fill), 5px 8px 0 var(--fill), 6px 8px 0 var(--fill), 7px 8px 0 var(--fill), 8px 8px 0 currentColor, 1px 9px 0 currentColor, 2px 9px 0 var(--fill), 3px 9px 0 var(--fill), 4px 9px 0 var(--fill), 5px 9px 0 var(--fill), 6px 9px 0 var(--fill), 7px 9px 0 var(--fill), 8px 9px 0 var(--fill), 9px 9px 0 currentColor, 1px 10px 0 currentColor, 2px 10px 0 var(--fill), 3px 10px 0 var(--fill), 4px 10px 0 var(--fill), 5px 10px 0 var(--fill), 6px 10px 0 var(--fill), 7px 10px 0 var(--fill), 8px 10px 0 var(--fill), 9px 10px 0 var(--fill), 10px 10px 0 currentColor, 1px 11px 0 currentColor, 2px 11px 0 var(--fill), 3px 11px 0 var(--fill), 4px 11px 0 var(--fill), 5px 11px 0 var(--fill), 6px 11px 0 var(--fill), 7px 11px 0 var(--fill), 8px 11px 0 var(--fill), 9px 11px 0 var(--fill), 10px 11px 0 var(--fill), 11px 11px 0 currentColor, 1px 12px 0 currentColor, 2px 12px 0 var(--fill), 3px 12px 0 var(--fill), 4px 12px 0 var(--fill), 5px 12px 0 var(--fill), 6px 12px 0 var(--fill), 7px 12px 0 var(--fill), 8px 12px 0 currentColor, 9px 12px 0 currentColor, 10px 12px 0 currentColor, 11px 12px 0 currentColor, 12px 12px 0 currentColor, 1px 13px 0 currentColor, 2px 13px 0 var(--fill), 3px 13px 0 var(--fill), 4px 13px 0 var(--fill), 5px 13px 0 currentColor, 6px 13px 0 var(--fill), 7px 13px 0 var(--fill), 8px 13px 0 currentColor, 1px 14px 0 currentColor, 2px 14px 0 var(--fill), 3px 14px 0 var(--fill), 4px 14px 0 currentColor, 6px 14px 0 currentColor, 7px 14px 0 var(--fill), 8px 14px 0 var(--fill), 9px 14px 0 currentColor, 1px 15px 0 currentColor, 2px 15px 0 var(--fill), 3px 15px 0 currentColor, 6px 15px 0 currentColor, 7px 15px 0 var(--fill), 8px 15px 0 var(--fill), 9px 15px 0 currentColor, 1px 16px 0 currentColor, 2px 16px 0 currentColor, 7px 16px 0 currentColor, 8px 16px 0 var(--fill), 9px 16px 0 var(--fill), 10px 16px 0 currentColor, 1px 17px 0 currentColor, 7px 17px 0 currentColor, 8px 17px 0 var(--fill), 9px 17px 0 var(--fill), 10px 17px 0 currentColor, 8px 18px 0 currentColor, 9px 18px 0 var(--fill), 10px 18px 0 var(--fill), 11px 18px 0 currentColor, 8px 19px 0 currentColor, 9px 19px 0 currentColor, 10px 19px 0 currentColor; }
   .mode .mo:focus-visible { outline: none; }
   .yk { outline: 3px solid var(--os-ink) !important; outline-offset: 2px; }
   .shelf.kk, #eject.kk { background: var(--os-ink); color: var(--os); }
@@ -482,7 +491,7 @@
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
     </div>
-    <div class="mode" id="mode" role="group" aria-label="Ohjaustapa"><button class="mo" id="mK" type="button" data-m="kake" data-sec="yla" title="Kaukosäädin: nuolinäppäimet" aria-label="Kaukosäädin" data-px>⌖</button><button class="mo" id="mH" type="button" data-m="hiiri" data-sec="yla" title="Hiiri" aria-label="Hiiri" data-px>⌑</button></div>
+    <div class="mode" id="mode" role="group" aria-label="Ohjaustapa"><button class="mo" id="mK" type="button" data-m="kake" data-sec="yla" title="Kaukosäädin: nuolinäppäimet" aria-label="Kaukosäädin"><i class="ic ic-k"></i></button><button class="mo" id="mH" type="button" data-m="hiiri" data-sec="yla" title="Hiiri" aria-label="Hiiri"><i class="ic ic-m"></i></button></div>
     <div class="tr">
       <button class="shelf" id="shelf" type="button" data-sec="yla" hidden><span class="sl" id="shelfT"></span><span class="sbar" id="sbar" aria-hidden="true"></span><span class="sp" id="shelfP"></span></button>
       <button class="tbb" id="eject" type="button" data-sec="yla" title="Eject: toinen koodi" aria-label="Eject" hidden data-px>⏏</button>
@@ -525,6 +534,7 @@
                   <button type="submit" data-px>OK</button>
                 </div>
               </form>
+              <p class="more" id="enterHint" hidden></p>
               <div class="row" id="retryRow" hidden><button type="button" id="retry" data-px>Uudelleen</button></div>
             </div>
           </div>
@@ -635,9 +645,7 @@
     "↓": "444le40", "▲": "7:00,08,1c,3e,7f,00,00", "▼": "7:00,7f,3e,1c,08,00,00", "‹": "0248420", "›": "0842480", "█": "vvvvvvv", "▶": "gosusog", "◀": "137f731", "‖": "rrrrrrr",
     "⏏": "04ev0v0", "⏩": "8:88,cc,ee,ff,ee,cc,88", "⏪": "8:11,33,77,ff,77,33,11", "⏮": "6:21,23,27,2f,27,23,21",
     "⏭": "6:21,31,39,3d,39,31,21", "⛶": "7:63,41,00,00,00,41,63", "⏎": "115dvc4", "«": "05aka50", "»": "0ka5ak0", "%": "op248j3",
-    "■": "0vvvvv0",
-    // Ohjaustavan neliöt: nuolinäppäimet ja hiiren osoitin.
-    "⌖": "11:020,070,0f8,000,2fa,673,222", "⌑": "6:20,30,38,3c,3e,0c,06"
+    "■": "0vvvvv0"
   };
   var ALIAS = { "–": "-", "—": "-", "’": "'", "´": "'", "“": "\"", "”": "\"", "×": "X" };
   var GLYPH = {};
@@ -748,6 +756,7 @@
     $("more").hidden = !t[1];
     $("form").hidden = kind !== "form";
     $("hint").hidden = kind !== "form" || !!code;
+    enterHint();
     $("retryRow").hidden = kind !== "play";
     // TV: Eject-napista tultaessa takaisin palaa edelliseen kansioon; toistovirheessä OK yrittää uudelleen.
     if (TV && kind === "form" && !code && S.back) { setText($("more"), "Esc palaa edelliseen kansioon."); $("more").hidden = false; }
@@ -2243,7 +2252,12 @@
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
     // Hiiritilassa näppäimet eivät tee mitään (paitsi selaimen omat F-näppäimet ja kirjoituskenttä yllä).
     if (S.mode === "hiiri") { if (!/^F\d/.test(e.key)) e.preventDefault(); return; }
-    if (!S.files.length) { if (e.key === "Tab" || e.key === " ") e.preventDefault(); return; }
+    if (!S.files.length) {
+      // Koodi-ikkuna: Enter avaa kansion, vaikka kenttä ei olisi valittuna.
+      if (e.key === "Enter" && !$("form").hidden) { e.preventDefault(); $("form").requestSubmit ? $("form").requestSubmit() : $("form").querySelector("button").click(); }
+      else if (e.key === "Tab" || e.key === " ") e.preventDefault();
+      return;
+    }
     if (deskKey(e.key, e.shiftKey)) e.preventDefault();
   }, true);
   // Työpöydän näppäimet; palauttaa true, jos näppäin käsiteltiin. Enter ja välilyönti käsitellään aina täällä (ei
@@ -2310,6 +2324,12 @@
   // Ohjaustapa: kaukosäädin (oletus) tai hiiri; toinen ei silloin toimi lainkaan (käyttäjän päätös). Nappi toimii
   // molemmilla. Valinta muistetaan; kosketuslaitteella (ei näppäimiä) oletus on hiiri. TV:ssä aina kaukosäädin.
   var MODE = "viideo-ohjaus";
+  // Koodi-ikkunan kehote kaukosäätimellä (hiiritilassa OK-nappi riittää): mitä painetaan, jotta kansio aukeaa.
+  function enterHint() {
+    var on = !$("form").hidden && S.mode === "kake";
+    $("enterHint").hidden = !on;
+    if (on) setText($("enterHint"), TV ? "Paina OK" : "Paina ⏎ Enter");
+  }
   function setMode(m, save) {
     S.mode = TV ? "kake" : m;
     var h = document.documentElement.classList;
@@ -2317,6 +2337,8 @@
     h.toggle("hiiri", S.mode === "hiiri");
     if (save) { try { localStorage.setItem(MODE, S.mode); } catch (e) {} }
     if (S.mode === "hiiri") S.top = false;
+    enterHint();
+    if (S.mode === "kake" && !$("form").hidden && !TV) $("code").focus();
     secPaint();
     if (S.files.length) cursor();
   }
