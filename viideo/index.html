@@ -2109,7 +2109,8 @@
     var any = !!S.files.length, on = S.mode === "kake" && any;
     SECS.forEach(function (s) {
       var e = secEl(s);
-      e.classList.toggle("sec-on", any && s === S.sec && (on || s === "aika" || !!TAGS[s]));
+      // Osion valinnassa (S.top) ikkuna on vain kehystetty; sininen vasta Enterillä (käyttäjän päätös).
+      e.classList.toggle("sec-on", any && s === S.sec && !(on && S.top) && (on || s === "aika" || !!TAGS[s]));
       e.classList.toggle("sec-top", on && s === S.sec && S.top);
     });
     $("main").classList.toggle("aika-on", $("aika").classList.contains("sec-on"));
@@ -2121,9 +2122,9 @@
   function secStep(d) {
     var list = SECS.filter(secShown), k = list.indexOf(S.sec);
     if (!list.length) return;
-    if (k < 0) secSet(list.indexOf("aika") >= 0 ? "aika" : list[0], false);
-    else secSet(list[(k + d + list.length) % list.length], false);
-    secIn();
+    var to = k < 0 ? (list.indexOf("aika") >= 0 ? "aika" : list[0]) : list[(k + d + list.length) % list.length];
+    // Tab vain valitsee ikkunan kuten nuolet; Enter aktivoi (yläpalkin napeissa kohdistin heti).
+    if (to === "yla") secGo(to); else secSet(to, true);
   }
   // Osion valinta nuolilla (Esc-tila): lähin osio siihen suuntaan.
   // Rengas (käyttäjän malli): aikajana (ja kuvaruutu) ▲▶ ihmiset, ihmiset ◀▼ aikajana, ihmiset ▶ paikat ◀ ihmiset,
@@ -2146,7 +2147,9 @@
         from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
       S.yk = Math.max(0, yb.indexOf(b) >= 0 ? yb.indexOf(b) : (from === "paikat" ? yb.length - 1 : 0));
     }
-    if (top) secSet(to, true); else secGo(to);
+    // Ikkunaan siirrytään vain valitsemaan (vaalea kehys); Enter aktivoi. Yläpalkin napeissa kohdistin näkyy heti
+    // (napin valinta ei tee mitään ennen Enteriä).
+    if (to === "yla") secGo(to); else secSet(to, true);
     return true;
   }
   function secMove(dir) { ringGo(dir, true); }
@@ -2354,7 +2357,7 @@
     if (TV) { if (tvKey(e)) e.preventDefault(); return; }
     var t = e.target, tag = t && t.tagName ? t.tagName : "";
     // Koodi-ikkunasta ▲ ohjaustavan neliöihin (kaukosäädintilassa kaiken pitää onnistua näppäimistöllä).
-    if (S.mode === "kake" && !S.files.length && e.key === "ArrowUp" && !e.shiftKey && t && t.closest && t.closest("#form")) {
+    if (S.mode === "kake" && !S.files.length && e.key === "ArrowUp" && !e.shiftKey && t && !(t.classList && t.classList.contains("mo"))) {
       e.preventDefault();
       alkuMode($("mK"));
       return;
@@ -2401,10 +2404,12 @@
       if (S.sec === "aika" && S.zoom) { closeYear(); return true; }
       if (S.away) { S.away = null; if (S.kk >= 0) setCursor(S.kk, true); else cursor(); return true; }
       if (S.sec === "aika" && deselect()) return true;
+      // Yläpalkin napeissa ei ole ikkunatasoa: kohdistin pysyy napissa.
+      if (S.sec === "yla" || !S.sec) return false;
       secSet(S.sec, true);
       return true;
     }
-    if (dir) { if (S.top) secMove(dir); else if (!S.sec) ringGo(dir); else secArrow(S.sec, dir); return true; }
+    if (dir) { if (S.top || !S.sec) secMove(dir); else secArrow(S.sec, dir); return true; }
     if (k === "Enter") { if (S.top) { secSet(S.sec, false); secIn(); } else secEnter(S.sec); return true; }
     if (k === " ") { playPause(); return true; }
     return letterKey(k);
