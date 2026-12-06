@@ -506,6 +506,12 @@
   html.tv #tv.full .now .chan, html.tv #tv.full .now .nd { color: #ababab; }
   /* Kaukosäätimen ohje koko ruudulla: kuvaruutunäytön tapaan vasemmassa alakulmassa. */
   .vhint, .vkehote { position: absolute; left: 5%; bottom: 6%; --u: 2px; color: #fff; pointer-events: none; }
+  /* Lumisateen aikana hento ohje alalaidassa (käyttäjän päätös). */
+  .vkehote { background: #000; padding: 3px 5px; }
+  .vkehote.haalea { left: 50%; bottom: 4%; width: max-content; max-width: 86%; transform: translateX(-50%); text-align: center;
+    color: #8a8a8a; }
+  /* Kuvaruutunäyttö virityskuvan ja lumisateen päällä. */
+  .vcr, .vkehote { z-index: 1; }
   html.tv .hw { --lh: 18px; padding: calc(var(--u) * 5) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 5); }
   html.tv .brand { gap: calc(var(--u) * 22); height: calc(var(--u) * 48); }
   html.tv .names2 { column-gap: calc(var(--u) * 56); }
@@ -879,6 +885,7 @@
     var cv = $("snow"), c = cv.getContext("2d");
     cv.hidden = !on;
     clearInterval(SNOW.timer);
+    ruutuVcr();
     if (!on) return;
     if (!SNOW.frames) {
       SNOW.frames = [];
@@ -898,6 +905,20 @@
     var draw = function () { c.putImageData(SNOW.frames[SNOW.k], 0, 0); SNOW.k = (SNOW.k + 1) % SNOW.frames.length; };
     draw();
     SNOW.timer = setInterval(draw, 40);
+  }
+  // Virityskuvan ja lumisateen kuvaruutunäyttö (käyttäjän malli): aktivoitu kuvaruutu näyttää ■ STOP ja kehotteen,
+  // lumisade ▶ PLAY ja hennon ohjeen valita kasetti.
+  function ruutuVcr() {
+    var kh = $("vkehote");
+    if (TV || $("card").hidden && !SNOW.on) return;
+    kh.classList.remove("haalea");
+    if (SNOW.on) {
+      vcr("play");
+      kh.classList.add("haalea");
+      setText(kh, "Aloittaaksesi katselun valitse kasetti aikajanalta");
+      kh.hidden = false;
+    } else if (S.mode === "kake" && S.sec === "ruutu" && !S.top) vcr("stop");
+    else vcr(null);
   }
   // Kuvaruudun play: tyhjässä ruudussa lumisade päälle tai pois, muuten tavallinen toisto.
   function ruutuPlay() {
@@ -1645,7 +1666,7 @@
     // Kansio auki, mitään ei ole valittu: virityskuva.
     var none = !f && !shown && !loading;
     card(none);
-    if (none) { $("cue").hidden = true; vcr(null); return; }
+    if (none) { $("cue").hidden = true; vcr(null); ruutuVcr(); return; }
     var other = !!f && !S.away && k !== S.cur;
     var full = !!f && !loading && (!shown || (other && !playing));
     var mini = !!f && !full && other && (playing || loading);
@@ -1729,6 +1750,7 @@
   function vcr(kind, ms) {
     var box = $("vcr"), kh = $("vkehote"), on = kind === "stop" && !isFull() && !TV;
     clearTimeout(vcrTimer);
+    kh.classList.remove("haalea");
     kh.hidden = !on;
     if (on) kehote();
     if (!kind) { box.hidden = true; return; }
@@ -1737,7 +1759,7 @@
     box.hidden = false;
     if (ms) vcrTimer = setTimeout(function () { box.hidden = true; }, ms);
   }
-  function kehote() { setText($("vkehote"), S.mode === "hiiri" ? "Napsauta toistaaksesi" : "Paina P toistaaksesi"); }
+  function kehote() { if ($("vkehote").classList.contains("haalea")) return; setText($("vkehote"), S.mode === "hiiri" ? "Napsauta toistaaksesi" : "Paina P toistaaksesi"); }
   // Tila uudelleen (koko ruudun vaihtuessa): koko ruudulla piiloon, esikatselussa näkyviin.
   function vcrNow() {
     if (!loaded() || S.cur !== L.i) { vcr(null); return; }
@@ -2231,6 +2253,7 @@
     if (S.yk >= yb.length) S.yk = Math.max(0, yb.length - 1);
     [$("mK"), $("mH"), $("shelf"), $("eject")].forEach(function (b) { b.classList.toggle("yk", on && S.sec === "yla" && !S.top && b === yb[S.yk]); });
     renderTags();
+    ruutuVcr();
   }
   function secStep(d) {
     var list = SECS.filter(secShown), k = list.indexOf(S.sec);
