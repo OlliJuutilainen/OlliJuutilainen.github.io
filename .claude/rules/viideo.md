@@ -159,7 +159,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   alla olevaan ikkunaan (valituksi), ▲ ja Esc eivät tee mitään. Palataan sinne, mistä
   tultiin (käyttäjän päätös): jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`), ja listan ▲ palaa
   siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`). Aktiivisessa ikkunassa nuolet ja Enter toimivat
-  osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼ vuosiluvulle). Yläpalkin
+  osion sisällä (aikajanalla ◀▶ lähin kasetti siihen suuntaan, ei koskaan kasetista vuosilukuun; vuosiluvusta ◀▶ vuosilukuihin;
+  ▲▼ vain samassa sarakkeessa, ja sarake kiertää: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan
+  ja ▼ ylimpään kasettiin; käyttäjän päätös). Yläpalkin
   kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa**
   (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai
   soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
