@@ -8,8 +8,8 @@ Tarvitaan `ffmpeg` (esim. valmis staattinen binääri polussa `/usr/local/bin/ff
 | Tiedosto | Mitä tekee |
 |---|---|
 | `valmistele.sh` | `bash valmistele.sh "<levyn kansio>"`. Päättelee VOBien järjestyksen, tekee katselukopion ja leikkauskohtien ehdokkaat työkansioon `<yläkansio>/_VideoKoti/<levyn kansion nimi>/`. |
-| `VideoKoti-Tuo.lua` | Reaperin toiminto: katselukopio uudelle raidalle ja ehdokkaat harmaiksi `?`-markkereiksi. |
-| `VideoKoti-Vie.lua` | Reaperin toiminto: regionit (b-palat) ja muut kuin `?`-markkerit (a-portaat) tiedostoon `leikkauslista.txt`. |
+| `VideoKoti-Tuo.lua` | Reaperin toiminto: katselukopio uudelle raidalle ja ehdokkaat harmaiksi `?`-markkereiksi (vain kerran). |
+| `VideoKoti-Vie.lua` | Reaperin toiminto: regionit (b-palat) ja niiden sisällä olevat markkerit (a-portaat) tiedostoon `leikkauslista.txt`. |
 | `vie.sh` | `bash vie.sh "<työkansio>" [b-numerot]`. Pakkaa palat suoraan VOBeista: `vienti/<c>/<nimi>.mp4` ja sivudokumentti `<nimi>.txt`. |
 
 ## Periaatteet
@@ -25,7 +25,10 @@ Tarvitaan `ffmpeg` (esim. valmis staattinen binääri polussa `/usr/local/bin/ff
   paketin sektori nimikesarjan alusta), ei nimistä eikä aikaleimoista. Aukko tai päällekkäisyys sarjassa kerrotaan.
   `VIDEO_TS.VOB`, `VTS_xx_0.VOB` ja macOS:n `._`-tiedostot ohitetaan.
 - **Ehdokkaat**: `scdet`-pisteet pienennetystä kuvasta, paikallinen huippu ±12 ruutua ja vähintään `KYNNYS` (oletus 12),
-  sekä `blackdetect`in mustan alku ja loppu. Ne ovat vain ehdotuksia.
+  sekä `blackdetect`in mustan alku ja loppu. Ne ovat myös a-portaiden pohja (käyttäjän päätös: koneen ottokohdat
+  kelpaavat portaiksi, väärät poistetaan käsin): Vie laskee b:n sisällä olevat `?`-markkerit a-portaiksi, paitsi alle
+  12 ruudun päässä b:n reunasta olevat (ne ovat b:n rajoja). Siksi Tuo ei lisää ehdokkaita uudelleen projektiin, jossa
+  niitä jo on.
 - **Vienti**: lomittelun purku 50 kuvaan/s (`yadif=1`), neliöpikselit (`scale=trunc(ih*dar/2)*2:ih`), H.264 CRF 20,
   AAC 192k. Ei muita säätöjä kuvaan eikä ääneen. Kaikki valitut palat yhdellä läpiluvulla (`split` + `trim`);
   `ERIKSEEN=1` tekee ne yksitellen. Samannimiset palat saavat päätteen ` (2)` koko listan järjestyksessä.

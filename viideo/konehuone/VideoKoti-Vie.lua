@@ -1,13 +1,15 @@
 -- VideoKoti: Vie leikkauslista (Reaper 7, ReaScript Lua)
 --
--- Lukee projektista regionit (b-palat) ja markkerit, joiden nimi ei ala ?-merkillä (a-portaat), ja kirjoittaa
--- työkansioon leikkauslista.txt:n. Ruudut ovat levyn ruutuja (25/s) alusta; loppu-ruutu ei enää kuulu palaan.
+-- Lukee projektista regionit (b-palat) ja markkerit (a-portaat) ja kirjoittaa työkansioon leikkauslista.txt:n.
+-- Myös Tuon harmaat ?-ehdokkaat ovat a-portaita: väärät ehdokkaat poistetaan Reaperissa. Ehdokas, joka on alle
+-- REUNA ruudun päässä b:n alusta tai lopusta, jätetään pois (se on b:n raja eikä porras). Ruudut ovat levyn ruutuja (25/s) alusta; loppu-ruutu ei enää kuulu palaan.
 -- Region nimi on b:n nimi (esim. "1995-07 - Mökillä"). Rivit c, ihmiset, paikat ja huom saa kirjoittaa listaan itse:
 -- ne säilyvät, kun Vie ajetaan uudelleen (tunnistus regionin numerosta, rivi "reaper:"). Edellinen lista jää
 -- tiedostoon leikkauslista.edellinen.txt.
 
 local FPS = 25
 local OTSIKKO = "VideoKoti: Vie"
+local REUNA = 12
 local OMAT = { reaper = true, alku = true, loppu = true, nimi = true, a = true }
 
 local function viesti(t) reaper.ShowMessageBox(t, OTSIKKO, 0) end
@@ -32,19 +34,24 @@ for i = 0, nm + nr - 1 do
     if ruutu(loppu) > ruutu(alku) then
       b[#b + 1] = { numero = numero, alku = ruutu(alku), loppu = ruutu(loppu), nimi = nimi, a = {} }
     end
-  elseif nimi:sub(1, 1) ~= "?" then
-    a[#a + 1] = ruutu(alku)
+  else
+    a[#a + 1] = { r = ruutu(alku), ehdokas = nimi:sub(1, 1) == "?" }
   end
 end
 if #b == 0 then viesti("Projektissa ei ole yhtään regionia (b-palaa).") return end
 table.sort(b, function(x, y) if x.alku ~= y.alku then return x.alku < y.alku end return x.numero < y.numero end)
-table.sort(a)
-for _, r in ipairs(a) do
-  local osui = false
+table.sort(a, function(x, y) return x.r < y.r end)
+for _, m in ipairs(a) do
+  local r, osui = m.r, false
   for _, p in ipairs(b) do
-    if r > p.alku and r < p.loppu then p.a[#p.a + 1] = r; osui = true end
+    if r > p.alku and r < p.loppu then
+      osui = true
+      local reunalla = r - p.alku < REUNA or p.loppu - r < REUNA
+      local edellinen = p.a[#p.a]
+      if not (m.ehdokas and reunalla) and edellinen ~= r then p.a[#p.a + 1] = r end
+    end
   end
-  if not osui then ulkona = ulkona + 1 end
+  if not osui and not m.ehdokas then ulkona = ulkona + 1 end
 end
 local paallekkain = 0
 for i = 2, #b do if b[i].alku < b[i - 1].loppu then paallekkain = paallekkain + 1 end end
