@@ -148,21 +148,21 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
   aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
   valittuna (käyttäjän päätös). **Ikkuna aktivoituu vain Enterillä** (käyttäjän päätös): nuolet ja Tab vain
-  valitsevat ikkunan (6 px:n sininen kehys, `S.top`), Enter täyttää sen siniseksi valkoisella kehyksellä ja vie kohdistimen sisään; osion
-  reunan nuoli vie viereiseen ikkunaan taas vain valittuna. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset,
-  ◀▼ aikajana), Tab aikajanan. Yläpalkin napeissa kohdistin näkyy heti (napin painallus on Enter), eikä niissä ole
-  ikkunatasoa. Tab ja Shift+Tab vaihtavat osiota;
-  nuolet ja Enter toimivat osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼
-  vuosiluvulle; ihmisissä ja paikoissa ▲▼). Osion reunasta nuoli vie viereiseen osioon (rengas, käyttäjän malli,
-  `RING`, `ringGo`): aikajana (ja kuvaruutu) ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲
-  ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼ aikajanaan, ▲ ejectiin; yläpalkista ▼ alla olevaan listaan.
-  Palataan sinne, mistä tultiin (käyttäjän päätös): jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin
-  (`S.from`), ja jos listaan tultiin yläpalkin napista (esim. hylly), listan ▲ palaa siihen (`S.ylaNappi`). Yläpalkin kohdistin on
-  sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa** (käyttäjän päätös): aikajanalta poistuttaessa kohdistin
-  poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka
-  muistetaan näkymättä (`S.last`), ja palatessa kohdistin palaa siihen. Esc aikajanalla unohtaa senkin.
-  Reuna tarkoittaa: aikajanalla ▲ pinon ylimmästä tai ▶ oikeanpuoleisimmasta (kuukausinäkymässä viimeisen vuoden
-  lopusta), listassa ▲ ensimmäisestä tai ▼ viimeisestä nimestä. Esc-tilan osiovalinta kulkee samaa rengasta.
+  valitsevat ikkunan (6 px:n sininen kehys, `S.top`), Enter täyttää sen siniseksi valkoisella kehyksellä ja vie
+  kohdistimen sisään. **Aktiivisesta ikkunasta poistutaan vain Escillä** (käyttäjän päätös): listoissa ▲▼ kiertää
+  päästä toiseen eikä ◀▶ tee mitään; aikajanalla reunalla ei tapahdu mitään (kuukausinäkymässä ◀▶ jatkaa vuoteen).
+  Valittujen ikkunoiden välillä nuolet kiertävät renkaan (käyttäjän malli, `RING`, `ringGo`): aikajana (ja kuvaruutu)
+  ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲ ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼
+  aikajanaan, ▲ ejectiin. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana), Tab aikajanan; Tab ja
+  Shift+Tab kiertävät ikkunoita. Yläpalkin napeissa kohdistin näkyy heti (napin painallus on Enter), ◀▶ napista
+  toiseen, ▲▼ ei mitään; Esc palaa ikkunatasolle siihen ikkunaan, josta yläpalkkiin tultiin. Palataan sinne, mistä
+  tultiin (käyttäjän päätös): jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`), ja listan ▲ palaa
+  siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`). Aktiivisessa ikkunassa nuolet ja Enter toimivat
+  osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼ vuosiluvulle). Yläpalkin
+  kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa**
+  (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai
+  soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
+  palaa siihen. Esc aikajanalla unohtaa senkin.
   Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
   aloituksen koodi-ikkunasta ▲ neliöihin (◀▶, Enter, ▼ takaisin) ja missä tahansa kirjoituskentän ulkopuolella 1
   (kaukosäädin) tai 2 (hiiri); 1 toimii myös hiiritilassa. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
