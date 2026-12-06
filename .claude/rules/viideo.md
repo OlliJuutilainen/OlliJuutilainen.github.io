@@ -162,7 +162,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   osion sisällä (aikajanalla ◀▶ lähin kasetti siihen suuntaan, ei koskaan kasetista vuosilukuun; vuosiluvusta ◀▶ vuosilukuihin;
   ▲▼ vain samassa sarakkeessa, ja sarake kiertää: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan
   ja ▼ ylimpään kasettiin; käyttäjän päätös). Yläpalkin
-  kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa**
+  kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. Neliön napautus siirtää
+  kohdistimen siihen neliöön (käyttäjän päätös), myös hiiritilasta kaukosäätimeen vaihdettaessa. **Ei haamuvalintaa**
   (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai
   soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
   palaa siihen. Esc aikajanalla unohtaa senkin. Kun muistettua paikkaa ei ole, aikajanan aktivointi (Enter) valitsee
