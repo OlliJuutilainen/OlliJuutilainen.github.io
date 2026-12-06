@@ -505,7 +505,7 @@
   html.tv #tv.full .screen { flex: 1; width: auto; aspect-ratio: auto; }
   html.tv #tv.full .now .chan, html.tv #tv.full .now .nd { color: #ababab; }
   /* Kaukosäätimen ohje koko ruudulla: kuvaruutunäytön tapaan vasemmassa alakulmassa. */
-  .vhint { position: absolute; left: 5%; bottom: 6%; --u: 2px; color: #fff; pointer-events: none; }
+  .vhint, .vkehote { position: absolute; left: 5%; bottom: 6%; --u: 2px; color: #fff; pointer-events: none; }
   html.tv .hw { --lh: 18px; padding: calc(var(--u) * 5) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 5); }
   html.tv .brand { gap: calc(var(--u) * 22); height: calc(var(--u) * 48); }
   html.tv .names2 { column-gap: calc(var(--u) * 56); }
@@ -547,6 +547,7 @@
         </div>
         <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
         <div class="vhint" id="vhint" aria-hidden="true" hidden></div>
+        <div class="vkehote" id="vkehote" hidden></div>
         <canvas class="vk" id="card" width="384" height="288" aria-hidden="true" hidden></canvas>
         <canvas class="snow" id="snow" width="384" height="288" aria-hidden="true" hidden></canvas>
         <div class="tk" id="osd">
@@ -1722,16 +1723,26 @@
   // ---- Säätimet ja kuvaruutunäyttö ------------------------------------------------
 
   // Kuvaruutunäyttö: ■ STOP (ladattu, ei vielä soitettu), ▶ PLAY, ‖ PAUSE, kelaus « ja » (ei VHS:n pikakelausta eikä
-  // äänikirjojen kaarinuolia; käyttäjän linjaus).
+  // äänikirjojen kaarinuolia; käyttäjän linjaus). Esikatselussa tila näkyy koko ajan, STOPissa kehotteen kera; koko
+  // ruudulla vain hetken (käyttäjän päätös).
   var VCR = { stop: ["■ STOP", "STOP"], play: ["▶ PLAY", "PLAY"], pause: ["‖ PAUSE", "PAUSE"], ff: ["»", "FF"], rw: ["«", "REW"] }, vcrTimer = 0;
   function vcr(kind, ms) {
-    var box = $("vcr");
+    var box = $("vcr"), kh = $("vkehote"), on = kind === "stop" && !isFull() && !TV;
     clearTimeout(vcrTimer);
+    kh.hidden = !on;
+    if (on) kehote();
     if (!kind) { box.hidden = true; return; }
     setText(box, VCR[kind][0]);
     box.dataset.t = VCR[kind][1];
     box.hidden = false;
     if (ms) vcrTimer = setTimeout(function () { box.hidden = true; }, ms);
+  }
+  function kehote() { setText($("vkehote"), S.mode === "hiiri" ? "Napsauta toistaaksesi" : "Paina P toistaaksesi"); }
+  // Tila uudelleen (koko ruudun vaihtuessa): koko ruudulla piiloon, esikatselussa näkyviin.
+  function vcrNow() {
+    if (!loaded() || S.cur !== L.i) { vcr(null); return; }
+    var k = W.dir ? (W.dir < 0 ? "rw" : "ff") : !video.paused ? "play" : S.played && !video.ended ? "pause" : "stop";
+    if (isFull() && !W.dir) vcr(null); else vcr(k);
   }
   function loaded() { return S.cur >= 0 && L.i === S.cur && L.done && !S.osd; }
   // Toisto ja tauko. Lataamaton pätkä vain ladataan (kasetti syötetään); toisto vasta seuraavasta painalluksesta.
@@ -1778,6 +1789,7 @@
     S.full = on;
     $("tv").classList.toggle("full", on);
     fsInfo(0);
+    vcrNow();
     if (on) {
       var a = document.activeElement;
       if (a && a !== document.body && a.blur) a.blur();
@@ -1805,12 +1817,12 @@
     if (r) { var p = r.call(tv); if (p && p.catch) p.catch(function () {}); }
     else if (video.webkitEnterFullscreen && !video.hidden) video.webkitEnterFullscreen();
   }
-  document.addEventListener("fullscreenchange", function () { if (!isFull()) fsInfo(0); });
+  document.addEventListener("fullscreenchange", function () { if (!isFull()) fsInfo(0); vcrNow(); });
 
   video.addEventListener("play", function () {
     wantPlay = true;
     S.played = true;
-    vcr("play", 2000);
+    vcr("play", isFull() ? 2000 : 0);
     info();
     scr();
   });
@@ -2603,6 +2615,7 @@
     if (save) { try { localStorage.setItem(MODE, S.mode); } catch (e) {} }
     if (S.mode === "hiiri") S.top = false;
     enterHint();
+    if (!$("vkehote").hidden) kehote();
     if (S.mode === "kake" && !$("form").hidden && !TV) $("code").focus();
     secPaint();
     if (S.files.length) cursor();

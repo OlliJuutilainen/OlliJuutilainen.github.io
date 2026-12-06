@@ -186,8 +186,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   R ja F **rullaavat** (käyttäjän päätös: kela pyörii, ei hyppää): 0,5 s 100 ms:n välein; sama näppäin uudelleen tai P
   pysäyttää ja jatkaa toistoa, jos se oli päällä (`wind`, `windStop`). Hyppy (merkitty kohta pätkän sisällä) on oma
   toimintonsa, jota ei vielä ole.
-- Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *■ STOP*, *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *»* ja *«*
-  kelauksen ajan. Kelauksen merkki on « ja », ei VHS:n pikakelausta eikä äänikirjojen kaarinuolia (käyttäjän linjaus).
+- Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *■ STOP*, *▶ PLAY*, *‖ PAUSE*, *»* ja *«*. Esikatselussa tila
+  näkyy koko ajan (käyttäjän päätös), ja STOPissa vasemmassa alakulmassa kehote *Paina P toistaaksesi* (hiiritilassa
+  *Napsauta toistaaksesi*); koko ruudulla tila näkyy vain hetken (2 s) eikä kehotetta ole. Kelauksen merkki on « ja », ei VHS:n pikakelausta eikä äänikirjojen kaarinuolia (käyttäjän linjaus).
 - **Koko ruutu** (`requestFullscreen` kuvaruutuosiolle, iPhonessa `webkitEnterFullscreen`; TV:ssä `#tv.full`): vain kuva,
   reunoilla ei mitään (käyttäjän päätös). Enter näyttää 3 s ajan vasemmassa alakulmassa numeron, otsikon ja ajan
   (`fsInfo`). ◀▶ kelaa, ▲▼ vaihtaa pätkää (lataa, ei toista), välilyönti ja P toisto ja tauko.
