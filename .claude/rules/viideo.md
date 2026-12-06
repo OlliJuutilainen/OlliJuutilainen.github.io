@@ -304,9 +304,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 - **Kasetti** 36 × 22 px: ontto 3 px:n kehys, sisällä kaksi kahdeksankulmaista kahden pikselin paksuista kelalenkkiä,
   joiden alareunat yhdistää nauha (2 px:n pikselit, box-shadow-kuvio).
 - **Sininen on vain valitun ikkunan väri** (käyttäjän päätös: muu sinisen käyttö hämmentää): valittu osio
-  (`.sec-on .blk`) ja aloituksen koodi-ikkuna, joka on silloin ainoa ikkuna. Kun aikajana on valittuna, myös kuvaruudun
-  pinnat (kohdistimen pätkä, lataus; ei video) ovat sinisiä (`.main.aika-on`), koska kuvaruutu näyttää aikajanan
-  kohdistinta. Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
+  (`.sec-on .blk`) ja aloituksen koodi-ikkuna, joka on silloin ainoa ikkuna. Aktiivisen aikajanan aikana kuvaruutu (kohdistimen
+  pätkä, lataus) pysyy mustana (käyttäjän päätös). Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
   kasetin kohdistin (käyttäjän päätös). Muita korostusvärejä ei ole; virheet ovat mustalla tai aloituksessa sinisellä.
 - **Virityskuva** (`canvas#card.vk`, `drawCard`; käyttäjän päätös): käyttäjän oman mallitestikuvan sommittelu ja värit
   **tarkasti**, vain pikseleinä, ei omia tulkintoja (yleisen PM5544-tyylin tulkinta hylätty). Koko kuva kankaan omin
