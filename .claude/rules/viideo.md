@@ -116,7 +116,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   ruutuun tulee jotain muuta (pätkä tai lumisade); sen jälkeen tyhjä ruutu (`S.tyhja`) on musta, eikä virityskuva palaa
   (käyttäjän päätös). Esc aikajanalla (TV:ssä takaisin) poistaa valinnan (`deselect`: pätkä pois soittimesta, kohdistin
   pois), jolloin ruutu tyhjenee ja ihmiset ja paikat näyttävät taas kaikki nimet. Kun kohdistin on
-  pätkässä eikä mikään soi, ruutu näyttää sen: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
+  pätkässä eikä mikään soi, ruutu näyttää sen (kansikuva vasemmalla ylhäällä, tekstit oikealla alhaalla;
+  käyttäjän päätös): pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
   irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehote *⏎ LATAA* (TV:ssä
   *OK LATAA*, hiiritilassa *▶ LATAA*; napsautus lataa). Soiton aikana toinen pätkä näkyy vain kapeana rivinä kuvaruudun
   alalaidassa. Kuvaruudun alla ei ole merkkejä eikä säätimiä, eikä selaimen kuva kuvassa -nappia
