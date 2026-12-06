@@ -266,10 +266,15 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana sekä ihmiset ja paikat tummanharmaina (valittu sinisenä) (`#3e3e3e`) suorakulmioina, joita
   reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
   varjoja eikä jakoviivoja.
+- **Matala aikajana** (käyttäjän päätös): pinossa enintään kolme riviä (TV:ssä kaksi); yksi yli: ylimmällä rivillä
+  kaksi kasettia; useampi yli: ylimmällä rivillä yksi kasetti ja `+`, ja sen kasetti vaihtuu ▲▼:lla (`.prow.yli`,
+  `yliStep`). Kuukausinäkymän akselin alussa vuosi (Enter tai napsautus palaa vuosiin). Työpöydällä tietolaatikko ei
+  vie tilaa.
 - **3 tietolaatikko**: aikajanalla ei tekstiä (käyttäjän päätös: pätkän tiedot näkyvät kuvaruudussa); tietolaatikon
   teksti on vain ruudunlukijoille ja paikka tyhjänä (kehikko ei muutu), kuukausinäkymässä siinä paluu vuosiin. **Aikajanalla vain valkoista ja
-  sinistä** (käyttäjän päätös: ei harmaata, ei mustaa tietolaatikkoa); akseli, vuosiluvut ja kasetit valkoisia. Listojen
-  lukumäärät saavat olla harmaita (eivät vie huomiota; myös kohdistimessa).
+  sinistä** (käyttäjän päätös: ei harmaata, ei mustaa tietolaatikkoa); akseli, vuosiluvut ja kasetit valkoisia. Listoissa
+  nimet ja lukumäärät ovat harmaita, kunnes lista on aktivoitu; aktiivisessa (sinisessä) listassa nimet valkoisia,
+  lukumäärät harmaita (käyttäjän päätös).
 - **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
   (isot kirjaimet, ÄÖÅ; muut tarkkeet perusmuotoonsa), joka on piirretty CSS:llä: merkki on yksi `u × u` -elementti ja
   muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö 4 px, kapealla
