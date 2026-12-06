@@ -148,7 +148,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
   aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
   valittuna (käyttäjän päätös). **Ikkuna aktivoituu vain Enterillä** (käyttäjän päätös): nuolet ja Tab vain
-  valitsevat ikkunan (vaalea kehys, `S.top`, ei sinistä), Enter tekee siitä sinisen ja vie kohdistimen sisään; osion
+  valitsevat ikkunan (6 px:n sininen kehys, `S.top`), Enter täyttää sen siniseksi ja vie kohdistimen sisään; osion
   reunan nuoli vie viereiseen ikkunaan taas vain valittuna. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset,
   ◀▼ aikajana), Tab aikajanan. Yläpalkin napeissa kohdistin näkyy heti (napin painallus on Enter), eikä niissä ole
   ikkunatasoa. Tab ja Shift+Tab vaihtavat osiota;
@@ -166,8 +166,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
   aloituksen koodi-ikkunasta ▲ neliöihin (◀▶, Enter, ▼ takaisin) ja missä tahansa kirjoituskentän ulkopuolella 1
   (kaukosäädin) tai 2 (hiiri); 1 toimii myös hiiritilassa. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
-  Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta, pätkän valinta) ja nousee sitten osion valintaan (lohkon reuna
-  vaalea): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
+  Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta, pätkän valinta) ja nousee sitten osion valintaan (sininen kehys): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
   ole soittimessa), R ja F kelaus, K koko ruutu. Enter ja välilyönti käsitellään aina osion mukaan (ei valitun napin omaa
   napsautusta).
 - **Toisto**: video soi `<video playsinline>`-elementissä ilman selaimen säätimiä. Kelausjanaa eikä laskuria ole.
