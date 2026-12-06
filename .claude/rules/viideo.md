@@ -257,8 +257,9 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on aivan vasemmassa yläkulmassa: sama marginaali vasemmalle ja ylös (5 u), ja vasemman
   yläkulman pyöristys (29 u) on samankeskinen renkaan kanssa; oikea yläkulma on suora (käyttäjän päätös). Sen oikealla
-  puolella samalla rivillä logo ja `TUSINASOFT` (ei ©:tä eikä vuosilukua; käyttäjän päätös), välissä 22 u. VideoKoti on 32 u ja sen alareuna mustan
-  lieriön pinnan alareunassa; TUSINASOFT pysyy 13,1 px:nä (TV-tilassa 9,8) palkin pienentyessä (käyttäjän päätös:
+  puolella samalla rivillä logo ja `TUSINASOFT` (ei ©:tä eikä vuosilukua; käyttäjän päätös), välissä 22 u. VideoKoti on 32 u; kun ohjain näkyy (≥ 880 px, ei TV),
+  logon ja TUSINASOFTin alareuna on nappien alareunan tasalla eikä REC-lieriön (käyttäjän päätös; `top: 5.2px`, palkin
+  korkeus ei muutu), muuten mustan lieriön pinnan alareunassa; TUSINASOFT pysyy 13,1 px:nä (TV-tilassa 9,8) palkin pienentyessä (käyttäjän päätös:
   kaikki muu reippaasti pienemmäksi).
   Perusviiva sama kuin logon alareuna
   (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
