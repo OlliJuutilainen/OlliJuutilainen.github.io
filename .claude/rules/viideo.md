@@ -118,7 +118,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   pois), jolloin ruutu tyhjenee ja ihmiset ja paikat näyttävät taas kaikki nimet. Kun kohdistin on
   pätkässä eikä mikään soi, ruutu näyttää sen (kansikuva vasemmalla ylhäällä, tekstit oikealla alhaalla;
   käyttäjän päätös): pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
-  irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehote *⏎ LATAA* (TV:ssä
+  irrallisella videolla vain kohdistimen pätkästä), otsikko, kesto auki (*KESTO 2 MIN 2 S*) ja päiväys sanoin
+  (*19 ELOKUUTA 2024*, *ELOKUU 2024*, väli ` – `) omilla riveillään, ei järjestysnumeroa (käyttäjän päätös), sekä kehote *⏎ LATAA* (TV:ssä
   *OK LATAA*, hiiritilassa *▶ LATAA*; napsautus lataa). Soiton aikana toinen pätkä näkyy vain kapeana rivinä kuvaruudun
   alalaidassa. Kuvaruudun alla ei ole merkkejä eikä säätimiä, eikä selaimen kuva kuvassa -nappia
   (`disablepictureinpicture`).
