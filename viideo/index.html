@@ -2556,7 +2556,11 @@
   }
   $("mode").addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button.mo") : null;
-    if (b) setMode(b.dataset.m, true);
+    if (!b) return;
+    setMode(b.dataset.m, true);
+    // Kohdistin (sininen kehys) siirtyy napautettuun neliöön eikä jää edelliseen (käyttäjän päätös).
+    if (!S.files.length) alkuMode(b);
+    else if (!TV) { if (S.sec !== "yla") secSet("yla", false); S.yk = Math.max(0, ylaBtns().indexOf(b)); secPaint(); }
   });
   (function () {
     var m = "";
