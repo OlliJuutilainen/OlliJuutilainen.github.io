@@ -55,7 +55,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 
 ### Worker
 
-- `GET /api/viideo?k=<koodi>` palauttaa kansiokeikan muodon `{ v, title, sub?, folder, files: [{ url, title, set?, name? }] }`.
+- `GET /api/viideo?k=<koodi>` palauttaa kansiokeikan muodon `{ v, title, sub?, folder, files: [{ url, title, set?, name?, key?, size? }] }`.
+  `key` on sisällön tunniste (`d` + Dropboxin `content_hash` tai `g` + Driven `md5Checksum`) ja `size` tavuina
+  (`VIIDEO_KANSIO.fileInfo`); kansiokeikan vastaus ei saa niitä.
   Virheet: `bad_key` 400, `not_found` 404, `invalid_fields` 500 ja kansiovirheet kuten kansiokeikassa (`folder_empty`,
   `too_many_files` ym. 502, puuttuvat avaimet 500).
 - Kansiofunktiot (`folderFiles`, `dropboxFolderFiles`, `driveFolderFiles`, `folderTracks`) ottavat lajin, jonka oletus on
@@ -72,38 +74,76 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 
 - Yksi tiedosto, ei kirjastoja, `noindex`. Ei omaa koodilistaa. Pääkäyttö on isoilla näytöillä
   (käyttäjän linjaus); kapea näkymä toimii ylivuodotta 280 px:stä, mutta sitä ei hiota.
+- **Kehikko** (käyttäjän linjaus: kehikon rikkominen on iso virhe): sivu on ikkunan korkuinen, alapalkki on aina
+  alalaidassa eikä sinne vieritetä. Leveällä (≥ 880 px ja ≥ 520 px korkea) kaikki mahtuu ikkunaan: vasemmalla
+  kuvaruutu (pienenee korkeuden mukaan, `.sbox` + `cqh`) ja sen alla aikajana, oikealla pätkälista kuvaruudun
+  vieressä ja ihmiset ja paikat aikajanan vieressä. Kapealla vain yläosa (`.wrap`) vierii. Lohkojen paikka ja koko
+  eivät muutu tilasta toiseen (ei koodia, haku, ladattu, rajaus, kuukausinäkymä): lohkot näkyvät tyhjinä ennen latausta,
+  lista näyttää *Haetaan…*, aikajana on aina näkyvissä (ilman vuosia kaikki ?-sarakkeessa, tyhjänä pelkkä akseli),
+  kasettipinon korkeus on vakio (`ROWS`: 3, TV:ssä 2), tietolaatikko on vakiokorkuinen, ja otsikkorivien, soivan pätkän
+  rivin ja ohjerivin paikka säilyy tyhjänäkin (`visibility`). Kun muutat näitä, mittaa lohkojen paikat kaikissa tiloissa.
+- **Lataus ennen toistoa** (käyttäjän linjaus: kasetti syötetään soittimeen): pätkä ladataan `fetch`illä kokonaan
+  muistiin (blob) ja soi vasta sitten; muistissa on yksi pätkä kerrallaan (`loadClip`, `unload`). Lataus näkyy
+  kuvaruudussa karkeana: iso kasetti, *LADATAAN*, 20 palikan jana, prosentit ja megatavut. Epäonnistunut lataus hakee
+  listan uudelleen (enintään kerran minuutissa) ja aloittaa alusta; muuten *Verkkovirhe* ja *Uudelleen*.
+- **Hylly: koko kansio laitteelle** (käyttäjän päätös): kansion avauduttua pätkät tallennetaan taustalla yksi kerrallaan
+  selaimen levytallennukseen (Cache API `viideo-hylly-1`, avain `/viideo/hylly/<key>`), myös TV-sovelluksessa. Hyllyssä
+  oleva pätkä soi laitteelta ilman latausta; katsottavaksi valittu pätkä menee jonon kärkeen (kesken oleva tausta-lataus
+  keskeytyy) ja latausnäkymä näyttää sen etenemisen. Otsikkorivillä *⏏ Vaihda*-napin vieressä *KANSIO 3/7*, palkki ja
+  prosentit (kapealla vain prosentit, ettei rivi kasva), lopuksi *KAIKKI LAITTEELLA*. Aikajanalla puuttuvat kasetit
+  ovat haaleita ja latautuva vilkkuu. Ennen jokaista pätkää tarkistetaan tila (`navigator.storage.estimate`); jos se ei
+  riitä, hyllystä poistetaan muiden kansioiden ja vanhojen versioiden pätkät, ja jos ei vieläkään, *TILA LOPPUI* ja
+  pätkät ladataan kuten ilman hyllyä (muistiin). Epäonnistunut pätkä ohitetaan; kun muuta ei ole, *TAUKO* minuutiksi.
+  Yli 3,5 tuntia vanha lista haetaan uudelleen ennen seuraavaa pätkää. Ilman `key`tä tai Cache API:a hyllyä ei ole.
+  Säästötilassa (`navigator.connection.saveData`) vain katsottavat pätkät menevät hyllyyn.
+- **Kuvaruutu kohdistimen mukaan**: kun mitään ei ole ladattu tai kohdistin on toisessa pätkässä eikä mikään soi,
+  kuvaruutu näyttää kohdistimen pätkän: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
+  irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehotteet *⏎ KATSO* ja
+  *K KOKO RUUTU* (TV:ssä *OK KATSO*, kosketuksella *▶ KATSO*). Soiton aikana toinen pätkä näkyy vain kapeana rivinä
+  kuvaruudun alalaidassa. Ei koko ruudun aloituskuvia. Kehotteen napsautus soittaa.
+- **Ihmiset ja paikat** ovat aina näkyvissä kapeina vierekkäisinä listoina (ei takavalikoita; käyttäjän linjaus), nimen
+  perässä pätkien määrä. Valinta rajaa: muut kasetit poistuvat aikajanalta (vuosiakseli pysyy) ja listasta; uusi
+  valinta samaan nimeen poistaa rajauksen. Tiedot tulevat tiedostonimestä (`meta`):
+  `1992-11 - 1993-01 - Otsikko - Ihminen - Ihminen - @paikka - paikka` (osat erottaa ` - `; alussa yksi tai kaksi
+  päiväystä, sitten otsikko, ihmiset ja @-osasta alkaen paikat). Ihmiset ja paikat luetaan vain, kun nimi alkaa
+  päiväyksellä tai siinä on @-osa, ettei tavallinen otsikko pilkkoudu. Ohjelmassa ei syötetä eikä lisätä tietoja
+  (käyttäjän linjaus: ei wizardia). Oikean puolen listoissa ei ole vierityspalkkia: lista vierii itse niin, että
+  kohdistimen rivi pysyy näkyvissä (käyttäjän päätös). Ihmiset ja paikat eivät vielä ole TV-tilassa.
 - `#koodi` avaa kansion, `#koodi/3` pätkän 3 (numerointi 1:stä koko listan yli; sama numero listassa, tietolaatikossa ja
   kuvaruudun yläpuolella). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva koodi on localStoragessa
   (`viideo-koodi`), joten pelkkä `viideo/` avaa sen; tuntematon koodi poistaa sen, verkkovirhe ei. *⏏ Vaihda* unohtaa koodin.
-- Video soi `<video playsinline preload="metadata">`-elementissä ilman selaimen säätimiä. **Kuvaruudun alla ei ole
+- Video soi `<video playsinline>`-elementissä ilman selaimen säätimiä. **Kuvaruudun alla ei ole
   merkkejä eikä säätimiä** (käyttäjän päätös): kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei
   tuplanapsautus ensin pysäytä), tuplanapsautus on koko ruutu (`requestFullscreen` kuvaruutuosiolle, iPhonessa
   `webkitEnterFullscreen`), muu näppäimillä (alla). Kelausjanaa eikä laskuria ole. Seuraava pätkä alkaa
   `ended`-tapahtumassa (KEICK•WALKin ennakkovaihto on sen kääreen taustasoiton takia; VideoKodin sovellus soi vain
   edustalla, ja sen silta sammuttaa näytön valvonnan viiveellä).
-- Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *⏩ FF* ja *⏪ REW* (1 s).
+- Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *▶ PLAY* (2 s), *‖ PAUSE* (tauon ajan), *» 10 S* ja *« 10 S*
+  (1 s). Kelauksen merkki on « ja », ei VHS:n pikakelausta eikä äänikirjojen kaarinuolia (käyttäjän linjaus).
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa rivi jää ilman sitä.
-- Toistovirheen jälkeen lista haetaan uudelleen enintään kerran minuutissa ja toisto jatkuu samasta kohdasta. Muuten kuvaruutu
-  näyttää *Verkkovirhe* ja *Uudelleen*. Latauslinkit uusitaan ennen latausta, jos lista on yli 3,5 tuntia vanha, koska
-  selaimen lataus ei kerro sivulle virheestä.
+- Latauslinkit (↓) uusitaan ennen latausta, jos lista on yli 3,5 tuntia vanha, koska selaimen lataus ei kerro sivulle
+  virheestä.
 - Lataus: rivin ↓ on Dropboxin tilapäislinkki sellaisenaan (Dropbox lähettää sen liitteenä) tai Drive-reitti `&dl=1`.
-  *Lataa kaikki* avaa uuteen välilehteen Dropbox-kansion `dl=1`:llä (zip) tai Drive-kansion (lataus Driven omalla
-  *Lataa kaikki* -toiminnolla), ettei toisto katkea. Kansion zip sisältää kaiken kansiossa olevan, myös muut kuin mp4:t.
+  *Lataa kaikki* (listan otsikkorivillä, ilman selitettä) avaa uuteen välilehteen Dropbox-kansion `dl=1`:llä (zip) tai
+  Drive-kansion, ettei toisto katkea. Kansion zip sisältää kaiken kansiossa olevan, myös muut kuin mp4:t.
 - **Kohdistin** (käyttäjän malli): yksi pätkä kerrallaan on kohdistimena, negatiivina (kasetti umpivalkoinen, kelat
   onttoina; listarivi valkoinen, teksti musta). Hiiren liike aikajanalla tai listassa tekee saman kuin kaukosäätimen
   nuolet. Aikajanan yläpuolella oleva tietolaatikko näyttää aina samassa paikassa kohdistimen pätkän (numero, otsikko,
   alikansio, kesto, *soi* tai *valittu*, jos se on soiva pätkä). Napsautus tai Enter soittaa; kosketuksella ensimmäinen
   napautus siirtää kohdistimen ja toinen napautus samaan kasettiin tai *▶ Katso* soittaa. Kun pätkä valitaan,
   kohdistin siirtyy siihen. Soiva pätkä on listassa merkitty ▶:llä; keltaista ei käytetä korostukseen.
-- Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä): nuolet siirtävät kohdistinta
-  aikajanalla tilan mukaan (lähin kasetti siihen suuntaan; ilman aikajanaa listassa), Enter soittaa kohdistimen pätkän,
-  P (ja välilyönti, kun mikään nappi ei ole valittuna) toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
-  ◀▶ kelaa ja ▲▼ vaihtaa pätkää. Ohje on alapalkissa vain laitteilla, joissa on hiiri (`hover: hover` ja `pointer: fine`),
-  ja vähintään 1240 px leveydellä (TV-tilassa aina, alla).
+- Kaukosäädin (näppäimistö, ei kirjoituskentässä eikä Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat aikajana,
+  pätkät, ihmiset, paikat ja alapalkin napit. Tab ja Shift+Tab vaihtavat osiota; nuolet ja Enter toimivat osion
+  sisällä (aikajanalla lähin kasetti siihen suuntaan, listassa ▲▼, ihmisissä ja paikoissa ▲▼ ja ◀▶ toiseen listaan,
+  napeissa ◀▶; Enter soittaa kohdistimen pätkän, valitsee nimen tai painaa napin). Esc nousee osion valintaan
+  (valitun osion selite negatiivina, valinnassa lisäksi vaalea reuna): nuolet valitsevat osion, Enter menee sisään.
+  Hiiren liike osiossa valitsee sen. P ja välilyönti toisto ja tauko, R ja F kelaus 10 s, K koko ruutu. Koko ruudulla
+  ◀▶ kelaa, ▲▼ vaihtaa pätkää ja Enter on toisto ja tauko. Enter ja välilyönti käsitellään aina osion mukaan (ei
+  valitun napin omaa napsautusta).
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
-  `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Aikajana on
-  piilossa, jos millään pätkällä ei ole vuotta.
+  `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Ilman vuosia
+  aikajana näyttää kaikki ?-sarakkeessa.
 
 ### TV-tila ja Android TV -sovellus
 
@@ -124,8 +164,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (*Vaihda* ei unohda koodia
   TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
   jotain; muuten sovellus menee taustalle. Älä nappaa Esciä ehdoitta, tai takaisin ei koskaan vie sovelluksesta pois.
-- TV-tilassa piilossa: *▶ Katso*, lataukset, *Lataa kaikki* ja aikajanan zoom- ja vuosinapit. Alapalkin ohje on
-  VALITSE / KATSO OK / TAKAISIN ESC (`#tvkeys`).
+- TV-tilassa piilossa: *▶ Katso*, lataukset, *Lataa kaikki*, aikajanan zoom- ja vuosinapit sekä ihmiset ja paikat.
+  Alapalkin ohje on symbolisarja ◀▲▼▶ OK ESC ilman selitteitä (`#tvkeys`). Työpöydän ja TV:n yhtenäinen ohjaus
+  (valittavat toistonapit kaukosäätimellä, osiot) on suunnitteilla.
 - Sovellus `android/viideo/` (`fi.tusinasaa.viideo`, nimi *VideoKoti*): WebView-kääre ilman riippuvuuksia, lataa
   `viideo/?tv`:n verkosta (workerin CORS sallii vain Pagesin alkuperän, ja sivu päivittyy ilman uutta APK:ta).
   Sivu ei tiedä sovelluksesta; `assets/silta.js` nojaa `#video`on ja `__vkNappain`-sopimukseen (yllä) ja ilmoittaa
@@ -142,45 +183,33 @@ Mittapuu on Sonyn videokameran (Hi8, 1990-luku) kuvaruutunäyttö televisiossa (
 ei Windows-ikkunoita (ei edes Windows 95:n), ei Super Nintendon kaltaista hiottua pikselitaidetta, ei nestekidenäytön
 palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 
-- **0 laitteisto** (alapalkki, kameran runko): tumma harmaa `#2b2b2d`, yläkulmat pyöristetyt. Ainoa paikka, jossa on
+- **0 laitteisto** (alapalkki, kameran runko): tumma harmaa `#1e1e20` (käyttäjä: tummemmaksi, Sonyn kameran tuntu),
+  yläkulmat pyöristetyt. Ainoa paikka, jossa on
   järjestelmäfontteja, pyöreyttä ja varjoja. Vasemmassa alakulmassa REC-koriste: punainen START/STOP-nappi **matalana
   lieriönä** (tasavärinen kansi, kylki kovana varjona, pehmeä pudotusvarjo) mustan lukitusrenkaan keskellä; renkaasta
   lähtee oikealle alas vipu, jossa on säteen suuntaiset tarttumaurat. Ei liukuvärejä, kiiltoa eikä valkoista pistettä
   (käyttäjän päätökset). Nappi on nurkassa kuin taskussa: sama marginaali vasemmalle ja ylös (12 px, kapealla 10),
-  ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa (36 px, kapealla 34). Sen oikealla puolella
-  30 px välin jälkeen samalla rivillä *VideoKoti* ja `© TUSINASOFT 2026`, välissä reilu 56 px (ensin 72, käyttäjä: TUSINASOFT kahdesti karva vasemmalle). ©:n ja TUSINASOFTin väli on
-  0,2 em sanaväliä kapeampi (käyttäjä: karva pois). VideoKoti on 32 px
-  (käyttäjän valinta C: hiukan pienempi kuin punaisen napin yläreunaan ulottuva 38 px) ja sen alareuna mustan lieriön
-  pinnan alareunassa; TUSINASOFT on samankokoinen kuin ohjeen selitteet (logon x-korkeus 17/22 × 0,53 eli logon korkeus
-  × 0,41: 32 px:n logolla 13,1 px, kapealla 11,5, TV-tilassa 9,8; käyttäjän päätös: selvästi pienempi kuin logo, ei ohut).
+  ja alapalkin yläkulmien pyöristys on samankeskinen renkaan kanssa. Sen oikealla puolella samalla rivillä *VideoKoti*
+  ja `TUSINASOFT` (ei ©:tä eikä vuosilukua; käyttäjän päätös), välissä 56 u. VideoKoti on 32 u ja sen alareuna mustan
+  lieriön pinnan alareunassa; TUSINASOFT pysyy 13,1 px:nä (TV-tilassa 9,8) palkin pienentyessä (käyttäjän päätös:
+  kaikki muu reippaasti pienemmäksi).
   Perusviiva sama kuin logon alareuna
   (ei varjossa olevaa kylkeä eikä vivun nipukkaa; käyttäjän päätökset).
-  Kaikki palkin mitat (REC, taskumarginaali, kulman säde, välit, logo, TUSINASOFT, ohje) ovat yhden yksikön
-  monikertoja; perusmitoissa yksikkö on 1 px eikä palkki kasva leveämmällä näytöllä (käyttäjä valitsi skenaarion B,
-  jossa vain ohjetta suurennettiin; kokeiltu A, jossa kaikki kasvoi yhdessä 1,25-kertaiseksi asti). Palkin korkeus
-  81,6 = 12 + REC 48 + 21,6; TV-tilassa yksikkö on 0,75 px. Kapealla (alle 960 px) ei kahden rivin mallia (käyttäjän päätös, palkki matalampi):
-  painatukset rinnakkain samalla perusviivalla, maltillinen logo (28 px; alle 480 px 25 px; käyttäjä: punaisen
-  yläreunaan ulottuva logo pienennetyn napin kanssa oli liian iso, noin 22 px liian pieni) ja TUSINASOFT
-  logon mukaan (harvennus .22em; alle 480 px lisäksi enintään jäljelle jäävän tilan verran, `7.8vw − 19.7px`, vähintään 8 px, harvennus .16em);
-  REC-nappi täysikokoinen. Rivi mahtuu noin 350 px:iin asti.
+  Palkin mitat (REC, taskumarginaali, kulman säde, välit, logo) ovat yksikön u monikertoja; palkki on ohut (käyttäjän
+  päätös): u = 0,6 px (TV-tilassa 0,5625), palkin korkeus 81,6 u ≈ 49 px, eikä palkki kasva leveämmällä näytöllä.
+  Kapealla (alle 960 px) painatukset rinnakkain samalla perusviivalla; alle 480 px TUSINASOFT pienenee jäljelle jäävän
+  tilan verran (`7.8vw − 19.7px`, vähintään 8 px, harvennus .16em).
   VideoKoti on piirretty SVG-poluiksi 1990-luvun Handycam-logon (toinen logo, 1988–2003)
   kirjainten tapaan: pystysuora, raskas (viiva 18 % versaalista), x-korkeus 76 %, ulkokulmat hieman pyöristetyt,
   sisäaukot suorakulmaiset, tiivis välistys; vaalean harmaa, ei kaltevuutta. V on pystysivuinen ja vain alaosa
   viistyy kärkeen (**B, käyttäjä lukinnut**; logon y välttää vinoviivoja). Handycam-nimeä tai -merkkiä ei käytetä.
   TUSINASOFT on Helvetica Neue 400 (ei ohut; käyttäjän päätös), ei kursiivia, väljästi harvennettu, Hi8-painatuksen kulta `#d4b474`. Oikealla
-  kaukosäätimen ohje kameran painatusten tapaan (selite napin yläpuolella, kirjainnapit ohuissa neliökehyksissä,
-  nuolet kolmioina), harmaampana kuin logo (`#888888`, logo `#9d9d9d`; käyttäjä: harmaanna hiukan ohjeita, kolmesti, toisella
-  ja kolmannella kerralla logoa saman verran, askel 0x16; alkuun ohje `#e2e2e2`, logo `#c9c9c9`).
-  Pystysuunnassa ohje on palkin keskellä (käyttäjän päätös, skenaario B: "älä muuta minkään muun kokoa kuin ohjeiden
-  ... tiiliskivinapin ja palkin alareunan välillä on yhtä paljon välimatkaa kuin tekstin yläosan ja palkin yläosan"):
-  selitteiden versaalin yläreunan etäisyys palkin yläreunasta = näppäinlaatikoiden alareunan etäisyys palkin
-  alareunasta. Koko on käyttäjän valinta 2 kolmesta (27,3 venytetty, 24,7 maltillinen, 22,2 alareuna perusviivalla):
-  laatikko on logon e:n ja o:n korkuinen (24,73 px), väli 19,4 px, laatikot 37,5–62,2 px eli alareuna 2,2 px tekstien
-  alareunan alla. Selitteet samalla rivillä. Poikkeuksena nuolet: niiden alareuna ei
-  liimaudu alas, vaan keskikohta on laatikoiden keskikohdan korkeudella (käyttäjän päätös). Ohjeen oikea reuna on
-  30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä (käyttäjä: ensin keskemmäs, sitten
-  hiukan oikealle, sitten vielä kolmesti karva oikealle). Alle 1240 px leveydellä ohjetta ei ole lainkaan
-  (puhelimessa ei ole näppäimiä), eikä kosketuslaitteilla.
+  ohjain kameran painatusten tapaan, **symboleina eikä sanoina** (käyttäjän linjaus): valintasarja TAB ◀▲▼▶ ⏎ ESC
+  yhtenä ohuesti kehystettynä ryhmänä ilman selitteitä (nuolet+Enter+Esc on yksi kokonaisuus), sitten toistonapit
+  « (R), ▶‖ (P), » (F) ja koko ruutu (K, neliön kulmat CSS:llä), joiden näppäin on pieni painatus napin yläpuolella.
+  Napit ovat 18 px:n neliökehyksiä (`#888888`, logo `#9d9d9d`), ne toimivat napsauttamalla, ja Tabilla ne ovat oma
+  osionsa. Ohjeen oikea reuna on 30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä.
+  Alle 880 px leveydellä ohjainta ei ole.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
   kuvaruudun yläpuolella, *Aikajana*, *Pätkät (n)*) ovat suoraan tällä pinnalla.
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana ja lista tummanharmaina (`#3e3e3e`) suorakulmioina, joita
@@ -206,5 +235,5 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan kovareunaisiin
   ruudukkoviivoihin. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
-- Alatunniste `© TUSINASOFT 2026` on laitteistokerroksen painatus, ei juuren CLAUDE.md:n *Alatunniste*-osion
-  keskitetty rivi (käyttäjän päätös).
+- Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
+  *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).

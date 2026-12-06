@@ -364,6 +364,31 @@ palvelin.listen(0, async () => {
   await tiedostona('muu.md', '---\nlähde: https://example.com/blogi/kirjoitus\nleikattu: 2026-10-29\n---\n\n# Kirjoitus\n\nTeksti.\n');
   tulos('muu sivusto: nimeä ei keksitä', (await p.inputValue('#k-sivusto')) === '', await p.inputValue('#k-sivusto'));
 
+  // Leikkeen laji (käyttäjän päätös): blogi vain blogin merkeistä, muuten määrittelemätön; lisäosan oma tyyppi voittaa.
+  const lajiLeikkeesta = async (lahde, lisa) => {
+    await tiedostona('laji.md', '---\n' + (lisa || '') + 'lähde: ' + lahde + '\nleikattu: 2026-12-06\n---\n\n# Sivu\n\nTeksti.\n');
+    return p.inputValue('#tyyppi');
+  };
+  const lajit = [
+    ['https://developers.cloudflare.com/workers/configuration/routing/', '', ''],
+    ['https://example.com/docs/menu', '', ''],
+    ['https://www.nytimes.com/2026/05/12/world/europe/x.html', '', ''],
+    ['https://koeblogi.blogspot.com/2026/09/toinen.html', '', 'blogi'],
+    ['https://blog.cloudflare.com/some-post/', '', 'blogi'],
+    ['https://example.com/blog/kirjoitus', '', 'blogi'],
+    ['https://example.com/blogi/kirjoitus', '', 'blogi'],
+    ['https://example.com/kirjoitus', 'sivusto: Tusinablogi\n', 'blogi'],
+    ['https://example.com/kirjoitus', 'tyyppi: blogi\n', 'blogi'],
+    ['https://example.com/kirjoitus', 'tyyppi: tieteellinen\n', 'tieteellinen'],
+    ['https://example.com/kirjoitus', 'type: article\n', '']
+  ];
+  const lajiVaarin = [];
+  for (const [u, lisa, odotus] of lajit) { const v = await lajiLeikkeesta(u, lisa); if (v !== odotus) lajiVaarin.push(u + ' ' + lisa.trim() + ' → ' + JSON.stringify(v)); }
+  tulos('leikkeen laji: blogi vain blogin merkeistä', !lajiVaarin.length, lajiVaarin.join(' | '));
+  const osoitteet = await p.evaluate(() => ['https://catalog.example.org/blogging-tips', 'https://example.com/weblog/2026/x', 'https://x.wordpress.com/', 'https://example.blog/x', 'ftp://blog.example/', 'ei osoite']
+    .map(u => window.__latomo.blogiOsoite(u) ? 1 : 0).join(''));
+  tulos('leikkeen laji: osoitteen blogimerkit', osoitteet === '011100', osoitteet);
+
   // 14. Valinnan leike: leikkeen # otsikko ja valinnan oma pääotsikko peräkkäin, ja
   // lainauksen sisällä kuvakkeiden ja linkkien taulukko (SEP:n Academic Tools).
   await tiedostona('valinta.md', '---\nlähde: https://plato.stanford.edu/entries/dewey/\nleikattu: 2026-10-29\n---\n\n# John Dewey\n\n# John Dewey\n\n' +

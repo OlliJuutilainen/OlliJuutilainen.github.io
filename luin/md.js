@@ -1607,10 +1607,12 @@
      päätös 22.10.2026: ei pakotettua "luettu HTML-versiona" -lisäystä). */
   var KENTAT = ['tyyppi', 'tekijä', 'julkaistu', 'otsikko', 'alaotsikko', 'suomentaja', 'teos', 'numero', 'toimittaja',
     'painos', 'sarja', 'laji', 'yhteisö', 'paikka', 'kustantaja', 'sivut', 'sivusto', 'doi', 'lähde', 'haettu'];
+  /* Etukentän tyyppi lajiksi. Vain selvät sanat (käyttäjän päätös: mieluummin määrittelemätön kuin väärä laji): muiden
+     työkalujen yleisnimet (type: article, website, news) eivät kerro, onko teksti tieteellinen tai blogi. */
   function tyyppiAvain(s) {
     s = String(s || '').trim().toLowerCase();
-    if (/^(tiet|art|sci|aka|acad|thes|opinn|tutk|paper)/.test(s)) return 'tieteellinen';
-    if (/^(blog|verkko|web|sivu|site|uuti|news|lehti)/.test(s)) return 'blogi';
+    if (/^(tiet|sci|aka|acad|thes|opinn|tutk|paper|scholar)/.test(s)) return 'tieteellinen';
+    if (/^((we)?blog|verkko|sivu)/.test(s)) return 'blogi';
     if (/^(kauno|fikt|fict|run|novel|lit|proosa|poe)/.test(s)) return 'kaunokirjallinen';
     return '';
   }

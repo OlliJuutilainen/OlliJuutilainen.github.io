@@ -777,6 +777,8 @@ Kaikki tiedot ovat vapaaehtoisia; otsikko riittää. Suositus on ainakin kirjoit
 - blogilla sivusto, alkuperäinen osoite ja hakupäivä,
 - kaunokirjallisella *Kokoelma* (novelli- tai runokokoelma, antologia tai lehti).
 
+Verkosta poimitun tekstin tyypiksi tulee *blogi tai verkkosivu* vain, kun sivussa on blogin tuntomerkkejä (esimerkiksi blogi osoitteessa tai sivuston nimessä, blogialusta tai blogikirjoituksen merkinnät). Muuten tyyppi jää määrittelemättä, ja sen voi valita itse latomossa tai pinon valikosta (*SISUSTUS*).
+
 *+ Lisää tieto* tarjoaa loput: esimerkiksi suomentajan, painoksen, sarjan, kustantajan, DOI:n, tekijänoikeudet, asiasanat ja ajoituksen. *Osana teosta tai lehteä* avaa toimittajat, vuosikerran ja numeron sekä sivut. Kenttä, jolla on arvo, näkyy aina, joten tyypin vaihto ei piilota tietoa. Julkaisuajan tarkkuus valitaan kentän vieressä.
 
 ### 10.5 Lähdeviite
