@@ -102,8 +102,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   aloittaa pätkien tallennuksen yksi kerrallaan selaimen levytallennukseen (Cache API `viideo-hylly-1`, avain
   `/viideo/hylly/<key>`), myös TV-sovelluksessa; uusi painallus keskeyttää. Teksti *Ladataan n/N*, *Tauko n/N*,
   *Tila loppui*, lopuksi *Kaikki laitteella*. Hyllyssä oleva pätkä soi laitteelta ilman latausta; erikseen ladattu pätkä
-  menee myös hyllyyn (`shelfWant`), ja katsottavaksi ladattava ohittaa kesken olevan taustalatauksen. Aikajanalla puuttuvat
-  kasetit ovat tyhjiä kuoria ilman keloja (`.nh`) ja latautuvan kuori katkoviivaa (`.ld`, ei vilkuntaa; aikajanalla ei harmaata). Ennen jokaista pätkää tarkistetaan tila
+  menee myös hyllyyn (`shelfWant`), ja katsottavaksi ladattava ohittaa kesken olevan taustalatauksen. Aikajanalla kasetit
+  näyttävät aina tavallisilta (käyttäjän päätös); laitteella oloa ei merkitä (`.nh`/`.ld`-luokat ilman tyyliä). Ennen jokaista pätkää tarkistetaan tila
   (`navigator.storage.estimate`); jos se ei riitä, hyllystä poistetaan muiden kansioiden ja vanhojen versioiden pätkät, ja
   jos ei vieläkään, *Tila loppui* ja pätkät ladataan kuten ilman hyllyä (muistiin). Epäonnistunut pätkä ohitetaan; kun
   muuta ei ole, tauko minuutiksi. Yli 3,5 tuntia vanha lista haetaan uudelleen ennen seuraavaa pätkää. Ilman `key`tä tai
