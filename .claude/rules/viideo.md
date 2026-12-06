@@ -141,15 +141,21 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   `.ic-m`), valittu negatiivina; ne toimivat molemmilla; valinta on
   localStoragessa `viideo-ohjaus`, kosketuslaitteella oletus on hiiri, TV:ssä aina kaukosäädin. Kaukosäädintilassa
   `html.kake body *` ei ota osoitinta vastaan (paitsi vaihtonappi); hiiritilassa näppäimet eivät tee mitään (paitsi
-  F-näppäimet ja kirjoituskenttä); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
+  F-näppäimet, kirjoituskenttä ja 1); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
 - **Hiiritila**: kasetin napsautus lataa ja toinen napsautus toistaa (kosketuksella ensimmäinen napautus siirtää
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
   tuplanapsautus on koko ruutu. Valintasarjaa ei näytetä.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
   aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Tab ja Shift+Tab vaihtavat osiota;
   nuolet ja Enter toimivat osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼
-  vuosiluvulle; ihmisissä ja paikoissa ▲▼). Nuolet kiertävät renkaan (käyttäjän malli, `secArrow`, `secGo`): aikajanan
-  ylimmästä ▲ ihmisiin, ihmisistä ▶ paikkoihin ja ◀ aikajanaan, paikoista ▶ aikajanaan ja ◀ ihmisiin. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
+  vuosiluvulle; ihmisissä ja paikoissa ▲▼). Osion reunasta nuoli vie viereiseen osioon (rengas, käyttäjän malli,
+  `RING`, `ringGo`): aikajana (ja kuvaruutu) ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲
+  ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼ aikajanaan, ▲ ejectiin; yläpalkista ▼ alla olevaan listaan.
+  Reuna tarkoittaa: aikajanalla ▲ pinon ylimmästä tai ▶ oikeanpuoleisimmasta (kuukausinäkymässä viimeisen vuoden
+  lopusta), listassa ▲ ensimmäisestä tai ▼ viimeisestä nimestä. Esc-tilan osiovalinta kulkee samaa rengasta.
+  Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
+  aloituksen koodi-ikkunasta ▲ neliöihin (◀▶, Enter, ▼ takaisin) ja missä tahansa kirjoituskentän ulkopuolella 1
+  (kaukosäädin) tai 2 (hiiri); 1 toimii myös hiiritilassa. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
   Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta, pätkän valinta) ja nousee sitten osion valintaan (lohkon reuna
   vaalea): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
   ole soittimessa), R ja F kelaus, K koko ruutu. Enter ja välilyönti käsitellään aina osion mukaan (ei valitun napin omaa

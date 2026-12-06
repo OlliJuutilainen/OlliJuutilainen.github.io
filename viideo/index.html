@@ -2018,12 +2018,16 @@
     renderTags();
     mark();
   }
+  // Palauttaa false listan päässä (rengas jatkaa).
   function tagStep(sec, d) {
-    var n = TAGS[sec].items.length;
-    if (!n) return;
-    S.tk[sec] = Math.max(0, Math.min(n - 1, S.tk[sec] + d));
+    var bs = $(TAGS[sec].list).querySelectorAll(".tag"), k = -1, i;
+    for (i = 0; i < bs.length; i++) if (+bs[i].dataset.k === S.tk[sec]) k = i;
+    if (k < 0) { if (!bs.length) return false; k = d > 0 ? -1 : bs.length; }
+    if (!bs[k + d]) return false;
+    S.tk[sec] = +bs[k + d].dataset.k;
     renderTags();
     tagInView(sec);
+    return true;
   }
   function tagInView(sec) {
     var b = $(TAGS[sec].list).querySelector(".tag.kk"), sc = b ? b.closest(".blk") : null;
@@ -2058,7 +2062,7 @@
 
   // ---- Osiot (työpöytä) -----------------------------------------------------------
   // Tab vaihtaa osiota (yläpalkki, aikajana, ihmiset, paikat; alapalkkiin ei pääse); nuolet ja Enter toimivat osion
-  // sisällä, ja nuolet kiertävät renkaan aikajana ▲ ihmiset ▶ paikat ▶ aikajana (ihmisistä ◀ aikajanaan).
+  // sisällä, ja osion reunasta nuoli vie viereiseen osioon (rengas, ks. RING).
   // Esc nousee ensin kuukausista vuosiin ja sitten osion valintaan: nuolet valitsevat osion, Enter menee sisään.
   // Hiiren liike osiossa valitsee sen (hiiritilassa). TV:ssä ei osioita (kaukosäätimen malli ks. tvKey).
 
@@ -2098,10 +2102,27 @@
     secIn();
   }
   // Osion valinta nuolilla (Esc-tila): lähin osio siihen suuntaan.
-  function secMove(dir) {
-    var list = SECS.filter(secShown).map(secEl), best = nearest(secEl(S.sec), list, dir);
-    if (best) secSet(SECS[SECS.map(secEl).indexOf(best)], true);
+  // Rengas (käyttäjän malli): aikajana (ja kuvaruutu) ▲▶ ihmiset, ihmiset ◀▼ aikajana, ihmiset ▶ paikat ◀ ihmiset,
+  // paikat ▶▼ aikajana, ihmiset ▲ ohjaustapa, paikat ▲ eject; yläpalkista ▼ alla olevaan listaan. Osion sisällä nuoli
+  // liikkuu ensin osion omissa kohteissa, ja vasta reunasta seuraavaan osioon.
+  var RING = {
+    aika: { u: "ihmiset", r: "ihmiset" },
+    ihmiset: { l: "aika", d: "aika", r: "paikat", u: "yla" },
+    paikat: { l: "ihmiset", r: "aika", d: "aika", u: "yla" },
+    yla: { d: "" }
+  };
+  function ringGo(dir, top) {
+    var from = S.sec, to = (RING[from] || {})[dir];
+    if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? "ihmiset" : "paikat";
+    if (!to || !secShown(to)) return false;
+    if (to === "yla") {
+      var yb = ylaBtns(), b = from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
+      S.yk = Math.max(0, yb.indexOf(b) >= 0 ? yb.indexOf(b) : (from === "paikat" ? yb.length - 1 : 0));
+    }
+    if (top) secSet(to, true); else secGo(to);
+    return true;
   }
+  function secMove(dir) { ringGo(dir, true); }
   // Osioon tultaessa kohdistin näkyviin.
   function secIn() {
     if (S.sec === "aika") { if (S.kk >= 0) setCursor(S.kk, true); else if (S.cur >= 0) setCursor(S.cur, true); }
@@ -2111,11 +2132,11 @@
     if (sec === "aika") moveCursor(dir);
     else if (sec === "yla") {
       if (dir === "l" || dir === "r") { S.yk = Math.max(0, Math.min(ylaBtns().length - 1, S.yk + (dir === "l" ? -1 : 1))); secPaint(); }
+      else ringGo(dir);
     } else if (TAGS[sec]) {
-      // Rengas (käyttäjän malli): aikajana ▲ ihmiset ▶ paikat ▶ aikajana; ihmisistä ◀ aikajanaan.
-      if (dir === "u" || dir === "d") tagStep(sec, dir === "u" ? -1 : 1);
-      else if (sec === "ihmiset") secGo(dir === "r" ? "paikat" : "aika");
-      else secGo(dir === "l" ? "ihmiset" : "aika");
+      // ▲▼ listassa; listan ylä- tai alapäästä ja sivuille rengas.
+      if ((dir === "u" || dir === "d") && tagStep(sec, dir === "u" ? -1 : 1)) return;
+      ringGo(dir);
     }
   }
   function secGo(sec) { secSet(sec, false); secIn(); }
@@ -2157,7 +2178,7 @@
     var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick"));
     if (!list.length) return;
     var from = S.away && list.indexOf(S.away) >= 0 ? S.away : strip.querySelector(".tape.kk");
-    if (!from) { if (dir === "u") { secGo("ihmiset"); return; } var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
+    if (!from) { if (dir === "u") { ringGo("u"); return; } var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
     // ▲▼ vain samassa sarakkeessa (kasettipino, vuosiluku), muuten ▲ jatkaisi kauas sivulle eikä pääsisi ihmisiin.
     var best = nearest(from, list, dir, dir === "u" || dir === "d" ? TW : null);
     if (best) {
@@ -2165,17 +2186,18 @@
       else away(best);
       return;
     }
-    if (S.zoom && (dir === "l" || dir === "r")) stepZoom(dir);
-    // Ylin kasetti: ▲ vie ihmisiin (rengas, ks. secArrow).
-    else if (dir === "u" && !TV) secGo("ihmiset");
+    if (S.zoom && (dir === "l" || dir === "r") && stepZoom(dir)) return;
+    // Pinon ylin kasetti ▲ tai oikean reunan ▶: ihmisiin (rengas).
+    if (!TV) ringGo(dir);
   }
   function stepZoom(dir) {
     var ys = years(), y = ys[ys.indexOf(S.zoom) + (dir === "r" ? 1 : -1)];
-    if (!y) return;
+    if (!y) return false;
     S.zoom = y;
     renderTimeline();
     var tapes = $("strip").querySelectorAll(".tape"), t = tapes[dir === "r" ? 0 : tapes.length - 1];
     if (t) setCursor(+t.dataset.i, true);
+    return true;
   }
 
   // ---- TV-tila: kaukosäädin ---------------------------------------------------
@@ -2300,10 +2322,28 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     if (TV) { if (tvKey(e)) e.preventDefault(); return; }
     var t = e.target, tag = t && t.tagName ? t.tagName : "";
+    // Koodi-ikkunasta ▲ ohjaustavan neliöihin (kaukosäädintilassa kaiken pitää onnistua näppäimistöllä).
+    if (S.mode === "kake" && !S.files.length && e.key === "ArrowUp" && !e.shiftKey && t && t.closest && t.closest("#form")) {
+      e.preventDefault();
+      alkuMode($("mK"));
+      return;
+    }
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    // 1 ja 2 vaihtavat ohjaustapaa (neliöiden numerot); 1 toimii myös hiiritilassa, jotta kaukosäätimeen pääsee
+    // takaisin ilman hiirtä.
+    if (e.key === "1" || e.key === "2") { e.preventDefault(); setMode(e.key === "1" ? "kake" : "hiiri", true); return; }
     // Hiiritilassa näppäimet eivät tee mitään (paitsi selaimen omat F-näppäimet ja kirjoituskenttä yllä).
     if (S.mode === "hiiri") { if (!/^F\d/.test(e.key)) e.preventDefault(); return; }
     if (!S.files.length) {
+      // Aloituksessa neliöt: ◀▶ neliöstä toiseen, Enter tai välilyönti valitsee, ▼ takaisin koodiin.
+      var mo = t && t.classList && t.classList.contains("mo") ? t : null;
+      if (mo) {
+        e.preventDefault();
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") alkuMode(e.key === "ArrowLeft" ? $("mK") : $("mH"));
+        else if (e.key === "ArrowDown" || e.key === "Escape") { mo.classList.remove("yk"); $("code").focus(); }
+        else if (e.key === "Enter" || e.key === " ") setMode(mo.dataset.m, true);
+        return;
+      }
       // Koodi-ikkuna: Enter avaa kansion, vaikka kenttä ei olisi valittuna.
       if (e.key === "Enter" && !$("form").hidden) { e.preventDefault(); $("form").requestSubmit ? $("form").requestSubmit() : $("form").querySelector("button").click(); }
       else if (e.key === "Tab" || e.key === " ") e.preventDefault();
@@ -2381,6 +2421,11 @@
     var on = !$("form").hidden && S.mode === "kake";
     $("enterHint").hidden = !on;
     if (on) setText($("enterHint"), TV ? "Paina OK" : "Paina ⏎ Enter");
+  }
+  function alkuMode(b) {
+    $("mK").classList.toggle("yk", b === $("mK"));
+    $("mH").classList.toggle("yk", b === $("mH"));
+    b.focus();
   }
   function setMode(m, save) {
     S.mode = TV ? "kake" : m;
