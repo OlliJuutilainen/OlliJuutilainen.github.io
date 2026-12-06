@@ -203,6 +203,12 @@
   .cue .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.4cqw; }
   .cue .n, .cue .m { color: #ababab; }
   .cue .pr { display: flex; flex-direction: column; gap: 1.6cqw; margin-top: 1.6cqw; }
+  /* Kohdistimen pätkä: kansikuva vasemmalle ylös, tekstit oikealle alas (käyttäjän päätös). */
+  .cue:not(.mini) { align-items: stretch; }
+  .cue:not(.mini) .th { align-self: flex-start; }
+  .cue:not(.mini) .tx { align-self: flex-end; align-items: flex-end; text-align: right; }
+  .cue:not(.mini) .pr { align-items: flex-end; }
+  .cue:not(.mini) .tx .px { justify-content: flex-end; }
   .cue.mini { inset: auto 0 0 0; padding: 2cqw 3cqw; gap: 3cqw; background: #000; }
   .cue.mini .th, .cue.mini .m, .cue.mini .k { display: none; }
   .cue.mini .tx { flex-direction: row; align-items: center; gap: 3cqw; }
