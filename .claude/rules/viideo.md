@@ -152,8 +152,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   vuosiluvulle; ihmisissä ja paikoissa ▲▼). Osion reunasta nuoli vie viereiseen osioon (rengas, käyttäjän malli,
   `RING`, `ringGo`): aikajana (ja kuvaruutu) ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲
   ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼ aikajanaan, ▲ ejectiin; yläpalkista ▼ alla olevaan listaan.
-  Jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`; käyttäjän päätös). Yläpalkin valittu nappi on
-  sininen valkoisella kuvalla (`.yk`). **Ei haamuvalintaa** (käyttäjän päätös): aikajanalta poistuttaessa kohdistin
+  Jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`; käyttäjän päätös). Yläpalkin kohdistin on
+  sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. **Ei haamuvalintaa** (käyttäjän päätös): aikajanalta poistuttaessa kohdistin
   poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka
   muistetaan näkymättä (`S.last`), ja palatessa kohdistin palaa siihen. Esc aikajanalla unohtaa senkin.
   Reuna tarkoittaa: aikajanalla ▲ pinon ylimmästä tai ▶ oikeanpuoleisimmasta (kuukausinäkymässä viimeisen vuoden
