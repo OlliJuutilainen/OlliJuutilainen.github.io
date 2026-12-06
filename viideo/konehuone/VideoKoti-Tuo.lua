@@ -1,9 +1,10 @@
 -- VideoKoti: Tuo levy Reaperiin (Reaper 7, ReaScript Lua)
 --
 -- Kysyy levyn työkansiosta katselu.mp4:n (valmistele.sh teki sen), lisää sen uudelle raidalle kohtaan 0 ja
--- ehdokkaat.txt:n kohdat harmaiksi markkereiksi, joiden nimi alkaa ?-merkillä. Vie-skripti ohittaa ?-markkerit:
--- b-palat ovat regioneita ja a-portaat markkereita ilman ?-merkkiä. Työkansio muistetaan projektissa.
--- Uudelleen ajettuna vanhat ?-markkerit korvataan, ja video lisätään vain, jos sitä ei vielä ole projektissa.
+-- ehdokkaat.txt:n kohdat harmaiksi markkereiksi, joiden nimi alkaa ?-merkillä. Vie laskee kaikki b:n (regionin)
+-- sisällä olevat markkerit a-portaiksi, ehdokkaat mukaan lukien, joten väärät ehdokkaat poistetaan käsin.
+-- Uudelleen ajettuna ehdokkaita ei lisätä, jos projektissa on jo ?-markkereita (poistetut eivät palaa), ja video
+-- lisätään vain, jos sitä ei vielä ole. Työkansio muistetaan projektissa.
 
 local FPS = 25
 local OTSIKKO = "VideoKoti: Tuo"
@@ -29,11 +30,12 @@ f:close()
 reaper.Undo_BeginBlock()
 reaper.PreventUIRefresh(1)
 
--- Vanhat ehdokasmarkkerit pois (lopusta alkuun, koska indeksit siirtyvät).
+-- Ehdokkaat vain kerran: käyttäjän karsintaa ei kumota.
+local vanhoja = 0
 local _, nm, nr = reaper.CountProjectMarkers(0)
-for i = nm + nr - 1, 0, -1 do
+for i = 0, nm + nr - 1 do
   local _, onRegion, _, _, nimi = reaper.EnumProjectMarkers3(0, i)
-  if not onRegion and nimi:sub(1, 1) == "?" then reaper.DeleteProjectMarkerByIndex(0, i) end
+  if not onRegion and nimi:sub(1, 1) == "?" then vanhoja = vanhoja + 1 end
 end
 
 -- Video vain kerran.
@@ -48,7 +50,7 @@ if not loytyi then
 end
 
 local harmaa = reaper.ColorToNative(120, 120, 120) | 0x1000000
-for _, e in ipairs(ehdokkaat) do
+for _, e in ipairs(vanhoja == 0 and ehdokkaat or {}) do
   local nimi = "? " .. e.laji .. (e.vahvuus ~= "" and (" " .. e.vahvuus) or "")
   reaper.AddProjectMarker2(0, false, e.ruutu / FPS, 0, nimi, -1, harmaa)
 end
@@ -59,7 +61,10 @@ reaper.PreventUIRefresh(-1)
 reaper.UpdateArrange()
 reaper.Undo_EndBlock("VideoKoti: Tuo levy", -1)
 
-local teksti = "Tuotu " .. #ehdokkaat .. " ehdokasta" .. (loytyi and " (video oli jo projektissa)." or " ja katselukopio.")
+local teksti = vanhoja > 0
+  and ("Projektissa on jo " .. vanhoja .. " ehdokasta; niitä ei lisätty uudelleen.")
+  or ("Tuotu " .. #ehdokkaat .. " ehdokasta.")
+teksti = teksti .. (loytyi and " Video oli jo projektissa." or " Katselukopio lisätty.")
 local fps = reaper.TimeMap_curFrameRate(0)
 if math.abs(fps - FPS) > 0.001 then
   teksti = teksti .. "\n\nProjektin kuvanopeus on " .. fps .. ". Vaihda se 25:een: File > Project settings > Video > "
