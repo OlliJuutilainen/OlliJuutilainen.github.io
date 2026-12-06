@@ -112,9 +112,10 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   Pätkät valitaan aikajanalta. Yksittäisen pätkän tallennukselle laitteen tiedostoihin ei vielä ole korvaajaa.
 - **Kuvaruutu**: aloituksen koodilomake, haku ja koodin virheet ovat sinisellä ruudulla (`.tk`: valkea kenttä, siniset
   merkit); kansion ollessa auki toistovirhe on mustalla. Kun kansio on auki eikä mitään ole valittu, ruudussa on
-  **virityskuva** (`#card`, `.vk`, `card()`; käyttäjän päätös), kunnes kohdistin siirretään pätkään. Esc aikajanalla
-  (TV:ssä takaisin) poistaa valinnan (`deselect`: pätkä pois soittimesta, kohdistin pois), jolloin virityskuva palaa ja
-  ihmiset ja paikat näyttävät taas kaikki nimet. Kun kohdistin on
+  **virityskuva** (`#card`, `.vk`, `card()`; käyttäjän päätös) **vain sivun ensimmäisellä kerralla** (`S.vk`), kunnes
+  ruutuun tulee jotain muuta (pätkä tai lumisade); sen jälkeen tyhjä ruutu (`S.tyhja`) on musta, eikä virityskuva palaa
+  (käyttäjän päätös). Esc aikajanalla (TV:ssä takaisin) poistaa valinnan (`deselect`: pätkä pois soittimesta, kohdistin
+  pois), jolloin ruutu tyhjenee ja ihmiset ja paikat näyttävät taas kaikki nimet. Kun kohdistin on
   pätkässä eikä mikään soi, ruutu näyttää sen: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
   irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehote *⏎ LATAA* (TV:ssä
   *OK LATAA*, hiiritilassa *▶ LATAA*; napsautus lataa). Soiton aikana toinen pätkä näkyy vain kapeana rivinä kuvaruudun
@@ -162,17 +163,17 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   tai lista), paikkojen ▶ kuvaruutuun, jos paikkoihin tultiin sieltä (`S.paikoille`), listan ▲ palaa
   siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`), ja ohjaustavan neliöstä ▼ palaa kuvaruutuun, jos
   sieltä tultiin (`S.ylaTulo`). **Kuvaruutu omana ikkunanaan** (käyttäjän päätös): valittuna sininen kehys, aktiivisena
-  valkoinen kehä sinisen sisällä. Kun ruudussa on virityskuva, aktiivisen kuvaruudun Enter tai play (välilyönti, P;
-  myös pelkästään valittuna, hiiritilassa napsautus) käynnistää ja pysäyttää **lumisateen** (`snow`, kohinasilmukka
-  kankaalla); ei koskaan itsestään. Lumisade loppuu, kun kuvaruutuun tulee jotain muuta. Kun ruudussa on pätkä, play on
+  valkoinen kehä sinisen sisällä. Kun ruutu on tyhjä (virityskuva tai musta), aktiivisen kuvaruudun Enter tai play (välilyönti, P;
+  myös pelkästään valittuna, hiiritilassa napsautus) käynnistää **lumisateen** (`snow`, kohinasilmukka kankaalla); ei
+  koskaan itsestään. Pause tai Esc pysäyttää sen mustaan (Esc myös kuvaruudun valintaan; käyttäjän päätös). Lumisade loppuu, kun kuvaruutuun tulee jotain muuta. Kun ruudussa on pätkä, play on
   tavallinen toisto. Aktiivisessa ikkunassa nuolet ja Enter toimivat
   osion sisällä (aikajanalla ◀▶ lähin kasetti siihen suuntaan, ei koskaan kasetista vuosilukuun; vuosiluvusta ◀▶ vuosilukuihin;
   ▲▼ vain samassa sarakkeessa, ja sarake kiertää: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan
   ja ▼ ylimpään kasettiin; käyttäjän päätös). Yläpalkin
   kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. Neliön napautus siirtää
   kohdistimen siihen neliöön (käyttäjän päätös), myös hiiritilasta kaukosäätimeen vaihdettaessa. **Ei haamuvalintaa**
-  (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai
-  soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
+  (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutu tyhjenee (tai näyttää
+  soittimessa olevan pätkän) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
   palaa siihen. Esc aikajanalla unohtaa senkin. Kun muistettua paikkaa ei ole, aikajanan aktivointi (Enter) valitsee
   kronologisesti ensimmäisen näkyvän pätkän (käyttäjän päätös); pelkkä valinta ei valitse pätkää.
   Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
@@ -223,7 +224,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   seuraava pätkä kuten kanavanumero). Selatessa ▶ tekee kohdistimen pätkälle saman kuin OK, samoin ▶‖, kun mikään ei soi
   (soivan ▶‖ pysäyttää); kokoruudussa ▶‖, ▶ ja ‖ ovat toisto ja tauko ja ■ pysäyttää ja palaa selaukseen (`tvMedia`).
 - **Takaisin on Esc ja peruu yhden askeleen**: latauksen, kokoruudusta selaukseen soivalle pätkälle, pätkän valinnan
-  (virityskuva palaa; ks. *Kuvaruutu*), kuukausista vuosiin, napin,
+  (ruutu tyhjenee; ks. *Kuvaruutu*), kuukausista vuosiin, napin,
   nimen tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (eject ei unohda koodia
   TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
   jotain; muuten sovellus menee taustalle. Älä nappaa Esciä ehdoitta, tai takaisin ei koskaan vie sovelluksesta pois.
