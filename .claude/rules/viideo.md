@@ -283,12 +283,14 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   pinnat (kohdistimen pätkä, lataus; ei video) ovat sinisiä (`.main.aika-on`), koska kuvaruutu näyttää aikajanan
   kohdistinta. Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
   kasetin kohdistin (käyttäjän päätös). Muita korostusvärejä ei ole; virheet ovat mustalla tai aloituksessa sinisellä.
-- **Virityskuva** (`canvas#card.vk`, `drawCard`; käyttäjän päätös, pikselityyli): 192 × 144 pikselin kuva, piirretään
-  kerran ja suurennetaan kovin pikselein (`image-rendering: pixelated`). Tummanharmaa ruudukko valkein viivoin ja
-  pikseliportainen iso ympyrä (saa olla ympyrä kokonsa takia; käyttäjän päätös), keskellä väripalkit, harmaaporras,
-  nimirivi jakolinjalla (vasemmalla harvennettu `VIDEO`, oikealla kalteva `KOTI`, sivun pikselikirjasimen merkit),
-  taajuusraidat ja okra, kiila sekä punainen ja sininen kahdeksan portaan liuku mustaan. Mallina käyttäjän oma
-  testikuva, mutta VideoKodin periaatteet (pikselit, kovat reunat, värilinjaus) ensin.
+- **Virityskuva** (`canvas#card.vk`, `drawCard`; käyttäjän päätös): käyttäjän oman mallitestikuvan sommittelu ja värit
+  **tarkasti**, vain pikseleinä, ei omia tulkintoja (yleisen PM5544-tyylin tulkinta hylätty). 192 × 144 peruspikseliä
+  kaksinkertaisella kankaalla (384 × 288), piirretään kerran ja suurennetaan kovin pikselein (`image-rendering:
+  pixelated`). Tummanharmaa `#3e3e3e` ruudukko valkein viivoin; iso valkoinen ympyrä puolikkain pikselein (käyttäjän
+  valinta: hieno); väripalkit harmaa–keltainen–syaani–vihreä–magenta–punainen–sininen–musta; harmaaporras; valkoinen
+  keskikaista ja musta nimikenttä jakolinjalla (vasemmalla tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun
+  pikselikirjasin, ei kursiivia); taajuusraidat ja okra; musta kiila; punainen ja violetti liuku mustaan portaina;
+  harmaa lohko.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
   (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
