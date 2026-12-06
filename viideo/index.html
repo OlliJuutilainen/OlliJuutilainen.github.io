@@ -657,7 +657,7 @@
   // osd = kuvaruudun peittävä tila (form, load, play) tai null; mode = ohjaustapa (kake tai hiiri), yk = yläpalkin
   // napin kohdistin. Mikään ei käynnisty itsestään (käyttäjän päätös): Enter lataa pätkän, toinen Enter soittaa.
   var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0,
-    full: false, away: null, back: "", sec: "", top: false, from: "", ylaTulo: "", last: -1, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
+    full: false, away: null, back: "", sec: "", top: false, from: "", ylaTulo: "", paikoille: "", last: -1, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
     osd: null, mode: "kake", played: false, tvTag: false };
   var wantPlay = false, lastPointer = "mouse", viaPointer = false;
 
@@ -1013,9 +1013,9 @@
     });
     S.fP = S.fL = "";
     S.tk = { ihmiset: 0, paikat: 0 };
-    // Kansion avautuessa mikään osio ei ole valittuna (käyttäjän päätös): ensimmäinen nuoli tai Tab valitsee.
-    S.sec = "";
-    S.top = false;
+    // Kansion avautuessa mikään ikkuna ei ole aktiivinen; kaukosäädintilassa kuvaruutu on valittuna (käyttäjän päätös).
+    S.sec = !TV && S.mode === "kake" ? "ruutu" : "";
+    S.top = !!S.sec;
     S.last = -1;
     var title = String(d.title || "").trim();
     document.title = title || "VideoKoti";
@@ -2228,20 +2228,22 @@
     if (to === "yla") secGo(to); else secSet(to, true);
   }
   // Osion valinta nuolilla (Esc-tila): lähin osio siihen suuntaan.
-  // Rengas (käyttäjän malli): aikajana ▲ kuvaruutu ▼ aikajana, aikajana ▶ ihmiset, kuvaruutu ▶ ihmiset ◀ kuvaruutu,
-  // ihmiset ▼ aikajana, ihmiset ▶ paikat ◀ ihmiset, paikat ▶▼ aikajana, kuvaruutu ja ihmiset ▲ ohjaustapa, paikat ▲
-  // eject; yläpalkista ▼ alla olevaan ikkunaan. Palataan sinne, mistä tultiin (aikajanan ▲ listaan, josta tultiin).
+  // Rengas (käyttäjän malli): kuvaruutu ▲ ohjaustapa, ▼ aikajana, ▶ ihmiset, ◀ paikat; aikajana ▲▶ ihmiset;
+  // ihmiset ◀ kuvaruutu, ▼ aikajana, ▶ paikat, ▲ ohjaustapa; paikat ◀ ihmiset, ▶▼ aikajana, ▲ eject; yläpalkista ▼ alla
+  // olevaan ikkunaan. Palataan sinne, mistä tultiin: aikajanan ▲ siihen ikkunaan, josta aikajanaan tultiin, ja paikkojen
+  // ▶ kuvaruutuun, jos sieltä tultiin.
   var RING = {
     "": { u: "ihmiset", r: "ihmiset", l: "aika", d: "aika" },
-    aika: { u: "ruutu", r: "ihmiset" },
-    ruutu: { d: "aika", r: "ihmiset", u: "yla" },
+    aika: { u: "ihmiset", r: "ihmiset" },
+    ruutu: { d: "aika", r: "ihmiset", l: "paikat", u: "yla" },
     ihmiset: { l: "ruutu", d: "aika", r: "paikat", u: "yla" },
     paikat: { l: "ihmiset", r: "aika", d: "aika", u: "yla" },
     yla: { d: "" }
   };
   function ringGo(dir, top) {
     var from = S.sec, to = (RING[from] || {})[dir];
-    if (from === "aika" && dir === "u" && TAGS[S.from]) to = S.from;
+    if (from === "aika" && dir === "u" && (TAGS[S.from] || S.from === "ruutu")) to = S.from;
+    if (from === "paikat" && dir === "r" && S.paikoille === "ruutu") to = "ruutu";
     if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? (S.ylaTulo === "ruutu" ? "ruutu" : "ihmiset") : "paikat";
     if (!to || !secShown(to)) return false;
     if (to === "yla") {
@@ -2252,6 +2254,7 @@
     }
     // Ikkunaan siirrytään vain valitsemaan (vaalea kehys); Enter aktivoi. Yläpalkin napeissa kohdistin näkyy heti
     // (napin valinta ei tee mitään ennen Enteriä).
+    if (to === "paikat") S.paikoille = from;
     if (to === "yla") secGo(to); else secSet(to, true);
     return true;
   }
