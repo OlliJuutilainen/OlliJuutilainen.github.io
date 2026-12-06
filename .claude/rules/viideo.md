@@ -309,7 +309,7 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   (`image-rendering: pixelated`). Mallin sommittelu kaksinkertaisena; viivat, raidat ja ympyrä yhden pikselin levyisiä.
   Tummanharmaa `#3e3e3e` ruudukko valkein viivoin; iso valkoinen ympyrä; väripalkit harmaa–keltainen–syaani–vihreä–
   magenta–punainen–sininen–musta; harmaaporras; valkoinen keskikaista ja musta nimikenttä jakolinjalla (vasemmalla
-  tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun pikselikirjasin Scale2x-pehmennettynä, ei kursiivia);
+  tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun pikselikirjasin terävin kulmin 2 × 2 -pikselein, ei pehmennystä eikä kursiivia);
   taajuusraidat ja okra; musta kiila; punainen ja violetti liuku mustaan kahtenatoista portaana; harmaa lohko.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
   (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Kuvaruudun lumisade on kuvaruudun sisältöä,
