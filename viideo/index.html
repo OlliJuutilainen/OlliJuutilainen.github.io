@@ -140,7 +140,8 @@
      itse mustalla. */
   .main.aika-on .screen, .main.aika-on .cue, .main.aika-on .load { background: var(--blue); }
   .main.aika-on .cue .n, .main.aika-on .cue .m, .main.aika-on .load .lmb { color: #fff; }
-  .sec-top .blk { border-color: var(--ink); }
+  /* Valittu (ei vielä aktivoitu) ikkuna: paksu sininen kehys; Enter täyttää sen siniseksi (käyttäjän päätös). */
+  .sec-top .blk { border-color: var(--blue); outline: 3px solid var(--blue); }
   .tbb { flex: none; display: inline-flex; align-items: center; padding: 4px; border: 0; border-radius: 0; background: none;
     color: inherit; text-decoration: none; cursor: pointer; }
   html.hiiri .tbb:hover, .tbb:focus-visible { outline: none; background: var(--os-ink); color: var(--os); }
