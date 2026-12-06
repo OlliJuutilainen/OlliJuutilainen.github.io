@@ -286,6 +286,9 @@
      Kuukausinäkymässä jää vain paluu vuosiin. Paikka säilyy tyhjänä, ettei kehikko muutu. */
   .info .tx { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .info.tyhja { visibility: hidden; }
+  /* Työpöydällä tietolaatikko ei vie tilaa (matala aikajana; käyttäjän päätös): kuukausinäkymästä palataan vuosiin
+     akselin alun vuosiluvusta tai Escillä. */
+  html:not(.tv) .info { display: none; }
   .info .l1 { display: flex; align-items: flex-start; gap: 12px; }
   .info .n, .info .m { color: #fff; }
   .info b { min-width: 0; }
@@ -296,10 +299,15 @@
     .info b { max-height: calc(var(--u) * 7); overflow: hidden; }
     .info .m { max-height: 14px; overflow: hidden; }
   }
-  .strip { --rows: 3; position: relative; display: flex; align-items: flex-end; overflow-x: auto; padding: 16px 0 2px; }
+  .strip { --rows: 3; position: relative; display: flex; align-items: flex-end; overflow-x: auto; padding: 4px 0 2px; }
   .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: stretch; }
-  .pile { align-self: center; display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: flex-start; gap: 4px;
+  /* Pino: enintään --rows riviä (käyttäjän päätös: kolme). Yhden yli: ylimmällä rivillä kaksi kasettia; useamman yli:
+     ylimmällä rivillä yksi kasetti ja +, ja ylimmän rivin kasetti vaihtuu ▲▼:lla (muut piilossa). */
+  .pile { align-self: center; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 4px;
     height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px); margin: 0 5px 8px; }
+  .prow { display: flex; align-items: center; gap: 4px; }
+  .prow.yli .tape:not(.nak) { display: none; }
+  .prow .plus { flex: none; color: var(--ink); }
   .axis { height: 2px; background: #fff; }
   .col.q { margin-left: 14px; }
   .tick { align-self: center; margin: 4px 0 0; padding: 4px; border: 0; border-radius: 0; background: none; color: #fff; }
@@ -332,6 +340,11 @@
   .tag { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: 0;
     background: none; color: inherit; text-align: left; cursor: pointer; }
   .tag:focus-visible { outline: none; }
+  /* Listan nimet harmaita kuten lukumäärät, kunnes lista on aktivoitu (sininen): silloin nimet valkoisia
+     (käyttäjän päätös). */
+  .tcol .tag { color: var(--muted); }
+  .tcol.sec-on .tag { color: #fff; }
+  .tcol.sec-on .tag.kk { color: #000; }
   .tag .t { flex: 1; min-width: 0; }
   .tag .c { flex: none; color: var(--muted); }
   .tag.on { background: #000; }
@@ -1106,6 +1119,13 @@
       t.tabIndex = on ? 0 : -1;
     });
     each("#strip button.tick", function (t) { t.classList.toggle("kk", t === S.away); });
+    each("#strip .prow.yli", function (row) {
+      var ts = Array.prototype.slice.call(row.querySelectorAll(".tape")), v = null;
+      ts.forEach(function (t) { if (+t.dataset.i === k) v = t; });
+      if (!v) ts.forEach(function (t) { if (!v && +t.dataset.i === S.cur) v = t; });
+      if (!v) v = row.querySelector(".tape.nak") || ts[0];
+      ts.forEach(function (t) { t.classList.toggle("nak", t === v); });
+    });
     renderTags();
     if (TV) {
       each("#tags .tag", function (t) { t.classList.toggle("kk", t === S.away); });
@@ -1854,14 +1874,25 @@
   function column(label, items, opts) {
     opts = opts || {};
     var col = el("div", "col" + (opts.gap ? " gap" : "") + (opts.q ? " q" : ""));
-    var pile = el("div", "pile");
-    var c = Math.ceil(items.length / ROWS), w = c ? c * TW + (c - 1) * TG : 0;
+    var pile = el("div", "pile"), n = items.length;
+    var w = !n ? 0 : n <= ROWS ? TW : 2 * TW + TG;
     pile.style.width = w + "px";
     col.style.minWidth = Math.max(w + 10, label.length * 12 + 12) + "px";
-    items.forEach(function (f) { pile.appendChild(tape(f)); });
+    for (var r = 0; r < Math.min(n, ROWS); r++) {
+      var row = el("div", "prow"), last = r === ROWS - 1;
+      if (!last || n === ROWS) row.appendChild(tape(items[r]));
+      else if (n === ROWS + 1) { row.appendChild(tape(items[r])); row.appendChild(tape(items[r + 1])); }
+      else {
+        row.classList.add("yli");
+        items.slice(r).forEach(function (f) { row.appendChild(tape(f)); });
+        row.appendChild(el("span", "plus", "+"));
+      }
+      pile.appendChild(row);
+    }
     col.appendChild(pile);
     col.appendChild(el("div", "axis"));
-    var tick = el(opts.year ? "button" : "span", "tick", label);
+    var tick = el(opts.year || opts.back ? "button" : "span", "tick", label);
+    if (opts.back) { tick.type = "button"; tick.dataset.back = "1"; tick.setAttribute("aria-label", "Takaisin vuosiin"); }
     if (opts.year) {
       tick.type = "button";
       tick.dataset.y = opts.year;
@@ -1891,6 +1922,8 @@
     $("info").classList.toggle("tyhja", !S.zoom);
     if (S.zoom) {
       var y = S.zoom, inYear = S.files.filter(function (f) { return f.y === y && fits(f); }).sort(byDate);
+      // Akselin alussa vuosi: Enter tai napsautus palaa vuosiin (työpöydällä ei otsikkoriviä).
+      if (!TV) strip.appendChild(column(String(y), [], { back: y }));
       for (var m = 1; m <= 12; m++) {
         strip.appendChild(column(ABBR[m - 1], inYear.filter(function (f) { return f.m === m; })));
       }
@@ -1938,7 +1971,8 @@
       return;
     }
     var y = e.target.closest ? e.target.closest("button.tick") : null;
-    if (y) openYear(+y.dataset.y);
+    if (y && y.dataset.back) closeYear();
+    else if (y) openYear(+y.dataset.y);
   });
   // Vuoden kuukausinäkymä; kaukosäätimellä kohdistin vuoden ensimmäiseen pätkään.
   function openYear(y) {
@@ -2191,7 +2225,7 @@
   function secGo(sec) { secSet(sec, false); secIn(); }
   function secEnter(sec) {
     if (sec === "aika") {
-      if (S.away && S.away.classList.contains("tick")) openYear(+S.away.dataset.y);
+      if (S.away && S.away.classList.contains("tick")) { if (S.away.dataset.back) closeYear(); else openYear(+S.away.dataset.y); }
       else if (S.kk >= 0) act(S.kk);
     } else if (sec === "yla") { var y = ylaBtns()[S.yk]; if (y) y.click(); }
     else if (TAGS[sec]) toggleTag(sec, S.tk[sec]);
@@ -2224,9 +2258,10 @@
   // Aikajanalla lähin kasetti tai vuosiluku siihen suuntaan; kuukausinäkymän reunasta ◀▶ jatkaa edelliseen tai
   // seuraavaan vuoteen.
   function moveCursor(dir) {
-    var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick"));
+    var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick")).filter(shown);
     if (!list.length) return;
     var from = S.away && list.indexOf(S.away) >= 0 ? S.away : strip.querySelector(".tape.kk");
+    if (from && yliStep(from, dir)) return;
     if (!from) { var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
     // ▲▼ vain samassa sarakkeessa (kasettipino, vuosiluku), muuten ▲ jatkaisi kauas sivulle eikä pääsisi ihmisiin.
     var best = nearest(from, list, dir, dir === "u" || dir === "d" ? TW : null);
@@ -2237,6 +2272,16 @@
     }
     // Reunalla ei tapahdu mitään (aktiivisesta ikkunasta poistutaan vain Escillä); kuukausinäkymässä ◀▶ jatkaa vuoteen.
     if (S.zoom && (dir === "l" || dir === "r")) stepZoom(dir);
+  }
+  function shown(e) { return e.getClientRects().length > 0; }
+  // Pinon ylimmän rivin piilotetut kasetit: ▲ seuraavaan, ▼ edelliseen (ensimmäisestä ▼ jatkaa alempaan riviin).
+  function yliStep(from, dir) {
+    var row = from.parentNode;
+    if (!row || !row.classList || !row.classList.contains("yli") || (dir !== "u" && dir !== "d")) return false;
+    var ts = Array.prototype.slice.call(row.querySelectorAll(".tape")), t = ts[ts.indexOf(from) + (dir === "u" ? 1 : -1)];
+    if (!t) return dir === "u";
+    setCursor(+t.dataset.i, true);
+    return true;
   }
   function stepZoom(dir) {
     var ys = years(), y = ys[ys.indexOf(S.zoom) + (dir === "r" ? 1 : -1)];
@@ -2258,7 +2303,9 @@
   // suuntaan).
   function tvMove(dir) {
     var a = document.activeElement, strip = $("strip");
-    var list = Array.prototype.slice.call(document.querySelectorAll("#strip .tape, #strip button.tick, #tags .tag"))
+    var cur0 = S.away ? null : strip.querySelector('.tape[data-i="' + S.kk + '"]');
+    if (cur0 && yliStep(cur0, dir)) return;
+    var list = Array.prototype.slice.call(document.querySelectorAll("#strip .tape, #strip button.tick, #tags .tag")).filter(shown)
       .concat([$("shelf"), $("eject")].filter(function (b) { return !b.hidden; }));
     // Pätkän tiedoissa tyhjä lista on kohde sellaisenaan (siitä pääsee kaikkiin nimiin).
     if (!S.tvTag) Object.keys(TAGS).forEach(function (sec) {
