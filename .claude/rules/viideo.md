@@ -86,6 +86,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   keskellä (kuvaruutu isompana, enintään 760 px, TV:ssä 640), ei aikajanaa eikä listoja. Sivu käynnistyy aina siihen:
   osoitteen tai viimeksi avatun kansion koodi (`viideo-koodi`) on valmiina kentässä, ja kansio aukeaa vasta OK:lla
   (TV:ssä valmiina olevalla koodilla kohdistin on OK-napissa, koska OK kentässä avaa näytön näppäimistön).
+  Kaukosäädintilassa ikkunassa on kehote *Paina ⏎ Enter* (TV:ssä *Paina OK*; käyttäjän päätös), ja Enter avaa kansion,
+  vaikka kenttä ei olisi valittuna.
 - **Mikään ei käynnisty itsestään** (käyttäjän päätös): sivun käynnistys ei avaa kansiota, kansion avaus ei valitse pätkää, kohdistimen siirto ei lataa,
   latauksen jälkeen ei soiteta, pätkän loputtua seuraava ei ala, eikä koko kansion taustalataus ala ilman painallusta.
   Jokainen askel on oma komentonsa.
@@ -132,8 +134,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   tietolaatikossa ja kuvaruudun yläpuolella. Viimeisin toimiva koodi on localStoragessa (`viideo-koodi`); tuntematon
   koodi poistaa sen, verkkovirhe ei. Eject (pelkkä ⏏, ei sanaa; käyttäjän päätös) unohtaa koodin.
 - **Ohjaustapa** (käyttäjän päätös): kaukosäädin (`kake`, oletus) tai hiiri, jotka sulkevat toisensa pois. Valinta on
-  kaksi neliötä yläpalkin keskellä (alle 880 px toisella rivillä): 1 nuolinäppäimet ja 2 hiiren osoitin (merkit `⌖` ja
-  `⌑` pikselikirjasimessa), valittu negatiivina; ne toimivat molemmilla; valinta on
+  kaksi 40 px:n neliötä yläpalkin keskellä (alle 880 px toisella rivillä): 1 neljä erillistä nuolinäppäintä ja 2 hiiren
+  osoitin, piirrettyinä 1 px:n pikseleinä kovilla varjoilla (`.ic-k`,
+  `.ic-m`), valittu negatiivina; ne toimivat molemmilla; valinta on
   localStoragessa `viideo-ohjaus`, kosketuslaitteella oletus on hiiri, TV:ssä aina kaukosäädin. Kaukosäädintilassa
   `html.kake body *` ei ota osoitinta vastaan (paitsi vaihtonappi); hiiritilassa näppäimet eivät tee mitään (paitsi
   F-näppäimet ja kirjoituskenttä); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
