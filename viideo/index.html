@@ -2158,7 +2158,6 @@
     if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? "ihmiset" : "paikat";
     if (!to || !secShown(to)) return false;
     if (to === "yla") {
-      S.ylaFrom = from;
       var yb = ylaBtns(), b = S.ylaNappi && yb.indexOf(S.ylaNappi) >= 0 ? S.ylaNappi :
         from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
       S.yk = Math.max(0, yb.indexOf(b) >= 0 ? yb.indexOf(b) : (from === "paikat" ? yb.length - 1 : 0));
@@ -2419,9 +2418,8 @@
       if (S.sec === "aika" && S.zoom) { closeYear(); return true; }
       if (S.away) { S.away = null; if (S.kk >= 0) setCursor(S.kk, true); else cursor(); return true; }
       if (S.sec === "aika" && deselect()) return true;
-      // Yläpalkista Esc palaa ikkunatasolle siihen ikkunaan, josta yläpalkkiin tultiin.
-      if (S.sec === "yla") { secSet(S.ylaFrom && secShown(S.ylaFrom) ? S.ylaFrom : "ihmiset", true); return true; }
-      if (!S.sec) return false;
+      // Yläpalkin napit ovat kukin oma laatikkonsa ilman aktiivitilaa (käyttäjän päätös): Esc ei tee niissä mitään.
+      if (S.sec === "yla" || !S.sec) return false;
       secSet(S.sec, true);
       return true;
     }
