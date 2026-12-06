@@ -83,9 +83,10 @@
   .mode { display: flex; gap: 6px; }
   .mode .mo { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
     border: 2px solid var(--os-ink); border-radius: 0; background: none; color: var(--os-ink); cursor: pointer; --fill: #fff; }
-  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { background: var(--os-ink); color: var(--os); --fill: var(--os-ink); }
+  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { background: var(--os-ink); color: var(--os); --fill: var(--os); }
   /* Neliöiden kuvat pikseleinä (1 px; kovat varjot kuten kasetissa): neljä erillistä nuolinäppäintä ja hiiren osoitin
-     (ääriviiva currentColor, täyttö --fill; valittuna negatiivi). */
+     (ääriviiva currentColor, täyttö --fill; valittuna negatiivi, jossa osoitin on umpinainen vaalea, ettei täyttö
+     sulaudu mustaan pohjaan). */
   .ic { position: relative; flex: none; display: block; }
   .ic::before { content: ""; position: absolute; left: -1px; top: -1px; width: 1px; height: 1px; }
   .ic-m { margin: 0 0 0 3px; }
@@ -2082,6 +2083,8 @@
     if (S.sec === sec && S.top === !!top) return;
     // Mistä aikajanaan tultiin: sen ▲ palaa samaan listaan (paikoista tultua paikkoihin; käyttäjän päätös).
     if (sec === "aika" && S.sec !== "aika") S.from = S.sec;
+    // Samoin listasta ▲ palaa siihen yläpalkin nappiin, josta listaan tultiin.
+    if (TAGS[sec] && S.sec !== sec) S.ylaNappi = S.sec === "yla" ? ylaBtns()[S.yk] || null : null;
     if (S.sec === "aika" && sec !== "aika") leaveAika();
     S.sec = sec;
     S.top = !!top;
@@ -2139,7 +2142,8 @@
     if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? "ihmiset" : "paikat";
     if (!to || !secShown(to)) return false;
     if (to === "yla") {
-      var yb = ylaBtns(), b = from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
+      var yb = ylaBtns(), b = S.ylaNappi && yb.indexOf(S.ylaNappi) >= 0 ? S.ylaNappi :
+        from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
       S.yk = Math.max(0, yb.indexOf(b) >= 0 ? yb.indexOf(b) : (from === "paikat" ? yb.length - 1 : 0));
     }
     if (top) secSet(to, true); else secGo(to);
