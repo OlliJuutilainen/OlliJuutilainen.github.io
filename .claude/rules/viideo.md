@@ -155,7 +155,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲ ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼
   aikajanaan, ▲ ejectiin. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana), Tab aikajanan; Tab ja
   Shift+Tab kiertävät ikkunoita. Yläpalkin napeissa kohdistin näkyy heti (napin painallus on Enter), ◀▶ napista
-  toiseen, ▲▼ ei mitään; Esc palaa ikkunatasolle siihen ikkunaan, josta yläpalkkiin tultiin. Palataan sinne, mistä
+  toiseen, ▼ alla olevaan ikkunaan (valituksi; yläpalkkia ei aktivoida), ▲ ei mitään; Esc palaa ikkunatasolle siihen ikkunaan, josta yläpalkkiin tultiin. Palataan sinne, mistä
   tultiin (käyttäjän päätös): jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`), ja listan ▲ palaa
   siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`). Aktiivisessa ikkunassa nuolet ja Enter toimivat
   osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼ vuosiluvulle). Yläpalkin
