@@ -252,3 +252,13 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
   *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).
+
+### Konehuone (`viideo/konehuone/`)
+
+Macilla ajettavat pilkontatyökalut DVD-lähteille: `valmistele.sh`, Reaperin `VideoKoti-Tuo.lua` ja `VideoKoti-Vie.lua`
+sekä `vie.sh`. Periaatteet ja tiedostomuodot ovat kansion `README.md`:ssä; lue se ennen muutoksia. Tärkeimmät:
+ruutunumerointi (`setpts=N/(25*TB)`, `asetpts=N/SR/TB`, `-reinit_filter 0`) on sama valmistelussa ja viennissä, eikä
+sitä saa muuttaa vain toiseen; leikkauslistan käyttäjän rivit säilyvät Vien uudelleenajossa; skriptien pitää toimia
+macOS:n bash 3.2:lla ja perl 5.30:llä. Kuvaan ja ääneen ei tehdä muita säätöjä kuin lomittelun purku ja neliöpikselit
+(käyttäjän päätös; korkeintaan koko aineiston perusnormalisointi myöhemmin). Leikkauslistat, nimet ja vientikansiot
+ovat käyttäjän koneella eivätkä tule repoon.
