@@ -2255,31 +2255,38 @@
     return best;
   }
 
-  // Aikajanalla lähin kasetti tai vuosiluku siihen suuntaan; kuukausinäkymän reunasta ◀▶ jatkaa edelliseen tai
-  // seuraavaan vuoteen.
+  // Aikajanalla (käyttäjän päätös) ◀▶ kulkee kasetista kasettiin ja vuosiluvusta vuosilukuun, ei koskaan kasetista
+  // vuosilukuun. ▲▼ vain samassa sarakkeessa: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan ja
+  // ▼ ylimpään kasettiin (sarake kiertää kuin lista). Kuukausinäkymän reunasta ◀▶ kasetilta jatkaa vuoteen.
   function moveCursor(dir) {
-    var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick")).filter(shown);
-    if (!list.length) return;
-    var from = S.away && list.indexOf(S.away) >= 0 ? S.away : strip.querySelector(".tape.kk");
-    if (from && yliStep(from, dir)) return;
+    var strip = $("strip"), q = function (sel, root) {
+      return Array.prototype.slice.call((root || strip).querySelectorAll(sel)).filter(shown);
+    };
+    var from = S.away && strip.contains(S.away) && shown(S.away) ? S.away : strip.querySelector(".tape.kk");
     if (!from) { var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
-    // ▲▼ vain samassa sarakkeessa (kasettipino, vuosiluku), muuten ▲ jatkaisi kauas sivulle eikä pääsisi ihmisiin.
-    var best = nearest(from, list, dir, dir === "u" || dir === "d" ? TW : null);
-    if (best) {
-      if (best.classList.contains("tape")) setCursor(+best.dataset.i, true);
-      else away(best);
+    var tick = from.classList.contains("tick"), col = from.closest(".col");
+    var go = function (e) { if (e.classList.contains("tape")) setCursor(+e.dataset.i, true); else away(e); };
+    if (dir === "l" || dir === "r") {
+      var side = nearest(from, q(tick ? "button.tick" : ".tape"), dir);
+      if (side) go(side);
+      else if (!tick && S.zoom) stepZoom(dir);
       return;
     }
-    // Reunalla ei tapahdu mitään (aktiivisesta ikkunasta poistutaan vain Escillä); kuukausinäkymässä ◀▶ jatkaa vuoteen.
-    if (S.zoom && (dir === "l" || dir === "r")) stepZoom(dir);
+    var pile = q(".tape", col).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    if (tick) { if (pile.length) go(dir === "u" ? pile[pile.length - 1] : pile[0]); return; }
+    if (yliStep(from, dir)) return;
+    var best = nearest(from, pile, dir), t = col.querySelector("button.tick");
+    if (best) go(best);
+    else if (t && shown(t)) go(t);
   }
   function shown(e) { return e.getClientRects().length > 0; }
-  // Pinon ylimmän rivin piilotetut kasetit: ▲ seuraavaan, ▼ edelliseen (ensimmäisestä ▼ jatkaa alempaan riviin).
+  // Pinon ylimmän rivin piilotetut kasetit: ▲ seuraavaan, ▼ edelliseen (ensimmäisestä ▼ jatkaa alempaan riviin,
+  // viimeisestä ▲ työpöydällä vuosilukuun, TV:ssä ei mitään).
   function yliStep(from, dir) {
     var row = from.parentNode;
     if (!row || !row.classList || !row.classList.contains("yli") || (dir !== "u" && dir !== "d")) return false;
     var ts = Array.prototype.slice.call(row.querySelectorAll(".tape")), t = ts[ts.indexOf(from) + (dir === "u" ? 1 : -1)];
-    if (!t) return dir === "u";
+    if (!t) return dir === "u" && TV;
     setCursor(+t.dataset.i, true);
     return true;
   }
