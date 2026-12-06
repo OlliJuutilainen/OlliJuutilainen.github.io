@@ -146,19 +146,25 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
   tuplanapsautus on koko ruutu. Valintasarjaa ei näytetä.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
-  aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
+  kuvaruutu, aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
   valittuna (käyttäjän päätös). **Ikkuna aktivoituu vain Enterillä** (käyttäjän päätös): nuolet ja Tab vain
   valitsevat ikkunan (6 px:n sininen kehys, `S.top`), Enter täyttää sen siniseksi valkoisella kehyksellä ja vie
   kohdistimen sisään. **Aktiivisesta ikkunasta poistutaan vain Escillä** (käyttäjän päätös): listoissa ▲▼ kiertää
   päästä toiseen eikä ◀▶ tee mitään; aikajanalla reunalla ei tapahdu mitään (kuukausinäkymässä ◀▶ jatkaa vuoteen).
-  Valittujen ikkunoiden välillä nuolet kiertävät renkaan (käyttäjän malli, `RING`, `ringGo`): aikajana (ja kuvaruutu)
-  ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲ ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼
+  Valittujen ikkunoiden välillä nuolet kiertävät renkaan (käyttäjän malli, `RING`, `ringGo`): aikajanasta ▲
+  kuvaruutuun ja ▶ ihmisiin; kuvaruudusta ▼ aikajanaan, ▶ ihmisiin, ▲ ohjaustavan neliöihin; ihmisistä ◀ kuvaruutuun,
+  ▼ aikajanaan, ▶ paikkoihin, ▲ ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼
   aikajanaan, ▲ ejectiin. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana), Tab aikajanan; Tab ja
   Shift+Tab kiertävät ikkunoita. Yläpalkin neljä nappia ovat kukin oma laatikkonsa renkaassa
   ilman aktiivitilaa (käyttäjän päätös): kohdistin (sininen kehys) näkyy heti, Enter painaa, ◀▶ viereiseen nappiin, ▼
   alla olevaan ikkunaan (valituksi), ▲ ja Esc eivät tee mitään. Palataan sinne, mistä
-  tultiin (käyttäjän päätös): jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`), ja listan ▲ palaa
-  siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`). Aktiivisessa ikkunassa nuolet ja Enter toimivat
+  tultiin (käyttäjän päätös): jos aikajanaan tultiin listasta, sen ▲ palaa siihen listaan (`S.from`), listan ▲ palaa
+  siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`), ja ohjaustavan neliöstä ▼ palaa kuvaruutuun, jos
+  sieltä tultiin (`S.ylaTulo`). **Kuvaruutu omana ikkunanaan** (käyttäjän päätös): valittuna sininen kehys, aktiivisena
+  valkoinen kehä sinisen sisällä. Kun ruudussa on virityskuva, aktiivisen kuvaruudun Enter tai play (välilyönti, P;
+  myös pelkästään valittuna, hiiritilassa napsautus) käynnistää ja pysäyttää **lumisateen** (`snow`, kohinasilmukka
+  kankaalla); ei koskaan itsestään. Lumisade loppuu, kun kuvaruutuun tulee jotain muuta. Kun ruudussa on pätkä, play on
+  tavallinen toisto. Aktiivisessa ikkunassa nuolet ja Enter toimivat
   osion sisällä (aikajanalla ◀▶ lähin kasetti siihen suuntaan, ei koskaan kasetista vuosilukuun; vuosiluvusta ◀▶ vuosilukuihin;
   ▲▼ vain samassa sarakkeessa, ja sarake kiertää: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan
   ja ▼ ylimpään kasettiin; käyttäjän päätös). Yläpalkin
@@ -302,7 +308,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   tiivis `VIDEO`, oikealla harvennettu `KOTI`, sivun pikselikirjasin Scale2x-pehmennettynä, ei kursiivia);
   taajuusraidat ja okra; musta kiila; punainen ja violetti liuku mustaan kahtenatoista portaana; harmaa lohko.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
-  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Kuvaruudun lumisade on kuvaruudun sisältöä,
+  ei käyttöliittymän animaatio, eikä alkaa itsestään. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
   *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).
