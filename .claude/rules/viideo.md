@@ -75,20 +75,26 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 - Yksi tiedosto, ei kirjastoja, `noindex`. Ei omaa koodilistaa. Pääkäyttö on isoilla näytöillä
   (käyttäjän linjaus); kapea näkymä toimii ylivuodotta 280 px:stä, mutta sitä ei hiota.
 - **Kehikko** (käyttäjän linjaus: kehikon rikkominen on iso virhe): sivu on ikkunan korkuinen, alapalkki on aina
-  alalaidassa eikä sinne vieritetä. Leveällä (≥ 880 px ja ≥ 520 px korkea) kaikki mahtuu ikkunaan: vasemmalla
-  kuvaruutu (pienenee korkeuden mukaan, `.sbox` + `cqh`) ja sen alla aikajana, oikealla ihmiset ja paikat koko korkeudelta.
-  Kapealla vain yläosa (`.wrap`) vierii. Lohkojen paikka ja koko eivät muutu tilasta toiseen (ei koodia, haku, valitsematta,
-  ladattu, soi, rajaus, kuukausinäkymä): lohkot näkyvät tyhjinä ennen latausta, aikajana on aina näkyvissä (ilman vuosia
-  kaikki ?-sarakkeessa, tyhjänä pelkkä akseli), kasettipinon korkeus on vakio (`ROWS`: 3, TV:ssä 2), tietolaatikko on
-  vakiokorkuinen, ja otsikkorivien ja soivan pätkän rivin paikka säilyy tyhjänäkin (`visibility`). Kun muutat näitä,
-  mittaa lohkojen paikat kaikissa tiloissa.
-- **Mikään ei käynnisty itsestään** (käyttäjän päätös): kansion avaus ei valitse pätkää, kohdistimen siirto ei lataa,
+  alalaidassa eikä sinne vieritetä. Leveällä (≥ 880 px ja ≥ 520 px korkea) kaikki mahtuu ikkunaan: ylhäällä kuvaruutu ja
+  sen vieressä ihmiset ja paikat, alla aikajana koko leveydeltä (käyttäjän päätös). Kuvaruudun leveys lasketaan
+  yläriville jäävästä korkeudesta (`.main` on kokosäiliö, `--ah` = aikajanan mitattu korkeus), ja listat täyttävät
+  loput, ettei väliin jää tyhjää. Kapealla vain yläosa (`.wrap`) vierii. Kun kansio on auki, lohkojen paikka ja koko
+  eivät muutu tilasta toiseen (valitsematta, ladataan, ladattu, soi, rajaus, kuukausinäkymä): kasettipinon korkeus on
+  vakio (`ROWS`: 3, TV:ssä 2), tietolaatikko on vakiokorkuinen ja soivan pätkän rivin paikka säilyy tyhjänäkin
+  (`visibility`). Poikkeus on aloitus (alla). Kun muutat näitä, mittaa lohkojen paikat kaikissa tiloissa.
+- **Aloitus** (`.main.alku`, käyttäjän päätös: ei tyhjiä ikkunoita): ilman kansiota näkyy vain sininen koodi-ikkuna
+  keskellä (kuvaruutu isompana, enintään 760 px, TV:ssä 640), ei aikajanaa eikä listoja. Sivu käynnistyy aina siihen:
+  osoitteen tai viimeksi avatun kansion koodi (`viideo-koodi`) on valmiina kentässä, ja kansio aukeaa vasta OK:lla
+  (TV:ssä valmiina olevalla koodilla kohdistin on OK-napissa, koska OK kentässä avaa näytön näppäimistön).
+- **Mikään ei käynnisty itsestään** (käyttäjän päätös): sivun käynnistys ei avaa kansiota, kansion avaus ei valitse pätkää, kohdistimen siirto ei lataa,
   latauksen jälkeen ei soiteta, pätkän loputtua seuraava ei ala, eikä koko kansion taustalataus ala ilman painallusta.
   Jokainen askel on oma komentonsa.
 - **Lataus ennen toistoa** (käyttäjän linjaus: kasetti syötetään soittimeen): pätkä ladataan `fetch`illä kokonaan
   muistiin (blob); muistissa on yksi pätkä kerrallaan (`loadClip`, `unload`). Lataus näkyy kuvaruudussa karkeana:
   iso kasetti, *LADATAAN*, 20 palikan jana, prosentit ja megatavut. Valmis pätkä jää kuvaruutuun tilaan *■ STOP*
-  (`S.played`), ja toisto on seuraava painallus samaan kohtaan (`act`: ensin lataa, sitten toista). Epäonnistunut lataus
+  (`S.played`), ja toisto on seuraava painallus samaan kohtaan (`act`: ensin lataa, sitten toista). Latauksen voi
+  perua (`cancelLoad`; käyttäjän päätös): hiiritilassa nappi *Peruuta*, kaukosäätimellä Esc (teksti *Esc peruuta*), TV:ssä
+  takaisin; kohdistin jää pätkään, ja hyllyn lataus samasta pätkästä keskeytyy, ellei koko kansion lataus ole käynnissä. Epäonnistunut lataus
   hakee listan uudelleen (enintään kerran minuutissa) ja aloittaa alusta; muuten *Verkkovirhe* ja *Uudelleen*.
 - **Hylly: koko kansio laitteelle** (käyttäjän päätös): otsikkorivin nappi *↓ Laitteelle n/N* (`#shelf`, `shelfToggle`)
   aloittaa pätkien tallennuksen yksi kerrallaan selaimen levytallennukseen (Cache API `viideo-hylly-1`, avain
@@ -102,30 +108,35 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   Cache API:a hyllyä ei ole.
 - **Tiedostoselainta ei ole** (käyttäjän päätös): ei pätkälistaa, ei rivikohtaisia eikä koko kansion latauslinkkejä.
   Pätkät valitaan aikajanalta. Yksittäisen pätkän tallennukselle laitteen tiedostoihin ei vielä ole korvaajaa.
-- **Kuvaruutu**: koodilomake ja lataus ovat sinisellä ruudulla (`.tk.blue`: valkea kenttä, siniset merkit). Kun kansio on
-  auki eikä mitään ole valittu, ruudussa on testikuva (`.tk.card`, kansion otsikko keskellä; `card()`). Kun kohdistin on
+- **Kuvaruutu**: koodilomake, haku ja virheet ovat sinisellä ruudulla (`.tk`: valkea kenttä, siniset merkit). Kun kansio on
+  auki eikä mitään ole valittu, ruutu on musta ja keskellä kansion otsikko (`.tk.card`, `card()`). Testikuvaa ei
+  toistaiseksi ole (käyttäjän päätös). Kun kohdistin on
   pätkässä eikä mikään soi, ruutu näyttää sen: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
   irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehote *⏎ LATAA* (TV:ssä
   *OK LATAA*, hiiritilassa *▶ LATAA*; napsautus lataa). Soiton aikana toinen pätkä näkyy vain kapeana rivinä kuvaruudun
   alalaidassa. Kuvaruudun alla ei ole merkkejä eikä säätimiä, eikä selaimen kuva kuvassa -nappia
   (`disablepictureinpicture`).
-- **Ihmiset ja paikat** ovat aina näkyvissä kapeina vierekkäisinä listoina (ei takavalikoita; käyttäjän linjaus), nimen
-  perässä pätkien määrä. Valinta rajaa: muut kasetit poistuvat aikajanalta (vuosiakseli pysyy); uusi valinta samaan
-  nimeen poistaa rajauksen. Tiedot tulevat tiedostonimestä (`meta`):
+- **Ihmiset ja paikat** ovat aina näkyvissä vierekkäisinä listoina ilman otsikoita (ei takavalikoita; käyttäjän
+  linjaus), nimen perässä pätkien määrä. Ne ovat sekä isäntiä että renkejä (käyttäjän malli, `tagMaster`, `tagClip`):
+  kun listoissa ollaan (osio, hiiren osoitin listaikkunassa, TV:ssä kohdistin), ne näyttävät kaikki nimet ja valinta
+  rajaa: muut kasetit poistuvat aikajanalta (vuosiakseli pysyy); uusi valinta samaan nimeen poistaa rajauksen. Muuten,
+  kun kohdistin on pätkässä, listat näyttävät vain sen pätkän ihmiset ja paikat. Napin `data-k` on aina koko listan
+  järjestysnumero. TV:ssä pätkän tiedoissa tyhjä lista on itse nuolten kohde, josta pääsee kaikkiin nimiin (`tvTags`). Tiedot tulevat tiedostonimestä (`meta`):
   `1992-11 - 1993-01 - Otsikko - Ihminen - Ihminen - @paikka - paikka` (osat erottaa ` - `; alussa yksi tai kaksi
   päiväystä, sitten otsikko, ihmiset ja @-osasta alkaen paikat). Ihmiset ja paikat luetaan vain, kun nimi alkaa
   päiväyksellä tai siinä on @-osa, ettei tavallinen otsikko pilkkoudu. Ohjelmassa ei syötetä eikä lisätä tietoja
   (käyttäjän linjaus: ei wizardia). Listoissa ei ole vierityspalkkia: lista vierii itse niin, että kohdistimen rivi pysyy
   näkyvissä (käyttäjän päätös).
-- `#koodi` avaa kansion, `#koodi/3` vie kohdistimen pätkään 3 lataamatta sitä (numerointi 1:stä koko kansion yli; sama
-  numero tietolaatikossa ja kuvaruudun yläpuolella). Osoite seuraa valittua pätkää (`replaceState`). Viimeisin toimiva
-  koodi on localStoragessa (`viideo-koodi`), joten pelkkä `viideo/` avaa sen; tuntematon koodi poistaa sen, verkkovirhe ei.
-  Eject (pelkkä ⏏, ei sanaa; käyttäjän päätös) unohtaa koodin.
-- **Ohjaustapa** (käyttäjän päätös): kaukosäädin (`kake`, oletus) tai hiiri, jotka sulkevat toisensa pois. Vaihtonappi
-  *Kaukosäädin | Hiiri* on yläpalkin keskellä (alle 880 px toisella rivillä) ja toimii molemmilla; valinta on
+- `#koodi` vie koodin koodi-ikkunaan (avautuu OK:lla). **Pätkän valinta ei jää muistiin** (käyttäjän päätös): osoitteessa
+  on vain koodi, ja vanha `#koodi/3` kelpaa pelkkänä koodina. Numerointi 1:stä koko kansion yli; sama numero
+  tietolaatikossa ja kuvaruudun yläpuolella. Viimeisin toimiva koodi on localStoragessa (`viideo-koodi`); tuntematon
+  koodi poistaa sen, verkkovirhe ei. Eject (pelkkä ⏏, ei sanaa; käyttäjän päätös) unohtaa koodin.
+- **Ohjaustapa** (käyttäjän päätös): kaukosäädin (`kake`, oletus) tai hiiri, jotka sulkevat toisensa pois. Valinta on
+  kaksi neliötä yläpalkin keskellä (alle 880 px toisella rivillä): 1 nuolinäppäimet ja 2 hiiren osoitin (merkit `⌖` ja
+  `⌑` pikselikirjasimessa), valittu negatiivina; ne toimivat molemmilla; valinta on
   localStoragessa `viideo-ohjaus`, kosketuslaitteella oletus on hiiri, TV:ssä aina kaukosäädin. Kaukosäädintilassa
   `html.kake body *` ei ota osoitinta vastaan (paitsi vaihtonappi); hiiritilassa näppäimet eivät tee mitään (paitsi
-  F-näppäimet ja kirjoituskenttä) eikä kohdistinta osioineen näytetä. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
+  F-näppäimet ja kirjoituskenttä); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
 - **Hiiritila**: kasetin napsautus lataa ja toinen napsautus toistaa (kosketuksella ensimmäinen napautus siirtää
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
   tuplanapsautus on koko ruutu. Alapalkin napit toimivat napsauttamalla; valintasarjaa ei näytetä.
@@ -133,8 +144,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   aikajana, ihmiset, paikat ja alapalkin napit. Tab ja Shift+Tab vaihtavat osiota; nuolet ja Enter toimivat osion
   sisällä (aikajanalla lähin kasetti siihen suuntaan ja ▼ vuosiluvulle, ihmisissä ja paikoissa ▲▼ ja ◀▶ toiseen listaan,
   napeissa ◀▶). Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
-  Esc peruu askeleen (kuukaudet, vuosiluvun tai napin valinta) ja nousee sitten osion valintaan (valitun osion selite
-  negatiivina): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
+  Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta) ja nousee sitten osion valintaan (lohkon reuna
+  vaalea): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
   ole soittimessa), R ja F kelaus, K koko ruutu. Enter ja välilyönti käsitellään aina osion mukaan (ei valitun napin omaa
   napsautusta).
 - **Toisto**: video soi `<video playsinline>`-elementissä ilman selaimen säätimiä. Kelausjanaa eikä laskuria ole.
@@ -149,14 +160,16 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   (`fsInfo`). ◀▶ kelaa, ▲▼ vaihtaa pätkää (lataa, ei toista), välilyönti ja P toisto ja tauko.
 - Kestot luetaan irrallisilla videoelementeillä enintään neljästä tiedostosta kerrallaan; ilman kestoa tieto jää pois.
 - **Kohdistin** (käyttäjän malli): yksi pätkä kerrallaan on kohdistimena, negatiivina (kasetti umpivalkoinen, kelat
-  onttoina). Yläpalkin napit ja vuosiluvut negatiivina tai ääriviivalla (`.kk`, `.yk`). Aikajanan yläpuolella oleva
+  onttoina). Yläpalkin napit ja vuosiluvut negatiivina tai ääriviivalla (`.kk`, `.yk`). **Valitun osion ikkuna on
+  sininen** (`.sec-on .blk { --win: var(--blue) }`; käyttäjän päätös), myös hiiritilassa ja TV:ssä (kohdistimen ikkuna). Aikajanan yläpuolella oleva
   tietolaatikko näyttää aina samassa paikassa kohdistimen pätkän (numero, otsikko, alikansio, kesto, tila *ladataan*,
   *soi*, *tauko* tai *ladattu · ⏎ toista*) tai sen, mitä Enter tekee yläpalkin napissa tai vuosiluvulla (`awayInfo`).
   Keltaista ei käytetä korostukseen.
 - Aikajana: päiväys pätkän nimestä, puuttuvat osat alikansion nimestä (`parseDate`, `when`). *Kesä* ei ole kuukausi;
   *joulu*, *juhannus* ja *vappu* ovat. Vuosinäkymässä tyhjät vähintään kolmen vuoden jaksot ovat `…`-sarake ja päiväämättömät
   `?`-sarake janan perässä; vuoden kuukausinäkymä avautuu vuosiluvusta vain, jos jollakin pätkällä on kuukausi. Ilman vuosia
-  aikajana näyttää kaikki ?-sarakkeessa. Aikajanan yläpuolella ei ole ohjetekstiä.
+  aikajana näyttää kaikki ?-sarakkeessa. Aikajanan yläpuolella ei ole otsikkoa eikä ohjetekstiä; kuukausinäkymän
+  napit (*◀ Vuodet ‹ vuosi ›*) ovat tietolaatikon oikeassa reunassa.
 
 ### TV-tila ja Android TV -sovellus
 
@@ -173,7 +186,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   `MediaFastForward`, `MediaRewind`, `MediaTrackNext`, `MediaTrackPrevious`; hyppynäppäimet kelauksena; `ChannelUp` on
   seuraava pätkä kuten kanavanumero). Selatessa ▶ tekee kohdistimen pätkälle saman kuin OK, samoin ▶‖, kun mikään ei soi
   (soivan ▶‖ pysäyttää); kokoruudussa ▶‖, ▶ ja ‖ ovat toisto ja tauko ja ■ pysäyttää ja palaa selaukseen (`tvMedia`).
-- **Takaisin on Esc ja peruu yhden askeleen**: kokoruudusta selaukseen soivalle pätkälle, kuukausista vuosiin, napin,
+- **Takaisin on Esc ja peruu yhden askeleen**: latauksen, kokoruudusta selaukseen soivalle pätkälle, kuukausista vuosiin, napin,
   nimen tai vuosivalinnasta kohdistimelle, koodilomakkeelta edelliseen koodiin samaan pätkään (eject ei unohda koodia
   TV-tilassa ennen kuin uusi aukeaa). Sopimus sovelluksen kanssa: sivu kutsuu `preventDefault`ia vain, kun se perui
   jotain; muuten sovellus menee taustalle. Älä nappaa Esciä ehdoitta, tai takaisin ei koskaan vie sovelluksesta pois.
@@ -225,9 +238,9 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   Napit ovat 18 px:n neliökehyksiä (`#888888`, logo `#9d9d9d`), ne toimivat napsauttamalla, ja Tabilla ne ovat oma
   osionsa. Ohjeen oikea reuna on 30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä.
   Alle 880 px leveydellä ohjainta ei ole.
-- **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Otsikko ja selitteet (soiva pätkä
-  kuvaruudun yläpuolella, *Aikajana*, *Ihmiset*, *Paikat*) ovat suoraan tällä pinnalla.
-- **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana sekä ihmiset ja paikat tummanharmaina (`#3e3e3e`) suorakulmioina, joita
+- **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Kansion nimi ja soiva pätkä kuvaruudun
+  yläpuolella ovat suoraan tällä pinnalla. Lohkoilla ei ole otsikoita (käyttäjän päätös: ne selittävät itsensä).
+- **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana sekä ihmiset ja paikat tummanharmaina (valittu sinisenä) (`#3e3e3e`) suorakulmioina, joita
   reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
   varjoja eikä jakoviivoja.
 - **3 tietolaatikko**: musta, ilman kehystä.
@@ -241,14 +254,11 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   (asetukset, varmistukset), ei perusnäkymään; siellä valinnan korostus on keltainen `#f2e205`. Ei oranssia.
 - **Kasetti** 36 × 22 px: ontto 3 px:n kehys, sisällä kaksi kahdeksankulmaista kahden pikselin paksuista kelalenkkiä,
   joiden alareunat yhdistää nauha (2 px:n pikselit, box-shadow-kuvio).
-- **Testikuva** (kansio auki, mitään ei valittu): CSS-ruudukko, väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`,
-  harmaaporras, `VIDEO | KOTI` pikselikirjasimella, alalaidassa pinkki `#bb3860` ja violetti `#6047ff`. Koodilomake
-  ja lataus ovat sinisellä ruudulla (sininen pohja, valkea kenttä, siniset merkit; käyttäjän päätös). **Virhe syrjäyttää
-  testikuvan kokonaan**: koko ruutu umpisininen valkoisin tekstein kuten nauhurin sininen ruutu (käyttäjän päätös: ei
-  sinistä testikuvan takana). Testikuva saa venyttää ruutua alaspäin, jos teksti ei muuten mahdu.
+- **Sininen ruutu** (koodi, haku, virheet): umpisininen `--blue` valkoisin tekstein kuten nauhurin sininen ruutu,
+  koodikenttä valkoinen ja koodi sinisin merkein (käyttäjän päätös). Testikuvasta on toistaiseksi luovuttu (käyttäjän
+  päätös); se on gitin historiassa.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
-  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). `linear-gradient` vain testikuvan kovareunaisiin
-  ruudukkoviivoihin. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
   *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).
