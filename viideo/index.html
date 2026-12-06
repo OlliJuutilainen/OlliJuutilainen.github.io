@@ -146,6 +146,8 @@
   /* Kuvaruutu omana ikkunanaan (käyttäjän päätös): valittuna sininen kehys, aktivoituna valkoinen kehä sinisen sisällä. */
   #screen.sec-top { outline: 6px solid var(--blue); }
   #screen.sec-on { outline: 3px solid #fff; box-shadow: 0 0 0 9px var(--blue); }
+  /* Toiston (video tai lumisade) aikana kehys vain tavallisen mustan reunuksen paksuinen (käyttäjän päätös). */
+  #screen.soi.sec-top, #screen.soi.sec-on { outline: 3px solid var(--blue); box-shadow: none; }
   .tbb { flex: none; display: inline-flex; align-items: center; padding: 4px; border: 0; border-radius: 0; background: none;
     color: inherit; text-decoration: none; cursor: pointer; }
   html.hiiri .tbb:hover, .tbb:focus-visible { outline: none; background: var(--os-ink); color: var(--os); }
@@ -885,6 +887,7 @@
     var cv = $("snow"), c = cv.getContext("2d");
     cv.hidden = !on;
     if (on) { S.vk = false; $("card").hidden = true; }
+    soi();
     clearInterval(SNOW.timer);
     ruutuVcr();
     if (!on) return;
@@ -921,6 +924,7 @@
     } else if (S.mode === "kake" && S.sec === "ruutu" && !S.top) vcr("stop");
     else vcr(null);
   }
+  function soi() { $("screen").classList.toggle("soi", SNOW.on || !video.paused && !video.hidden); }
   // Kuvaruudun play: tyhjässä ruudussa lumisade päälle tai pois, muuten tavallinen toisto.
   function ruutuPlay() {
     if (SNOW.on || S.tyhja) { snow(!SNOW.on); return; }
@@ -1658,6 +1662,7 @@
   // ei ole ladattu), kuvaruutu näyttää sen pätkän: pieni kansikuva, otsikko ja kehote; soiton aikana vain kapea rivi
   // alalaidassa, ettei soiva kuva peity.
   function scr() {
+    soi();
     if (S.osd) return;
     var k = S.kk >= 0 ? S.kk : S.cur, f = S.files[k];
     var loading = L.busy && L.i === S.cur, shown = L.done && L.i === S.cur, playing = shown && !video.paused;
@@ -1845,12 +1850,14 @@
   video.addEventListener("play", function () {
     wantPlay = true;
     S.played = true;
+    soi();
     vcr("play", isFull() ? 2000 : 0);
     info();
     scr();
   });
   video.addEventListener("pause", function () {
     wantPlay = false;
+    soi();
     info();
     scr();
     if (video.paused && !video.ended && !S.osd && L.done && !W.dir && S.played) vcr("pause", isFull() ? 2000 : 0);
@@ -2298,6 +2305,8 @@
   function secMove(dir) { ringGo(dir, true); }
   // Osioon tultaessa kohdistin näkyviin.
   function secIn() {
+    // Kuvaruudun aktivointi pimentää virityskuvan (käyttäjän malli: virityskuva → Enter musta → Enter lumisade).
+    if (S.sec === "ruutu" && S.vk && S.tyhja) { S.vk = false; $("card").hidden = true; }
     if (S.sec === "aika") {
       if (S.kk >= 0) setCursor(S.kk, true);
       else if (S.cur >= 0) setCursor(S.cur, true);

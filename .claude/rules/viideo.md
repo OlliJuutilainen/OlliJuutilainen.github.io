@@ -163,7 +163,8 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   tai lista), paikkojen ▶ kuvaruutuun, jos paikkoihin tultiin sieltä (`S.paikoille`), listan ▲ palaa
   siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`), ja ohjaustavan neliöstä ▼ palaa kuvaruutuun, jos
   sieltä tultiin (`S.ylaTulo`). **Kuvaruutu omana ikkunanaan** (käyttäjän päätös): valittuna sininen kehys, aktiivisena
-  valkoinen kehä sinisen sisällä. Kun ruutu on tyhjä (virityskuva tai musta), aktiivisen kuvaruudun Enter tai play (välilyönti, P;
+  valkoinen kehä sinisen sisällä; toiston (video tai lumisade) aikana kehys on vain mustan reunuksen paksuinen sininen
+  (`.soi`). Aktivointi pimentää virityskuvan (käyttäjän malli: virityskuva, Enter musta, Enter lumisade). Kun ruutu on tyhjä (virityskuva tai musta), aktiivisen kuvaruudun Enter tai play (välilyönti, P;
   myös pelkästään valittuna, hiiritilassa napsautus) käynnistää **lumisateen** (`snow`, kohinasilmukka kankaalla); ei
   koskaan itsestään. Pause tai Esc pysäyttää sen mustaan (Esc myös kuvaruudun valintaan; käyttäjän päätös). Lumisade loppuu, kun kuvaruutuun tulee jotain muuta. Kun ruudussa on pätkä, play on
   tavallinen toisto. Aktiivisessa ikkunassa nuolet ja Enter toimivat
