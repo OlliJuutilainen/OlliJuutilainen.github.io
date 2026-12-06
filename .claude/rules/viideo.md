@@ -144,11 +144,12 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   F-näppäimet ja kirjoituskenttä); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
 - **Hiiritila**: kasetin napsautus lataa ja toinen napsautus toistaa (kosketuksella ensimmäinen napautus siirtää
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
-  tuplanapsautus on koko ruutu. Alapalkin napit toimivat napsauttamalla; valintasarjaa ei näytetä.
+  tuplanapsautus on koko ruutu. Valintasarjaa ei näytetä.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
-  aikajana, ihmiset, paikat ja alapalkin napit. Tab ja Shift+Tab vaihtavat osiota; nuolet ja Enter toimivat osion
-  sisällä (aikajanalla lähin kasetti siihen suuntaan ja ▼ vuosiluvulle, ihmisissä ja paikoissa ▲▼ ja ◀▶ toiseen listaan,
-  napeissa ◀▶). Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
+  aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Tab ja Shift+Tab vaihtavat osiota;
+  nuolet ja Enter toimivat osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼
+  vuosiluvulle; ihmisissä ja paikoissa ▲▼). Nuolet kiertävät renkaan (käyttäjän malli, `secArrow`, `secGo`): aikajanan
+  ylimmästä ▲ ihmisiin, ihmisistä ▶ paikkoihin ja ◀ aikajanaan, paikoista ▶ aikajanaan ja ◀ ihmisiin. Enter kohdistimen pätkässä lataa, toinen Enter toistaa; vuosiluvulla avaa kuukaudet; nimessä valitsee.
   Esc peruu askeleen (lataus, kuukaudet, vuosiluvun tai napin valinta, pätkän valinta) ja nousee sitten osion valintaan (lohkon reuna
   vaalea): nuolet valitsevat osion, Enter menee sisään. P ja välilyönti toisto ja tauko (lataa ensin, jos pätkä ei
   ole soittimessa), R ja F kelaus, K koko ruutu. Enter ja välilyönti käsitellään aina osion mukaan (ei valitun napin omaa
@@ -241,8 +242,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   yhtenä ohuesti kehystettynä ryhmänä ilman selitteitä (nuolet+Enter+Esc on yksi kokonaisuus; hiiritilassa piilossa),
   sitten napit P, R, F ja K tässä järjestyksessä (toisto ennen kelausta): kehyksessä painettava näppäin, yläpuolella
   pienenä painatuksena merkitys ▶‖, «, » ja koko ruutu (neliön kulmat CSS:llä) (käyttäjän päätös).
-  Napit ovat 18 px:n neliökehyksiä (`#888888`, logo `#9d9d9d`), ne toimivat napsauttamalla, ja Tabilla ne ovat oma
-  osionsa. Ohjeen oikea reuna on 30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä.
+  Napit ovat 18 px:n neliökehyksiä (`#888888`, logo `#9d9d9d`) ja **pelkkiä painatuksia** (käyttäjän päätös: alapalkkiin
+  ei pääse kirveelläkään): `span`eja, ei fokusta, `pointer-events: none` ja `user-select: none` koko palkille. Ohjeen oikea reuna on 30 px oikealla sivun sisällön oikean reunan ja palkin oikean reunan puolivälistä.
   Alle 880 px leveydellä ohjainta ei ole.
 - **1 käyttöjärjestelmä**: kohtalaisen vaalea harmaa `#b3b3b3`, tumma teksti. Kansion nimi ja soiva pätkä kuvaruudun
   yläpuolella ovat suoraan tällä pinnalla. Lohkoilla ei ole otsikoita (käyttäjän päätös: ne selittävät itsensä).
@@ -264,12 +265,14 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
   pinnat (kohdistimen pätkä, lataus; ei video) ovat sinisiä (`.main.aika-on`), koska kuvaruutu näyttää aikajanan
   kohdistinta. Korostukset (kohdistimen kasetti, vuosiluku, nimi) ovat vitivalkoisia `#fff`, myös laitteelta puuttuvan
   kasetin kohdistin (käyttäjän päätös). Muita korostusvärejä ei ole; virheet ovat mustalla tai aloituksessa sinisellä.
-- **Virityskuva** (`.vk`): harmaa ruudukko, väripalkit `#c6c6c8 #bec137 #28b7b7 #1fb122 #a917aa #a71110 #08069b #000`,
-  harmaaporras, musta kenttä, jonka keskellä koko korkeuden jakolinja: vasemmalla `VIDEO`, oikealla `KOTI`
-  (pikselikirjasin), sen alla taajuuspalkit ja alaraita (pinkki, valkoinen, violetti, musta). Kovareunaisia värialueita;
-  `linear-gradient` vain ruudukkoon ja taajuuspalkkeihin.
+- **Virityskuva** (`canvas#card.vk`, `drawCard`; käyttäjän päätös, pikselityyli): 192 × 144 pikselin kuva, piirretään
+  kerran ja suurennetaan kovin pikselein (`image-rendering: pixelated`). Tummanharmaa ruudukko valkein viivoin ja
+  pikseliportainen iso ympyrä (saa olla ympyrä kokonsa takia; käyttäjän päätös), keskellä väripalkit, harmaaporras,
+  nimirivi jakolinjalla (vasemmalla harvennettu `VIDEO`, oikealla kalteva `KOTI`, sivun pikselikirjasimen merkit),
+  taajuusraidat ja okra, kiila sekä punainen ja sininen kahdeksan portaan liuku mustaan. Mallina käyttäjän oma
+  testikuva, mutta VideoKodin periaatteet (pikselit, kovat reunat, värilinjaus) ensin.
 - **Vain CSS ja järjestelmäfontit; ei kuvia (ei SVG:täkään), fonttitiedostoja, animaatioita eikä häivytyksiä**
-  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta); liukuvärit vain virityskuvan kovareunaisina viivoina. Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
+  (käyttäjän päätös: kokemusta kohotetaan, ei monimutkaisteta). Ei valmistajien eikä televisiokanavien nimiä eikä logoja.
 - Testivideot ovat neutraaleja (harmaa ruutu ja teksti): kirjava testisignaali sekoittuu kuvissa sivun ilmeeseen.
 - Alatunniste `TUSINASOFT` (ilman ©:tä ja vuosilukua) on laitteistokerroksen painatus, ei juuren CLAUDE.md:n
   *Alatunniste*-osion keskitetty rivi (käyttäjän päätökset).
