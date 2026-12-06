@@ -23,7 +23,7 @@
      1 käyttöjärjestelmä: kohtalaisen vaalea harmaa tausta; otsikot, selitteet ja säätimet suoraan sen päällä.
      2 lohkot: kuvaruutu mustana, aikajana sekä ihmiset ja paikat tummanharmaina suorakulmioina, joita reunustaa musta
        viiva (harmaa harmaalla); valittu lohko sininen. Ei otsikoita, otsikkopalkkeja eikä ikkunan tuntua.
-     3 tietolaatikko: musta. Virheet sähkönsinisellä; siellä valinta keltaisella.
+     3 tietolaatikko: musta. Sininen vain valitulle ikkunalle (myös aloituksen koodi-ikkuna); ei muita korostusvärejä.
      Kerroksissa 1–3 kaikki teksti ja symbolit samalla 5 × 7 -pikselikirjasimella (isot kirjaimet), ilman reunuksia
      ja varjoja. Karua tekniikkaa:
      ei varjoja, kohokuvioita, pyöreitä muotoja, häivytyksiä, palkkeja, jakoviivoja eikä koristeita. Kohdistin
@@ -40,7 +40,6 @@
     --ink: #f4f4f4;
     --muted: #ababab;
     --sep: #2b2b2b;
-    --hi: #f2e205;
     --blue: #1f3cff;
     --hw: #1e1e20;
     --hw-ink: #e2e2e2;
@@ -131,7 +130,13 @@
   .lbl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; min-height: 26px; margin: 0 0 6px; }
   /* Osio (Tab, Esc; hiiritilassa osoitin): valitun osion ikkuna sininen (käyttäjän päätös); osion valinnassa (Esc)
      lisäksi lohkon reuna vaalea. */
-  .sec-on .blk { --win: var(--blue); }
+  .sec-on .blk { --win: var(--blue); --ink: #fff; }
+  /* Korostukset vitivalkoisia (käyttäjän päätös): myös laitteelta puuttuvan kasetin kohdistin. */
+  .strip .tape.kk { color: #fff; }
+  /* Aikajanan ollessa valittuna kuvaruutu kuuluu siihen: sen pinnat (kohdistimen pätkä, lataus) ovat sinisiä; video
+     itse mustalla. */
+  .main.aika-on .screen, .main.aika-on .cue, .main.aika-on .load { background: var(--blue); }
+  .main.aika-on .cue .n, .main.aika-on .cue .m, .main.aika-on .load .lmb { color: #fff; }
   .sec-top .blk { border-color: var(--ink); }
   .tbb { flex: none; display: inline-flex; align-items: center; padding: 4px; border: 0; border-radius: 0; background: none;
     color: inherit; text-decoration: none; cursor: pointer; }
@@ -228,24 +233,55 @@
   #tv:-webkit-full-screen .sbox { flex: 1; min-height: 0; display: flex; container-type: normal; }
   #tv:-webkit-full-screen .screen { flex: 1; width: auto; aspect-ratio: auto; }
 
-  /* Kuvaruudun peittävä näyttö: koodi, haku ja virheet nauhurin sinisellä ruudulla (valkoinen kenttä, koodi sinisin
-     merkein); kansio auki eikä mitään valittu: musta ruutu, keskellä kansion nimi. */
+  /* Kuvaruudun peittävä näyttö. Sininen on vain valitun ikkunan väri (käyttäjän päätös): aloituksen koodi-ikkuna on
+     ainoa ja siten valittu ikkuna, joten se on sininen (koodi, haku ja koodin virheet; valkoinen kenttä, koodi sinisin
+     merkein). Kansion ollessa auki kuvaruutu ei ole valittava ikkuna: toistovirhe on musta. */
   .tk { position: absolute; inset: 0; display: flex; padding: 5.8cqw 8cqw; overflow: hidden; --bw: max(2px, 0.5cqw);
-    background: var(--blue); color: #fff; font-size: clamp(12px, 3.4cqw, 19px); }
+    background: #000; color: #fff; font-size: clamp(12px, 3.4cqw, 19px); }
+  .main.alku .tk { background: var(--blue); }
   .tk-in { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .tk-msg { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 0.6em 0.9em; }
-  .tk.blue .field { background: #fff; border-color: #fff; }
-  .tk.blue .field:focus-within { border-color: #fff; }
-  .tk.blue .mirror { color: var(--blue); }
-  .tk.card { background: #000; }
-  .tk.card .tk-msg { align-items: center; text-align: center; }
+  .tk .field { background: #fff; }
+  .tk .mirror { color: var(--blue); }
+  /* Virityskuva (kansio auki, mitään ei ole valittu; käyttäjän päätös): harmaa ruudukko, keskellä väripalkit,
+     harmaaporras, musta kenttä, jossa jakolinjan vasemmalla VIDEO ja oikealla KOTI, taajuuspalkit ja alaraita.
+     Kaikki kovareunaisia värialueita (linear-gradient vain ruudukkoon ja taajuuspalkkeihin). */
+  .vk { position: absolute; inset: 0; display: flex; padding: 5.77cqw 11.76cqw; overflow: hidden; --g: max(1px, 0.4cqw);
+    --bw: max(2px, 0.6cqw); background-color: #3e3e3e;
+    background-image: linear-gradient(90deg, #d6d6d6 var(--g), transparent var(--g)), linear-gradient(#d6d6d6 var(--g), transparent var(--g));
+    background-size: calc(100% / 17) calc(100% / 13); background-position: calc(100% / 17 / 2) calc(100% / 13 / 2); }
+  .vk-in { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #000; }
+  .vk .bars { flex: 0 0 22%; display: flex; }
+  .vk .bars i { flex: 1; }
+  .vk .bars i:nth-child(1) { background: #c6c6c8; } .vk .bars i:nth-child(2) { background: #bec137; }
+  .vk .bars i:nth-child(3) { background: #28b7b7; } .vk .bars i:nth-child(4) { background: #1fb122; }
+  .vk .bars i:nth-child(5) { background: #a917aa; } .vk .bars i:nth-child(6) { background: #a71110; }
+  .vk .bars i:nth-child(7) { background: #08069b; } .vk .bars i:nth-child(8) { background: #000; }
+  .vk-steps, .vk-burst, .vk-low { display: flex; }
+  .vk-steps { flex: 0 0 8%; }
+  .vk-steps i, .vk-burst i, .vk-low i { flex: 1; }
+  /* Jakolinja kentän keskellä koko korkeudelta: VIDEO vasemmalla, KOTI oikealla. */
+  .vk-name { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: #f7f7f7;
+    --u: 2px; border-top: var(--bw) solid #f7f7f7; border-bottom: var(--bw) solid #f7f7f7; }
+  .vk-name > span { display: flex; align-self: stretch; align-items: center; justify-content: flex-end; padding: 0 1.4em 0 0.4em; }
+  .vk-name > span + span { justify-content: flex-start; padding: 0 0.4em 0 1.4em; border-left: var(--bw) solid #f7f7f7; }
+  .vk-burst { flex: 0 0 11%; }
+  .vk-burst i:nth-child(1) { background: repeating-linear-gradient(90deg, #f7f7f7 0 1.6cqw, #000 1.6cqw 3.2cqw); }
+  .vk-burst i:nth-child(2) { background: repeating-linear-gradient(90deg, #f7f7f7 0 1.1cqw, #000 1.1cqw 2.2cqw); }
+  .vk-burst i:nth-child(3) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.8cqw, #000 0.8cqw 1.6cqw); }
+  .vk-burst i:nth-child(4) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.55cqw, #000 0.55cqw 1.1cqw); }
+  .vk-burst i:nth-child(5) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.4cqw, #000 0.4cqw 0.8cqw); }
+  .vk-low { flex: 0 0 7%; }
+  @container (min-width: 300px) { .vk-name { --u: 3px; } }
+  @container (min-width: 400px) { .vk-name { --u: 4px; } }
+  @container (min-width: 560px) { .vk-name { --u: 5px; } }
+  @container (min-width: 720px) { .vk-name { --u: 6px; } }
   .tk p { margin: 0; }
   .tk form { display: flex; flex-direction: column; gap: 0.6em; }
   .tk label { display: block; }
   .tk .row { display: flex; gap: 0.6em; flex-wrap: wrap; }
   /* Koodikenttä: selaimen kirjoitus on näkymätön; sama teksti näkyy pikselikirjasimella, lopussa umpinainen kohdistin. */
   .tk .field { position: relative; flex: 1 1 10em; min-width: 0; max-width: 17em; border: var(--bw) solid #fff; }
-  .tk .field:focus-within { border-color: var(--hi); }
   .tk input { display: block; width: 100%; height: calc(var(--u) * 7 + 0.8em); padding: 0 0.45em; border: 0; border-radius: 0;
     background: transparent; color: transparent; caret-color: transparent; font: inherit; }
   .tk input:focus { outline: none; }
@@ -255,10 +291,7 @@
   .tk button { display: flex; align-items: center; padding: 0 0.7em; border: var(--bw) solid #fff; border-radius: 0;
     background: transparent; color: #fff; cursor: pointer; }
   html.hiiri .tk button:hover, .tk button:focus-visible { outline: none; background: #fff; color: #000; }
-  .tk.blue button:focus-visible { color: var(--blue); }
-  html.hiiri .tk-msg.err button:hover, .tk-msg.err button:focus-visible { border-color: var(--hi); background: var(--hi); color: #000; }
-  .tk-msg.err .field:focus-within { border-color: var(--hi); }
-  .tk-msg:not(.err) .field:focus-within { border-color: #fff; }
+  .main.alku .tk button:focus-visible, html.hiiri .main.alku .tk button:hover { color: var(--blue); }
   @container (min-width: 440px) { .tk { --u: 3px; } }
   @container (max-width: 360px) {
     .tk { padding: 2.9cqw 5.9cqw; }
@@ -291,7 +324,8 @@
   .col.q { margin-left: 14px; }
   .tick { align-self: center; margin: 4px 0 0; padding: 4px; border: 0; border-radius: 0; background: none; color: var(--muted); }
   button.tick { color: var(--ink); cursor: pointer; }
-  html.hiiri button.tick:hover, button.tick:focus-visible, button.tick.kk { outline: none; background: var(--ink); color: #000; }
+  html.hiiri button.tick:hover, button.tick.kk { outline: none; background: var(--ink); color: #000; }
+  button.tick:focus-visible { outline: none; }
   /* Kasetti 36 × 22 px: 3 px kehys, sisällä kaksi kelaa 4 px:n viivoin (pikseli 2 px) nauhalla yhdistettyinä.
      Kohdistin: negatiivi. */
   .tape { position: relative; flex: none; width: 36px; height: 22px; padding: 0; border: 3px solid currentColor; border-radius: 0;
@@ -517,6 +551,15 @@
         </div>
         <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
         <div class="vhint" id="vhint" aria-hidden="true" hidden></div>
+        <div class="vk" id="card" aria-hidden="true" hidden>
+          <div class="vk-in">
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="vk-steps"><i style="background:#000"></i><i style="background:#2e2e2e"></i><i style="background:#5e5e5e"></i><i style="background:#8f8f8f"></i><i style="background:#c3c3c3"></i><i style="background:#f7f7f7"></i></div>
+            <div class="vk-name"><span data-px>VIDEO</span><span data-px>KOTI</span></div>
+            <div class="vk-burst"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="vk-low"><i style="background:#bb3860"></i><i style="background:#f7f7f7"></i><i style="background:#6047ff"></i><i style="background:#000"></i></div>
+          </div>
+        </div>
         <div class="tk" id="osd">
           <div class="tk-in">
             <div class="tk-msg" id="tkm">
@@ -733,8 +776,9 @@
   }
 
   // tila: "form" (koodikenttä, valinnainen virhe), "load" (listan haku), "play" (latausvirhe) tai null (piiloon:
-  // kuvaruudun muu sisältö, ks. scr). Koodi ja haku ovat nauhurin sinisellä ruudulla; virheessä ruutu on sähkönsininen.
-  // Musta ruutu kansion nimellä (card) näkyy, kun kansio on auki eikä mitään ole valittu (scr).
+  // kuvaruudun muu sisältö, ks. scr). Aloituksessa (koodi, haku, koodin virhe) ruutu on sininen
+  // valittu ikkuna; kansion ollessa auki (toistovirhe) musta.
+  // Virityskuva (card) näkyy, kun kansio on auki eikä mitään ole valittu (scr).
   function osd(kind, code, value) {
     S.osd = kind || null;
     if (!kind) { scr(); return; }
@@ -748,7 +792,7 @@
     var t = kind === "load" ? ["Haetaan…", ""] : code ? errText(code) : ["", ""];
     $("osd").classList.toggle("err", !!code);
     $("osd").classList.toggle("blue", !code);
-    $("osd").classList.remove("card");
+    $("card").hidden = true;
     $("tkm").classList.toggle("err", !!code);
     setText($("msg"), t[0]);
     $("msg").hidden = !t[0];
@@ -769,17 +813,10 @@
       mirror();
     }
   }
-  // Kansio auki, mitään ei ole valittu: musta ruutu, keskellä kansion nimi.
+  // Kansio auki, mitään ei ole valittu: virityskuva.
   function card(on) {
-    $("osd").hidden = !on;
-    if (!on) return;
-    $("osd").classList.remove("err", "blue");
-    $("osd").classList.add("card");
-    $("tkm").classList.remove("err");
-    var title = S.data ? String(S.data.title || "").trim() : "";
-    setText($("msg"), title);
-    $("msg").hidden = !title;
-    $("more").hidden = $("hint").hidden = $("form").hidden = $("retryRow").hidden = true;
+    $("card").hidden = !on;
+    $("osd").hidden = true;
   }
 
   // Koodikentän teksti pikselikirjasimella; kohdistin on umpinainen ruutu tekstin lopussa.
@@ -1045,6 +1082,7 @@
       // TV: kohdistimen ikkuna sininen (aikajana tai ihmisten tai paikkojen lista).
       var ts = S.tvTag && S.away && S.away.dataset ? S.away.dataset.sec : "";
       $("aika").classList.toggle("sec-on", !!S.files.length && !ts && !(S.away && (S.away === $("shelf") || S.away === $("eject"))));
+      $("main").classList.toggle("aika-on", $("aika").classList.contains("sec-on"));
       $("ihmiset").classList.toggle("sec-on", ts === "ihmiset");
       $("paikat").classList.toggle("sec-on", ts === "paikat");
     }
@@ -1111,6 +1149,18 @@
     S.tvTag = !!(e && e.classList.contains("tag"));
     try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); }
     cursor();
+  }
+  // Valinta pois (Esc aikajanalla, TV:ssä takaisin): pätkä pois soittimesta, kohdistin pois, virityskuva palaa ja
+  // ihmiset ja paikat näyttävät taas kaikki nimet (käyttäjän päätös). Palauttaa true, jos jotain oli valittuna.
+  function deselect() {
+    if (S.kk < 0 && S.cur < 0) return false;
+    unload();
+    S.cur = S.kk = -1;
+    S.away = null;
+    vcr(null);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    mark();
+    return true;
   }
   function backToClip() { setCursor(S.kk >= 0 ? S.kk : Math.max(0, S.cur), true); }
 
@@ -1494,7 +1544,7 @@
     $("load").hidden = !loading;
     if (loading) setText($("loadXT"), S.mode === "hiiri" ? "Peruuta" : "Esc peruuta");
     video.hidden = !shown;
-    // Kansio auki, mitään ei ole valittu: musta ruutu ja kansion nimi.
+    // Kansio auki, mitään ei ole valittu: virityskuva.
     var none = !f && !shown && !loading;
     card(none);
     if (none) { $("cue").hidden = true; vcr(null); return; }
@@ -2024,6 +2074,7 @@
       e.classList.toggle("sec-on", any && s === S.sec && (on || s === "aika" || !!TAGS[s]));
       e.classList.toggle("sec-top", on && s === S.sec && S.top);
     });
+    $("main").classList.toggle("aika-on", $("aika").classList.contains("sec-on"));
     each("#keys button.kb", function (b, k) { b.classList.toggle("kk", on && S.sec === "napit" && !S.top && k === S.kb); });
     var yb = ylaBtns();
     if (S.yk >= yb.length) S.yk = Math.max(0, yb.length - 1);
@@ -2179,6 +2230,7 @@
     if (!S.files.length) return false;
     if (S.zoom) { closeYear(); return true; }
     if (S.away) { backToClip(); return true; }
+    if (deselect()) return true;
     return false;
   }
 
@@ -2278,6 +2330,7 @@
       if (S.top) return false;
       if (S.sec === "aika" && S.zoom) { closeYear(); return true; }
       if (S.away) { S.away = null; if (S.kk >= 0) setCursor(S.kk, true); else cursor(); return true; }
+      if (S.sec === "aika" && deselect()) return true;
       secSet(S.sec, true);
       return true;
     }
