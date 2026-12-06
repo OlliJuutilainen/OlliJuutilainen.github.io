@@ -2037,9 +2037,11 @@
   function tagStep(sec, d) {
     var bs = $(TAGS[sec].list).querySelectorAll(".tag"), k = -1, i;
     for (i = 0; i < bs.length; i++) if (+bs[i].dataset.k === S.tk[sec]) k = i;
-    if (k < 0) { if (!bs.length) return false; k = d > 0 ? -1 : bs.length; }
-    if (!bs[k + d]) return false;
-    S.tk[sec] = +bs[k + d].dataset.k;
+    if (!bs.length) return false;
+    if (k < 0) k = d > 0 ? -1 : bs.length;
+    // Listan päästä kierretään toiseen päähän: aktiivisesta ikkunasta ei poistuta nuolilla (käyttäjän päätös).
+    var n = (k + d + bs.length) % bs.length;
+    S.tk[sec] = +bs[n].dataset.k;
     renderTags();
     tagInView(sec);
     return true;
@@ -2151,6 +2153,7 @@
     if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? "ihmiset" : "paikat";
     if (!to || !secShown(to)) return false;
     if (to === "yla") {
+      S.ylaFrom = from;
       var yb = ylaBtns(), b = S.ylaNappi && yb.indexOf(S.ylaNappi) >= 0 ? S.ylaNappi :
         from === "paikat" ? $("eject") : (S.mode === "hiiri" ? $("mH") : $("mK"));
       S.yk = Math.max(0, yb.indexOf(b) >= 0 ? yb.indexOf(b) : (from === "paikat" ? yb.length - 1 : 0));
@@ -2174,11 +2177,9 @@
     if (sec === "aika") moveCursor(dir);
     else if (sec === "yla") {
       if (dir === "l" || dir === "r") { S.yk = Math.max(0, Math.min(ylaBtns().length - 1, S.yk + (dir === "l" ? -1 : 1))); secPaint(); }
-      else ringGo(dir);
     } else if (TAGS[sec]) {
-      // ▲▼ listassa; listan ylä- tai alapäästä ja sivuille rengas.
-      if ((dir === "u" || dir === "d") && tagStep(sec, dir === "u" ? -1 : 1)) return;
-      ringGo(dir);
+      // ▲▼ listassa kiertäen; sivuille ei mitään. Aktiivisesta ikkunasta poistutaan vain Escillä (käyttäjän päätös).
+      if (dir === "u" || dir === "d") tagStep(sec, dir === "u" ? -1 : 1);
     }
   }
   function secGo(sec) { secSet(sec, false); secIn(); }
@@ -2220,7 +2221,7 @@
     var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick"));
     if (!list.length) return;
     var from = S.away && list.indexOf(S.away) >= 0 ? S.away : strip.querySelector(".tape.kk");
-    if (!from) { if (dir === "u") { ringGo("u"); return; } var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
+    if (!from) { var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
     // ▲▼ vain samassa sarakkeessa (kasettipino, vuosiluku), muuten ▲ jatkaisi kauas sivulle eikä pääsisi ihmisiin.
     var best = nearest(from, list, dir, dir === "u" || dir === "d" ? TW : null);
     if (best) {
@@ -2228,9 +2229,8 @@
       else away(best);
       return;
     }
-    if (S.zoom && (dir === "l" || dir === "r") && stepZoom(dir)) return;
-    // Pinon ylin kasetti ▲ tai oikean reunan ▶: ihmisiin (rengas).
-    if (!TV) ringGo(dir);
+    // Reunalla ei tapahdu mitään (aktiivisesta ikkunasta poistutaan vain Escillä); kuukausinäkymässä ◀▶ jatkaa vuoteen.
+    if (S.zoom && (dir === "l" || dir === "r")) stepZoom(dir);
   }
   function stepZoom(dir) {
     var ys = years(), y = ys[ys.indexOf(S.zoom) + (dir === "r" ? 1 : -1)];
@@ -2412,8 +2412,9 @@
       if (S.sec === "aika" && S.zoom) { closeYear(); return true; }
       if (S.away) { S.away = null; if (S.kk >= 0) setCursor(S.kk, true); else cursor(); return true; }
       if (S.sec === "aika" && deselect()) return true;
-      // Yläpalkin napeissa ei ole ikkunatasoa: kohdistin pysyy napissa.
-      if (S.sec === "yla" || !S.sec) return false;
+      // Yläpalkista Esc palaa ikkunatasolle siihen ikkunaan, josta yläpalkkiin tultiin.
+      if (S.sec === "yla") { secSet(S.ylaFrom && secShown(S.ylaFrom) ? S.ylaFrom : "ihmiset", true); return true; }
+      if (!S.sec) return false;
       secSet(S.sec, true);
       return true;
     }
