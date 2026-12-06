@@ -94,7 +94,11 @@
   .ic-m { width: 12px; height: 19px; }
   .ic-m::before { box-shadow: 1px 1px 0 currentColor, 1px 2px 0 currentColor, 2px 2px 0 currentColor, 1px 3px 0 currentColor, 2px 3px 0 var(--fill), 3px 3px 0 currentColor, 1px 4px 0 currentColor, 2px 4px 0 var(--fill), 3px 4px 0 var(--fill), 4px 4px 0 currentColor, 1px 5px 0 currentColor, 2px 5px 0 var(--fill), 3px 5px 0 var(--fill), 4px 5px 0 var(--fill), 5px 5px 0 currentColor, 1px 6px 0 currentColor, 2px 6px 0 var(--fill), 3px 6px 0 var(--fill), 4px 6px 0 var(--fill), 5px 6px 0 var(--fill), 6px 6px 0 currentColor, 1px 7px 0 currentColor, 2px 7px 0 var(--fill), 3px 7px 0 var(--fill), 4px 7px 0 var(--fill), 5px 7px 0 var(--fill), 6px 7px 0 var(--fill), 7px 7px 0 currentColor, 1px 8px 0 currentColor, 2px 8px 0 var(--fill), 3px 8px 0 var(--fill), 4px 8px 0 var(--fill), 5px 8px 0 var(--fill), 6px 8px 0 var(--fill), 7px 8px 0 var(--fill), 8px 8px 0 currentColor, 1px 9px 0 currentColor, 2px 9px 0 var(--fill), 3px 9px 0 var(--fill), 4px 9px 0 var(--fill), 5px 9px 0 var(--fill), 6px 9px 0 var(--fill), 7px 9px 0 var(--fill), 8px 9px 0 var(--fill), 9px 9px 0 currentColor, 1px 10px 0 currentColor, 2px 10px 0 var(--fill), 3px 10px 0 var(--fill), 4px 10px 0 var(--fill), 5px 10px 0 var(--fill), 6px 10px 0 var(--fill), 7px 10px 0 var(--fill), 8px 10px 0 var(--fill), 9px 10px 0 var(--fill), 10px 10px 0 currentColor, 1px 11px 0 currentColor, 2px 11px 0 var(--fill), 3px 11px 0 var(--fill), 4px 11px 0 var(--fill), 5px 11px 0 var(--fill), 6px 11px 0 var(--fill), 7px 11px 0 var(--fill), 8px 11px 0 var(--fill), 9px 11px 0 var(--fill), 10px 11px 0 var(--fill), 11px 11px 0 currentColor, 1px 12px 0 currentColor, 2px 12px 0 var(--fill), 3px 12px 0 var(--fill), 4px 12px 0 var(--fill), 5px 12px 0 var(--fill), 6px 12px 0 var(--fill), 7px 12px 0 var(--fill), 8px 12px 0 currentColor, 9px 12px 0 currentColor, 10px 12px 0 currentColor, 11px 12px 0 currentColor, 12px 12px 0 currentColor, 1px 13px 0 currentColor, 2px 13px 0 var(--fill), 3px 13px 0 var(--fill), 4px 13px 0 var(--fill), 5px 13px 0 currentColor, 6px 13px 0 var(--fill), 7px 13px 0 var(--fill), 8px 13px 0 currentColor, 1px 14px 0 currentColor, 2px 14px 0 var(--fill), 3px 14px 0 var(--fill), 4px 14px 0 currentColor, 6px 14px 0 currentColor, 7px 14px 0 var(--fill), 8px 14px 0 var(--fill), 9px 14px 0 currentColor, 1px 15px 0 currentColor, 2px 15px 0 var(--fill), 3px 15px 0 currentColor, 6px 15px 0 currentColor, 7px 15px 0 var(--fill), 8px 15px 0 var(--fill), 9px 15px 0 currentColor, 1px 16px 0 currentColor, 2px 16px 0 currentColor, 7px 16px 0 currentColor, 8px 16px 0 var(--fill), 9px 16px 0 var(--fill), 10px 16px 0 currentColor, 1px 17px 0 currentColor, 7px 17px 0 currentColor, 8px 17px 0 var(--fill), 9px 17px 0 var(--fill), 10px 17px 0 currentColor, 8px 18px 0 currentColor, 9px 18px 0 var(--fill), 10px 18px 0 var(--fill), 11px 18px 0 currentColor, 8px 19px 0 currentColor, 9px 19px 0 currentColor, 10px 19px 0 currentColor; }
   .mode .mo:focus-visible { outline: none; }
-  .yk { outline: 3px solid var(--os-ink) !important; outline-offset: 2px; }
+  /* Yläpalkin valittu nappi (kaukosäädin) sinisenä kuten valittu ikkuna; kuva valkoisena. */
+  .yk, html:not(.hiiri) .mode .mo.yk { outline: none; background: var(--blue) !important; border-color: var(--blue) !important;
+    color: #fff !important; --fill: var(--blue); }
+  .yk .sbar { border-color: #fff; }
+  .yk .sbar i.on { background: #fff; }
   .shelf.kk, #eject.kk { background: var(--os-ink); color: var(--os); }
   .shelf.kk .sbar { border-color: var(--os); }
   .shelf.kk .sbar i.on { background: var(--os); }
@@ -275,10 +279,10 @@
   .zoom { flex: none; align-self: flex-start; display: flex; align-items: center; gap: 4px; }
   .zoom .y { min-width: 48px; display: flex; justify-content: center; }
   /* Tietolaatikko (3): kohdistimen pätkä aina samassa paikassa. */
-  .info { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 12px; background: #000; color: #fff; }
+  .info { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 12px; color: #fff; }
   .info .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
   .info .l1 { display: flex; align-items: flex-start; gap: 12px; }
-  .info .n, .info .m { color: var(--muted); }
+  .info .n, .info .m { color: #fff; }
   .info b { min-width: 0; }
   @media (min-width: 600px) { .info b { --u: 3px; } }
   /* Leveällä tietolaatikko on vakiokorkuinen (otsikko ja lisätiedot yhdellä rivillä), ettei kehikko muutu. */
@@ -291,9 +295,9 @@
   .col { flex: 1 1 0; display: flex; flex-direction: column; align-items: stretch; }
   .pile { align-self: center; display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: flex-start; gap: 4px;
     height: calc(var(--rows) * 22px + (var(--rows) - 1) * 4px); margin: 0 5px 8px; }
-  .axis { height: 2px; background: var(--muted); }
+  .axis { height: 2px; background: #fff; }
   .col.q { margin-left: 14px; }
-  .tick { align-self: center; margin: 4px 0 0; padding: 4px; border: 0; border-radius: 0; background: none; color: var(--muted); }
+  .tick { align-self: center; margin: 4px 0 0; padding: 4px; border: 0; border-radius: 0; background: none; color: #fff; }
   button.tick { color: var(--ink); cursor: pointer; }
   html.hiiri button.tick:hover, button.tick.kk { outline: none; background: var(--ink); color: #000; }
   button.tick:focus-visible { outline: none; }
@@ -303,8 +307,10 @@
     background: transparent; color: var(--ink); --sq: currentColor; cursor: pointer; }
   .tape.kk { background: currentColor; --sq: var(--win); }
   /* Hyllyssä (laitteella) olevat kasetit ovat valkoisia, puuttuvat haaleita; latautuva hieman vaaleampi. */
-  .tape.nh { color: #7c7c7c; }
-  .tape.ld { color: #a8a8a8; }
+  /* Aikajanalla vain valkoista ja sinistä (käyttäjän päätös): laitteelta puuttuva kasetti on tyhjä kuori ilman keloja,
+     latautuva kuori katkoviivoin. */
+  .tape.nh i { display: none; }
+  .tape.ld { border-style: dashed; }
   .tape:focus-visible { outline: none; }
   .tape i { position: absolute; left: -2px; top: -2px; width: 2px; height: 2px; box-shadow: 6px 4px 0 var(--sq), 8px 4px 0 var(--sq), 10px 4px 0 var(--sq), 12px 4px 0 var(--sq), 20px 4px 0 var(--sq), 22px 4px 0 var(--sq), 24px 4px 0 var(--sq), 26px 4px 0 var(--sq), 4px 6px 0 var(--sq), 6px 6px 0 var(--sq), 8px 6px 0 var(--sq), 10px 6px 0 var(--sq), 12px 6px 0 var(--sq), 14px 6px 0 var(--sq), 18px 6px 0 var(--sq), 20px 6px 0 var(--sq), 22px 6px 0 var(--sq), 24px 6px 0 var(--sq), 26px 6px 0 var(--sq), 28px 6px 0 var(--sq), 4px 8px 0 var(--sq), 6px 8px 0 var(--sq), 12px 8px 0 var(--sq), 14px 8px 0 var(--sq), 18px 8px 0 var(--sq), 20px 8px 0 var(--sq), 26px 8px 0 var(--sq), 28px 8px 0 var(--sq), 4px 10px 0 var(--sq), 6px 10px 0 var(--sq), 12px 10px 0 var(--sq), 14px 10px 0 var(--sq), 18px 10px 0 var(--sq), 20px 10px 0 var(--sq), 26px 10px 0 var(--sq), 28px 10px 0 var(--sq), 4px 12px 0 var(--sq), 6px 12px 0 var(--sq), 8px 12px 0 var(--sq), 10px 12px 0 var(--sq), 12px 12px 0 var(--sq), 14px 12px 0 var(--sq), 18px 12px 0 var(--sq), 20px 12px 0 var(--sq), 22px 12px 0 var(--sq), 24px 12px 0 var(--sq), 26px 12px 0 var(--sq), 28px 12px 0 var(--sq), 6px 14px 0 var(--sq), 8px 14px 0 var(--sq), 10px 14px 0 var(--sq), 12px 14px 0 var(--sq), 14px 14px 0 var(--sq), 16px 14px 0 var(--sq), 18px 14px 0 var(--sq), 20px 14px 0 var(--sq), 22px 14px 0 var(--sq), 24px 14px 0 var(--sq), 26px 14px 0 var(--sq); }
 
@@ -327,7 +333,7 @@
   .tag .c { flex: none; color: var(--muted); }
   .tag.on { background: #000; }
   .tag.kk { background: var(--ink); color: #000; }
-  .tag.kk .c { color: #000; }
+  .tag.kk .c { color: #6b6b6b; }
   /* Rajauksen ulkopuoliset pätkät eivät ole aikajanalla (kasetit poistetaan) eivätkä listassa. */
 
   @media (min-width: 880px) {
@@ -630,7 +636,7 @@
   // osd = kuvaruudun peittävä tila (form, load, play) tai null; mode = ohjaustapa (kake tai hiiri), yk = yläpalkin
   // napin kohdistin. Mikään ei käynnisty itsestään (käyttäjän päätös): Enter lataa pätkän, toinen Enter soittaa.
   var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0,
-    full: false, away: null, back: "", sec: "aika", top: false, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
+    full: false, away: null, back: "", sec: "", top: false, from: "", last: -1, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
     osd: null, mode: "kake", played: false, tvTag: false };
   var wantPlay = false, lastPointer = "mouse", viaPointer = false;
 
@@ -938,6 +944,10 @@
     });
     S.fP = S.fL = "";
     S.tk = { ihmiset: 0, paikat: 0 };
+    // Kansion avautuessa mikään osio ei ole valittuna (käyttäjän päätös): ensimmäinen nuoli tai Tab valitsee.
+    S.sec = "";
+    S.top = false;
+    S.last = -1;
     var title = String(d.title || "").trim();
     document.title = title || "VideoKoti";
     setText($("title"), title || "VideoKoti");
@@ -1166,7 +1176,7 @@
   function deselect() {
     if (S.kk < 0 && S.cur < 0) return false;
     unload();
-    S.cur = S.kk = -1;
+    S.cur = S.kk = S.last = -1;
     S.away = null;
     vcr(null);
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -2074,10 +2084,24 @@
   function secSet(sec, top) {
     if (TV) return;
     if (S.sec === sec && S.top === !!top) return;
+    // Mistä aikajanaan tultiin: sen ▲ palaa samaan listaan (paikoista tultua paikkoihin; käyttäjän päätös).
+    if (sec === "aika" && S.sec !== "aika") S.from = S.sec;
+    if (S.sec === "aika" && sec !== "aika") leaveAika();
     S.sec = sec;
     S.top = !!top;
     if (sec !== "aika" && S.away && S.away.classList.contains("tick")) { S.away = null; cursor(); }
     secPaint();
+  }
+  // Aikajanalta poistuttaessa kohdistin ei jää taustalle (käyttäjän päätös: ei haamuvalintaa): kuvaruudussa
+  // virityskuva tai soittimessa oleva pätkä. Paikka muistetaan näkymättä, ja palatessa kohdistin palaa siihen.
+  function leaveAika() {
+    if (S.kk < 0 && !S.away) return;
+    if (S.kk >= 0) S.last = S.kk;
+    S.kk = -1;
+    S.away = null;
+    var a = document.activeElement;
+    if (a && a.blur && $("strip").contains(a)) a.blur();
+    cursor();
   }
   function secPaint() {
     if (TV) return;
@@ -2098,7 +2122,8 @@
   function secStep(d) {
     var list = SECS.filter(secShown), k = list.indexOf(S.sec);
     if (!list.length) return;
-    secSet(list[(k + d + list.length) % list.length], false);
+    if (k < 0) secSet(list.indexOf("aika") >= 0 ? "aika" : list[0], false);
+    else secSet(list[(k + d + list.length) % list.length], false);
     secIn();
   }
   // Osion valinta nuolilla (Esc-tila): lähin osio siihen suuntaan.
@@ -2106,6 +2131,7 @@
   // paikat ▶▼ aikajana, ihmiset ▲ ohjaustapa, paikat ▲ eject; yläpalkista ▼ alla olevaan listaan. Osion sisällä nuoli
   // liikkuu ensin osion omissa kohteissa, ja vasta reunasta seuraavaan osioon.
   var RING = {
+    "": { u: "ihmiset", r: "ihmiset", l: "aika", d: "aika" },
     aika: { u: "ihmiset", r: "ihmiset" },
     ihmiset: { l: "aika", d: "aika", r: "paikat", u: "yla" },
     paikat: { l: "ihmiset", r: "aika", d: "aika", u: "yla" },
@@ -2113,6 +2139,7 @@
   };
   function ringGo(dir, top) {
     var from = S.sec, to = (RING[from] || {})[dir];
+    if (from === "aika" && dir === "u" && S.from === "paikat") to = "paikat";
     if (from === "yla" && dir === "d") to = ylaBtns()[S.yk] === $("mK") || ylaBtns()[S.yk] === $("mH") ? "ihmiset" : "paikat";
     if (!to || !secShown(to)) return false;
     if (to === "yla") {
@@ -2125,7 +2152,11 @@
   function secMove(dir) { ringGo(dir, true); }
   // Osioon tultaessa kohdistin näkyviin.
   function secIn() {
-    if (S.sec === "aika") { if (S.kk >= 0) setCursor(S.kk, true); else if (S.cur >= 0) setCursor(S.cur, true); }
+    if (S.sec === "aika") {
+      if (S.kk >= 0) setCursor(S.kk, true);
+      else if (S.cur >= 0) setCursor(S.cur, true);
+      else if (S.last >= 0 && S.last < S.files.length && $("strip").querySelector('.tape[data-i="' + S.last + '"]')) setCursor(S.last, true);
+    }
     else if (TAGS[S.sec]) tagInView(S.sec);
   }
   function secArrow(sec, dir) {
@@ -2373,7 +2404,7 @@
       secSet(S.sec, true);
       return true;
     }
-    if (dir) { if (S.top) secMove(dir); else secArrow(S.sec, dir); return true; }
+    if (dir) { if (S.top) secMove(dir); else if (!S.sec) ringGo(dir); else secArrow(S.sec, dir); return true; }
     if (k === "Enter") { if (S.top) { secSet(S.sec, false); secIn(); } else secEnter(S.sec); return true; }
     if (k === " ") { playPause(); return true; }
     return letterKey(k);
