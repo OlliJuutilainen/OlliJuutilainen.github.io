@@ -188,7 +188,7 @@
   /* Kuvaruutunäyttö videon päällä: ▶ PLAY, ‖ PAUSE, ⏩ FF, ⏪ REW. Pelkkä valkoinen; tekstiin ei koskaan reunusta. */
   .vcr { position: absolute; left: 5%; top: 6%; --u: 4px; color: #fff; pointer-events: none; }
   @container (max-width: 360px) { .vcr { --u: 3px; } }
-  /* Kohdistimen pätkä kuvaruudussa (ei soi): pieni kansikuva, numero, otsikko ja kehote. Soiton aikana kohdistimen
+  /* Kohdistimen pätkä kuvaruudussa (ei soi): pieni kansikuva, otsikko, kesto, päiväys ja kehote. Soiton aikana kohdistimen
      toinen pätkä näkyy kapeana rivinä kuvaruudun alalaidassa. */
   .cue { position: absolute; inset: 0; display: flex; align-items: center; gap: 5cqw; padding: 6cqw 7cqw; background: #000;
     color: #fff; --u: 2px; overflow: hidden; }
@@ -197,7 +197,7 @@
   .cue .th canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cue .th .tape, .load .big .tape { display: block; cursor: default; }
   .cue .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.4cqw; }
-  .cue .n, .cue .m { color: #ababab; }
+  .cue .m { color: #ababab; }
   .cue .pr { display: flex; flex-direction: column; gap: 1.6cqw; margin-top: 1.6cqw; }
   /* Kohdistimen pätkä: kansikuva vasemmalle ylös, tekstit oikealle alas (käyttäjän päätös). */
   .cue:not(.mini) { align-items: stretch; }
@@ -549,7 +549,7 @@
         <video id="video" playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen" hidden></video>
         <div class="cue" id="cue" hidden>
           <div class="th" id="cueTh" aria-hidden="true"></div>
-          <div class="tx"><span class="n" id="cueN"></span><b class="t" id="cueT"></b><span class="m" id="cueM"></span>
+          <div class="tx"><b class="t" id="cueT"></b><span class="m" id="cueM"></span><span class="m" id="cueD"></span>
             <span class="pr"><span class="p" id="cueP"></span><span class="k" id="cueK"></span></span></div>
         </div>
         <div class="load" id="load" aria-live="polite" hidden>
@@ -1687,14 +1687,27 @@
     if (full || mini) cue(k);
     if (loading) progress();
   }
+  // Esikatselun kesto ja päiväys auki kirjoitettuina: "kesto 2 min 2 s", "19 elokuuta 2024" (käyttäjän päätös).
+  function kesto(sec) {
+    var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60, o = [];
+    if (h) o.push(h + " h");
+    if (m) o.push(m + " min");
+    if (r || !o.length) o.push(r + " s");
+    return o.join(" ");
+  }
+  function sanoin(o) {
+    if (!o || !o.y) return "";
+    if (!o.m) return "" + o.y;
+    return o.d ? o.d + " " + MONTHS[o.m - 1] + "kuuta " + o.y : MONTHS[o.m - 1] + "kuu " + o.y;
+  }
   function cue(i) {
     var f = S.files[i], m = [];
     if (!f) return;
-    setText($("cueN"), pad(i));
     setText($("cueT"), f.title);
-    if (f.span) m.push(f.span); else if (f.y) m.push((f.m ? ABBR[f.m - 1] + " " : "") + f.y);
-    if (S.dur[i]) m.push(fmt(S.dur[i]));
-    setText($("cueM"), m.join(" · "));
+    setText($("cueM"), S.dur[i] ? "kesto " + kesto(S.dur[i]) : "");
+    if (f.span && f.span.indexOf(" – ") > 0) m = f.span.split(" – ").map(function (x) { return sanoin(parseDate(x)); });
+    else m.push(sanoin(f));
+    setText($("cueD"), m.filter(Boolean).join(" – "));
     setText($("cueP"), TV ? "OK lataa" : S.mode === "hiiri" ? "▶ lataa" : "⏎ lataa");
     setText($("cueK"), "");
     var th = $("cueTh");
