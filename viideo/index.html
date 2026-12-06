@@ -79,14 +79,14 @@
   .top .names { min-width: 0; }
   .top .tr { display: flex; justify-content: flex-end; align-items: center; gap: 12px; min-width: 0; }
   /* Ohjaustapa: neliöt 1 nuolinäppäimet (kaukosäädin) ja 2 hiiren osoitin; toinen ei silloin toimi lainkaan.
-     Valittu negatiivina. */
+     Valittu ääriväreillä, valitsematon harmaana. */
   .mode { display: flex; gap: 6px; }
   .mode .mo { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
-    border: 2px solid var(--os-ink); border-radius: 0; background: none; color: var(--os-ink); cursor: pointer; --fill: #fff; }
-  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { background: var(--os-ink); color: var(--os); --fill: var(--os); }
+    border: 2px solid currentColor; border-radius: 0; background: none; color: #777; cursor: pointer; --fill: var(--os); }
+  /* Valitsematon ohjaustapa harmaana, valittu ääriväreillä: musta ääriviiva ja valkoinen täyttö (käyttäjän päätös). */
+  html:not(.hiiri) .mode .mo[data-m="kake"], html.hiiri .mode .mo[data-m="hiiri"] { color: #000; --fill: #fff; }
   /* Neliöiden kuvat pikseleinä (1 px; kovat varjot kuten kasetissa): neljä erillistä nuolinäppäintä ja hiiren osoitin
-     (ääriviiva currentColor, täyttö --fill; valittuna negatiivi, jossa osoitin on umpinainen vaalea, ettei täyttö
-     sulaudu mustaan pohjaan). */
+     (ääriviiva currentColor, täyttö --fill). */
   .ic { position: relative; flex: none; display: block; }
   .ic::before { content: ""; position: absolute; left: -1px; top: -1px; width: 1px; height: 1px; }
   .ic-m { margin: 0 0 0 3px; }
@@ -96,7 +96,7 @@
   .ic-m::before { box-shadow: 1px 1px 0 currentColor, 1px 2px 0 currentColor, 2px 2px 0 currentColor, 1px 3px 0 currentColor, 2px 3px 0 var(--fill), 3px 3px 0 currentColor, 1px 4px 0 currentColor, 2px 4px 0 var(--fill), 3px 4px 0 var(--fill), 4px 4px 0 currentColor, 1px 5px 0 currentColor, 2px 5px 0 var(--fill), 3px 5px 0 var(--fill), 4px 5px 0 var(--fill), 5px 5px 0 currentColor, 1px 6px 0 currentColor, 2px 6px 0 var(--fill), 3px 6px 0 var(--fill), 4px 6px 0 var(--fill), 5px 6px 0 var(--fill), 6px 6px 0 currentColor, 1px 7px 0 currentColor, 2px 7px 0 var(--fill), 3px 7px 0 var(--fill), 4px 7px 0 var(--fill), 5px 7px 0 var(--fill), 6px 7px 0 var(--fill), 7px 7px 0 currentColor, 1px 8px 0 currentColor, 2px 8px 0 var(--fill), 3px 8px 0 var(--fill), 4px 8px 0 var(--fill), 5px 8px 0 var(--fill), 6px 8px 0 var(--fill), 7px 8px 0 var(--fill), 8px 8px 0 currentColor, 1px 9px 0 currentColor, 2px 9px 0 var(--fill), 3px 9px 0 var(--fill), 4px 9px 0 var(--fill), 5px 9px 0 var(--fill), 6px 9px 0 var(--fill), 7px 9px 0 var(--fill), 8px 9px 0 var(--fill), 9px 9px 0 currentColor, 1px 10px 0 currentColor, 2px 10px 0 var(--fill), 3px 10px 0 var(--fill), 4px 10px 0 var(--fill), 5px 10px 0 var(--fill), 6px 10px 0 var(--fill), 7px 10px 0 var(--fill), 8px 10px 0 var(--fill), 9px 10px 0 var(--fill), 10px 10px 0 currentColor, 1px 11px 0 currentColor, 2px 11px 0 var(--fill), 3px 11px 0 var(--fill), 4px 11px 0 var(--fill), 5px 11px 0 var(--fill), 6px 11px 0 var(--fill), 7px 11px 0 var(--fill), 8px 11px 0 var(--fill), 9px 11px 0 var(--fill), 10px 11px 0 var(--fill), 11px 11px 0 currentColor, 1px 12px 0 currentColor, 2px 12px 0 var(--fill), 3px 12px 0 var(--fill), 4px 12px 0 var(--fill), 5px 12px 0 var(--fill), 6px 12px 0 var(--fill), 7px 12px 0 var(--fill), 8px 12px 0 currentColor, 9px 12px 0 currentColor, 10px 12px 0 currentColor, 11px 12px 0 currentColor, 12px 12px 0 currentColor, 1px 13px 0 currentColor, 2px 13px 0 var(--fill), 3px 13px 0 var(--fill), 4px 13px 0 var(--fill), 5px 13px 0 currentColor, 6px 13px 0 var(--fill), 7px 13px 0 var(--fill), 8px 13px 0 currentColor, 1px 14px 0 currentColor, 2px 14px 0 var(--fill), 3px 14px 0 var(--fill), 4px 14px 0 currentColor, 6px 14px 0 currentColor, 7px 14px 0 var(--fill), 8px 14px 0 var(--fill), 9px 14px 0 currentColor, 1px 15px 0 currentColor, 2px 15px 0 var(--fill), 3px 15px 0 currentColor, 6px 15px 0 currentColor, 7px 15px 0 var(--fill), 8px 15px 0 var(--fill), 9px 15px 0 currentColor, 1px 16px 0 currentColor, 2px 16px 0 currentColor, 7px 16px 0 currentColor, 8px 16px 0 var(--fill), 9px 16px 0 var(--fill), 10px 16px 0 currentColor, 1px 17px 0 currentColor, 7px 17px 0 currentColor, 8px 17px 0 var(--fill), 9px 17px 0 var(--fill), 10px 17px 0 currentColor, 8px 18px 0 currentColor, 9px 18px 0 var(--fill), 10px 18px 0 var(--fill), 11px 18px 0 currentColor, 8px 19px 0 currentColor, 9px 19px 0 currentColor, 10px 19px 0 currentColor; }
   .mode .mo:focus-visible { outline: none; }
   /* Yläpalkin kohdistin (kaukosäädin): sininen kehys napin ympärillä. Napin oma ilme säilyy, joten valittu ohjaustapa
-     näkyy edelleen negatiivina (käyttäjän päätös). */
+     erottuu edelleen ääriväreistään (käyttäjän päätös). */
   .yk { outline: 4px solid var(--blue) !important; outline-offset: 3px; }
   .shelf.kk, #eject.kk { background: var(--os-ink); color: var(--os); }
   .shelf.kk .sbar { border-color: var(--os); }

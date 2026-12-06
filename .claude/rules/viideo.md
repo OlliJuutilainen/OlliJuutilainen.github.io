@@ -140,7 +140,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 - **Ohjaustapa** (käyttäjän päätös): kaukosäädin (`kake`, oletus) tai hiiri, jotka sulkevat toisensa pois. Valinta on
   kaksi 40 px:n neliötä yläpalkin keskellä (alle 880 px toisella rivillä): 1 neljä erillistä nuolinäppäintä ja 2 hiiren
   osoitin, piirrettyinä 1 px:n pikseleinä kovilla varjoilla (`.ic-k`,
-  `.ic-m`), valittu negatiivina; ne toimivat molemmilla; valinta on
+  `.ic-m`), valitsematon harmaana ja valittu ääriväreillä (musta ääriviiva, valkoinen täyttö; käyttäjän päätös); ne toimivat molemmilla; valinta on
   localStoragessa `viideo-ohjaus`, kosketuslaitteella oletus on hiiri, TV:ssä aina kaukosäädin. Kaukosäädintilassa
   `html.kake body *` ei ota osoitinta vastaan (paitsi vaihtonappi); hiiritilassa näppäimet eivät tee mitään (paitsi
   F-näppäimet, kirjoituskenttä ja 1); osoittimen alla oleva aikajana- tai listaikkuna on valittu osio. `:hover`-säännöt ovat `html.hiiri`-alkuisia.
@@ -172,7 +172,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   osion sisällä (aikajanalla ◀▶ lähin kasetti siihen suuntaan, ei koskaan kasetista vuosilukuun; vuosiluvusta ◀▶ vuosilukuihin;
   ▲▼ vain samassa sarakkeessa, ja sarake kiertää: pinon alimmasta ▼ ja ylimmästä ▲ vuosilukuun, vuosiluvusta ▲ alimpaan
   ja ▼ ylimpään kasettiin; käyttäjän päätös). Yläpalkin
-  kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa pysyy negatiivina. Neliön napautus siirtää
+  kohdistin on sininen kehys napin ympärillä (`.yk`); valittu ohjaustapa erottuu ääriväreistään. Neliön napautus siirtää
   kohdistimen siihen neliöön (käyttäjän päätös), myös hiiritilasta kaukosäätimeen vaihdettaessa. **Ei haamuvalintaa**
   (käyttäjän päätös): aikajanalta poistuttaessa kohdistin poistuu (`leaveAika`), kuvaruutu tyhjenee (tai näyttää
   soittimessa olevan pätkän) ja listat näyttävät kaiken; paikka muistetaan näkymättä (`S.last`), ja palatessa kohdistin
