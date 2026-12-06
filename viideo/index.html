@@ -665,7 +665,7 @@
   // napin kohdistin. Mikään ei käynnisty itsestään (käyttäjän päätös): Enter lataa pätkän, toinen Enter soittaa.
   var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0,
     full: false, away: null, back: "", sec: "", top: false, from: "", ylaTulo: "", paikoille: "", last: -1, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
-    osd: null, mode: "kake", played: false, tvTag: false };
+    osd: null, mode: "kake", played: false, tvTag: false, vk: true, tyhja: false };
   var wantPlay = false, lastPointer = "mouse", viaPointer = false;
 
   // ---- Pikselikirjasin --------------------------------------------------------
@@ -788,6 +788,7 @@
     $("osd").classList.toggle("err", !!code);
     $("osd").classList.toggle("blue", !code);
     $("card").hidden = true;
+    S.tyhja = false;
     $("tkm").classList.toggle("err", !!code);
     setText($("msg"), t[0]);
     $("msg").hidden = !t[0];
@@ -865,21 +866,25 @@
   }
   drawCard();
 
-  // Kansio auki, mitään ei ole valittu: virityskuva.
-  function card(on) {
-    $("card").hidden = !on;
+  // Kansio auki, mitään ei ole valittu (tyhjä ruutu): virityskuva vain sivun ensimmäisellä kerralla, kunnes ruutuun
+  // tulee jotain muuta; sen jälkeen tyhjä ruutu on musta (käyttäjän päätös).
+  function card(none) {
+    S.tyhja = none;
+    $("card").hidden = !(none && S.vk && !SNOW.on);
     $("osd").hidden = true;
-    if (!on) snow(false);
+    if (!none) { snow(false); S.vk = false; }
   }
 
-  // Lumisade (käyttäjän päätös): kun kuvaruudussa on virityskuva, kuvaruudun Enter (aktiivisena) tai play käynnistää
-  // kohinasilmukan ja pysäyttää sen; ei koskaan itsestään. Loppuu myös, kun kuvaruutuun tulee jotain muuta.
+  // Lumisade (käyttäjän päätös): tyhjässä kuvaruudussa (virityskuva tai musta) kuvaruudun Enter (aktiivisena) tai play
+  // käynnistää kohinasilmukan; ei koskaan itsestään. Pause tai Esc pysäyttää sen mustaan, samoin kuin ruutuun tuleva
+  // pätkä.
   var SNOW = { on: false, timer: 0, frames: null, k: 0 };
   function snow(on) {
     if (SNOW.on === on) return;
     SNOW.on = on;
     var cv = $("snow"), c = cv.getContext("2d");
     cv.hidden = !on;
+    if (on) { S.vk = false; $("card").hidden = true; }
     clearInterval(SNOW.timer);
     ruutuVcr();
     if (!on) return;
@@ -906,7 +911,7 @@
   // lumisade ▶ PLAY ja hennon ohjeen valita kasetti.
   function ruutuVcr() {
     var kh = $("vkehote");
-    if (TV || $("card").hidden && !SNOW.on) return;
+    if (TV || !S.tyhja && !SNOW.on) return;
     kh.classList.remove("haalea");
     if (SNOW.on) {
       vcr("play");
@@ -918,7 +923,7 @@
   }
   // Kuvaruudun play: tyhjässä ruudussa lumisade päälle tai pois, muuten tavallinen toisto.
   function ruutuPlay() {
-    if (SNOW.on || !$("card").hidden) { snow(!SNOW.on); return; }
+    if (SNOW.on || S.tyhja) { snow(!SNOW.on); return; }
     playPause();
   }
 
@@ -1265,7 +1270,7 @@
     try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); }
     cursor();
   }
-  // Valinta pois (Esc aikajanalla, TV:ssä takaisin): pätkä pois soittimesta, kohdistin pois, virityskuva palaa ja
+  // Valinta pois (Esc aikajanalla, TV:ssä takaisin): pätkä pois soittimesta, kohdistin pois, ruutu tyhjäksi (musta) ja
   // ihmiset ja paikat näyttävät taas kaikki nimet (käyttäjän päätös). Palauttaa true, jos jotain oli valittuna.
   function deselect() {
     if (S.kk < 0 && S.cur < 0) return false;
@@ -1861,7 +1866,8 @@
   var clickTimer = 0;
   // Hiiritilassa tyhjän kuvaruudun napsautus on sen play (lumisade päälle tai pois).
   $("screen").addEventListener("click", function (e) {
-    if (TV || S.mode !== "hiiri" || !S.files.length || e.target !== $("card") && e.target !== $("snow")) return;
+    if (TV || S.mode !== "hiiri" || !S.files.length || !(SNOW.on || S.tyhja)) return;
+    if (e.target !== $("card") && e.target !== $("snow") && e.target !== $("screen")) return;
     snow(!SNOW.on);
   });
   video.addEventListener("click", function (e) {
@@ -2563,6 +2569,8 @@
     if (k === "Tab") { secStep(shift ? -1 : 1); return true; }
     if (k === "Escape") {
       if (cancelLoad()) return true;
+      // Lumisateesta Esc mustaan ja kuvaruudun valintaan (käyttäjän päätös).
+      if (SNOW.on && S.sec === "ruutu") { snow(false); if (!S.top) secSet("ruutu", true); return true; }
       if (S.top) return false;
       if (S.sec === "aika" && S.zoom) { closeYear(); return true; }
       if (S.away) { S.away = null; if (S.kk >= 0) setCursor(S.kk, true); else cursor(); return true; }
