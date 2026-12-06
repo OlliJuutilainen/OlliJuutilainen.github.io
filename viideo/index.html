@@ -524,7 +524,7 @@
         </div>
         <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
         <div class="vhint" id="vhint" aria-hidden="true" hidden></div>
-        <canvas class="vk" id="card" width="192" height="144" aria-hidden="true" hidden></canvas>
+        <canvas class="vk" id="card" width="384" height="288" aria-hidden="true" hidden></canvas>
         <div class="tk" id="osd">
           <div class="tk-in">
             <div class="tk-msg" id="tkm">
@@ -780,47 +780,53 @@
   // Virityskuva pikseleinä (192 × 144): harmaa ruudukko ja ympyrä, väripalkit, harmaaporras, musta nimikenttä
   // jakolinjalla (vasemmalla harvennettu VIDEO, oikealla kalteva KOTI pikselikirjasimella), taajuusraidat, kiila ja
   // porrastetut väriliu'ut. Ei kuvatiedostoa; kovat reunat (käyttäjän päätös: pikselityyli).
+  // Malli: klassinen testikuva (käyttäjän oma malli, sen sommittelu ja värit tarkasti) pikseleinä. Peruspikseleitä
+  // 192 × 144; kangas on kaksinkertainen, jotta iso ympyrä voidaan piirtää puolikkain pikselein (käyttäjän valinta).
   function drawCard() {
-    var c = $("card").getContext("2d"), x, y;
+    var cv = $("card"), c = cv.getContext("2d"), x, y;
+    c.setTransform(2, 0, 0, 2, 0, 0);
     function r(x1, y1, w, h, col) { c.fillStyle = col; c.fillRect(x1, y1, w, h); }
-    r(0, 0, 192, 144, "#3f3f3f");
+    r(0, 0, 192, 144, "#3e3e3e");
     for (x = 6; x < 192; x += 10) r(x, 0, 1, 144, "#fff");
     for (y = 2; y < 144; y += 10) r(0, y, 192, 1, "#fff");
-    ["#bfbfbf", "#bfbf00", "#00bfbf", "#00bf00", "#bf00bf", "#bf0000", "#0000bf", "#000"].forEach(function (col, k) { r(36 + 15 * k, 22, 15, 30, col); });
-    [["#000", 36], ["#404040", 60], ["#808080", 84], ["#bfbfbf", 108], ["#fff", 132]].forEach(function (a) { r(a[1], 52, 24, 20, a[0]); });
+    ["#bebebe", "#bfbf00", "#00bfbf", "#00bf00", "#bf00bf", "#bf0000", "#0000bf", "#000"].forEach(function (col, k) { r(36 + 15 * k, 22, 15, 30, col); });
+    [["#000", 36], ["#3e3e3e", 60], ["#7f7f7f", 84], ["#bebebe", 108], ["#fff", 132]].forEach(function (a) { r(a[1], 52, 24, 20, a[0]); });
     r(36, 72, 120, 50, "#fff");
-    r(55, 72, 40, 10, "#000");
-    r(97, 72, 40, 10, "#000");
+    r(60, 72, 72, 10, "#000");
     r(96, 52, 1, 30, "#fff");
-    function word(str, x0, stride, slant) {
+    // VIDEO tiivis ja KOTI harvennettu jakolinjan molemmin puolin (käyttäjän päätös).
+    function word(str, x0, stride) {
       str.split("").forEach(function (ch, k) {
         var code = FONT[ch];
         for (var row = 0; row < 7; row++) {
-          var v = parseInt(code.charAt(row), 32), sh = slant ? (row < 2 ? 2 : row < 5 ? 1 : 0) : 0;
-          for (var col = 0; col < 5; col++) if (v & (1 << (4 - col))) r(x0 + k * stride + col + sh, 74 + row, 1, 1, "#fff");
+          var v = parseInt(code.charAt(row), 32);
+          for (var col = 0; col < 5; col++) if (v & (1 << (4 - col))) r(x0 + k * stride + col, 74 + row, 1, 1, "#fff");
         }
       });
     }
-    word("VIDEO", 57, 8, false);
-    word("KOTI", 101, 7, true);
-    r(50, 82, 106, 10, "#808080");
-    [[52, 20, 3], [74, 20, 2], [98, 20, 1]].forEach(function (a) {
+    word("VIDEO", 65, 6);
+    word("KOTI", 99, 8);
+    r(50, 82, 106, 10, "#7f7f7f");
+    [[53, 18, 3], [74, 18, 2], [100, 18, 1]].forEach(function (a) {
       for (x = 0; x < a[1]; x++) r(a[0] + x, 82, 1, 10, Math.floor(x / a[2]) % 2 ? "#000" : "#fff");
     });
-    r(121, 82, 29, 10, "#b08000");
+    r(121, 82, 29, 10, "#b07f00");
     for (y = 0; y < 10; y++) r(94, 92 + y, Math.max(1, 4 - Math.floor(y * 4 / 10)), 1, "#000");
-    // Väriliu'ut kahdeksana portaana kohti mustaa.
-    [[102, [255, 16, 96]], [112, [96, 64, 255]]].forEach(function (a) {
-      for (var k = 0; k < 8; k++) {
-        var f = k < 2 ? 1 : 1 - (k - 1) / 7, col = a[1].map(function (v) { return Math.round(v * f); });
-        r(36 + k * 10, a[0], 10, 10, "rgb(" + col.join(",") + ")");
+    // Liu'ut kuutena portaana kohti mustaa.
+    [[102, [253, 13, 94]], [112, [95, 64, 254]]].forEach(function (a) {
+      r(36, a[0], 20, 10, "rgb(" + a[1].join(",") + ")");
+      for (var k = 0; k < 6; k++) {
+        var f = (55 - k * 10) / 60;
+        r(56 + k * 10, a[0], 10, 10, "rgb(" + a[1].map(function (v) { return Math.round(v * f); }).join(",") + ")");
       }
     });
-    r(116, 102, 40, 20, "#606060");
-    // Ympyrä (keskipisteen algoritmi), päällimmäisenä.
-    var cx = 96, cy = 72, rr = 67, px = rr, py = 0, e = 1 - rr;
+    r(116, 102, 40, 20, "#5e5e5e");
+    // Ympyrä (keskipisteen algoritmi) kankaan omin, puolikkain pikselein, päällimmäisenä.
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = "#fff";
+    var cx = 192, cy = 144, px = 134, py = 0, e = 1 - px;
     while (px >= py) {
-      [[px, py], [py, px], [-py, px], [-px, py], [-px, -py], [-py, -px], [py, -px], [px, -py]].forEach(function (p) { r(cx + p[0], cy + p[1], 1, 1, "#fff"); });
+      [[px, py], [py, px], [-py, px], [-px, py], [-px, -py], [-py, -px], [py, -px], [px, -py]].forEach(function (q) { c.fillRect(cx + q[0], cy + q[1], 1, 1); });
       py++;
       if (e < 0) e += 2 * py + 1; else { px--; e += 2 * (py - px) + 1; }
     }
