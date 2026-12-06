@@ -814,7 +814,7 @@
   // Malli: klassinen testikuva (käyttäjän oma malli, sen sommittelu ja värit tarkasti) pikseleinä. Peruspikseleitä
   // 192 × 144; kangas on kaksinkertainen, jotta iso ympyrä voidaan piirtää puolikkain pikselein (käyttäjän valinta).
   // Koko kuva kankaan omin pikselein (384 × 288, käyttäjän päätös): mallin sommittelu kaksinkertaisena, viivat,
-  // raidat ja ympyrä yhden pikselin hienoudella, liu'ut kahtenatoista portaana, kirjaimet Scale2x-pehmennettyinä.
+  // raidat ja ympyrä yhden pikselin hienoudella, liu'ut kahtenatoista portaana, kirjaimet terävinä 2 × 2 -pikselein (käyttäjän päätös: ei pyöristystä).
   function drawCard() {
     var cv = $("card"), c = cv.getContext("2d"), x, y;
     c.setTransform(1, 0, 0, 1, 0, 0);
@@ -830,14 +830,10 @@
     // VIDEO tiivis ja KOTI harvennettu jakolinjan molemmin puolin (käyttäjän päätös).
     function word(str, x0, stride) {
       str.split("").forEach(function (ch, k) {
-        var code = FONT[ch], on = function (rw, cl) {
-          return rw >= 0 && rw < 7 && cl >= 0 && cl < 5 && !!(parseInt(code.charAt(rw), 32) & (1 << (4 - cl)));
-        };
-        for (var row = 0; row < 7; row++) for (var col = 0; col < 5; col++) {
-          var P = on(row, col), A = on(row - 1, col), B = on(row, col + 1), C = on(row, col - 1), D = on(row + 1, col);
-          var q = [C === A && C !== D && A !== B ? A : P, A === B && A !== C && B !== D ? B : P,
-            D === C && D !== B && C !== A ? C : P, B === D && B !== A && D !== C ? D : P];
-          q.forEach(function (v, i) { if (v) r(x0 + k * stride + 2 * col + (i % 2), 148 + 2 * row + (i >> 1), 1, 1, "#fff"); });
+        var code = FONT[ch];
+        for (var row = 0; row < 7; row++) {
+          var v = parseInt(code.charAt(row), 32);
+          for (var col = 0; col < 5; col++) if (v & (1 << (4 - col))) r(x0 + k * stride + 2 * col, 148 + 2 * row, 2, 2, "#fff");
         }
       });
     }
