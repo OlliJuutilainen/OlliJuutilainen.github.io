@@ -282,6 +282,10 @@
   /* Tietolaatikko (3): kohdistimen pätkä aina samassa paikassa. */
   .info { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 12px; color: #fff; }
   .info .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  /* Aikajanalla ei tekstiä (käyttäjän päätös: pätkän tiedot näkyvät kuvaruudussa); teksti jää ruudunlukijoille.
+     Kuukausinäkymässä jää vain paluu vuosiin. Paikka säilyy tyhjänä, ettei kehikko muutu. */
+  .info .tx { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .info.tyhja { visibility: hidden; }
   .info .l1 { display: flex; align-items: flex-start; gap: 12px; }
   .info .n, .info .m { color: #fff; }
   .info b { min-width: 0; }
@@ -1880,10 +1884,11 @@
     var ys = years(), strip = $("strip");
     if (S.away && S.away.classList.contains("tick")) S.away = null; // vuosiluku piirretään uudelleen
     strip.textContent = "";
-    if (!S.files.length) { $("zoom").hidden = true; strip.appendChild(column(" ", [])); return; }
+    if (!S.files.length) { $("zoom").hidden = true; $("info").classList.add("tyhja"); strip.appendChild(column(" ", [])); return; }
     if (S.zoom && ys.indexOf(S.zoom) < 0) S.zoom = 0;
     var zoom = zoomable();
     $("zoom").hidden = !S.zoom;
+    $("info").classList.toggle("tyhja", !S.zoom);
     if (S.zoom) {
       var y = S.zoom, inYear = S.files.filter(function (f) { return f.y === y && fits(f); }).sort(byDate);
       for (var m = 1; m <= 12; m++) {

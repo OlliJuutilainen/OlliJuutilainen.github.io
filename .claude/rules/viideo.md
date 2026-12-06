@@ -265,7 +265,8 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana sekä ihmiset ja paikat tummanharmaina (valittu sinisenä) (`#3e3e3e`) suorakulmioina, joita
   reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
   varjoja eikä jakoviivoja.
-- **3 tietolaatikko**: aikajanan yläosassa ilman omaa pohjaa, valkoinen teksti. **Aikajanalla vain valkoista ja
+- **3 tietolaatikko**: aikajanalla ei tekstiä (käyttäjän päätös: pätkän tiedot näkyvät kuvaruudussa); tietolaatikon
+  teksti on vain ruudunlukijoille ja paikka tyhjänä (kehikko ei muutu), kuukausinäkymässä siinä paluu vuosiin. **Aikajanalla vain valkoista ja
   sinistä** (käyttäjän päätös: ei harmaata, ei mustaa tietolaatikkoa); akseli, vuosiluvut ja kasetit valkoisia. Listojen
   lukumäärät saavat olla harmaita (eivät vie huomiota; myös kohdistimessa).
 - **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
