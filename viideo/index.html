@@ -133,12 +133,13 @@
   .lbl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; min-height: 26px; margin: 0 0 6px; }
   /* Osio (Tab, Esc; hiiritilassa osoitin): valitun osion ikkuna sininen (käyttäjän päätös); osion valinnassa (Esc)
      lisäksi lohkon reuna vaalea. */
-  .sec-on .blk { --win: var(--blue); --ink: #fff; }
+  .sec-on .blk { --win: var(--blue); --ink: #fff; border-color: #fff; }
   /* Korostukset vitivalkoisia (käyttäjän päätös): myös laitteelta puuttuvan kasetin kohdistin. */
   .strip .tape.kk { color: #fff; }
   /* Aikajanan ollessa valittuna kuvaruutu kuuluu siihen: sen pinnat (kohdistimen pätkä, lataus) ovat sinisiä; video
      itse mustalla. */
   .main.aika-on .screen, .main.aika-on .cue, .main.aika-on .load { background: var(--blue); }
+  .main.aika-on .screen { outline-color: #fff; }
   .main.aika-on .cue .n, .main.aika-on .cue .m, .main.aika-on .load .lmb { color: #fff; }
   /* Valittu (ei vielä aktivoitu) ikkuna: paksu sininen kehys; Enter täyttää sen siniseksi (käyttäjän päätös). */
   .sec-top .blk { border-color: var(--blue); outline: 3px solid var(--blue); }
