@@ -185,12 +185,11 @@
      .14 ja laskettu 1,15 sulkeiden pystykeskelle, jottei salmiakki nouse yläsulkeen tasolle (käyttäjän päätös): sen jalka on siis
      1,15 px logon perusviivan alapuolella. i on 3 px oikeammalla kuin salmiakissa (margin 4 → 9 px, 7 → 9 16.11.2026). */
   .lmerkki { display: flex; align-items: flex-start; }
-  button.info { width: 40px; height: 40px; margin: 10px 0 0 9px; color: var(--harmaa); display: inline-flex;
+  button.info { width: 40px; height: 40px; margin: 10px 0 0 9px; color: var(--ruoste); display: inline-flex;
     align-items: center; justify-content: center; position: relative; top: 16.3px; }
   button.info svg { width: 18px; height: 26px; fill: currentColor; }
-  /* i ruosteella, avattuna musteella; salmiakki pysyy ruosteena kummassakin tilassa ja sulkeet harmaina (käyttäjän päätös). */
-  button.info .i-runko { fill: var(--ruoste); }
-  button.info[aria-expanded="true"] .i-runko { fill: var(--muste); }
+  /* Sulkeet ja i ruosteella, avattuna musteella; salmiakki pysyy ruosteena kummassakin tilassa (käyttäjän päätös). */
+  button.info[aria-expanded="true"] { color: var(--muste); }
   .tietoa { position: relative; margin: -16px 0 30px; padding: 9px 13px 10px; border: 1px solid var(--viiva); color: var(--harmaa);
     font-size: .88rem; line-height: 1.5; }
   .tietoa p { margin: 0; }
