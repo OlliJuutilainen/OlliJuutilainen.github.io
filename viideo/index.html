@@ -87,6 +87,18 @@
   .top .sub { min-height: 14px; margin: 9px 0 0; color: var(--os-muted); }
   .top h1 { min-height: calc(var(--u) * 7); }
   @media (min-width: 600px) { .top h1 { --u: 4px; } }
+  /* Hylly: koko kansion lataus laitteelle. Otsikkorivillä kansion vieressä, ei muuta rivin korkeutta. */
+  .shelf { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .shelf[hidden] { display: none; }
+  .sbar { display: flex; gap: 2px; padding: 2px; border: 2px solid var(--os-ink); }
+  .sbar i { width: 7px; height: 10px; }
+  .sbar i.on { background: var(--os-ink); }
+  .shelf .sp { min-width: 40px; }
+  .shelf.stop { color: var(--os-muted); }
+  .shelf.stop .sbar { border-color: var(--os-muted); }
+  .shelf.stop .sbar i.on { background: var(--os-muted); }
+  /* Kapealla vain prosentit, ettei otsikkorivi kasva hyllyn ilmestyessä. */
+  @media (max-width: 879px) { html:not(.tv) .shelf .sl, html:not(.tv) .sbar { display: none; } }
   /* Selite lohkon yläpuolella ja paljaat tekstinapit käyttöjärjestelmän pinnalla. */
   .lbl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; min-height: 26px; margin: 0 0 6px; }
   .lbl h2 { margin: -4px; padding: 4px; display: flex; flex-wrap: wrap; gap: 12px; font-size: inherit; }
@@ -261,6 +273,11 @@
   .tape { position: relative; flex: none; width: 36px; height: 22px; padding: 0; border: 2px solid currentColor; border-radius: 0;
     background: transparent; color: var(--ink); --sq: currentColor; cursor: pointer; }
   .tape.kk { background: currentColor; --sq: var(--win); }
+  /* Hyllyssä (laitteella) olevat kasetit ovat valkoisia, puuttuvat haaleita; latautuva vilkkuu. */
+  .tape.nh { color: #7c7c7c; }
+  .tape.ld { animation: ld 1s steps(2, jump-none) infinite; }
+  @keyframes ld { from { color: #7c7c7c; } to { color: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) { .tape.ld { animation: none; } }
   .tape:focus-visible { outline: none; }
   .tape i { position: absolute; left: -2px; top: -2px; width: 2px; height: 2px; box-shadow: 8px 4px 0 var(--sq), 10px 4px 0 var(--sq), 6px 6px 0 var(--sq), 12px 6px 0 var(--sq), 4px 8px 0 var(--sq), 14px 8px 0 var(--sq), 4px 10px 0 var(--sq), 14px 10px 0 var(--sq), 6px 12px 0 var(--sq), 12px 12px 0 var(--sq), 8px 14px 0 var(--sq), 10px 14px 0 var(--sq), 24px 4px 0 var(--sq), 26px 4px 0 var(--sq), 22px 6px 0 var(--sq), 28px 6px 0 var(--sq), 20px 8px 0 var(--sq), 30px 8px 0 var(--sq), 20px 10px 0 var(--sq), 30px 10px 0 var(--sq), 22px 12px 0 var(--sq), 28px 12px 0 var(--sq), 24px 14px 0 var(--sq), 26px 14px 0 var(--sq), 12px 14px 0 var(--sq), 14px 14px 0 var(--sq), 16px 14px 0 var(--sq), 18px 14px 0 var(--sq), 20px 14px 0 var(--sq), 22px 14px 0 var(--sq); }
 
@@ -463,6 +480,7 @@
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
     </div>
+    <div class="shelf" id="shelf" aria-live="polite" hidden><span class="sl" id="shelfT"></span><span class="sbar" id="sbar" aria-hidden="true"></span><span class="sp" id="shelfP"></span></div>
     <button class="tbb" id="eject" type="button" title="Vaihda koodi" hidden data-px>⏏ Vaihda</button>
   </header>
 
@@ -800,6 +818,7 @@
       osd(null);
       select(i, false, n >= 1);
       probeAll();
+      shelfStart();
     }, function (e) {
       if (S.code !== code) return;
       failOpen(code, e.code);
@@ -816,6 +835,7 @@
     S.data = null; S.files = []; S.cur = -1; S.away = null; S.fP = S.fL = ""; S.top = false;
     if (S.full) setFull(false);
     unload();
+    shelfStop();
     document.title = "VideoKoti";
     setText($("title"), "");
     setText($("sub"), "");
@@ -843,7 +863,8 @@
       else if (f.set) group = "";
       var raw = String(f.title || ""), mt = meta(raw);
       var o = { i: i, url: String(f.url || ""), raw: raw, title: mt.title, span: mt.span, people: mt.people, places: mt.places,
-        head: f.name ? String(f.name) : "", group: group };
+        head: f.name ? String(f.name) : "", group: group,
+        key: typeof f.key === "string" && /^[a-z0-9]{8,80}$/i.test(f.key) ? f.key : "", size: +f.size > 0 ? +f.size : 0 };
       var w = when(raw, group);
       o.y = w.y; o.m = w.m; o.d = w.d;
       return o;
@@ -896,6 +917,7 @@
         S.fetchedAt = Date.now();
         d.files.forEach(function (f, i) { S.files[i].url = String(f.url || ""); });
         renderList();
+        shelfKick();
         return;
       }
       var title = S.cur >= 0 ? S.files[S.cur].raw : "";
@@ -907,6 +929,7 @@
       S.cur = S.kk = i;
       mark();
       probeAll();
+      shelfStart();
     });
   }
 
@@ -1079,7 +1102,7 @@
   // kesken toiston, ja vanhentunut linkki huomataan ennen kuin mitään näkyy. Muistissa on yksi pätkä kerrallaan.
   // L.i = ladattava tai ladattu pätkä, busy = lataus käynnissä, done = valmis (video.src on blob-osoite).
 
-  var L = { i: -1, gen: 0, busy: false, done: false, play: false, got: 0, total: 0, url: "", ctrl: null };
+  var L = { i: -1, gen: 0, busy: false, done: false, play: false, got: 0, total: 0, url: "", ctrl: null, shelf: false, next: null, fail: null };
   var SEG = 20;
   (function () { var b = $("lbar"); for (var k = 0; k < SEG; k++) b.appendChild(document.createElement("i")); })();
 
@@ -1087,7 +1110,7 @@
     L.gen++;
     if (L.ctrl) { try { L.ctrl.abort(); } catch (e) {} }
     L.ctrl = null;
-    L.i = -1; L.busy = L.done = L.play = false; L.got = L.total = 0;
+    L.i = -1; L.busy = L.done = L.play = L.shelf = false; L.got = L.total = 0; L.next = L.fail = null;
     if (!video.paused) video.pause();
     wantPlay = false;
     if (video.getAttribute("src")) { video.removeAttribute("src"); try { video.load(); } catch (e) {} }
@@ -1102,17 +1125,48 @@
       return;
     }
     unload();
-    var gen = L.gen, retried = false;
+    var gen = L.gen, retried = false, f = S.files[i];
     L.i = i; L.busy = true; L.play = !!play;
-    var ctrl = window.AbortController ? new AbortController() : null;
-    L.ctrl = ctrl;
     function fail(e) {
       if (gen !== L.gen) return;
       L.busy = false; L.ctrl = null;
       osd("play", e && e.code === "network" ? "network" : "play");
     }
+    function done(blob) {
+      if (!blob || gen !== L.gen) return;
+      L.busy = false; L.done = true; L.ctrl = null; L.shelf = false;
+      L.got = L.total = blob.size;
+      L.url = URL.createObjectURL(blob);
+      video.src = L.url;
+      if (L.play) startPlay(); else scr();
+      info();
+    }
+    // Hyllyssä oleva pätkä luetaan laitteelta; muuten se ladataan hyllyyn ensimmäisenä ja luetaan sieltä.
+    // Ilman hyllyä (ei tukea, ei tunnistetta tai tila loppui) pätkä ladataan suoraan muistiin.
     function go() {
       if (gen !== L.gen) return;
+      if (H.have[f.key]) {
+        L.shelf = false;
+        H.cache.match(hkey(f)).then(function (res) { return res ? res.blob() : null; }).then(function (blob) {
+          if (gen !== L.gen) return;
+          if (blob) done(blob); else { delete H.have[f.key]; shelfPaint(); go(); }
+        }, function () { if (gen === L.gen) { delete H.have[f.key]; shelfPaint(); go(); } });
+        return;
+      }
+      if (shelfWant(i)) {
+        L.shelf = true;
+        L.got = H.i === i ? H.got : 0; L.total = H.i === i ? H.total : f.size;
+        progress();
+        return;
+      }
+      L.shelf = false;
+      net();
+    }
+    L.next = go;
+    function net() {
+      if (gen !== L.gen) return;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      L.ctrl = ctrl;
       L.got = L.total = 0;
       progress();
       fetch(S.files[i].url, ctrl ? { signal: ctrl.signal } : {}).then(function (res) {
@@ -1132,23 +1186,14 @@
           });
         }
         return pump();
-      }).then(function (blob) {
-        if (!blob || gen !== L.gen) return;
-        L.busy = false; L.done = true; L.ctrl = null;
-        L.got = L.total = blob.size;
-        L.url = URL.createObjectURL(blob);
-        video.src = L.url;
-        if (!S.dur[i]) video.addEventListener("loadedmetadata", function m() { video.removeEventListener("loadedmetadata", m); }, { once: true });
-        if (L.play) startPlay(); else scr();
-        info();
-      }).catch(function (e) {
+      }).then(done).catch(function (e) {
         if (gen !== L.gen || (e && e.name === "AbortError")) return;
         // Dropboxin linkki on todennäköisesti vanhentunut: lista haetaan uudelleen (enintään kerran minuutissa) ja
         // lataus alkaa alusta.
         if (!retried && Date.now() - S.retryAt >= RETRY_GAP) {
           retried = true;
           S.retryAt = Date.now();
-          refresh().then(function () { if (S.files[i] && L.gen === gen) go(); }, function (x) {
+          refresh().then(function () { if (S.files[i] && L.gen === gen) net(); }, function (x) {
             if (x && x.message === "vaihtui") return;
             fail(x);
           });
@@ -1157,10 +1202,202 @@
         fail(e);
       });
     }
+    L.fail = fail;
     go();
     scr();
     info();
   }
+
+  // ---- Hylly: koko kansio laitteelle ------------------------------------------------
+  // Kansion pätkät tallennetaan taustalla yksi kerrallaan selaimen levytallennukseen (Cache API), josta ne soivat
+  // suoraan ilman verkkoa; kasetit ovat hyllyssä seuraavallakin kerralla. Avain on workerin antama sisällön tunniste
+  // (key), joten vanheneva linkki tai nimen vaihto ei lataa samaa tiedostoa uudelleen. Katsottavaksi valittu pätkä menee
+  // jonon kärkeen (kesken oleva tausta-lataus keskeytyy ja alkaa myöhemmin alusta). Tilan loppuessa hylly pysähtyy ja
+  // pätkät ladataan kuten ennen yksi kerrallaan muistiin.
+  var SHELF = "viideo-hylly-1", SHELF_SEG = 10, SHELF_PAUSE = 60 * 1000, SHELF_MARGIN = 64 * 1048576;
+  var H = { ok: !!(window.caches && window.ReadableStream && window.Response && window.isSecureContext !== false),
+    on: false, cache: null, have: {}, i: -1, gen: 0, ctrl: null, got: 0, total: 0, prio: -1, full: false, skip: {},
+    paused: 0, timer: 0 };
+  (function () { var b = $("sbar"); for (var k = 0; k < SHELF_SEG; k++) b.appendChild(document.createElement("i")); })();
+  function hkey(f) { return location.origin + "/viideo/hylly/" + encodeURIComponent(f.key); }
+  function shelfCls(f) { return !H.on || !f.key ? "" : H.i === f.i ? " nh ld" : H.have[f.key] ? "" : " nh"; }
+
+  function shelfStop() {
+    H.gen++;
+    if (H.ctrl) { try { H.ctrl.abort(); } catch (e) {} }
+    clearTimeout(H.timer);
+    H.on = false; H.ctrl = null; H.i = H.prio = -1; H.got = H.total = 0; H.skip = {}; H.paused = 0; H.full = false;
+    shelfPaint();
+  }
+  function shelfStart() {
+    shelfStop();
+    if (!H.ok || !S.files.some(function (f) { return f.key; })) return;
+    var gen = H.gen;
+    caches.open(SHELF).then(function (c) {
+      H.cache = c;
+      return c.keys();
+    }).then(function (reqs) {
+      if (gen !== H.gen) return;
+      H.have = {};
+      var pre = location.origin + "/viideo/hylly/";
+      reqs.forEach(function (r) { if (r.url.indexOf(pre) === 0) H.have[decodeURIComponent(r.url.slice(pre.length))] = true; });
+      H.on = true;
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+      shelfPaint();
+      shelfNext();
+    }).catch(function () { if (gen === H.gen) { H.on = false; shelfPaint(); } });
+  }
+  // Uudet linkit (lista haettu uudelleen): virheiden takia keskeytynyt hylly jatkaa.
+  function shelfKick() {
+    if (!H.on || H.i >= 0) return;
+    H.skip = {}; H.paused = 0;
+    clearTimeout(H.timer);
+    shelfNext();
+  }
+  // Katsottavaksi valittu pätkä hyllyyn ensimmäisenä. false = hylly ei käytössä tälle pätkälle.
+  function shelfWant(i) {
+    var f = S.files[i];
+    if (!H.on || H.full || !f || !f.key) return false;
+    H.prio = i;
+    delete H.skip[i];
+    if (H.i === i) return true;
+    if (H.i >= 0) { H.gen++; if (H.ctrl) { try { H.ctrl.abort(); } catch (e) {} } H.ctrl = null; H.i = -1; }
+    clearTimeout(H.timer);
+    H.paused = 0;
+    shelfNext();
+    return H.i === i;
+  }
+  function shelfNext() {
+    if (!H.on || H.full || H.i >= 0) { shelfPaint(); return; }
+    var bg = !(navigator.connection && navigator.connection.saveData), pick = -1;
+    var p = S.files[H.prio];
+    if (p && p.key && !H.have[p.key] && !H.skip[p.i]) pick = p.i;
+    else if (bg) S.files.some(function (f) { if (f.key && !H.have[f.key] && !H.skip[f.i]) { pick = f.i; return true; } return false; });
+    if (pick < 0) {
+      // Kaikki yritetty: virheelliset uudelleen tauon jälkeen (lista haetaan silloin uudelleen, jos linkit ovat vanhoja).
+      if (Object.keys(H.skip).length) {
+        H.paused = Date.now();
+        H.timer = setTimeout(function () {
+          H.skip = {}; H.paused = 0;
+          if (Date.now() - S.fetchedAt > LINK_AGE) refresh().then(shelfKick, function () { shelfNext(); });
+          else shelfNext();
+        }, SHELF_PAUSE);
+      }
+      shelfPaint();
+      return;
+    }
+    shelfGet(pick);
+  }
+  // Tilan tarkistus: jos tila ei riitä, poistetaan hyllystä muiden kansioiden ja vanhojen versioiden pätkät.
+  function shelfRoom(size) {
+    if (!size || !navigator.storage || !navigator.storage.estimate) return Promise.resolve(true);
+    var enough = function (e) { return !e.quota || e.quota - (e.usage || 0) >= size + SHELF_MARGIN; };
+    return navigator.storage.estimate().then(function (e) {
+      if (enough(e)) return true;
+      var keep = {};
+      S.files.forEach(function (f) { if (f.key) keep[hkey(f)] = true; });
+      return H.cache.keys().then(function (reqs) {
+        return Promise.all(reqs.filter(function (r) { return !keep[r.url]; }).map(function (r) { return H.cache.delete(r); }));
+      }).then(function () { return navigator.storage.estimate(); }).then(enough);
+    }, function () { return true; });
+  }
+  function shelfGet(i) {
+    var f = S.files[i], gen = H.gen, ctrl = window.AbortController ? new AbortController() : null;
+    H.i = i; H.ctrl = ctrl; H.got = 0; H.total = f.size;
+    shelfPaint();
+    // Vanhat linkit uusitaan ensin (Dropboxin linkit vanhenevat neljässä tunnissa; iso kansio latautuu kauemmin).
+    var fresh = Date.now() - S.fetchedAt > LINK_AGE ? refresh() : Promise.resolve();
+    fresh.then(function () { return gen === H.gen ? shelfRoom(f.size) : false; }).then(function (room) {
+      if (gen !== H.gen) return null;
+      if (!room) { var q = new Error("quota"); q.name = "QuotaExceededError"; throw q; }
+      return fetch(f.url, ctrl ? { signal: ctrl.signal } : {});
+    }).then(function (res) {
+      if (!res || gen !== H.gen) return null;
+      if (!res.ok || !res.body || !res.body.getReader) { var x = new Error("http"); x.status = res.status; throw x; }
+      H.total = +res.headers.get("Content-Length") || f.size;
+      var rd = res.body.getReader();
+      var body = new ReadableStream({
+        pull: function (c) {
+          return rd.read().then(function (r) {
+            if (r.done) { c.close(); return; }
+            H.got += r.value.length;
+            shelfProgress();
+            c.enqueue(r.value);
+          });
+        },
+        cancel: function () { try { rd.cancel(); } catch (e) {} }
+      });
+      var h = { "Content-Type": res.headers.get("Content-Type") || "video/mp4" };
+      if (H.total) h["Content-Length"] = String(H.total);
+      return H.cache.put(hkey(f), new Response(body, { headers: h })).then(function () { return true; });
+    }).then(function (ok) {
+      if (!ok || gen !== H.gen) return;
+      H.have[f.key] = true;
+      H.i = -1; H.ctrl = null;
+      if (H.prio === i) H.prio = -1;
+      if (L.i === i && L.shelf && L.next) L.next();
+      shelfNext();
+    }).catch(function (e) {
+      if (gen !== H.gen) return;
+      H.i = -1; H.ctrl = null;
+      var quota = e && (e.name === "QuotaExceededError" || e.code === 22);
+      if (quota) H.full = true;
+      else H.skip[i] = true;
+      // Katsottavaksi odottava pätkä: tilan loppuessa suoraan muistiin; muuten sama virhekäsittely kuin ilman hyllyä.
+      if (L.i === i && L.shelf) {
+        if (quota && L.next) L.next();
+        else if (Date.now() - S.retryAt >= RETRY_GAP) {
+          S.retryAt = Date.now();
+          refresh().then(function () { if (L.i === i && L.next) L.next(); }, function (x) {
+            if (x && x.message === "vaihtui") return;
+            if (L.i === i && L.fail) L.fail(x);
+          });
+          return;
+        } else if (L.fail) L.fail(e);
+      }
+      shelfNext();
+    });
+  }
+  var shQ = false;
+  function shelfProgress() {
+    if (L.i === H.i && L.shelf) { L.got = H.got; L.total = H.total; progress(); }
+    if (shQ) return;
+    shQ = true;
+    setTimeout(function () { shQ = false; shelfPaint(); }, 250);
+  }
+  // Otsikkorivin tila: KANSIO 3/7, palkki ja prosentit (tavuista, kun koot tiedetään).
+  function shelfPaint() {
+    var box = $("shelf");
+    var fs = S.files.filter(function (f) { return f.key; });
+    box.hidden = !H.on || !fs.length;
+    each("#strip .tape", function (t) {
+      var f = S.files[+t.dataset.i], c = f ? shelfCls(f) : "";
+      t.classList.toggle("nh", c.indexOf("nh") >= 0);
+      t.classList.toggle("ld", c.indexOf("ld") >= 0);
+    });
+    if (box.hidden) return;
+    var n = 0, all = 0, got = 0, sized = fs.every(function (f) { return f.size; });
+    fs.forEach(function (f) {
+      if (H.have[f.key]) { n++; got += f.size; }
+      else if (f.i === H.i) got += Math.min(H.got, f.size);
+      all += f.size;
+    });
+    var pc = sized && all ? Math.floor(got * 100 / all) : Math.floor(n * 100 / fs.length);
+    if (n === fs.length) pc = 100;
+    var txt = n === fs.length ? "Kaikki laitteella" : H.full ? "Tila loppui " + n + "/" + fs.length
+      : H.paused ? "Tauko " + n + "/" + fs.length : "Kansio " + n + "/" + fs.length;
+    if (box._t !== txt) { box._t = txt; setText($("shelfT"), txt); }
+    if (box._p !== pc) {
+      box._p = pc;
+      setText($("shelfP"), pc + " %");
+      var on = Math.floor(pc * SHELF_SEG / 100);
+      Array.prototype.forEach.call($("sbar").children, function (b, k) { b.classList.toggle("on", k < on); });
+    }
+    box.classList.toggle("stop", !!(H.full || H.paused));
+    box.title = n === fs.length ? "Koko kansio on tällä laitteella." : H.full ? "Laitteen tallennustila ei riitä koko kansiolle."
+      : "Kansiota ladataan tälle laitteelle.";
+  }
+
   function startPlay() {
     wantPlay = true;
     scr();
@@ -1523,7 +1760,7 @@
 
   function tape(f) {
     var k = S.kk >= 0 ? S.kk : S.cur;
-    var t = el("button", "tape" + (f.i === S.cur ? " cur" : "") + (f.i === k ? " kk" : ""));
+    var t = el("button", "tape" + (f.i === S.cur ? " cur" : "") + (f.i === k ? " kk" : "") + shelfCls(f));
     t.type = "button";
     t.dataset.i = f.i;
     t.tabIndex = f.i === k ? 0 : -1;

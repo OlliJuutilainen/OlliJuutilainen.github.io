@@ -55,7 +55,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
 
 ### Worker
 
-- `GET /api/viideo?k=<koodi>` palauttaa kansiokeikan muodon `{ v, title, sub?, folder, files: [{ url, title, set?, name? }] }`.
+- `GET /api/viideo?k=<koodi>` palauttaa kansiokeikan muodon `{ v, title, sub?, folder, files: [{ url, title, set?, name?, key?, size? }] }`.
+  `key` on sisällön tunniste (`d` + Dropboxin `content_hash` tai `g` + Driven `md5Checksum`) ja `size` tavuina
+  (`VIIDEO_KANSIO.fileInfo`); kansiokeikan vastaus ei saa niitä.
   Virheet: `bad_key` 400, `not_found` 404, `invalid_fields` 500 ja kansiovirheet kuten kansiokeikassa (`folder_empty`,
   `too_many_files` ym. 502, puuttuvat avaimet 500).
 - Kansiofunktiot (`folderFiles`, `dropboxFolderFiles`, `driveFolderFiles`, `folderTracks`) ottavat lajin, jonka oletus on
@@ -84,6 +86,16 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   muistiin (blob) ja soi vasta sitten; muistissa on yksi pätkä kerrallaan (`loadClip`, `unload`). Lataus näkyy
   kuvaruudussa karkeana: iso kasetti, *LADATAAN*, 20 palikan jana, prosentit ja megatavut. Epäonnistunut lataus hakee
   listan uudelleen (enintään kerran minuutissa) ja aloittaa alusta; muuten *Verkkovirhe* ja *Uudelleen*.
+- **Hylly: koko kansio laitteelle** (käyttäjän päätös): kansion avauduttua pätkät tallennetaan taustalla yksi kerrallaan
+  selaimen levytallennukseen (Cache API `viideo-hylly-1`, avain `/viideo/hylly/<key>`), myös TV-sovelluksessa. Hyllyssä
+  oleva pätkä soi laitteelta ilman latausta; katsottavaksi valittu pätkä menee jonon kärkeen (kesken oleva tausta-lataus
+  keskeytyy) ja latausnäkymä näyttää sen etenemisen. Otsikkorivillä *⏏ Vaihda*-napin vieressä *KANSIO 3/7*, palkki ja
+  prosentit (kapealla vain prosentit, ettei rivi kasva), lopuksi *KAIKKI LAITTEELLA*. Aikajanalla puuttuvat kasetit
+  ovat haaleita ja latautuva vilkkuu. Ennen jokaista pätkää tarkistetaan tila (`navigator.storage.estimate`); jos se ei
+  riitä, hyllystä poistetaan muiden kansioiden ja vanhojen versioiden pätkät, ja jos ei vieläkään, *TILA LOPPUI* ja
+  pätkät ladataan kuten ilman hyllyä (muistiin). Epäonnistunut pätkä ohitetaan; kun muuta ei ole, *TAUKO* minuutiksi.
+  Yli 3,5 tuntia vanha lista haetaan uudelleen ennen seuraavaa pätkää. Ilman `key`tä tai Cache API:a hyllyä ei ole.
+  Säästötilassa (`navigator.connection.saveData`) vain katsottavat pätkät menevät hyllyyn.
 - **Kuvaruutu kohdistimen mukaan**: kun mitään ei ole ladattu tai kohdistin on toisessa pätkässä eikä mikään soi,
   kuvaruutu näyttää kohdistimen pätkän: pieni kansikuva (kehys neljänneksen kohdalta, enintään 8 s, luetaan
   irrallisella videolla vain kohdistimen pätkästä), numero, otsikko, aika ja kesto sekä kehotteet *⏎ KATSO* ja
