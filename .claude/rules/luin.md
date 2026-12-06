@@ -37,9 +37,9 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - `luin/sanaselitys.js` (`LuinSana`): sanaselityksen moottori (ketju, määritelmät, perusmuoto, alkuperä, istunto), yhteinen
   luin.html:lle ja sanaselityssivulle; luin.html:ssä vain tekstin ympäristö (`skYmparisto()`, `skKieli()`). `?v=` kuten md.js:n
   (sivut luin.html ja `luin/sanaselitys.html`). Muutos koskee molempia: aja `sanaselitys-testi.js`, joka testaa myös sivun.
-- **Lukemiston merkki** (käyttäjän valinta): hyllyrivi, josta yksi kirja on nostettu ruosteella ja selkänauhoin (`svg.lukemisto`), pinon
+- **Lukemiston merkki** (käyttäjän valinta): kolme kirjaa hyllyllä, kaksi pystyssä ja kolmas niihin nojaten ruosteella ja selkänauhoin (`svg.lukemisto`), pinon
   *LUKIMESSA LUETTAVAA* -linkin perässä (alleviivaus sanan alta merkkiin asti kuten sanaselityksessä) ja sivustot.html:n otsikossa;
-  sama SVG kahdesti, pidä yhtenevinä. Luonnokset tusina-radassa `myssy/luin-lukemiston-merkki-3.html` (C3).
+  sama SVG kahdesti, pidä yhtenevinä. Aiemmat luonnokset tusina-radassa `myssy/luin-lukemiston-merkki-3.html`.
 - `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan (alaotsikko kursiivilla *lukimen ulkopuolisena*), käyttäjän oikotie; pinon linkeissä heti
   *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (pysty, ruoste), perässä sanaselityksen merkki (linssi ruosteella kuten IK_SANASTO, lambda harmaalla; ei alleviivausta); rivi on yksi linkki, alleviivaus sanan alta lambdaan asti, ei merkin alle (käyttäjän päätös). Logo ja pinomerkki kuten muilla alasivuilla (käyttäjän päätös; alasivujen pinomerkin vasemmalla *Takaisin pinoon* samassa linkissä, `.km-teksti`, jottei merkki näytä avoimen sivun nimeltä); pinomerkki on `body`n lapsi, koska kapeassa 34rem-palstassa muiden sivujen kaava siirtäisi sen pinon kohdalta. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
   alussa on kielikoodi ja kaksoispiste (`fi:`, `en:`, käyttäjän päätös): silloin haku on kuin sen kielen leipätekstissä.
