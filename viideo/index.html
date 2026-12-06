@@ -426,6 +426,9 @@
     .names2 { column-gap: 12px; }
     .names2 .foot { font-size: min(var(--fs), max(8px, calc(7.8vw - 19.7px))); letter-spacing: 0.16em; }
   }
+  /* Kun ohjain näkyy, painatusten alareuna (perusviiva) on nappien alareunan tasalla eikä REC-lieriön (käyttäjän
+     päätös); siirto ei muuta palkin korkeutta. */
+  @media (min-width: 880px) { html:not(.tv) .names2 { position: relative; top: 5.2px; } }
   .foot { --fs: 13.1px; margin: 0; font: 400 var(--fs)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Ohjain kameran painatusten tapaan, symboleina eikä sanoina: valintasarja (Tab, nuolet, ⏎, Esc) yhtenä kehystettynä
      ryhmänä, toiston napit (« ▶‖ » ja koko ruutu) symboleina, niiden näppäin pienenä painatuksena yläpuolella. Napit
