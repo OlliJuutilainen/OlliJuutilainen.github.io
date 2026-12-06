@@ -243,39 +243,10 @@
   .tk-msg { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 0.6em 0.9em; }
   .tk .field { background: #fff; }
   .tk .mirror { color: var(--blue); }
-  /* Virityskuva (kansio auki, mitään ei ole valittu; käyttäjän päätös): harmaa ruudukko, keskellä väripalkit,
-     harmaaporras, musta kenttä, jossa jakolinjan vasemmalla VIDEO ja oikealla KOTI, taajuuspalkit ja alaraita.
-     Kaikki kovareunaisia värialueita (linear-gradient vain ruudukkoon ja taajuuspalkkeihin). */
-  .vk { position: absolute; inset: 0; display: flex; padding: 5.77cqw 11.76cqw; overflow: hidden; --g: max(1px, 0.4cqw);
-    --bw: max(2px, 0.6cqw); background-color: #3e3e3e;
-    background-image: linear-gradient(90deg, #d6d6d6 var(--g), transparent var(--g)), linear-gradient(#d6d6d6 var(--g), transparent var(--g));
-    background-size: calc(100% / 17) calc(100% / 13); background-position: calc(100% / 17 / 2) calc(100% / 13 / 2); }
-  .vk-in { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #000; }
-  .vk .bars { flex: 0 0 22%; display: flex; }
-  .vk .bars i { flex: 1; }
-  .vk .bars i:nth-child(1) { background: #c6c6c8; } .vk .bars i:nth-child(2) { background: #bec137; }
-  .vk .bars i:nth-child(3) { background: #28b7b7; } .vk .bars i:nth-child(4) { background: #1fb122; }
-  .vk .bars i:nth-child(5) { background: #a917aa; } .vk .bars i:nth-child(6) { background: #a71110; }
-  .vk .bars i:nth-child(7) { background: #08069b; } .vk .bars i:nth-child(8) { background: #000; }
-  .vk-steps, .vk-burst, .vk-low { display: flex; }
-  .vk-steps { flex: 0 0 8%; }
-  .vk-steps i, .vk-burst i, .vk-low i { flex: 1; }
-  /* Jakolinja kentän keskellä koko korkeudelta: VIDEO vasemmalla, KOTI oikealla. */
-  .vk-name { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: #f7f7f7;
-    --u: 2px; border-top: var(--bw) solid #f7f7f7; border-bottom: var(--bw) solid #f7f7f7; }
-  .vk-name > span { display: flex; align-self: stretch; align-items: center; justify-content: flex-end; padding: 0 1.4em 0 0.4em; }
-  .vk-name > span + span { justify-content: flex-start; padding: 0 0.4em 0 1.4em; border-left: var(--bw) solid #f7f7f7; }
-  .vk-burst { flex: 0 0 11%; }
-  .vk-burst i:nth-child(1) { background: repeating-linear-gradient(90deg, #f7f7f7 0 1.6cqw, #000 1.6cqw 3.2cqw); }
-  .vk-burst i:nth-child(2) { background: repeating-linear-gradient(90deg, #f7f7f7 0 1.1cqw, #000 1.1cqw 2.2cqw); }
-  .vk-burst i:nth-child(3) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.8cqw, #000 0.8cqw 1.6cqw); }
-  .vk-burst i:nth-child(4) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.55cqw, #000 0.55cqw 1.1cqw); }
-  .vk-burst i:nth-child(5) { background: repeating-linear-gradient(90deg, #f7f7f7 0 0.4cqw, #000 0.4cqw 0.8cqw); }
-  .vk-low { flex: 0 0 7%; }
-  @container (min-width: 300px) { .vk-name { --u: 3px; } }
-  @container (min-width: 400px) { .vk-name { --u: 4px; } }
-  @container (min-width: 560px) { .vk-name { --u: 5px; } }
-  @container (min-width: 720px) { .vk-name { --u: 6px; } }
+  /* Virityskuva (kansio auki, mitään ei ole valittu; käyttäjän päätös): 192 × 144 pikselin kuva, joka piirretään
+     kerran kankaalle (drawCard) ja suurennetaan kovin pikselein. */
+  .vk { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges; image-rendering: pixelated; }
   .tk p { margin: 0; }
   .tk form { display: flex; flex-direction: column; gap: 0.6em; }
   .tk label { display: block; }
@@ -377,6 +348,7 @@
      REC-nappi on aivan vasemmassa yläkulmassa: sama marginaali (5 u) vasemmalle ja ylös, ja vasemman yläkulman
      pyöristys on samankeskinen renkaan kanssa (säde = renkaan säde 24 u + marginaali). Oikea yläkulma on suora.
      Palkin korkeus 74,6 u = 5 + REC 48 + 21,6. */
+  .hw { -webkit-user-select: none; user-select: none; pointer-events: none; cursor: default; }
   .hw { --lh: 19.2px; --u: calc(var(--lh) / 32); flex: none; display: flex; align-items: center; flex-wrap: wrap;
     gap: calc(var(--u) * 14) calc(var(--u) * 26);
     padding: calc(var(--u) * 5) calc(var(--u) * 24) calc(var(--u) * 21.6) calc(var(--u) * 5);
@@ -423,12 +395,12 @@
   .foot { --fs: 13.1px; margin: 0; font: 400 var(--fs)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
   /* Ohjain kameran painatusten tapaan, symboleina eikä sanoina: valintasarja (Tab, nuolet, ⏎, Esc) yhtenä kehystettynä
      ryhmänä, toiston napit (« ▶‖ » ja koko ruutu) symboleina, niiden näppäin pienenä painatuksena yläpuolella. Napit
-     toimivat myös napsauttamalla, ja Tabilla ne ovat oma osionsa (nuolet ja Enter). Kapeammalla kuin 880 px ei ohjainta. */
+     ovat pelkkiä painatuksia: alapalkkiin ei pääse näppäimillä eikä hiirellä, eikä sen tekstiä voi maalata (käyttäjän
+     päätös). Kapeammalla kuin 880 px ei ohjainta. */
   .keys { --k: 18px; display: none; align-self: center; margin: 0 max(0px, calc(25vw - 319px)) 0 auto; flex-wrap: wrap;
     align-items: flex-end; gap: 6px 12px; min-width: 0; }
   @media (min-width: 880px) { .keys:not([hidden]) { display: flex; } }
   .kset { display: flex; align-items: center; gap: 4px; margin-bottom: -4px; padding: 3px; border: 1px solid #4a4a4c; }
-  .keys.sec-top .kset, .keys.sec-top .kg .kb { border-color: var(--hw-ink); }
   .kg { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   /* Napin yläpuolella pienenä sen merkitys (symboli); kehyksessä painettava näppäin. */
   .kl { --k: 14px; display: flex; align-items: center; justify-content: center; gap: 2px; height: 12px;
@@ -438,8 +410,6 @@
   .kb { --kbg: var(--hw); display: flex; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box;
     height: var(--k); min-width: var(--k); padding: 0 calc(var(--k) * 0.2); border: 1.5px solid var(--key-ink); border-radius: 0;
     background: var(--kbg); color: var(--key-ink); font: 700 calc(var(--k) * 0.55)/1 var(--sans); white-space: nowrap; }
-  button.kb { cursor: pointer; }
-  html.hiiri button.kb:hover, .kb:focus-visible, .kb.kk { outline: none; --kbg: var(--key-ink); color: var(--hw); }
   /* Hiiritilassa näppäinryhmää (Tab, nuolet, Enter, Esc) ei ole: siellä ei käytetä näppäimiä. */
   html.hiiri .keys .kset { display: none; }
   /* Nuolet kolmioina (tarkka koko). */
@@ -551,15 +521,7 @@
         </div>
         <div class="vcr" id="vcr" aria-hidden="true" hidden></div>
         <div class="vhint" id="vhint" aria-hidden="true" hidden></div>
-        <div class="vk" id="card" aria-hidden="true" hidden>
-          <div class="vk-in">
-            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="vk-steps"><i style="background:#000"></i><i style="background:#2e2e2e"></i><i style="background:#5e5e5e"></i><i style="background:#8f8f8f"></i><i style="background:#c3c3c3"></i><i style="background:#f7f7f7"></i></div>
-            <div class="vk-name"><span data-px>VIDEO</span><span data-px>KOTI</span></div>
-            <div class="vk-burst"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="vk-low"><i style="background:#bb3860"></i><i style="background:#f7f7f7"></i><i style="background:#6047ff"></i><i style="background:#000"></i></div>
-          </div>
-        </div>
+        <canvas class="vk" id="card" width="192" height="144" aria-hidden="true" hidden></canvas>
         <div class="tk" id="osd">
           <div class="tk-in">
             <div class="tk-msg" id="tkm">
@@ -621,20 +583,20 @@
       <p class="foot">TUSINASOFT</p>
     </div>
   </div>
-  <div class="keys" id="keys" aria-label="Ohjain" data-sec="napit">
+  <div class="keys" id="keys" aria-hidden="true">
     <div class="kset">
-      <button class="kb" type="button" data-k="Tab" title="Tab: seuraava osio">TAB</button>
-      <button class="kb" type="button" data-k="ArrowLeft" aria-label="Vasemmalle"><i class="ar l"></i></button>
-      <button class="kb" type="button" data-k="ArrowUp" aria-label="Ylös"><i class="ar u"></i></button>
-      <button class="kb" type="button" data-k="ArrowDown" aria-label="Alas"><i class="ar d"></i></button>
-      <button class="kb" type="button" data-k="ArrowRight" aria-label="Oikealle"><i class="ar r"></i></button>
-      <button class="kb" type="button" data-k="Enter" title="Enter: katso" aria-label="Katso">⏎</button>
-      <button class="kb" type="button" data-k="Escape" title="Esc: osion valinta">ESC</button>
+      <span class="kb" data-k="Tab" title="Tab: seuraava osio">TAB</span>
+      <span class="kb" data-k="ArrowLeft" aria-label="Vasemmalle"><i class="ar l"></i></span>
+      <span class="kb" data-k="ArrowUp" aria-label="Ylös"><i class="ar u"></i></span>
+      <span class="kb" data-k="ArrowDown" aria-label="Alas"><i class="ar d"></i></span>
+      <span class="kb" data-k="ArrowRight" aria-label="Oikealle"><i class="ar r"></i></span>
+      <span class="kb" data-k="Enter" title="Enter: katso" aria-label="Katso">⏎</span>
+      <span class="kb" data-k="Escape" title="Esc: osion valinta">ESC</span>
     </div>
-    <div class="kg"><span class="kl" aria-hidden="true"><i class="ar r"></i><i class="pz"></i></span><button class="kb" type="button" data-k="p" title="P: toisto ja tauko" aria-label="P: toisto ja tauko">P</button></div>
-    <div class="kg"><span class="kl" aria-hidden="true">«</span><button class="kb" type="button" data-k="r" title="R: kelaa taaksepäin" aria-label="R: kelaa taaksepäin">R</button></div>
-    <div class="kg"><span class="kl" aria-hidden="true">»</span><button class="kb" type="button" data-k="f" title="F: kelaa eteenpäin" aria-label="F: kelaa eteenpäin">F</button></div>
-    <div class="kg"><span class="kl" aria-hidden="true"><i class="fs"></i></span><button class="kb" type="button" data-k="k" title="K: koko ruutu" aria-label="K: koko ruutu">K</button></div>
+    <div class="kg"><span class="kl" aria-hidden="true"><i class="ar r"></i><i class="pz"></i></span><span class="kb" data-k="p" title="P: toisto ja tauko" aria-label="P: toisto ja tauko">P</span></div>
+    <div class="kg"><span class="kl" aria-hidden="true">«</span><span class="kb" data-k="r" title="R: kelaa taaksepäin" aria-label="R: kelaa taaksepäin">R</span></div>
+    <div class="kg"><span class="kl" aria-hidden="true">»</span><span class="kb" data-k="f" title="F: kelaa eteenpäin" aria-label="F: kelaa eteenpäin">F</span></div>
+    <div class="kg"><span class="kl" aria-hidden="true"><i class="fs"></i></span><span class="kb" data-k="k" title="K: koko ruutu" aria-label="K: koko ruutu">K</span></div>
   </div>
   <div class="keys tvk" id="tvkeys" aria-label="Kaukosäädin">
     <div class="kset">
@@ -664,12 +626,11 @@
   // cur = soiva tai valittu pätkä, kk = kohdistin (kaukosäätimen nuolet tai hiiri).
   // TV-tilassa full = koko ruutu ilman Fullscreen API:a, away = kohdistin vuosiluvussa tai Vaihda-napissa,
   // back = Vaihda-napin jälkeen edellinen koodi (takaisin palaa siihen).
-  // Osiot (työpöytä): sec = valittu osio (aika, lista, ihmiset, paikat, napit), top = osion valinta (Esc), kb = alapalkin
-  // napin kohdistin, tk = ihmisten ja paikkojen kohdistimet, fP ja fL = rajaus (ihminen, paikka; pienillä kirjaimilla).
+  // Osiot (työpöytä): sec = valittu osio (yla, aika, ihmiset, paikat), top = osion valinta (Esc), tk = ihmisten ja paikkojen kohdistimet, fP ja fL = rajaus (ihminen, paikka; pienillä kirjaimilla).
   // osd = kuvaruudun peittävä tila (form, load, play) tai null; mode = ohjaustapa (kake tai hiiri), yk = yläpalkin
   // napin kohdistin. Mikään ei käynnisty itsestään (käyttäjän päätös): Enter lataa pätkän, toinen Enter soittaa.
   var S = { code: "", data: null, files: [], dur: [], cur: -1, kk: -1, sel: 0, fetchedAt: 0, retryAt: 0, zoom: 0, probeGen: 0,
-    full: false, away: null, back: "", sec: "aika", top: false, kb: 0, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
+    full: false, away: null, back: "", sec: "aika", top: false, yk: 0, tk: { ihmiset: 0, paikat: 0 }, fP: "", fL: "",
     osd: null, mode: "kake", played: false, tvTag: false };
   var wantPlay = false, lastPointer = "mouse", viaPointer = false;
 
@@ -813,6 +774,56 @@
       mirror();
     }
   }
+  // Virityskuva pikseleinä (192 × 144): harmaa ruudukko ja ympyrä, väripalkit, harmaaporras, musta nimikenttä
+  // jakolinjalla (vasemmalla harvennettu VIDEO, oikealla kalteva KOTI pikselikirjasimella), taajuusraidat, kiila ja
+  // porrastetut väriliu'ut. Ei kuvatiedostoa; kovat reunat (käyttäjän päätös: pikselityyli).
+  function drawCard() {
+    var c = $("card").getContext("2d"), x, y;
+    function r(x1, y1, w, h, col) { c.fillStyle = col; c.fillRect(x1, y1, w, h); }
+    r(0, 0, 192, 144, "#3f3f3f");
+    for (x = 6; x < 192; x += 10) r(x, 0, 1, 144, "#fff");
+    for (y = 2; y < 144; y += 10) r(0, y, 192, 1, "#fff");
+    ["#bfbfbf", "#bfbf00", "#00bfbf", "#00bf00", "#bf00bf", "#bf0000", "#0000bf", "#000"].forEach(function (col, k) { r(36 + 15 * k, 22, 15, 30, col); });
+    [["#000", 36], ["#404040", 60], ["#808080", 84], ["#bfbfbf", 108], ["#fff", 132]].forEach(function (a) { r(a[1], 52, 24, 20, a[0]); });
+    r(36, 72, 120, 50, "#fff");
+    r(55, 72, 40, 10, "#000");
+    r(97, 72, 40, 10, "#000");
+    r(96, 52, 1, 30, "#fff");
+    function word(str, x0, stride, slant) {
+      str.split("").forEach(function (ch, k) {
+        var code = FONT[ch];
+        for (var row = 0; row < 7; row++) {
+          var v = parseInt(code.charAt(row), 32), sh = slant ? (row < 2 ? 2 : row < 5 ? 1 : 0) : 0;
+          for (var col = 0; col < 5; col++) if (v & (1 << (4 - col))) r(x0 + k * stride + col + sh, 74 + row, 1, 1, "#fff");
+        }
+      });
+    }
+    word("VIDEO", 57, 8, false);
+    word("KOTI", 101, 7, true);
+    r(50, 82, 106, 10, "#808080");
+    [[52, 20, 3], [74, 20, 2], [98, 20, 1]].forEach(function (a) {
+      for (x = 0; x < a[1]; x++) r(a[0] + x, 82, 1, 10, Math.floor(x / a[2]) % 2 ? "#000" : "#fff");
+    });
+    r(121, 82, 29, 10, "#b08000");
+    for (y = 0; y < 10; y++) r(94, 92 + y, Math.max(1, 4 - Math.floor(y * 4 / 10)), 1, "#000");
+    // Väriliu'ut kahdeksana portaana kohti mustaa.
+    [[102, [255, 16, 96]], [112, [96, 64, 255]]].forEach(function (a) {
+      for (var k = 0; k < 8; k++) {
+        var f = k < 2 ? 1 : 1 - (k - 1) / 7, col = a[1].map(function (v) { return Math.round(v * f); });
+        r(36 + k * 10, a[0], 10, 10, "rgb(" + col.join(",") + ")");
+      }
+    });
+    r(116, 102, 40, 20, "#606060");
+    // Ympyrä (keskipisteen algoritmi), päällimmäisenä.
+    var cx = 96, cy = 72, rr = 67, px = rr, py = 0, e = 1 - rr;
+    while (px >= py) {
+      [[px, py], [py, px], [-py, px], [-px, py], [-px, -py], [-py, -px], [py, -px], [px, -py]].forEach(function (p) { r(cx + p[0], cy + p[1], 1, 1, "#fff"); });
+      py++;
+      if (e < 0) e += 2 * py + 1; else { px--; e += 2 * (py - px) + 1; }
+    }
+  }
+  drawCard();
+
   // Kansio auki, mitään ei ole valittu: virityskuva.
   function card(on) {
     $("card").hidden = !on;
@@ -2046,18 +2057,18 @@
   });
 
   // ---- Osiot (työpöytä) -----------------------------------------------------------
-  // Tab vaihtaa osiota (yläpalkki, aikajana, ihmiset, paikat, alapalkin napit); nuolet ja Enter toimivat osion sisällä.
+  // Tab vaihtaa osiota (yläpalkki, aikajana, ihmiset, paikat; alapalkkiin ei pääse); nuolet ja Enter toimivat osion
+  // sisällä, ja nuolet kiertävät renkaan aikajana ▲ ihmiset ▶ paikat ▶ aikajana (ihmisistä ◀ aikajanaan).
   // Esc nousee ensin kuukausista vuosiin ja sitten osion valintaan: nuolet valitsevat osion, Enter menee sisään.
   // Hiiren liike osiossa valitsee sen (hiiritilassa). TV:ssä ei osioita (kaukosäätimen malli ks. tvKey).
 
-  var SECS = ["yla", "aika", "ihmiset", "paikat", "napit"];
+  var SECS = ["yla", "aika", "ihmiset", "paikat"];
   var DIR = { ArrowLeft: "l", ArrowRight: "r", ArrowUp: "u", ArrowDown: "d" };
-  function secEl(sec) { return sec === "napit" ? $("keys") : sec === "yla" ? $("top") : $(sec); }
+  function secEl(sec) { return sec === "yla" ? $("top") : $(sec); }
   function secShown(sec) { var e = secEl(sec); return !!(e && e.getClientRects().length); }
   function ylaBtns() { return [$("mK"), $("mH"), $("shelf"), $("eject")].filter(function (b) { return !b.hidden && b.getClientRects().length; }); }
   function secSet(sec, top) {
     if (TV) return;
-    if (sec !== "napit" && sec !== "yla") S.prev = sec;
     if (S.sec === sec && S.top === !!top) return;
     S.sec = sec;
     S.top = !!top;
@@ -2075,7 +2086,6 @@
       e.classList.toggle("sec-top", on && s === S.sec && S.top);
     });
     $("main").classList.toggle("aika-on", $("aika").classList.contains("sec-on"));
-    each("#keys button.kb", function (b, k) { b.classList.toggle("kk", on && S.sec === "napit" && !S.top && k === S.kb); });
     var yb = ylaBtns();
     if (S.yk >= yb.length) S.yk = Math.max(0, yb.length - 1);
     [$("mK"), $("mH"), $("shelf"), $("eject")].forEach(function (b) { b.classList.toggle("yk", on && S.sec === "yla" && !S.top && b === yb[S.yk]); });
@@ -2102,36 +2112,20 @@
     else if (sec === "yla") {
       if (dir === "l" || dir === "r") { S.yk = Math.max(0, Math.min(ylaBtns().length - 1, S.yk + (dir === "l" ? -1 : 1))); secPaint(); }
     } else if (TAGS[sec]) {
+      // Rengas (käyttäjän malli): aikajana ▲ ihmiset ▶ paikat ▶ aikajana; ihmisistä ◀ aikajanaan.
       if (dir === "u" || dir === "d") tagStep(sec, dir === "u" ? -1 : 1);
-      else if (sec === "ihmiset" && dir === "r") secSet("paikat");
-      else if (sec === "paikat" && dir === "l") secSet("ihmiset");
-    } else if (sec === "napit" && (dir === "l" || dir === "r")) {
-      var n = $("keys").querySelectorAll("button.kb").length;
-      S.kb = Math.max(0, Math.min(n - 1, S.kb + (dir === "l" ? -1 : 1)));
-      secPaint();
+      else if (sec === "ihmiset") secGo(dir === "r" ? "paikat" : "aika");
+      else secGo(dir === "l" ? "ihmiset" : "aika");
     }
   }
+  function secGo(sec) { secSet(sec, false); secIn(); }
   function secEnter(sec) {
     if (sec === "aika") {
       if (S.away && S.away.classList.contains("tick")) openYear(+S.away.dataset.y);
       else if (S.kk >= 0) act(S.kk);
     } else if (sec === "yla") { var y = ylaBtns()[S.yk]; if (y) y.click(); }
     else if (TAGS[sec]) toggleTag(sec, S.tk[sec]);
-    else if (sec === "napit") { var b = $("keys").querySelectorAll("button.kb")[S.kb]; if (b) kbPress(b.dataset.k); }
   }
-  // Alapalkin nappi (hiiri tai napit-osion Enter): nuolet ja ⏎ toimivat viimeksi valitussa sisältöosiossa.
-  function kbPress(k) {
-    var c = S.sec === "napit" ? S.prev || "aika" : S.sec, dir = DIR[k];
-    if (k === "Tab") secStep(1);
-    else if (k === "Escape") secSet(S.sec, true);
-    else if (dir) secArrow(c, dir);
-    else if (k === "Enter") secEnter(c);
-    else letterKey(k);
-  }
-  $("keys").addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("button.kb") : null;
-    if (b && S.files.length) kbPress(b.dataset.k);
-  });
 
   // ---- Kaukosäädin: näppäimistö -----------------------------------------------
   // Tab ja Esc osioiden välillä (yllä), nuolet ja Enter osion sisällä (aikajanalla Enter lataa kohdistimen pätkän ja
@@ -2140,7 +2134,8 @@
   // tavallisesti. Hiiritilassa näppäimet eivät toimi lainkaan (käyttäjän päätös), paitsi kirjoituskentässä.
 
   // Lähin kohde suuntaan dir; poikkeama sivulle painaa nelinkertaisesti.
-  function nearest(from, list, dir) {
+  // side = suurin sallittu poikkeama sivulle (px), valinnainen.
+  function nearest(from, list, dir, side) {
     var a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, best = null, bs = Infinity;
     list.forEach(function (t) {
       if (t === from) return;
@@ -2150,6 +2145,7 @@
       else if (dir === "d" && dy > 4) sc = dy + 4 * Math.abs(dx);
       else if (dir === "u" && dy < -4) sc = -dy + 4 * Math.abs(dx);
       else return;
+      if (side != null && Math.abs(dir === "u" || dir === "d" ? dx : dy) > side) return;
       if (sc < bs) { bs = sc; best = t; }
     });
     return best;
@@ -2161,14 +2157,17 @@
     var strip = $("strip"), list = Array.prototype.slice.call(strip.querySelectorAll(".tape, button.tick"));
     if (!list.length) return;
     var from = S.away && list.indexOf(S.away) >= 0 ? S.away : strip.querySelector(".tape.kk");
-    if (!from) { var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
-    var best = nearest(from, list, dir);
+    if (!from) { if (dir === "u") { secGo("ihmiset"); return; } var t0 = strip.querySelector(".tape"); if (t0) setCursor(+t0.dataset.i, true); return; }
+    // ▲▼ vain samassa sarakkeessa (kasettipino, vuosiluku), muuten ▲ jatkaisi kauas sivulle eikä pääsisi ihmisiin.
+    var best = nearest(from, list, dir, dir === "u" || dir === "d" ? TW : null);
     if (best) {
       if (best.classList.contains("tape")) setCursor(+best.dataset.i, true);
       else away(best);
       return;
     }
     if (S.zoom && (dir === "l" || dir === "r")) stepZoom(dir);
+    // Ylin kasetti: ▲ vie ihmisiin (rengas, ks. secArrow).
+    else if (dir === "u" && !TV) secGo("ihmiset");
   }
   function stepZoom(dir) {
     var ys = years(), y = ys[ys.indexOf(S.zoom) + (dir === "r" ? 1 : -1)];
