@@ -146,19 +146,20 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
   tuplanapsautus on koko ruutu. Valintasarjaa ei näytetä.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
-  kuvaruutu, aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
-  valittuna (käyttäjän päätös). **Ikkuna aktivoituu vain Enterillä** (käyttäjän päätös): nuolet ja Tab vain
+  kuvaruutu, aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään ikkuna ei ole
+  aktiivinen, ja kaukosäädintilassa kuvaruutu on valittuna (käyttäjän päätös). **Ikkuna aktivoituu vain Enterillä** (käyttäjän päätös): nuolet ja Tab vain
   valitsevat ikkunan (6 px:n sininen kehys, `S.top`), Enter täyttää sen siniseksi valkoisella kehyksellä ja vie
   kohdistimen sisään. **Aktiivisesta ikkunasta poistutaan vain Escillä** (käyttäjän päätös): listoissa ▲▼ kiertää
   päästä toiseen eikä ◀▶ tee mitään; aikajanalla reunalla ei tapahdu mitään (kuukausinäkymässä ◀▶ jatkaa vuoteen).
-  Valittujen ikkunoiden välillä nuolet kiertävät renkaan (käyttäjän malli, `RING`, `ringGo`): aikajanasta ▲
-  kuvaruutuun ja ▶ ihmisiin; kuvaruudusta ▼ aikajanaan, ▶ ihmisiin, ▲ ohjaustavan neliöihin; ihmisistä ◀ kuvaruutuun,
+  Valittujen ikkunoiden välillä nuolet kiertävät renkaan (käyttäjän malli, `RING`, `ringGo`): kuvaruudusta ▲
+  ohjaustavan neliöihin, ▼ aikajanaan, ▶ ihmisiin, ◀ paikkoihin; aikajanasta ▲ ja ▶ ihmisiin; ihmisistä ◀ kuvaruutuun,
   ▼ aikajanaan, ▶ paikkoihin, ▲ ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼
-  aikajanaan, ▲ ejectiin. Ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana), Tab aikajanan; Tab ja
+  aikajanaan, ▲ ejectiin. Hiiritilasta tultua (ei valintaa) ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana); Tab ja
   Shift+Tab kiertävät ikkunoita. Yläpalkin neljä nappia ovat kukin oma laatikkonsa renkaassa
   ilman aktiivitilaa (käyttäjän päätös): kohdistin (sininen kehys) näkyy heti, Enter painaa, ◀▶ viereiseen nappiin, ▼
   alla olevaan ikkunaan (valituksi), ▲ ja Esc eivät tee mitään. Palataan sinne, mistä
-  tultiin (käyttäjän päätös): jos aikajanaan tultiin listasta, sen ▲ palaa siihen listaan (`S.from`), listan ▲ palaa
+  tultiin (käyttäjän päätös): aikajanan ▲ palaa siihen ikkunaan, josta aikajanaan tultiin (`S.from`: kuvaruutu
+  tai lista), paikkojen ▶ kuvaruutuun, jos paikkoihin tultiin sieltä (`S.paikoille`), listan ▲ palaa
   siihen yläpalkin nappiin, josta listaan tultiin (`S.ylaNappi`), ja ohjaustavan neliöstä ▼ palaa kuvaruutuun, jos
   sieltä tultiin (`S.ylaTulo`). **Kuvaruutu omana ikkunanaan** (käyttäjän päätös): valittuna sininen kehys, aktiivisena
   valkoinen kehä sinisen sisällä. Kun ruudussa on virityskuva, aktiivisen kuvaruudun Enter tai play (välilyönti, P;
