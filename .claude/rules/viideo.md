@@ -188,7 +188,9 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   toimintonsa, jota ei vielä ole.
 - Kuvaruutunäyttö videon päällä vasemmassa yläkulmassa: *■ STOP*, *▶ PLAY*, *‖ PAUSE*, *»* ja *«*. Esikatselussa tila
   näkyy koko ajan (käyttäjän päätös), ja STOPissa vasemmassa alakulmassa kehote *Paina P toistaaksesi* (hiiritilassa
-  *Napsauta toistaaksesi*); koko ruudulla tila näkyy vain hetken (2 s) eikä kehotetta ole. Kelauksen merkki on « ja », ei VHS:n pikakelausta eikä äänikirjojen kaarinuolia (käyttäjän linjaus).
+  *Napsauta toistaaksesi*); koko ruudulla tila näkyy vain hetken (2 s) eikä kehotetta ole.
+  Virityskuvan aikana (käyttäjän malli, `ruutuVcr`) aktivoitu kuvaruutu näyttää *■ STOP* ja kehotteen; lumisateessa
+  *▶ PLAY* ja alalaidassa hento ohje *Aloittaaksesi katselun valitse kasetti aikajanalta*. Tekstit mustalla pohjalla. Kelauksen merkki on « ja », ei VHS:n pikakelausta eikä äänikirjojen kaarinuolia (käyttäjän linjaus).
 - **Koko ruutu** (`requestFullscreen` kuvaruutuosiolle, iPhonessa `webkitEnterFullscreen`; TV:ssä `#tv.full`): vain kuva,
   reunoilla ei mitään (käyttäjän päätös). Enter näyttää 3 s ajan vasemmassa alakulmassa numeron, otsikon ja ajan
   (`fsInfo`). ◀▶ kelaa, ▲▼ vaihtaa pätkää (lataa, ei toista), välilyönti ja P toisto ja tauko.
