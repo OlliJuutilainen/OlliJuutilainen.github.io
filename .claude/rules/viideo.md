@@ -103,7 +103,7 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   `/viideo/hylly/<key>`), myös TV-sovelluksessa; uusi painallus keskeyttää. Teksti *Ladataan n/N*, *Tauko n/N*,
   *Tila loppui*, lopuksi *Kaikki laitteella*. Hyllyssä oleva pätkä soi laitteelta ilman latausta; erikseen ladattu pätkä
   menee myös hyllyyn (`shelfWant`), ja katsottavaksi ladattava ohittaa kesken olevan taustalatauksen. Aikajanalla puuttuvat
-  kasetit ovat haaleita (`.nh`) ja latautuva vaaleampi (`.ld`, ei vilkuntaa). Ennen jokaista pätkää tarkistetaan tila
+  kasetit ovat tyhjiä kuoria ilman keloja (`.nh`) ja latautuvan kuori katkoviivaa (`.ld`, ei vilkuntaa; aikajanalla ei harmaata). Ennen jokaista pätkää tarkistetaan tila
   (`navigator.storage.estimate`); jos se ei riitä, hyllystä poistetaan muiden kansioiden ja vanhojen versioiden pätkät, ja
   jos ei vieläkään, *Tila loppui* ja pätkät ladataan kuten ilman hyllyä (muistiin). Epäonnistunut pätkä ohitetaan; kun
   muuta ei ole, tauko minuutiksi. Yli 3,5 tuntia vanha lista haetaan uudelleen ennen seuraavaa pätkää. Ilman `key`tä tai
@@ -146,11 +146,16 @@ logo katselusivun alapalkin SVG:nä ja tavallinen keskitetty alatunniste.
   kohdistimen). Kuvaruudun napsautus on toisto/tauko (odottaa 250 ms, ettei tuplanapsautus ensin pysäytä),
   tuplanapsautus on koko ruutu. Valintasarjaa ei näytetä.
 - **Kaukosäädintila** (näppäimistö, ei Ctrl/Cmd/Alt-yhdistelmillä) osioittain: osiot ovat yläpalkki (hylly, eject),
-  aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Tab ja Shift+Tab vaihtavat osiota;
+  aikajana, ihmiset ja paikat; **alapalkkiin ei pääse** (käyttäjän päätös, alla). Kansion avautuessa mikään osio ei ole
+  valittuna (käyttäjän päätös): ensimmäinen nuoli valitsee renkaan mukaan (▲▶ ihmiset, ◀▼ aikajana), Tab aikajanan. Tab ja Shift+Tab vaihtavat osiota;
   nuolet ja Enter toimivat osion sisällä (aikajanalla lähin kasetti siihen suuntaan, ▲▼ vain samassa sarakkeessa, ▼
   vuosiluvulle; ihmisissä ja paikoissa ▲▼). Osion reunasta nuoli vie viereiseen osioon (rengas, käyttäjän malli,
   `RING`, `ringGo`): aikajana (ja kuvaruutu) ▲ ja ▶ ihmisiin; ihmisistä ◀ ja ▼ aikajanaan, ▶ paikkoihin, ▲
   ohjaustavan neliöihin; paikoista ◀ ihmisiin, ▶ ja ▼ aikajanaan, ▲ ejectiin; yläpalkista ▼ alla olevaan listaan.
+  Jos aikajanaan tultiin paikoista, sen ▲ palaa paikkoihin (`S.from`; käyttäjän päätös). Yläpalkin valittu nappi on
+  sininen valkoisella kuvalla (`.yk`). **Ei haamuvalintaa** (käyttäjän päätös): aikajanalta poistuttaessa kohdistin
+  poistuu (`leaveAika`), kuvaruutuun palaa virityskuva (tai soittimessa oleva pätkä) ja listat näyttävät kaiken; paikka
+  muistetaan näkymättä (`S.last`), ja palatessa kohdistin palaa siihen. Esc aikajanalla unohtaa senkin.
   Reuna tarkoittaa: aikajanalla ▲ pinon ylimmästä tai ▶ oikeanpuoleisimmasta (kuukausinäkymässä viimeisen vuoden
   lopusta), listassa ▲ ensimmäisestä tai ▼ viimeisestä nimestä. Esc-tilan osiovalinta kulkee samaa rengasta.
   Ohjaustavan voi vaihtaa näppäimistöllä (käyttäjän päätös: kaiken pitää onnistua näppäimistöllä): neliöissä Enter,
@@ -256,7 +261,9 @@ palapalkkeja eikä 2020-luvun soitinnappeja. Kerrokset:
 - **2 lohkot**: kuvaruutu mustana 4:3-suorakulmiona, aikajana sekä ihmiset ja paikat tummanharmaina (valittu sinisenä) (`#3e3e3e`) suorakulmioina, joita
   reunustaa 3 px musta viiva (käyttäjän päätös: musta reuna vain harmaan ja harmaan välissä). Ei otsikkopalkkeja,
   varjoja eikä jakoviivoja.
-- **3 tietolaatikko**: musta, ilman kehystä.
+- **3 tietolaatikko**: aikajanan yläosassa ilman omaa pohjaa, valkoinen teksti. **Aikajanalla vain valkoista ja
+  sinistä** (käyttäjän päätös: ei harmaata, ei mustaa tietolaatikkoa); akseli, vuosiluvut ja kasetit valkoisia. Listojen
+  lukumäärät saavat olla harmaita (eivät vie huomiota; myös kohdistimessa).
 - **Pikselikirjasin**: kerroksissa 1–3 kaikki teksti ja symbolit (myös ↓, ⏏, ▶) ovat samaa 5 × 7 -pikselikirjasinta
   (isot kirjaimet, ÄÖÅ; muut tarkkeet perusmuotoonsa), joka on piirretty CSS:llä: merkki on yksi `u × u` -elementti ja
   muut pikselit kovia varjoja (`--u`: perusteksti 2 px, otsikko 3–4 px, kuvaruutunäyttö 4 px, kapealla
