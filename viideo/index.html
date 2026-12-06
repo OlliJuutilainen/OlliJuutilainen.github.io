@@ -516,6 +516,7 @@
   .vhint, .vkehote { position: absolute; left: 5%; bottom: 6%; --u: 2px; color: #fff; pointer-events: none; }
   /* Lumisateen aikana hento ohje alalaidassa (käyttäjän päätös). */
   .vkehote { background: #000; padding: 3px 5px; }
+  .vkehote.haalea div + div { margin-top: calc(var(--u) * 3); }
   .vkehote.haalea { left: 50%; bottom: 4%; width: max-content; max-width: 86%; transform: translateX(-50%); text-align: center;
     color: #8a8a8a; }
   /* Kuvaruutunäyttö virityskuvan ja lumisateen päällä. */
@@ -925,7 +926,12 @@
     if (SNOW.on) {
       vcr("play");
       kh.classList.add("haalea");
-      setText(kh, "Aloittaaksesi katselun valitse kasetti aikajanalta");
+      // Ohje kertoo, miten aikajanalle pääsee (käyttäjän päätös); hiiritilassa riittää napsautus.
+      var rivit = S.mode === "hiiri" ? ["Aloittaaksesi katselun", "napsauta kasettia aikajanalla"] :
+        ["Aloittaaksesi katselun", "valitse kasetti aikajanalta:", "Tab, tai Esc ja ▼"];
+      kh.textContent = "";
+      kh._t = null;
+      rivit.forEach(function (t) { var d = document.createElement("div"); setText(d, t); kh.appendChild(d); });
       kh.hidden = false;
     } else if (S.mode === "kake" && S.sec === "ruutu" && !S.top) vcr("stop");
     else vcr(null);
