@@ -423,41 +423,40 @@
     .names2 { column-gap: 12px; }
     .names2 .foot { font-size: min(var(--fs), max(8px, calc(7.8vw - 19.7px))); letter-spacing: 0.16em; }
   }
-  /* Kun ohjain näkyy, painatusten alareuna (perusviiva) on nappien alareunan tasalla eikä REC-lieriön (käyttäjän
-     päätös); siirto ei muuta palkin korkeutta. */
-  @media (min-width: 880px) { html:not(.tv) .names2 { position: relative; top: 5.2px; } }
   .foot { --fs: 13.1px; margin: 0; font: 400 var(--fs)/1 var(--hn); letter-spacing: 0.3em; color: var(--gold); white-space: nowrap; }
-  /* Ohjain kameran painatusten tapaan, symboleina eikä sanoina: valintasarja (Tab, nuolet, ⏎, Esc) yhtenä kehystettynä
-     ryhmänä, toiston napit (« ▶‖ » ja koko ruutu) symboleina, niiden näppäin pienenä painatuksena yläpuolella. Napit
-     ovat pelkkiä painatuksia: alapalkkiin ei pääse näppäimillä eikä hiirellä, eikä sen tekstiä voi maalata (käyttäjän
-     päätös). Kapeammalla kuin 880 px ei ohjainta. */
-  .keys { --k: 18px; display: none; align-self: center; margin: 0 max(0px, calc(25vw - 319px)) 0 auto; flex-wrap: wrap;
-    align-items: flex-end; gap: 6px 12px; min-width: 0; }
+  /* Ohje yhdellä rivillä, rauhallisesti (käyttäjän päätös): kukin näppäin kehyksessä ja sen merkitys perässä
+     (mene, poistu, otto, kelaus «», ▶‖, koko ruutu), ei mitään päällekkäin. Napit ovat pelkkiä painatuksia: alapalkkiin
+     ei pääse näppäimillä eikä hiirellä, eikä sen tekstiä voi maalata (käyttäjän päätös). Kapeammalla kuin 880 px ei
+     ohjainta. */
+  .keys { --k: 18px; display: none; align-self: center; margin: 0 max(0px, calc(25vw - 319px)) 0 auto; flex-wrap: nowrap;
+    align-items: center; gap: 22px; min-width: 0; }
   @media (min-width: 880px) { .keys:not([hidden]) { display: flex; } }
+  /* Nappien alareuna painatusten perusviivan (ja REC-lieriön pinnan alareunan) tasalla (käyttäjän päätös). */
+  #keys { align-self: flex-end; }
   .kset { display: flex; align-items: center; gap: 4px; margin-bottom: -4px; padding: 3px; border: 1px solid #4a4a4c; }
-  .kg { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  /* Napin yläpuolella pienenä sen merkitys (symboli); kehyksessä painettava näppäin. */
-  .kl { --k: 14px; display: flex; align-items: center; justify-content: center; gap: 2px; height: 12px;
-    font: 700 15px/1 var(--sans); color: var(--key-ink); }
-  .kl .pz { border-width: 0 1.5px; }
-  .kl .fs { border-width: 1.5px; }
+  .ko { display: flex; align-items: center; gap: 3px; }
+  .kt { --k: 14px; --kbg: var(--hw); display: flex; align-items: center; gap: 2px; margin-left: 5px;
+    font: 700 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--key-ink); white-space: nowrap; }
+  .kt.sym { font-size: 15px; letter-spacing: 0.2em; }
+  .kt .pz { border-width: 0 1.5px; }
+  .kt .fs { width: calc(var(--k) * 0.75); height: calc(var(--k) * 0.6); border-width: 1.5px; }
   .kb { --kbg: var(--hw); display: flex; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box;
     height: var(--k); min-width: var(--k); padding: 0 calc(var(--k) * 0.2); border: 1.5px solid var(--key-ink); border-radius: 0;
     background: var(--kbg); color: var(--key-ink); font: 700 calc(var(--k) * 0.55)/1 var(--sans); white-space: nowrap; }
-  /* Hiiritilassa näppäinryhmää (Tab, nuolet, Enter, Esc) ei ole: siellä ei käytetä näppäimiä. */
-  html.hiiri .keys .kset { display: none; }
+  /* Hiiritilassa siirtymänäppäimiä (Enter, Esc, nuolet) ei ole: siellä ei käytetä niitä. */
+  html.hiiri .keys .kn { display: none; }
   /* Nuolet kolmioina (tarkka koko). */
   .ar { flex: none; width: 0; height: 0; border: 0 solid transparent; --a: calc(var(--k) * 0.24); --b: calc(var(--k) * 0.36); }
   .ar.l { border-width: var(--a) var(--b) var(--a) 0; border-right-color: currentColor; }
   .ar.r { border-width: var(--a) 0 var(--a) var(--b); border-left-color: currentColor; }
   .ar.u { border-width: 0 var(--a) var(--b); border-bottom-color: currentColor; }
   .ar.d { border-width: var(--b) var(--a) 0; border-top-color: currentColor; }
-  /* Tauko: kaksi pystyviivaa. Koko ruutu: neliön kulmat (reunojen keskiosat peitetty napin värillä). */
+  /* Tauko: kaksi pystyviivaa. Koko ruutu: neljä irrallista kulmaa (reunojen keskiosat peitetty pohjan värillä). */
   .pz { flex: none; width: calc(var(--k) * 0.26); height: calc(var(--k) * 0.48); border: solid currentColor; border-width: 0 2px; }
   .fs { flex: none; position: relative; width: calc(var(--k) * 0.5); height: calc(var(--k) * 0.5); border: 2px solid currentColor; }
   .fs::before, .fs::after { content: ""; position: absolute; background: var(--kbg); }
-  .fs::before { left: 25%; right: 25%; top: -2px; bottom: -2px; }
-  .fs::after { top: 25%; bottom: 25%; left: -2px; right: -2px; }
+  .fs::before { left: 30%; right: 30%; top: -2px; bottom: -2px; }
+  .fs::after { top: 30%; bottom: 30%; left: -2px; right: -2px; }
   /* TV-ohje on vain TV-tilassa (alla). */
   .keys.tvk { display: none; }
 
@@ -627,19 +626,12 @@
     </div>
   </div>
   <div class="keys" id="keys" aria-hidden="true">
-    <div class="kset">
-      <span class="kb" data-k="Tab" title="Tab: seuraava osio">TAB</span>
-      <span class="kb" data-k="ArrowLeft" aria-label="Vasemmalle"><i class="ar l"></i></span>
-      <span class="kb" data-k="ArrowUp" aria-label="Ylös"><i class="ar u"></i></span>
-      <span class="kb" data-k="ArrowDown" aria-label="Alas"><i class="ar d"></i></span>
-      <span class="kb" data-k="ArrowRight" aria-label="Oikealle"><i class="ar r"></i></span>
-      <span class="kb" data-k="Enter" title="Enter: katso" aria-label="Katso">⏎</span>
-      <span class="kb" data-k="Escape" title="Esc: osion valinta">ESC</span>
-    </div>
-    <div class="kg"><span class="kl" aria-hidden="true"><i class="ar r"></i><i class="pz"></i></span><span class="kb" data-k="p" title="P: toisto ja tauko" aria-label="P: toisto ja tauko">P</span></div>
-    <div class="kg"><span class="kl" aria-hidden="true">«</span><span class="kb" data-k="r" title="R: kelaa taaksepäin" aria-label="R: kelaa taaksepäin">R</span></div>
-    <div class="kg"><span class="kl" aria-hidden="true">»</span><span class="kb" data-k="f" title="F: kelaa eteenpäin" aria-label="F: kelaa eteenpäin">F</span></div>
-    <div class="kg"><span class="kl" aria-hidden="true"><i class="fs"></i></span><span class="kb" data-k="k" title="K: koko ruutu" aria-label="K: koko ruutu">K</span></div>
+    <span class="ko kn"><span class="kb">⏎</span><span class="kt">mene</span></span>
+    <span class="ko kn"><span class="kb">ESC</span><span class="kt">poistu</span></span>
+    <span class="ko kn"><span class="kb"><i class="ar u"></i></span><span class="kb"><i class="ar d"></i></span><span class="kt">otto</span></span>
+    <span class="ko kn"><span class="kb"><i class="ar l"></i></span><span class="kb"><i class="ar r"></i></span><span class="kt sym">«»</span></span>
+    <span class="ko"><span class="kb">P</span><span class="kt"><i class="ar r"></i><i class="pz"></i></span></span>
+    <span class="ko"><span class="kb">K</span><span class="kt"><i class="fs"></i></span></span>
   </div>
   <div class="keys tvk" id="tvkeys" aria-label="Kaukosäädin">
     <div class="kset">
