@@ -248,7 +248,8 @@ aloitusnäytössä bannerina ja asentuu myös puhelimeen, mutta sivu on tehty te
 
 Kaukosäädin: nuolet valitsevat pätkän (▼ vuosiluvulle, OK avaa vuoden kuukaudet; ▲ ylimmästä *⏏ Vaihda*), OK katsoo
 koko ruudulla, takaisin peruu askeleen ja vie lopuksi sovelluksen taustalle. Koko ruudulla ◀ ▶ kelaa 10 s, ▲ ▼ vaihtaa
-pätkää ja OK on tauko. Mediapainikkeet toimivat, jos kaukosäätimessä on niitä. Sovellus pysäyttää videon, kun se menee
+pätkää ja OK on tauko. Mediapainikkeet toimivat, jos kaukosäätimessä on niitä: selatessa ▶ katsoo valitun pätkän kuten OK,
+koko ruudulla ▶‖ on tauko ja ■ palaa selaukseen. Sovellus pysäyttää videon, kun se menee
 taustalle, ja pitää näytön päällä videon soidessa.
 
 ### Valmis APK

@@ -70,7 +70,23 @@
     height: 40px; padding: 2px; color: var(--harmaa); }
   a.kotimerkki svg { display: block; width: 40px; height: 40px; overflow: visible; }
   a.kotimerkki .k { fill: none; stroke: currentColor; stroke-width: .9; stroke-linejoin: miter; }
+  /* *Takaisin pinoon* pinomerkin vasemmalla (käyttäjän päätös): kertoo, että merkki vie pinoon eikä nimeä avointa sivua.
+     Osa samaa linkkiä. Tekstin pystykeskikohta on merkin musteen keskellä (viewBoxin y 16,3 → 2 + 27,17 px), oikea reuna
+     .7 em musteen vasemmasta reunasta (viewBoxin x 5 → 2 + 8,33 px). Pinon otsikon tavoin versaalein ja harmaalla. */
+  a.kotimerkki { text-decoration: none; }
+  a.kotimerkki .km-teksti { position: absolute; top: 29.17px; right: calc(100% - 10.33px + .7em); transform: translateY(-50%);
+    font-size: .68rem; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; text-align: right; }
+  /* Kapealla kahdelle riville, jottei teksti osu logoon (mitattu: yhdellä rivillä alle 346 px). */
+  @media (max-width: 22.5rem) { a.kotimerkki .km-teksti { white-space: normal; width: min-content; } }
   h1 { font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; margin: 0 0 6px; }
+  /* Latomomerkki (käyttäjän valinta, luonnos *Kehys*): lukittu forme eli kehys, tukipuut rattaana ja ladelma keskellä.
+     Otsikon perässä harmaana kuten pinomerkki pinon otsikossa. Musteen korkeus 1,2 × versaalikorkeus (Literatan versaali
+     .71 em) ja keskikohta versaalien pystykeskellä: svg .8 em ja viiva 1,25 px viewBoxin (viivan keskilinja) ulkopuolelle,
+     joten muste .852 em; viiva ei skaalaudu. Mitattu: keskikohta alle .5 px versaalien keskeltä (Chromium pyöristää svg:n
+     paikan kokonaiseen pikseliin). Sama merkki pinon *Uusi teksti LATOMOSSA* -rivillä (luin.html). */
+  h1 svg.latomom { width: .8em; height: .8em; margin-left: .55em; vertical-align: -.045em; overflow: visible; color: var(--harmaa); }
+  svg.latomom .k { fill: none; stroke: currentColor; stroke-width: 1.25px; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  svg.latomom .y { fill: var(--ruoste); } /* keskusta ruosteella kuten pinon Latomo-rivillä */
   .johdanto { color: var(--harmaa); margin: 0 0 22px; font-size: .95rem; }
   .mika-md { margin: -12px 0 22px; line-height: 1.5; }
   .mika-md a { text-decoration: none; }
@@ -116,6 +132,13 @@
   .hae .otsake { margin-top: 0; }
   .hae button { flex: 0 0 auto; }
   .pinosta { margin: 30px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--viiva); }
+  .valinnat { margin: 12px 0 0; }
+  /* Valintaikkuna: lukimen kehyksessä avautuva noudon valintalaatikko (nouda()). Näkyvissä vain noudon osa. */
+  html.valintaikkuna body > *:not(main), html.valintaikkuna main > *:not(#nouto) { display: none !important; }
+  html.valintaikkuna main { padding: 16px 16px 14px; }
+  html.valintaikkuna #nouto { margin: 0; padding: 0; border: 0; }
+  html.valintaikkuna .valinnat .lv-osa:last-child { margin-bottom: 0; }
+  #nouto-napit { margin-top: 10px; }
   .pinosta .otsake { margin: 0 0 4px; }
   .pinosta-nimi { margin: 0; font-style: italic; font-size: 1.06rem; line-height: 1.35; overflow-wrap: anywhere; }
   textarea[readonly] { border-color: var(--viiva); color: var(--harmaa); }
@@ -263,8 +286,8 @@
 <body>
 <p class="poiminta-tila" aria-live="polite">Poimitaan lukimeen…</p>
 <main>
-  <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Pinoon" title="Pinoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
-  <h1>Latomo</h1>
+  <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Takaisin pinoon"><span class="km-teksti" aria-hidden="true">Takaisin pinoon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
+  <h1>Latomo<svg class="latomom" viewBox="4.5 6.5 15 15" aria-hidden="true"><path class="k" d="M4.5 21.5V6.5H19.5V21.5ZM4.5 9.25H16.75M16.75 6.5V18.75M7.25 18.75H19.5M7.25 9.25V21.5"/><path class="y" d="M9.4 16.6V11.4H14.6V16.6Z"/></svg></h1>
   <p class="johdanto">Latoo Markdown-tekstin lukimeen helposti luettavaksi, seurattavaksi ja merkittäväksi. Kaikki
     tapahtuu tässä selaimessa; mitään ei lähetetä verkkoon, ellet käytä postihuilua toiseen laitteeseen lähettämiseen
     (ks. alempana) tai hae sivua verkosta tai lukemistosta (silloin sivun osoite kulkee Tusinasoftin välityspalvelimen kautta). <a href="latomo-ohje.html">Pitkä ohje</a>.</p>
@@ -291,6 +314,7 @@
     <label class="otsake" for="hae-osoite">Verkkosivulta</label>
     <div class="syote"><input id="hae-osoite" type="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://… (artikkelin osoite)"><button type="button" id="hae">Hae</button></div>
     <p class="pieni" id="hae-tila" aria-live="polite">Hakee ja leikkaa sivun kuten lisäosa. Toimii lukemiston otsikkohaun sivustoilla; muut sivut poimitaan lukimeen-lisäosalla.</p>
+    <div class="valinnat" id="hae-valinnat" hidden></div>
   </div>
   <!-- Pinosta (käyttäjän pyyntö 15.11.2026): Luinin pinovalikon Muuta metatietoja (#tiedot=<id>) ja Uusi laitos
        Latomossa (#laitos=<id>). Tekstit kirjoittaa pinoon(). -->
@@ -304,12 +328,17 @@
     <p class="otsake">Lukemistosta</p>
     <p class="pinosta-nimi" id="nouto-nimi"></p>
     <p class="pieni" id="nouto-tila" aria-live="polite"></p>
+    <div class="rivi" id="nouto-napit" hidden>
+      <button type="button" class="paa" id="nouto-vie">Lukimeen</button>
+      <button type="button" class="ala" id="nouto-peru">älä!</button>
+    </div>
+    <div class="valinnat" id="nouto-valinnat" hidden></div>
   </section>
   <h2 class="alaots" id="md-otsikko">Tai lisää teksti suoraan alla olevaan tekstikenttään</h2>
   <textarea id="md" aria-labelledby="md-otsikko" spellcheck="false" placeholder="# Otsikko&#10;&#10;*Alaotsikko*&#10;&#10;Tekijä&#10;&#10;## 1. Johdanto&#10;&#10;Tekstiä.[^Alaviite.]&#10;&#10;Pelkkä teksti käy myös: otsikon ja muut tiedot voi antaa alla."></textarea>
   <div class="rivi">
-    <label class="nappi">Valitse tiedosto<input id="tiedosto" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
-    <span class="pieni" id="tiedostonimi" style="margin:0">tai pudota .md- tai .txt-tiedosto kenttään</span>
+    <label class="nappi">Valitse tiedosto<input id="tiedosto" type="file" accept=".md,.markdown,.txt,.docx,.dotx,text/markdown,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.template" hidden></label>
+    <span class="pieni" id="tiedostonimi" style="margin:0">tai pudota .md-, .txt- tai Word-tiedosto kenttään</span>
     <button type="button" class="pieni-nappi" id="tyhjenna" hidden>Tyhjennä kentät</button>
   </div>
   <div class="varmistus" id="varmistus" role="alertdialog" aria-labelledby="varmistus-kysymys" hidden>
@@ -439,8 +468,8 @@
 <p class="foot"><svg viewBox="-700 -550 1400 1100" role="img" aria-label="©"><path class="k" d="M0 -607 L607 0 L0 607 L-607 0Z"/><path transform="scale(1.1)" d="M24 206.5Q-41 206.5 -84 177.5Q-127 148.5 -148.5 101Q-170 53.5 -170 -0.5Q-170 -65.5 -145.5 -111.5Q-121 -157.5 -79 -182Q-37 -206.5 15 -206.5Q47 -206.5 71.5 -195.5Q96 -184.5 106 -175.5L111 -207.5H142L164 -75.5L124 -68.5Q108 -118.5 82.5 -139Q57 -159.5 16 -159.5Q-14 -159.5 -38 -141Q-62 -122.5 -75.5 -87Q-89 -51.5 -89 -1.5Q-89 30.5 -80.5 59Q-72 87.5 -56.5 109.5Q-41 131.5 -19 144Q3 156.5 30 156.5Q68 156.5 93 141Q118 125.5 143 96.5L171 123.5Q154 145.5 133.5 164.5Q113 183.5 86.5 195Q60 206.5 24 206.5Z"/></svg> TUSINASOFT 2026</p>
 
 <script src="tekstit.js?v=965ce6bf"></script>
-<script src="md.js?v=ca5df75f"></script>
-<script src="posti.js?v=5dcd9dcd"></script>
+<script src="md.js?v=69846fa8"></script>
+<script src="posti.js?v=5db356d0"></script>
 <script src="laatikkolause.js?v=29cb216a"></script>
 <script>
 (function () {
@@ -488,7 +517,9 @@
     // Luokittelu (käyttäjän pyyntö 17.11.2026): asiasanat ja ajoitus järjestävät lukimen kellarin veivihyllystöä eivätkä kuulu
     // viitteeseen (meta: luetaan etukentästä kuten tekijänoikeudet). Valinnaisia; md.js lukee myös tags-, keywords- ym. avaimet.
     { k: 'asiasanat', nimi: 'Asiasanat', saa: 'etbk', meta: true, vihje: 'esim. filosofia, psykologia' },
-    { k: 'ajoitus', nimi: 'Ajoitus', saa: 'etbk', meta: true, vihje: 'jos muu kuin julkaisuvuosi, esim. 1807 tai 250 eaa.' }
+    { k: 'ajoitus', nimi: 'Ajoitus', saa: 'etbk', meta: true, vihje: 'jos muu kuin julkaisuvuosi, esim. 1807 tai 250 eaa.' },
+    // Signum: lukijan vapaa järjestysavain kellarin veivihyllystön järjestykseen signumin mukaan.
+    { k: 'signum', nimi: 'Signum', saa: 'etbk', meta: true, vihje: 'oma järjestysavain, esim. RAA 1 tai HEG 3' }
   ];
   var KENTTA = {};
   KENTAT.forEach(function (f) { KENTTA[f.k] = f; });
@@ -562,12 +593,15 @@
   // sisällössä ei ole välilyöntejä eikä muuta HTML:ää kuin linkki tai kursiivi (*n*); linkki leikkeen omaan sivuun (#fn1) jää pelkäksi tekstiksi.
   // Reunojen välilyönnit eivät estä muuntoa (SEP: 7</a>] </sup>); välilyönti jää merkin ulkopuolelle, jos sen perässä ei
   // ole välilyöntiä. Sisällön omat hakasulut suojataan, koska ^[ aloittaa iA Writerissä alaviitteen (SEP: [7]).
+  // Merkinnän luokka ei estä muuntoa (Cambridge: <sup class="sup">*</sup>), ja kapiteeli on tekstiä kuten taulukossa
+  // (Glossa: V<sup><span class="small-caps">hi</span></sup>).
   function siivoaRivi(l, oma, tehty) {
     l = l.replace(/(^|[^\\!])\[\](\([^)\s]*\)|\[[^\]\s]*\])/g, function (k, a) { tehty.tyhja++; return a; });
-    return l.replace(/<(sup|sub)>(.*?)<\/\1>/gi, function (k, t, s, kohta, koko) {
+    return l.replace(/<(sup|sub)(?:\s[^>]*)?>(.*?)<\/\1>/gi, function (k, t, s, kohta, koko) {
       var ennen = /^\s*/.exec(s)[0], jalkeen = /\s*$/.exec(s)[0];
       // Kaavan kursiivi muuttuja yläindeksissä *n*:ksi (β<sup><em>n</em></sup> → β^*n*^; muuten raaka HTML näkyisi lukimessa).
-      s = s.trim().replace(/[\[\]]/g, '\\$&').replace(/<a\s+href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, function (k2, u, x) {
+      s = s.trim().replace(/<span\s+class="(?:sc|smallcaps|small-caps)"\s*>([^<]*)<\/span>/gi, '$1')
+        .replace(/[\[\]]/g, '\\$&').replace(/<a\s+href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, function (k2, u, x) {
         return oma && u.split('#')[0].replace(/\/$/, '') === oma ? x : '[' + x + '](' + u + ')';
       }).replace(/<(em|i)>([^<\s*_]+)<\/\1>/gi, '*$2*');
       if (!s || /[<\s]/.test(s)) return k;
@@ -839,9 +873,26 @@
   function tunnettuSivusto(u) {
     try { return SIVUSTOT[new URL(String(u).trim()).hostname.replace(/^www\./, '')] || ''; } catch (e) { return ''; }
   }
+  /* Leikkeen laji (käyttäjän päätös): verkkoleike on blogi vain, jos blogius tunnistetaan; muuten laji jää määrittelemättä
+     (pinossa Lajittelemattomat), koska väärä blogi on pahempi kuin puuttuva ja lajin voi vaihtaa SISUSTUKSESSA. Lisäosa
+     kirjoittaa tyypin itse sivun merkeistä (leike.js, blogiko()); tämä koskee etukentättömän tyypin leikkeitä (vanha lisäosa,
+     muut työkalut), joista näkyy vain osoite ja sivuston nimi. Vahvat merkit ovat samat kuin leike.js:n blogiOsoite():
+     muuta yhdessä. */
+  var BLOGIALUSTA = /(^|\.)(blogspot\.[a-z.]+|wordpress\.com|substack\.com|medium\.com|ghost\.io|tumblr\.com|livejournal\.com|typepad\.com|hypotheses\.org|over-blog\.com|blogg\.se|bearblog\.dev|micro\.blog|svbtle\.com|posthaven\.com|hashnode\.dev)$/i;
+  var BLOGISANA = /^(we)?blog(s|i|it|g|gar|gen|post|posts)?$/i;
+  function blogiOsoite(u) {
+    var a;
+    try { a = new URL(String(u || '').trim()); } catch (e) { return false; }
+    if (!/^https?:$/.test(a.protocol)) return false;
+    var host = a.hostname.toLowerCase();
+    if (BLOGIALUSTA.test(host) || host.split('.').some(function (x) { return /blog/.test(x); })) return true;
+    return a.pathname.split('/').some(function (x) { return BLOGISANA.test(x); });
+  }
+  function blogiNimi(s) { return /blog/i.test(String(s || '')); }
+  function leikkeenTyyppi(t) { return blogiOsoite(t['lähde']) || blogiNimi(t.sivusto) ? 'blogi' : ''; }
   function esitayta(d, src) {
     var t = d.tiedot;
-    if (!tila.tyyppiKoskettu) tila.tyyppi = t.tyyppi || (leike ? 'blogi' : '');
+    if (!tila.tyyppiKoskettu) tila.tyyppi = t.tyyppi || (leike ? leikkeenTyyppi(t) : '');
     KENTAT.forEach(function (f) {
       if (tila.koskettu[f.k]) return;
       var v = t[f.k] || '';
@@ -1408,7 +1459,7 @@
     alusta(); nimi = ''; merkittyPois(); paate = '';
     ann = false;
     md.value = ''; osoite.value = ''; $('#viite').value = ''; $('#tiedosto').value = '';
-    $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+    $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
     $('#lisaa-valikko').hidden = true; $('#lisaa').setAttribute('aria-expanded', 'false');
     $('#varmistus').hidden = true;
     paivita();
@@ -1427,8 +1478,38 @@
     var runko = e.body.split('\n').filter(function (l) { return !/^ {0,3}\[[^\]]+\]:\s*\S*#(?:ref|fnref)[-_]?\d+\s*$/i.test(l); }).join('\n').trim();
     return vanha.replace(/\s*$/, '') + '\n\n' + runko + '\n';
   }
+  // Word-tiedosto (.docx, .dotx) Markdowniksi: docx/docx.js ladataan vasta tarvittaessa (opas 7.9). Tulos tulee kenttään
+  // kuten .md-tiedosto, joten Latomon tarkistukset ja ehdotukset koskevat sitä samoin. Vanhaa .doc-muotoa ei voi lukea.
+  var docxLadattu = null;
+  function lataaDocx() {
+    if (window.LuinDocx) return Promise.resolve();
+    if (docxLadattu) return docxLadattu;
+    docxLadattu = new Promise(function (ok, ei) {
+      var sk = document.createElement('script');
+      sk.src = 'docx/docx.js?v=234da5c7'; sk.onload = ok; sk.onerror = function () { docxLadattu = null; sk.remove(); ei(new Error('muunninta ei saatu ladattua')); };
+      document.head.appendChild(sk);
+    });
+    return docxLadattu;
+  }
+  function lueWord(f) {
+    var t = $('#tiedostonimi');
+    if (/\.doc$/i.test(f.name)) { t.textContent = f.name + ': vanhaa .doc-muotoa ei voi lukea. Tallenna se Wordissa .docx-muotoon.'; return; }
+    t.textContent = 'Muunnetaan ' + f.name + '…';
+    lataaDocx().then(function () { return f.arrayBuffer(); }).then(function (b) { return LuinDocx.muunna(b); }).then(function (teksti) {
+      pinostaPois(); alusta(); merkittyPois();
+      ann = false; md.value = teksti; nimi = f.name.replace(/\.[^.]+$/, ''); paate = 'md';
+      t.textContent = f.name; osoite.value = '';
+      paivita();
+    }).catch(function (e) {
+      var syy = e && e.message || 'tuntematon virhe';
+      // mammoth (JSZip) ei löydä zip-rakennetta: tiedosto ei ole .docx, vaikka pääte on.
+      if (/zip|central directory|corrupted/i.test(syy)) syy = 'tiedosto ei ole Word-tiedosto tai se on vioittunut';
+      t.textContent = f.name + ': ei onnistunut (' + syy + ').';
+    });
+  }
   function lueTiedosto(f) {
     if (!f) return;
+    if (/\.(docx|dotx|doc)$/i.test(f.name)) { lueWord(f); return; }
     var r = new FileReader();
     r.onload = function () {
       pinostaPois();
@@ -1750,7 +1831,7 @@
     alusta(); ann = false;
     md.value = teksti; nimi = e.title || ''; osoite.value = '';
     md.readOnly = pino.tila === 'tiedot';
-    $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
+    $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
     $('#pinosta-nimi').textContent = e.title || 'Nimetön';
     if (pino.tila === 'tiedot') {
       $('#pinosta-lappu').textContent = 'Pinosta · tietojen säätö';
@@ -1788,22 +1869,38 @@
      #sarjaan kuten lisäosan Poimi lukimeen, ja teksti viedään lukimeen (vieLukimeen). Kehyksessä tulos kerrotaan lukimelle
      viestinä { luinNouto: { ok, syy, u } }; näkyvänä epäonnistuessa jäädään tänne: syy ja linkki sivulle. */
   var noutoLadattu = null;
+  // nouto.js ja valintalaatikko (valinnat.js) ladataan vasta, kun sivua haetaan.
   function lataaNouto() {
-    if (window.LuinNouto) return Promise.resolve();
+    if (window.LuinNouto && window.LuinValinnat) return Promise.resolve();
     if (noutoLadattu) return noutoLadattu;
-    noutoLadattu = new Promise(function (ok, ei) {
-      var sk = document.createElement('script');
-      sk.src = 'nouto.js?v=5a413743'; sk.onload = ok; sk.onerror = function () { noutoLadattu = null; sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
-      document.head.appendChild(sk);
-    });
+    var yksi = function (src) {
+      return new Promise(function (ok, ei) {
+        var sk = document.createElement('script');
+        sk.src = src; sk.onload = ok; sk.onerror = function () { sk.remove(); ei(new Error('noutoa ei saatu ladattua')); };
+        document.head.appendChild(sk);
+      });
+    };
+    noutoLadattu = Promise.all([yksi('nouto.js?v=a072a62e'), yksi('valinnat.js?v=c12255ed')]);
+    noutoLadattu.catch(function () { noutoLadattu = null; });
     return noutoLadattu;
   }
-  // Hakee ja leikkaa sivun; palauttaa leikkurin tuloksen tai heittää syyn.
-  function leikkaaSivu(u) {
-    return lataaNouto().then(function () { return LuinNouto.leikkaa(u); }).then(function (r) {
+  // Hakee ja leikkaa sivun; palauttaa leikkurin tuloksen tai heittää syyn. valinnat: valintalaatikon valinnat (ilman: muistista
+  // kuten lisäosan ikkunan ensimmäinen ajo).
+  function leikkaaSivu(u, valinnat) {
+    return lataaNouto().then(function () { return LuinNouto.leikkaa(u, { valinnat: valinnat || LuinValinnat.alku() }); }).then(function (r) {
       if (!r || !r.koko) throw new Error('sivulta ei löytynyt leikattavaa tekstiä');
       return r;
     });
+  }
+  /* Valintalaatikko (käyttäjän päätös): kun leike tarjoaa valintoja (Perseuksen kielet ja kirjat, Raamatun kirjat ja ryhmät,
+     Uuden testamentin tekstit, alaviitteiden lajit), noudon ja Verkkosivulta-haun alle tulee sama laatikko kuin lisäosan ikkunassa.
+     Muutos leikkaa sivun uudelleen valinnoin (nouto.js pitää sivun muistissa). */
+  function laatikko(el, o) {
+    var lv = LuinValinnat.luo(el, {
+      aja: function (v) { return leikkaaSivu(o.u(), v).catch(function () { return null; }); },
+      tila: o.tila, tulos: o.tulos
+    });
+    return lv;
   }
   function sarjaan(r) {
     if (r.sarja && r.sarja.length > 1) {
@@ -1819,6 +1916,8 @@
     t.appendChild(a);
     t.appendChild(document.createTextNode(' itse (uudessa välilehdessä) ja poimi se lukimeen-lisäosalla, tai kopioi teksti alla olevaan kenttään.'));
   }
+  /* Valintaikkunana (kehyksessä, kun leike tarjoaa valintoja) lukimelle kerrotaan { valinnat: true } ja noudon osan korkeus
+     ({ korkeus }); luin näyttää kehyksen laatikkona. Lukimeen vie valitun, älä! (ja Esc) kertoo { peru: true }. */
   function nouda() {
     var m = /^#nouda=(.+)$/.exec(location.hash);
     if (!m) return;
@@ -1832,13 +1931,44 @@
     $('#nouto').hidden = false;
     $('#nouto-nimi').textContent = nayta;
     $('#nouto-tila').textContent = 'Haetaan ja leikataan…';
-    leikkaaSivu(u).then(function (r) {
+    var vie = function (r) {
       $('#nouto-tila').textContent = 'Leikattu. Viedään lukimeen…';
       md.value = r.koko;
       md.dispatchEvent(new Event('input', { bubbles: true }));
+      if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
       sarjaan(r);
       if (kehys) vieLukimeen(function () { kerro({ ok: true, u: u }); }, function (syy) { kerro({ ok: false, syy: syy, u: u }); });
       else vieLukimeen();
+    };
+    leikkaaSivu(u).then(function (r) {
+      if (!LuinValinnat.onValintoja(r)) return vie(r);
+      var nyt = r, OHJE = 'Valitse, mitä viedään lukimeen.';
+      var lv = laatikko($('#nouto-valinnat'), {
+        u: function () { return u; },
+        tila: function (kesken, tyhja) {
+          $('#nouto-vie').disabled = kesken || tyhja;
+          $('#nouto-tila').textContent = kesken ? 'Leikataan valintojen mukaan…' : tyhja ? 'Valitse ainakin yksi kirja.' : OHJE;
+        },
+        tulos: function (uusi) { nyt = uusi; $('#nouto-nimi').textContent = uusi.otsikko || nayta; if (!kehys) { md.value = uusi.koko; md.dispatchEvent(new Event('input', { bubbles: true })); } }
+      });
+      $('#nouto-napit').hidden = false;
+      $('#nouto-nimi').textContent = r.otsikko || nayta;
+      $('#nouto-peru').hidden = !kehys;
+      $('#nouto-vie').onclick = function () { $('#nouto-napit').hidden = true; $('#nouto-valinnat').hidden = true; vie(nyt); };
+      if (kehys) {
+        document.documentElement.classList.add('valintaikkuna');
+        $('#nouto-peru').onclick = function () { kerro({ peru: true }); };
+        addEventListener('keydown', function (e) { if (e.key === 'Escape') kerro({ peru: true }); });
+        var main = document.querySelector('main'), korkeus = function () { kerro({ korkeus: Math.ceil(main.getBoundingClientRect().height) }); };
+        if (window.ResizeObserver) new ResizeObserver(korkeus).observe(main);
+        kerro({ valinnat: true, u: u });
+        korkeus();
+      } else {
+        naytaLatomo();
+        md.value = r.koko;
+        md.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      lv.aseta(r);
     }).catch(function (e) {
       if (kehys) { kerro({ ok: false, syy: e && e.message || 'tuntematon virhe', u: u }); return; }
       eiOnnistunut($('#nouto-tila'), e, u);
@@ -1846,7 +1976,19 @@
   }
 
   // Verkkosivulta (Hae): leike tekstikenttään kuten tiedosto (korvaa kentän), ei suoraan lukimeen: latomossa ollaan tarkistamassa.
-  var HAE_OHJE = $('#hae-tila').textContent;
+  // Valintoja tarjoava leike saa alleen valintalaatikon; muutos leikkaa uudelleen ja korvaa kentän.
+  var HAE_OHJE = $('#hae-tila').textContent, haeU = '', haeLaatikko = null;
+  function haeKenttaan(r) {
+    pinostaPois();
+    alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
+    md.value = r.koko; osoite.value = '';
+    $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md-, .txt- tai Word-tiedosto kenttään';
+    md.dispatchEvent(new Event('input', { bubbles: true }));
+    if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
+    sarjaan(r);
+    var n = r.sarja && r.sarja.length > 1 ? r.sarja.length : 0;
+    $('#hae-tila').textContent = 'Leikattu tekstikenttään' + (n ? ' (' + n + ' tekstiä)' : '') + '. Tarkista ja avaa lukimessa.';
+  }
   function hae() {
     var t = $('#hae-tila'), nappi = $('#hae'), raaka = $('#hae-osoite').value.trim(), u = '';
     if (!raaka) { t.textContent = HAE_OHJE; $('#hae-osoite').focus(); return; }
@@ -1854,17 +1996,21 @@
     try { u = new URL(raaka).href; } catch (e) { u = ''; }
     if (!/^https?:/.test(u)) { t.textContent = 'Osoite ei kelpaa: anna verkkosivun osoite (https://…).'; return; }
     nappi.disabled = true;
+    $('#hae-valinnat').hidden = true;
     t.textContent = 'Haetaan ja leikataan…';
     leikkaaSivu(u).then(function (r) {
-      pinostaPois();
-      alusta(); merkittyPois(); nimi = ''; paate = ''; ann = false;
-      md.value = r.koko; osoite.value = '';
-      $('#tiedosto').value = ''; $('#tiedostonimi').textContent = 'tai pudota .md- tai .txt-tiedosto kenttään';
-      md.dispatchEvent(new Event('input', { bubbles: true }));
-      if ($('#sarja').value) { $('#sarja').value = ''; lueSarja(); }
-      sarjaan(r);
-      var n = r.sarja && r.sarja.length > 1 ? r.sarja.length : 0;
-      t.textContent = 'Leikattu tekstikenttään' + (n ? ' (' + n + ' tekstiä)' : '') + '. Tarkista ja avaa lukimessa.';
+      haeU = u;
+      haeKenttaan(r);
+      if (!LuinValinnat.onValintoja(r)) return;
+      if (!haeLaatikko) haeLaatikko = laatikko($('#hae-valinnat'), {
+        u: function () { return haeU; },
+        tila: function (kesken, tyhja) {
+          if (kesken) $('#hae-tila').textContent = 'Leikataan valintojen mukaan…';
+          else if (tyhja) $('#hae-tila').textContent = 'Valitse ainakin yksi kirja.';
+        },
+        tulos: haeKenttaan
+      });
+      haeLaatikko.aseta(r);
     }).catch(function (e) {
       eiOnnistunut(t, e, u);
     }).then(function () { nappi.disabled = false; });
@@ -1874,7 +2020,7 @@
   nouda();
 
   // Testien koukku: tila ja tulos.
-  window.__latomo = { tila: function () { return tila; }, tulos: function () { return nykyinen(); }, paivita: paivita };
+  window.__latomo = { tila: function () { return tila; }, tulos: function () { return nykyinen(); }, paivita: paivita, blogiOsoite: blogiOsoite };
   if (md.value.trim()) paivita();
 })();
 </script>

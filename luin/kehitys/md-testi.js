@@ -85,6 +85,10 @@ sama('yhteisö', M.tekijat('Suomen evankelis-luterilainen kirkko'), 'Suomen evan
 
 // Teologian tyyli (2021) ja tutkielman kirjallisuusluettelo
 const V = M.kokoaViite;
+// Tyyppi lajiksi vain selvistä sanoista (käyttäjän päätös): muiden työkalujen yleisnimet jäävät määrittelemättä.
+sama('tyyppiAvain: selvät sanat', ['blogi', 'Blog post', 'verkkosivu', 'tieteellinen', 'scholarly', 'kaunokirjallinen', 'fiction'].map(M.tyyppiAvain).join(),
+  'blogi,blogi,blogi,tieteellinen,tieteellinen,kaunokirjallinen,kaunokirjallinen');
+sama('tyyppiAvain: yleisnimet määrittelemättä', ['article', 'artikkeli', 'website', 'web', 'site', 'news', 'uutinen', 'lehti', 'post', ''].map(M.tyyppiAvain).join(), ',,,,,,,,,');
 sama('viite: blogi', V({ tyyppi: 'blogi', 'tekijä': 'Risto Uro', julkaistu: '2017-04', otsikko: 'Auttaako evoluutio ymmärtämään uskontoa?', sivusto: 'Risto Uron blogi', 'lähde': 'http://blogs.helsinki.fi/uro/2017/04/', haettu: '2017-10-23' }),
   'Uro, Risto (2017). Auttaako evoluutio ymmärtämään uskontoa? *Risto Uron blogi* huhtikuu/2017. http://blogs.helsinki.fi/uro/2017/04/ (luettu 23.10.2017).');
 sama('viite: verkkosivu ilman tekijää', V({ tyyppi: 'blogi', otsikko: 'Mitä usko on?', sivusto: 'Suomen evankelis-luterilainen kirkko', 'lähde': 'https://evl.fi/tutki-uskoa/mita-usko-on', haettu: '25.10.2017' }),
@@ -438,8 +442,8 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
 //   V=$(sha1sum luin/md.js | cut -c1-8); sed -i -E "s/md\.js\?v=[0-9a-f]+/md.js?v=$V/" luin.html luin/latomo.html
 // Samoin posti.js (9.11.2026): sed-komennossa md → posti. Samoin laatikkolause.js (12.11.2026) ja tekstit.js (19.11.2026).
 // sanaselitys.js: luin.html ja sanaselityssivu, sed-komennossa sivuina luin.html luin/sanaselitys.html. sanakirjat.js: vain sanaselityssivu.
-// nouto.js: vain Latomo (luin/latomo.html).
-[['md'], ['posti'], ['laatikkolause'], ['tekstit'], ['sanaselitys', ['../../luin.html', '../sanaselitys.html']], ['sanakirjat', ['../sanaselitys.html']], ['nouto', ['../latomo.html']]].forEach(([nimi, sivut]) => {
+// nouto.js: vain Latomo (luin/latomo.html). docx/docx.js: vain Latomo, sed-komennossa md\.js → docx\/docx\.js.
+[['md'], ['posti'], ['laatikkolause'], ['tekstit'], ['sanaselitys', ['../../luin.html', '../sanaselitys.html']], ['sanakirjat', ['../sanaselitys.html']], ['nouto', ['../latomo.html']], ['docx/docx', ['../latomo.html']]].forEach(([nimi, sivut]) => {
   const mdV = require('crypto').createHash('sha1').update(fs.readFileSync(path.resolve(__dirname, '../' + nimi + '.js'))).digest('hex').slice(0, 8);
   (sivut || ['../../luin.html', '../latomo.html']).forEach(f => {
     const v = (new RegExp(nimi + '\\.js\\?v=([0-9a-f]+)').exec(lue(f)) || [])[1];
@@ -533,6 +537,19 @@ tulos('sivun lopun viitteet paluulinkillä', wp.notes === 2 && wp.html.includes(
   sama('liettuan tavutus: q, w ja x jättävät sanan rauhaan', tavut('Wittgensteinas', T), 'Wittgensteinas');
   const bib = M.parse('# Otsikko\n\n## Įvadas\n\nTeksti (Bergson 2012: 3).\n\n## Literatūra\n\nBergson, H., 2012. *Matière et mémoire*. Paris: PUF.\n\n## Šaltiniai ir literatūra\n\nRiquier, C., 2009. *Archéologie de Bergson*. Paris: PUF.\n').html;
   sama('liettuan kirjallisuusotsikot luetteloksi', lkm(bib, /<p class="bib/g), 2);
+})();
+
+// Venäjä: kyrillisen sanan tavusäännöt (ь, ъ ja й edellisen tavun loppuun, konsonanttiryhmästä viimeinen seuraavaan).
+(() => {
+  const tavut = (w, t) => M.tavutaRu(w, t).replace(/­/g, '-');
+  const T = { L: 2, R: 2, min: 5, c: true }, V = { L: 3, R: 3, min: 8, c: false };
+  [['государство', 'го-су-дарст-во'], ['большой', 'боль-шой'], ['подъезд', 'подъ-езд'], ['район', 'рай-он'], ['сестра', 'сест-ра'],
+    ['Достоевский', 'Дос-то-евс-кий'], ['семья', 'семья'], ['радио', 'ра-дио'], ['философия', 'фи-ло-со-фия'], ['касса', 'кас-са'],
+    ['русский', 'рус-ский'], ['українська', 'ук-ра-їнсь-ка']]
+    .forEach(([w, o]) => sama('venäjän tavutus innokkaana: ' + w, tavut(w, T), o));
+  sama('venäjän tavutus maltillisena: konsonanttiryhmä, ei yksinäisen konsonantin rajaa', tavut('мировоззрение', V), 'мировоз-зрение');
+  sama('venäjän tavutus maltillisena: lyhyt sana ennallaan', tavut('сестра', V), 'сестра');
+  sama('venäjän tavutus: latinan kirjain jättää sanan rauhaan', tavut('Leninград', T), 'Leninград');
 })();
 
 // Lomitettu käännös (16.11.2026, Perseus): etukentän ladonta tekee lainauksista käännöksiä; lähderivi ei ole lähde.

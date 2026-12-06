@@ -471,7 +471,12 @@
     // espanja, portugali ja ranska (17.11.2026: Lukimeen-lisäosan SciELO- ja OpenEdition-sovitteet)
     'referencias( bibliográficas)?', 'bibliografía', 'obras citadas', 'referências( bibliográficas)?', 'références( bibliographiques)?',
     // tanska, ruotsi, viro ja kreikka (17.11.2026: Wikipedia-sovitteen kielet)
-    'bibliografi', 'litteratur', 'litteratur på dansk', 'källor', 'vidare läsning', 'kirjandus', '(προτεινόμενη )?βιβλιογραφία'
+    'bibliografi', 'litteratur', 'litteratur på dansk', 'källor', 'vidare läsning', 'kirjandus', '(προτεινόμενη )?βιβλιογραφία',
+    // hollanti (In-Mind-sovitteen nl-laitos)
+    'literatuur', 'literatuurlijst', 'bronnen', 'referenties',
+    // norja, tanska, ruotsi ja viro (Cappelen Damm Forskningin lehdet, OJS)
+    'referanser', 'referencer', 'referenser', 'litteraturliste', 'litteraturlista', 'litteraturförteckning', 'kilder', 'kildeliste',
+    'kasutatud kirjandus'
   ].join('|') + ')$', 'iu');
 
   /* ---------- Sivuseikkojen pääluvut ----------
@@ -631,7 +636,8 @@
      etukentässä ja lähdeviitteessä), kunnioituksesta tekstin julkaisijaa kohtaan. Syntyy etukentän `lähde:`-osoitteesta
      tekijänoikeusosion edelle; muut tiedot vain, jos ne ovat etukentässä: `sivusto`, `ylläpitäjä` (sivuston pitäjä, ei
      teoksen kustantaja), `polku` (sivuston osasto, lisäosan murupolusta), `haettu` ja `alkuteksti` (alkukielinen laitos,
-     esim. Snellmanin koottujen teosten pdf) ja `lähdepainos` (painos, josta sivuston teksti on digitoitu). Osoite näkyy
+     esim. Snellmanin koottujen teosten pdf), `rinnakkaisteksti` (lomitettu teksti toiselta sivustolta, Uuden testamentin
+     tekstit laparolasta ja uskonkirjat.netistä) ja `lähdepainos` (painos, josta sivuston teksti on digitoitu). Osoite näkyy
      kirjoitettuna kuten tekijänoikeusosiossa (verkkolinkit ovat oletuksena pois); prosenttikoodaus puretaan näkyvästä tekstistä (1826%E2%80%9328 → 1826–28). → { kappaleet } tai null */
   var LAHDE_OTSIKKO = 'Lähde';
   function suojaaMd(x) { return String(x).replace(/[\\`*_[\]<>#|~^=$]/g, '\\$&'); }
@@ -658,6 +664,8 @@
     var lp = k('lähdepainos');
     if (lp) t += '<br>*Lähdepainos:*<br>' + suojaaMd(lp);
     if (/^https?:\/\/[^\s]+$/i.test(alku)) t += '<br>*Alkukielinen teksti' + (/\.pdf([?#]|$)/i.test(alku) ? ' (pdf)' : '') + ':*<br>' + osoiteMd(alku);
+    var rinn = k('rinnakkaisteksti');
+    if (/^https?:\/\/[^\s]+$/i.test(rinn)) t += '<br>*Rinnakkaisteksti:*<br>' + osoiteMd(rinn);
     return { kappaleet: [t], osoite: u };
   }
   /* ---------- Rahoitushuomautus ----------
@@ -1599,10 +1607,12 @@
      päätös 22.10.2026: ei pakotettua "luettu HTML-versiona" -lisäystä). */
   var KENTAT = ['tyyppi', 'tekijä', 'julkaistu', 'otsikko', 'alaotsikko', 'suomentaja', 'teos', 'numero', 'toimittaja',
     'painos', 'sarja', 'laji', 'yhteisö', 'paikka', 'kustantaja', 'sivut', 'sivusto', 'doi', 'lähde', 'haettu'];
+  /* Etukentän tyyppi lajiksi. Vain selvät sanat (käyttäjän päätös: mieluummin määrittelemätön kuin väärä laji): muiden
+     työkalujen yleisnimet (type: article, website, news) eivät kerro, onko teksti tieteellinen tai blogi. */
   function tyyppiAvain(s) {
     s = String(s || '').trim().toLowerCase();
-    if (/^(tiet|art|sci|aka|acad|thes|opinn|tutk|paper)/.test(s)) return 'tieteellinen';
-    if (/^(blog|verkko|web|sivu|site|uuti|news|lehti)/.test(s)) return 'blogi';
+    if (/^(tiet|sci|aka|acad|thes|opinn|tutk|paper|scholar)/.test(s)) return 'tieteellinen';
+    if (/^((we)?blog|verkko|sivu)/.test(s)) return 'blogi';
     if (/^(kauno|fikt|fict|run|novel|lit|proosa|poe)/.test(s)) return 'kaunokirjallinen';
     return '';
   }
@@ -2509,6 +2519,9 @@
       t0 = 1;
       while (!asiakirja && t0 < tokens.length && tokens[t0].t === 'p') {
         var tx = tokens[t0].text.trim();
+        // Kohdan numerolla alkava kappale (kohdat: yläindeksit; jae, pykälä) on leipätekstiä, vaikka se olisi lyhyt ja
+        // välimerkitön (Textus Receptus: Joh. 3:1 ilman välimerkkejä).
+        if (ylaKohdat && /^(?:\^[^\s^]+\^|<sup>)/.test(tx)) break;
         curLn = tokens[t0].ln;
         var em = alaotsikkoon(tx);
         if (em && !res.sub && em[1].indexOf('*') < 0 && !julkRivi(plain(em[1]))) {
@@ -3117,6 +3130,48 @@
   }
   var SANA_LT = /\p{L}+/gu;
 
+  /* Venäjä (ja ukraina): kyrillinen sana ei voi olla suomea eikä liettuaa, joten se tavutetaan näillä säännöillä kappaleen
+     kielestä riippumatta. Tavussa on yksi vokaali (а е ё и о у ы э ю я, ukrainan і ї є), konsonanttiryhmästä viimeinen
+     aloittaa seuraavan tavun (сест-ра; venäjän oikeinkirjoitus sallii ryhmän jaon muutenkin), ь, ъ ja й jäävät edellisen
+     tavun loppuun (боль-шой, подъ-езд, семь-я, рай-он) eivätkä aloita riviä, kaksoiskonsonantti jaetaan (кас-са, рус-ский,
+     мировоз-зрение; juuren ja johtimen rajaa, класс-ный, säännöt eivät tunne), vokaalien välissä raja (ра-ди-о). Rajojen
+     tyypit ja asetukset kuten suomessa; yksi kirjain ei jää rivin alkuun eikä loppuun (L ja R vähintään 2). Etuliitteen
+     saumaa (под-ход, ei по-дход) säännöt eivät tunne, joten 'c'-tyypin raja on vain innokkaassa. */
+  var VOK_RU = 'аеёиоуыэюяіїє', JAA_RU = 'ьъй';
+  function tavurajatRu(w) {
+    var out = [], ed = -1;
+    for (var k = 0; k < w.length; k++) {
+      if (VOK_RU.indexOf(w[k]) < 0) continue;
+      if (ed >= 0) {
+        var n = k - ed - 1;
+        if (n === 0) out.push({ k: k, t: 'v' });
+        else {
+          var r = JAA_RU.indexOf(w[k - 1]) >= 0 ? k : k - 1;
+          for (var i = ed + 1; i < k - 1; i++) if (w[i] === w[i + 1]) { r = i + 1; break; }
+          out.push({ k: r, t: n >= 2 ? 'cc' : 'c' });
+        }
+      }
+      ed = k;
+    }
+    return out;
+  }
+  var VENAJA = /^[а-яёіїєґ]+$/;
+  function tavutaRu(word, tila) {
+    var o = typeof tila === 'string' ? TILAT[tila] : tila;
+    if (!o || word.length < o.min) return word;
+    var w = word.toLowerCase();
+    if (!VENAJA.test(w)) return word;
+    var out = '', last = 0;
+    tavurajatRu(w).forEach(function (r) {
+      if (r.k < Math.max(2, o.L) || word.length - r.k < Math.max(2, o.R) || r.k <= last) return;
+      if (r.t === 'c' && !o.c) return;
+      out += word.slice(last, r.k) + '­';
+      last = r.k;
+    });
+    return out + word.slice(last);
+  }
+  var KYRILLI = /[Ѐ-ӿ]/;
+
   var SANA = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
   // Otsikot, alaotsikko, tietorivit, sisällysluettelo (.luin-ui) ja lihavoinnit eivät saa pehmeitä tavuviivoja.
   // Jos yksittäinen sana ei mahdu edes yksin riville, lukija tavuttaa sen erikseen (luin.html, tavutaPitkat()).
@@ -3142,6 +3197,7 @@
       }
       var nv = lt ? v.replace(SANA_LT, function (w) { var h = tavutaLt(w, o); if (h !== w) count++; return h; })
         : v.replace(SANA, function (w) { var h = tavuta(w, o); if (h !== w) count++; return h; });
+      if (KYRILLI.test(nv)) nv = nv.replace(SANA_LT, function (w) { var h = tavutaRu(w, o); if (h !== w) count++; return h; });
       if (nv !== v) t.nodeValue = nv;
     });
     return count;
@@ -3149,5 +3205,5 @@
 
   root.LuinMD = { parse: parse, tunnus: tunnus, luuranko: luuranko, etukentta: etukentta, arvaaViite: arvaaViite, kokoaViite: kokoaViite, lisatieto: lisatieto, KENTAT: KENTAT,
     tyyppiAvain: tyyppiAvain, tietorivi: tietorivi, avain: avain, pvm: pvm, pvmMuoto: pvmMuoto, pvmIso: pvmIso, tekijat: tekijat, nimet: nimet, asiasanat: asiasanat, ajoitus: ajoitus,
-    iaAlaviitteet: iaAlaviitteet, lahteetLainaukseen: lahteetLainaukseen, plain: plain, slug: slug, tekstiTunnus: tekstiTunnus, sarjanTunnukset: sarjanTunnukset, OHEIS: OHEIS, tavurajat: tavurajat, tavuta: tavuta, tavutaLt: tavutaLt, tavutaDOM: tavutaDOM, esc: esc };
+    iaAlaviitteet: iaAlaviitteet, lahteetLainaukseen: lahteetLainaukseen, plain: plain, slug: slug, tekstiTunnus: tekstiTunnus, sarjanTunnukset: sarjanTunnukset, OHEIS: OHEIS, tavurajat: tavurajat, tavuta: tavuta, tavutaLt: tavutaLt, tavutaRu: tavutaRu, tavutaDOM: tavutaDOM, esc: esc };
 })(typeof window !== 'undefined' ? window : globalThis);

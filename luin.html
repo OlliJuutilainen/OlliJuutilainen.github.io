@@ -51,6 +51,34 @@
     font-weight: 380 700; font-style: normal; font-display: swap; unicode-range: U+1F00-1FFF; }
   @font-face { font-family: Literata; src: url(luin/fontit/literata-kreikka-laaja-kursiivi.woff2) format("woff2");
     font-weight: 380 700; font-style: italic; font-display: swap; unicode-range: U+1F00-1FFF; }
+  /* Latinan laajennus (liettua, tšekki, makronit, IAST, vietnam) ja kyrillinen samasta Literata 3.103:sta kuin kreikka,
+     ladataan vain niitä näytettäessä. IPA:n merkit, joita Literatassa ei ole, ovat Charis SIL 6.200:n osajoukko omana
+     perheenään LuinIPA heti Literatan jälkeen kirjasinpinossa (lisenssi luin/fontit/OFL-LuinIPA.txt): se piirtää myös rypään,
+     jonka diakriittiä Literatassa ei ole (n̩, d̪), ja latautuu vasta silloin. Säännöt ja tiedostot: luin/kehitys/kirjasimet.py. */
+  @font-face { font-family: Literata; src: url(luin/fontit/literata-latina.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(luin/fontit/literata-kyrilli.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: Literata; src: url(luin/fontit/literata-latina-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(luin/fontit/literata-kyrilli-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: LuinIPA; src: url(luin/fontit/luin-ipa.woff2) format("woff2");
+    font-weight: 380 549; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(luin/fontit/luin-ipa-kursiivi.woff2) format("woff2");
+    font-weight: 380 549; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(luin/fontit/luin-ipa-lihava.woff2) format("woff2");
+    font-weight: 550 700; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(luin/fontit/luin-ipa-lihava-kursiivi.woff2) format("woff2");
+    font-weight: 550 700; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
   /* Kuusi väriä kummassakin teemassa, ei läpikuultavuutta eikä varjoja: e-ink näyttää ne
      harmaasävyinä, joten merkintöjen ero tehdään muodolla (salmiakki, ontto, nauha).
      --sitaatti on musteen ja harmaan välissä (Lab 70 %), jotta lainaus erottuu nopeasti vieritettäessä.
@@ -59,7 +87,7 @@
   :root {
     --paperi: #faf5ea; --muste: #231c14; --harmaa: #67553f; --viiva: #cbb99c;
     --ruoste: #8c5426; --okra: #b07a16; --huomio: #74624a; --sitaatti: #514331; --hius: #e3d7c3; --valo: #fffdf8;
-    --antiikva: Literata, Georgia, "Noto Serif", "Droid Serif", serif;
+    --antiikva: Literata, LuinIPA, Georgia, "Noto Serif", "Droid Serif", serif;
     --groteski: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     --koko: 16px;
     --yla: 56px; --ala: 40px;
@@ -153,7 +181,9 @@
      osa nappia (käyttäjän päätös 15.11.2026; 21.10.–15.11. koverakylkinen salmiakki, joka jäi välimuodoksi: täällä
      salmiakit ovat valintoja, luettelomerkkejä ja kunniamerkkejä). i:n perusviiva (viewBoxin y 20) on logon loppupisteen
      sivukärkien korkeudella eli perusviivalla (käyttäjän päätös 4.11.2026), ja sulkeet laskeutuvat sen alle kuten
-     kirjaimistossa: 77,3 − 20 − 7 − 10 − 24 = 16,3. i on 3 px oikeammalla kuin salmiakissa (margin 4 → 9 px, 7 → 9 16.11.2026). */
+     kirjaimistossa: 77,3 − 20 − 7 − 10 − 24 = 16,3. i on logon i (päätteet, renkaallinen ruostesalmiakki, logon välit; käyttäjän valinta) mittakaavassa
+     .14 ja laskettu 1,15 sulkeiden pystykeskelle, jottei salmiakki nouse yläsulkeen tasolle (käyttäjän päätös): sen jalka on siis
+     1,15 px logon perusviivan alapuolella. i on 3 px oikeammalla kuin salmiakissa (margin 4 → 9 px, 7 → 9 16.11.2026). */
   .lmerkki { display: flex; align-items: flex-start; }
   button.info { width: 40px; height: 40px; margin: 10px 0 0 9px; color: var(--harmaa); display: inline-flex;
     align-items: center; justify-content: center; position: relative; top: 16.3px; }
@@ -300,6 +330,17 @@
   .jarj-linkit { margin: -2px 0 6px; font-size: .74rem; line-height: 1.6; color: var(--harmaa); letter-spacing: .02em; }
   #sanasto-osa[hidden] + #kortit-osa .erotin { display: none; }
   #lista:not(.arkisto) .kk-napit, #lista:not(.arkisto) .jarj-linkit { display: none; }
+  /* Käänteinen järjestys: lajittelunuoli toisin päin. */
+  .kk-napit .kk-jarj.kaant svg { transform: scaleY(-1); }
+  /* Aikajana ajoituksen mukaan (piirraKkJana()): harmaa kuten välikortit, valitun vuosisadan salmiakit ja nimi musteella. */
+  .kk-jana { margin: 0 0 8px; }
+  .kk-jana[hidden], #lista:not(.arkisto) .kk-jana { display: none; }
+  .kk-jana svg { display: block; width: 100%; height: 34px; overflow: visible; }
+  .kk-jana .kj-alue { fill: transparent; cursor: pointer; }
+  .kk-jana .kj-viiva { fill: none; stroke: var(--viiva); stroke-width: 1; }
+  .kk-jana .kj-s { fill: var(--harmaa); }
+  .kk-jana .kj-ots { fill: var(--harmaa); font-size: 10px; letter-spacing: .04em; }
+  .kk-jana .on .kj-s, .kk-jana .on .kj-ots { fill: var(--muste); }
   .jarj-linkit button { color: var(--ruoste); padding: 6px 0; text-decoration: underline; text-decoration-color: var(--viiva); text-underline-offset: 3px; }
   li.valiots { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 26px 0 3px;
     font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--harmaa); font-variant-numeric: lining-nums; }
@@ -352,12 +393,26 @@
   .lisaa a { color: var(--ruoste); text-underline-offset: 3px; }
   .lisaa.uusi { margin-top: 12px; }
   .lisaa svg.sanasto { width: 1.2em; height: 1.067em; margin-left: .2em; vertical-align: -.128em; }
-  /* Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella, merkki kuten
-     IK_SANASTO (lambda musteella, linssi ruosteella). Alleviivaus kulkee sanan alta lambdaan asti, ei sen alle: väli on
-     alleviivatun osan sitova sanaväli (&nbsp;, levennetty), ei merkin marginaali. */
-  .lisaa a.sk-rivi { text-decoration: none; }
-  .lisaa a.sk-rivi .sk-sana { text-decoration: underline; word-spacing: .2em; }
-  .lisaa a.sk-rivi svg.sanasto { color: var(--muste); margin-left: 0; }
+  /* Pinon alla olevien linkkien merkit ovat otsikon pinomerkin harmaalla, eivät musteella (käyttäjän päätös); ruosteiset
+     korostukset pysyvät. Sanaselitys-rivi (käyttäjän päätös): rivi on yksi linkki, mutta värit ovat omat: sana ruosteella,
+     merkki kuten IK_SANASTO mutta lambda harmaalla (linssi ruosteella). Alleviivattu on vain sana, ei sen jälkeistä väliä eikä merkkiä
+     (käyttäjän päätös): väli on alleviivaamattoman linkin sitova sanaväli (&nbsp;, levennetty), ei merkin marginaali. */
+  .lisaa a.sk-rivi { text-decoration: none; word-spacing: .2em; }
+  .lisaa a.lk-rivi { text-decoration: none; }
+  .lisaa a.lk-rivi .lk-sana { text-decoration: underline; }
+  .lisaa svg.lukemisto { width: 1.28em; height: 1.067em; vertical-align: -.128em; color: var(--harmaa); overflow: visible; }
+  .lisaa a.sk-rivi .sk-sana { text-decoration: underline; }
+  .lisaa a.sk-rivi svg.sanasto { color: var(--harmaa); margin-left: 0; }
+  /* Latomo-rivi kuten Sanaselitys-rivi: yksi linkki, alleviivaus vain tekstin alla, ei levennetyn sitovan sanavälin eikä merkin.
+     Levennys vain välilyönnille (.la-vali), jotta tekstin sanavälit pysyvät. Latomomerkki (luonnos *Kehys*, sama kuin Latomon
+     otsikossa) harmaalla ja keskusta ruosteella: kehyksen korkeus 1,2 × versaalikorkeus ja keskikohta versaalien pystykeskellä (svg .78 em ja 1 px:n
+     viiva viewBoxin ulkopuolelle). */
+  .lisaa a.la-rivi { text-decoration: none; }
+  .lisaa a.la-rivi .la-sana { text-decoration: underline; }
+  .lisaa a.la-rivi .la-vali { word-spacing: .2em; }
+  .lisaa svg.latomom { width: .78em; height: .78em; vertical-align: -.036em; overflow: visible; color: var(--harmaa); }
+  .lisaa svg.latomom .k { fill: none; stroke: currentColor; stroke-width: 1px; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  .lisaa svg.latomom .y { fill: var(--ruoste); }
   .lisaa b { font-weight: 600; }
   /* Asetusten palaute (käyttäjän pyyntö 10.11.2026): ruoste särähti, --viiva oli liian haalea, joten linkki on --harmaa.
      Oma jakoviiva oli liikaa (Postihuilun details.vienti on jo viivan päällä), joten erottelu on ilmaa. */
@@ -465,6 +520,11 @@
   h2.ots .ots-o svg.orengas { position: absolute; left: 0; bottom: -.1839em; width: 1.0144em; height: 1.4859em; overflow: visible; fill: currentColor; stroke: none; }
   .kysy-ohje a { color: var(--ruoste); text-underline-offset: 3px; }
   .viesti { margin: 14px 0 0; padding: 9px 12px; border-left: 2px solid var(--ruoste); font-size: .88rem; line-height: 1.45; }
+  /* Noudon valintalaatikko: Latomon kehys sivun päällä (nouda()). Kehyksen korkeus Latomon kertomana, enintään ruudun verran. */
+  .nouto-tausta { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .28); }
+  iframe.nouto-kehys { position: fixed; z-index: 61; top: max(16px, 8vh); left: 50%; transform: translateX(-50%);
+    width: min(36rem, calc(100% - 24px)); height: 240px; max-height: calc(100dvh - max(16px, 8vh) - 16px);
+    border: 1px solid var(--viiva); background: var(--paperi); }
   .foot { margin: auto 0 0; padding-top: 44px; text-align: center; color: var(--harmaa); font-size: .64rem;
     letter-spacing: .16em; }
   /* ©: suora salmiakki, jonka sisällä Literatan oman ©-merkin C fonttiyksikköinä (käyttäjän pyyntö 29.10.2026);
@@ -567,10 +627,16 @@
   .valikko button.ik svg { display: block; width: 20px; height: 20px; }
   .valikko button.ik svg.kyna { width: 24px; height: 24px; }
   .valikko button.ik svg.sanasto { width: 22.5px; }
-  /* Valinnan ja alleviivauksen valikon raksi (käyttäjän pyynnöt 7.11.2026): reunanapautus ja pitkä alleviivaus vievät ne alueet, joiden
-     napautus vain sulkisi valikon. Ohut kuin sanaselityksen raksi, ettei sitä sekoita poistoikoniin. */
-  .valikko button.ik.sulje-ik { min-width: 44px; padding: 0 12px; color: var(--muste); }
-  .valikko button.ik.sulje-ik svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+  /* Valinnan ja alleviivauksen valikon raksi (käyttäjän päätös): reunanapautus ja pitkä alleviivaus vievät ne alueet, joiden
+     napautus vain sulkisi valikon, joten raksi tarvitaan. Se on pieni laatikko valikon oikean yläkulman päällä eikä rivin nappi:
+     rivissä samankokoinen raksi sekoittui poistoikoniin (raksi viivan päällä) ja vei kapealla ruudulla rivin tilaa. Laatikon
+     keskipiste on valikon kulmassa, joten se peittää vähiten valikon yläpuolista tekstiä. Napautusalue (36 px) jatkuu laatikosta
+     ulospäin ylös ja oikealle, joten valikosta se vie vain laatikon neljänneksen. sijoitaPop() varaa laatikolle tilan (KULMA_YLI). */
+  .valikko.rivi button.ik.sulje-ik { position: absolute; right: -26px; top: -26px; z-index: 1; width: 36px; height: 36px;
+    min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--muste); }
+  .valikko button.ik.sulje-ik .kulma { position: absolute; left: 0; bottom: 0; width: 20px; height: 20px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; border: 1px solid var(--muste); background: var(--paperi); }
+  .valikko button.ik.sulje-ik svg { width: 7px; height: 7px; stroke: currentColor; stroke-width: 1.4; fill: none; }
   svg.sanasto { overflow: visible; } /* pyöreä linssi nousee laatikon yläpuolelle (IK_SANASTO) */
   /* Sanakirja (avoin kirja) ja käännös (nuoli ja kohdekieli), pilotti 5.11.2026. */
   .ik-kaanna { display: inline-flex; align-items: center; gap: 3px; font-size: .9rem; font-style: italic; color: var(--muste); }
@@ -965,6 +1031,9 @@
   /* Kohtanumerot (327a; etukentän kohdat: yläindeksit, sup.kohta piirraTeksti()ssä) harmaina kuten painetun laitoksen
      reunanumerot: viitekoneistoa, ei leipätekstiä (käyttäjän pyyntö 19.11.2026). Ei okra (merkinnät) eikä ruoste (napautettava). */
   #teksti sup.kohta { color: var(--harmaa); }
+  /* Numeron perässä on kapea sitova välilyönti (piirraTeksti2()), jota tasaus ei venytä. Literatassa sitä ei ole, joten se
+     piirtyy puolikkaana välilyöntinä (0,1 em); reunus täydentää välin tavallisen välilyönnin levyiseksi (0,2 em; sup .72em). */
+  #teksti sup.kohta.sidottu { margin-right: .14em; }
   /* Osanvaihto (md.js p.vali: –––, * * *, ⁂; kohdat (i), (ii) … ilman otsikkoa, käyttäjän pyyntö 21.11.2026) keskelle kuten
      painetussa; sen jälkeinen kappale ilman sisennystä kuten jakson ensimmäinen. */
   #teksti p.vali, #teksti.sisennys p.vali, #teksti.sisennys p + p.vali { text-align: center; text-indent: 0; margin: .9em 0; break-after: avoid; }
@@ -1131,22 +1200,35 @@
      vain näkyvien kahvojen päiden merkkeihin. Jatke ja pystyviiva ovat saman merkin omaa taustaa eikä erillistä laatikkoa:
      merkki laajenee sanan reunan yli (padding, jonka negatiivinen marginaali kumoaa, joten teksti ei liiku) ja alleviivauksen
      alle (padding-bottom; pystyviivan alapää), ja viiva ja pääty maalataan samassa laatikossa samalla pyöristyksellä.
-     Pseudo-elementti ei kelvannut: sen laatikko pyöristyi joillain riveillä 1 px eri tavoin kuin merkin. Pystyviiva on
-     alleviivauksen levyisen kerroksen viimeinen (alussa ensimmäinen) --ali-vw: oikeaan reunaan sijoitettu oma kerros pyöristyi
-     usein laitepikselin viivan pään sisäpuolelle, jolloin viiva jatkui pystyviivan ohi. Paksuudet, ylitys ja pystyviivan
+     Pseudo-elementti ei kelvannut: sen laatikko pyöristyi joillain riveillä 1 px eri tavoin kuin merkin. Paksuudet, ylitys ja pystyviivan
      korkeus ovat kokonaisia laitepikseleitä (kahvaMerkki() asettaa --ali-h, --ali-vw, --ali-ya ja --ali-sh): selain pyöristää
      taustan koon ja paikan erikseen, ja murtoluvuilla alleviivaus siirtyisi päätymerkissä naapuriaan alemmas. Ylitys vaihtelee
      silti laitepikselin verran rivin paikan mukaan. slice, ettei pääty toistu joka rivin päässä. */
+  /* Päädykkeet (käyttäjän päätös): pystyviivan yläpäässä pieni T (sama paksuus, 90°) ja alapäässä loiva, kulmaton kaari,
+     joka kiinnittyy pystyviivan alapäähän. Kaari on kuin T:n poikkiviiva, jonka jalkana ovat pystyviiva ja alleviivaus:
+     kovera puoli on ulospäin, sisempi haara on lyhyt ja ulompi ulottuu kuvitteellisen ympyrän lakeen (KAHVA_KAARI). Päät ovat
+     teräviä: viiste kulkee sisäreunasta ulkoreunaan asti, joten kärki on kaaren ulkoreunalla (KAHVA_VIISTE), ja viiste kaartuu
+     sisäreunasta ilman kulmaa (KAHVA_HOYLA).
+     Pystyviiva, T ja kaari ovat yksi SVG-kuva (--ali-kaari-a, --ali-kaari-l, kahvaMerkki(); väri merkin --ac), joten niiden
+     liitokset ovat saumattomia. Kuva on pieni, kokonaisten CSS-pikselien kokoinen (--ali-kl × --ali-kk) ja ankkuroitu omaan
+     päähänsä; taso valitaan luokan mukaan (--ali-kuva-a, --ali-kuva-l), joten luokan poisto poistaa myös kuvan. Alleviivaus (liukuväritaso --ali-bar-k, luonnoksella katkoviiva --ali-kw, --ali-kx) päättyy pystyviivan
+     keskelle, sen alle: taustan laatikko ja kuvan laatta pyöristyvät eri tavoin, ja alle puolen pystyviivan heitto jää näin
+     piiloon. Kun pystyviiva oli liukuväriä ja kaari erillinen kuva, pystyviivan litteä alapää näkyi kaaren reunassa porrastuksena
+     tai jatkui sen läpi piikkinä. Merkki laajenee pystyviivan ulkopuolelle --ali-u:n ja alapään alle --ali-sd:n verran. */
   mark.ali.k-loppu, mark.ali.k-alku { -webkit-box-decoration-break: slice; box-decoration-break: slice;
-    --ali-ex: calc(.1em + var(--ali-vw) / 2); padding-bottom: calc(var(--ali-pb) + var(--ali-ya)); }
-  mark.ali.k-loppu { padding-right: var(--ali-ex); margin-right: calc(-1 * var(--ali-ex));
-    --ali-paaty: linear-gradient(to right, transparent calc(100% - var(--ali-vw)), var(--ac) 0); }
-  mark.ali.k-alku { padding-left: var(--ali-ex); margin-left: calc(-1 * var(--ali-ex));
-    --ali-paaty: linear-gradient(to right, var(--ac) var(--ali-vw), transparent 0); }
-  mark.ali.k-alku.k-loppu {
-    --ali-paaty: linear-gradient(to right, var(--ac) var(--ali-vw), transparent 0 calc(100% - var(--ali-vw)), var(--ac) 0); }
-  mark.ali.k-loppu, mark.ali.k-alku { background-image: var(--ali-bar), var(--ali-paaty);
-    background-size: 100% var(--ali-h), 100% var(--ali-sh); background-position: left 0 bottom var(--ali-ya), left 0 bottom 0; }
+    --ali-ex: calc(.1em + var(--ali-vw) / 2 + var(--ali-u)); padding-bottom: calc(var(--ali-pb) + var(--ali-ya) + var(--ali-sd, 0px));
+    --ali-kw: 100%; --ali-kx: 0px; --ali-pk: calc(var(--ali-u) + var(--ali-vw) / 2); }
+  mark.ali.k-loppu { padding-right: var(--ali-ex); margin-right: calc(-1 * var(--ali-ex)); --ali-kuva-l: var(--ali-kaari-l, none);
+    --ali-bar-k: linear-gradient(to right, var(--ac) calc(100% - var(--ali-pk)), transparent 0); }
+  mark.ali.k-alku { padding-left: var(--ali-ex); margin-left: calc(-1 * var(--ali-ex)); --ali-kuva-a: var(--ali-kaari-a, none);
+    --ali-bar-k: linear-gradient(to right, transparent var(--ali-pk), var(--ac) 0); }
+  mark.ali.k-alku.k-loppu { --ali-bar-k: linear-gradient(to right, transparent var(--ali-pk), var(--ac) 0 calc(100% - var(--ali-pk)), transparent 0); }
+  mark.ali.luonnos.k-loppu, mark.ali.luonnos.k-alku { --ali-bar-k: var(--ali-bar); --ali-kw: calc(100% - var(--ali-pk)); }
+  mark.ali.luonnos.k-alku { --ali-kx: var(--ali-pk); }
+  mark.ali.luonnos.k-alku.k-loppu { --ali-kw: calc(100% - 2 * var(--ali-pk)); }
+  mark.ali.k-loppu, mark.ali.k-alku { background-image: var(--ali-bar-k), var(--ali-kuva-a, none), var(--ali-kuva-l, none);
+    background-size: var(--ali-kw) var(--ali-h), var(--ali-kl) var(--ali-kk), var(--ali-kl) var(--ali-kk);
+    background-position: left var(--ali-kx) bottom calc(var(--ali-ya) + var(--ali-sd, 0px)), left 0 bottom 0, right 0 bottom 0; }
   /* Maalauskone (pilotti 5.11.2026): Luinin oma maalaus ottaa selaimen valinnan pois tekstistä, jotta selaimen
      maalausväri ei sekoitu alleviivaukseen. Luonnos (valikolla alleviivattaessa) on katkoviiva; kahvat ovat
      ruosteiset salmiakit varren alapäässä. Kahvojen kerros on palkkien alla, valikon alla ja tekstin päällä. */
@@ -1667,7 +1749,7 @@
   <div class="lhead">
     <div class="lmerkki">
     <a class="logo-linkki" href="#" aria-label="Pinoon" title="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a>
-    <button class="info" type="button" aria-label="Tietoa: LUiN.HTML" aria-controls="tietoa" aria-expanded="false"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M2.84 4.53H5.48V5.19H3.72V23.1H5.48V23.76H2.84Z"/><path d="M15.16 4.53H12.52V5.19H14.28V23.1H12.52V23.76H15.16Z"/><path d="M9 8.74Q9.42 9.63 10.12 10.19Q9.42 10.74 9 11.64Q8.58 10.74 7.88 10.19Q8.58 9.63 9 8.74ZM8.25 12.96H9.75V20H8.25Z"/></svg></button></div>
+    <button class="info" type="button" aria-label="Tietoa: LUiN.HTML" aria-controls="tietoa" aria-expanded="false"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M2.84 4.53H5.48V5.19H3.72V23.1H5.48V23.76H2.84Z"/><path d="M15.16 4.53H12.52V5.19H14.28V23.1H12.52V23.76H15.16Z"/><path d="M7.95 11.35H10.05V21.15H7.95ZM6.97 11.35H10.05V11.95H6.97ZM6.97 20.55H11.03V21.15H6.97Z"/><path fill="var(--ruoste)" fill-rule="evenodd" d="M9 7.15L10.4 9.01L9 10.87L7.6 9.01ZM9 7.85L9.88 9.01L9 10.17L8.12 9.01ZM9 8.27L9.56 9.01L9 9.75L8.44 9.01Z"/></svg></button></div>
     <div class="loikea">
     <button class="ikoni ratas" type="button" aria-label="Asetukset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1"/><path stroke="currentColor" stroke-width="1.1" d="M12 1.4L12 4.4"/><path stroke="currentColor" stroke-width="0.8" d="M16.06 2.21L15.41 3.78"/><path stroke="currentColor" stroke-width="0.8" d="M19.5 4.5L18.29 5.71"/><path stroke="currentColor" stroke-width="0.8" d="M21.79 7.94L20.22 8.59"/><path stroke="currentColor" stroke-width="1.1" d="M22.6 12L19.6 12"/><path stroke="currentColor" stroke-width="0.8" d="M21.79 16.06L20.22 15.41"/><path stroke="currentColor" stroke-width="0.8" d="M19.5 19.5L18.29 18.29"/><path stroke="currentColor" stroke-width="0.8" d="M16.06 21.79L15.41 20.22"/><path stroke="currentColor" stroke-width="1.1" d="M12 22.6L12 19.6"/><path stroke="currentColor" stroke-width="0.8" d="M7.94 21.79L8.59 20.22"/><path stroke="currentColor" stroke-width="0.8" d="M4.5 19.5L5.71 18.29"/><path stroke="currentColor" stroke-width="0.8" d="M2.21 16.06L3.78 15.41"/><path stroke="currentColor" stroke-width="1.1" d="M1.4 12L4.4 12"/><path stroke="currentColor" stroke-width="0.8" d="M2.21 7.94L3.78 8.59"/><path stroke="currentColor" stroke-width="0.8" d="M4.5 4.5L5.71 5.71"/><path stroke="currentColor" stroke-width="0.8" d="M7.94 2.21L8.59 3.78"/><path d="M17.16 6.84Q15.96 8.99 15.39 10.87Q13.52 11.43 11.36 12.64Q12.57 10.48 13.13 8.61Q15.01 8.04 17.16 6.84Z"/><circle cx="12" cy="12" r=".9" fill="var(--paperi)"/></svg></button></div>
   </div>
@@ -1763,6 +1845,7 @@
   <div class="kk-napit" id="jarj-rivi" hidden><button type="button" class="laatikko kk-jarj" id="jarj" aria-haspopup="true" title="Järjestys"><svg viewBox="0 0 14 11" aria-hidden="true"><path class="l-viiva" d="M.5 1.5H8.5M.5 5.5H6.5M.5 9.5H4.5M11.5 .5V10M9.5 8L11.5 10L13.5 8"/></svg><span class="kk-arvo" id="jarj-arvo"></span></button></div>
   <!-- Sanasto (kun asiasanoja on) ja kaikki kortit (välikortin suodatuksessa) pieninä linkkeinä nappien alla. -->
   <p class="jarj-linkit" id="jarj-linkit" hidden><span id="sanasto-osa" hidden><button type="button" id="sanasto" aria-haspopup="true">sanasto</button></span><span id="kortit-osa" hidden><span class="erotin"> · </span><button type="button" id="kortit">kaikki kortit</button></span></p>
+  <div class="kk-jana" id="kk-jana" hidden></div>
   <ul class="nimikkeet" id="nimikkeet"></ul>
   <p class="tyhja" id="tyhja" hidden>Pino on tyhjä. Tekstit tulevat tänne latomosta tai
     linkistä, joka avaa tekstin lukimessa.</p>
@@ -1784,10 +1867,11 @@
     <a href="#u=luin/pikaohje.md"><i>Pikaohje</i></a><br>
     <!-- Väliaikainen kokeiluteksti (käyttäjän lupa 20.10.2026); poistetaan yhdessä luin/tekstit/-kansion kanssa. -->
     <a href="#u=luin/tekstit/kant-ja-elainetiikka.md">Kokeiluteksti: <i>Kant ja eläinetiikka</i></a><br>
-    <a href="luin/sivustot.html">LUKIMESSA LUETTAVAA</a><br>
+    <!-- Lukemiston merkki: kolme nauhakirjaa, keskimmäinen nostettu ruosteella (käyttäjän valinta, myssyn luonnos C1). -->
+    <a class="lk-rivi" href="luin/sivustot.html"><span class="lk-sana">LUKIMESSA LUETTAVAA</span>&nbsp;<svg class="lukemisto" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M3 18H21" stroke="currentColor" stroke-width="1.5"/><path d="M5.15 17.6V5.6H8.55V17.6ZM15.45 17.6V5.6H18.85V17.6Z" stroke="currentColor" stroke-width="1.15"/><path d="M5.15 7.5H8.55M5.15 15.7H8.55M15.45 7.5H18.85M15.45 15.7H18.85" stroke="currentColor" stroke-width=".7"/><g stroke="var(--ruoste)"><path d="M10.3 14.6V2.6H13.7V14.6Z" stroke-width="1.15"/><path d="M10.3 4.5H13.7M10.3 12.7H13.7" stroke-width=".7"/></g></svg></a><br>
     <!-- Sanaselityksen merkki kuten IK_SANASTO (lambda ja linssi). -->
-    <a class="sk-rivi" href="luin/sanaselitys.html"><span class="sk-sana">Sanaselitys&nbsp;</span><svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="var(--ruoste)"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg></a></p>
-  <p class="lisaa uusi"><a href="luin/latomo.html">Uusi teksti LATOMOSSA</a></p>
+    <a class="sk-rivi" href="luin/sanaselitys.html"><span class="sk-sana">Sanaselitys</span>&nbsp;<svg class="sanasto" viewBox="3.6 0 22.5 20" fill="none" aria-hidden="true"><path d="M4.6 3.6C6.6 3.4 7.7 4.4 8.7 6.6L13.4 16.6C13.9 17.6 14.6 17.9 15.6 17.5M10.6 10.3L5.4 17.6" stroke="currentColor" stroke-width="1.5"/><g stroke="var(--ruoste)"><circle cx="18.19" cy="3.69" r="6" stroke-width="1.15"/><path d="M15.01 8.78L9.5 17.6" stroke-width="1.5"/></g></svg></a></p>
+  <p class="lisaa uusi"><a class="la-rivi" href="luin/latomo.html"><span class="la-sana">Uusi teksti LATOMOSSA</span><span class="la-vali">&nbsp;</span><svg class="latomom" viewBox="4.5 6.5 15 15" aria-hidden="true"><path class="k" d="M4.5 21.5V6.5H19.5V21.5ZM4.5 9.25H16.75M16.75 6.5V18.75M7.25 18.75H19.5M7.25 9.25V21.5"/><path class="y" d="M9.4 16.6V11.4H14.6V16.6Z"/></svg></a></p>
   </div>
   <!-- Alarivi: vasemmalla paluu (kellarista pinoon, ö-mapista kellarin veivihyllystöön), oikealla ö-mappiin. -->
   <div class="ala-linkit">
@@ -1998,8 +2082,8 @@
 </defs></svg>
 
 <script src="luin/tekstit.js?v=965ce6bf"></script>
-<script src="luin/md.js?v=ca5df75f"></script>
-<script src="luin/posti.js?v=5dcd9dcd"></script>
+<script src="luin/md.js?v=69846fa8"></script>
+<script src="luin/posti.js?v=5db356d0"></script>
 <script src="luin/laatikkolause.js?v=29cb216a"></script>
 <script src="luin/huilu.js?v=938e5538"></script>
 <script src="luin/sanaselitys.js?v=4ea3cea5"></script>
@@ -2042,16 +2126,18 @@
   var IK_POISTA = '<span class="ik-ali"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></span>';
   // Poistoikonin viiva on okraa, kun alleviivaus on okra (varitaAl()).
   function ikPoista(h) { return h && h.okra ? IK_POISTA.replace('class="ik-ali"', 'class="ik-ali okra"') : IK_POISTA; }
-  var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
+  // Valikon Kirjaa (käyttäjän päätös): sama kynä onttona kuin tekstissä; 24 px:n koossa viiva 1,4 px kuten kopioikonin.
+  var IK_KIRJAA ='<svg class="kyna" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.17" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen merkki tekstissä (käyttäjän päätös): sama kynä onttona (piirraKirjausmerkit()). Viiva 1,35 px on käyttäjän
   // valinta: ohuin on paras, älä paksunna.
   var IK_KIRJAUS = '<svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/></svg>';
   // Kirjauksen poisto: sama kynä, jonka yli kulkee vastakkainen viiva; paperin värinen reunus erottaa sen kynästä.
-  var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="currentColor" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
+  var IK_POISTA_KIR = '<svg class="kyna" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.17" stroke-linejoin="round" d="M12.72 3.32L16.68 7.28L9.18 14.78L3.39 16.61L5.22 10.82Z"/>' +
     '<path d="M3.5 3.5L16.5 16.5" stroke="var(--paperi)" stroke-width="4.2" fill="none"/><path d="M3.5 3.5L16.5 16.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
   var IK_KOPIOI = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.7" y="1.7" width="9.6" height="12.6"/>' +
     '<rect x="7.7" y="5.7" width="9.6" height="12.6" fill="var(--paperi)"/></svg>';
-  var IK_SULJE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg>';
+  // Valinnan ja alleviivauksen valikon raksi pienessä laatikossa valikon oikeassa yläkulmassa (CSS .sulje-ik, sijoitaPop()).
+  var IK_SULJE = '<span class="kulma"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg></span>';
   var IK_KOPIOITU = '<svg viewBox="0 0 20 20"><path d="M4.5 10.5L8.5 14.5L15.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   function ikNappi(k, ikoni, nimi, luokka) {
     return '<button type="button" data-k="' + k + '" class="ik' + (luokka ? ' ' + luokka : '') + '" aria-label="' + nimi + '" title="' + nimi + '">' + ikoni + '</button>';
@@ -2107,7 +2193,7 @@
     sivutus: 'vieritys', sivunapit: 1, sivuReuna: 1, sivuPyyhka: 1, sivuLaite: 1, sisallys: 1, kmTekstissa: 1, alTekstissa: 1, auto: 0, verkkolinkit: 0, janaTasot: [1, 2, 3], kmJanalla: 1,
     vieAl: 1, vieKm: 0, vieKi: 1, vieEd: 0, kmKiinni: 0, alKiinni: 0, hakuViit: 1, viiteLisa: 0,
     maalaus: 'luin', kopioViite: 'ei', sanakirja: 1, kaannos: 0, sukSana: 1, kokoruutu: 0, lomitus: 'molemmat',
-    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0,
+    postiMerk: 0, postiAl: 1, postiKi: 1, postiKm: 1, postiEd: 1, kokoKasin: 0, kellariJarj: 'luettu', kellariPino: 0, kellariKaant: 0,
     imuMuoto: 'md', imuMerk: 0, pdfMuoto: 'a4', pdfKoko: 9, pdfAl: 0, pdfMv: 0, av: 11 };
   // Imurointiasetukset (käyttäjän pyyntö, ULOSTUS › Imuroi): imuMuoto md (Markdown, oletus) tai txt (pelkkä teksti), imuMerk:
   // merkinnät tiedostoon (CriticMarkup, oletus pois). pdfMuoto a4 (oletus) | sp (sähköpapyros, 10,3″; A5 poistettu, käyttäjän päätös), pdfKoko leipäteksti pisteinä
@@ -2340,7 +2426,16 @@
     }
   });
   // Tekstien sisältö on IndexedDB:ssä (luin/tekstit.js, käyttäjän pyyntö 19.11.2026); pino, asetukset ja merkinnät localStoragessa.
-  var TX = window.LuinTekstit;
+  // Kirjoitus vanhentaa nimikkeen kielen ja pituuden (kpTaydenna()), jotka lasketaan tekstistä kellarin järjestyksiin. Pino
+  // tallennetaan heti, koska kirjoittaja (lkKirjoita()) on voinut tallentaa sen jo ennen kirjoitusta.
+  var TX = Object.assign({}, window.LuinTekstit, {
+    kirjoita: function (id, md) {
+      var vanha = lista.filter(function (e) { return e.id === id && e.kp; });
+      vanha.forEach(function (e) { delete e.kp; });
+      if (vanha.length) tallennaLista();
+      return window.LuinTekstit.kirjoita(id, md);
+    }
+  });
   /* Tusina (käyttäjän päätös 19.11.2026): pinossa on enintään TUSINA tekstiä. Kun pinoon tulee teksti (latomo, linkki,
      postihuilu, Poimi pinoon) ja niitä on enemmän, se, johon on koskettu pisimpään sitten (tullut pinoon
      tai avattu), laskeutuu kellarin veivihyllystöön. Tulleet laskeutuvat vasta viimeisinä. Laskeutunut saa e.luettu-ajan
@@ -2403,9 +2498,14 @@
      ilmoituksin, ja Latomo ladotaan näkymättömään kehykseen (latomo.html#nouda=): se hakee sivun workerin kautta, leikkaa sen
      lisäosan leikkurilla (luin/nouto.js), latoo ja jättää tekstin siirtoon, ja kertoo tuloksen viestillä. Onnistunut tuodaan
      kuten #tuo; virheestä ilmoitus ja linkki sivulle. NOUTO_MS: koottava kirja voi olla satoja sivuja. */
-  var noutoKehys = null, noutoAjastin = 0, NOUTO_MS = 240000;
+  var noutoKehys = null, noutoAjastin = 0, NOUTO_MS = 240000, noutoIkkuna = null, noutoNiele = false;
   function noutoNimi(u) { return String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
-  function noutoPois() { clearTimeout(noutoAjastin); if (noutoKehys) noutoKehys.remove(); noutoKehys = null; }
+  function noutoPois() {
+    clearTimeout(noutoAjastin);
+    if (noutoKehys) noutoKehys.remove();
+    if (noutoIkkuna) noutoIkkuna.remove();
+    noutoKehys = null; noutoIkkuna = null;
+  }
   function noutoVirhe(syy, u) {
     var v = $('#viesti'), a = document.createElement('a');
     v.textContent = 'Tekstiä ei saatu lukimeen: ' + syy + '. ';
@@ -2427,9 +2527,37 @@
     noutoKehys = k;
     noutoAjastin = setTimeout(function () { noutoPois(); noutoVirhe('haku ei valmistunut', u); }, NOUTO_MS);
   }
+  /* Valintalaatikko (käyttäjän päätös: aukeaa noudossa kuten lisäosan ikkunassa): kun leike tarjoaa valintoja, Latomo kertoo
+     { valinnat: true } ja kehys näytetään laatikkona sivun päällä (korkeus Latomon kertomana). Aikaraja ei koske valitsemista.
+     Peru, Esc ja napautus laatikon ulkopuolelle sulkevat; sulkeva napautus niellään (Ponnahdukset). */
+  function noutoValinnat(u) {
+    clearTimeout(noutoAjastin);
+    viesti('Valitse, mitä viedään lukimeen: ' + noutoNimi(u) + '.');
+    // Tausta on oma elementtinsä: kehyksen siirto toisen elementin sisään lataisi sen uudelleen.
+    var ik = document.createElement('div');
+    ik.className = 'nouto-tausta';
+    document.body.insertBefore(ik, noutoKehys);
+    noutoIkkuna = ik;
+    var k = noutoKehys;
+    k.className = 'nouto-kehys';
+    k.hidden = false; k.removeAttribute('aria-hidden'); k.tabIndex = 0; k.title = 'Valinnat: ' + noutoNimi(u);
+    try { k.contentWindow.focus(); } catch (e) { /* ennallaan */ }
+  }
+  function noutoPeru() { noutoPois(); viesti(''); }
+  document.addEventListener('pointerdown', function (e) {
+    noutoNiele = false;
+    if (noutoIkkuna && e.target === noutoIkkuna) { noutoPeru(); noutoNiele = true; }
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (noutoNiele) { e.preventDefault(); e.stopPropagation(); noutoNiele = false; }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && noutoIkkuna) noutoPeru(); });
   window.addEventListener('message', function (e) {
     var d = e.data && e.data.luinNouto;
     if (!d || e.origin !== location.origin || !noutoKehys || e.source !== noutoKehys.contentWindow) return;
+    if (d.valinnat) return noutoValinnat(d.u);
+    if ('korkeus' in d) { if (d.korkeus > 0) noutoKehys.style.height = d.korkeus + 'px'; return; }
+    if (d.peru) return noutoPeru();
     noutoPois();
     if (!d.ok) return noutoVirhe(d.syy || 'tuntematon virhe', d.u);
     viesti('');
@@ -2830,17 +2958,23 @@
      uusi versio (Postihuilu, Latomon Avaa lukimessa) ei pyyhi niitä, kuten ei merkintöjäkään. Muuta metatietoja ja korvaava
      laitos ovat poikkeus (tosi): Latomo näki ne, joten puuttuva avain on poisto. Käsikirjasto on lukijan oma tila eikä mene
      etukenttään. Pino pysyy pinona: luokittelu näkyy ja järjestää vain kellarin veivihyllystössä. */
-  var LK_V = 1;
+  var LK_V = 2;
   // Luokittelu muuttui tällä laitteella: aika merkintäpostia varten (P.luokittelu) ja teksti lähetettäväksi, kun lähetys on päällä.
   function lkMuuttui(e) { e.lkT = Date.now(); if (postiValinnat(e.id).on) postiLikainen(e.id); }
   function lkMdsta(e, d, tosi) {
-    var m = d.meta || {}, r = d.raaka || {}, ennen = JSON.stringify([e.asiasanat || [], e.ajoitus || '']);
+    var m = d.meta || {}, r = d.raaka || {}, ennen = JSON.stringify([e.asiasanat || [], e.ajoitus || '', e.signum || '']);
     var as = m.asiasanat != null ? LuinMD.asiasanat(m.asiasanat) : [];
     if (as.length) e.asiasanat = as; else if (tosi) delete e.asiasanat;
     var aj = String(m.ajoitus || '').trim();
     if (aj) e.ajoitus = aj; else if (tosi) delete e.ajoitus;
+    var sg = lkSignum(m.signum);
+    if (sg) e.signum = sg; else if (tosi) delete e.signum;
+    // Lähteen omat avainsanat (lisäosan leike) ovat vain ehdotuksia (lkEhdotukset()): ne ovat runsaita ja kirjavia, joten
+    // asiasanoina ne täyttäisivät sanaston vierailla sanoilla. Ne ovat tekstin ominaisuus, joten etukenttä on aina totuus.
+    var ls = m['lähteen-avainsanat'] != null ? LuinMD.asiasanat(m['lähteen-avainsanat']).slice(0, 20) : [];
+    if (ls.length) e.lahdeSanat = ls; else delete e.lahdeSanat;
     // Muuta metatietoja ja korvaava laitos ovat lukijan muutoksia (tosi); tuonnin etukenttä ei ole.
-    if (tosi && e.lk && JSON.stringify([e.asiasanat || [], e.ajoitus || '']) !== ennen) lkMuuttui(e);
+    if (tosi && e.lk && JSON.stringify([e.asiasanat || [], e.ajoitus || '', e.signum || '']) !== ennen) lkMuuttui(e);
     e.tyyppi = (d.tiedot && d.tiedot.tyyppi) || LuinMD.tyyppiAvain(m.tyyppi);
     var jp = LuinMD.pvm(m.julkaistu);
     if (jp) e.jvuosi = jp.y; else delete e.jvuosi;
@@ -2870,6 +3004,43 @@
       if (!$('#lista').hidden && tila.arkisto) piirraNimikkeet();
     });
   }
+  /* Kieli ja pituus (kellarin järjestykset): tekstin ominaisuuksia, jotka lasketaan tekstistä taustalla vasta, kun järjestys
+     niitä tarvitsee (kpTaydenna(), kerralla ja yhdellä piirrolla). Tekstin kirjoitus (TX.kirjoita) vanhentaa ne. Kieli
+     kirjaimistosta (kyrillinen, kreikka) tai latinalaisella kirjaimistolla samoista sanalistoista kuin käännöksen lähdekieli
+     (kieliPisteet()); epävarma jää tunnistamatta. Pituus on sanoja leipätekstissä ilman etukenttää, osoitteita ja tageja. */
+  var KP_V = 1, kpTyossa = false, kpOhi = {};
+  function kieliJaPituus(md) {
+    var b = String(LuinMD.etukentta(md).body).replace(/<[^>\n]{0,500}>/g, ' ').replace(/\]\([^)\s]*\)/g, ']')
+      .replace(/https?:\/\/\S+/g, ' ').replace(/\[\^[^\]\s]{1,40}\]/g, ' ');
+    var re = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu, n = 0;
+    while (re.exec(b)) n++;
+    var t = b.slice(0, 40000), lkm = function (r) { return (t.match(r) || []).length; };
+    var lat = lkm(/[A-Za-z\u00C0-\u024F]/g), kyr = lkm(/[\u0400-\u04FF]/g), kr = lkm(/[\u0370-\u03FF\u1F00-\u1FFF]/g), kieli = '';
+    if (kyr > lat && kyr >= kr) { var ru = lkm(/[ыэЫЭ]/g), uk = lkm(/[їєґЇЄҐ]/g); kieli = ru && ru >= uk ? 'ru' : uk ? 'uk' : 'kyr'; }
+    // Muinaiskreikan henkäysmerkit (U+1F00–1FFF) puuttuvat nykykreikasta.
+    else if (kr > lat) kieli = lkm(/[\u1F00-\u1FFF]/g) > kr * .05 ? 'grc' : 'el';
+    else { var k = kieliPisteet(t, true); kieli = k.p >= 5 ? k.k : ''; }
+    return { kieli: kieli, sanat: n };
+  }
+  function kpTaydenna() {
+    var es = lista.filter(function (e) { return e.kp !== KP_V && !kpOhi[e.id] && TX.on(e.id); }), i = 0, muuttui = false;
+    if (kpTyossa || !es.length) return;
+    kpTyossa = true;
+    (function seuraava() {
+      if (i >= es.length) {
+        kpTyossa = false;
+        if (!muuttui) return;
+        tallennaLista();
+        if (!$('#lista').hidden && tila.arkisto) piirraNimikkeet();
+        return;
+      }
+      var e = es[i++];
+      TX.lue(e.id).then(function (md) {
+        if (md == null) kpOhi[e.id] = 1;
+        else { var r = kieliJaPituus(String(md)); e.kieli = r.kieli; e.sanat = r.sanat; e.kp = KP_V; muuttui = true; }
+      }, function () { kpOhi[e.id] = 1; }).then(function () { setTimeout(seuraava, 0); });
+    })();
+  }
   // Etukentän avain (aliaksineen ja jatkoriveineen) uuteen arvoon; tyhjä arvo poistaa, ja tyhjäksi jäänyt etukenttä poistuu.
   // Kuten asetaOsoite(); leipäteksti ei muutu, joten merkinnät pysyvät kohdallaan.
   function asetaAvain(md, avain, arvo) {
@@ -2893,11 +3064,13 @@
   function lkKirjoita(e) {
     return TX.lue(e.id).then(function (md) {
       if (md == null) return true;
-      var m = LuinMD.etukentta(String(md).slice(0, 20000)).meta, as = (e.asiasanat || []).join(', '), aj = e.ajoitus || '';
-      if (LuinMD.asiasanat(m.asiasanat).join(', ') === as && String(m.ajoitus || '').trim() === aj) return true;
-      return TX.kirjoita(e.id, asetaAvain(asetaAvain(md, 'asiasanat', as), 'ajoitus', aj));
+      var m = LuinMD.etukentta(String(md).slice(0, 20000)).meta, as = (e.asiasanat || []).join(', '), aj = e.ajoitus || '', sg = e.signum || '';
+      if (LuinMD.asiasanat(m.asiasanat).join(', ') === as && String(m.ajoitus || '').trim() === aj && lkSignum(m.signum) === sg) return true;
+      return TX.kirjoita(e.id, asetaAvain(asetaAvain(asetaAvain(md, 'asiasanat', as), 'ajoitus', aj), 'signum', sg));
     });
   }
+  // Signum (selkämerkki): lukijan vapaa järjestysavain, esim. RAA 1 Septuaginta tai 17.1 HEG. Yksi rivi, enintään 80 merkkiä.
+  function lkSignum(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 80); }
   function lkOn(e, s) { var k = s.toLowerCase(); return (e.asiasanat || []).some(function (x) { return x.toLowerCase() === k; }); }
   // Kaikkien tekstien (pino ja kellarin veivihyllystö) asiasanat aakkosjärjestyksessä: sama sanasto kaikkialla ehkäisee
   // rinnakkaismuotoja (filo / filosofia).
@@ -2913,19 +3086,21 @@
   // alakoreja, Wikipedia ja muut yleiset tietosanakirjat koriin *yleiset*); pääkori ensin. Kaikkiruokaisille sivustoille (Gutenberg,
   // Substack, lehtialustat) ja isännille, joilla on muutakin kuin sovitesivusto (sites.pitt.edu, journals.vu.lt), ei ehdotusta.
   var LK_EHDOTUS = [
-    ['ccel.org dhammatalks.org bookofconcord.org vatican.va girardianlectionary.net gretil.sub.uni-goettingen.de laparola.net saet.ac.uk tertullian.org wisdomlib.org accesstoinsight.org avesta.org newadvent.org bibelwissenschaft.de die-bibel.de thegospelcoalition.org', ['uskonto']],
+    ['ccel.org dhammatalks.org bookofconcord.org vatican.va girardianlectionary.net gretil.sub.uni-goettingen.de laparola.net raamattu.uskonkirjat.net saet.ac.uk tertullian.org wisdomlib.org accesstoinsight.org avesta.org newadvent.org bibelwissenschaft.de die-bibel.de thegospelcoalition.org', ['uskonto']],
     ['vle.lt fi.wikipedia.org en.wikipedia.org lt.wikipedia.org it.wikipedia.org de.wikipedia.org fr.wikipedia.org da.wikipedia.org es.wikipedia.org et.wikipedia.org sv.wikipedia.org el.wikipedia.org encyclopedia.com', ['yleiset']],
     ['3-16am.co.uk filosofia.fi iep.utm.edu korpora.org ndpr.nd.edu journals.publishing.umich.edu plato.stanford.edu davidhume.org schelling.badw.de', ['filosofia']],
     ['fabula.org fadedpage.com folger.edu projekt-gutenberg.org magazines.gorky.media standardebooks.org', ['kirjallisuus']],
     ['textgridrep.org', ['kirjallisuus', 'filosofia']],
     ['classical-inquiries.chs.harvard.edu chs.harvard.edu thelatinlibrary.com perseus.tufts.edu scaife.perseus.org', ['antiikki', 'kirjallisuus']],
-    ['eur-lex.europa.eu caselaw.nationalarchives.gov.uk hudoc.echr.coe.int finlex.fi pubmed.ncbi.nlm.nih.gov duodecimlehti.fi', ['Lääkäri & Juristi']],
+    ['eur-lex.europa.eu caselaw.nationalarchives.gov.uk hudoc.echr.coe.int finlex.fi decisions.scc-csc.ca pubmed.ncbi.nlm.nih.gov duodecimlehti.fi', ['Lääkäri & Juristi']],
     ['wvh-briefe.bbaw.de', ['kirjallisuus', 'historia']],
     ['isidore.co religion-online.org augustinus.it schleiermacher-digital.de', ['uskonto', 'filosofia']],
     ['digital.library.upenn.edu philological.cal.bham.ac.uk goethe-biographica.de', ['kirjallisuus', 'historia']],
-    ['journal-psychoanalysis.eu lacanonline.com psychopen.eu', ['psykologia']],
+    ['journal-psychoanalysis.eu lacanonline.com psychopen.eu nobaproject.com', ['psykologia']],
+    ['noredstudies.org pedagogikkogkritikk.no nordiskbarnehageforskning.no', ['yhteiskunta']],
+    ['kielikello.fi kielitoimistonohjepankki.fi', ['kirjallisuus']],
     ['psychclassics.yorku.ca psychclassics.asu.edu', ['psykologia', 'historia']],
-    ['journal-fuer-psychologie.de atheneadigital.net quadernsdepsicologia.cat', ['psykologia', 'yhteiskunta']],
+    ['journal-fuer-psychologie.de atheneadigital.net quadernsdepsicologia.cat in-mind.org', ['psykologia', 'yhteiskunta']],
     ['westermarck.sls.fi vonwright.sls.fi', ['kirjallisuus', 'yhteiskunta', 'filosofia']],
     ['topelius.sls.fi', ['kirjallisuus', 'fennomania']],
     ['parland.sls.fi ibsen.uio.no bokselskap.no holbergsskrifter.no holbergsskrifter.dk kalliope.org', ['kirjallisuus']],
@@ -2941,6 +3116,7 @@
     ['andymatuschak.org', ['tiedonhallinta', 'psykologia']],
     ['bombmagazine.org', ['kulttuuri', 'kirjallisuus']],
     ['bmcr.brynmawr.edu', ['antiikki']],
+    ['droitromain.univ-grenoble-alpes.fr', ['antiikki', 'Lääkäri & Juristi']],
     ['cdli.earth', ['antiikki', 'historia']],
     ['doppiozero.com', ['kulttuuri', 'kirjallisuus', 'yhteiskunta']],
     ['emergencemagazine.org', ['kulttuuri', 'uskonto']],
@@ -2950,6 +3126,7 @@
     ['lareviewofbooks.org', ['kirjallisuus', 'kulttuuri']],
     ['marxists.org', ['yhteiskunta', 'filosofia', 'historia']],
     ['politicalconcepts.org', ['yhteiskunta', 'filosofia']],
+    ['socio.ch', ['yhteiskunta', 'filosofia']],
     ['projectvox.org', ['filosofia', 'historia']],
     ['tekster.kb.dk', ['filosofia', 'uskonto', 'kirjallisuus']],
     ['snellman.kootutteokset.fi', ['filosofia', 'fennomania', 'yhteiskunta', 'historia']],
@@ -2967,12 +3144,15 @@
     ['celt.ucc.ie', ['historia', 'kirjallisuus']],
     ['rousseauonline.ch', ['filosofia', 'yhteiskunta']],
     ['hamann-ausgabe.de', ['filosofia', 'uskonto']],
-    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']]
+    ['penseesdepascal.fr', ['filosofia', 'uskonto', 'kirjallisuus']],
+    ['jewishencyclopedia.com', ['uskonto', 'historia']],
+    ['franciscanos.org', ['uskonto', 'historia']]
   ].map(function (x) {
     return [new RegExp('(^|\\.)(' + x[0].split(' ').map(function (h) { return h.replace(/\./g, '\\.'); }).join('|') + ')$'), x[1]];
   });
   function lkEhdotukset(es) {
-    var paino = {}, muoto = {};
+    var paino = {}, muoto = {}, sanastossa = {};
+    lkSanasto().forEach(function (x) { sanastossa[x.s.toLowerCase()] = x.s; });
     function lisaa(s, p) { var k = s.toLowerCase(); paino[k] = (paino[k] || 0) + p; if (!muoto[k]) muoto[k] = s; }
     es.forEach(function (e) {
       LK_EHDOTUS.forEach(function (x) { if (x[0].test(e.host || '')) x[1].forEach(function (k, i) { lisaa(k, i ? 2 : 3); }); });
@@ -2981,6 +3161,9 @@
         if ((e.author && o.author === e.author) || (e.host && o.host === e.host) || (e.sivusto && o.sivusto === e.sivusto))
           o.asiasanat.forEach(function (s) { lisaa(s, 1); });
       });
+      // Lähteen avainsana: sanastossa jo oleva painaa kuin saman tekijän asiasana (lukijan oma sana), vieras vähemmän, jotta
+      // sivuston korit ja lukijan sanat menevät sen edelle.
+      (e.lahdeSanat || []).forEach(function (s) { lisaa(sanastossa[s.toLowerCase()] || s, sanastossa[s.toLowerCase()] ? 1 : .5); });
     });
     return Object.keys(paino).filter(function (k) { return !es.every(function (e) { return lkOn(e, k); }); })
       .sort(function (a, b) { return paino[b] - paino[a] || a.localeCompare(b, 'fi'); }).slice(0, 5).map(function (k) { return muoto[k]; });
@@ -2999,7 +3182,7 @@
      Kentän kirjoitus suodattaa sanastoa; Enter tai Valmis. lisää uuden. */
   function luokittele(es, rect) {
     lkTaydenna();
-    var n = es.length, ajKoskettu = false, kkSiirtyi = {};
+    var n = es.length, ajKoskettu = false, sgKoskettu = false, kkSiirtyi = {};
     function tilaS(s) { var k = es.filter(function (e) { return lkOn(e, s); }).length; return k === 0 ? 'false' : k === n ? 'true' : 'mixed'; }
     function nappi(s, ehd) {
       return '<button type="button" class="lk-sana' + (ehd ? ' ehd' : '') + '" data-k="as" data-s="' + esc(s) + '" aria-pressed="' + tilaS(s) + '">' +
@@ -3014,6 +3197,7 @@
     }
     var aj = es.map(function (e) { return e.ajoitus || ''; }), ajSama = aj.every(function (x) { return x === aj[0]; });
     var vuosi = n === 1 && !es[0].ajoitus && lkJulkaistu(es[0]) ? 'oletus: julkaisuvuosi ' + lkJulkaistu(es[0]) : 'esim. 1807, 250 eaa. tai 1770–1831';
+    var sg = es.map(function (e) { return e.signum || ''; }), sgSama = sg.every(function (x) { return x === sg[0]; });
     var kk = es.filter(function (e) { return e.kasikirja; }).length;
     naytaPop(rect, '<div class="esi">' + (n === 1 ? esc(es[0].title) : n + ' tekstiä valittu') + '</div>' +
       '<div class="lk"><div class="lk-lista">' + sanat() + '</div>' +
@@ -3021,6 +3205,9 @@
       '<div class="lk-ots">ajoitus</div>' +
       '<div class="kentta"><input type="text" class="lk-aj" spellcheck="false" autocomplete="off" value="' + esc(ajSama ? aj[0] : '') + '" placeholder="' +
         esc(ajSama ? vuosi : 'eri ajoituksia') + '" aria-label="Ajoitus"></div>' +
+      '<div class="lk-ots">signum</div>' +
+      '<div class="kentta"><input type="text" class="lk-sg" spellcheck="false" autocomplete="off" maxlength="80" value="' + esc(sgSama ? sg[0] : '') + '" placeholder="' +
+        esc(sgSama ? 'oma järjestysavain, esim. RAA 1' : 'eri signumeja') + '" aria-label="Signum"></div>' +
       '<button type="button" class="vk" data-k="kk" aria-pressed="' + (kk === 0 ? 'false' : kk === n ? 'true' : 'mixed') + '">' + VALITSE +
         '<span>käsikirjasto<span class="lk-selite">teksti, johon palataan aina uudelleen</span></span></button>' +
       '<div class="tila" hidden></div></div>' +
@@ -3049,7 +3236,7 @@
       }
       if (k === 'ok') return valmis() ? undefined : true;
     }, 'oikea');
-    var uusi = $('input.lk-uusi', pop), ajKentta = $('input.lk-aj', pop), tilaEl = $('.tila', pop);
+    var uusi = $('input.lk-uusi', pop), ajKentta = $('input.lk-aj', pop), sgKentta = $('input.lk-sg', pop), tilaEl = $('.tila', pop);
     function kerro(t) { tilaEl.textContent = t; tilaEl.hidden = !t; sijoitaPop(); }
     function tallenna() { es.forEach(lkKirjoita); es.forEach(lkMuuttui); tallennaLista(); if (!$('#lista').hidden) piirraNimikkeet(); }
     function lisaaUusi() {
@@ -3067,6 +3254,8 @@
       var v = ajKentta.value.trim(), a = v ? LuinMD.ajoitus(v) : null;
       if (v && !a) { kerro('Ajoitus on vuosiluku, väli tai vuosisata, esimerkiksi 1807, 250 eaa., 1770–1831 tai 1800-luku.'); ajKentta.focus(); return false; }
       if (ajKoskettu) { es.forEach(function (e) { if (a) e.ajoitus = a.t; else delete e.ajoitus; }); tallenna(); }
+      var g = lkSignum(sgKentta.value);
+      if (sgKoskettu) { es.forEach(function (e) { if (g) e.signum = g; else delete e.signum; }); tallenna(); }
       var nimi = n === 1 ? '”' + es[0].title + '”' : n + ' tekstiä';
       var as = n === 1 ? (es[0].asiasanat || []).join(', ') : '';
       var siirtyi = Object.keys(kkSiirtyi).length;
@@ -3082,14 +3271,17 @@
     });
     uusi.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); lisaaUusi(); } });
     ajKentta.addEventListener('input', function () { ajKoskettu = true; kerro(''); });
-    ajKentta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('button[data-k="ok"]', pop).click(); } });
+    [ajKentta, sgKentta].forEach(function (k) {
+      k.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('button[data-k="ok"]', pop).click(); } });
+    });
+    sgKentta.addEventListener('input', function () { sgKoskettu = true; });
   }
 
   /* Kellarin veivihyllystön järjestykset (käyttäjän pyyntö 17.11.2026). Pino pysyy pinona: sen järjestys on aina se, missä
      tekstit tulivat. Ryhmät ovat kortiston välikortteja (li.valiots); asiasanoittain sama teksti voi olla useassa ryhmässä. */
   var JARJ = [['luettu', 'luetuksi merkitsemisen mukaan'], ['tekija', 'tekijän mukaan'], ['kirjoittaja', 'kirjoittajan mukaan'], ['ajoitus', 'ajoituksen mukaan'],
-    ['laji', 'lajin mukaan'], ['asiasana', 'asiasanojen mukaan'], ['alkupera', 'alkuperän mukaan'],
-    ['merkinnat', 'merkintöjen määrän mukaan'], ['edistyminen', 'edistymisen mukaan']];
+    ['laji', 'lajin mukaan'], ['asiasana', 'asiasanojen mukaan'], ['signum', 'signumin mukaan'], ['kieli', 'kielen mukaan'], ['pituus', 'pituuden mukaan'],
+    ['alkupera', 'alkuperän mukaan'], ['merkinnat', 'merkintöjen määrän mukaan'], ['edistyminen', 'edistymisen mukaan']];
   function jarjNyt() { return JARJ.some(function (j) { return j[0] === aset.kellariJarj; }) ? aset.kellariJarj : 'luettu'; }
   function aakkos(a, b) { return String(a).localeCompare(String(b), 'fi', { sensitivity: 'base' }); }
   // Tekijä (käyttäjän pyyntö 17.11.2026): verkkojulkaisun (blogi, lehti, hakuteos) tekijä on julkaisu, kuten pinon lisätiedossa
@@ -3119,7 +3311,26 @@
     if (muut.length === 1 && !muut[0].ots) muut = muut[0].es.length ? [{ ots: 'Luetut', es: muut[0].es }] : [];
     return [{ ots: 'Käsikirjasto', es: kk }].concat(muut);
   }
+  // Käänteinen järjestys (aset.kellariKaant): kortit ja niiden tekstit toisin päin. Kiinteät ryhmät (laji, alkuperä, pinon
+  // tilat) pysyvät paikallaan, ja kokoava kortti (Ilman …) on aina viimeisenä.
+  var JARJ_KIINTEA = { luettu: 1, laji: 1, alkupera: 1 };
+  var JARJ_LOPPUUN = { 'Ilman kirjoittajaa': 1, 'Ajoittamattomat': 1, 'Ilman asiasanaa': 1, 'Ilman signumia': 1, 'Kieli tunnistamatta': 1, 'Pituus tuntematon': 1 };
   function jarjestaMuut(nak) {
+    var r = jarjestaMuut0(nak);
+    if (!aset.kellariKaant) return r;
+    r.forEach(function (g) { g.es = g.es.slice().reverse(); });
+    if (JARJ_KIINTEA[jarjNyt()]) return r;
+    var loppu = r.filter(function (g) { return JARJ_LOPPUUN[g.ots]; });
+    return r.filter(function (g) { return !JARJ_LOPPUUN[g.ots]; }).reverse().concat(loppu);
+  }
+  // Signumit luonnollisessa järjestyksessä (RAA 2 ennen RAA 10). Kortti on signumin ensimmäinen sana, joten saman alkusanan
+  // tekstit ovat yhdessä omassa järjestyksessään (kokoelma, rakennekortti).
+  function signumVertaa(a, b) { return String(a).localeCompare(String(b), 'fi', { numeric: true, sensitivity: 'base' }); }
+  var KIELI_NIMI = { fi: 'Suomi', en: 'Englanti', de: 'Saksa', fr: 'Ranska', sv: 'Ruotsi', lt: 'Liettua', la: 'Latina', ru: 'Venäjä', uk: 'Ukraina',
+    kyr: 'Muu kyrillinen', el: 'Kreikka', grc: 'Muinaiskreikka' };
+  var PITUUS = [[2000, 'Lyhyet (alle 2 000 sanaa)'], [10000, 'Keskipitkät (2 000–10 000 sanaa)'], [50000, 'Pitkät (10 000–50 000 sanaa)'],
+    [Infinity, 'Kirjan mittaiset (yli 50 000 sanaa)']];
+  function jarjestaMuut0(nak) {
     var j = jarjNyt(), luettuEnsin = function (x, y) { return (y.luettu || 0) - (x.luettu || 0); };
     if (j === 'luettu') {
       if (!aset.kellariPino) return [{ es: nak }];
@@ -3171,6 +3382,27 @@
         return k.length ? k.filter(function (x, i) { return k.indexOf(x) === i; }) : '\u0000';
       }, function (k) { return k === '\u0000' ? 'Ilman asiasanaa' : sanat[k]; }, nimet.concat(['\u0000']));
     }
+    if (j === 'signum') {
+      a.sort(function (x, y) { return (!x.signum) - (!y.signum) || signumVertaa(x.signum || '', y.signum || '') || aakkos(x.title, y.title); });
+      var sgOts = {}, sgJarj = [], sgKortti = function (e) { return e.signum ? e.signum.split(' ')[0] : ''; };
+      a.forEach(function (e) { var w = sgKortti(e), k = w.toLowerCase(); if (w && !sgOts[k]) { sgOts[k] = w; sgJarj.push(k); } });
+      return ryhmita(a, function (e) { return sgKortti(e).toLowerCase() || '\u0000'; },
+        function (k) { return k === '\u0000' ? 'Ilman signumia' : sgOts[k]; }, sgJarj.concat(['\u0000']));
+    }
+    if (j === 'kieli') {
+      a.sort(luettuEnsin);
+      var kn = function (e) { return e.kp ? KIELI_NIMI[e.kieli] || '' : ''; }, kielet = [];
+      a.forEach(function (e) { var k = kn(e); if (k && kielet.indexOf(k) < 0) kielet.push(k); });
+      kielet.sort(aakkos);
+      return ryhmita(a, function (e) { return kn(e) || '\u0000'; }, function (k) { return k === '\u0000' ? 'Kieli tunnistamatta' : k; }, kielet.concat(['\u0000']));
+    }
+    if (j === 'pituus') {
+      a.sort(function (x, y) { return (!x.kp) - (!y.kp) || (x.sanat || 0) - (y.sanat || 0) || aakkos(x.title, y.title); });
+      return ryhmita(a, function (e) {
+        if (!e.kp) return 'x';
+        for (var i = 0; ; i++) if ((e.sanat || 0) < PITUUS[i][0]) return i;
+      }, function (k) { return k === 'x' ? 'Pituus tuntematon' : PITUUS[k][1]; }, [0, 1, 2, 3, 'x']);
+    }
     if (j === 'alkupera') {
       var lahde = function (e) { return e.sivusto || e.host || ''; };
       a.sort(function (x, y) { return aakkos(lahde(x), lahde(y)) || luettuEnsin(x, y); });
@@ -3189,6 +3421,57 @@
     return ryhmita(a, function (e) { var p = e.pct || 0; return p >= 95 ? 'a' : p >= 50 ? 'b' : p > 0 ? 'c' : 'd'; },
       function (k) { return { a: 'Luettu loppuun', b: 'Yli puolet', c: 'Alle puolet', d: 'Avaamatta' }[k]; }, ['a', 'b', 'c', 'd']);
   }
+  /* Aikajana (ajoituksen mukaan): vuosisadat, joilla on tekstejä, yhtä leveinä jaksoina aikajärjestyksessä (myös käänteisessä),
+     ja tekstit salmiakkeina ajoituksensa kohdalla, kuten lukijan aikajanalla. Jakso on vuosisadan välikortin suodatin: napautus
+     näyttää vain sen kortin, toinen napautus kaikki. Ei-peräkkäisten vuosisatojen välissä viiva katkeaa. Käsikirjasto ja
+     ajoittamattomat eivät ole janalla. */
+  var kkJanaRyhmat = null;
+  function kkVuosisata(v) {
+    var c = Math.floor(Math.abs(v) / 100) * 100;
+    return v < 0 ? { s: -(c + 99), nimi: (c || 99) + ' eaa.' } : { s: c, nimi: c ? String(c) : '1 jaa.' };
+  }
+  function piirraKkJana() {
+    var el = $('#kk-jana'), r = kkJanaRyhmat, jaksot = [];
+    (r || []).forEach(function (g) {
+      if (!g.ots || g.ots === 'Käsikirjasto' || g.ots === 'Ajoittamattomat') return;
+      var vv = g.es.map(lkVuosi).filter(function (v) { return v != null; });
+      if (vv.length) jaksot.push({ ots: g.ots, n: g.es.length, vs: kkVuosisata(vv[0]), vv: vv });
+    });
+    jaksot.sort(function (a, b) { return a.vs.s - b.vs.s; });
+    el.hidden = jaksot.length < 1 || $('#jarj-rivi').hidden;
+    var W = el.hidden ? 0 : el.clientWidth;
+    if (!W) { el.innerHTML = ''; return; }
+    var PAD = 6, VALI = 12, Y = 11, katkot = 0;
+    jaksot.forEach(function (j, i) { if (i && j.vs.s - jaksot[i - 1].vs.s > 100) katkot++; });
+    var w = (W - 2 * PAD - katkot * VALI) / jaksot.length, x = PAD, f = function (n) { return Math.round(n * 100) / 100; }, svg = '';
+    jaksot.forEach(function (j, i) {
+      if (i && j.vs.s - jaksot[i - 1].vs.s > 100) x += VALI;
+      var on = tila.kortti === j.ots, nahty = {}, ss = '';
+      j.vv.forEach(function (v) {
+        var sx = f(x + w * Math.min(.97, Math.max(.03, (v - j.vs.s + .5) / 100)));
+        if (!nahty[sx]) { nahty[sx] = 1; ss += '<path class="kj-s" d="' + sal(sx, Y, 3.38, 4.51) + '"/>'; }
+      });
+      svg += '<g class="kj-jakso' + (on ? ' on' : '') + '" data-ots="' + esc(j.ots) + '"><title>' + esc(j.ots) + ' (' + j.n + ')</title>' +
+        '<rect class="kj-alue" x="' + f(x - PAD / 2) + '" y="0" width="' + f(w + PAD) + '" height="34"/>' +
+        '<path class="kj-viiva" d="M' + f(x) + ' ' + Y + 'H' + f(x + w) + 'M' + f(x) + ' ' + (Y - 4) + 'V' + (Y + 4) + '"/>' + ss +
+        '<text class="kj-ots" x="' + f(x) + '" y="30">' + esc(j.vs.nimi) + '</text></g>';
+      x += w;
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' 34" role="group" aria-label="Aikajana">' + svg + '</svg>';
+    // Päällekkäiset vuosisatojen nimet: vain ensimmäinen, joka mahtuu.
+    var oikea = -Infinity;
+    $$('text.kj-ots', el).forEach(function (t) {
+      var b = t.getBBox();
+      if (b.x < oikea + 6) t.style.display = 'none'; else oikea = b.x + b.width;
+    });
+  }
+  $('#kk-jana').addEventListener('click', function (ev) {
+    var g = ev.target.closest('g.kj-jakso');
+    if (g) suodataKortti(g.dataset.ots);
+  });
+  window.addEventListener('resize', function () { if (!$('#kk-jana').hidden) piirraKkJana(); });
+  // Tuhannet sitovalla välilyönnillä (12 400), kuten suomessa; ei toLocaleStringiä, jonka erotin vaihtelee selaimittain.
+  function lukuSanoin(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   // Kellarin veivihyllystön tietorivin lisät järjestyksen mukaan.
   function jarjTieto(e) {
     var j = jarjNyt(), t = [];
@@ -3198,6 +3481,8 @@
       t.push(m.al ? m.al + (m.al === 1 ? ' alleviivaus' : ' alleviivausta') + (m.ki ? ', ' + m.ki + (m.ki === 1 ? ' kirjaus' : ' kirjausta') : '') : 'ei merkintöjä');
     }
     if (j === 'alkupera' && e.host && e.host !== e.sivusto) t.push(e.host);
+    if (j === 'signum' && e.signum) t.push(e.signum);
+    if (j === 'pituus' && e.kp) t.push(lukuSanoin(e.sanat || 0) + (e.sanat === 1 ? ' sana' : ' sanaa'));
     return t;
   }
   $('#jarj').addEventListener('click', function () {
@@ -3206,8 +3491,15 @@
       JARJ.map(function (j) {
         return '<button type="button" class="vk" data-k="j-' + j[0] + '" aria-pressed="' + (jarjNyt() === j[0]) + '">' + VALITSE + '<span>' + j[1] + '</span></button>';
       }).join('') +
-      '<button type="button" class="vk erotin" data-k="pino" aria-pressed="' + !!aset.kellariPino + '">' + VALITSE + '<span>mukana myös pinon tekstit</span></button>',
+      '<button type="button" class="vk erotin" data-k="kaant" aria-pressed="' + !!aset.kellariKaant + '">' + VALITSE + '<span>käänteinen järjestys</span></button>' +
+      '<button type="button" class="vk" data-k="pino" aria-pressed="' + !!aset.kellariPino + '">' + VALITSE + '<span>mukana myös pinon tekstit</span></button>',
       'jarj', function (k, nappi) {
+        if (k === 'kaant') {
+          aset.kellariKaant = aset.kellariKaant ? 0 : 1; tallennaAset();
+          nappi.setAttribute('aria-pressed', String(!!aset.kellariKaant));
+          piirraNimikkeet();
+          return true;
+        }
         if (k === 'pino') {
           aset.kellariPino = aset.kellariPino ? 0 : 1; tallennaAset();
           nappi.setAttribute('aria-pressed', String(!!aset.kellariPino));
@@ -3378,10 +3670,12 @@
   function piirraNimikkeet() {
     var ark = tila.arkisto, nak = naytettavat(ark), ul = $('#nimikkeet');
     if (ark) lkTaydenna();
-    var ryhmat = ark && !tila.omappi ? jarjesta(nak) : [{ es: nak }];
+    if (ark && !tila.omappi && (jarjNyt() === 'kieli' || jarjNyt() === 'pituus')) kpTaydenna();
+    var ryhmat = ark && !tila.omappi ? jarjesta(nak) : [{ es: nak }], kaikki = ryhmat;
     // Välikortin suodatus: vain valittu ryhmä; jos sitä ei enää ole (järjestys vaihtui, ryhmä tyhjeni), kaikki.
     var kortti = tila.kortti && ryhmat.filter(function (r) { return r.ots === tila.kortti; })[0];
     if (kortti) ryhmat = [kortti]; else tila.kortti = null;
+    kkJanaRyhmat = ark && !tila.omappi && jarjNyt() === 'ajoitus' ? kaikki : null;
     tila.korttiEs = kortti ? kortti.es : null;
     var nyky = {};
     nakyvat().forEach(function (e) { if (valitut[e.id]) nyky[e.id] = 1; });
@@ -3402,10 +3696,12 @@
     $('#jarj-rivi').hidden = !ark || tila.omappi || nak.length < 2 && !aset.kellariPino;
     var jarjArvo = JARJ.filter(function (j) { return j[0] === jarjNyt(); })[0][1];
     $('#jarj-arvo').textContent = jarjArvo;
-    $('#jarj').setAttribute('aria-label', 'Järjestys: ' + jarjArvo);
+    $('#jarj').setAttribute('aria-label', 'Järjestys: ' + jarjArvo + (aset.kellariKaant ? ', käänteinen' : ''));
+    $('#jarj').classList.toggle('kaant', !!aset.kellariKaant);
     $('#sanasto-osa').hidden = !lista.some(function (e) { return e.asiasanat && e.asiasanat.length; });
     $('#kortit-osa').hidden = !kortti;
     $('#jarj-linkit').hidden = $('#jarj-rivi').hidden || $('#sanasto-osa').hidden && $('#kortit-osa').hidden;
+    piirraKkJana();
     paivitaValinta();
   }
   function valitutEt() { return nakyvat().filter(function (e) { return valitut[e.id]; }); }
@@ -3443,42 +3739,72 @@
     });
   }
   // Soiton kuittaus ei valittele tyhjästä laatikosta (käyttäjän päätös): soitto myös lähettää odottavat merkinnät, joten
-  // *Huilua soitettiin.* riittää, ja vain todella kantautunut posti mainitaan.
-  function kantautui(n) { return n === 1 ? 'Postihuilun kautta kantautui teksti.' : 'Postihuilun kautta kantautui ' + n + ' tekstiä.'; }
+  // *Huilua soitettiin.* riittää, ja vain todella kantautunut posti mainitaan. Käsikirjastoon kantautunut (käsikirja ei nouse
+  // pinoon) mainitaan erikseen, muuten kuittaus näyttäisi tyhjältä, vaikka teksti tuli.
+  function kantautui(n, kk) {
+    kk = kk || 0;
+    var t = n + kk;
+    return 'Postihuilun kautta kantautui ' + (t === 1 ? 'teksti' : t + ' tekstiä') +
+      (!kk ? '' : !n ? ' käsikirjastoon' : ', joista ' + kk + ' käsikirjastoon') + '.';
+  }
+  // Laatikossa ollut teksti, jota ei saatu pinoon: kerrotaan painalluksesta (Soita postihuilua, asetukset, #l=), ei automaattisesta
+  // hausta. Ilman tätä yhä uudelleen epäonnistuva teksti näkyi vain kuittauksena *Huilua soitettiin.*
+  function eiKantautunut(v) {
+    if (!v || !v.length) return '';
+    if (v.length === 1) return ' Teksti ”' + v[0].id + '” ei kantautunut (' + v[0].syy + '). Sitä yritetään uudelleen seuraavalla haulla.';
+    var syyt = v.map(function (x) { return x.syy; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    return ' ' + v.length + ' tekstiä ei kantautunut (' + syyt.join(', ') + '). Niitä yritetään uudelleen seuraavalla haulla.';
+  }
   function haeLaatikko(pakko) {
     var k = laatikonKoodi();
     if (!LAATIKKO_RE.test(k) || !window.fetch || !pakko && Date.now() - laatikkoHaettu < 60000) return Promise.resolve(null);
     laatikkoHaettu = Date.now();
     var osoite = LAATIKKO_API + '?l=' + encodeURIComponent(k);
     return haeLaatikosta(osoite, true).then(function (d) {
-      var nahdyt = LS.get('luin-laatikko-nahdyt', {});
+      var nahdyt = LS.get('luin-laatikko-nahdyt', {}), virheet = [];
       var uudet = (d.texts || []).filter(function (x) { return nahdyt[k + ':' + x.id] !== x.t; });
+      function jai(x, syy) { virheet.push({ id: x.id, syy: syy }); return null; }
       return Promise.all(uudet.map(function (x) {
         return haeLaatikosta(osoite + '&id=' + encodeURIComponent(x.id)).then(function (md) {
           // Osoitteesta avattu teksti, joka huilutettiin pinosta (huiluta()), päivittää saman osoitteen tekstin, jos se on jo täällä.
-          var id = /^u-/.test(x.id) && lista.some(function (e) { return e.id === x.id; }) ? x.id : 'p-' + x.id;
+          var id = /^u-/.test(x.id) && lista.some(function (e) { return e.id === x.id; }) ? x.id : 'p-' + x.id, doc;
+          try { doc = LuinMD.parse(md); } catch (err) { return jai(x, 'tekstiä ei voitu jäsentää'); }
           return TX.kirjoita(id, md).then(function (ok) {
-            if (!ok) return null;
-            nahdyt[k + ':' + x.id] = x.t;
+            if (!ok) return jai(x, 'tallennustila on täynnä');
             // Uudelleen lähetetty teksti palaa kellarin veivihyllystöstä pinoon (käsikirja ei: se pysyy käsikirjastossa).
-            var e = lisaaListaan(id, LuinMD.parse(md), { src: 'laatikko' });
+            var e = lisaaListaan(id, doc, { src: 'laatikko' });
             if (!e.kasikirja) pinoonTuli(e);
             delete e.huiluNahty;
+            // Nähdyksi vasta pinossa: muuten kaatunut lisäys kirjasi tekstin nähdyksi, eikä laatikko tuonut sitä enää.
+            nahdyt[k + ':' + x.id] = x.t;
             return e;
           });
-        }).catch(function () { return null; });
+        }, function (err) {
+          return jai(x, /^HTTP /.test(err && err.message) ? err.message : 'ei yhteyttä');
+        }).catch(function () { return jai(x, 'tekstiä ei voitu lisätä pinoon'); });
       })).then(function (es) {
-        var tulleet = es.filter(Boolean), n = tulleet.filter(pinossa).length;
+        var tulleet = es.filter(Boolean);
+        function laske() {
+          return { n: tulleet.filter(pinossa).length, kk: tulleet.filter(function (e) { return e.kasikirja; }).length };
+        }
+        var a = laske(), n = a.n;
         if (n) tusina(es);
         // Nähdyiksi vasta, kun pino on tallessa: muuten täydellä tallennustilalla haettu teksti jäisi pinon ulkopuolelle, eikä
         // laatikko toisi sitä uudelleen. Pino tallennetaan myös, kun tullut teksti on kellarissa tai käsikirjastossa.
         if (!tulleet.length || LS.set('luin-lista', lista)) LS.set('luin-laatikko-nahdyt', nahdyt);
         else viesti('Tallennustila on täynnä: pinoa ei voitu tallentaa.');
-        if (n && tila.nakyma === 'lista' && !tila.arkisto) { naytaLista(); viesti(kantautui(n) + tusinaLisa()); }
-        // Merkinnät tekstien jälkeen, jotta juuri tullut teksti saa omansa.
+        var pinoNakyy = function () { return tila.nakyma === 'lista' && !tila.arkisto; };
+        if ((n || a.kk) && pinoNakyy()) {
+          if (n) naytaLista();
+          viesti(kantautui(n, a.kk) + tusinaLisa() + (pakko ? eiKantautunut(virheet) : ''));
+        }
+        // Merkinnät tekstien jälkeen, jotta juuri tullut teksti saa omansa. Niiden luokittelu voi viedä juuri tulleen
+        // käsikirjastoon (P.yhdistaLk()): kuittaus päivitetään vastaamaan sitä.
         return postiVastaanota(k, d.merk || []).then(function () {
           postiLahetaLikaiset();
-          return { n: n, kaikki: (d.texts || []).length };
+          var b = laske();
+          if (b.kk > a.kk && pinoNakyy()) viesti(kantautui(b.n, b.kk) + (pakko ? eiKantautunut(virheet) : ''));
+          return { n: b.n, kk: b.kk, virheet: virheet, kaikki: (d.texts || []).length };
         });
       });
     }).catch(function (err) { if (pakko) throw err; return null; });
@@ -3489,14 +3815,22 @@
   // poistui ja palasi. Jos haku ei tuonut mitään (tai jäi minuutin rajaan), tarkistetaan kerran uudelleen, kun minuutti
   // on kulunut, jos pino on yhä näkyvissä. Vain yksi uusinta näyttökertaa kohden: listaus maksaa ilmaistasolla
   // (1000 listausta päivässä, haku tekee kaksi), joten jatkuvaa kyselyä ei tehdä.
+  // Myös tyhjä Soita postihuilua ajastaa uusinnan. Pakotettu haku siirtää minuuttirajaa, joten rajaan osuva uusinta siirtyy
+  // eikä putoa: muuten painallus listauksen viiveen aikana nieli pinon uusinnan, eikä teksti tullut ennen seuraavaa näyttöä.
   var laatikkoUusinta = 0;
+  function ajastaUusinta() {
+    clearTimeout(laatikkoUusinta);
+    laatikkoUusinta = setTimeout(function () {
+      if (document.hidden || tila.nakyma !== 'lista' || tila.arkisto) return;
+      if (Date.now() - laatikkoHaettu < 60000) return ajastaUusinta();
+      haeLaatikko();
+    }, Math.max(1000, laatikkoHaettu + 61000 - Date.now()));
+  }
   function haePinoon() {
     clearTimeout(laatikkoUusinta);
     haeLaatikko().then(function (r) {
       if (r && r.n || !LAATIKKO_RE.test(laatikonKoodi())) return;
-      laatikkoUusinta = setTimeout(function () {
-        if (!document.hidden && tila.nakyma === 'lista' && !tila.arkisto) haeLaatikko();
-      }, Math.max(1000, laatikkoHaettu + 61000 - Date.now()));
+      ajastaUusinta();
     });
   }
 
@@ -3703,7 +4037,7 @@
     laatikkoHaettu = Date.now(); naytaLista();
     viesti('Huilu soi laatikkolauseella ' + k + '…');
     haeLaatikko(true).then(function (r) {
-      if (!r.n) viesti('Laatikkolause ' + k + ' on käytössä. Huilua soitettiin.');
+      if (!r.n && !r.kk) viesti('Laatikkolause ' + k + ' on käytössä. Huilua soitettiin.' + eiKantautunut(r.virheet));
     }, function (err) {
       viesti('Laatikkolause ' + k + ' on käytössä, mutta laatikkoa ei tavoitettu (' + err.message + '). Haku yritetään uudelleen.');
     });
@@ -3717,7 +4051,7 @@
     soitaHuilua($('#huilulohko-aset'));
     tieto.textContent = 'Haetaan…'; piirraPosti();
     haeLaatikko(true).then(function (r) {
-      tieto.textContent = 'Laatikkolause tallennettu. Huilua soitettiin.' + (r.n ? ' ' + kantautui(r.n) : '');
+      tieto.textContent = 'Laatikkolause tallennettu. Huilua soitettiin.' + (r.n || r.kk ? ' ' + kantautui(r.n, r.kk) : '') + eiKantautunut(r.virheet);
     }, function (err) {
       tieto.textContent = 'Laatikkolause tallennettu, mutta laatikkoa ei tavoitettu (' + err.message + '). Haku yritetään uudelleen pinossa.';
     });
@@ -3801,7 +4135,7 @@
     if (!LAATIKKO_RE.test(laatikonKoodi())) return;
     viesti('Huilu soi…');
     haeLaatikko(true).then(function (r) {
-      if (r && !r.n) viesti('Huilua soitettiin.');
+      if (r && !r.n && !r.kk) { viesti('Huilua soitettiin.' + eiKantautunut(r.virheet)); ajastaUusinta(); }
     }, function (err) {
       viesti('Laatikkoa ei tavoitettu (' + err.message + '). Yritä uudelleen.');
     });
@@ -5634,9 +5968,25 @@
     // Porrasvalikon alavalikko: napin puoleinen reuna pysyy (avaaAli()).
     else if (popPaikka.reuna) y = popPaikka.reuna.yla != null ? popPaikka.reuna.yla : popPaikka.reuna.ala - h;
     else if (y + h > ala - 8) y = rect.top - h - 8;
-    pop.style.left = clamp(x, 8, vw - w - 8) + 'px';
-    pop.style.top = clamp(y, yla + 8, ala - h - 8) + 'px';
+    // Kulman raksilaatikko (.sulje-ik) ulottuu valikon yli ylös ja oikealle: se pysyy ruudulla kuten valikko.
+    var k = pop.querySelector('.sulje-ik') ? KULMA_YLI : 0;
+    pop.style.left = clamp(x, 8, vw - w - 8 - k) + 'px';
+    pop.style.top = (y = clamp(y, yla + 8 + k, ala - h - 8)) + 'px';
+    // Raksin napautusalue (36 px, valikon yläkulmasta ylös ja oikealle) ei saa olla kahvan otteen päällä: valikko on kahvojen
+    // päällä, ja kosketuksen kohdistus vei otteen reunaan osuneen kosketuksen raksille, joten kahvan veto sulki valinnan
+    // (valinta ruudun oikeassa laidassa, valikko sen alla). Silloin valikko siirtyy otteen alle tai, jos tila ei riitä, valinnan yläpuolelle.
+    if (k && y >= rect.bottom && kahvatEl && !kahvatEl.hidden) {
+      var rk = pop.querySelector('.sulje-ik').getBoundingClientRect(), yli = 0;
+      $$('.k-ote', kahvatEl).forEach(function (o) {
+        var r = o.getBoundingClientRect();
+        if (r.width && r.right > rk.left && r.left < rk.right && r.bottom > rk.top && r.top < rk.bottom) yli = Math.max(yli, Math.ceil(r.bottom - rk.top));
+      });
+      if (yli && y + yli <= ala - h - 8) pop.style.top = (y + yli) + 'px';
+      else if (yli && rect.top - h - 8 >= yla + 8 + k) pop.style.top = (rect.top - h - 8) + 'px';
+    }
   }
+  // Raksilaatikon (20 px, keskipiste valikon reunaviivan sisäkulmassa) ylitys valikon reunasta.
+  var KULMA_YLI = 9;
   /* Vierivän valikon alareuna leikkaa napin tekstin (35–50 % napista näkyvissä), jotta puolikas nappi kertoo valikon
      jatkuvan: mobiilin vierityspalkki näkyy vasta vieritettäessä, ja napin rajaan osuva reuna näyttäisi valikon loppuvan siihen.
      Valikko lyhenee tästä enintään 48 px; tekstiin (alaviite, sanaselitys) osuva reuna jää ennalleen. */
@@ -6384,7 +6734,55 @@
   // v: valmis teksti pinosta avattaessa (null: ei valmista, tallennetaan); undefined muilla reiteillä (ei käytetä eikä tallenneta).
   // Avauksen kaatuminen (jäsennys tai asettelu) ei jätä tyhjää tai puolivalmista lukijaa: pinoon ja ilmoitus. Osoitteen #-osa
   // tyhjennetään, jotta saman nimikkeen napautus pinossa avaa sen uudelleen (sama #id= ei laukaisisi hashchangea).
+  /* Tekstin käyttämät kirjasimet ladataan ennen ensimmäistä asettelua, enintään FONTTI_MS: Literata, kursiivi ja niiden
+     osajoukot (kreikka, latinan laajennus, kyrillinen) sekä Luin IPA, jos tekstissä on merkki, jota Literatassa ei ole.
+     Muuten lataus asettelee koko tekstin toiseen kertaan (loadingdone), raskaassa tekstissä sekunteja. Jo ladatut eivät
+     viivytä avausta. Lihava Luin IPA ei ole mukana (harvinainen); se ja aikarajan ylittävä lataus asettelevat kuten ennen. */
+  var FONTTI_MS = 400, avausNro = 0, ladattuEnnen = null;
+  // Literatan yhdistyvät diakriitit (luin/fontit/*.woff2:n merkistö): muut diakriitit piirtää Luin IPA rypäänä.
+  var LITERATAN_DIAKRIITIT = /[\u0300-\u0304\u0306-\u030C\u030F\u0311\u0312\u031B\u0323\u0324\u0326-\u0328\u032E\u0331]/;
+  function unicodeAlueet(r) {
+    return String(r || '').replace(/\s/g, '').split(',').map(function (osa) {
+      var m = /^U\+([0-9A-F?]+)(?:-([0-9A-F]+))?$/i.exec(osa);
+      return m ? [parseInt(m[1].replace(/\?/g, '0'), 16), m[2] ? parseInt(m[2], 16) : parseInt(m[1].replace(/\?/g, 'F'), 16)] : [0, 0x10FFFF];
+    });
+  }
+  function fonttiLataukset(md) {
+    if (md == null || !document.fonts || !document.fonts.load || !document.fonts.check) return null;
+    var nahty = {}, merkit = 'a', ipa = '', ipaAlueet = [];
+    for (var i = 0; i < md.length; i++) {
+      var c = md.charCodeAt(i), m;
+      if (c < 0x100) continue;
+      m = c >= 0xD800 && c < 0xDC00 ? md.substr(i++, 2) : md.charAt(i);
+      if (!nahty[m]) { nahty[m] = 1; merkit += m; }
+    }
+    document.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '') === 'LuinIPA' && !ipaAlueet.length) ipaAlueet = unicodeAlueet(f.unicodeRange); });
+    // Luin IPA vain merkeille, joita Literatassa ei ole: sen alueen perusmerkit (latinan kirjaimet, β θ χ) piirtää Literata.
+    Object.keys(nahty).forEach(function (m) {
+      var c = m.codePointAt(0);
+      if (c < 0x250 && !(c >= 0x1C0 && c <= 0x1C3) || c === 0x3B2 || c === 0x3B8 || c === 0x3C7 || LITERATAN_DIAKRIITIT.test(m)) return;
+      if (ipaAlueet.some(function (a) { return c >= a[0] && c <= a[1]; })) ipa += m;
+    });
+    var tarve = [['1em Literata', merkit], ['italic 1em Literata', merkit]];
+    if (ipa) tarve.push(['1em LuinIPA', ipa], ['italic 1em LuinIPA', ipa]);
+    tarve = tarve.filter(function (t) { try { return !document.fonts.check(t[0], t[1]); } catch (err) { return false; } });
+    return tarve.length ? tarve.map(function (t) { return document.fonts.load(t[0], t[1]); }) : null;
+  }
   function avaa(e, md, doc, v) {
+    var n = ++avausNro, h = location.hash, lataukset = fonttiLataukset(md), tehty = false;
+    if (!lataukset) return avaaNyt(e, md, doc, v);
+    // Toinen avaus tai siirtymä ehti odotuksen aikana: tätä ei avata.
+    var aja = function () { if (tehty) return; tehty = true; if (n === avausNro && location.hash === h) avaaNyt(e, md, doc, v); };
+    Promise.all(lataukset).then(aja, aja);
+    setTimeout(aja, FONTTI_MS);
+  }
+  function avaaNyt(e, md, doc, v) {
+    // Asettelua ennen ladatut kirjasimet ovat jo tässä asettelussa: niiden myöhäinen loadingdone ei asettele uudelleen.
+    if (window.WeakSet && document.fonts && document.fonts.forEach) {
+      ladattuEnnen = new WeakSet();
+      document.fonts.forEach(function (f) { if (f.status === 'loaded') ladattuEnnen.add(f); });
+    }
+    tila.kylma = true;
     try { avaaTeksti(e, md, doc, v); } catch (err) {
       if (window.console) console.error(err);
       nyt = null;
@@ -6563,6 +6961,11 @@
       if (!tn) return;
       ykKaytetyt.push(sup);
       sup.classList.add('kohta');
+      // Numeron ja kohdan tekstin väli (¹ Ἐπειδήπερ) on näkymässä kapea sitova välilyönti (U+202F): tasaus venytti tavallista
+      // sanaväliksi, jolloin kappale näytti alkavan sisennettynä, ja numero saattoi jäädä rivin loppuun. Merkkien määrä on sama,
+      // ja nyt.txt (merkinnät, haku, valikon kopio) on jo luettu, joten siinä väli pysyy tavallisena.
+      var jalk = sup.nextSibling;
+      if (jalk && jalk.nodeType === 3 && jalk.nodeValue.charAt(0) === ' ') { jalk.nodeValue = '\u202f' + jalk.nodeValue.slice(1); sup.classList.add('sidottu'); }
       var kk = { b: y.b, o: lohkoon(el, tn, 0) };
       // Osio (Stephanus-sivu) samaan paikkaan kuin sen ensimmäinen kohta.
       if (y.osio) nyt.kohdat.push({ k: kk, nimi: y.osio, lvl: 2 });
@@ -6656,7 +7059,7 @@
       var cs = getComputedStyle(el), tila_ = cs.display === 'none' ? 0 : el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (tila_ <= 0) return false;
       return suojatutSolmut(el).some(function (n) {
-        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g, m;
+        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+|[\u0400-\u04FF]+/g, m;
         while ((m = re.exec(v))) {
           r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
           if (r.getClientRects().length > 1 || r.getBoundingClientRect().width > tila_ + 0.5) return true;
@@ -6679,11 +7082,11 @@
       var cs = getComputedStyle(el), tila_ = cs.display === 'none' ? 0 : el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (tila_ <= 0) return;
       suojatutSolmut(el).forEach(function (n) {
-        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g, m, orig = [];
+        var v = n.nodeValue, re = /[A-Za-zÀ-ÖØ-öø-ÿ]+|[\u0400-\u04FF]+/g, m, orig = [];
         while ((m = re.exec(v))) {
           var r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
           if (r.getBoundingClientRect().width <= tila_ + 0.5) continue;
-          var h = LuinMD.tavuta(m[0], 'tihea');
+          var h = /^[\u0400-\u04FF]/.test(m[0]) ? LuinMD.tavutaRu(m[0], 'tihea') : LuinMD.tavuta(m[0], 'tihea');
           for (var i = 0, j = 0; i < h.length; i++) { if (h.charCodeAt(i) === 0xAD) orig.push(m.index + j); else j++; }
         }
         if (orig.length) lisaa.push({ n: n, orig: orig });
@@ -6992,7 +7395,10 @@
     sovitaHuomiot();
     mene(k || { b: 0, o: 0 });
     sijoitaLaatikot();
-    tila.asetteluMs = performance.now() - asT0;
+    // Tekstin ensimmäinen asettelu on kylmä (selaimen kirjasinten muotoilu ja mittaukset ensi kertaa) ja kestää toistuvaa
+    // selvästi kauemmin, joten raskaus (raskas()) luetaan toistuvasta asettelusta kuten asetuksen napautuksesta.
+    tila.asetteluMs = tila.kylma ? 0 : performance.now() - asT0;
+    tila.kylma = false;
   }
 
   // yla: vierityksessä kohdan rivin paikka, jos se ei ole YLA (hyppy mobiilin palkkien ollessa auki).
@@ -7194,7 +7600,8 @@
     };
     document.fonts.addEventListener('loadingdone', function (e) {
       if (!nyt) return;
-      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(fonttiKaytossa)) return;
+      // Asettelua ennen ladattu kirjasin (avaaNyt()) on jo asettelussa.
+      if (e.fontfaces && e.fontfaces.length && !e.fontfaces.some(function (f) { return !(ladattuEnnen && ladattuEnnen.has(f)) && fonttiKaytossa(f); })) return;
       if (!pop.hidden) { asetteluOdottaa = true; return; }
       asettele(tila.ankkuri);
     });
@@ -8007,6 +8414,7 @@
       h.okra = okra;
       $$('mark.ali[data-h="' + h.id + '"]', art).forEach(function (m) { m.classList.toggle('okra', okra); });
       $$('.kirm[data-h="' + h.id + '"]', sivuEl).forEach(function (m) { m.classList.toggle('okra', okra); });
+      if (kahvaH === h) kahvaPaat();
     };
     for (var i = 0; i < L.length;) {
       var j = i + 1;
@@ -8037,13 +8445,13 @@
   }
   function piilotaKahvat() { kahvaH = null; if (kahvatEl) kahvatEl.hidden = true; kahvaPaat(); piilotaLupa(); }
   // Kahvan pääty (jatke ja pystyviiva) on alleviivauksen ensimmäisen ja viimeisen merkin omaa taustaa (CSS .k-alku / .k-loppu):
-  // sama laatikko ja sama maalaus kuin viivassa, joten sauma on yhtenäinen ja väri sama. Luokka vain näkyvien kahvojen päihin.
-  var KAHVA_MUUT = ['--ali-h', '--ali-vw', '--ali-ya', '--ali-sh'];
+  // sama laatikko kuin viivassa, joten pääty liikkuu viivan mukana ja väri on sama. Luokka vain näkyvien kahvojen päihin.
+  var KAHVA_MUUT = ['--ali-h', '--ali-vw', '--ali-ya', '--ali-sh', '--ali-u', '--ali-tv', '--ali-sd', '--ali-kaari-a', '--ali-kaari-l', '--ali-kl', '--ali-kk'];
   function kahvaPaat() {
     var mk = kahvaH ? $$('mark.ali[data-h="' + kahvaH.id + '"]', art) : [], a = mk[0], z = mk[mk.length - 1];
     $$('mark.k-alku, mark.k-loppu', art).forEach(function (m) {
-      if (m !== a) m.classList.remove('k-alku');
-      if (m !== z) m.classList.remove('k-loppu');
+      if (m !== a) { m.classList.remove('k-alku'); m.style.removeProperty('--ali-kaari-a'); }
+      if (m !== z) { m.classList.remove('k-loppu'); m.style.removeProperty('--ali-kaari-l'); }
       if (m !== a && m !== z) KAHVA_MUUT.forEach(function (v) { m.style.removeProperty(v); });
     });
     if (a && !kahvaEl.alku.hidden) kahvaMerkki(a, 'k-alku');
@@ -8054,14 +8462,53 @@
   // yläpää KAHVA_YLA em sisältöalueen yläreunan alle.
   // Literatan sisältöalue on 1,49 em ja rivikorkeus 1,62 em, joten ylärivin alleviivaus on vain 0,12 em sisältöalueen
   // yläreunan yläpuolella; Ä:n pisteet ovat 0,27 em sen alapuolella. Alarivin Ä:n pisteet ovat noin 0,38 em alleviivauksen alla.
-  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12;
+  var KAHVA_X = .1, KAHVA_VW = 1, KAHVA_ALI = .25, KAHVA_YLA = .12, KAHVA_T = .1, KAHVA_KAARI = [.44, 22, 45], KAHVA_VIISTE = 2, KAHVA_HOYLA = 2;
   function kahvaMerkki(m, luokka) {
     var cs = getComputedStyle(m), fs = parseFloat(cs.fontSize) || 19, d = window.devicePixelRatio || 1, r = m.getClientRects()[0];
     function dp(v) { return Math.max(1, Math.round(v * d)) / d; }
     var ya = dp(KAHVA_ALI * fs), sis = r ? r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : 1.49 * fs;
     m.classList.add(luokka);
-    m.style.setProperty('--ali-h', dp(.13 * fs) + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW) + 'px');
-    m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', dp(sis + .0142 * fs + ya - KAHVA_YLA * fs) + 'px');
+    var hh = dp(.13 * fs), sh = dp(sis + .0142 * fs + ya - KAHVA_YLA * fs);
+    m.style.setProperty('--ali-h', hh + 'px'); m.style.setProperty('--ali-vw', dp(KAHVA_VW) + 'px');
+    m.style.setProperty('--ali-ya', ya + 'px'); m.style.setProperty('--ali-sh', sh + 'px');
+    // Päädykkeet: T:n puolikas pystyviivan kummallakin puolella (KAHVA_T) ja alapään kaari (KAHVA_KAARI: säde em, sisemmän
+    // haaran pituus kärkeen ja säteen kallistus pystystä asteina). Kaari kiinnittyy pystyviivan alapään keskelle, ja ympyrän
+    // keskipiste on ulkona sen alapuolella, joten kovera puoli on ulospäin; ulompi haara ulottuu ympyrän lakeen. Kaari on
+    // täytetty muoto, jonka kummankin pään viiste (KAHVA_VIISTE pystyviivan paksuuksina) kulkee sisäreunasta ulkoreunaan
+    // asti: kärki on ulkoreunalla. Viiste kaartuu sisäreunasta ilman kulmaa (suoran viisteen alku oli töyssy): sisäreuna nousee
+    // kärkeä kohti käyrällä g, joka alkaa sisäreunan suuntaisena KAHVA_HOYLA viisteen pituuden päästä (1,5–3; 2 on paraabeli) ja
+    // päättyy kärkeen suoran viisteen kulmassa. Kupera g on suoran viisteen ulkopuolella, joten kaari vain ohenee eikä kärki muutu.
+    // Pisteet kiinnityskohdasta: x ulospäin, y alaspäin.
+    var vw = dp(KAHVA_VW), tv = dp(KAHVA_T * fs), R = KAHVA_KAARI[0] * fs, rad = Math.PI / 180, Ro = R + vw / 2, Ri = R - vw / 2,
+      al = KAHVA_KAARI[2] * rad, f0 = Math.atan2(-Math.cos(al), -Math.sin(al)), vi = KAHVA_VIISTE * vw / R;
+    var pt = function (f, r) { return [R * Math.sin(al) + r * Math.cos(f), R * Math.cos(al) + r * Math.sin(f)]; };
+    var tA = f0 - KAHVA_KAARI[1] * rad, tB = -Math.PI / 2;
+    var vA = Math.min(vi, f0 - tA), vB = Math.min(vi, tB - f0), ho = KAHVA_HOYLA, N = Math.ceil((tB - tA) / (1.5 * rad));
+    var g = function (x, v) { var w = 1 - x / (ho * v); return w <= 0 ? 0 : (3 - ho) * w * w + (ho - 2) * w * w * w; };
+    var muoto = [pt(tA, Ro), pt(tB, Ro)];
+    for (var i = 1; i < N; i++) { var f = tB - (tB - tA) * i / N; muoto.push(pt(f, Ri + vw * Math.max(g(tB - f, vB), g(f - tA, vA)))); }
+    var kaikki = function (i) { return muoto.map(function (q) { return q[i]; }); };
+    var u = dp(Math.max.apply(null, kaikki(0).concat(tv)) + vw), sd = Math.ceil(Math.max.apply(null, kaikki(1)) + vw / 2);
+    m.style.setProperty('--ali-u', u + 'px'); m.style.setProperty('--ali-tv', tv + 'px'); m.style.setProperty('--ali-sd', sd + 'px');
+    // Pääty on yksi kokonaisten CSS-pikselien kokoinen kuva (W × H), ankkuroitu omaan päähänsä: murtolukukokoinen kuva
+    // skaalautuu piirrettäessä. Pystyviiva ja T ovat teräviä (crispEdges) kuten liukuväriviivat, kaari pehmennetty.
+    var W = Math.ceil(u + fs), H = Math.ceil(sh + sd), vari = cs.getPropertyValue('--ac').trim() || '#000', n = function (v) { return +v.toFixed(3); };
+    m.style.setProperty('--ali-kl', W + 'px'); m.style.setProperty('--ali-kk', H + 'px');
+    var paaty = function (x, s) {
+      var p = function (q) { return n(x + s * q[0]) + ' ' + n(H - sd + q[1]); }, k = s > 0 ? 1 : 0;
+      var nelio = function (x0, y0, x1, y1) { return 'M' + p([x0, y0]) + 'L' + p([x1, y0]) + 'L' + p([x1, y1]) + 'L' + p([x0, y1]) + 'Z'; };
+      return '<path d="M' + p(muoto[0]) + 'A' + n(Ro) + ' ' + n(Ro) + ' 0 0 ' + k + ' ' + p(muoto[1]) +
+        muoto.slice(2).map(function (q) { return 'L' + p(q); }).join('') + 'Z"/><path shape-rendering="crispEdges" d="' +
+        nelio(-vw / 2, -sh, vw / 2, 0) + nelio(-vw / 2 - tv, -sh, vw / 2 + tv, vw - sh) + '"/>';
+    };
+    var aseta = function (v, paa, g) {
+      if (!m.classList.contains(paa)) { m.style.removeProperty(v); return; }
+      var svg = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H +
+        '" viewBox="0 0 ' + W + ' ' + H + '"><g fill="' + vari + '">' + g + '</g></svg>') + '")';
+      if (m.style.getPropertyValue(v) !== svg) m.style.setProperty(v, svg);
+    };
+    aseta('--ali-kaari-a', 'k-alku', paaty(u + vw / 2, -1));
+    aseta('--ali-kaari-l', 'k-loppu', paaty(W - u - vw / 2, 1));
   }
   function sijoitaKahvat() {
     if (!kahvaH || !nyt) return;
@@ -8088,11 +8535,12 @@
     kahvaRaf = requestAnimationFrame(function () { kahvaRaf = 0; sijoitaKahvat(); });
   }, { passive: true });
   // Alleviivauksen näkyvien rivien yhteinen laatikko kahvoineen (valikko sen ulkopuolelle). Päätymerkin laatikko ulottuu
-  // pystyviivan alapään verran alleviivauksen alle (--ali-ya); se jätetään pois, jottei valikko siirry kahvojen tullessa.
+  // pystyviivan alapään ja kaaren verran alleviivauksen alle (--ali-ya, --ali-sd); se jätetään pois, jottei valikko siirry
+  // kahvojen tullessa.
   function alRect(h) {
     var u = null;
     $$('mark.ali[data-h="' + h.id + '"]', art).forEach(function (m) {
-      var ya = parseFloat(m.style.getPropertyValue('--ali-ya')) || 0;
+      var ya = (parseFloat(m.style.getPropertyValue('--ali-ya')) || 0) + (parseFloat(m.style.getPropertyValue('--ali-sd')) || 0);
       [].forEach.call(m.getClientRects(), function (r0) {
         var r = ya ? { left: r0.left, top: r0.top, right: r0.right, bottom: r0.bottom - ya, width: r0.width } : r0;
         if (!r.width || r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight) return;
@@ -8946,7 +9394,8 @@
     // pääluvun otsikkoon nauha oli liian kiinni). Sivun yläreunassa (ei edellistä riviä) nauhan yläpuolelle
     // jätetään mieluiten NAUHA_KATTO, ettei nauha nuole kattoa; ahtaassa välissä väli jaetaan tasan.
     var vali = nousu - raja, tilaa = vali - NAUHA_K;
-    if (tilaa < 4) return reunus;
+    // Ahdas (otsikon alla ei 4 px:n väliä): nauha reunukseen ensimmäisen rivin kohdalle. Merkintä testille (testi.js).
+    if (tilaa < 4) { reunus.ahdas = true; return reunus; }
     var g = /^H[1-6]$/.test(el.tagName) ? Math.max(4, 0.45 * m.fs) : 4, ala = Math.min(g, tilaa / 2);
     if (sivut && raja === yla) ala = Math.max(Math.min(ala, tilaa - NAUHA_KATTO), Math.min(2, tilaa / 2));
     return { left: r.left, top: nousu - NAUHA_K - ala };
@@ -9030,6 +9479,7 @@
       if (sivut && Math.floor((r.left - al + 2) / tila.stride) !== tila.sivu) return;
       var n = document.createElement('span'), q = nauhanPaikka(k, r, sr, vasen, sivut);
       n.className = 'km luin-ui'; n.dataset.k = k.id; n.innerHTML = NAUHA;
+      if (q.ahdas) n.dataset.ahdas = '';
       n.setAttribute('role', 'button'); n.setAttribute('aria-label', 'Kirjanmerkki');
       if (sivut) n.style.position = 'fixed';
       n.style.left = (sivut ? q.left : q.left - sr.left) + 'px';
@@ -10607,7 +11057,7 @@
 
   // Testejä ja kehitystä varten (ks. kehittäjän opas, tusina-rata: oppaat/luin-kehittajan-opas.md, "Testaus").
   window.__luin = { raskasRaja: function (ms) { RASKAS_MS = ms; }, pdfAineisto: function (e, md) { return pdfAineisto(e, md); },
-    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
+    imuTeksti: function (e, md, txt, merk) { return imuTeksti(e, md, txt, merk); }, palat: { valilta: function (p, q) { return segsValilta(p, q); }, sana: function (k) { return sanaKohdassa(k); }, rajattu: function (p, q) { return rajattuValilta(p, q, null); } }, merkitty: function (raaka, muoto, kaikki) { return merkitystaTekstiksi(raaka, muoto, kaikki); }, osioPaalut: function () { return osioPaalut(); }, lykatty: function () { return !!lykatty; }, aset: aset, tyhjaKohta: function (x, y) { return tyhjaKohta(x, y); }, tila: tila, JANA: JANA, janaRajat: function (w) { return janaRajat(w); }, janaPysakit: function () { return janaPysakit(); }, janaKohteet: function () { return janaKohteet(); }, janaSalmiakit: function () { return janaSalmiakit; }, nyt: function () { return nyt; }, nykyinenKohta: function () { return nyt && nykyinenKohta(); }, mene: function (k) { mene(k); }, sivulle: function (p) { sivulle(p); }, hyppaa: function (k, haku, eiMaj, tapa) { hyppaa(k, haku, eiMaj, tapa); }, majakka: function () { return nyt && nyt.majakka; }, sivunAlku: function (p) { return sivunAlku(p); }, valinta: function () { kasitteleValinta(); }, paikannin: function (b, o) { return paikannin(b, o); }, sijainti: function (segs) { return sijainti(segs); }, lyhytViite: function () { return lyhytViite(); }, kieli: function (t) { return kieliPisteet(t); }, kahvat: function () { return kahvaH; }, kummituksenPaikka: function (n) { return kummituksenPaikka(n); }, naytaKummitus: function (z) { naytaKummitus(z); }, lupa: function (x) { LUPA_KAYTOSSA = !!x; }, lupaKlooni: function (b) { return lupaKlooni(nyt.blocks[b]); },
     // Sanaselitys tekstin kohdasta (b, s, e) ja selitettävän ympäristö (sanaselitys-testi.js).
     selitys: function (b, s, e) { sanaselitys([{ b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }], nyt.blocks[b].getBoundingClientRect()); },
     selitysYmparisto: function (b, s, e) { var sg = { b: b, s: s, e: e, x: nyt.txt[b].slice(s, e) }, y = skYmparisto(sg); y.kieli = skKieli(sg, y); return y; },

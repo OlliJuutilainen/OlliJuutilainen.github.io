@@ -21689,8 +21689,7 @@ Qvindekjønnets Rettigheder forsvarede	Wollstonecraft, Mary	4ret	b	da
 Om medlen att förhöja qwinliga skönheten. Handbok för damer.		1winskon	b	sv		
 Tankar på sextiofemårsdagen 13/11 1913	Ridderstad, Anton	0ra65arsdag	b	sv		
 Københavns Raadhus: opført 1893-1905	Beckett, Francis	2adhus	b	da		
-Raamattu		0	b	fi		
-Täielik eesti raamatuturu kataloog		0raamkat	b	et		
+Täielik eesti raamatuturu kataloog		3mkat	b	et		
 Bakom fasaden. Femton små komedier	Ruhe, Algot	2bakom	b	sv		
 Rabulisterna. Galla-Spektakel i Två Akter	Blanche, August	3ulister	b	sv		
 Radiobyggboken	Schröder, John	3ybo	b	sv		

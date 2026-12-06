@@ -583,6 +583,9 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
 
   const wf = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'luin-worker-')), 'index.mjs');
   fs.writeFileSync(wf, fs.readFileSync(path.join(JUURI, 'worker/src/index.js')));
+  // index.js tuo vahdin (./vahti.js); package.json tekee siitäkin ES-moduulin.
+  fs.copyFileSync(path.join(JUURI, 'worker/src/vahti.js'), path.join(path.dirname(wf), 'vahti.js'));
+  fs.writeFileSync(path.join(path.dirname(wf), 'package.json'), '{"type":"module"}');
   const worker = (await import(wf)).default, KV = new Map();
   const env = { ALLOWED_ORIGINS: PAIKALLINEN.replace(/\/$/, ''), LOCATIONS: {
     async put(k, v, o) { KV.set(k, { v: String(v), meta: o && o.metadata }); }, async get(k) { return KV.has(k) ? KV.get(k).v : null; },
@@ -726,7 +729,7 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   const L = await latomo.evaluate(() => ({ md: document.querySelector('#md').value, t: window.__latomo.tulos(),
     leike: !document.querySelector('#leike-tila').hidden, tila: document.querySelector('#leike-tila').textContent.trim(), hash: location.hash }));
   const raaka = L.md, md = L.t.md;
-  tulos('Latomo: leike tekstikentässä, osoitteesta pois #lisaosa', /^---\ntekijä: Maija Meikäläinen\nsivusto: Esimerkkiblogi\njulkaistu: 2026-10-08T07:30:00\+03:00\nlähde: https:\/\/esimerkki\.test\/blogi\/2026\/kirjoitus\.html\nleikattu: \d{4}-\d\d-\d\d\n---\n# Kokeilukirjoitus\n\n/.test(raaka) && L.hash === '',
+  tulos('Latomo: leike tekstikentässä, osoitteesta pois #lisaosa', /^---\ntyyppi: blogi\ntekijä: Maija Meikäläinen\nsivusto: Esimerkkiblogi\njulkaistu: 2026-10-08T07:30:00\+03:00\nlähde: https:\/\/esimerkki\.test\/blogi\/2026\/kirjoitus\.html\nleikattu: \d{4}-\d\d-\d\d\n---\n# Kokeilukirjoitus\n\n/.test(raaka) && L.hash === '',
     raaka.split('\n').slice(0, 9).join(' | '));
   tulos('Latomo: korvamerkki kytkee leikkeen siivouksen', L.leike && /^haettu: \d{4}-\d\d-\d\d$/m.test(md) && !/leikattu/.test(md), L.leike + ' | ' + L.tila);
   tulos('viite koottu', /^Meikäläinen, Maija \(2026\)\. Kokeilukirjoitus\./.test(L.t.koottu || ''), L.t.koottu);
@@ -970,7 +973,7 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('marxists.org Luinissa: kaksi alaviitettä, lainaus, otsikkolohkossa tekijä ja teos, ei varoituksia', mia.luin.sn.length === 2 && mia.luin.lainaus === 1 &&
     /Maija Kirjoittaja/.test(mia.luin.meta) && /The Test Work, 1917/.test(mia.luin.meta) && !mia.luin.varoitukset.length, JSON.stringify(mia.luin).slice(0, 400));
   const wbw = await leikeLuin(WBW);
-  tulos('Wait But Why: etukenttä (schema.org), mainokset, kuvarivi, Related ja tilauskehotus pois', /^---\ntekijä: Tim Testi\nsivusto: Wait But Why\njulkaistu: 2026-01-15\n/.test(wbw.md) &&
+  tulos('Wait But Why: etukenttä (schema.org), mainokset, kuvarivi, Related ja tilauskehotus pois', /^---\ntyyppi: blogi\ntekijä: Tim Testi\nsivusto: Wait But Why\njulkaistu: 2026-01-15\n/.test(wbw.md) &&
     !/PDF|Image:|open these|Related|Other Post|email list|Patreon|Tweet|↩/.test(wbw.md) && /^Opening paragraph with notes\.\[\^viite-wbw1\]\[\^viite-wbw2\]$/m.test(wbw.md),
     wbw.md.slice(0, 400).replace(/\n/g, ' | '));
   tulos('Wait But Why: väliotsikot koon mukaan, Sources kappaleiksi, viivat osanvaihdoksi vain tekstin keskellä', wbw.ots === '# Koe Post | ### A Big Section | ## Part 2: Larger | ## Sources' &&
@@ -1177,7 +1180,7 @@ const iredHtml = u => { const m = /^https:\/\/online\.flippingbook\.com\/view\/9
   tulos('OJS: kokotekstin sivulta sama leike kuin artikkelisivulta', ojg.md === oj.md, ojg.md.split('\n').slice(0, 12).join(' | '));
   const ojp = await leikeLuin(OJS_PDF);
   tulos('OJS pdf-artikkeli: tiivistelmät metatiedoista kielen otsakkein (artikkelin kieli ensin), avainsanat, pdf:n osoite, etukenttä',
-    /^---\ntyyppi: tieteellinen\ntekijä: Cee Vanha\nteos: Koe\nnumero: 92\nsivut: 7–22\njulkaistu: 2017-10-27\nlähde: https:\/\/www\.journals\.vu\.lt\/koe\/article\/view\/103\noikeudet: CC BY 4\.0\n/.test(ojp.md) &&
+    /^---\ntyyppi: tieteellinen\ntekijä: Cee Vanha\nteos: Koe\nnumero: 92\nsivut: 7–22\njulkaistu: 2017-10-27\nlähde: https:\/\/www\.journals\.vu\.lt\/koe\/article\/view\/103\nlähteen-avainsanat: clipping, kirpimas\noikeudet: CC BY 4\.0\n/.test(ojp.md) &&
     /^# Senas straipsnis\n\n\*\*Santrauka\.\*\* Senas straipsnis apie kirpimą\.\n\n\*\*Pagrindiniai žodžiai:\*\* kirpimas\n\n\*\*Abstract\.\*\* \*An old article\.\* The old article is about clipping\.\n\n\*\*Keywords:\*\* clipping\n\nPDF: /m.test(ojp.md),
     ojp.md.replace(/\n/g, ' | ').slice(0, 900));
   // 23. LacusCurtius (16.11.2026): kaksisivuinen kirja ensimmäiseltä sivulta, Loebin ja Thayerin viitteet, kääntäjä etusivulta.

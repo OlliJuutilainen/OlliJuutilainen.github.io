@@ -80,6 +80,7 @@ pynchonnotes.openlibhums.org
 qcmb.psychopen.eu
 quakerstudies.openlibhums.org
 quantum.country
+raamattu.uskonkirjat.net
 revistas.ucm.es
 rhetm.org
 rpio.psychopen.eu
@@ -113,6 +114,7 @@ www.asianetworkexchange.org
 www.augustinus.it
 www.avesta.org
 www.bstjournal.com
+www.cambridge.org
 www.comicsgrid.com
 www.dhammatalks.org
 www.digitalstudies.org
@@ -163,3 +165,5 @@ www.zygonjournal.org
 zeithistorische-forschungen.de
 zettelkasten.de
 zff.openlibhums.org
+# Peilit (luin/nouto.js peili())
+gutenberg.pglaf.org

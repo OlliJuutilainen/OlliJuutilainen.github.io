@@ -35,10 +35,47 @@
     font-weight: 380 700; font-style: normal; font-display: swap; }
   @font-face { font-family: Literata; src: url(fontit/literata-kursiivi.woff2) format("woff2");
     font-weight: 380 700; font-style: italic; font-display: swap; }
+  /* Kreikka (U+0370–03FF) ja polytoninen (U+1F00–1FFF) samasta Literatasta kuin lukimessa, ladataan vain niitä näytettäessä. */
+  @font-face { font-family: Literata; src: url(fontit/literata-kreikka.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap; unicode-range: U+0370-03FF; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kreikka-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap; unicode-range: U+0370-03FF; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kreikka-laaja.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap; unicode-range: U+1F00-1FFF; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kreikka-laaja-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap; unicode-range: U+1F00-1FFF; }
+  /* Latinan laajennus (liettua, tšekki, makronit, IAST, vietnam) ja kyrillinen samasta Literata 3.103:sta kuin kreikka,
+     ladataan vain niitä näytettäessä. IPA:n merkit, joita Literatassa ei ole, ovat Charis SIL 6.200:n osajoukko omana
+     perheenään LuinIPA heti Literatan jälkeen kirjasinpinossa (lisenssi fontit/OFL-LuinIPA.txt): se piirtää myös rypään,
+     jonka diakriittiä Literatassa ei ole (n̩, d̪), ja latautuu vasta silloin. Säännöt ja tiedostot: luin/kehitys/kirjasimet.py. */
+  @font-face { font-family: Literata; src: url(fontit/literata-latina.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kyrilli.woff2) format("woff2");
+    font-weight: 380 700; font-style: normal; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-latina-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0100-0101, U+0103-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BA, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0302, U+0306-0307, U+030A-030C, U+030F, U+0311-0312, U+031B, U+0324, U+0326-0328, U+032E, U+0331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9; }
+  @font-face { font-family: Literata; src: url(fontit/literata-kyrilli-kursiivi.woff2) format("woff2");
+    font-weight: 380 700; font-style: italic; font-display: swap;
+    unicode-range: U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa.woff2) format("woff2");
+    font-weight: 380 549; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-kursiivi.woff2) format("woff2");
+    font-weight: 380 549; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-lihava.woff2) format("woff2");
+    font-weight: 550 700; font-style: normal; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
+  @font-face { font-family: LuinIPA; src: url(fontit/luin-ipa-lihava-kursiivi.woff2) format("woff2");
+    font-weight: 550 700; font-style: italic; font-display: swap; size-adjust: 105.2%;
+    unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF, U+0111, U+0127, U+0131, U+0142, U+014B, U+0153, U+01C0-01C3, U+0250, U+0252-0258, U+025A-0260, U+0262-02B8, U+02BD, U+02C0-02C5, U+02CD-02D7, U+02DE-033F, U+0346-036F, U+03B2, U+03B8, U+03C7, U+1AB0-1ABA, U+1ABF-1AC0, U+1AC6-1ACE, U+1D00-1DBF, U+1DC2, U+1DC4-1DCD, U+1DDA, U+1DDC, U+1DF5, U+1DFC-1DFF, U+2016, U+203F, U+2C71, U+A700-A71F, U+10780-10785, U+10787-107B0, U+107B2-107BA; }
   :root {
     --paperi: #faf5ea; --muste: #231c14; --harmaa: #67553f; --viiva: #cbb99c;
     --ruoste: #8c5426; --okra: #b07a16; --ruoste-haalea: #b89474;
-    --antiikva: Literata, Georgia, "Noto Serif", "Droid Serif", serif;
+    --antiikva: Literata, LuinIPA, Georgia, "Noto Serif", "Droid Serif", serif;
   }
   :root[data-teema="tumma"] {
     --paperi: #120e0b; --muste: #ebdfca; --harmaa: #b09b7e; --viiva: #4b3e2f;
@@ -63,7 +100,17 @@
     height: 40px; padding: 2px; color: var(--harmaa); }
   a.kotimerkki svg { display: block; width: 40px; height: 40px; overflow: visible; }
   a.kotimerkki .k { fill: none; stroke: currentColor; stroke-width: .9; stroke-linejoin: miter; }
+  /* *Takaisin pinoon* pinomerkin vasemmalla (käyttäjän päätös): kertoo, että merkki vie pinoon eikä nimeä avointa sivua.
+     Osa samaa linkkiä. Tekstin pystykeskikohta on merkin musteen keskellä (viewBoxin y 16,3 → 2 + 27,17 px), oikea reuna
+     .7 em musteen vasemmasta reunasta (viewBoxin x 5 → 2 + 8,33 px). Pinon otsikon tavoin versaalein ja harmaalla. */
+  a.kotimerkki { text-decoration: none; }
+  a.kotimerkki .km-teksti { position: absolute; top: 29.17px; right: calc(100% - 10.33px + .7em); transform: translateY(-50%);
+    font-size: .68rem; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; text-align: right; }
+  /* Kapealla kahdelle riville, jottei teksti osu logoon (mitattu: yhdellä rivillä alle 346 px). */
+  @media (max-width: 22.5rem) { a.kotimerkki .km-teksti { white-space: normal; width: min-content; } }
   h1 { font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; margin: 0 0 6px; }
+  /* Lukemiston merkki (käyttäjän valinta; sama kuin pinon LUKIMESSA LUETTAVAA -linkissä) */
+  h1 svg.lukemisto { width: 1.04em; height: .867em; vertical-align: -.06em; overflow: visible; }
   .johdanto { color: var(--harmaa); margin: 0 0 8px; font-size: .95rem; }
   h2 { font-weight: 400; font-size: 1.16rem; letter-spacing: .04em; margin: 34px 0 8px; }
   h3 { font-weight: 400; font-style: italic; font-size: 1rem; margin: 22px 0 6px; }
@@ -209,8 +256,8 @@
 </head>
 <body>
 <main>
-  <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Pinoon" title="Pinoon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
-  <h1>Lukimessa luettavaa</h1>
+  <a class="koti" href="../luin.html" aria-label="Pinoon"><svg class="logo" viewBox="-2 -2 214.97 138" role="img" aria-label="LUiN.HTML"><path fill="var(--ruoste)" d="M135.5 13.29L163.31 50.27L164.48 55.49L134.12 15.12Z"/><path d="M7 0H22V100H7ZM0 0H29V3.4H0ZM0 95.5H47V100H0ZM43.8 76H47.2V100H43.8ZM62 0V66C62 90 70.5 101.5 81.5 101.5C93 101.5 100 91 100 72V0H96.6V72C96.6 87.5 90.5 96.5 83 96.5C80 96.5 77 93 77 84V0ZM55 0H84V3.4H55ZM90 0H106.6V3.4H90ZM118 30H133V100H118ZM111 30H133V33.4H111ZM111 96.6H140V100H111ZM152 0L167.5 0L190 100L174.5 100ZM152 0H155.4V100H152ZM186.6 0H190V100H186.6ZM145 0H160V3.4H145ZM180 0H196.6V3.4H180ZM145.5 96.6H162V100H145.5Z"/><path d="M163.31 50.27L199.67 98.61L204.47 100L197.97 100L164.48 55.49Z"/><path d="M204.47 91.36Q206.94 96.72 210.97 100Q206.94 103.28 204.47 108.64Q201.22 104.32 197.97 100Q202 96.72 204.47 91.36Z"/><path fill="var(--ruoste)" d="M125.5 0L135.5 13.29L125.5 26.59L115.5 13.29ZM125.5 4.99L119.25 13.29L125.5 21.6L131.75 13.29ZM125.5 7.98L129.5 13.29L125.5 18.61L121.5 13.29Z"/><path d="M8.25 112L8.25 130M20.75 112L20.75 130M8.25 121L20.75 121M62 113.25L77 113.25M69.5 112L69.5 130M119.25 130L119.25 112M119.25 112L125.5 130M125.5 130L131.75 112M131.75 112L131.75 130M178 112L178 130M176.75 128.75L187.75 128.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/><path d="M5.65 112H10.85V113.5H5.65ZM5.65 128.5H10.85V130H5.65ZM18.15 112H23.35V113.5H18.15ZM18.15 128.5H23.35V130H18.15ZM66.9 128.5H72.1V130H66.9ZM116.65 128.5H121.85V130H116.65ZM129.15 128.5H134.35V130H129.15ZM175.4 112H180.6V113.5H175.4ZM186.25 123.52H187.75V130H186.25Z"/></svg></a><a class="kotimerkki" href="../luin.html" aria-label="Takaisin pinoon"><span class="km-teksti" aria-hidden="true">Takaisin pinoon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k" d="M5 21.5V17.7H16.6V21.5ZM5.8 17.7V14.3H15.6V17.7ZM8.4 14.3V11.1H19V14.3Z"/></svg></a>
+  <h1>Lukimessa luettavaa <svg class="lukemisto" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M3 18H21" stroke="currentColor" stroke-width="1.5"/><path d="M5.15 17.6V5.6H8.55V17.6ZM15.45 17.6V5.6H18.85V17.6Z" stroke="currentColor" stroke-width="1.15"/><path d="M5.15 7.5H8.55M5.15 15.7H8.55M15.45 7.5H18.85M15.45 15.7H18.85" stroke="currentColor" stroke-width=".7"/><g stroke="var(--ruoste)"><path d="M10.3 14.6V2.6H13.7V14.6Z" stroke-width="1.15"/><path d="M10.3 4.5H13.7M10.3 12.7H13.7" stroke-width=".7"/></g></svg></h1>
   <p class="johdanto">Näille sivustoille lukimeen-lisäosalla on oma sovitteensa: työpöytäselaimessa artikkeli
     tulee <a href="latomo.html">latomoon</a> siistimpänä kuin yleisin keinoin, esimerkiksi alaviitteineen. Muiltakin
     sivuilta leikkaaminen yleensä onnistuu. Haun osumat sivustojen kirjoituksista saa myös suoraan lukimeen ilman lisäosaa
@@ -255,6 +302,9 @@
       <span class="mika">Classical Inquiries ja Classics@ (chs.harvard.edu); artikkelit alaviitteineen ja kirjallisuuksineen, tekijä ja päivä</span></li>
     <li data-aihe="filosofia" data-laji="tutkimus" data-kieli="es,en,de"><a href="https://revistas.ucm.es/index.php/KANT" target="_blank" rel="noopener">Con-Textos Kantianos</a>
       <span class="mika">revistas.ucm.es; Kant-tutkimuksen lehti, artikkelit HTML-kokotekstinä alaviitteineen ja kirjallisuusluetteloineen</span></li>
+    <li data-aihe="uskonto,historia" data-laji="alkuteksti,tutkimus" data-kieli="es,la"><a href="https://www.franciscanos.org/" target="_blank" rel="noopener">Directorio Franciscano</a>
+      <span class="mika">franciscanos.org; Franciscuksen ja Claran kirjoitukset ja varhaiset elämäkerrat espanjaksi ja latinaksi (sivuille
+        jaettu kirja kokonaan), kappalenumerot yläindekseinä, alaviitteet ja Selecciones de Franciscanismon artikkelit</span></li>
     <li data-aihe="kulttuuri,kirjallisuus,yhteiskunta" data-laji="essee" data-kieli="it"><a href="https://www.doppiozero.com/" target="_blank" rel="noopener">Doppiozero</a>
       <span class="mika">doppiozero.com; esseet ilman kuvia ja Leggi anche -luetteloa</span></li>
     <li data-aihe="tiedonhallinta,filosofia,yhteiskunta" data-laji="blogi" data-kieli="en"><a href="https://forum.effectivealtruism.org/" target="_blank" rel="noopener">EA Forum</a> ja <a href="https://www.lesswrong.com/" target="_blank" rel="noopener">LessWrong</a>
@@ -277,6 +327,9 @@
     <li data-aihe="Lääkäri &amp; Juristi" data-laji="oikeustapaus" data-kieli="en"><a href="https://caselaw.nationalarchives.gov.uk/" target="_blank" rel="noopener">Find Case Law</a>
       <span class="mika">caselaw.nationalarchives.gov.uk; Yhdistyneen kuningaskunnan sekä Englannin ja Walesin tuomioistuinten ratkaisut,
         kappalenumerot, väliotsikot ja lainaukset, neutraali viite, päivä ja tuomioistuin</span></li>
+    <li data-aihe="Lääkäri &amp; Juristi" data-laji="oikeustapaus" data-kieli="en,fr"><a href="https://decisions.scc-csc.ca/scc-csc/en/nav.do" target="_blank" rel="noopener">Supreme Court of Canada</a>
+      <span class="mika">decisions.scc-csc.ca; Kanadan korkeimman oikeuden päätökset englanniksi ja ranskaksi, kappalenumerot, väliotsikot,
+        lainaukset, mielipiteiden kirjoittajat ja alaviitteet, neutraali viite, päivä ja kokoelma</span></li>
     <li data-aihe="psykologia,yhteiskunta" data-laji="tutkimus" data-kieli="es,pt,en"><a href="https://atheneadigital.net/" target="_blank" rel="noopener">Athenea Digital ja Quaderns de Psicologia</a>
       <span class="mika">atheneadigital.net, quadernsdepsicologia.cat; sosiaalipsykologian ja yhteiskuntatutkimuksen artikkelit HTML-kokotekstinä</span></li>
     <li data-aihe="psykologia,yhteiskunta" data-laji="tutkimus" data-kieli="de"><a href="https://journal-fuer-psychologie.de/" target="_blank" rel="noopener">Journal für Psychologie</a>
@@ -295,6 +348,9 @@
       <span class="mika">gwern.net; esseet reunahuomautuksineen alaviitteinä, ilman ponnahduksia, tunnisteita ja koostettuja linkkiluetteloita</span></li>
     <li data-aihe="filosofia" data-laji="hakuteos" data-kieli="en"><a href="https://iep.utm.edu/" target="_blank" rel="noopener">Internet Encyclopedia of Philosophy</a>
       <span class="mika">iep.utm.edu; artikkelit tekijöineen ja kirjallisuusluetteloineen</span></li>
+    <li data-aihe="uskonto,historia" data-laji="hakuteos" data-kieli="en"><a href="https://www.jewishencyclopedia.com/" target="_blank" rel="noopener">Jewish Encyclopedia</a>
+      <span class="mika">jewishencyclopedia.com; The Jewish Encyclopedia (1901–1906) artikkeleittain tekijöineen, nide, sivut ja vuosi,
+        väliotsikot, kirjallisuus, kuvat kuvateksteineen ja taulukot</span></li>
     <li data-aihe="kirjallisuus" data-laji="kaunokirjallinen,alkuteksti" data-kieli="en"><a href="https://www.fadedpage.com/" target="_blank" rel="noopener">Faded Page</a>
       <span class="mika">fadedpage.com; Distributed Proofreaders Canadan kirjat HTML-muodossa kokonaan, alaviitteet, ilman lisenssi- ja ylläpitotekstejä,
         sisällystä, hakemistoa ja sivunumeroita</span></li>
@@ -398,24 +454,41 @@
     <li data-aihe="antiikki,kirjallisuus" data-laji="alkuteksti,kaunokirjallinen" data-kieli="la"><a href="https://www.thelatinlibrary.com/" target="_blank" rel="noopener">The Latin Library</a>
       <span class="mika">thelatinlibrary.com; klassinen, keskiajan ja uuslatina (Cicero, Erasmus ym.), tekijä ja pykälänumerot
         yläindekseinä</span></li>
+    <li data-aihe="antiikki,Lääkäri &amp; Juristi" data-laji="alkuteksti" data-kieli="la"><a href="https://droitromain.univ-grenoble-alpes.fr/" target="_blank" rel="noopener">The Roman Law Library</a>
+      <span class="mika">droitromain.univ-grenoble-alpes.fr; roomalaisen oikeuden lähteet latinaksi (Digesta, Institutiones, Codex, Novellae,
+        Gaius ym.), tittelit otsikkoina ja viitekohdat yläindekseinä</span></li>
     <li data-aihe="psykologia" data-laji="blogi" data-kieli="en"><a href="https://www.lacanonline.com/" target="_blank" rel="noopener">Lacan Online</a>
       <span class="mika">lacanonline.com; Owen Hewitsonin kirjoitukset Lacanista tekijöineen ja väliotsikoineen</span></li>
     <li data-aihe="filosofia,psykologia" data-laji="tutkimus" data-kieli="en"><a href="https://phenomenologyonline.com/" target="_blank" rel="noopener">Phenomenology Online</a>
       <span class="mika">phenomenologyonline.com; fenomenologisen tutkimuksen Textorium-tekstit tekijöineen ja väliotsikoineen</span></li>
+    <li data-aihe="yhteiskunta,filosofia" data-laji="alkuteksti" data-kieli="de"><a href="https://socio.ch/sim/" target="_blank" rel="noopener">Georg Simmel Online</a>
+      <span class="mika">socio.ch/sim; Simmelin Soziologie luvuittain ja ekskursseittain, Philosophie des Geldes, Philosophische Kultur
+        ja esseet saksaksi, teoksen ja painoksen tiedot, alaviitteet, painetun kirjan sivut, väliotsikot</span></li>
     <li data-aihe="uskonto" data-laji="blogi" data-kieli="en"><a href="https://girardianlectionary.net/" target="_blank" rel="noopener">Girardian Lectionary</a>
       <span class="mika">girardianlectionary.net; Paul Nuechterleinin girardilaiset pohdinnat kirkkovuoden teksteistä päiväyksineen</span></li>
     <li data-aihe="psykologia,kulttuuri" data-laji="essee" data-kieli="en"><a href="https://jungpage.org/" target="_blank" rel="noopener">The Jung Page</a>
       <span class="mika">jungpage.org; Houstonin C. G. Jung -keskuksen jungilaiset esseet sekä kirja- ja elokuva-arviot tekijöineen,
         väliotsikkoineen ja alaviitteineen</span></li>
+    <li data-aihe="psykologia" data-laji="kirja" data-kieli="en"><a href="https://nobaproject.com/" target="_blank" rel="noopener">Noba Project</a>
+      <span class="mika">nobaproject.com; psykologian avoimen oppikirjasarjan moduulit tekijöineen, sanaston termit alaviitteinä,
+        kirjallisuusluettelo, lisälähteiden linkit ja tekijöiden esittelyt</span></li>
+    <li data-aihe="psykologia,yhteiskunta" data-laji="essee" data-kieli="en,de,fr,it,nl"><a href="https://www.in-mind.org/" target="_blank" rel="noopener">In-Mind Magazine</a>
+      <span class="mika">in-mind.org ja kieliversiot; tutkijoiden yleistajuiset sosiaalipsykologian artikkelit ja blogikirjoitukset,
+        sanaston termit alaviitteinä, numero, kirjallisuusluettelo ja tekijöiden esittelyt</span></li>
     <li data-aihe="uskonto" data-laji="alkuteksti" data-kieli="sa"><a href="https://gretil.sub.uni-goettingen.de/gretil.html" target="_blank" rel="noopener">GRETIL</a>
       <span class="mika">gretil.sub.uni-goettingen.de; intialaiset tekstit sanskritiksi (esimerkiksi Nāgārjuna), säkeet riveittäin,
         säenumerot yläindekseinä, luvut otsikkoina, painoksen sivut, toisinnot alaviitteinä ja analyysisarake säkeen rinnalla</span></li>
     <li data-aihe="uskonto,filosofia" data-laji="alkuteksti" data-kieli="la,it"><a href="https://www.augustinus.it/" target="_blank" rel="noopener">Sant'Agostino – Augustinus Hipponensis</a>
       <span class="mika">augustinus.it; Augustinuksen teokset latinaksi ja italiaksi lomitettuna, avattu kirja tai teoksen
         sisällysluettelosta koko teos, kappalenumerot yläindekseinä, raamatunkohdat alaviitteinä</span></li>
-    <li data-aihe="uskonto" data-laji="alkuteksti" data-kieli="grc"><a href="https://www.laparola.net/greco/" target="_blank" rel="noopener">laparola.net</a>
-      <span class="mika">laparola.net/greco; Uuden testamentin kreikkalainen teksti (SBL) luku kerrallaan, jaenumerot yläindekseinä,
-        tekstivariantit käsikirjoitussiglumeineen alaviitteinä</span></li>
+    <li data-aihe="uskonto" data-laji="alkuteksti" data-kieli="grc,fi"><a href="https://www.laparola.net/greco/" target="_blank" rel="noopener">laparola.net</a>
+      <span class="mika">laparola.net/greco; Uuden testamentin kreikkalainen teksti luku kerrallaan: SBL tai bysanttilainen teksti,
+        rinnalle jakeittain lomitettuna myös toinen niistä, Textus Receptus tai Raamattu 1933/38 (nämä kaksi haetaan
+        Raamattu.uskonkirjat.netistä); jaenumerot yläindekseinä, SBL:n tekstivariantit käsikirjoitussiglumeineen alaviitteinä</span></li>
+    <li data-aihe="uskonto" data-laji="alkuteksti" data-kieli="grc,fi"><a href="https://raamattu.uskonkirjat.net/servlet/biblesite.Bible" target="_blank" rel="noopener">Raamattu.uskonkirjat.net</a>
+      <span class="mika">raamattu.uskonkirjat.net; Uusi testamentti kokonaan, kirjoittain, ryhmittäin (evankeliumit, Paavalin kirjeet …)
+        tai luku kerrallaan: Raamattu 1933/38 tai Textus Receptus, myös kaksi rinnakkain jakeittain lomitettuna (esimerkiksi Textus
+        Receptus ja suomennos); SBL:n ja bysanttilaisen tekstin haetaan laparola.netistä; jaenumerot yläindekseinä</span></li>
     <li data-aihe="psykologia" data-laji="tutkimus" data-kieli="en"><a href="https://www.psychopen.eu/" target="_blank" rel="noopener">PsychOpen GOLD -lehdet</a>
       <span class="mika">psychopen.eu; psykologian artikkelit HTML-galleriasta tiivistelmineen, alaviitteineen,
         taulukoineen ja kirjallisuusluetteloineen</span></li>
@@ -496,6 +569,16 @@
     <li data-aihe="uskonto" data-laji="tutkimus,arvio" data-kieli="en"><a href="https://www.thegospelcoalition.org/themelios/" target="_blank" rel="noopener">Themelios</a>
       <span class="mika">thegospelcoalition.org/themelios; teologisen lehden artikkelit ja kirja-arviot vuodesta 1975 alaviitteineen,
         tekijä, vuosikerta ja numero julkaisuaikoineen, arvioissa arvioitavan teoksen tiedot</span></li>
+    <li data-aihe="yhteiskunta" data-laji="tutkimus" data-kieli="en,no,da,sv"><a href="https://cdforskning.no/" target="_blank" rel="noopener">Cappelen Damm Forskningin lehdet</a>
+      <span class="mika">pohjoismaiset kasvatustieteen lehdet, esimerkiksi Nordic Studies in Education, Nordisk tidsskrift for pedagogikk
+        og kritikk ja Nordisk barnehageforskning; artikkelit tiivistelmineen, alaviitteineen ja kirjallisuusluetteloineen ilman kuvia,
+        vuosikerta, numero, DOI ja lisenssi</span></li>
+    <li data-aihe="kirjallisuus" data-laji="essee" data-kieli="fi"><a href="https://kielikello.fi/" target="_blank" rel="noopener">Kielikello</a>
+      <span class="mika">kielikello.fi; Kotimaisten kielten keskuksen kielenhuollon lehti vuodesta 1968, artikkelit ingressin, kuvatekstien
+        ja kirjoittajan esittelyn kanssa, tekijä ja painetun lehden numero (1/1995) tai julkaisupäivä</span></li>
+    <li data-aihe="kirjallisuus" data-laji="hakuteos" data-kieli="fi"><a href="https://kielitoimistonohjepankki.fi/" target="_blank" rel="noopener">Kielitoimiston ohjepankki</a>
+      <span class="mika">kielitoimistonohjepankki.fi; kielenhuollon ohjeet väliotsikoineen ja esimerkkeineen, muut ohjeet linkkeinä,
+        ilman asiasanoja ja palautelinkkiä</span></li>
     <li data-aihe="yleiset" data-laji="tutkimus" data-kieli="lt,en"><a href="https://www.journals.vu.lt/" target="_blank" rel="noopener">Vilnan yliopiston lehdet</a>
       <span class="mika">journals.vu.lt, esimerkiksi Literatūra, Religija ir kultūra, Politologija ja Kalbotyra; myös muiden
         Open Journal Systems -lehtien artikkelit, joista on HTML-kokoteksti, ja pdf-lehtien (esimerkiksi Filosofija. Sociologija)
@@ -865,10 +948,11 @@
   var hae = function (t) { return fetch('hakemisto/' + t).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
   // Sivustot, joilta nouto ei saa tekstiä: osumassa ei ole lukimeen-linkkiä. Finlexin teksti syntyy vasta sivun omasta
   // skriptistä; muut torjuvat välityspalvelimen pyynnöt (mitattu workerin kautta: Logos ja Girardian Lectionary katkaisevat
-  // yhteyden, EJP 502, Standard Ebooks 403, Gutenberg 503, Patreon 403). Tunnistetta ei naamioida selaimeksi; jos sivusto
-  // alkaa päästää noudon läpi, poista se tästä.
+  // yhteyden, EJP 502, Standard Ebooks 403, Patreon 403, Open Library of Humanities -lehdet Anubis-tarkistussivu).
+  // Tunnistetta ei naamioida selaimeksi; jos sivusto alkaa päästää noudon läpi, poista se tästä. Project Gutenbergin kirjat
+  // nouto hakee peilistä (nouto.js peili()).
   var EI_NOUTOA = { 'Finlex: oikeuskäytäntö': 1, 'Ensyklopedia Logos': 1, 'Girardian Lectionary': 1, 'European Journal of Psychoanalysis': 1,
-    'Standard Ebooks': 1, 'Project Gutenberg': 1 };
+    'Standard Ebooks': 1, 'Open Library of Humanities': 1 };
   var EI_NOUTOA_OSOITE = /^https?:\/\/(www\.)?patreon\.com\//;
   var LISAT = [['otsikot-gutenberg.txt', 'Gutenberg latautuu'], ['otsikot-pohjola.txt', 'Runeberg ja Litteraturbanken latautuvat'],
     ['otsikot-oikeus.txt', 'Finlexin ennakkopäätökset latautuvat']];

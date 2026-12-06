@@ -25,6 +25,10 @@ let leike = null, arvottu = null, tab = null;
    sanaa, koko teos 305 000; käyttäjän laitteilla koko teos on ollut raskas (19.11.2026). Kun suuret paketit toimivat sulavasti,
    nosta rajaa tai poista huomio. */
 const PS_ISO = 60000;
+/* Runebergin Raamattu (Uusi testamentti 1938) käyttää samoja valitsimia: kirjat ovat lyhenteinä (leike.ps.nimet, koko nimi
+   ruudunlukijalle ja vihjeeksi), ja ryhmät (leike.ps.ryhmat: evankeliumit, kirjeet …) valitsevat kirjat kerralla salmiakkivalintoina.
+   Valittuna näkyy ryhmä, jonka kirjat valinta täsmälleen on; kirjanapeilla tehty muu valinta jättää ryhmät valitsematta. Luvun
+   sivulla ensimmäinen ryhmä on tämä luku (psValinta.luku: ei kirjoja, leikkuri antaa sivun luvun) ja toinen tämä kirja. */
 let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin = null;
 
 /* Alaviitteiden lajit (Avoin Kalevala, Ibsen, Bokselskap, Holberg): leikkuri kertoo lähteen huomautuslajit määrineen (leike.lajit), ja ikkuna piirtää niistä
@@ -33,6 +37,19 @@ let psValinta = null, psKesken = false, psAjo = false, psJono = false, psAjastin
    uusi laji on oletuksena mukana. Ryhmä (Kalevalan kommentaarit) ja kaikki kytkevät jäsenensä kuten Perseuksen kaikki-nappi: kun kaikki
    ovat mukana, pois; muuten kaikki mukaan. Tyhjä valinta on sallittu (teksti ilman alaviitteitä). */
 let ljPois = {};
+
+/* Tekstin valinta (laparola, uskonkirjat): leikkuri kertoo tarjolla olevat tekstit ja tehdyn valinnan (leike.tv), ja ikkuna piirtää
+   tekstin ja rinnakkaistekstin salmiakkivalinnat sekä SBL:n tekstivariantit. Muutos ajaa leikkurin uudelleen kuten
+   muut valinnat (leike.js lukee valinnat muuttujasta __lukimeenTv). Valinta muistetaan sivustoittain (tv: tunnus → { teksti,
+   rinnalla, variantit }); variantit vain, jos niitä on itse muutettu, muuten ne tulevat sivulta. Tekstiksi valittu ei ole
+   rinnalla tarjolla; jos se oli rinnalla, entinen teksti siirtyy rinnalle. */
+let tvMuisti = {}, tvValinta = null;
+/* Toisen sivuston teksti (leike.js utLuku()): leikkuri ei voi hakea toisen sivuston sivua (ei CORS-otsaketta), joten se kertoo
+   tarvitsemansa sivut (leike.tv.haettavat). Ikkuna hakee ne lisäosan luvalla (manifestin host_permissions; vain VIERAAT)
+   ilman evästeitä ja ajaa leikkurin uudelleen sivuineen (__lukimeenHaetut). Haetut pysyvät ikkunan auki ollessa (osoite → HTML,
+   tyhjä: haku epäonnistui, eikä sitä yritetä uudelleen). */
+const VIERAAT = ['https://www.laparola.net/greco/', 'https://raamattu.uskonkirjat.net/servlet/'];
+const haetut = new Map();
 
 // Sama kuin luin/posti.js: koodi(), valein() ja koodiVirhe().
 function koodi(s) {
@@ -65,7 +82,7 @@ function asetaLisat(auki) {
 
 function valittu() { return leike && leike.valinta && $('valinta').checked; }
 // Perseuksen kirjavalinta tyhjänä: ei leikata, eikä koko leikettä voi poimia (Vain valittu kohta ei riipu kirjoista).
-function psTyhja() { return !!(leike && leike.ps && psValinta && !psValinta.kirjat.length); }
+function psTyhja() { return !!(leike && leike.ps && psValinta && !psValinta.luku && !psValinta.kirjat.length); }
 function huiluAuki() { return !$('posti-osa').hidden; }
 
 function nayta() {
@@ -84,7 +101,49 @@ function nayta() {
   $('tila').textContent = psKesken ? 'Poimitaan valintojen mukaan…' : eiKirjaa ? 'Valitse ainakin yksi kirja.'
     : tyhja ? 'Sivulta ei löytynyt artikkelia. Maalaa luettava kohta ja avaa ikkuna uudelleen.' : '';
   psPiirra();
+  tvPiirra();
   ljPiirra();
+}
+
+function tvPiirra() {
+  const T = leike && leike.tv;
+  $('tv').hidden = !T;
+  if (!T) return;
+  if (!tvValinta) tvValinta = Object.assign({ teksti: T.teksti, rinnalla: T.rinnalla },
+    typeof (tvMuisti[T.tunnus] || {}).variantit === 'boolean' ? { variantit: tvMuisti[T.tunnus].variantit } : {});
+  const avaimet = T.tunnus + ':' + T.tekstit.map(x => x.avain).join();
+  const lista = (id, nimi, rivit) => {
+    const el = $(id);
+    if (el.dataset.tekstit === avaimet) return;
+    el.dataset.tekstit = avaimet;
+    el.textContent = '';
+    rivit.forEach(([avain, teksti]) => {
+      // Rivi pohjasta (#tv-rivi), ei innerHTML:llä.
+      const l = $('tv-rivi').content.firstElementChild.cloneNode(true), i = l.querySelector('input');
+      i.name = nimi; i.value = avain;
+      l.lastElementChild.textContent = teksti;
+      el.appendChild(l);
+    });
+  };
+  lista('tv-tekstit', 'tv-teksti', T.tekstit.map(x => [x.avain, x.nimi]));
+  lista('tv-rinnalla', 'tv-rinnalla', [['', 'ei rinnakkaista']].concat(T.tekstit.map(x => [x.avain, x.nimi])));
+  document.querySelectorAll('input[name="tv-teksti"]').forEach(i => { i.checked = i.value === tvValinta.teksti; });
+  document.querySelectorAll('input[name="tv-rinnalla"]').forEach(i => {
+    i.checked = i.value === tvValinta.rinnalla;
+    i.closest('label').hidden = !!i.value && i.value === tvValinta.teksti;
+  });
+  $('tv-variantit-rivi').hidden = !T.variantitKun || tvValinta.teksti !== T.variantitKun;
+  $('tv-variantit').checked = typeof tvValinta.variantit === 'boolean' ? tvValinta.variantit : !!T.variantit;
+}
+
+function tvMuuta(muutos) {
+  const T = leike && leike.tv;
+  if (!T || !tvValinta) return;
+  if (muutos.teksti && muutos.teksti !== tvValinta.teksti && tvValinta.rinnalla === muutos.teksti) muutos.rinnalla = tvValinta.teksti;
+  tvValinta = Object.assign({}, tvValinta, muutos);
+  tvMuisti = Object.assign({}, tvMuisti, { [T.tunnus]: tvValinta });
+  api.storage.local.set({ tv: tvMuisti });
+  psMuuta();
 }
 
 function ljPiirra() {
@@ -135,27 +194,46 @@ function ljMuuta(i) {
   psMuuta();
 }
 
-async function aja(valinnat) {
+async function ajaKerran(valinnat) {
   try {
-    await api.scripting.executeScript({ target: { tabId: tab.id }, func: (v, l) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; },
-      args: [valinnat || null, ljPois] });
+    await api.scripting.executeScript({ target: { tabId: tab.id },
+      func: (v, l, t, h) => { globalThis.__lukimeenPs = v; globalThis.__lukimeenLajit = l; globalThis.__lukimeenTv = t; globalThis.__lukimeenHaetut = h; },
+      args: [valinnat || null, ljPois, tvMuisti, Object.fromEntries(haetut)] });
     const r = await api.scripting.executeScript({ target: { tabId: tab.id }, files: TIEDOSTOT });
     return r && r[0] && r[0].result;
   } catch (e) { return null; }
+}
+
+async function haeVieras(u) {
+  if (!VIERAAT.some(v => u.startsWith(v))) return '';
+  const ohi = new AbortController(), ajastin = setTimeout(() => ohi.abort(), 20000);
+  try {
+    const r = await fetch(u, { credentials: 'omit', signal: ohi.signal });
+    return r.ok ? await r.text() : '';
+  } catch (e) { return ''; } finally { clearTimeout(ajastin); }
+}
+
+async function aja(valinnat) {
+  const r = await ajaKerran(valinnat);
+  const uudet = r && r.tv && Array.isArray(r.tv.haettavat) ? r.tv.haettavat.filter(u => typeof u === 'string' && !haetut.has(u)) : [];
+  if (!uudet.length) return r;
+  await Promise.all(uudet.map(async u => { haetut.set(u, await haeVieras(u)); }));
+  return ajaKerran(valinnat);
 }
 
 function psPiirra() {
   const ps = leike && leike.ps;
   $('ps').hidden = !ps;
   if (!ps) return;
-  if (!psValinta) psValinta = { kielet: ps.kielet, kirjat: ps.valitut.length ? ps.valitut.slice() : ps.kirjat.slice(), erikseen: false };
+  if (!psValinta) psValinta = { kielet: ps.kielet, kirjat: ps.luku ? [] : ps.valitut.length ? ps.valitut.slice() : ps.kirjat.slice(), erikseen: false, luku: !!ps.luku };
   // Laajuus vain, kun valittuna on useampi kirja.
-  $('ps-laajuus').hidden = psValinta.kirjat.length < 2;
+  $('ps-laajuus').hidden = psValinta.luku || psValinta.kirjat.length < 2;
   document.querySelectorAll('input[name="laajuus"]').forEach(r => { r.checked = r.value === (psValinta.erikseen ? 'erikseen' : 'yhteen'); });
   $('ps-kielet').hidden = !ps.kaannos;
   $('ps-molemmat').textContent = ps.kieli + ' ja englanti';
   $('ps-alku').textContent = ps.kieli;
   document.querySelectorAll('input[name="kielet"]').forEach(r => { r.checked = r.value === psValinta.kielet; });
+  psRyhmat(ps);
   $('ps-kirjat-osa').hidden = ps.kirjat.length < 2;
   const k = $('ps-kirjat');
   if (k.dataset.kirjat !== ps.kirjat.join()) {
@@ -163,7 +241,9 @@ function psPiirra() {
     k.textContent = '';
     ps.kirjat.forEach(n => {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = n; b.dataset.n = n; b.setAttribute('aria-label', 'Kirja ' + n);
+      const kuvaus = ps.kuvaukset && ps.kuvaukset[n];
+      b.type = 'button'; b.textContent = (ps.nimet && ps.nimet[n]) || n; b.dataset.n = n; b.setAttribute('aria-label', kuvaus || 'Kirja ' + n);
+      if (kuvaus) b.title = kuvaus;
       k.appendChild(b);
     });
     const kaikki = document.createElement('button');
@@ -183,6 +263,26 @@ function psPiirra() {
     ? 'Iso paketti. Jos lukeminen tökkii, kokeile pienempää: ' + keinot.join(' tai ') + '.' : '';
 }
 
+// Ryhmien salmiakkivalinnat (Raamattu) pohjasta #ps-ryhma; tämä luku ja tämä kirja koko leveydeltä.
+function psRyhmat(ps) {
+  const ryhmat = ps.ryhmat || [], lista = $('ps-ryhmat');
+  $('ps-ryhmat-osa').hidden = !ryhmat.length;
+  if (lista.dataset.ryhmat !== ryhmat.map(r => r.avain).join()) {
+    lista.dataset.ryhmat = ryhmat.map(r => r.avain).join();
+    lista.textContent = '';
+    ryhmat.forEach(r => {
+      const l = $('ps-ryhma').content.firstElementChild.cloneNode(true);
+      if (r.avain === 'luku' || r.avain === 'kirja') l.className = 'oma';
+      l.querySelector('input').value = r.avain;
+      l.lastElementChild.textContent = r.nimi;
+      lista.appendChild(l);
+    });
+  }
+  const sama = r => r.kirjat.length && r.kirjat.length === psValinta.kirjat.length && r.kirjat.every(n => psValinta.kirjat.includes(n));
+  const valittu = psValinta.luku ? 'luku' : (ryhmat.find(sama) || {}).avain;
+  lista.querySelectorAll('input').forEach(i => { i.checked = i.value === valittu; });
+}
+
 function psMuuta() {
   clearTimeout(psAjastin);
   psAjastin = null;
@@ -196,7 +296,8 @@ async function psLeikkaa() {
   if (psTyhja()) { psKesken = false; return nayta(); }
   if (psAjo) { psJono = true; return; }
   psAjo = true;
-  const r = await aja(psValinta ? { kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 } : null);
+  const r = await aja(psValinta ? { kielet: psValinta.kielet, kirjat: psValinta.kirjat.slice(), erikseen: psValinta.erikseen && psValinta.kirjat.length > 1 && !psValinta.luku,
+    luku: !!psValinta.luku } : null);
   psAjo = false;
   if (psJono) { psJono = false; return psLeikkaa(); }
   if (psAjastin) return;
@@ -226,8 +327,9 @@ async function laheta(avaa, posti, lataa) {
 }
 
 async function aloita() {
-  const { posti, lisat, psKielet, lajit } = await api.storage.local.get(['posti', 'lisat', 'psKielet', 'lajit']);
+  const { posti, lisat, psKielet, lajit, tv } = await api.storage.local.get(['posti', 'lisat', 'psKielet', 'lajit', 'tv']);
   if (lajit && typeof lajit === 'object') ljPois = lajit;
+  if (tv && typeof tv === 'object') tvMuisti = tv;
   asetaLisat(lisat === true);
   $('plussa').addEventListener('click', () => {
     const auki = !lisatAuki();
@@ -280,9 +382,23 @@ async function aloita() {
     psMuuta();
   }));
   $('lj-lista').addEventListener('change', e => { if (e.target.matches('input[type="checkbox"]')) ljMuuta(e.target); });
+  $('tv-tekstit').addEventListener('change', e => { if (e.target.checked) tvMuuta({ teksti: e.target.value }); });
+  $('tv-rinnalla').addEventListener('change', e => { if (e.target.checked) tvMuuta({ rinnalla: e.target.value }); });
+  $('tv-variantit').addEventListener('change', e => tvMuuta({ variantit: e.target.checked }));
+  $('ps-ryhmat').addEventListener('change', e => {
+    const i = e.target;
+    if (!i.matches('input[name="ryhma"]') || !i.checked || !psValinta || !leike || !leike.ps) return;
+    const r = (leike.ps.ryhmat || []).find(x => x.avain === i.value);
+    if (!r) return;
+    psValinta.luku = r.avain === 'luku';
+    psValinta.kirjat = r.kirjat.slice();
+    psMuuta();
+  });
   $('ps-kirjat').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || !psValinta || !leike || !leike.ps) return;
+    // Tämä luku -valinnasta kirjanappi aloittaa tyhjästä: napautettu kirja (tai kaikki).
+    if (psValinta.luku) { psValinta.luku = false; psValinta.kirjat = []; }
     const kaikki = leike.ps.kirjat;
     if (!b.dataset.n) psValinta.kirjat = psValinta.kirjat.length === kaikki.length ? [] : kaikki.slice();
     else if (psValinta.kirjat.includes(b.dataset.n)) psValinta.kirjat = psValinta.kirjat.filter(n => n !== b.dataset.n);

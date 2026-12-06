@@ -50,12 +50,12 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   await rivi('laji'); await rivi('kieli'); await rivi('aihe');
 
   await nappi('aihe', 'filosofia');
-  const filo = await nak(); t('filosofia mukaan', filo === 34, String(filo));
+  const filo = await nak(); t('filosofia mukaan', filo === 35, String(filo));
   await nappi('laji', 'alkuteksti'); await nappi('laji', 'kirjeet');
-  t('filosofia × alkuteksti/kirjeet = 16', await nak() === 16, String(await nak()));
+  t('filosofia × alkuteksti/kirjeet = 17', await nak() === 17, String(await nak()));
   await rivi('aihe'); await rivi('laji');
   t('supistetulla rivillä vain valitut korit', await nakyvatKorit('aihe') === 1 && await nakyvatKorit('laji') === 2 &&
-    await page.isVisible('button.kori[data-f="aihe"][data-v="filosofia"]') && await nak() === 16);
+    await page.isVisible('button.kori[data-f="aihe"][data-v="filosofia"]') && await nak() === 17);
   await page.click('button.kori[data-f="aihe"][data-v="filosofia"]');
   t('valitun korin napautus supistetulla rivillä vaihtaa tilan', await page.getAttribute('button.kori[data-f="aihe"][data-v="filosofia"]', 'data-tila') === 'pois' &&
     await nakyvatKorit('aihe') === 1);
@@ -183,8 +183,8 @@ let viat = 0; const t = (n, ok, x) => { if (!ok) viat++; console.log((ok ? 'OK  
   t('tilarivi: osumat ja sivustot', new RegExp('^' + kantKaikki + ' osumaa \\d+ sivustolla').test(await page.textContent('#o-tila')), await page.textContent('#o-tila'));
   await nappi('kieli', 'suomi'); await odota();
   const kantFi = await ryhmat(), kantFiN = kantFi.reduce((n, r) => n + r.n, 0);
-  // Finlex mukana: suomenkieliset asiasanat alkavat kant- (kantaja, kantelu).
-  t('kant + suomi: vain suomenkielisiä sivustoja', kantFiN > 0 && kantFiN < kantKaikki && kantFi.every(x => /Ensyklopedia Logos|Snellman|SLS|Project Gutenberg|Finlex/.test(x.s)), kantFi.map(x => x.s + ' ' + x.n).join(' | '));
+  // Finlex mukana: suomenkieliset asiasanat alkavat kant- (kantaja, kantelu). Wikisourcen suomenkieliset runot (kantele, kantamaan).
+  t('kant + suomi: vain suomenkielisiä sivustoja', kantFiN > 0 && kantFiN < kantKaikki && kantFi.every(x => /Ensyklopedia Logos|Snellman|SLS|Project Gutenberg|Finlex|Wikisource/.test(x.s)), kantFi.map(x => x.s + ' ' + x.n).join(' | '));
   t('korin luku seuraa otsikko-osumia', Number(await page.textContent('button.kori[data-f="kieli"][data-v="suomi"] .n')) === kantFiN);
   await page.click('#s-tyhjenna');
   await page.fill('#s-haku', 'kant'); await page.click('button.salmiakki'); await odota();

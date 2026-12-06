@@ -37,8 +37,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - `luin/sanaselitys.js` (`LuinSana`): sanaselityksen moottori (ketju, määritelmät, perusmuoto, alkuperä, istunto), yhteinen
   luin.html:lle ja sanaselityssivulle; luin.html:ssä vain tekstin ympäristö (`skYmparisto()`, `skKieli()`). `?v=` kuten md.js:n
   (sivut luin.html ja `luin/sanaselitys.html`). Muutos koskee molempia: aja `sanaselitys-testi.js`, joka testaa myös sivun.
+- **Lukemiston merkki** (käyttäjän valinta): kolme selkänauhoin piirrettyä kirjaa hyllyllä, keskimmäinen nostettu ruosteella (`svg.lukemisto`), pinon
+  *LUKIMESSA LUETTAVAA* -linkin perässä (alleviivaus vain sanojen alla kuten sanaselityksessä) ja sivustot.html:n otsikossa;
+  sama SVG kahdesti, pidä yhtenevinä. Luonnokset tusina-radassa `myssy/luin-lukemiston-merkki-3.html` (C1).
 - `luin/sanaselitys.html` (opas 4.3): sanaselitys omana sivunaan (alaotsikko kursiivilla *lukimen ulkopuolisena*), käyttäjän oikotie; pinon linkeissä heti
-  *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (pysty, ruoste), perässä sanaselityksen merkki (värit kuten IK_SANASTO, ei alleviivausta); rivi on yksi linkki, alleviivaus sanan alta lambdaan asti, ei merkin alle (käyttäjän päätös). Ei logoa eikä pinomerkkiä. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
+  *LUKIMESSA LUETTAVAA* -linkin alla samassa kappaleessa ennen Latomoa, tekstinä *Sanaselitys* (pysty, ruoste), perässä sanaselityksen merkki (linssi ruosteella kuten IK_SANASTO, lambda harmaalla; ei alleviivausta); rivi on yksi linkki, alleviivaus vain sanan alla, ei sen jälkeisen välin eikä merkin (käyttäjän päätös). Logo ja pinomerkki kuten muilla alasivuilla (käyttäjän päätös; alasivujen pinomerkin vasemmalla *Takaisin pinoon* samassa linkissä, `.km-teksti`, jottei merkki näytä avoimen sivun nimeltä); pinomerkki on `body`n lapsi, koska kapeassa 34rem-palstassa muiden sivujen kaava siirtäisi sen pinon kohdalta. Kieli on tuntematon (`skKetju('')`, ei kielihuomautusta), paitsi kreikan kirjaimilla tai kun
   alussa on kielikoodi ja kaksoispiste (`fi:`, `en:`, käyttäjän päätös): silloin haku on kuin sen kielen leipätekstissä.
   Osoitteen #-osa on haku (`#fi:käsitteen`; selaimen hakusanaksi `#%s`). Raksin paikka on mitattu erikseen (ei ikkunan yläreunusta).
   **Kielivalikko** (käyttäjän päätös: oletus *kaikki kielet*, ei muistia) rajaa ketjun ja selityksen kieleen (`LuinSana.rajaa()`,
@@ -65,6 +68,13 @@ lisäosan tietosuojasivu jää muodolliseksi.
   raskas (noin 350 kt), siksi se on oletuksena pois. Köln torjuu otsattoman Chromiumin tunnisteen (403/429): testaa tallenteilla, älä kierrä.
 - `luin/latomo.html` (*Latomo*): tarkistaa md:n, täydentää etukentän, siirtää tekstin Luiniin tekstikannan siirrolla (`asetaSiirto()`)
   tai antaa .md:n ladattavaksi. Ohje kirjoittajalle: `luin/latomo-ohje.html`.
+  **Latomomerkki** (käyttäjän valinta, luonnos *Kehys*: lukittu forme) on Latomon otsikon perässä ja pinon *Uusi teksti LATOMOSSA*
+  -rivillä (rivi yhtenä linkkinä kuten Sanaselitys); sama polku molemmissa, muuta yhdessä. Kehys harmaalla, keskusta ruosteella.
+  Pinon alla olevien linkkien merkit ovat harmaalla kuten otsikon pinomerkki, eivät musteella (käyttäjän päätös); ruosteiset korostukset pysyvät.
+- `luin/docx/docx.js` (`LuinDocx.muunna(puskuri)`, opas 7.9): Word (.docx, .dotx) Markdowniksi Latomon tekstikenttään (`lueWord()`).
+  Ladataan vasta Word-tiedostosta, `?v=` on SHA-1:n alku (md-testi tarkistaa). mammoth.js versio nimessä (`LISENSSIT.md`), Turndown
+  lisäosan kirjastoista leikkurin asetuksin. Ei .doc-muotoa. Käyttäjän oikeita Word-tiedostoja (kurssimateriaali, yliopiston
+  mallipohja) ei viedä julkiseen repoon: testiaineisto on synteettinen (`luin/kehitys/docx-aineisto.py`), oikeat annetaan testille polkuina.
 - `luin/mika-on-markdown.md`: *Mikä on Markdown* -teksti, avautuu lukimeen uuteen välilehteen
   Latomon johdannon alta (`luin.html#u=luin/mika-on-markdown.md`; ei ponnahdusta, Latomoa ei sotketa). Sisältö ja sävy ovat
   käyttäjän (myös iA Writerin, MarkTextin, Typoran ja Obsidianin esittely; poikkeus Latomon ohjeen iA Writer -linjaan).
@@ -142,7 +152,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `__lukimeenPs` (ikkuna asettaa sen `executeScript`-funktiolla ennen tiedostoja), ja XML pysyy sivun muistissa (`__lukimeenPsXml`).
   Ilman valintoja leike on tavulleen sama kuin ilman valintaikkunaa; testi `perseus-valinnat-testi.js` (vertaa pesukoneen leikkeisiin).
   *Kukin omaksi tekstikseen* (opas 7.5): leikkeen `sarja` → `odottaa.sarja` → Latomon piilokenttä `#sarja` (JSON,
-  lisäosarajapinta) → siirron `sarja` → lukimen `tuo()`. Muuta ketju yhdessä.
+  lisäosarajapinta) → siirron `sarja` → lukimen `tuo()`. Muuta ketju yhdessä. Sovitteen `sarja`-taulukko ei ole etukentän
+  `sarja:` (julkaisusarjan nimi, merkkijono).
+  Samat valitsimet palvelevat Runebergin Raamattua: `ps.nimet` (kirjanappien lyhenteet, `ps.kuvaukset` koko nimet) ja `ps.ryhmat`
+  (salmiakkivalinnat, jotka valitsevat kirjat; luvun sivulla *tämä luku* = `psValinta.luku` ilman kirjoja ja *tämä kirja*).
   Kuvateksti on sovitteissa kokonaan kursiivinen kappale, joka alkaa tunnisteella (`*Table 1. …*`; opas 3.2): md.js tunnistaa sen
   siitä (`kuvateksti()`, `p.kuvateksti`), joten älä vaihda muotoa; puuttuvan taulukon huomautus tulee perään hakasulkeissa.
   **Sisältökuva** (`muunna()`): `figure`-elementin kuva tai sovitteen merkitsemä `img[data-luin-kuva]` (arvona saa olla kuvan
@@ -207,6 +220,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Cambridge Core (`cambridge()`): `pmcNumeroviitteet()` vain, kun kirjallisuus on numeroitu (tekijä–vuosi-linkin teksti on pelkkä vuosi,
   joka näyttäisi sille numerolta); testi `--sarja cambridge`.
   OJS:n artikkelin ja gallerian tunnus voi olla polkunimi (`[^/]+`: Journal für Psychologie, Athenea Digital, Quaderns de Psicologia); testi `--sarja ojs4`.
+  Cappelen Damm Forskningin (NOASP) gallerian sivu täyttää `#htmlContainer`in skriptillä; `ojs()` hakee raa'an HTML:n itse
+  (`download/…?inline=1`), jotta leike on sama skriptin kanssa ja ilman, ja `noasp()` muuttaa sen yleiseen muotoon; testi `--sarja noasp`.
+  Kielikello ja Kielitoimiston ohjepankki (`kotus()`): Kielikellon painetun lehden artikkelin vuosi tulee numerosta (1/1995), ei
+  `article:published_time`sta (verkkoon siirron aika); testi `--sarja kotus`.
   Classics in the History of Psychology (`chp()`, opas 7.5) kokoaa kirjan hakemistosivun (`index.htm`) linkeistä myös luvun sivulta
   (enintään `KK_RAJA`). Sivut ovat windows-1252:ta vain sivun metassa, joten pesukone antaa tavut sellaisinaan kuten avesta.orgin.
   Sitovien välilyöntien lausekkeessa ei saa olla `(?:\u00a0|\s)`-vaihtoehtoa kvanttorin sisällä (`\s` sisältää sen; jumittaa välilehden). Testi `--sarja chp`.
@@ -218,6 +235,15 @@ lisäosan tietosuojasivu jää muodolliseksi.
   sitovin välilyönnein sisennetystä rivistä (lähdekoodin tavalliset välilyönnit eivät näy selaimessa, joten ne eivät sisennä),
   porro-ketjua seurataan vain saman tiedostoetuliitteen sivuille ja hakemiston linkkiteksti on luvun otsikko; testi `--sarja ba`.
   Access to Insight (`accesstoinsight()`) lukee tiedot sivun ATIDoc-kommentista; testi `--sarja ati`.
+  Georg Simmel Online (`simmel()`), Directorio Franciscano (`directorioFranciscano()`) ja The Roman Law Library (`rll()`) kertovat
+  merkistön vain sivun metassa tai eivät lainkaan, joten pesukone antaa niiden tavut sellaisinaan kuten avesta.orgin. Simmelin sivumerkit
+  `(-> 33)` ovat vakiosivuja (`vakiosivut:`), ja ekskurssin paikalle jää Luinin huomautus, koska lisäosa ei hae muita sivuja. Directorio
+  kokoaa kirjan hakemistosta (enintään `KK_RAJA`; yksikin epäonnistunut haku: vain avattu sivu). RLL on kehyssivusto: teksti on kehyksessä,
+  jossa on eniten viiteankkureita, ja Digestassa ja Codexissa `ladonta: asiakirja`, koska tittelinumerot (18.1.0.) eivät jatka
+  numerointia. Supreme Court of Canadan (`scc()`) päätös on saman sivuston kehyksessä (`?iframe=true`); sivuston DataDome torjuu tiheät
+  haut, joten pesukone hakee sitä curlin omalla tunnisteella kahden sekunnin välein: älä kierrä tarkistusta. Noba Project (`noba()`) ja
+  In-Mind (`inMind()`) jakavat tekijän esittelyn `esittelyKappale()`n; Jewish Encyclopedian (`jewishEncyclopedia()`) vuodet ovat
+  niteittäin `JE_VUODET`issa. Testit `--sarja simmel`, `noba`, `inmind`, `je`, `dirfran`, `scc`, `rll`.
   Pensées de Blaise Pascal (`penseesPascal()`, penseesdepascal.fr, opas 7.5): Wordin HTML:ää; yksisarakkeinen taulukko on tekstilaatikko,
   ja sen rivi taustalla `#8294AC` on Pascalin pystyviivalla yliviivaama kohta (`~~…~~` ja Luinin huomautus avertissementin paikalle).
   Fragmentin alun tietorivit ovat yksi rivikappale (erillisinä md.js jakaa ne otsikkolohkoon ja leipätekstiin). Nipun sivulta
@@ -244,6 +270,46 @@ lisäosan tietosuojasivu jää muodolliseksi.
   rajoja mittaamatta), ja alkuun Luinin huomautus *[Teksti on lähteessä koneluettu …]* (md.js:n `RE_HUOM` tuntee alkusanan *Teksti*).
   Vanhan e-tekstin `<pre>` (Raamattu) ei saa jäädä koodilohkoksi (tasalevyinen kirjasin): `rbPre()` tekee numeroiduista kohdista
   numeroidun luettelon ja muusta `rbLohkot()`in kappaleet.
+  Raamattu (`rbRaamattu()`): etusivu ja Uuden testamentin 1938 e-tekstin luvut kootaan omana tapauksenaan, koska sisällyksen
+  faksimiliniteet (vt1933/, ut1938/) estävät yleisen kokoajan. Kirjat `RB_UT` (vuoden 1938 nimet ja järjestys; näkyvät lyhenteet kirkkoraamatun, *Luuk.*, *1. Kor.*, käyttäjän päätös:
+  Runebergin omat *Lk*, *1Kr* ovat vain #-avaimia) ja ryhmät
+  `RB_UT_RYHMAT`; Heprealaiskirje kuuluu muihin kirjeisiin, ei Paavalin (käyttäjän päätös), ja *Paavalin aidot kirjeet*
+  (`#aidot-kirjeet`) ovat tutkijoiden yksimielisesti Paavalin itsensä kirjoittamina pitämät seitsemän (käyttäjän päätös). Rajaus ikkunan valinnoista
+  (`__lukimeenPs`: kirjat, luku, erikseen) tai osoitteen #-osasta (`#lk`, `#evankeliumit`, `#rm,1kr`); ilman niitä etusivu antaa koko
+  UT:n ja luvun sivu luvun. Lähde-kenttä toistaa rajauksen. Jakeet ovat kappaleita numero yläindeksinä ja etukentässä `kohdat: yläindeksit`
+  (`rbJakeet()`), kuten uskonkirjat.netin Raamattu 1933/38 (sama teksti; `ukRunko()`): muuta yhdessä. Runebergin Raamattu ei ole
+  hakemistossa (käyttäjän päätös: sama teksti on uskonkirjat.netissä kirjoittain ja ryhmittäin; tusina-radan runeberg-keräin ohittaa
+  `raamattu/`). Testit: `raamattu-valinnat-testi.js` ja pesukoneen `--sarja raamattu` (`--sarja pr` ennallaan).
+  **Uskonkirjat.netin kirjat ja ryhmät** (`uskonkirjat()`, `ukKoonti()`): samat valitsimet ja #-avaimet kuin Runebergin Raamatussa
+  (`RB_UT`, `RB_UT_RYHMAT`, `rbUtRisu()`), joten luvun sivulta kootaan kirja, ryhmä tai koko UT luku kerrallaan (`UT_LUKUJA`, kuusi
+  kerrallaan `utLuku()`lla) ja rinnakkaisteksti kunkin luvun mukaan. Ilman valintaa ja #-osaa leike on luku kuten ennen. Hakemiston
+  merkinnät (tusina-radan keräin `uskonkirjat`: 27 kirjaa ja ryhmät, osoite ensimmäinen luku ja #-avain) käyttävät samoja avaimia:
+  muuta yhdessä.
+  **Tekstin valinta** (ikkunan *Teksti* ja *Rinnalla*; `utLuku()`, jota `laparola()` ja `uskonkirjat()` kutsuvat): molemmilla
+  sivustoilla samat neljä tekstiä (`UT_TEKSTIT`), kukin parhaasta lähteestään (käyttäjän päätös): SBL kappaleineen ja
+  tekstivariantteineen sekä aksentoitu bysanttilainen teksti laparolasta, Textus Receptus ja Raamattu 1933/38 uskonkirjat.netistä.
+  Westcott–Hort ja Tischendorf eivät ole tarjolla (käyttäjän päätös); variantit vain SBL:n kanssa. Valinnat kulkevat sovitteen
+  tunnuksen alla muuttujassa `__lukimeenTv` (`{ teksti, rinnalla, variantit }`, ikkuna muistaa sivustoittain: `tv`), ja sovite
+  palauttaa `tv`-tuloksen (tekstit, tehty valinta, `haettavat`). Sisältöskripti ei saa toisen sivuston sivua (ei CORS-otsaketta):
+  sovite palauttaa osoitteen `tv.haettavat`issa, ikkuna (`ponnahdus.js`, `VIERAAT`) hakee sen evästeettä ja ajaa leikkurin
+  uudelleen sivut muuttujassa `__lukimeenHaetut` (osoite → HTML, tyhjä: ei saatu; silloin varateksti ja syy metarivillä).
+  Pesukone tekee saman toisen kierroksen. Sivustot ovat manifestin `host_permissions`issa eivätkä valinnaisia, koska valinnaisen
+  oikeuden pyyntöä ikkunasta ei ole todennettu Firefoxissa. Lähde on päätekstin sivuston osoite, toisen sivuston osoite on
+  etukentässä `rinnakkaisteksti` (md.js näyttää sen Lähde-osiossa); oikeudet vain uskonkirjat.netin teksteistä. Ilman valintoja
+  leike on sivun mukainen, paitsi uskonkirjat.netin SBL- (MorphGNT) ja bysanttilaisella sivulla, joiden teksti haetaan laparolasta.
+  Toinen teksti lomitetaan jakeittain `lomitaJaksot()`illa (sama kuin Perseuksen käännös; `sup[data-ps]`). Kreikkalaisen tekstin
+  otsikko on kreikaksi (käyttäjän pyyntö; `UT_KIRJAT`: inscriptio versaalein ja luku keraialla kuten Perseuksen kirjoissa,
+  *ΚΑΤΑ ΛΟΥΚΑΝ ΙΑʹ*, *ΙΩΑΝΝΟΥ Α, Εʹ*), Raamatun 1933/38 vuoden 1938 kirjan nimellä kuten Runebergin Raamatussa (`utSuomi()`,
+  *Evankeliumi Luukkaan mukaan, luku 11*; käyttäjän päätös); sama kirjaluettelo suomenkielisin nimin (nykyiset ja vuoden 1938) on tusina-radan
+  hakemiston laparola-keräimessä: muuta yhdessä. Hakemiston kreikkalaiset ja suomenkieliset kirjat löytyvät samoilla hauilla (käyttäjän
+  päätös: *luuk*, *joh*, *evank*, *uusi test*, *raamat*): kummankin keräimen asiasanat *Raamattu*, *Uusi testamentti* ja Luukkaalle ja
+  Apostolien teoille *Luukkaan kaksoisteos*. Jae, jota vain rinnakkaistekstissä on (Mt 17:21 Textus
+  Receptuksessa), on oma tyhjä kappaleensa numeroineen ja lainauksena (`lomitaJaksot()`:n kolmas parametri; Perseus ilman sitä),
+  ei edellisen jakeen jatko. Molemmat sivustot tallentavat näyttövalinnat evästeeseen, joten leikkurin ja ikkunan haut ovat
+  evästeettömiä (`muistiTeksti(u, ms, true)`, `credentials: 'omit'`): muuten leike muuttaisi käyttäjän asetukset sivustolla.
+  Laparolan robots.txt kieltää automaattiset `index.php?`-haut: testit ajetaan välimuistista, ei hakemalla laparolasta. Raamattu
+  1992 ei ole tarjolla (sivuston copyright-tiedote kieltää kopioinnin). Testit `tekstivalinta-testi.js` ja pesukoneen
+  `--sarja laparola` ja `--sarja uskonkirjat`.
   Litteraturbanken (`litteraturbanken()`) on Angular-sovellus: leike lukee sivuston rajapintaa (`/api/get_work_info`,
   `/txt/<id>/res_<n>.html` ja `ocr_<n>.html`), ei sivua, joten pesukone ajaa sen ilman sivun skriptejä. Enintään `LB_RAJA` (600)
   sivua, muuten avoimen sivun osa; faksimilin koneluku käyttää `rbLohkot()`ia sanojen paikoista mitatuin reunoin. Pesukone hakee
@@ -258,6 +324,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
   lainauksia (`lainausAlue`, käyttäjän päätös: proosa on esipuheen leipätekstiä, säkeet sen esimerkkejä), ja Alkulauseen `fw type=sub` on lainatun
   laulun otsikko, ei juokseva otsikko. md.js pudottaa otsikon lopun
   `[^x]`:n välilyönnin jälkeen, joten otsikon merkki liitetään ilman välilyöntiä. Testi `--sarja kal`.
+  **Laajuus ikkunassa** (käyttäjän päätös): runon sivulla *tämä runo*, kaikkialla *koko Kalevala* ja juonikaaret `AK_KAARET`
+  (Lemminkäinen 11–15 ja 26–30, Kullervo 31–36; rajat Avoimen Kalevalan kommentaareista). Vain selvärajaiset monen runon kaaret:
+  limittyviä (Sammon taonta ja ryöstö, kosinnat) ja yhden runon kaaria (Marjatta) ei tarjota. Valinnat kulkevat `__lukimeenPs`issä
+  kuten Raamatussa (`ps.kirjat` tyhjä: ei kirjanappeja); kaaren voi antaa myös runoluettelon osoitteen #-osana
+  (`runot.html#kullervo`), ja lähde on runoluettelo #-osineen. Ilman valintoja leike on tavulleen ennallaan; testi `kalevala-laajuus-testi.js`.
   Runojen kommentaarit (`div type=commentary`: folkloristiikka, kulttuurihistoria, kirjallisuus; satojen sanojen esseitä) ovat
   tekstin lopun *Kommentaarit*-luvussa otsikkoinaan, eivät reunushuomioita (`kommentaari()`, `akKommentaarit()`); säkeen alaviite on
   laji ja md.js:n ristiviittaus `[otsikko][]`, joka osuu ensimmäiseen samannimiseen otsikkoon: pidä otsikot yksilöllisinä (tarkenteet).
@@ -403,7 +474,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
   (Projekt Runeberg ja Litteraturbanken) ja `otsikot-oikeus.txt` (Finlexin ennakkopäätökset) ovat tusina-radan
   `hakemisto/julkaise.js`:n tuotteita, eivät käsin muokattavia: aja se uudelleen, kun hakemisto pestään tai listan nimiä muutetaan
   (otsake on sivuston nimi täsmälleen kuten listassa). Ei Faded Pagea eikä PROPYLÄENiä. Sivu lataa ytimen vasta ensimmäisellä
-  otsikkohaulla ja Gutenbergin, pohjoismaiset ja oikeuskäytännön sen jälkeen yksi kerrallaan (`LISAT`; haku toimii jo niitä odottaessa); `robots.txt` kieltää kansion. Osumia voi olla
+  otsikkohaulla ja Gutenbergin, pohjoismaiset ja oikeuskäytännön sen jälkeen yksi kerrallaan (`LISAT`; haku toimii jo niitä odottaessa); `robots.txt` kieltää kansion.
+  Merkinnän osoitteessa voi olla #-osa, jonka sovite lukee (Raamattu.uskonkirjat.netin kirjat ja ryhmät); nouto välittää sen leikkurille. Osumia voi olla
   kymmeniätuhansia: korien luvut lasketaan yhdellä läpikäynnillä (`laskeOtsikot()`) ja järjestys lokeroimalla, ei korikohtaisesti.
   Korit rajaavat osumia (merkinnän omat aihekorit ja kieli, muuten sivuston), ja korin luku on otsikkohaun aikana otsikko-osumien määrä.
   Osumat ovat sivustoittain (käyttäjän päätös): yksi rivi sivustoa kohden (nimi ja osumien määrä), napautus avaa ja sulkee. Haku-rivi
@@ -432,6 +504,19 @@ lisäosan tietosuojasivu jää muodolliseksi.
   harvennetut versaalit ilman alleviivausta, ei nappia; hajurako on välilyönnin `word-spacing` (`.lk-vali`), ei marginaali, jotta
   rivittynyt linkki ei sisenny. Latomon *Verkkosivulta*-kenttä (`hae()`, käyttäjän pyyntö) käyttää samaa noutoa (`leikkaaSivu()`), mutta
   leike jää tekstikenttään eikä mene suoraan lukimeen; virheestä syy, linkki sivulle ja kehotus poimia lisäosalla. Testi `nouto-testi.js`.
+  **Valintalaatikko** (käyttäjän päätös: aukeaa noudossa ja Verkkosivulta-kentässä kuten lisäosan ikkunassa; `luin/valinnat.js`,
+  `LuinValinnat`, `?v=` kuten nouto.js:n): kun leike palauttaa `ps`-, `tv`- tai `lajit`-tuloksen, Latomo piirtää samat valitsimet kuin
+  `ponnahdus.js` (logiikka on sen kopio: muuta yhdessä; muisti localStoragen `luin-valinnat`issa). Valinnat kulkevat nouto.js:lle
+  (`leikkaa(u, { valinnat })`), joka asettaa leikkurin muuttujat kuten ikkuna ja pitää sivun ja leikkurin muistin (`SIVUT`,
+  `__lukimeenMuisti`), joten muutos ei hae samaa uudelleen. Toisen sivuston sivut (`tv.haettavat`) haetaan välityspalvelimen kautta yksi
+  kerrallaan (`HAETUT`). Lukimen kehyksessä Latomo kertoo `{ valinnat: true }` ja korkeutensa (`{ korkeus }`), luin näyttää kehyksen
+  laatikkona (`.nouto-tausta`, `iframe.nouto-kehys`; kehystä ei siirretä toiseen elementtiin, koska se latautuisi uudelleen), *Lukimeen*
+  vie, *älä!*, Esc ja ulkopuolinen napautus (niellään) peruvat (`{ peru: true }`); aikaraja ei koske valitsemista. Valinnaton leike
+  menee suoraan kuten ennen. Testi `nouto-valinnat-testi.js`.
+  Gutenbergin kirja haetaan PGLAF:n peilistä (`gutenberg.pglaf.org/cache/epub/<n>/`, nouto.js `peili()`; julkaise.js:n `PEILIT` vie sen
+  palvelinlistaan), koska Gutenbergin ohje ohjaa automaattisen haun peileille; leikkurin lähteeksi jää kirjan sivu. Robottitarkistus
+  (Anubis, Cloudflare, AWS WAF) tunnistetaan otsakkeista (worker, `challenge` 502) tai sivun omista merkeistä (nouto.js `TARKISTUKSET`;
+  ei Cloudflaren `/cdn-cgi/challenge-platform/`ia, joka on tavallisillakin sivuilla), ja syy kerrotaan. Sitä ei kierretä.
 - **Laji *kaunokirjallinen*** on pääkorina vain sivustoilla, joiden tekstit ovat enimmäkseen kaunokirjallisuutta (Standard Ebooks,
   Folger, Faded Page, Folktexts, Gutenberg-DE, TextGrid, Litteraturbanken, Avoin Kalevala, SKVR, Henrik Ibsens skrifter, Kalliope, Журнальный зал); kaikkiruokaisilla ja sekakirjastoilla
   (Gutenberg, Wikisource, Projekt Runeberg, Perseus …) se on toisena, jotta pois-valinta ei karsi niitä.
@@ -471,7 +556,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   otsikon, sivun nimen ja nappinimen alussa (*Luin.*, *Pinoon*, *Latomon ohje*), napin tai kentän nimen lainauksessa
   (`span.ui`: *Postihuilu*, *Arvo*, *Merkinnät*) ja englanninkielisessä tekstissä. Ei koske koodin kommentteja eikä kehittäjän opasta.
 - **Perusmuoto on aina *luin*; sanaa *lukin* ei ole** (käyttäjän päätös): se ei ole taivutusten muunnelma vaan yksiselitteisesti
-  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä lukin näyttää*). *Luin–lukimen* on
+  väärin, myös koodin kommenteissa, testeissä ja keskustelussa (*mitä luin näyttää*, ei *mitä luin näyttää*). *Luin–lukimen* on
   säännönmukainen kuten *soitin–soittimen*: perusmuoto heikossa asteessa. Koukku `.claude/hooks/ei-vaaraa-perusmuotoa.py` hylkää
   sanan Bash-, Edit- ja Write-kutsuista (tämä tiedosto on poikkeus); älä ohita sitä.
 - **Luin ei taivu käyttäjälle näkyvässä tekstissä** (opas 1.3): taivutetut muodot ovat (*lukimen pino*,
@@ -494,7 +579,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Latomoa (käyttäjän rajaus; poikkeus nimikkeen valikon *Latomo*-kohta, alla); linkki kellarin veivihyllystöön on himmeänä ja vain, kun siellä on jotain.
 - **Pinon alla** (`.pino-ala`): 1. *Soita postihuilua* laatikkonappina palstan laidassa, vain kun laatikkolause on annettu
   (hakee laatikon heti ja lähettää odottavat merkinnät), ja oikeassa laidassa kellarilinkki päällekkäisinä riveinä KELLARIN / VEIVIHYLLYSTÖ (`.kk-yla`, käyttäjän päätös; kellarin oma otsikko yhdellä rivillä), alarivin vasemmalla kampi yhden tekstirivin kokoisena kuten ö-mapin paluulinkissä (säde .894 em, rako .4 em; käyttäjän päätös: tekstin ja merkin koko kuin *pino*-linkissä, ei kahden rivin korkuista pyörylää; jatkeviiva linkin täytteenä, ei `::before`, koska murtopikselinen korkeus teki portaan): napin rivillä alareunat tasan, ja jos se ei mahdu, napin alla. **Alalaidan näkymälinkit** (kellarilinkki, ö-mappi, *pino*, ö-mapin paluu) ovat ilman paikallissijoja (käyttäjän päätös: *kellarin veivihyllystö*, *ö-mappi*, *pino*) ja .74rem, paitsi pinon kaksirivinen kellarilinkki .64rem (käyttäjän päätökset: kahtena rivinä .74rem on liian iso). Yhtenäinen ja yksinkertainen viivasto (käyttäjän päätös): kaikissa sama pieni väkänen (.3662 × .5859 em, ei omaa täytettyä kärkeä), viiva ja väkäsen viiva .0977 em, rivikorkeus 1.8 ja viiva linkkilaatikon alla, jotta väkänen mahtuu tekstin ja viivan väliin. Koko ei seuraa Soita postihuilua -nappia eikä palstan leveyttä, eikä kellarilinkkiä mitoiteta napin korkuiseksi (käyttäjän päätös); testit `omappi-testi.js` ja `postihuilu-testi.js`. Alleviivaus on taustapalkki ja `svg.veivi` sekä `svg.nuoli` palkin kulmissa 1 px:n laatikkoina, kaari ja kärki sisemmissä svg:issä: muuten ne ja viiva pyöristyvät eri laitepikseleihin (sauma, ontuva kärki); palkki päättyy kärkeen, 2. linkit. Soiton kuittaus ei valittele tyhjästä laatikosta: *Huilua soitettiin.*, ja vain
-  todella kantautunut posti mainitaan (käyttäjän päätös; myös asetusten *Soita huilua!* ja `#l=`). **Postihuilu
+  todella kantautunut posti mainitaan (käyttäjän päätös; myös asetusten *Soita huilua!* ja `#l=`). Käsikirjastoon kantautunut
+  mainitaan erikseen (`kantautui(n, kk)`), myös merkintäpaketin luokittelun sinne viemä; laatikossa ollut mutta kantautumaton teksti
+  syineen vain painalluksesta, ei automaattisesta hausta (`eiKantautunut()`). Tekstiä ei kirjata nähdyksi ennen kuin se on pinossa
+  (kaatunut lisäys jäisi pysyvästi tulematta). Testi `laatikko-kuittaus-testi.js`. **Postihuilu
   on poissa pinosta** (käyttäjän päätös: esitäyttämätön laatikko on epätyydyttävä ja paikka laatikkolauseelle liian näkyvä); lause annetaan
   asetuksissa tai `#l=`:llä. Linkkien mitat em:inä, joten kammet, renkaat ja nuolet seuraavat kokoa. Sanat
   *Luin.* ja *Poimi pinoon* ovat käyttäjän. Valinnan merkki on asetusten kytkimen salmiakki (ei ruutua: "ei Windows 95").
@@ -624,6 +712,15 @@ lisäosan tietosuojasivu jää muodolliseksi.
   rivittyy napin sisällä); *sanasto* ja *kaikki kortit* pieninä linkkeinä sen alla. Kellarissa ei ole hakua (käyttäjän päätös:
   ei istu veivihyllystöön; ei palauteta kysymättä). Asiasanaehdotusten `LK_EHDOTUS` on Luinin korisanasto (käyttäjän päätös:
   sama kuin sovitesivustojen koreissa, ei alakoreja, Wikipedia koriin *yleiset*); uudelle sovitteelle rivi sinne.
+  **Signum** (`e.signum`, etukentän `signum:`, Luokittelessa ja Latomossa; merkintäpostin `lk.sg`, jota vanha paketti ilman avainta ei
+  pyyhi): vapaa järjestysavain, luonnollinen järjestys, kortti on signumin ensimmäinen sana (kokoelma: `HEG-SEM 1`, `HEG-SEM 2`).
+  **Kieli ja pituus** ovat tekstin ominaisuuksia (`e.kieli`, `e.sanat`, `e.kp`), jotka lasketaan tekstistä taustalla vasta näissä
+  järjestyksissä (`kpTaydenna()`); luin.html:n `TX.kirjoita` vanhentaa ne, joten uusi tekstin kirjoitus kulkee sen kautta.
+  **Käänteinen järjestys** (`aset.kellariKaant`): kortit ja tekstit toisin päin, kiinteät ryhmät (`JARJ_KIINTEA`) paikallaan ja
+  kokoava kortti (`JARJ_LOPPUUN`) viimeisenä; uusi *Ilman …* -kortti lisätään sinne. **Aikajana** (`piirraKkJana()`) vain ajoituksen
+  mukaan: vuosisadat aikajärjestyksessä (myös käänteisenä), jakso on välikortin suodatin. **Lähteen avainsanat** (leike.js
+  `lahteenAvainsanat()`, etukentän `lähteen-avainsanat:`, ei `keywords:`, jonka md.js lukee asiasanoiksi) ovat vain ehdotuksia
+  (`e.lahdeSanat`, sanastossa oleva painaa enemmän); niitä ei kirjoiteta asiasanoiksi. Testi `kellari-jarjestys-testi.js`.
 - **Rahoitushuomautus** (käyttäjän päätös, opas 3.2 ja 7.5): sovitteiden sivustoja ei poisteta (Luin on myös
   itsenäisen käytön väline), mutta leike.js:n `RAHOITUS` kirjoittaa etukenttään `rahoitus:` ja md.js tekee tekstin alkuun
   hakasulkeisen yläotsakkeen. 1) Mainokset ilman lahjoitusnappia: sivusto piiloon tuettujen listasta, huomautus mainos-
@@ -696,6 +793,10 @@ lisäosan tietosuojasivu jää muodolliseksi.
   kohdan numero-osa on osio (Valtio: Stephanus-sivu 327, kohta 327a). Ciceron luvut (caput) eivät
   ole tasoa: viitenumeron tasot luetaan teoksen `refsDecl`istä.
   Kohtanumero on `sup.kohta` ja harmaa (`--harmaa`; käyttäjän päätös; okra on merkintöjen, ruoste napautettavan).
+  Numeron perässä oleva välilyönti on näkymässä kapea sitova välilyönti (U+202F, `sup.kohta.sidottu`), koska tasaus venytti
+  tavallisen sanaväliksi ja kappale näytti alkavan sisennettynä. Vaihto tehdään `piirraTeksti2()`ssa vasta `nyt.txt`:n luvun
+  jälkeen: `nyt.txt`:ssä väli pysyy tavallisena, muuten merkintöjen katkelmat eivät enää täsmää ja merkinnät irtoavat.
+  Kohdan numerolla alkava kappale on leipätekstiä eikä otsikkolohkon tietorivi, vaikka se olisi lyhyt ja välimerkitön (jae).
 - **Kielet** (`aset.lomitus`, opas 3.2): lomitetussa käännöksessä molemmat, alkuteksti tai käännös
   pelkällä CSS-luokalla; piilotettu kieli pysyy DOMissa (kohdat, merkinnät ja aikajana eivät muutu). Älä poista piilotettua tekstiä
   DOMista äläkä jäsennä tekstiä tilan mukaan uudelleen. `asettele()`:n `art.className` pyyhkii luokan, siksi `lomitusLuokat()`.
@@ -728,7 +829,16 @@ lisäosan tietosuojasivu jää muodolliseksi.
   Ohjelman kuoressa ei ole kreikkaa (käyttäjän päätös; marginaali on *mikro, meso, makro*), paitsi sanaselityksessä
   (käyttäjän päätös: lingua francat vuodelta 0 ja 2026): merkkien lambda ja linssi-epsilon sekä otsikot ΛΟΓΟΣ ja ΕΤΥΜΟΝ.
   Kreikka tulee erillisistä osajoukoista `literata-kreikka*.woff2` (U+0370–03FF) ja
-  `literata-kreikka-laaja*.woff2` (polytoninen U+1F00–1FFF), koska päätiedostoissa ei ole kreikkaa.
+  `literata-kreikka-laaja*.woff2` (polytoninen U+1F00–1FFF), koska päätiedostoissa ei ole kreikkaa. Samoin latinan laajennus
+  (`literata-latina*`) ja kyrillinen (`literata-kyrilli*`) Literata-perheen unicode-range-sääntöinä. IPA:n merkit, joita Literatassa
+  ei ole, ovat Charis SIL:n osajoukko **omana perheenään `LuinIPA`** heti Literatan jälkeen `--antiikva`ssa, ei Literata-perheen sääntö:
+  selain piirtää rypään (n̩, d̪) yhdellä kirjasimella, ja perheen säännön unicode-rangeen olisi pitänyt ottaa perusmerkit, jolloin
+  tiedosto latautuisi jokaiselle sivulle. OFL:n varattu nimi ei saa jäädä (siksi *Luin IPA*). Säännöt, tiedostot ja nimeäminen:
+  `luin/kehitys/kirjasimet.py`; kun muutat niitä, kopioi säännöt kaikille sivuille, joilla on kreikan säännöt.
+  **Kirjasimet ennen ensimmäistä asettelua** (`avaa()`, `fonttiLataukset()`): avaus lataa tekstin merkkien tarvitsemat kirjasimet
+  (Literata ja kursiivi osajoukkoineen, `LuinIPA` vain merkeille, joita Literatassa ei ole: `LITERATAN_DIAKRIITIT` on woff2-tiedostojen
+  merkistö) enintään `FONTTI_MS` (400 ms), muuten raskas teksti asettui kahdesti. `loadingdone` ei asettele uudelleen asettelua ennen
+  ladatulla kirjasimella (`ladattuEnnen`). Kun lisäät kirjasimen tai osajoukon, päivitä `fonttiLataukset()`.
 - **Suljettu lukuympäristö ilman häiriötekijöitä**: verkkolinkit ovat oletuksena pois (`aset.verkkolinkit`), myös
   kirjallisuusluettelon DOI-linkit. Kuvat näkyvät linkkeinä, koska lukija ei hae mitään kolmannelta osapuolelta.
 - **Sanat ovat käyttäjän**: *kirjaus* (alleviivaukseen liitetty muistiinpano; käyttöliittymässä aina tämä sana),
@@ -885,6 +995,11 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - Merkintöjen tuonti (opas 4.6): ei virallista tiedostomuodon tunnistetta; vientiä muutetaan vain sen verran kuin
   tuonti ehdottomasti vaatii.
 - Valinnan valikon alleviivausikonin 3 px:n ruosteviiva on liioiteltu tarkoituksella.
+- **Valinnan ja alleviivauksen valikon raksi** (käyttäjän päätös): pieni laatikko valikon oikean yläkulman päällä, ei rivin nappi
+  (rivissä se sekoittui poistoikonin raksiin ja vei kapealla ruudulla tilaa). Raksi pysyy, koska reunanapautus ja pitkä alleviivaus
+  vievät ne alueet, joiden napautus vain sulkisi valikon. Napautusalue jatkuu laatikosta ulospäin, ja `sijoitaPop()` pitää laatikon
+  ruudulla (`KULMA_YLI`). Napautusalue ei saa olla kahvan otteen päällä (valikko on kahvojen päällä, ja kosketuksen kohdistus vie
+  otteen reunan kosketuksen raksille, jolloin kahvan veto sulkee valinnan): valinnan alla oleva valikko siirtyy otteen alle tai yläpuolelle.
 - **Maalauskone** (käyttäjän päätös, pilotti, opas 4.3): Luinin oma maalaus (`aset.maalaus`, oletus) ottaa selaimen valinnan
   pois tekstistä tarkoituksella (`html.oma-maalaus`, käyttäjä: "lukurauhan astia, ei joka paikan höylä"); kopiointi
   on valikon napissa. Älä palauta valintaa "korjauksena". Sanaraja on `sanassa()`, jota käyttävät myös
@@ -900,17 +1015,28 @@ lisäosan tietosuojasivu jää muodolliseksi.
   `pointer-events: none` eikä saa `.luin-ui`-luokkaa. Kahvan kohta luetaan otealueen läpi (`#kahvat.lapi`).
 - **Kahvan pääty on ohut pystyviiva** (käyttäjän päätös, opas 4.3): alleviivauksen päässä on suora pystyviiva sanavälin keskellä,
   paksuudeltaan 1 CSS-pikseli kirjasinkoosta riippumatta; se ulottuu selvästi alleviivauksen alle ja reilusti ylös muttei ylemmän rivin puolelle
-  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). Nivelornamentista ei ole päätetty: älä lisää sitä kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
+  (`KAHVA_X`, `KAHVA_VW`, `KAHVA_ALI`, `KAHVA_YLA`). **Päädykkeet** (käyttäjän päätös): yläpäässä pieni T (`KAHVA_T`) ja alapäässä
+  loiva, kulmaton kaari, joka kiinnittyy pystyviivan alapäähän; pystyviivan paksuisia. Kaari on kuin T:n poikkiviiva, jonka jalkana
+  ovat pystyviiva ja alleviivaus: kovera puoli ulospäin, kuvitteellisen ympyrän säde kiinnityskohdassa 135°:n kulmassa alleviivaukseen,
+  sisempi (alas painuva) haara lyhyt ja sanasta poispäin nouseva ulompi haara ympyrän lakeen asti. Ympyrän koko, sisemmän haaran
+  pituus ja kulma `KAHVA_KAARI`ssa. Kaaren päät ovat teräviä: viiste kulkee sisäreunasta ulkoreunaan asti, joten kärki on kaaren
+  ulkoreunalla, ei viivan keskellä eikä sisäreunalla (`KAHVA_VIISTE`). Viiste kaartuu sisäreunasta ilman kulmaa (`KAHVA_HOYLA`;
+  käyttäjän päätös): suoran viisteen alku näkyi kaaren alapinnassa töyssynä. Liitoksissa ei saa näkyä porrasta eikä piikkiä. Älä muuta muotoa kysymättä. Alleviivauksen viereinen välimerkki (pilkku, kaksoispiste, avaava sulku) saa peittää
   pystyviivan (käyttäjän päätös): älä siirrä viivaa sen takia. Ote on
   pystyviivan kohdalla rivin keskikorkeudella kuten maalauksessa, ja sen kursori on ulospäin osoittava nuoli (`w-resize` alussa,
   `e-resize` lopussa; käyttäjän päätös), ei käsi. Kahvat pysyvät näkyvissä myös vedon aikana ja jälkeen; alleviivaus pysyy
   yhtenäisenä (ei katkoviivaa).
   **Alleviivaus on maalattu taustana, ei `text-decorationilla`**: natiivi alleviivaus pyöristyy
   rivi riviltä eri tavoin, joten pääty ei osu viivaan millään kaavalla. Viiva on ankkuroitu merkin laatikon alareunaan, ja
-  pääty on saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`, `kahvaMerkki()`). Pystyviiva on **koko merkin levyisen**
-  liukuväritason viimeinen (alussa ensimmäinen) `--ali-vw`: erillinen reunaan ankkuroitu taso pyöristyy laitepikselin eri tavoin
-  kuin viiva ja jättää viivasta tyngän pystyviivan ohi, ja `border` pyöristyy vähintään CSS-pikseliksi. Paksuudet ja korkeudet
-  ovat kokonaisia laitepikseleitä. Päädyn alaylitys ei saa siirtää valikkoa (`alRect()` vähentää `--ali-ya`:n). Älä palauta
+  pääty on saman merkin taustaa (`k-alku` / `k-loppu`, `kahvaPaat()`, `kahvaMerkki()`). **Pystyviiva, T ja kaari ovat yksi SVG-kuva**
+  (`--ali-kaari-a`, `--ali-kaari-l`; väri merkin `--ac`:sta, joten okraksi vaihtuva alleviivaus piirtää päädyn uudelleen): pieni,
+  kokonaisten CSS-pikselien kokoinen (`--ali-kl` × `--ali-kk`) ja ankkuroitu omaan päähänsä; pystyviiva ja T terävinä (`crispEdges`),
+  kaari pehmennettynä. Merkki laajenee pystyviivan ulkopuolelle `--ali-u`:n ja alapään alle `--ali-sd`:n (kokonainen CSS-pikseli) verran.
+  **Alleviivaus päättyy pystyviivan keskelle, sen alle** (`--ali-bar-k`, luonnoksella `--ali-kw`, `--ali-kx`): taustan laatikko ja
+  kuvan laatta pyöristyvät eri tavoin, ja alle puolen pystyviivan heitto jää näin piiloon. Älä jaa päätyä eri piirtotapoihin:
+  kun pystyviiva oli liukuväritaso ja kaari erillinen kuva, pystyviivan litteä alapää näkyi kaaren reunassa porrastuksena tai jatkui
+  sen läpi piikkinä, ja koko merkin levyinen kuva irtosi monirivisessä merkissä pystyviivasta; ulkoreunaan päättyvä alleviivaus taas jätti
+  tyngän pystyviivan ohi. Muut paksuudet ja korkeudet ovat kokonaisia laitepikseleitä. Päädyn alaylitys ei saa siirtää valikkoa (`alRect()` vähentää `--ali-ya`:n ja `--ali-sd`:n). Älä palauta
   `text-decorationia` äläkä siirrä päätyä pseudo-elementteihin tai `#kahvat`iin. Testi mittaa päädyn kuvasta tiheyksillä 1 ja 2. Eleen jälkeinen haamuklikkaus nielaistaan (`tila.niele`).
 - **Verkko-osoite kokonaan tai ei ollenkaan** (käyttäjän päätös): osoitteeseen (`a.url`) osuva pala laajenee koko osoitteeksi
   (`osoitteetKokonaan()` valinnassa, maalauksessa, sanassa ja kahvan vedossa), ja törmäyksen rajaama reuna osoitteen sisällä jättää osoitteen
@@ -931,7 +1057,7 @@ lisäosan tietosuojasivu jää muodolliseksi.
   neliön edelle, kun sormi on viimeisen rivin lopussa ruudun reunan lähellä); älä palauta sitä. Rivi mitataan
   rajan lähimmästä sanan merkistä, ei rajasta (välilyönnin laatikko voi hypätä edelliselle sivulle).
 - **Kirjauksen kynä** (käyttäjän päätös): ontto ohuella 1,35 px:n viivalla (`IK_KIRJAUS`; käyttäjän päätös: ohuin on paras, älä
-  paksunna; valikon *Kirjaa*-kuvake on täytetty) juuri alleviivauksen oikean pään oikealla
+  paksunna; valikon *Kirjaa*-kuvake ja kirjauksen poiston kynä ovat samaa onttoa kynää) juuri alleviivauksen oikean pään oikealla
   puolella: kärki osoittaa viimeiseen merkkiin (0,5 px sen oikean reunan vasemmalla) ja ohittaa heti perässä
   olevan alaviitteen numeron (`kynaKarki()`); korkeus on mitattu (`piirraKirjausmerkit()`). Rivin lopussa kynä on oikeassa
   marginaalissa. Vain kappaleen alun kirjanmerkin nauha väistetään (oikealle). Napautus näyttää kirjauksen, toinen napautus
@@ -996,6 +1122,8 @@ lisäosan tietosuojasivu jää muodolliseksi.
 - **Liettuan tavutus** (opas 5, md.js `tavutaLt()`): vain kappaleelle, jonka lukija tunnistaa liettuaksi (`tavutaDOM()`:n
   kolmas parametri); muu teksti tavuttuu suomen säännöin. Liettua on myös `KIELET`-listassa (käännös, sanaselitys,
   `/liettua`): listaan ei sanoja, jotka ovat toisen kielen listassa. md.js:n `BIB`/`OHEIS` tuntevat liettuan luettelonimet.
+- **Kyrillinen tavutus** (opas 5, md.js `tavutaRu()`): kyrillinen sana tavuttuu venäjän tavusäännöin (konsonantti seuraavaan tavuun,
+  й, ь ja ъ edelliseen, kaksoiskonsonantti väliltä); juuren ja johtimen rajaa säännöt eivät tunne. Myös `tavutaPitkat()`.
 - **Tavutuskiellot** (opas 5): otsikoissa, `.sub`:ssa, `.meta`:ssa, sisällysluettelossa, lihavoinneissa ym. (`OHITA`
   md.js:ssä) ei ole pehmeitä tavuviivoja, ellei sana ole palstaa leveämpi. Kirjallisuusluettelo (`p.bib`) ei tavuta
   lainkaan (Teologian tyyli, APA 7).
@@ -1024,6 +1152,8 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
 - **Raskas teksti** (`sovellaTaiLykkaa()`, opas 4.5): kun `tila.asetteluMs` > `RASKAS_MS`, `ASETTELU`-asetukset
   asetellaan kerran Asetusten sulkiessa, ja paneelin ylälaidassa on ilmoitus (`#raskas-tieto`, käyttäjän päätös; sanoissa ei *latoa* eikä *ladonta*, ettei sekoitu Latomoon). Odotuksen aikana
   ei saa asettaa `--koko`a eikä kielten luokkaa tai kutsua `asettele()`a. Uusi asetusnappi kulkee `sovellaTaiLykkaa()`n kautta. Testi `raskas-testi.js`.
+  Avatun tekstin ensimmäinen asettelu ei kerro raskautta (`tila.kylma`, `avaaNyt()`): se on kylmä ja kestää toistuvaa selvästi kauemmin,
+  joten mitta on toistuva asettelu kuten asetuksen napautus (sama tekstin uudelleenpiirto tavutusta vaihtaessa ei ole kylmä).
 - `tavutaPitkat()` mittaa ensin kaikki ja kirjoittaa vasta lopuksi, ja `sovellaAsetukset()` asettelee vain
   `ASETTELU`-listan asetuksilla. Älä lomita kirjoituksia mittausten väliin: sivutettuna jokainen asetuksen napautus
   kestäisi pitkällä tekstillä sekunteja.
@@ -1033,6 +1163,11 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
 - **Etukenttään vain se, mikä poikkeaa tekstistä päätellystä**: kandidaatintutkielma läpäisee Latomon tavulleen samana.
 - Kaikki on vapaaehtoista, otsikko riittää. *Tekstityyppi* on oletuksena *ei määritelty* (ei pakollista kategoriaa).
   Kaunokirjallisen tekstin `teos`-kenttä on *Kokoelma* (käyttäjän sateenvarjosana, ei *novellikokoelma*).
+- **Leike on blogi vain blogin merkeistä** (käyttäjän päätös: väärä blogi on pahempi kuin puuttuva laji, joka vaihdetaan SISUSTUKSESSA):
+  lisäosa kirjoittaa `tyyppi: blogi` sovitteesta (sivustolistan `data-laji="blogi"` = leike.js `BLOGISOVITTEET`) tai yleisellä leikkeellä
+  sivun merkeistä (`blogiko()`: yksi vahva tai neljä heikkoa, NewsArticle ei koskaan); Latomo päättelee tyypittömän leikkeen vain
+  osoitteesta ja sivuston nimestä (`leikkeenTyyppi()`). `blogiOsoite()` on molemmissa: muuta yhdessä. md.js:n `tyyppiAvain()` ei lue
+  muiden työkalujen yleisnimiä (`article`, `website`) lajiksi. Testit `blogi-testi.js` ja `latomo-testi.js` (*leikkeen laji*).
 - Ehdotukset muuttavat tekstikenttää vain napista. Myös luurangotus (`luuranko()`, opas 7.1): hyvin merkitty teksti ei saa
   rakenne-ehdotusta (`md-testi.js` tarkistaa).
 - **Leike tunnistetaan vain korvamerkistä `leikattu:`** (käyttäjän päätös): Latomossa ei ole muiden leiketyökalujen
@@ -1059,8 +1194,9 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
   Cloudflaren ratelimit-sidontaa tai isolaatin muistia: kumpikaan ei rajoita. Koodia ei kirjoiteta repoon.
   Worker hylkää merkintäpaketin ilman `v: 1`:tä ja pyynnön, jossa on sekä teksti että merkinnät; laatikon listaus on 1000 avainta.
   Pino hakee laatikon enintään minuutin välein ja tyhjän haun jälkeen kerran uudelleen (`haePinoon()`): KV:n listaus näyttää
-  edellisen minuutin sisällä luetun tilan. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
-  että `tusinasaa-worker` on julkaistu tämän repon koodilla (`npx -y wrangler@3.114.17 deploy` repon juuressa).
+  edellisen minuutin sisällä luetun tilan. Myös tyhjä *Soita postihuilua* ajastaa uusinnan, ja pakotetun haun siirtämään minuuttirajaan
+  osuva uusinta siirtyy eikä putoa (`ajastaUusinta()`; muuten painallus viiveen aikana nieli pinon uusinnan). Testi `laatikko-uusinta-testi.js`. Ei jatkuvaa kyselyä: ilmaistasolla listauksia on 1000 päivässä, ja haku tekee kaksi. Reitti vaatii,
+  että `tusinasaa-worker` on julkaistu tämän repon koodilla (julkaisu `main`ista itsestään, CLAUDE.md).
 - **Postihuilun kuvio** (käyttäjän päätös): `luin/huilu.js` (`?v=` kuten md.js:n), piirto `piirraHuilu()`. Testi `postihuilu-testi.js`.
   Muokkaa pienin askelin, älä rakenna uudelleen (`SYLI`, testi mittaa).
   - **Yksikään huilu ei ole vaakatasossa**: aina 64° (`HUILUKULMA`), nokka ylhäällä oikealla. Kaistassa huilu kiertyy suunsa ympäri, joten viuhka ei muutu; siksakin 22° ja nuottien kallistus pysyvät 68°:n mukaisina.
@@ -1123,8 +1259,13 @@ Aja repon juuressa:
 
 - `node luin/kehitys/md-testi.js`: jäsennin ilman selainta (myös `md.js?v=`).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/latomo-testi.js [kuvakansio]`: Latomo selaimessa.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/docx-testi.js [--kirjoita] [muu.docx …]`: Word-muunnin Latomossa synteettisillä
+  tiedostoilla (`python3 luin/kehitys/docx-aineisto.py` kirjoittaa ne); `--kirjoita` päivittää odotetut .md:t, muut polut ajetaan vertailutta.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/testi.js teksti.md [kuvakansio]`: lukija selaimessa (esim. tutkielmalla).
-  Sivun testikoukku on `window.__luin`.
+  Sivun testikoukku on `window.__luin`. Raskaalla tekstillä (Burckhardt) ladonta ja kirjasinten lataus siirtävät rivejä vielä
+  avauksen jälkeen: mittaukset odottavat `valmis()`a.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/kellari-jarjestys-testi.js [kuvakansio]`: signum, kieli, pituus, käänteinen järjestys,
+  aikajana ja lähteen avainsanat kellarin veivihyllystössä.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/lisaosa-testi.js [kuvakansio]`: lisäosa Chromiumissa artikkelista
   pinoon ja Lähetä postina.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/palaute-testi.js [kuvakansio]`: palautelomake workerin oikealla koodilla,
@@ -1146,6 +1287,8 @@ Aja repon juuressa:
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laatikkolause-testi.js [kuvakansio]`: laatikkolauseen arpoja ja Latomon Arvo.
 - `NODE_PATH=$(npm root -g) node luin/kehitys/huiluta-testi.js [kuvakansio]`: pinon tekstin huilutus kahdella laitteella (myös `#u=`-tekstit).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/postihuilu-testi.js [kuvakansio]`: huilun geometria, `huilu.js?v=` kuvio asetuksissa, pinossa ei Postihuilua ja Soita postihuilua.
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laatikko-uusinta-testi.js`: pinon laatikkohaun uusinta KV:n listausviiveen aikana, myös Soita postihuilua -painallusten jälkeen (sivun kello kelataan).
+- `NODE_PATH=$(npm root -g) node luin/kehitys/laatikko-kuittaus-testi.js`: Postihuilun kuittaukset vastaanottajalla (käsikirjastoon kantautunut, kantautumaton syineen, automaattisen haun hiljaisuus, asetukset).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/laitos-testi.js [kuvakansio]`: tiedot ja uusi laitos pinosta Latomoon ja takaisin
   (myös tekijä- ja aikarivin päivitys).
 - `NODE_PATH=$(npm root -g) node luin/kehitys/takaisinluku-testi.js [kuvakansio]`: merkinnöin imuroitu .md ja .txt Latomon kautta

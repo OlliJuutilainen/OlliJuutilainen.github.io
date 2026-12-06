@@ -474,11 +474,11 @@ Maalaus avaa valinnan valikon, ja alleviivauksen napautus alleviivauksen valikon
 
 - **Alleviivaa** (*asdf* paksun viivan päällä): vain valinnan valikossa.
 - **Poista** (viiva, jonka päällä on raksi): vain alleviivauksen valikossa. Jos alleviivauksessa on kirjaus, nappi kysyy *Poista myös kirjaus?*, ja *älä!* palauttaa valikon.
-- **Kirjaa** (kynä): kirjoita alleviivaukseen kirjaus (luku 6.6).
+- **Kirjaa** (ontto kynä): kirjoita alleviivaukseen kirjaus (luku 6.6).
 - **Sanaselitys** (lambda ja suurennuslasi): kun valittuna on enintään kymmenen sanaa (luku 7.5).
 - **Käännä** (nuoli ja kielikoodi, esimerkiksi →fi): avaa tekstin käännöksen toiseen välilehteen (luku 7.6). Oletuksena pois valikosta.
 - **Kopioi** (kaksi päällekkäistä suorakaidetta): kopioi tekstin, asetuksen mukaan lähteen kanssa (luku 6.7).
-- **Raksi** sulkee valikon ja poistaa luonnoksen tai kahvat.
+- **Raksi** pienessä laatikossa valikon oikeassa yläkulmassa sulkee valikon ja poistaa luonnoksen tai kahvat.
 
 Valikon sulkee myös napautus sen ulkopuolelle. Kirjanmerkkiä valikossa ei ole; kirjanmerkki tulee vain alapalkin nauhasta.
 
@@ -695,6 +695,10 @@ Anna laatikkolause asetusten *Postihuilu*-osiossa ja paina *Soita huilua!*. Sill
 
 Sen jälkeen pino hakee laatikon itsestään aina, kun avaat pinon. *Soita postihuilua* hakee laatikon heti ja lähettää odottavat merkinnät. Kuittaus kertoo vain todella kantautuneen postin; tyhjästä laatikosta ei valiteta.
 
+Käsikirjastoon kantautunut teksti mainitaan kuittauksessa erikseen, koska käsikirja ei nouse pinoon. Jos laatikossa on teksti, joka ei kantautunut (esimerkiksi tallennustila on täynnä), painallus kertoo sen syineen, ja tekstiä yritetään uudelleen seuraavalla haulla.
+
+Juuri lähetetty teksti näkyy laatikossa vasta noin minuutin viiveellä. Jos haku ei tuonut mitään, pino hakee laatikon vielä kerran minuutin päästä, kun se on yhä näkyvissä; samoin *Soita postihuilua* -painalluksen jälkeen.
+
 Lauseen voi vaihtaa tai poistaa samassa paikassa. Laatikon voi ottaa käyttöön myös sen linkistä: latomo antaa lähetyksen jälkeen linkin, joka avattuna toisessa laitteessa antaa sille lauseen ja hakee laatikon. Linkin voi kopioida myös asetusten laatikkolauseen kenttään.
 
 Postihuilun kautta kantautuneen tekstin nimen perässä on pinossa pieni huilu, kunnes avaat tekstin.
@@ -740,7 +744,9 @@ Latomon alussa ovat linkit sen pitkään ohjeeseen ja tekstiin *Mikä on Markdow
 
 ### 10.2 Teksti kenttään
 
-Liitä teksti kenttään, valitse tiedosto tai pudota .md- tai .txt-tiedosto kenttään. Mitään vaatimusta ei ole, että teksti olisi jäsennelty Markdownin mukaan: pelkkä teksti käy. Merkinnät kuitenkin palkitaan, sillä otsikot, kursiivit, lainaukset ja alaviitteet latoutuvat lukimessa kauniisti (luku 11).
+Liitä teksti kenttään, valitse tiedosto tai pudota .md-, .txt- tai Word-tiedosto (.docx) kenttään. Mitään vaatimusta ei ole, että teksti olisi jäsennelty Markdownin mukaan: pelkkä teksti käy. Merkinnät kuitenkin palkitaan, sillä otsikot, kursiivit, lainaukset ja alaviitteet latoutuvat lukimessa kauniisti (luku 11).
+
+Word-tiedosto muunnetaan Markdowniksi: otsikot, luettelot, alaviitteet ja taulukot säilyvät, ja asiakirjan otsikosta tulee tekstin otsikko. Sisällysluettelo, kuvat ja kaavat jäävät pois. Vanhaa .doc-muotoa ei voi lukea; tallenna se Wordissa .docx-muotoon.
 
 Jos tekstissä on iA Writerin tekijyysmerkinnät, latomo tarjoaa niiden piilottamista. Jos tiedostossa on lukimen merkintöjä, latomo tarjoaa sen tuontia merkintöineen (luku 10.10).
 
@@ -770,6 +776,8 @@ Kaikki tiedot ovat vapaaehtoisia; otsikko riittää. Suositus on ainakin kirjoit
 - tieteellisellä julkaisun laji, yliopisto tai yhteisö ja kaupunki,
 - blogilla sivusto, alkuperäinen osoite ja hakupäivä,
 - kaunokirjallisella *Kokoelma* (novelli- tai runokokoelma, antologia tai lehti).
+
+Verkosta poimitun tekstin tyypiksi tulee *blogi tai verkkosivu* vain, kun sivussa on blogin tuntomerkkejä (esimerkiksi blogi osoitteessa tai sivuston nimessä, blogialusta tai blogikirjoituksen merkinnät). Muuten tyyppi jää määrittelemättä, ja sen voi valita itse latomossa tai pinon valikosta (*SISUSTUS*).
 
 *+ Lisää tieto* tarjoaa loput: esimerkiksi suomentajan, painoksen, sarjan, kustantajan, DOI:n, tekijänoikeudet, asiasanat ja ajoituksen. *Osana teosta tai lehteä* avaa toimittajat, vuosikerran ja numeron sekä sivut. Kenttä, jolla on arvo, näkyy aina, joten tyypin vaihto ei piilota tietoa. Julkaisuajan tarkkuus valitaan kentän vieressä.
 

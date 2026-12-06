@@ -23,7 +23,7 @@ const latin1 = s => Buffer.from(s, 'latin1');
 const KAPPALE = 'Filosofit ovat vain selittäneet maailmaa eri tavoin, mutta tärkeintä on sen muuttaminen. Tämä kappale on täytettä, ' +
   'jotta lukukelpoinen teksti on tarpeeksi pitkä leikkurille ja Readabilitylle, joka karsii lyhyet sivut pois. ';
 const SIVUT = {
-  'https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt': { tyyppi: 'text/plain', body: '# testi\nkirjasto.example.org\nwww.marxists.org\nmarxists.org\n' },
+  'https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt': { tyyppi: 'text/plain', body: '# testi\nkirjasto.example.org\nwww.marxists.org\nmarxists.org\n# Peilit\ngutenberg.pglaf.org\n' },
   'https://kirjasto.example.org/testi/teesit.htm': { tyyppi: 'text/html', body: latin1('<!DOCTYPE html><html><head>' +
     '<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><title>Teesit Feuerbachista</title></head><body>' +
     '<p><a href="../index.htm">Arkisto</a></p><h1>Teesit Feuerbachista</h1>' +
@@ -39,6 +39,18 @@ const SIVUT = {
   'https://www.kirjasto.example.org/x': { tila: 301, location: 'https://kirjasto.example.org/testi/viitteet.htm' },
   // OJS: kielieväste ja ohjaus samaan osoitteeseen; evästeen kanssa sivu.
   'https://kirjasto.example.org/ojs': { eväste: 'currentLocale=fi; path=/', body: '<p>Artikkeli.</p>', tyyppi: 'text/html' },
+  // Robottitarkistukset: Cloudflare ja AWS WAF otsakkeista, Anubis sivusta (200).
+  'https://kirjasto.example.org/cf': { tila: 403, otsakkeet: { 'cf-mitigated': 'challenge' }, tyyppi: 'text/html', body: '<title>Just a moment...</title>' },
+  'https://kirjasto.example.org/waf': { tila: 202, otsakkeet: { 'x-amzn-waf-action': 'challenge' }, tyyppi: 'text/html', body: '<script src="https://x.token.awswaf.com/x/challenge.js"></script>' },
+  'https://kirjasto.example.org/anubis': { tyyppi: 'text/html', body: '<!doctype html><html><head><title>Making sure you&#39;re not a bot!</title></head><body>' +
+    '<script id="anubis_challenge" type="application/json">{"rules":{"difficulty":4}}</script><p>Loading...</p></body></html>' },
+  // Project Gutenbergin kirja peilissä (Ebookmakerin kehys); gutenberg.org:ta ei pyydetä.
+  'https://gutenberg.pglaf.org/cache/epub/12345/pg12345-images.html': { tyyppi: 'text/html', body: '<!DOCTYPE html><html lang="fi"><head>' +
+    '<meta charset="utf-8"><title>Teesit Feuerbachista | Project Gutenberg</title><meta name="dc.title" content="Teesit Feuerbachista">' +
+    '<meta name="dc.creator" content="Marx, Karl, 1818-1883"><meta name="dc.language" content="fi"></head><body>' +
+    '<section class="pg-boilerplate"><h2>The Project Gutenberg eBook</h2></section><div id="pg-start-separator"></div>' +
+    '<h1>Teesit Feuerbachista</h1>' + [1, 2, 3, 4, 5].map(n => '<p>' + KAPPALE + 'Peilin teesi ' + n + '.</p>').join('') +
+    '<div id="pg-end-separator"></div><section class="pg-boilerplate"><p>End of the Project Gutenberg eBook</p></section></body></html>' },
 };
 const pyynnot = [];
 globalThis.fetch = async (u, o) => {
@@ -52,8 +64,9 @@ globalThis.fetch = async (u, o) => {
     h.append('Set-Cookie', s.eväste); h.append('Set-Cookie', 'session=abc; path=/; secure; httponly');
     return new Response(null, { status: 302, headers: h });
   }
-  if (s.tila) return new Response(null, { status: s.tila, headers: { Location: s.location } });
-  const h = { 'Content-Type': s.tyyppi };
+  if (s.tila && s.location) return new Response(null, { status: s.tila, headers: { Location: s.location } });
+  const h = Object.assign({ 'Content-Type': s.tyyppi }, s.otsakkeet || {});
+  if (s.tila) return new Response(s.body, { status: s.tila, headers: h });
   if (s.pituus) h['Content-Length'] = String(s.pituus);
   return new Response(s.body, { status: 200, headers: h });
 };
@@ -61,6 +74,9 @@ globalThis.fetch = async (u, o) => {
 (async () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'luin-worker-')), 'index.mjs');
   fs.writeFileSync(f, fs.readFileSync(path.join(JUURI, 'worker/src/index.js')));
+  // index.js tuo vahdin (./vahti.js); package.json tekee siitäkin ES-moduulin.
+  fs.copyFileSync(path.join(JUURI, 'worker/src/vahti.js'), path.join(path.dirname(f), 'vahti.js'));
+  fs.writeFileSync(path.join(path.dirname(f), 'package.json'), '{"type":"module"}');
   const worker = (await import(f)).default;
   const ALKU = 'https://ollijuutilainen.github.io';
   const kutsu = (u, o = {}) => worker.fetch(new Request(API + 'nouto', { method: o.method || 'POST', body: o.method === 'GET' ? undefined : u,
@@ -104,6 +120,11 @@ globalThis.fetch = async (u, o) => {
     const ojs = pyynnot.slice(e0);
     tulos('worker: ohjausketjun evästeet seuraavalle pyynnölle', r.status === 200 && ojs.length === 2 && !ojs[0].keksi &&
       ojs[1].keksi === 'currentLocale=fi; session=abc', r.status + ' ' + JSON.stringify(ojs.map(p => p.keksi)));
+    r = await kutsu('https://kirjasto.example.org/cf'); j = await json(r);
+    const r2 = await kutsu('https://kirjasto.example.org/waf'), j2 = await json(r2);
+    tulos('worker: robottitarkistus otsakkeista (Cloudflare 403, AWS WAF 202) → challenge, ei sivua', r.status === 502 && j.error === 'challenge' &&
+      j.tarkistus === 'Cloudflare' && j.status === 403 && r2.status === 502 && j2.error === 'challenge' && j2.tarkistus === 'AWS WAF',
+      JSON.stringify([j, j2]));
   }
 
   // 2. Palvelinlista.
@@ -122,10 +143,14 @@ globalThis.fetch = async (u, o) => {
         }
       }
     }
-    const lista = new Set(fs.readFileSync(path.join(kansio, 'palvelimet.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s && s[0] !== '#'));
+    // Peilit (# Peilit -rivin jälkeen) ovat nouto.js:n peili()-kohteita, eivät luettelon osoitteita.
+    const rivit = fs.readFileSync(path.join(kansio, 'palvelimet.txt'), 'utf8').split('\n').map(s => s.trim()), pr = rivit.findIndex(s => /^# Peilit/.test(s));
+    const lista = new Set(rivit.slice(0, pr < 0 ? rivit.length : pr).filter(s => s && s[0] !== '#'));
+    const peilit = pr < 0 ? [] : rivit.slice(pr + 1).filter(s => s && s[0] !== '#'), nouto = fs.readFileSync(path.join(JUURI, 'luin/nouto.js'), 'utf8');
     const puuttuu = [...hostit].filter(h => !lista.has(h)), ylim = [...lista].filter(h => !hostit.has(h));
     tulos('palvelimet.txt = luettelon palvelimet', hostit.size > 100 && !puuttuu.length && !ylim.length,
       hostit.size + ' palvelinta; puuttuu ' + puuttuu.join(' ') + '; ylimääräisiä ' + ylim.join(' '));
+    tulos('palvelimet.txt: peilit ovat nouto.js:n peilejä', peilit.length > 0 && peilit.every(h => nouto.includes("'https://" + h + '/')), peilit.join(' '));
   }
 
   // 3. Selain.
@@ -212,6 +237,43 @@ globalThis.fetch = async (u, o) => {
     pino && (pino.md.match(/\^1\^|\[\^viite[^\n]*/g) || []).join(' | '));
   tulos('nouto: lähde-kenttä on sivun osoite', !!pino && /lähde: https:\/\/kirjasto\.example\.org\/testi\/teesit\.htm/.test(pino.md));
   tulos('nouto: ei suoria pyyntöjä sivustolle', !suorat.some(u => /kirjasto\.example/.test(u)), suorat.join(' '));
+
+  // Project Gutenberg: osumassa on lukimeen-linkki, ja nouto hakee kirjan peilistä; lähde on kirjan sivu gutenberg.org:ssa.
+  await s.goto(OSOITE + 'luin/sivustot.html');
+  await s.fill('#s-haku', 'Kalevala');
+  await s.waitForFunction(() => [...document.querySelectorAll('#osumat > li')].some(li => /Gutenberg/.test(li.getAttribute('data-sivu'))), null, { timeout: 60000 }).catch(() => {});
+  const pg = await s.evaluate(() => {
+    const li = [...document.querySelectorAll('#osumat > li')].find(x => /^Project Gutenberg$/.test(x.getAttribute('data-sivu')));
+    if (!li) return null;
+    const b = li.querySelector('button.r-otsake'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click();
+    return { osumia: li.querySelectorAll('ol.osumat li').length, linkkeja: li.querySelectorAll('a.lukimeen').length };
+  });
+  tulos('lukemisto: Gutenbergin osumassa lukimeen-linkki', !!pg && pg.osumia > 0 && pg.linkkeja === pg.osumia, JSON.stringify(pg));
+  const ePg = pyynnot.length;
+  await s.goto(OSOITE + 'luin.html#nouda=' + encodeURIComponent('https://www.gutenberg.org/ebooks/12345'));
+  await s.waitForFunction(() => /#id=/.test(location.hash), null, { timeout: 40000 }).catch(() => {});
+  await s.waitForTimeout(300);
+  const pgMd = await s.evaluate(async () => { const l = JSON.parse(localStorage.getItem('luin-lista') || '[]'); return l[0] && { title: l[0].title, md: await LuinTekstit.lue(l[0].id) }; });
+  const pgHaut = pyynnot.slice(ePg).map(p => p.u).filter(u => /gutenberg/.test(u));
+  tulos('nouto: Gutenbergin kirja peilistä, lähde kirjan sivu, gutenberg.org:ta ei pyydetä', !!pgMd && /Peilin teesi 5/.test(pgMd.md) &&
+    /lähde: https:\/\/www\.gutenberg\.org\/ebooks\/12345/.test(pgMd.md) && pgHaut.length === 1 && /^https:\/\/gutenberg\.pglaf\.org\/cache\/epub\/12345\/pg12345-images\.html$/.test(pgHaut[0]),
+    JSON.stringify({ haut: pgHaut, title: pgMd && pgMd.title }));
+  await s.addScriptTag({ url: OSOITE + 'luin/nouto.js' });
+  const peilit = await s.evaluate(() => ['https://gutenberg.org/ebooks/7.html.images', 'https://www.gutenberg.org/cache/epub/7/pg7.txt', 'https://www.gutenberg.org/files/7/7-h/7-h.htm',
+    'https://www.gutenberg.org/ebooks/author/7', 'https://www.gutenberg.org/'].map(u => window.LuinNouto ? window.LuinNouto._peili(u) : null));
+  tulos('nouto: Gutenbergin kirjan osoitteet peiliin, muut ennallaan', peilit.slice(0, 3).every(u => u === 'https://gutenberg.pglaf.org/cache/epub/7/pg7-images.html') &&
+    peilit[3] === 'https://www.gutenberg.org/ebooks/author/7' && peilit[4] === 'https://www.gutenberg.org/', JSON.stringify(peilit));
+
+  // Robottitarkistus (Anubis 200): syy pinoon, tarkistussivu ei tekstiksi.
+  const nAnubis = await s.evaluate(() => JSON.parse(localStorage.getItem('luin-lista') || '[]').length);
+  await s.goto(OSOITE + 'luin.html#nouda=' + encodeURIComponent('https://kirjasto.example.org/anubis'));
+  await s.waitForFunction(() => /ei saatu lukimeen/.test(document.querySelector('#viesti').textContent), null, { timeout: 20000 }).catch(() => {});
+  const an = await s.evaluate(() => ({ t: document.querySelector('#viesti').textContent, n: JSON.parse(localStorage.getItem('luin-lista') || '[]').length }));
+  tulos('nouto: Anubis-tarkistussivu → syy, ei pinoon', /robottitarkistuksen \(Anubis\)/.test(an.t) && an.n === nAnubis, JSON.stringify(an));
+  await s.goto(OSOITE + 'luin.html#nouda=' + encodeURIComponent('https://kirjasto.example.org/cf'));
+  await s.waitForFunction(() => /ei saatu lukimeen/.test(document.querySelector('#viesti').textContent), null, { timeout: 20000 }).catch(() => {});
+  const cf = await s.evaluate(() => document.querySelector('#viesti').textContent);
+  tulos('nouto: Cloudflare-tarkistus workerilta → syy', /robottitarkistuksen \(Cloudflare\)/.test(cf), cf);
 
   // Luettelon ulkopuolinen: syy ja linkki pinoon.
   kaynnit.length = 0;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lukimeen",
-  "version": "0.18.0",
+  "version": "0.22.0",
   "description": "Leikkaa verkkoartikkelin lukimen pinoon latomon kautta tai postihuilulla muihin laitteisiin. Alaviitteet haetaan sivustolta.",
   "icons": {
     "16": "kuvakkeet/16.png",
@@ -20,7 +20,7 @@
     }
   },
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["https://ollijuutilainen.github.io/*"],
+  "host_permissions": ["https://ollijuutilainen.github.io/*", "https://www.laparola.net/*", "https://raamattu.uskonkirjat.net/*"],
   "content_scripts": [
     {
       "matches": ["https://ollijuutilainen.github.io/luin/latomo.html*"],

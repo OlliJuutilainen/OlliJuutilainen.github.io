@@ -1,6 +1,10 @@
 name = "tusinasaa-worker"
 main = "worker/src/index.js"
 compatibility_date = "2025-09-28"
+# Ilmaistason vahti (worker/src/vahti.js): kerran vuorokaudessa, kun edellinen UTC-vuorokausi on päättynyt.
+[triggers]
+crons = ["17 1 * * *"]
+
 [observability]
 enabled = true
 

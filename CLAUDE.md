@@ -34,13 +34,18 @@ Ohjelmien säännöt ovat omissa tiedostoissaan (käyttäjän päätös):
   hallintapaneeli `minun-tusinasaa.html` (Tusina·mää eli mää, kehitystyön lyhenne **MOTS**), Android-sovellus `android/app/` (julkinen `tusinasaa.apk`) ja sen koodisivu `tusinasaa-koodi.html`.
 - `.claude/rules/luin.md`: Luin eli `luin.html`, `luin/` (Latomo, `md.js`, ohjeet, tekstit), Android-kääre
   `android/luin/` ja `docs/viitteet/`. Hegel-repon `pdf_to_markdown.py`:n etukentän lukee Latomo (luin.md, *Tiedostot*).
-- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion)
+- `.claude/rules/viideo.md`: VideoKoti eli `viideo/` (kotivideopätkien katselusivu; koodi avaa Dropbox- tai Drive-kansion; koodin luo Videoloihdin `viideo/uusi.html`)
   ja Android TV -sovellus `android/viideo/` (julkinen `viideo/videokoti.apk`).
 
 Claude Code lataa tiedoston itse, kun luet tai muokkaat sen `paths`-kuvioihin osuvaa tiedostoa. Jos
 ohjelman työ alkaa muualta (esim. `worker/src/index.js`: reitit `/api/gig`, `/api/drive*` ja `/api/dropbox`
 ovat soittimen, `/api/viideo` VideoKodin (käyttää soittimen kansiofunktioita ja `/api/drive-file`a), `/api/luin`, `/api/palaute` ja
 `/api/nouto` Luinin, `/api/loc` ja `/api/avain` Tusinasään) tai tiedoston sisältö ei näy kontekstissa, lue se itse ennen muutoksia.
+
+**`tusinasaa-worker` julkaistaan itsestään**, kun `main` päivittyy (Cloudflaren Git-kytkentä); kehityshaarojen pushit tekevät
+vain esikatseluversioita. Älä neuvo julkaisemaan sitä Macilta `wrangler deploy`lla: vanha klooni korvaisi uudemman koodin.
+Salaisuudet lisätään hallintapaneelissa (Settings › Variables and Secrets). Sama worker ajaa kerran vuorokaudessa
+ilmaistason vahdin (`worker/src/vahti.js`), joka kirjaa Todoistiin tehtävän, kun jokin päiväraja on puoliksi täynnä.
 
 Mihin kirjataan: yhden ohjelman päätös sen omaan tiedostoon, kaikkia ohjelmia koskeva tähän. Kun huomaat
 opin, joka palvelisi koko Tusinasoftin kehitystä, ehdota käyttäjälle lyhyttä kirjausta tähän tiedostoon;
@@ -109,7 +114,7 @@ hienovarainen `<p class="foot">© TUSINASOFT 2026</p>` (keskitetty, pieni, harve
 sivun omilla väreillä). Vuosiluku on vuosi, jolloin ohjelmaa viimeksi päivitettiin: kun muutat ohjelmaa
 myöhempänä vuonna, päivitä sen vuosiluku. Alatunniste on `tusinasoft.html`:ssä (Tusinasoftin esittelysivu), `tusinapaja.html`:ssä, `generaattori.html`:ssä, `oma-tusinasaa.html`:ssä, `minun-tusinasaa.html`:ssä, `tusinasaa-koodi.html`:ssä,
 `lyriikkamuunnin.html`:ssä, `jouluelokuvabingo.html`:ssä, `luin.html`:ssä, Latomossa, Latomon ohjeessa, tuettujen sivustojen sivulla, palautesivulla, sanaselityssivulla ja LUiN-opistossa, Keikkaloihtimessa, Omat keikkani -listassa ja
-soittimen ohjesivuilla sekä VideoKodissa (siellä alapalkin painatuksena, ks. `.claude/rules/viideo.md`). Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
+soittimen ohjesivuilla sekä VideoKodissa (siellä alapalkin painatuksena pelkkä `TUSINASOFT` ilman ©:tä ja vuosilukua, käyttäjän päätös; ks. `.claude/rules/viideo.md`) ja Videoloihtimessa. Sitä ei ole soitinsivulla (`soitin/index.html`), esityksissä (`vauva.html`, *Maailmankuvien kääntäjä*),
 uudelleenohjaussivulla `index.html` eikä kokoruudun kelloissa (Odotushuone, Ouroboros).
 Luinin sivuilla ©-merkki on SVG (ks. `.claude/rules/luin.md`). Muiden ohjelmien alatunnisteissa on tavallinen ©.
 

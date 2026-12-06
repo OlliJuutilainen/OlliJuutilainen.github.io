@@ -24,6 +24,9 @@ const palvelin = http.createServer((q, r) => {
 
 let virheita = 0;
 function tulos(nimi, ok, tieto) { if (!ok) virheita++; console.log((ok ? 'OK   ' : 'VIKA ') + nimi + (tieto ? ' – ' + tieto : '')); }
+// Teksti ladottu ja kirjasimet ladattu: raskaassa tekstissä (Burckhardt) ladonta ja kirjasinten jälkilataus siirtävät rivejä
+// vielä 600 ms:n jälkeen, jolloin ennen sitä mitatut kohdat eivät osu.
+const valmis = async pg => { await pg.waitForFunction(() => document.querySelector('#teksti [data-b]') && document.fonts.status === 'loaded', null, { timeout: 60000 }); await pg.waitForTimeout(150); };
 // Palkkien yhteiset laidat (käyttäjän pyyntö 29.10.2026), palkit ja asetukset auki: musteen etäisyys ruudun reunasta laskettuna
 // laatikoista ja tunnetuista sivuväleistä (pinomerkin alin kirja 4,425/24 svg:n leveydestä, osion nimi 0,04 em, edistyminen 0,058 em, kiekon kehä 0,84 px svg:n reunan
 // sisällä, aikajanan päät ilman tikkuja; sivuvälit ja kehä mitattu pikseleistä 29.10.2026).
@@ -47,12 +50,15 @@ const laidat = pg => pg.evaluate(() => {
   const etapit = [...q('#jana-svg').querySelectorAll('.j1, .j2, .j3')].map(e => { const b = e.getBBox(), j = e.classList.contains('j1') ? 1.033 : 0; return { j1: !!j, v: b.x - j, o: b.x + b.width + j }; });
   const ekaJ1 = etapit.filter(e => e.j1).sort((a, b) => a.v - b.v)[0];
   const mahtuu = etapit.every(e => e.v >= xr[0] - .01 && e.o <= xr[1] + .01) && (!ekaJ1 || ekaJ1.v >= xr[0] + 2 * kR - .01);
-  return { v, o, kiekkoKeski: kiekko.left + kiekko.width / 2, harmaa: cs('.takaisin').color, kiekkoVari: cs('#lukija .ratas').color, nappiVari: cs('#sivu-ed svg').fill,
+  // Sivunappien nuolet ovat askeleen himmeämmät kuin muut navin napit (--huomio, käyttäjän pyyntö 8.11.2026).
+  const koe = document.body.appendChild(document.createElement('span')); koe.style.color = 'var(--huomio)';
+  const huomio = getComputedStyle(koe).color; koe.remove();
+  return { v, o, kiekkoKeski: kiekko.left + kiekko.width / 2, harmaa: cs('.takaisin').color, huomio, kiekkoVari: cs('#lukija .ratas').color, nappiVari: cs('#sivu-ed svg').fill,
     j1: q('#jana-svg').querySelectorAll('.j1').length, j2: q('#jana-svg').querySelectorAll('.j2').length, mahtuu };
 });
 const raksiKeski = pg => pg.evaluate(() => { const r = document.querySelector('#asetukset .sulje svg').getBoundingClientRect(); return r.left + r.width / 2; });
 const laidatOk = (l, vo, oo) => Object.values(l.v).every(x => Math.abs(x - vo) <= .35) && Object.values(l.o).every(x => Math.abs(x - oo) <= .35) &&
-  l.kiekkoVari === l.harmaa && l.nappiVari === l.harmaa && (l.j1 > 0 || l.j2 > 0) && l.mahtuu && Math.abs(l.raksi - l.kiekkoKeski) < .01;
+  l.kiekkoVari === l.harmaa && l.nappiVari === l.huomio && (l.j1 > 0 || l.j2 > 0) && l.mahtuu && Math.abs(l.raksi - l.kiekkoKeski) < .01;
 
 palvelin.listen(0, async () => {
   const BASE = 'http://localhost:' + palvelin.address().port + '/';
@@ -66,11 +72,32 @@ palvelin.listen(0, async () => {
   const avaaPalkit = async () => { if (await p.evaluate(() => document.querySelector('#jana').hidden)) await p.click('#ala-nappi'); };
   const asetukset = async () => { await avaaPalkit(); await p.click('#lukija .ratas'); };
 
+  // Valinta näkyvältä sivulta: kappaleen tekstisolmu, jossa on vähintään 40 merkkiä ja jonka valittava alku on sivualueella
+  // (kappaleen ensimmäinen solmu voi olla lyhyt, esim. rivinvaihdon edeltä, jolloin valinta jäisi tyhjäksi). Jos sivulla
+  // ei ole sopivaa, käännetään seuraavalle.
+  await p.addInitScript(() => { window.__testiValinta = ilmanMerkintaa => {
+    const L = window.__luin;
+    for (let k = 0; k < 30; k++) {
+      const sv = document.querySelector('#sivu').getBoundingClientRect();
+      for (const el of document.querySelectorAll('#teksti p[data-b]')) {
+        if (ilmanMerkintaa && el.querySelector('mark')) continue;
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;
+        while ((t = tw.nextNode())) {
+          if (t.length < 42 || t.parentElement.closest('a, sup, .fnref')) continue;
+          const q = document.createRange(); q.setStart(t, 2); q.setEnd(t, 40);
+          const r = q.getClientRects()[0];
+          if (r && r.left >= sv.left && r.right <= sv.right && r.top >= sv.top && r.bottom <= sv.bottom) return q;
+        }
+      }
+      if (!L.tila || L.tila.sivu >= L.tila.sivuja - 1) break;
+      L.sivulle(L.tila.sivu + 1);
+    }
+  }; });
   await p.goto(BASE + 'luin.html');
   await p.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); }, MD);
   await p.goto('about:blank');
   await p.goto(BASE + 'luin.html#tuo');
-  await p.waitForTimeout(600);
+  await p.waitForTimeout(600); await valmis(p);
 
   const r = await p.evaluate(() => {
     const d = window.__luin.nyt().doc;
@@ -92,16 +119,17 @@ palvelin.listen(0, async () => {
   await p.evaluate(() => { const a = JSON.parse(localStorage.getItem('luin-asetukset') || '{}'); a.sivutus = 'sivut'; a.auto = 0; a.av = 3; localStorage.setItem('luin-asetukset', JSON.stringify(a)); });
   await p.reload(); await p.waitForTimeout(500);
   const n = (await tila()).n;
-  let leikattu = 0;
-  for (let i = 0; i < n; i++) {
-    leikattu += await p.evaluate(() => {
-      const sv = document.querySelector('#sivu').getBoundingClientRect(); let v = 0;
+  // Sivut käännetään testirajapinnalla: peräkkäiset näppäinpainallukset alle 120 ms:n välein ovat luin.html:lle pidetyn
+  // näppäimen toistoa (TOISTO_MS), eivätkä ne käännä sivua.
+  const leikattu = await p.evaluate(() => {
+    const L = window.__luin, sv = document.querySelector('#sivu').getBoundingClientRect(); let v = 0;
+    for (let s = 0; s < L.tila.sivuja; s++) {
+      L.sivulle(s);
       const tw = document.createTreeWalker(document.querySelector('#teksti'), NodeFilter.SHOW_TEXT); let t;
       while ((t = tw.nextNode())) { const q = document.createRange(); q.selectNodeContents(t); for (const k of q.getClientRects()) if (k.width && k.left >= sv.left && k.right <= sv.right && k.bottom > sv.bottom + 0.5) v++; }
-      return v;
-    });
-    await p.keyboard.press('ArrowRight');
-  }
+    }
+    return v;
+  });
   tulos('sivutus', leikattu === 0, n + ' sivua, leikkautuvia rivejä ' + leikattu);
   // Pääluku alkaa aina uudelta sivulta, ja alaluvun otsikon jälkeen samalla sivulla on vähintään kaksi tekstiriviä
   // (paitsi jos otsikko on sivun ensimmäinen). Rivit lasketaan tekstisolmujen laatikoista, ei koodin omasta mittarista.
@@ -126,8 +154,7 @@ palvelin.listen(0, async () => {
   const harha = await p.evaluate(() => {
     const L = window.__luin, v = [];
     for (let s = 0; s < L.tila.sivuja; s++) {
-      for (const ty of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(ty, { key: s ? 'ArrowRight' : 'Home', bubbles: true }));
-      const s0 = L.tila.sivu; L.mene(L.tila.ankkuri);
+      L.sivulle(s); const s0 = L.tila.sivu; L.mene(L.tila.ankkuri);
       if (L.tila.sivu !== s0) v.push(s0 + '→' + L.tila.sivu);
     }
     return v;
@@ -135,8 +162,7 @@ palvelin.listen(0, async () => {
   tulos('sivun kohta', harha.length === 0, harha.join(', '));
 
   // Koon muutos ja paluu: sama sivu ja sama ankkuri.
-  await p.keyboard.press('Home');
-  for (let i = 0; i < Math.floor(n / 3); i++) await p.keyboard.press('ArrowRight');
+  await p.evaluate(s => window.__luin.sivulle(s), Math.floor(n / 3));
   const ennen = await tila();
   await asetukset();
   for (let i = 0; i < 3; i++) await p.click('#asetukset button[data-askel="1"]');
@@ -150,9 +176,7 @@ palvelin.listen(0, async () => {
   if (await p.evaluate(() => !document.querySelector('#jana').hidden)) await p.click('#ala-nappi');
   // Alleviivaus valinnasta ja säilyminen.
   await p.evaluate(() => {
-    const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 120 && x.getBoundingClientRect().width);
-    const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
-    const q = document.createRange(); q.setStart(t, 2); q.setEnd(t, Math.min(t.length, 40));
+    const q = window.__testiValinta(false);
     getSelection().removeAllRanges(); getSelection().addRange(q); window.__luin.valinta();
   });
   await p.click('#pop button[data-k="ali"]');
@@ -163,9 +187,7 @@ palvelin.listen(0, async () => {
   // alleviivaukset on piilotettu tekstistä. Piilotettuina niillä ei ole näkyvää viivaa.
   const autoAli = await p.evaluate(() => {
     const L = window.__luin, a = L.aset, valitse = () => {
-      const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 120 && x.getBoundingClientRect().width && !x.querySelector('mark'));
-      const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
-      const q = document.createRange(); q.setStart(t, 2); q.setEnd(t, Math.min(t.length, 40));
+      const q = window.__testiValinta(true);
       getSelection().removeAllRanges(); getSelection().addRange(q); L.valinta();
     };
     const n0 = L.nyt().merk.al.length;
@@ -182,9 +204,7 @@ palvelin.listen(0, async () => {
 
   // Kirjaus valinnasta, säilyminen ja vienti oletusvalinnoilla (alleviivaukset ja kirjaukset).
   await p.evaluate(() => {
-    const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 120 && x.getBoundingClientRect().width && !x.querySelector('mark'));
-    const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
-    const q = document.createRange(); q.setStart(t, 2); q.setEnd(t, Math.min(t.length, 40));
+    const q = window.__testiValinta(true);
     getSelection().removeAllRanges(); getSelection().addRange(q); window.__luin.valinta();
   });
   await p.click('#pop button[data-k="kir"]');
@@ -412,11 +432,12 @@ palvelin.listen(0, async () => {
     await asetukset(); await p.click('#asetukset [data-a="kappale"] button[data-arvo="' + kpl + '"]');
     await p.click('#asetukset .sulje'); await p.waitForTimeout(100);
   };
-  const nauhat = { yla: 0, sis: 0, reunus: [], paalla: [] };
+  // Reunukseen nauha saa mennä vain, kun kappaleen yläpuolella ei ole tilaa (otsikon alla; luin.html merkitsee data-ahdas).
+  const nauhat = { yla: 0, sis: 0, ahdas: 0, reunus: [], paalla: [] };
   for (const kpl of ['vali', 'sisennys']) {
     await kappalejako(kpl);
     const v = await p.evaluate(kpl => {
-      const L = window.__luin, n = L.nyt(), alkup = n.merk.km, v = { yla: 0, sis: 0, reunus: [], paalla: [] };
+      const L = window.__luin, n = L.nyt(), alkup = n.merk.km, v = { yla: 0, sis: 0, ahdas: 0, reunus: [], paalla: [] };
       n.merk.km = n.blocks.map((el, b) => ({ id: 'k' + b, b, o: 0, s: n.txt[b].slice(0, 40), t: 0, osio: '' }));
       for (let s = 0; s < L.tila.sivuja; s++) {
         L.mene(L.sivunAlku(s));
@@ -435,6 +456,7 @@ palvelin.listen(0, async () => {
           const fs = parseFloat(getComputedStyle(e.parentElement).fontSize);
           if (mr.bottom <= fr.top + 0.41 * fs + 0.5 && Math.abs(mr.left - fr.left) < 0.5) v.yla++;
           else if (mr.right <= fr.left && mr.left >= el.getBoundingClientRect().left) v.sis++;
+          else if (m.hasAttribute('data-ahdas')) v.ahdas++;
           else if (el.tagName !== 'PRE') v.reunus.push(kpl + ' ' + b);
           if (rivit.some(x => x.r > mr.left + 0.5 && x.l < mr.right - 0.5 && x.b > mr.top + 0.5 && x.t < mr.bottom - 0.5)) v.paalla.push(kpl + ' ' + b);
         });
@@ -442,11 +464,11 @@ palvelin.listen(0, async () => {
       n.merk.km = alkup; L.mene(L.tila.ankkuri);
       return v;
     }, kpl);
-    nauhat.yla += v.yla; nauhat.sis += v.sis; nauhat.reunus.push(...v.reunus); nauhat.paalla.push(...v.paalla);
+    nauhat.yla += v.yla; nauhat.sis += v.sis; nauhat.ahdas += v.ahdas; nauhat.reunus.push(...v.reunus); nauhat.paalla.push(...v.paalla);
   }
   await kappalejako('vali');
   tulos('kirjanmerkin nauha kappaleen alussa', !nauhat.reunus.length && !nauhat.paalla.length,
-    'yläpuolella ' + nauhat.yla + ', sisennyksessä ' + nauhat.sis + (nauhat.reunus.length ? ', reunuksessa ' + nauhat.reunus.slice(0, 4) : '') + (nauhat.paalla.length ? ', tekstin päällä ' + nauhat.paalla.slice(0, 4) : ''));
+    'yläpuolella ' + nauhat.yla + ', sisennyksessä ' + nauhat.sis + ', ahtaassa reunuksessa ' + nauhat.ahdas + (nauhat.reunus.length ? ', reunuksessa ' + nauhat.reunus.slice(0, 4) : '') + (nauhat.paalla.length ? ', tekstin päällä ' + nauhat.paalla.slice(0, 4) : ''));
 
   // Kirjanmerkkinappi (käyttäjän päätös 22.10.2026): merkki näkymän ylimmän kappalejaon alkuun. Jos sivulla ei
   // ole yhtään kappaleen alkua, merkki tulee edelliseen kappalejakoon ja näkymä siirtyy taaksepäin sivunkäännöin.
@@ -637,7 +659,7 @@ palvelin.listen(0, async () => {
   // av 6 -tallennus vanhoilla valinnoilla: av 7 asettaa 7.11.2026 päätetyt oletukset kerran.
   // Aikajanan kaikki tasot (av 7) vaihtuvat kosketusnäytöllä luvuiksi ja osioiksi (av 9, av 11: janaTasot [1, 2]).
   await m.evaluate(md => { localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 6, sivunapit: 0, sivuReuna: 0, sivuPyyhka: 0, kappale: 'rako', auto: 1, janaTaso: 2, sivutus: 'vieritys' })); }, MD);
-  await m.goto(BASE + 'luin.html#tuo'); await m.waitForTimeout(600);
+  await m.goto(BASE + 'luin.html#tuo'); await m.waitForTimeout(600); await valmis(m);
   await m.reload(); await m.waitForTimeout(400);
   const siirto = await m.evaluate(() => { const a = window.__luin.aset; return { n: a.sivunapit, r: a.sivuReuna, p: a.sivuPyyhka, k: a.kappale, au: a.auto, j: a.janaTasot.join(''), s: a.sivutus, av: a.av }; });
   tulos('av 7: sivunkäännön tavat, sisennys, ei sukkelaa, kaikki tasot kerran; sivutus säilyy', siirto.n === 1 && siirto.r === 1 && siirto.p === 1 && siirto.k === 'sisennys' && siirto.au === 0 && siirto.j === '12' && siirto.s === 'vieritys' && siirto.av >= 7, JSON.stringify(siirto));
@@ -747,7 +769,8 @@ palvelin.listen(0, async () => {
   const edx = await m.evaluate(() => document.querySelector('#sivu-ed').getBoundingClientRect().left + 5);
   await m.mouse.click(edx, rr - 1); await m.waitForTimeout(100);
   const na2 = await palkit();
-  tulos('sivunappien ja kirjanmerkin napautusalueet', osumat.reuna === 'sivunapit' && osumat.yliSe === 'sivunapit' && osumat.alleEd === 'sivunapit' && osumat.vasen === 'km-nappi' &&
+  // Napit ovat koko alapalkin korkuiset (käyttäjän pyyntö 16.11.2026), joten napin ylä- ja alalaita osuvat nappiin itseensä.
+  tulos('sivunappien ja kirjanmerkin napautusalueet', osumat.reuna === 'sivunapit' && ['sivunapit', 'sivu-se'].includes(osumat.yliSe) && ['sivunapit', 'sivu-ed'].includes(osumat.alleEd) && osumat.vasen === 'km-nappi' &&
     !na1.jana && na1.s === na0.s + 1 && !na2.jana && na2.s === na0.s, JSON.stringify({ osumat, s: [na0.s, na1.s, na2.s], jana: [na1.jana, na2.jana] }));
   // Sivunvaihtopainikkeet asetuksista: kytkin on Sivut-sanan alla, ja vierityksessä se on pois käytöstä.
   await asetuksetM();
@@ -758,8 +781,11 @@ palvelin.listen(0, async () => {
   await asetuksetM(); await m.click('#sivunapit-kytkin button[data-kytkin="sivunapit"]'); await m.click('#asetukset [data-a="sivutus"] button[data-arvo="vieritys"]'); await m.waitForTimeout(100);
   // Asetukset pysyvät auki Liikkumisen vaihtuessa.
   // Vierityksessä kytkin on pois käytöstä luokalla pois (7.11.2026 alkaen sen napautus valitsee sivunkäännön), ei disabled-ominaisuudella.
-  const kytV = await m.evaluate(() => ({ pois: document.querySelector('#sivunapit-kytkin button[data-kytkin="sivunapit"]').classList.contains('pois'), nakyy: !document.querySelector('#sivunapit').hidden }));
+  const kytPois = await m.evaluate(() => document.querySelector('#sivunapit-kytkin button[data-kytkin="sivunapit"]').classList.contains('pois'));
   await m.click('#asetukset .sulje');
+  // Raskas teksti (Burckhardt) asetellaan vasta Asetusten sulkeutuessa (lykatty), joten sivunapit katoavat vasta silloin.
+  await m.waitForFunction(() => document.querySelector('#sivunapit').hidden, null, { timeout: 5000 }).catch(() => {});
+  const kytV = { pois: kytPois, nakyy: await m.evaluate(() => !document.querySelector('#sivunapit').hidden) };
   tulos('sivunvaihtopainikkeiden kytkin', Math.abs(kyt.ero - 16) < 0.6 && !kyt.pois && ilman.piilo && ilman.tallessa === 0 && kytV.pois && !kytV.nakyy, JSON.stringify({ kyt, ilman, kytV }));
   await m.context().close();
 
@@ -769,10 +795,12 @@ palvelin.listen(0, async () => {
   await mob360.goto(BASE + 'luin.html');
   await mob360.evaluate(md => { localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ sivutus: 'sivut', marginaali: 'levea', sivunapit: 1, av: 5 })); }, MD);
   // #tuo on samassa dokumentissa, joten asetukset luetaan vasta uudelleenlatauksessa.
-  await mob360.goto(BASE + 'luin.html#tuo'); await mob360.waitForTimeout(600); await mob360.reload(); await mob360.waitForTimeout(600);
+  await mob360.goto(BASE + 'luin.html#tuo'); await mob360.waitForTimeout(600); await mob360.reload(); await mob360.waitForTimeout(600); await valmis(mob360);
   const vapaa360 = () => mob360.evaluate(() => { const k = document.querySelector('#km-nappi').getBoundingClientRect(), n = document.querySelector('#palkki-nuoli').getBoundingClientRect(); return { x: (k.right + n.left) / 2, y: k.top + k.height / 2 }; });
   const kaista360 = async () => { const v = await vapaa360(); await mob360.mouse.click(v.x, v.y); await mob360.waitForTimeout(100); };
-  const seK = await mob360.evaluate(() => document.querySelector('#sivu-se').getBoundingClientRect().height);
+  // Sivunapit ovat koko alapalkin korkuiset (käyttäjän pyyntö 16.11.2026; ennen laatikoiden 34 px). Yläreuna on palkin yläviivan
+  // päällä (margin-top: -1px), joten nappi on rivin korkeus + 1 px.
+  const seK = await mob360.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(); return +(q('#sivu-se').height - q('#ala-rivi').height).toFixed(2); });
   await kaista360();
   // Ahdas navinäkymä (käyttäjän pyyntö 6.11.2026): 360 px:llä laatikkonapit mahtuvat alapalkkiin vain ilman palkkinuolta;
   // kirjanmerkki ja sivunapit ovat piilossa, eikä aikajanan alle jää riviä. Siirtymien kumousta ei ole (poistettu 6.11.2026).
@@ -787,7 +815,7 @@ palvelin.listen(0, async () => {
   // Mobiilissa laidat 17 px kummallakin puolella marginaalista riippumatta (tässä Reilu).
   const l3 = await laidat(mob360); await mob360.click('#lukija .ratas'); l3.raksi = await raksiKeski(mob360); await mob360.click('#asetukset .sulje');
   tulos('palkkien laidat mobiilissa (360 px, sivunapit)', laidatOk(l3, 17, 17), JSON.stringify(l3));
-  tulos('sivunapit laatikoiden korkuiset', m3.korkeus[0] === m3.korkeus[1], JSON.stringify(m3));
+  tulos('sivunapit alapalkin korkuiset', m3.korkeus[0] >= 0 && m3.korkeus[0] <= 1, JSON.stringify(m3));
   // Sisälmys (4.11.2026): Etsin ja Merkintöjen välissä samalla rivillä (5.11.2026; järjestys 7.11.2026), laatikko auki napista; napin painallus
   // uudelleen sulkee vain laatikon (navi auki, sivu sama; mobiilissa laatikko peittää koko tekstialueen 6.11.2026 alkaen,
   // joten tekstin napautusta ei voi kokeilla); raksi sulkee; kohdan valinta hyppää ja jättää majakan, mutta ei Palaa takaisin
@@ -851,7 +879,7 @@ palvelin.listen(0, async () => {
   lp.on('pageerror', e => sivuvirheet.push(e.message));
   await lp.goto(BASE + 'luin.html');
   await lp.evaluate(md => { localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ koko: 32, av: 5 })); }, MD);
-  await lp.goto(BASE + 'luin.html#tuo'); await lp.waitForTimeout(600); await lp.reload(); await lp.waitForTimeout(600);
+  await lp.goto(BASE + 'luin.html#tuo'); await lp.waitForTimeout(600); await lp.reload(); await lp.waitForTimeout(600); await valmis(lp);
   const leveys = () => lp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const yli32 = await leveys();
   await lp.evaluate(() => { const a = JSON.parse(localStorage.getItem('luin-asetukset')); a.koko = 19; localStorage.setItem('luin-asetukset', JSON.stringify(a)); });
@@ -884,7 +912,7 @@ palvelin.listen(0, async () => {
   tp.on('pageerror', e => sivuvirheet.push(e.message));
   await tp.goto(BASE + 'luin.html');
   await tp.evaluate(md => { localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 4 })); }, MD);
-  await tp.goto(BASE + 'luin.html#tuo'); await tp.waitForTimeout(600);
+  await tp.goto(BASE + 'luin.html#tuo'); await tp.waitForTimeout(600); await valmis(tp);
   const tila2 = () => tp.evaluate(() => ({ yla: getComputedStyle(document.querySelector('.ylapalkki')).display !== 'none', jana: !document.querySelector('#jana').hidden,
     mob: document.body.classList.contains('mobiili'), teksti: document.querySelector('#ala-rivi').innerText.trim(), pros: getComputedStyle(document.querySelector('#jana-pros')).display !== 'none' && /^\d+ %$/.test(document.querySelector('#jana-pros').textContent), ala: !document.querySelector('#ala-pros'),
     nuoli: (n => n.display === 'none' ? 'ei' : (n.transform !== 'none' ? 'alas' : 'ylös'))(getComputedStyle(document.querySelector('#palkki-nuoli'))) }));
@@ -1004,7 +1032,7 @@ palvelin.listen(0, async () => {
   // Maalaustestit olettavat sukkelan alleviivauksen (oletuksena pois 7.11.2026 alkaen). about:blank välissä, jotta sivu
   // latautuu uudelleen ja lukee asetukset: pelkkä #tuo samaan osoitteeseen ei lataa sivua.
   await mp.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 7, auto: 1 })); }, MD);
-  await mp.goto('about:blank'); await mp.goto(BASE + 'luin.html#tuo'); await mp.waitForTimeout(600);
+  await mp.goto('about:blank'); await mp.goto(BASE + 'luin.html#tuo'); await mp.waitForTimeout(600); await valmis(mp);
   // Käännös ei ole oletuksena valikossa (av 6, käyttäjän päätös 5.11.2026); kytketään päälle valikon järjestystä ja DeepL:ää varten.
   await mp.evaluate(() => { window.__luin.aset.kaannos = 1; });
   // Pitkän kappaleen sanojen keskikohdat (sanan kolmas merkki), kappale ruudun keskellä.
@@ -1013,7 +1041,7 @@ palvelin.listen(0, async () => {
     el.scrollIntoView({ block: 'center' });
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = []; let t;
     while ((t = tw.nextNode())) { if (t.parentElement.closest('.sidenote, .fnref')) continue; const re = /[\p{L}]{6,}/gu; let m;
-      while ((m = re.exec(t.data))) { const q = document.createRange(); q.setStart(t, m.index + 2); q.setEnd(t, m.index + 3); const r = q.getClientRects()[0]; if (r) out.push({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); } }
+      while ((m = re.exec(t.data))) { const q = document.createRange(); q.setStart(t, m.index + 2); q.setEnd(t, m.index + 3); const r = q.getClientRects()[0]; if (r) out.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: m[0] }); } }
     return { b: +el.dataset.b, s: out };
   });
   const mtila = () => mp.evaluate(() => {
@@ -1041,9 +1069,10 @@ palvelin.listen(0, async () => {
   const paat = await mp.evaluate(() => [document.querySelectorAll('mark.k-alku').length, document.querySelectorAll('mark.k-loppu').length]);
   tulos('kahva: ote rivin keskellä ulospäin, nuolikursori', ks.length === 2 && paat[0] === 1 && paat[1] === 1 && ks.every(k => Math.abs(k.oteY) < .3 && k.oteUlos) &&
     ks[0].kursori === 'w-resize' && ks[1].kursori === 'e-resize', JSON.stringify({ ks, paat }));
-  // Pääty mitataan kuvasta sarakkeittain (laitepikseleinä, tiheydellä 1 ja 2, ruosteella ja okralla): pystyviiva on --ali-vw:n
-  // levyinen eli 1 CSS-pikseli, alleviivaus päättyy siihen ilman tynkää tai rakoa, viiva ei siirry päätyluokasta, pystyviiva
-  // ulottuu viivan alle ja ylös muttei oman rivinsä sisältöalueen yläpuolelle.
+  // Pääty mitataan kuvasta laitepikseleinä (tiheydellä 1 ja 2, ruosteella ja okralla): pystyviiva on --ali-vw:n levyinen eli
+  // 1 CSS-pikseli, alleviivaus päättyy siihen ilman tynkää tai rakoa, viiva ei siirry päätyluokasta, pystyviiva ulottuu viivan alle
+  // ja ylös muttei oman rivinsä sisältöalueen yläpuolelle, yläpään T on yhtä leveä kummallakin puolella (--ali-tv) ja alapään
+  // kaari ulottuu pystyviivan kummallekin puolelle. Alleviivauksen kaista luetaan kuvasta ilman päätyluokkaa.
   const pcdp = await mk.newCDPSession(mp);
   // Kuva CDP:llä: Playwrightin kuvakaappaus ei noudata CDP:n tiheyttä. Rajaus on dokumentin koordinaateissa.
   const kuvaa = async c => { const v = await mp.evaluate(() => [visualViewport.pageLeft, visualViewport.pageTop]);
@@ -1052,34 +1081,40 @@ palvelin.listen(0, async () => {
     await pcdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: tiheys, mobile: false });
     await mp.evaluate(o => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.toggle('okra', o)); window.dispatchEvent(new Event('scroll')); }, okra);
     await mp.waitForTimeout(120);
-    const g = await mp.evaluate(() => [...document.querySelectorAll('.kahva')].map(k => ({ x: parseFloat(k.style.left), y: parseFloat(k.style.top), h: parseFloat(k.style.getPropertyValue('--kh')),
-      s: k.dataset.paa === 'loppu' ? 1 : -1, paa: k.dataset.paa, fs: parseFloat(getComputedStyle(document.querySelector('mark.k-' + k.dataset.paa)).fontSize),
-      vw: parseFloat(document.querySelector('mark.k-' + k.dataset.paa).style.getPropertyValue('--ali-vw')) })));
+    const g = await mp.evaluate(() => [...document.querySelectorAll('.kahva')].map(k => { const m = document.querySelector('mark.k-' + k.dataset.paa);
+      return { x: parseFloat(k.style.left), y: parseFloat(k.style.top), h: parseFloat(k.style.getPropertyValue('--kh')), s: k.dataset.paa === 'loppu' ? 1 : -1, paa: k.dataset.paa,
+        fs: parseFloat(getComputedStyle(m).fontSize), vw: parseFloat(m.style.getPropertyValue('--ali-vw')), tv: parseFloat(m.style.getPropertyValue('--ali-tv')) }; }));
     const out = [];
     for (const k of g) {
-      const clip = { x: Math.floor(k.x - 20), y: Math.floor(k.y) - 6, width: 40, height: Math.ceil(k.h) + 12 };
+      const clip = { x: Math.floor(k.x - 20), y: Math.floor(k.y) - 6, width: 40, height: Math.ceil(k.h + .3 * k.fs) + 12 };
       const b1 = await kuvaa(clip);
       await mp.evaluate(p => document.querySelector('mark.k-' + p).classList.remove('k-' + p), k.paa);
       const b0 = await kuvaa(clip);
       await mp.evaluate(() => window.dispatchEvent(new Event('scroll'))); await mp.waitForTimeout(80);
-      const sar = await mp.evaluate(async ([kuvat, okra]) => Promise.all(kuvat.map(async b64 => {
+      const [[m1, m1p], [m0]] = await mp.evaluate(async ([kuvat, okra]) => Promise.all(kuvat.map(async b64 => {
         const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
         const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const q = c.getContext('2d'); q.drawImage(bm, 0, 0);
         const d = q.getImageData(0, 0, c.width, c.height).data;
         const vari = (x, y) => { const i = (y * c.width + x) * 4, R = d[i], G = d[i + 1], B = d[i + 2]; return okra ? R > 150 && G > 100 && B < 110 && R - B > 70 : R - B > 45 && G < R - 25; };
-        const out = [];
-        for (let x = 0; x < c.width; x++) { let ala = -1, yla = -1, n = 0; for (let y = 0; y < c.height; y++) if (vari(x, y)) { ala = y; if (yla < 0) yla = y; n++; } out.push([ala, yla, n]); }
-        return out;
+        // Pehmeä maski kaarelle: sen terävät kärjet ovat tiheydellä 1 osittain peittäviä pikseleitä, joita tiukka maski ei tunnista.
+        const savy = (x, y) => { const i = (y * c.width + x) * 4; return d[i] - d[i + 2] > 30 && d[i + 1] < d[i]; };
+        const rivit = [], rivitP = []; for (let y = 0; y < c.height; y++) { let r = '', q = ''; for (let x = 0; x < c.width; x++) { r += vari(x, y) ? '#' : '.'; q += savy(x, y) ? '#' : '.'; } rivit.push(r); rivitP.push(q); }
+        return [rivit, rivitP];
       })), [[b1, b0], okra]);
-      const sc = tiheys, [s1, s0] = sar, pitka = k.fs * sc * .8;
-      const pysty = s1.map((v, x) => v[2] > pitka ? x : -1).filter(x => x >= 0), p = pysty[0], pz = pysty[pysty.length - 1];
-      const vaaka = s1.map((v, x) => v[2] > 0 && v[2] <= pitka ? x : -1).filter(x => x >= 0);
-      const ulko = k.s > 0 ? vaaka.filter(x => x > pz) : vaaka.filter(x => x < p);
-      const vaakaAla = [...new Set(vaaka.map(x => s1[x][0]))], siirto = vaaka.filter(x => s0[x][2] > 0 && s0[x][0] !== s1[x][0]);
-      const r = p === undefined ? { paa: k.paa, ei: 'pystyviivaa ei löydy', vaakaAla } : {
-        paa: k.paa, leveys: pysty.length, odotus: Math.round(k.vw * sc), yhtena: pz - p + 1 === pysty.length, tynka: ulko.length, rako: s1[k.s > 0 ? p - 1 : pz + 1][2] === 0, vaakaAla, siirto: siirto.length,
-        ali: +((s1[p][0] - vaakaAla[0]) / sc / k.fs).toFixed(3), yla: +((clip.y + s1[p][1] / sc - k.y) / k.fs).toFixed(3) };
-      out.push(r);
+      const sc = tiheys, W = m1[0].length, H = m1.length, pitka = k.fs * sc * .8, X = [...Array(W).keys()];
+      const sar = m => X.map(x => { let ala = -1, yla = -1, n = 0; for (let y = 0; y < H; y++) if (m[y][x] === '#') { ala = y; if (yla < 0) yla = y; n++; } return [ala, yla, n]; });
+      const s1 = sar(m1), pysty = X.filter(x => s1[x][2] > pitka), p = pysty[0], pz = pysty[pysty.length - 1];
+      const xs = k.s > 0 ? 1 : W - 2, kaistaR = [...Array(H).keys()].filter(y => m0[y][xs] === '#'), v1 = kaistaR[0], v2 = kaistaR[kaistaR.length - 1];
+      if (p === undefined || v1 === undefined) { out.push({ paa: k.paa, ei: p === undefined ? 'pystyviivaa ei löydy' : 'kaistaa ei löydy' }); continue; }
+      const kaista = (m, x) => { for (let y = v1; y <= v2; y++) if (m[y][x] === '#') return true; return false; };
+      const ulko = X.filter(x => (k.s > 0 ? x > pz : x < p) && kaista(m1, x));
+      const pohja = (m, x) => { let y = v1; if (m[y][x] !== '#') return -1; while (y + 1 < H && m[y + 1][x] === '#') y++; return y; };
+      const siirto = X.filter(x => (k.s > 0 ? x < p - 6 * sc : x > pz + 6 * sc) && pohja(m0, x) !== pohja(m1, x));
+      const t0 = s1[p][1]; let tL = p, tR = pz; while (tL > 0 && m1[t0][tL - 1] === '#') tL--; while (tR < W - 1 && m1[t0][tR + 1] === '#') tR++;
+      const kaari = puoli => X.filter(x => (puoli < 0 ? x < p : x > pz) && [...Array(H).keys()].some(y => y > v2 + 1 && y <= s1[p][0] + .2 * k.fs * sc && m1p[y][x] === '#')).length;
+      out.push({ paa: k.paa, leveys: pysty.length, odotus: Math.round(k.vw * sc), yhtena: pz - p + 1 === pysty.length, tynka: ulko.length, rako: !kaista(m1, k.s > 0 ? p - 1 : pz + 1),
+        siirto: siirto.length, ali: +((s1[p][0] - v2) / sc / k.fs).toFixed(3), yla: +((clip.y + t0 / sc - k.y) / k.fs).toFixed(3),
+        t: [p - tL, tR - pz], tOdotus: Math.round(k.tv * sc), kaari: [kaari(-1), kaari(1)] });
     }
     return out;
   };
@@ -1088,8 +1123,8 @@ palvelin.listen(0, async () => {
   await pcdp.send('Emulation.clearDeviceMetricsOverride');
   await mp.evaluate(() => { const h = window.__luin.kahvat(); document.querySelectorAll('mark.ali[data-h="' + h.id + '"]').forEach(m => m.classList.remove('okra')); window.dispatchEvent(new Event('scroll')); });
   await mp.waitForTimeout(120);
-  tulos('kahvan pääty: hiusviiva ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === r.odotus && r.yhtena && r.leveys === t.tiheys && r.tynka === 0 && !r.rako &&
-    r.vaakaAla.length === 1 && r.siirto === 0 && r.ali >= .18 && r.ali <= .32 && r.yla > 0 && r.yla < .3)), JSON.stringify(pt));
+  tulos('kahvan pääty: pystyviiva, T ja kaari ilman tynkää ja rakoa, viiva paikallaan', pt.every(t => t.r.length === 2 && t.r.every(r => r.leveys === r.odotus && r.yhtena && r.leveys === t.tiheys && r.tynka === 0 && !r.rako &&
+    r.siirto === 0 && r.ali >= .18 && r.ali <= .32 && r.yla > 0 && r.yla < .3 && r.t[0] === r.tOdotus && r.t[1] === r.tOdotus && r.kaari[0] > 0 && r.kaari[1] > 0)), JSON.stringify(pt));
   const oma = await mp.evaluate(() => [document.documentElement.classList.contains('oma-maalaus'), getComputedStyle(document.querySelector('#teksti')).userSelect]);
   tulos('Luinin maalaus sanarajoihin ilman selaimen valintaa', oma[0] && oma[1] === 'none' && m0.n === 1 && m0.reunat && m0.sel === '' && !m0.kahvat && !m0.pop &&
     m1.kahvat && m1.kahvaEro.every(v => v < .5) && /rivi/.test(m1.pop), JSON.stringify({ oma, m0, m1 }));
@@ -1171,7 +1206,7 @@ palvelin.listen(0, async () => {
     const kk = await b.newContext({ viewport: { width: 412, height: 824 } }), kq = await kk.newPage();
     await kq.goto(BASE + 'luin.html');
     await kq.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 7, auto: 1 })); }, MD);
-    await kq.goto('about:blank'); await kq.goto(BASE + 'luin.html#tuo'); await kq.waitForTimeout(600);
+    await kq.goto('about:blank'); await kq.goto(BASE + 'luin.html#tuo'); await kq.waitForTimeout(600); await valmis(kq);
     const g = await kq.evaluate(() => {
       const ps = [...document.querySelectorAll('#teksti p[data-b]')], ar = document.querySelector('#teksti').getBoundingClientRect();
       const rivit = el => { const r = document.createRange(); r.selectNodeContents(el); const o = {};
@@ -1231,7 +1266,10 @@ palvelin.listen(0, async () => {
   // takaisin ei pääse (käyttäjän linjaus 5.11.2026: Luin ei ole selain), lisää vie sanan Wikisanakirjan sivulle.
   sw = await sanat();
   const nEnnen = (await mtila()).n;
-  await mp.mouse.dblclick(sw.s[4].x, sw.s[4].y); await mp.waitForTimeout(350);
+  // Pienellä alkava sana: isolla alkavasta sanaselitys hakee myös pienellä kirjoitetun (Germany, germany), ja tekosanakirja
+  // vastaa kaikkeen, jolloin osumia olisi kaksi.
+  const skSana = sw.s.find((x, i) => i >= 4 && /^\p{Ll}/u.test(x.w)) || sw.s[4];
+  await mp.mouse.dblclick(skSana.x, skSana.y); await mp.waitForTimeout(350);
   const sk1 = await mp.evaluate(() => ({ luokka: document.querySelector('#pop').className, teksti: document.querySelector('#pop').innerText, linkit: [...document.querySelectorAll('#pop button.sk-sana')].map(x => x.dataset.sana),
     takaisin: !!document.querySelector('#pop .sk-takaisin'), lisaa: (document.querySelector('#pop a.sk-lisa') || {}).href || '' }));
   const sk1t = await mtila();
@@ -1248,7 +1286,8 @@ palvelin.listen(0, async () => {
   tulos('käännösnapin vihje kertoo DeepL:n ja uuden välilehden', /DeepL/.test(kaannaVihje) && /välilehte/.test(kaannaVihje), kaannaVihje);
   await mp.click('#pop button[data-k="kaanna"]');
   const dl = await mp.evaluate(() => window.__avattu.pop() || '');
-  tulos('käännös DeepL-osoitteeseen', /^https:\/\/www\.deepl\.com\/translator#(fi|en|de|fr|sv)\/(fi|en)\/[^/]+$/.test(dl), dl.slice(0, 90));
+  // Kohdekieli: suomesta latinaksi (käyttäjän pyyntö 10.11.2026), muista suomeksi.
+  tulos('käännös DeepL-osoitteeseen', /^https:\/\/www\.deepl\.com\/translator#(fi\/la|(en|de|fr|sv|la)\/fi)\/[^/]+$/.test(dl), dl.slice(0, 90));
   await mp.keyboard.press('Escape');
   // Selaimen tapa: teksti valittavissa kuten ennen.
   await mp.evaluate(() => { const a = JSON.parse(localStorage.getItem('luin-asetukset')); a.maalaus = 'selain'; localStorage.setItem('luin-asetukset', JSON.stringify(a)); });
@@ -1267,7 +1306,7 @@ palvelin.listen(0, async () => {
   await kp2.goto(BASE + 'luin.html');
   // Vieritys ja sukkela alleviivaus: kosketusnäytön ensikäytön oletus on 7.11.2026 alkaen sivunkääntö ilman sukkelaa.
   await kp2.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 7, auto: 1, sivutus: 'vieritys' })); }, MD);
-  await kp2.goto('about:blank'); await kp2.goto(BASE + 'luin.html#tuo'); await kp2.waitForTimeout(600);
+  await kp2.goto('about:blank'); await kp2.goto(BASE + 'luin.html#tuo'); await kp2.waitForTimeout(600); await valmis(kp2);
   await kp2.evaluate(() => { window.__luin.aset.kaannos = 1; });
   const ksanat = await kp2.evaluate(() => {
     const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 300);
@@ -1321,7 +1360,11 @@ palvelin.listen(0, async () => {
     let ero = 0;
     po.forEach((r, i) => { const k = pk[i]; if (!r || !k || !r.width) return; ero = Math.max(ero, Math.abs(r.left - or.left - (k.left - kr.left) / 1.25), Math.abs(r.top - or.top - (k.top - kr.top) / 1.25)); });
     const vr = L.querySelector('.l-varsi').getBoundingClientRect(), klop = pk[Math.max(z.s, z.e - 1)];
-    return { lupa: true, x, riviYla: lop.top, w: lr.width, h: lr.height, ylapuolella: lr.bottom <= lop.top, ero: +ero.toFixed(2), varsi: +Math.abs(vr.left + vr.width / 2 - klop.right).toFixed(2),
+    // Odotettu koko (luin.html lupaPaikka()): leveys 8 × 0,546 em, korkeus ylemmän rivin perusviivan yläpuolelta (0,12 em)
+    // alleviivauksen alle (0,1 em), kerrottuna 1,25:llä; reunus 2 px.
+    const em = parseFloat(getComputedStyle(document.querySelector('#teksti')).fontSize), cs = getComputedStyle(n.blocks[z.b]), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight);
+    const wOd = Math.round(8 * .546 * em * 1.25) + 2, hOd = Math.round((lop.height * 6 / 28 + lh + .22 * fs) * 1.25) + 2;
+    return { lupa: true, x, riviYla: lop.top, w: lr.width, h: lr.height, wOd, hOd, ylapuolella: lr.bottom <= lop.top, ero: +ero.toFixed(2), varsi: +Math.abs(vr.left + vr.width / 2 - klop.right).toFixed(2),
       varsiLasissa: vr.left > lr.left && vr.right < lr.right, varjo: getComputedStyle(L).boxShadow, pointer: getComputedStyle(L).pointerEvents };
   });
   const kote = () => kp2.evaluate(() => { const k = document.querySelector('.kahva[data-paa="loppu"]'), r = k.querySelector('.k-ote').getBoundingClientRect(); return { x: r.left + 26, y: r.top + 12, kx: parseFloat(k.style.left) }; });
@@ -1346,7 +1389,7 @@ palvelin.listen(0, async () => {
   const lu3 = await lupaTila();
   await kosk('touchEnd'); await kp2.waitForTimeout(300);
   const lu4 = await lupaTila();
-  tulos('suurennuslasi kahvan kosketusvedossa', [lu0, lu1, lu3].every(t => t.lupa && t.w === 106 && t.h === 53 && t.ylapuolella && t.ero < .5 && t.varsi < .5 && t.varsiLasissa &&
+  tulos('suurennuslasi kahvan kosketusvedossa', [lu0, lu1, lu3].every(t => t.lupa && Math.abs(t.w - t.wOd) <= 1 && Math.abs(t.h - t.hOd) <= 1 && t.ylapuolella && t.ero < .5 && t.varsi < .5 && t.varsiLasissa &&
     t.varjo === 'none' && t.pointer === 'none') && lu1.x.length > lu0.x.length && !lu4.lupa, JSON.stringify({ lu0, lu1, lu4: lu4.lupa }));
   const jalkeen = await kp2.evaluate(() => document.querySelector('#kahvat').hidden);
   tulos('kosketusveto: kahvat näkyvissä vedon aikana ja jälkeen', vedossa.nak === 'visible,visible' && !jalkeen, JSON.stringify({ vedossa, jalkeen }));
@@ -1382,7 +1425,7 @@ palvelin.listen(0, async () => {
   await tp2.goto(BASE + 'luin.html');
   // Sukkela alleviivaus päälle ja sivu ladataan uudelleen (about:blank välissä), jotta veto tekee alleviivauksen.
   await tp2.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 7, auto: 1 })); }, MD);
-  await tp2.goto('about:blank'); await tp2.goto(BASE + 'luin.html#tuo'); await tp2.waitForTimeout(600);
+  await tp2.goto('about:blank'); await tp2.goto(BASE + 'luin.html#tuo'); await tp2.waitForTimeout(600); await valmis(tp2);
   const ts = await tp2.evaluate(() => { const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 600 && !x.querySelector('.sidenote')) || [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 600);
     el.scrollIntoView({ block: 'center' });
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), o = []; let t; while ((t = tw.nextNode())) { if (t.parentElement.closest('.sidenote, .fnref')) continue; const re = /[\p{L}]{5,}/gu; let m;
@@ -1426,7 +1469,7 @@ palvelin.listen(0, async () => {
   const hcdp = await hk.newCDPSession(hp); const hko = (type, x, y) => hcdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   await hp.goto(BASE + 'luin.html');
   await hp.evaluate(md => { localStorage.clear(); localStorage.setItem('luin-tuonti', JSON.stringify({ md, nimi: 'testi' })); localStorage.setItem('luin-asetukset', JSON.stringify({ av: 5, auto: 0 })); }, MD);
-  await hp.goto('about:blank'); await hp.goto(BASE + 'luin.html#tuo'); await hp.waitForTimeout(600);
+  await hp.goto('about:blank'); await hp.goto(BASE + 'luin.html#tuo'); await hp.waitForTimeout(600); await valmis(hp);
   const hs = await hp.evaluate(() => { const el = [...document.querySelectorAll('#teksti p[data-b]')].find(x => x.textContent.length > 300); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 200);
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), o = []; let t; while ((t = tw.nextNode())) { if (t.parentElement.closest('.sidenote, .fnref')) continue; const re = /[\p{L}]{6,}/gu; let m;
       while ((m = re.exec(t.data))) { const q = document.createRange(); q.setStart(t, m.index + 2); q.setEnd(t, m.index + 3); const r = q.getClientRects()[0]; if (r) o.push({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); } } return o; });

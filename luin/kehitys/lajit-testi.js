@@ -107,7 +107,7 @@ const maaritelmat = md => (md.match(/^\[\^[^\]]+\]: .*/gm) || []);
   await avaa(RUNO1);
   let t = await tila();
   const v1 = vertailu(RUNO1), kaikki1 = t;
-  tulos('valitsimet näkyvät runon sivulla', t.nakyy && !t.psNakyy && nimet(t.rivit) === 'kaikki* | Lönnrotin alaviitteet* | sananselitykset* | kommentaarit* | >folkloristiikka* | >kulttuurihistoria* | >kirjallisuus* | painetun Kalevalan ja käsikirjoituksen erot*',
+  tulos('valitsimet näkyvät runon sivulla (laajuusvalinnat myös)', t.nakyy && t.psNakyy && nimet(t.rivit) === 'kaikki* | Lönnrotin alaviitteet* | sananselitykset* | kommentaarit* | >folkloristiikka* | >kulttuurihistoria* | >kirjallisuus* | painetun Kalevalan ja käsikirjoituksen erot*',
     nimet(t.rivit));
   tulos('määrät nimien perässä', t.rivit.filter(r => / \d[\d  ]*\*?$/.test(r)).length === 6, t.rivit.join(' | '));
   tulos('oletus: sama leike kuin pesukoneen', v1 && ilmanPaivaa(t.md) === ilmanPaivaa(v1), t.sanoja + ' sanaa, ' + maaritelmat(t.md).length + ' alaviitettä');

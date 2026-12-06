@@ -89,25 +89,35 @@
   .ps-kirjat button { min-width: 34px; min-height: 34px; padding: 0 6px; font-size: .86rem; border-color: var(--viiva); color: var(--harmaa); }
   .ps-kirjat button[aria-pressed="true"] { background: var(--muste); border-color: var(--muste); color: var(--paperi); }
   .ps-kirjat button.kaikki { padding: 0 10px; }
+  /* Raamatun ryhmät (Uusi testamentti): salmiakkivalinnat kahdessa palstassa, kun ikkuna on leveä; luvun sivun tämä luku ja
+     tämä kirja koko leveydeltä, koska kirjan nimi on pitkä. */
+  .ps-ryhmat { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); column-gap: 10px; margin: 2px 0 0; }
+  .ps-ryhmat label.oma { grid-column: 1 / -1; }
   #ps-huomio { font-size: .8rem; font-style: italic; line-height: 1.4; color: var(--harmaa); margin: 2px 0 6px; }
   #ps-huomio:empty { display: none; }
   /* Alaviitteiden lajit (Avoin Kalevala): samat salmiakkivalinnat kuin Perseuksen kielissä; ryhmän (kommentaarit) alalajit
      sisennettyinä, lajin huomautusten määrä haaleana nimen perässä. */
   .lj-sis { padding-left: 26px; }
   .lj-maara { color: var(--harmaa); font-size: .76rem; margin-left: .3em; white-space: nowrap; }
+  /* Tekstin valinta: tekstit kahdessa palstassa, kun ikkunaan mahtuu (Raamattu 1933/38 on pisin nimi). */
+  .tv-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); column-gap: 10px; margin: 2px 0 0; }
+  #tv-variantit-rivi { margin: 0 0 6px; }
 </style>
 </head>
 <body>
 <main>
   <h1 id="otsikko">Luetaan sivua…</h1>
   <p class="meta" id="meta"></p>
-  <!-- Perseus (käyttäjän pyyntö 19.11.2026): mitä teoksesta poimitaan. Leikkuri ajetaan valinnan muuttuessa uudelleen. -->
+  <!-- Perseus (käyttäjän pyyntö 19.11.2026) ja Runebergin Raamattu: mitä teoksesta poimitaan. Leikkuri ajetaan valinnan
+       muuttuessa uudelleen. -->
   <div class="ps" id="ps" hidden>
     <fieldset id="ps-kielet"><legend class="ps-nimi">Kielet</legend>
       <label><span class="sal"><input type="radio" name="kielet" value="molemmat"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span id="ps-molemmat">alkuteksti ja käännös</span></label>
       <label><span class="sal"><input type="radio" name="kielet" value="alku"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span id="ps-alku">alkuteksti</span></label>
       <label><span class="sal"><input type="radio" name="kielet" value="kaannos"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span>englanninkielinen käännös</span></label>
     </fieldset>
+    <!-- Raamattu: ryhmät (evankeliumit, kirjeet …), jotka valitsevat kirjat; valinta muuttuu myös kirjanapeista. -->
+    <fieldset id="ps-ryhmat-osa"><legend class="ps-nimi">Poimitaan</legend><div class="ps-ryhmat" id="ps-ryhmat"></div></fieldset>
     <fieldset id="ps-kirjat-osa"><legend class="ps-nimi">Kirjat</legend>
       <div class="ps-kirjat" id="ps-kirjat"></div>
       <!-- Laajuus (21.11.2026): valitut kirjat yhdeksi tekstiksi tai jokainen omaksi tekstikseen pinoon. -->
@@ -118,10 +128,19 @@
     </fieldset>
     <p id="ps-huomio"></p>
   </div>
+  <!-- Tekstin valinta (laparola, uskonkirjat): teksti, toinen rinnalle jakeittain ja laparolassa SBL:n tekstivariantit. Leikkuri
+       ajetaan valinnan muuttuessa uudelleen. -->
+  <div class="ps" id="tv" hidden>
+    <fieldset><legend class="ps-nimi">Teksti</legend><div class="tv-lista" id="tv-tekstit"></div></fieldset>
+    <fieldset><legend class="ps-nimi">Rinnalla</legend><div class="tv-lista" id="tv-rinnalla"></div></fieldset>
+    <label id="tv-variantit-rivi"><span class="sal"><input type="checkbox" id="tv-variantit"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> tekstivariantit alaviitteinä</label>
+  </div>
   <!-- Alaviitteiden lajit: mitkä lähteen huomautukset tulevat alaviitteiksi. Leikkuri ajetaan valinnan muuttuessa uudelleen. -->
   <div class="ps" id="lj" hidden>
     <fieldset><legend class="ps-nimi">Alaviitteet</legend><div id="lj-lista"></div></fieldset>
   </div>
+  <template id="ps-ryhma"><label><span class="sal"><input type="radio" name="ryhma"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span></span></label></template>
+  <template id="tv-rivi"><label><span class="sal"><input type="radio"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span></span></label></template>
   <template id="lj-rivi"><label><span class="sal"><input type="checkbox"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> <span></span></label></template>
   <label id="valintarivi" hidden><span class="sal"><input type="checkbox" id="valinta"><svg viewBox="0 0 8 11" aria-hidden="true"><path class="sal-ulko" d="M4 .9L7.2 5.5L4 10.1L.8 5.5Z"/><path class="sal-sisa" d="M4 3.2L5.6 5.5L4 7.8L2.4 5.5Z"/></svg></span> Vain valittu kohta</label>
   <div class="napit">

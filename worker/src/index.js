@@ -1,3 +1,5 @@
+import { vahti } from "./vahti.js";
+
 const DEFAULT_ALLOWED = [
   "https://ollijuutilainen.github.io",
   "http://localhost:8080",
@@ -792,7 +794,8 @@ async function handlePalaute(req, env) {
 // jotta se ei jää pyyntölokeihin; tätä reittiä ei lokiteta. Vain luettelon palvelimet (NOUTO_LISTA, luettelon julkaisun
 // tuote) ja vain tekstiä: tämä ei ole avoin välityspalvelin. Uudelleenohjauksen kohdekin tarkistetaan. Vastaus on sivun tavut
 // sellaisinaan alkuperäisellä Content-Typellä (merkistö), ja X-Luin-Osoite kertoo lopullisen osoitteen. Virheet JSONina:
-// not_listed 403, upstream 502 (kentässä status), too_large 413, not_text 415. Palvelin www.-etuliitteellä ja ilman on sama
+// not_listed 403, upstream 502 (kentässä status), challenge 502 (robottitarkistus otsakkeista, kentissä status ja tarkistus; sitä ei
+// kierretä), too_large 413, not_text 415. Palvelin www.-etuliitteellä ja ilman on sama
 // (www.accesstoinsight.org ohjaa paljaaseen). Ohjausketjun aikana asetetut evästeet lähetetään ketjun seuraaville pyynnöille
 // kuten selain (OJS asettaa kielievästeen ja ohjaa samaan osoitteeseen); niitä ei säilytetä pyyntöjen välillä.
 const NOUTO_LISTA = "https://ollijuutilainen.github.io/luin/hakemisto/palvelimet.txt";
@@ -830,6 +833,14 @@ function noutoEvasteet(res, purkki) {
   }
 }
 
+// Robottitarkistus vastauksen otsakkeista: Cloudflare (cf-mitigated: challenge) ja AWS WAF (x-amzn-waf-action). Sivun sisällöstä
+// tunnistaa luin/nouto.js (Anubis vastaa 200:lla).
+function noutoTarkistus(res) {
+  if ((res.headers.get("cf-mitigated") || "").toLowerCase() === "challenge") return "Cloudflare";
+  if (/^(challenge|captcha)$/i.test(res.headers.get("x-amzn-waf-action") || "")) return "AWS WAF";
+  return "";
+}
+
 function noutoOsoite(s) {
   let u;
   try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
@@ -863,6 +874,8 @@ async function handleNouto(req) {
     res = null;
   }
   if (!res) return errorResponse("redirects", 502);
+  const tarkistus = noutoTarkistus(res);
+  if (tarkistus) return jsonResponse({ error: "challenge", status: res.status, tarkistus }, { status: 502, headers: { "Cache-Control": "no-store" } });
   if (!res.ok) return jsonResponse({ error: "upstream", status: res.status }, { status: 502, headers: { "Cache-Control": "no-store" } });
   const tyyppi = res.headers.get("content-type") || "";
   if (tyyppi && !NOUTO_TEKSTI.test(tyyppi)) return errorResponse("not_text", 415);
@@ -962,11 +975,22 @@ function viideoName(name) {
   return t.replace(/^\d{1,3}(?:\s*[-.)–—:]\s*(?=\D)|\s+(?=\S))/, "").trim() || t;
 }
 
+// VideoKoti tallentaa koko kansion laitteelle (selaimen levytallennus). Sen avaimeksi tarvitaan tiedoston sisällön
+// tunniste, joka ei muutu linkin vanhetessa eikä nimen vaihtuessa: Dropboxin content_hash tai Driven md5Checksum.
+// size on tilan tarkistusta ja koko kansion latauspalkkia varten.
 const VIIDEO_KANSIO = {
   isName: isMp4Name,
   isDriveType: () => false,
   fileTitle: (name) => viideoName(name.replace(/\.[^.]+$/, "").replace(/_/g, " ")),
   setTitle: viideoName,
+  fileInfo: (file) => {
+    const o = {};
+    const hash = file.content_hash ? "d" + file.content_hash : file.md5Checksum ? "g" + file.md5Checksum : "";
+    if (/^[a-z0-9]{8,80}$/i.test(hash)) o.key = hash;
+    const size = Number(file.size);
+    if (Number.isFinite(size) && size > 0) o.size = size;
+    return o;
+  },
 };
 
 // Yhteinen järjestys molemmille: juuren tiedostot ovat ensimmäinen setti,
@@ -995,11 +1019,12 @@ function folderTracks(rootFiles, subFolders, kind = SOITIN_KANSIO) {
   return list;
 }
 
-function toPlayerFiles(list, urls) {
+function toPlayerFiles(list, urls, kind = SOITIN_KANSIO) {
   return list.map((f, i) => {
     const o = { title: f.title, url: urls[i] };
     if (f.set) o.set = true;
     if (f.name) o.name = f.name;
+    if (kind.fileInfo) Object.assign(o, kind.fileInfo(f.file));
     return o;
   });
 }
@@ -1099,7 +1124,7 @@ async function dropboxFolderFiles(folderUrl, env, kind = SOITIN_KANSIO) {
   const list = folderTracks(rootFiles, [...subFolders.values()], kind);
   const links = await Promise.all(list.map((f) =>
     dropboxRpc(token, "files/get_temporary_link", { path: f.file.path_lower })));
-  return toPlayerFiles(list, links.map((l) => l.link));
+  return toPlayerFiles(list, links.map((l) => l.link), kind);
 }
 
 // Käyttöönoton tarkistus: /api/dropbox vastaa {"ok":true}, kun salaisuudet
@@ -1138,7 +1163,7 @@ async function driveChildren(folderId, key, resourceKeys) {
   for (let i = 0; i < 3; i++) {
     const params = {
       q: `'${folderId}' in parents and trashed = false`,
-      fields: "nextPageToken,files(id,name,mimeType,resourceKey)",
+      fields: "nextPageToken,files(id,name,mimeType,resourceKey,size,md5Checksum)",
       pageSize: "1000",
       includeItemsFromAllDrives: "true",
     };
@@ -1182,7 +1207,7 @@ async function driveFolderFiles(folderUrl, env, origin, kind = SOITIN_KANSIO) {
   }));
 
   const list = folderTracks(rootFiles, subFolders, kind);
-  return toPlayerFiles(list, list.map((f) => driveFileUrl(f.file, origin)));
+  return toPlayerFiles(list, list.map((f) => driveFileUrl(f.file, origin)), kind);
 }
 
 // Käyttöönoton tarkistus: /api/drive. Kysytään olematonta tiedostoa: kelvollinen
@@ -1254,6 +1279,10 @@ async function handleDriveFile(req) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(vahti(env, controller.scheduledTime));
+  },
+
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const origin = req.headers.get("Origin") || "";
