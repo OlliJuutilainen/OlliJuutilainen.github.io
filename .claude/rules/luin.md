@@ -1163,6 +1163,11 @@ Ratkaisut, jotka näyttävät oudoilta mutta ovat mitattuja:
 - **Etukenttään vain se, mikä poikkeaa tekstistä päätellystä**: kandidaatintutkielma läpäisee Latomon tavulleen samana.
 - Kaikki on vapaaehtoista, otsikko riittää. *Tekstityyppi* on oletuksena *ei määritelty* (ei pakollista kategoriaa).
   Kaunokirjallisen tekstin `teos`-kenttä on *Kokoelma* (käyttäjän sateenvarjosana, ei *novellikokoelma*).
+- **Leike on blogi vain blogin merkeistä** (käyttäjän päätös: väärä blogi on pahempi kuin puuttuva laji, joka vaihdetaan SISUSTUKSESSA):
+  lisäosa kirjoittaa `tyyppi: blogi` sovitteesta (sivustolistan `data-laji="blogi"` = leike.js `BLOGISOVITTEET`) tai yleisellä leikkeellä
+  sivun merkeistä (`blogiko()`: yksi vahva tai neljä heikkoa, NewsArticle ei koskaan); Latomo päättelee tyypittömän leikkeen vain
+  osoitteesta ja sivuston nimestä (`leikkeenTyyppi()`). `blogiOsoite()` on molemmissa: muuta yhdessä. md.js:n `tyyppiAvain()` ei lue
+  muiden työkalujen yleisnimiä (`article`, `website`) lajiksi. Testit `blogi-testi.js` ja `latomo-testi.js` (*leikkeen laji*).
 - Ehdotukset muuttavat tekstikenttää vain napista. Myös luurangotus (`luuranko()`, opas 7.1): hyvin merkitty teksti ei saa
   rakenne-ehdotusta (`md-testi.js` tarkistaa).
 - **Leike tunnistetaan vain korvamerkistä `leikattu:`** (käyttäjän päätös): Latomossa ei ole muiden leiketyökalujen

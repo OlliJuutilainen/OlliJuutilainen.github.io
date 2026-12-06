@@ -23384,12 +23384,70 @@
 
   const otsikko = blogi ? blogi.otsikko || osoite
     : siisti(rivi(artikkeli && artikkeli.title || document.title), rivi(artikkeli && artikkeli.siteName)) || osoite;
+  /* Tekstin laji etukenttään (käyttäjän päätös): blogi vain, kun blogius tunnistetaan; mieluummin määrittelemätön kuin väärä,
+     koska lajin voi vaihtaa SISUSTUKSESSA. Sovitteen oma tyyppi voittaa. Sivustolistan blogit (sivustot.html, data-laji blogi)
+     ovat blogeja sovitteesta; muut sovitteet eivät saa arvausta. Yleisellä leikkeellä riittää yksi vahva merkki (blogisana
+     osoitteessa tai sivuston nimessä, blogialusta, schema.org Blog tai BlogPosting, Bloggerin tai Ghostin generator) tai neljä
+     heikkoa (WordPress, syöte, päivätty polku, kommentit, kirjoitussivun luokka, h-entry, avainsana- tai kategorialinkki, tekijä
+     ja julkaisuaika). Uutinen (schema.org NewsArticle) ei ole blogi. blogiOsoite() on sama kuin latomo.html:ssä: muuta yhdessä. */
+  const BLOGISOVITTEET = new Set(['blogger', 'forummagnum', 'hypotheses', 'lacanOnline', 'girardianLectionary', 'zettelkasten', 'substack', 'waitbutwhy']);
+  const BLOGIALUSTA = /(^|\.)(blogspot\.[a-z.]+|wordpress\.com|substack\.com|medium\.com|ghost\.io|tumblr\.com|livejournal\.com|typepad\.com|hypotheses\.org|over-blog\.com|blogg\.se|bearblog\.dev|micro\.blog|svbtle\.com|posthaven\.com|hashnode\.dev)$/i;
+  const BLOGISANA = /^(we)?blog(s|i|it|g|gar|gen|post|posts)?$/i;
+  function blogiOsoite(u) {
+    let a;
+    try { a = new URL(String(u || '').trim()); } catch (e) { return false; }
+    if (!/^https?:$/.test(a.protocol)) return false;
+    const host = a.hostname.toLowerCase();
+    if (BLOGIALUSTA.test(host) || host.split('.').some(x => /blog/.test(x))) return true;
+    return a.pathname.split('/').some(x => BLOGISANA.test(x));
+  }
+  // schema.org-tyypit JSON-LD:stä (myös @graph) ja mikrodatasta.
+  function skeemaTyypit() {
+    const t = [];
+    const kay = o => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) { o.forEach(kay); return; }
+      [].concat(o['@type'] || []).forEach(x => t.push(String(x)));
+      if (o['@graph']) kay(o['@graph']);
+    };
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(s => { try { kay(JSON.parse(s.textContent)); } catch (e) {} });
+    document.querySelectorAll('[itemtype]').forEach(e => (e.getAttribute('itemtype') || '').split(/\s+/).forEach(x => { if (x) t.push(x.replace(/^.*\//, '')); }));
+    return t;
+  }
+  function blogimerkit() {
+    const meta = n => { const e = document.querySelector('meta[name="' + n + '" i], meta[property="' + n + '" i]'); return e ? rivi(e.getAttribute('content')) : ''; };
+    const tyypit = skeemaTyypit(), gen = meta('generator');
+    const vahvat = [], heikot = [];
+    if (blogiOsoite(osoite)) vahvat.push('osoite');
+    if (/blog/i.test(meta('og:site_name') || (artikkeli && artikkeli.siteName) || '')) vahvat.push('nimi');
+    if (tyypit.some(x => /^(Blog|BlogPosting|LiveBlogPosting)$/.test(x))) vahvat.push('schema');
+    if (/^(blogger|ghost)\b/i.test(gen)) vahvat.push('generator');
+    if (/^wordpress\b/i.test(gen) || document.querySelector('link[href*="/wp-content/"], script[src*="/wp-content/"], link[rel="https://api.w.org/"]')) heikot.push('wordpress');
+    if (document.querySelector('link[rel~="alternate"][type="application/rss+xml"], link[rel~="alternate"][type="application/atom+xml"]')) heikot.push('syöte');
+    try { if (/\/(19|20)\d\d\/(0?[1-9]|1[0-2])\//.test(new URL(osoite).pathname)) heikot.push('päivätty'); } catch (e) {}
+    if (document.querySelector('#comments, #respond, .comments-area, .comment-list, .commentlist, #disqus_thread, .comment-respond')) heikot.push('kommentit');
+    if (/(^|\s)(single-post|post-template|postid-\d+)(\s|$)/.test(document.body ? document.body.className : '')) heikot.push('kirjoitussivu');
+    if (document.querySelector('.hentry, .h-entry')) heikot.push('h-entry');
+    if (document.querySelector('a[rel~="tag"], a[rel~="category"]')) heikot.push('avainsanat');
+    if ((artikkeli && artikkeli.byline || meta('author')) && (artikkeli && artikkeli.publishedTime || meta('article:published_time'))) heikot.push('tekijä ja aika');
+    const uutinen = tyypit.some(x => /NewsArticle$/.test(x));
+    return { vahvat, heikot, uutinen };
+  }
+  function blogiko() {
+    const m = blogimerkit();
+    return !m.uutinen && (m.vahvat.length > 0 || m.heikot.length >= 4);
+  }
+  function lajiOf(b) {
+    if (b) return b.tyyppi || (BLOGISOVITTEET.has(sovitin) ? 'blogi' : '');
+    if (sep) return '';
+    try { return blogiko() ? 'blogi' : ''; } catch (e) { return ''; }
+  }
   // Etukenttä ja otsikkorivi (sarjan leikkeille sama kuin pääleikkeelle; Perseuksen kirjat erikseen, 21.11.2026).
   function alkuOf(blogi, otsikko) {
     const p = new Date(), pv = n => String(n).padStart(2, '0');
     const etu = ['---'];
     const kentta = (avain, arvo) => { if (rivi(arvo)) etu.push(avain + ': ' + rivi(arvo)); };
-    kentta('tyyppi', blogi && blogi.tyyppi);
+    kentta('tyyppi', lajiOf(blogi));
     kentta('alaotsikko', blogi && blogi.alaotsikko);
     kentta('tekijä', blogi ? blogi.tekija : artikkeli && artikkeli.byline);
     kentta('teos', blogi && blogi.teos);

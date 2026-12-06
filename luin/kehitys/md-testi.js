@@ -85,6 +85,10 @@ sama('yhteisö', M.tekijat('Suomen evankelis-luterilainen kirkko'), 'Suomen evan
 
 // Teologian tyyli (2021) ja tutkielman kirjallisuusluettelo
 const V = M.kokoaViite;
+// Tyyppi lajiksi vain selvistä sanoista (käyttäjän päätös): muiden työkalujen yleisnimet jäävät määrittelemättä.
+sama('tyyppiAvain: selvät sanat', ['blogi', 'Blog post', 'verkkosivu', 'tieteellinen', 'scholarly', 'kaunokirjallinen', 'fiction'].map(M.tyyppiAvain).join(),
+  'blogi,blogi,blogi,tieteellinen,tieteellinen,kaunokirjallinen,kaunokirjallinen');
+sama('tyyppiAvain: yleisnimet määrittelemättä', ['article', 'artikkeli', 'website', 'web', 'site', 'news', 'uutinen', 'lehti', 'post', ''].map(M.tyyppiAvain).join(), ',,,,,,,,,');
 sama('viite: blogi', V({ tyyppi: 'blogi', 'tekijä': 'Risto Uro', julkaistu: '2017-04', otsikko: 'Auttaako evoluutio ymmärtämään uskontoa?', sivusto: 'Risto Uron blogi', 'lähde': 'http://blogs.helsinki.fi/uro/2017/04/', haettu: '2017-10-23' }),
   'Uro, Risto (2017). Auttaako evoluutio ymmärtämään uskontoa? *Risto Uron blogi* huhtikuu/2017. http://blogs.helsinki.fi/uro/2017/04/ (luettu 23.10.2017).');
 sama('viite: verkkosivu ilman tekijää', V({ tyyppi: 'blogi', otsikko: 'Mitä usko on?', sivusto: 'Suomen evankelis-luterilainen kirkko', 'lähde': 'https://evl.fi/tutki-uskoa/mita-usko-on', haettu: '25.10.2017' }),
