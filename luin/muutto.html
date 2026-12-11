@@ -9,17 +9,20 @@
   html { background: #fff; color: #222; color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
   @media (prefers-color-scheme: dark) { html { background: #0c0d0e; color: #ddd; color-scheme: dark; } }
   body { max-width: 32em; margin: 20vh auto; padding: 0 1.2em; }
+  a { color: inherit; display: inline-block; padding: .4em 0; }
 </style>
 <script>
-/* Luin muutti osoitteeseen tusinasoft.fi. github.io:n Luin-sivut ohjaavat tänne (paitsi Android-sovelluksessa), ja tämä sivu
+/* Luin muutti osoitteeseen tusinasoft.fi. github.io:n Luin-sivut ohjaavat tänne (myös sovelluksessa), ja tämä sivu
    vie laitteen Luin-muistin uuteen osoitteeseen, koska selaimen muisti on alkuperäkohtainen.
    Ensimmäisellä kerralla mukaan tulee kaikki: localStoragen luin-avaimet sekä tekstikannan (IndexedDB 'luin', luin/tekstit.js)
    tekstit ja siirto. Myöhemmin vain siirto (vanha Lukimeen-lisäosa kirjoittaa leikkeen github.io:n Latomoon), joka
    tyhjennetään täältä, kun se on perillä workerissa. Valmiit (luin-valmiit) ovat välimuistia eivätkä tule mukaan.
    Paketti pakataan (gzip) ja salataan AES-GCM:llä selaimessa; worker (/api/muutto) saa vain salatut osat, avain kulkee uuden
-   osoitteen #-osassa. Vastaanottaja on luin/vastaanotto.html. Jos lähetys epäonnistuu, mitään ei merkitä tehdyksi: tämä
-   välilehti palaa vanhaan sivuun (sessionStorage luin.jaa) ja seuraava avaus yrittää uudelleen. */
+   osoitteen #-osassa. Vastaanottaja on luin/vastaanotto.html. Jos lähetys epäonnistuu, mitään ei merkitä tehdyksi: sivu
+   kertoo virheen ja tarjoaa uuden yrityksen tai Luinin ilman pinoa. Vanhaan sivuun ei palata, koska github.io:ssa on vain
+   ohjaussivu. Ohjaussivun kehänesto (sessionStorage luin.ohjattu) nollataan, kun tämä sivu on latautunut. */
 (function () {
+  try { sessionStorage.removeItem('luin.ohjattu'); } catch (e) {}
   var API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/muutto';
   var UUSI = 'https://tusinasoft.fi/';
   var LIPPU = 'tusinasoft.luin.muutettu', OSA = 16 * 1024 * 1024, OSIA = 8;
@@ -84,10 +87,15 @@
   }
   function epaonnistui(e) {
     console.error('Luinin muutto:', e);
-    try { sessionStorage.setItem('luin.jaa', '1'); } catch (x) {}
-    var vanha = '../' + (kohde === 'luin' ? 'luin.html' : kohde + '.html') + (q ? '?' + q : '') + (h ? '#' + h : '');
-    kerro('Siirto ei onnistunut (' + (e && e.message || e) + '). Luin jatkaa vanhassa osoitteessa, ja siirtoa yritetään uudelleen ensi kerralla.');
-    setTimeout(function () { location.replace(vanha); }, 4000);
+    kerro('Pinon siirto uuteen osoitteeseen ei onnistunut (' + (e && e.message || e) + '). Pino on yhä tallessa vanhassa osoitteessa.');
+    var uudelleen = document.createElement('a'), ilman = document.createElement('a'), rivi = document.createElement('p');
+    uudelleen.href = location.href;
+    uudelleen.textContent = 'Yritä uudelleen';
+    uudelleen.addEventListener('click', function (ev) { ev.preventDefault(); location.reload(); });
+    ilman.href = UUSI + perille;
+    ilman.textContent = 'Avaa Luin ilman pinoa';
+    rivi.append(uudelleen, ' · ', ilman);
+    document.body.appendChild(rivi);
   }
 
   async function aja() {
