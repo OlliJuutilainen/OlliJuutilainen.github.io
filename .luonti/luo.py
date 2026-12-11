@@ -23,8 +23,7 @@ SIVUT = {
     'soitin/kayttoonotto.html': '/soitin/kayttoonotto', 'soitin/pikakayttoonotto.html': '/soitin/pikakayttoonotto',
     'soitin/lista/keikat.html': '/soitin/lista/keikat',
     'viideo/index.html': '/viideo/', 'viideo/uusi.html': '/viideo/uusi',
-    'jouluelokuvabingo.html': '/jouluelokuvabingo', 'lyriikkamuunnin.html': '/lyriikkamuunnin', 'vauva.html': '/vauva',
-    'MaailmankuvienKaantaja-v2.html': '/MaailmankuvienKaantaja-v2',
+    'jouluelokuvabingo.html': '/jouluelokuvabingo', 'lyriikkamuunnin.html': '/lyriikkamuunnin',
 }
 SELLAISENAAN = ['muutto.js', 'luin/muutto.html', 'sw.js']
 OHJAUS = re.compile(r"ollijuutilainen\.github\.io|muutto\.js|\bmuuta(Muisti)?\(")
