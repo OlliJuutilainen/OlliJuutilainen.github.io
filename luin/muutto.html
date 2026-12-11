@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Luin muuttaa</title>
+<style>
+  html { background: #fff; color: #222; color-scheme: light; font: 16px/1.5 system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { html { background: #0c0d0e; color: #ddd; color-scheme: dark; } }
+  body { max-width: 32em; margin: 20vh auto; padding: 0 1.2em; }
+</style>
+<script>
+/* Luin muutti osoitteeseen tusinasoft.fi. github.io:n Luin-sivut ohjaavat tänne (paitsi Android-sovelluksessa), ja tämä sivu
+   vie laitteen Luin-muistin uuteen osoitteeseen, koska selaimen muisti on alkuperäkohtainen.
+   Ensimmäisellä kerralla mukaan tulee kaikki: localStoragen luin-avaimet sekä tekstikannan (IndexedDB 'luin', luin/tekstit.js)
+   tekstit ja siirto. Myöhemmin vain siirto (vanha Lukimeen-lisäosa kirjoittaa leikkeen github.io:n Latomoon), joka
+   tyhjennetään täältä, kun se on perillä workerissa. Valmiit (luin-valmiit) ovat välimuistia eivätkä tule mukaan.
+   Paketti pakataan (gzip) ja salataan AES-GCM:llä selaimessa; worker (/api/muutto) saa vain salatut osat, avain kulkee uuden
+   osoitteen #-osassa. Vastaanottaja on luin/vastaanotto.html. Jos lähetys epäonnistuu, mitään ei merkitä tehdyksi: tämä
+   välilehti palaa vanhaan sivuun (sessionStorage luin.jaa) ja seuraava avaus yrittää uudelleen. */
+(function () {
+  var API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/muutto';
+  var UUSI = 'https://tusinasoft.fi/';
+  var LIPPU = 'tusinasoft.luin.muutettu', OSA = 16 * 1024 * 1024, OSIA = 8;
+  var p = new URLSearchParams(location.hash.slice(1));
+  var kohde = /^luin(\/[a-z-]+)?$/.test(p.get('k') || '') ? p.get('k') : 'luin';
+  var q = p.get('q') || '', h = p.get('h') || '';
+  // Luinin osoite on luin.html (tuotteen nimi); alasivut ovat päätteettömiä.
+  var perille = (kohde === 'luin' ? 'luin.html' : kohde) + (q ? '?' + q : '') + (h ? '#' + h : '');
+
+  function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function satunnainen(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+  function kerro(t) { var e = document.getElementById('tila'); if (e) e.textContent = t; }
+
+  function kanta() {
+    return new Promise(function (ok) {
+      var r;
+      try { r = indexedDB.open('luin', 1); } catch (e) { return ok(null); }
+      // Sama rakenne kuin luin/tekstit.js:ssä, jottei tyhjä kanta jää ilman varastoja.
+      r.onupgradeneeded = function () {
+        var d = r.result;
+        if (!d.objectStoreNames.contains('tekstit')) d.createObjectStore('tekstit');
+        if (!d.objectStoreNames.contains('siirto')) d.createObjectStore('siirto');
+      };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = r.onblocked = function () { ok(null); };
+    });
+  }
+  function lueKaikki(d, varasto) {
+    return new Promise(function (ok, ko) {
+      var o = {}, n = 0, tx = d.transaction(varasto, 'readonly'), c = tx.objectStore(varasto).openCursor();
+      c.onsuccess = function () { var k = c.result; if (k) { o[k.key] = k.value; n++; k.continue(); } };
+      tx.oncomplete = function () { ok(n ? o : null); };
+      tx.onerror = tx.onabort = function () { ko(tx.error); };
+    });
+  }
+  function tyhjenna(d, varasto) {
+    return new Promise(function (ok) {
+      var tx = d.transaction(varasto, 'readwrite'); tx.objectStore(varasto).clear();
+      tx.oncomplete = tx.onerror = tx.onabort = function () { ok(); };
+    });
+  }
+  async function pakkaa(obj) {
+    var raaka = new TextEncoder().encode(JSON.stringify(obj)), z = 0;
+    if (window.CompressionStream) {
+      raaka = new Uint8Array(await new Response(new Blob([raaka]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      z = 1;
+    }
+    var avain = satunnainen(32), iv = satunnainen(12);
+    var k = await crypto.subtle.importKey('raw', avain, 'AES-GCM', false, ['encrypt']);
+    var salattu = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, raaka));
+    return { salattu: salattu, avain: b64(avain), iv: b64(iv), z: z };
+  }
+  async function laheta(id, salattu) {
+    var n = Math.max(1, Math.ceil(salattu.length / OSA));
+    if (n > OSIA) throw new Error('liian suuri (' + Math.round(salattu.length / 1048576) + ' Mt)');
+    for (var i = 0; i < n; i++) {
+      kerro('Siirretään lukimen pinoa uuteen osoitteeseen… ' + (n > 1 ? (i + 1) + '/' + n : ''));
+      var r = await fetch(API + '?id=' + id + '&n=' + i, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: salattu.subarray(i * OSA, (i + 1) * OSA) });
+      if (!r.ok) throw new Error('worker vastasi ' + r.status);
+    }
+    return n;
+  }
+  function epaonnistui(e) {
+    console.error('Luinin muutto:', e);
+    try { sessionStorage.setItem('luin.jaa', '1'); } catch (x) {}
+    var vanha = '../' + (kohde === 'luin' ? 'luin.html' : kohde + '.html') + (q ? '?' + q : '') + (h ? '#' + h : '');
+    kerro('Siirto ei onnistunut (' + (e && e.message || e) + '). Luin jatkaa vanhassa osoitteessa, ja siirtoa yritetään uudelleen ensi kerralla.');
+    setTimeout(function () { location.replace(vanha); }, 4000);
+  }
+
+  async function aja() {
+    var eka = !localStorage.getItem(LIPPU), paketti = { v: 1 }, d = await kanta(), tyhja = true;
+    if (eka) {
+      var ls = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var a = localStorage.key(i);
+        if (a && a.indexOf('luin-') === 0) { ls[a] = localStorage.getItem(a); tyhja = false; }
+      }
+      paketti.ls = ls;
+      if (d) { paketti.t = await lueKaikki(d, 'tekstit'); if (paketti.t) tyhja = false; }
+    }
+    if (d) { paketti.s = await lueKaikki(d, 'siirto'); if (paketti.s) tyhja = false; }
+    if (tyhja) {
+      localStorage.setItem(LIPPU, '1');
+      location.replace(UUSI + perille);
+      return;
+    }
+    var pk = await pakkaa(paketti), id = b64(satunnainen(16));
+    var n = await laheta(id, pk.salattu);
+    localStorage.setItem(LIPPU, '1');
+    if (d && paketti.s) await tyhjenna(d, 'siirto');
+    var x = new URLSearchParams({ i: id, n: n, a: pk.avain, v: pk.iv, z: pk.z, k: kohde });
+    if (q) x.set('q', q);
+    if (h) x.set('h', h);
+    location.replace(UUSI + 'luin/vastaanotto#' + x);
+  }
+  addEventListener('DOMContentLoaded', function () { aja().catch(epaonnistui); });
+})();
+</script>
+</head>
+<body><p id="tila">Siirretään lukimen pinoa uuteen osoitteeseen…</p></body>
+</html>

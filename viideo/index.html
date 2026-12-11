@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VideoKoti</title>
+<style>html{background:#fff;color:#222;color-scheme:light;font:16px/1.5 system-ui,sans-serif}@media (prefers-color-scheme:dark){html{background:#0c0d0e;color:#ddd;color-scheme:dark}}body{max-width:32em;margin:20vh auto;padding:0 1.2em}a{color:inherit}</style>
+<script src="../muutto.js"></script>
+<script>
+  /* VideoKoti muutti osoitteeseen tusinasoft.fi: github.io vie koodin, kestot ja ohjaustilan sinne (muisti.html). Ei vanhassa
+     Android TV -sovelluksessa (WebView), eikä jos hyllyssä on ladattuja pätkiä: Cache API on alkuperäkohtainen, joten ne
+     jäisivät. Uusi sovellus avaa sivun kerran parametrilla muutto, joka siirtää aina (hylly ladataan uudelleen). */
+  (function () {
+    if (location.hostname !== "ollijuutilainen.github.io") return;
+    var s = location.search, pakota = /[?&]muutto(?:[=&]|$)/.test(s);
+    if (!pakota && (window.VideoKotiApp || /; wv\)/.test(navigator.userAgent))) return;
+    var m = function () { muutaMuisti("viideo/", ["viideo-koodi", "viideo-kestot", "viideo-ohjaus"]); };
+    if (pakota) {
+      s = s.replace(/([?&])muutto(?:=[^&]*)?(&|$)/, function (x, a, c) { return c ? a : ""; });
+      history.replaceState(null, "", location.pathname + s + location.hash);
+      return m();
+    }
+    if (!window.caches) return m();
+    caches.has("viideo-hylly-1").then(function (on) {
+      if (!on) return m();
+      return caches.open("viideo-hylly-1").then(function (c) { return c.keys(); }).then(function (k) { if (!k.length) m(); });
+    }).catch(m);
+  })();
+</script>
+</head>
+<body>
+<p>Sivu on muuttanut osoitteeseen <a href="https://tusinasoft.fi/viideo/">tusinasoft.fi/viideo/</a>.</p>
+</body>
+</html>
