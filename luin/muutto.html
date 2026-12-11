@@ -20,7 +20,8 @@
    Paketti pakataan (gzip) ja salataan AES-GCM:llä selaimessa; worker (/api/muutto) saa vain salatut osat, avain kulkee uuden
    osoitteen #-osassa. Vastaanottaja on luin/vastaanotto.html. Jos lähetys epäonnistuu, mitään ei merkitä tehdyksi: sivu
    kertoo virheen ja tarjoaa uuden yrityksen tai Luinin ilman pinoa. Vanhaan sivuun ei palata, koska github.io:ssa on vain
-   ohjaussivu. Ohjaussivun kehänesto (sessionStorage luin.ohjattu) nollataan, kun tämä sivu on latautunut. */
+   ohjaussivu. Ohjaussivun kehänesto (sessionStorage luin.ohjattu) nollataan, kun tämä sivu on latautunut. Siirtoteksti
+   näkyy vain, kun siirrettävää on: tyhjä muisti (esim. sovelluksen ensimmäinen käynnistys) vie perille ilman sitä. */
 (function () {
   try { sessionStorage.removeItem('luin.ohjattu'); } catch (e) {}
   var API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/muutto';
@@ -115,6 +116,7 @@
       location.replace(UUSI + perille);
       return;
     }
+    kerro('Siirretään lukimen pinoa uuteen osoitteeseen…');
     var pk = await pakkaa(paketti), id = b64(satunnainen(16));
     var n = await laheta(id, pk.salattu);
     localStorage.setItem(LIPPU, '1');
@@ -128,5 +130,5 @@
 })();
 </script>
 </head>
-<body><p id="tila">Siirretään lukimen pinoa uuteen osoitteeseen…</p></body>
+<body><p id="tila"></p></body>
 </html>
