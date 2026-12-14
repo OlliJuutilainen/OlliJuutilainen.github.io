@@ -24,19 +24,19 @@
    näkyy vain, kun siirrettävää on: tyhjä muisti (esim. sovelluksen ensimmäinen käynnistys) vie perille ilman sitä.
    Tämä tila ei saa tunnistaa sovellusta: Luin-sovellus 0.2 kulkee sen kautta ensimmäisellä käynnistyksellään.
 
-   Sovelluksen vaihto (#s=): Luin-sovelluksen paketin nimi vaihtui (fi.tusinasaa.luin → fi.tusinasoft.luin), ja uusi
+   Sovelluksen vaihto (#s=): Luin-sovelluksen paketin nimi vaihtui (fi.tusinasaa.luin → luin.tusina), ja uusi
    paketti on Androidille eri sovellus, jolla on oma tyhjä muisti. Sivu on siksi myös tusinasoft.fi:ssä.
    - s=uusi, uudessa sovelluksessa (sillassa LuinApp.vanhaLuin): ensimmäinen avaus, kun vanha sovellus on laitteella. Siirrä
      avaa vanhan sovelluksen tälle sivulle tilassa s=1; Aloita tyhjästä vie perille.
    - s=1, vanhassa sovelluksessa (LuinApp ilman vanhaLuinia; 0.2 tusinasoft.fi:ssä, 0.1 github.io:ssa): kaikki muisti
-     kuten ensimmäisellä kerralla yllä, ja vastaanotto-osoite annetaan uudelle sovellukselle (fi.tusinasoft.luin://vastaanotto#…),
+     kuten ensimmäisellä kerralla yllä, ja vastaanotto-osoite annetaan uudelle sovellukselle (luin.tusina://vastaanotto#…),
      joka avaa sen luin/vastaanotto.html:ssä. Vanhan muistiin ei kosketa, joten epäonnistunut siirto voidaan toistaa.
    Muualla tila ohitetaan. tusinasoft.fi:ssä ilman sovellustilaa ei ole mitään siirrettävää, joten sivu vie perille. */
 (function () {
   try { sessionStorage.removeItem('luin.ohjattu'); } catch (e) {}
   var API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/muutto';
   var UUSI = 'https://tusinasoft.fi/';
-  var SOVELLUS = 'fi.tusinasoft.luin://';
+  var SOVELLUS = 'luin.tusina://';
   var LIPPU = 'tusinasoft.luin.muutettu', OSA = 16 * 1024 * 1024, OSIA = 8;
   var p = new URLSearchParams(location.hash.slice(1));
   var A = window.LuinApp, uusiSovellus = !!A && typeof A.vanhaLuin === 'function';
