@@ -21,13 +21,27 @@
    osoitteen #-osassa. Vastaanottaja on luin/vastaanotto.html. Jos lähetys epäonnistuu, mitään ei merkitä tehdyksi: sivu
    kertoo virheen ja tarjoaa uuden yrityksen tai Luinin ilman pinoa. Vanhaan sivuun ei palata, koska github.io:ssa on vain
    ohjaussivu. Ohjaussivun kehänesto (sessionStorage luin.ohjattu) nollataan, kun tämä sivu on latautunut. Siirtoteksti
-   näkyy vain, kun siirrettävää on: tyhjä muisti (esim. sovelluksen ensimmäinen käynnistys) vie perille ilman sitä. */
+   näkyy vain, kun siirrettävää on: tyhjä muisti (esim. sovelluksen ensimmäinen käynnistys) vie perille ilman sitä.
+   Tämä tila ei saa tunnistaa sovellusta: Luin-sovellus 0.2 kulkee sen kautta ensimmäisellä käynnistyksellään.
+
+   Sovelluksen vaihto (#s=): Luin-sovelluksen paketin nimi vaihtui (fi.tusinasaa.luin → luin.tusina), ja uusi
+   paketti on Androidille eri sovellus, jolla on oma tyhjä muisti. Sivu on siksi myös tusinasoft.fi:ssä.
+   - s=uusi, uudessa sovelluksessa (sillassa LuinApp.vanhaLuin): ensimmäinen avaus, kun vanha sovellus on laitteella. Siirrä
+     avaa vanhan sovelluksen tälle sivulle tilassa s=1; Aloita tyhjästä vie perille.
+   - s=1, vanhassa sovelluksessa (LuinApp ilman vanhaLuinia; 0.2 tusinasoft.fi:ssä, 0.1 github.io:ssa): kaikki muisti
+     kuten ensimmäisellä kerralla yllä, ja vastaanotto-osoite annetaan uudelle sovellukselle (luin.tusina://vastaanotto#…),
+     joka avaa sen luin/vastaanotto.html:ssä. Vanhan muistiin ei kosketa, joten epäonnistunut siirto voidaan toistaa.
+   Muualla tila ohitetaan. tusinasoft.fi:ssä ilman sovellustilaa ei ole mitään siirrettävää, joten sivu vie perille. */
 (function () {
   try { sessionStorage.removeItem('luin.ohjattu'); } catch (e) {}
   var API = 'https://tusinasaa-worker.ollijuutilainen.workers.dev/api/muutto';
   var UUSI = 'https://tusinasoft.fi/';
+  var SOVELLUS = 'luin.tusina://';
   var LIPPU = 'tusinasoft.luin.muutettu', OSA = 16 * 1024 * 1024, OSIA = 8;
   var p = new URLSearchParams(location.hash.slice(1));
+  var A = window.LuinApp, uusiSovellus = !!A && typeof A.vanhaLuin === 'function';
+  var tila = p.get('s') === 'uusi' && uusiSovellus ? 'uusi' : p.get('s') === '1' && A && !uusiSovellus ? 'vanha' : '';
+  var MINNE = tila === 'vanha' ? 'uuteen Luin-sovellukseen' : 'uuteen osoitteeseen';
   var kohde = /^luin(\/[a-z-]+)?$/.test(p.get('k') || '') ? p.get('k') : 'luin';
   var q = p.get('q') || '', h = p.get('h') || '';
   // Luinin osoite on luin.html (tuotteen nimi); alasivut ovat päätteettömiä.
@@ -80,7 +94,7 @@
     var n = Math.max(1, Math.ceil(salattu.length / OSA));
     if (n > OSIA) throw new Error('liian suuri (' + Math.round(salattu.length / 1048576) + ' Mt)');
     for (var i = 0; i < n; i++) {
-      kerro('Siirretään lukimen pinoa uuteen osoitteeseen… ' + (n > 1 ? (i + 1) + '/' + n : ''));
+      kerro('Siirretään lukimen pinoa ' + MINNE + '… ' + (n > 1 ? (i + 1) + '/' + n : ''));
       var r = await fetch(API + '?id=' + id + '&n=' + i, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: salattu.subarray(i * OSA, (i + 1) * OSA) });
       if (!r.ok) throw new Error('worker vastasi ' + r.status);
     }
@@ -88,12 +102,13 @@
   }
   function epaonnistui(e) {
     console.error('Luinin muutto:', e);
-    kerro('Pinon siirto uuteen osoitteeseen ei onnistunut (' + (e && e.message || e) + '). Pino on yhä tallessa vanhassa osoitteessa.');
+    kerro('Pinon siirto ' + MINNE + ' ei onnistunut (' + (e && e.message || e) + '). Pino on yhä tallessa vanhassa '
+      + (tila === 'vanha' ? 'sovelluksessa.' : 'osoitteessa.'));
     var uudelleen = document.createElement('a'), ilman = document.createElement('a'), rivi = document.createElement('p');
     uudelleen.href = location.href;
     uudelleen.textContent = 'Yritä uudelleen';
     uudelleen.addEventListener('click', function (ev) { ev.preventDefault(); location.reload(); });
-    ilman.href = UUSI + perille;
+    ilman.href = tila === 'vanha' ? SOVELLUS + 'luin' : UUSI + perille;
     ilman.textContent = 'Avaa Luin ilman pinoa';
     rivi.append(uudelleen, ' · ', ilman);
     document.body.appendChild(rivi);
@@ -126,7 +141,67 @@
     if (h) x.set('h', h);
     location.replace(UUSI + 'luin/vastaanotto#' + x);
   }
-  addEventListener('DOMContentLoaded', function () { aja().catch(epaonnistui); });
+  // Vanha sovellus: kaikki muisti uudelle sovellukselle. Lippua ei katsota eikä siirtoa tyhjennetä (vanha jää ennalleen).
+  async function sovellukseen() {
+    var paketti = { v: 1, ls: {} }, d = await kanta(), tyhja = true;
+    for (var i = 0; i < localStorage.length; i++) {
+      var a = localStorage.key(i);
+      if (a && a.indexOf('luin-') === 0) { paketti.ls[a] = localStorage.getItem(a); tyhja = false; }
+    }
+    if (d) {
+      paketti.t = await lueKaikki(d, 'tekstit');
+      paketti.s = await lueKaikki(d, 'siirto');
+      if (paketti.t || paketti.s) tyhja = false;
+      d.close();
+    }
+    var url = SOVELLUS + 'luin';
+    if (!tyhja) {
+      kerro('Siirretään lukimen pinoa ' + MINNE + '…');
+      var pk = await pakkaa(paketti), id = b64(satunnainen(16));
+      var n = await laheta(id, pk.salattu);
+      var x = new URLSearchParams({ i: id, n: n, a: pk.avain, v: pk.iv, z: pk.z, k: kohde, s: 1 });
+      if (q) x.set('q', q);
+      if (h) x.set('h', h);
+      url = SOVELLUS + 'vastaanotto#' + x;
+    }
+    // Sovellus ei poistu sivulta (avaa uuden sovelluksen), joten ohje jää näkyviin.
+    kerro(tyhja ? 'Tässä sovelluksessa ei ollut siirrettävää. Tämän vanhan sovelluksen voi poistaa.'
+      : 'Pino, merkinnät ja tekstit on lähetetty uuteen Luin-sovellukseen. Kun pino näkyy siellä, tämän vanhan sovelluksen voi poistaa.');
+    var uusi = document.createElement('a'), rivi = document.createElement('p');
+    uusi.href = url;
+    uusi.textContent = 'Avaa uusi Luin';
+    rivi.appendChild(uusi);
+    document.body.appendChild(rivi);
+    location.href = url;
+  }
+
+  // Uusi sovellus: kysytään, haetaanko vanhan sovelluksen pino.
+  function kysy() {
+    kerro('Tällä laitteella on myös vanha Luin-sovellus. Uusi sovellus voi hakea siltä pinon, merkinnät, asetukset ja tekstit.');
+    var siirra = document.createElement('a'), tyhja = document.createElement('a'), rivi = document.createElement('p');
+    siirra.href = '#';
+    siirra.textContent = 'Siirrä vanhasta sovelluksesta';
+    siirra.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var ok = false;
+      try { ok = A.vanhaLuin(); } catch (e) {}
+      kerro(ok ? 'Vanha Luin-sovellus avautuu ja lähettää pinonsa tänne. Jos se ei avautunut, avaa se itse.'
+        : 'Vanhaa Luin-sovellusta ei löytynyt.');
+    });
+    tyhja.href = '/' + perille;
+    tyhja.textContent = 'Aloita tyhjästä';
+    rivi.append(siirra, ' · ', tyhja);
+    document.body.appendChild(rivi);
+  }
+
+  // Sovellus avaa tämän sivun uudelleen vain #-osa muuttuneena (esim. toinen Siirrä): ladataan alusta.
+  addEventListener('hashchange', function () { location.reload(); });
+  addEventListener('DOMContentLoaded', function () {
+    if (tila === 'uusi') return kysy();
+    if (tila === 'vanha') return sovellukseen().catch(epaonnistui);
+    if (location.origin + '/' === UUSI) return location.replace(UUSI + perille);
+    aja().catch(epaonnistui);
+  });
 })();
 </script>
 </head>
