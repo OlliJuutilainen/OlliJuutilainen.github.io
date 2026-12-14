@@ -18,7 +18,7 @@ SIVUT = {
     'tusinasoft.html': '/',
     'luin.html': '/luin.html', 'luin/latomo.html': '/luin/latomo', 'luin/latomo-ohje.html': '/luin/latomo-ohje',
     'luin/opisto.html': '/luin/opisto', 'luin/palaute.html': '/luin/palaute', 'luin/sanaselitys.html': '/luin/sanaselitys',
-    'luin/sivustot.html': '/luin/sivustot', 'luin/tietosuoja.html': '/luin/tietosuoja',
+    'luin/lukemisto.html': '/luin/lukemisto', 'luin/tietosuoja.html': '/luin/tietosuoja',
     'soitin/index.html': '/soitin/', 'soitin/uusi.html': '/soitin/uusi', 'soitin/ohje.html': '/soitin/ohje',
     'soitin/kayttoonotto.html': '/soitin/kayttoonotto', 'soitin/pikakayttoonotto.html': '/soitin/pikakayttoonotto',
     'soitin/lista/keikat.html': '/soitin/lista/keikat',
