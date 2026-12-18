@@ -10,8 +10,10 @@ import html, os, re, shutil, sys
 
 PAA = sys.argv[1]
 UUSI = 'https://tusinasoft.fi'
+# keickVALKin osoite on oma verkkotunnuksensa ilman /soitin-alkua.
+SOITIN = 'https://soitin.tusinasoft.fi'
 
-# Sivu → osoite tusinasoft.fi:ssä (vain linkiksi runkoon; ohjauksen tekevät skriptit).
+# Sivu → osoite tusinasoft.fi:ssä tai täysi osoite (vain linkiksi runkoon; ohjauksen tekevät skriptit).
 SIVUT = {
     'index.html': '/saa', 'tusinapaja.html': '/saa', 'minun-tusinasaa.html': '/maa', 'saa.html': '/saa', 'maa.html': '/maa',
     'oma-tusinasaa.html': '/oma-tusinasaa', 'tusinasaa-koodi.html': '/tusinasaa-koodi', 'generaattori.html': '/generaattori',
@@ -19,9 +21,9 @@ SIVUT = {
     'luin.html': '/luin.html', 'luin/latomo.html': '/luin/latomo', 'luin/latomo-ohje.html': '/luin/latomo-ohje',
     'luin/opisto.html': '/luin/opisto', 'luin/palaute.html': '/luin/palaute', 'luin/sanaselitys.html': '/luin/sanaselitys',
     'luin/lukemisto.html': '/luin/lukemisto', 'luin/tietosuoja.html': '/luin/tietosuoja',
-    'soitin/index.html': '/soitin/', 'soitin/uusi.html': '/soitin/uusi', 'soitin/ohje.html': '/soitin/ohje',
-    'soitin/kayttoonotto.html': '/soitin/kayttoonotto', 'soitin/pikakayttoonotto.html': '/soitin/pikakayttoonotto',
-    'soitin/lista/keikat.html': '/soitin/lista/keikat',
+    'soitin/index.html': SOITIN + '/', 'soitin/uusi.html': SOITIN + '/uusi', 'soitin/ohje.html': SOITIN + '/ohje',
+    'soitin/kayttoonotto.html': SOITIN + '/kayttoonotto', 'soitin/pikakayttoonotto.html': SOITIN + '/pikakayttoonotto',
+    'soitin/lista/keikat.html': SOITIN + '/lista/keikat',
     'viideo/index.html': '/viideo/', 'viideo/uusi.html': '/viideo/uusi',
     'jouluelokuvabingo.html': '/jouluelokuvabingo', 'lyriikkamuunnin.html': '/lyriikkamuunnin',
 }
@@ -39,10 +41,10 @@ def sivu(polku, kohde):
     otsikko = re.search(r'<title>(.*?)</title>', paa, re.S)
     otsikko = otsikko.group(1).strip() if otsikko else 'Tusinasoft'
     skriptit = [s for s in SKRIPTI.findall(paa) if OHJAUS.search(s)]
+    osoite = kohde if kohde.startswith('https://') else UUSI + kohde
     if not skriptit:
         # Ei omaa ohjausta: sama polku, ?- ja #-osa tusinasoft.fi:hin.
-        skriptit = ["<script>location.replace(%r + location.search + location.hash);</script>" % (UUSI + kohde)]
-    osoite = UUSI + kohde
+        skriptit = ["<script>location.replace(%r + location.search + location.hash);</script>" % osoite]
     nakyva = osoite.replace('https://', '')
     return ('<!doctype html>\n<html lang="fi">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
